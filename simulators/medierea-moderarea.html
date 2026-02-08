@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="medmod-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mediere si Moderare — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="medmod-sim"] {
+      --sim-primary: #059669;
+      --sim-primary-light: #d1fae5;
+      --sim-primary-dark: #047857;
+      --sim-gradient: linear-gradient(135deg, #064e3b, #059669);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+
+    .tab-bar { display: flex; gap: 0; margin-bottom: 24px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+    .tab-btn { flex: 1; padding: 14px 20px; border: none; background: #fff; cursor: pointer; font-size: 0.95rem; font-weight: 600; color: #6b7280; border-bottom: 3px solid transparent; transition: all 0.2s; text-align: center; }
+    .tab-btn:hover { color: #1f2937; background: #f9fafb; }
+    .tab-btn.active { border-bottom-color: var(--sim-primary); color: var(--sim-primary-dark); background: var(--sim-primary-light); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .path-display { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px 20px; margin-bottom: 16px; }
+    .path-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.9rem; border-bottom: 1px solid #f3f4f6; }
+    .path-row:last-child { border-bottom: none; }
+    .path-label { color: #6b7280; }
+    .path-value { font-weight: 700; font-family: var(--font-code); color: #111827; }
+    .path-significant { color: #059669; }
+    .path-nonsignificant { color: #9ca3af; }
+
+    .ci-display { background: #f0fdf4; border-left: 3px solid #059669; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.88rem; color: #064e3b; }
+    .ci-nonsig { background: #fef2f2; border-left-color: #dc2626; color: #7f1d1d; }
+
+    .jn-info { background: #f0fdf4; border-left: 3px solid #059669; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.88rem; color: #064e3b; }
+
+    .demo-presets { margin-bottom: 16px; }
+    .demo-presets label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.875rem; color: #374151; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Mediere si Moderare</h1>
+    <p class="sim-subtitle">Explorati analiza de mediere (efecte indirecte) si moderare (interactiuni) vizual si interactiv</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p><strong>Medierea</strong> explica <em>de ce</em> X influenteaza Y — prin intermediul variabilei M. <strong>Moderarea</strong> explica <em>cand</em> sau <em>pentru cine</em> efectul lui X asupra lui Y este mai puternic sau mai slab, in functie de nivelul moderatorului M.</p>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="mediation">Mediere</button>
+      <button class="tab-btn" data-tab="moderation">Moderare</button>
+    </div>
+
+    <!-- ==================== MEDIATION TAB ==================== -->
+    <div class="tab-content active" id="tab-mediation">
+
+      <!-- Demo Presets -->
+      <div class="controls-panel demo-presets" style="margin-bottom: 20px;">
+        <label>Scenarii demonstrative:</label>
+        <div class="sim-btn-group">
+          <button class="sim-btn sim-btn-primary med-demo" data-a="0.70" data-b="0.65" data-cp="0.05">Mediere completa</button>
+          <button class="sim-btn sim-btn-primary med-demo" data-a="0.55" data-b="0.50" data-cp="0.35">Mediere partiala</button>
+          <button class="sim-btn sim-btn-primary med-demo" data-a="0.10" data-b="0.08" data-cp="0.60">Fara mediere</button>
+          <button class="sim-btn sim-btn-secondary med-demo" data-a="0.80" data-b="0.30" data-cp="0.20">Efect indirect mare</button>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-panel" style="margin-bottom: 20px;">
+        <div class="slider-group">
+          <label class="control-label">
+            Calea a (X &rarr; M): <span class="slider-val" id="med-a-val">0.50</span>
+          </label>
+          <input type="range" id="med-a-slider" min="-1" max="1" step="0.01" value="0.50">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            Calea b (M &rarr; Y, controlat pt X): <span class="slider-val" id="med-b-val">0.40</span>
+          </label>
+          <input type="range" id="med-b-slider" min="-1" max="1" step="0.01" value="0.40">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            Calea c' (efect direct X &rarr; Y): <span class="slider-val" id="med-cp-val">0.20</span>
+          </label>
+          <input type="range" id="med-cp-slider" min="-1" max="1" step="0.01" value="0.20">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            Dimensiune esantion (n): <span class="slider-val" id="med-n-val">100</span>
+          </label>
+          <input type="range" id="med-n-slider" min="20" max="500" step="10" value="100">
+        </div>
+      </div>
+
+      <!-- Path Coefficients -->
+      <div class="path-display" id="med-paths">
+        <h4 style="margin: 0 0 10px; font-size: 0.9rem; color: #374151;">Coeficienti de cale</h4>
+        <div class="path-row"><span class="path-label">Efect indirect (a &times; b)</span><span class="path-value" id="med-indirect">--</span></div>
+        <div class="path-row"><span class="path-label">Efect direct (c')</span><span class="path-value" id="med-direct">--</span></div>
+        <div class="path-row"><span class="path-label">Efect total (c = c' + a&times;b)</span><span class="path-value" id="med-total">--</span></div>
+        <div class="path-row"><span class="path-label">Proportia mediata (a&times;b / c)</span><span class="path-value" id="med-proportion">--</span></div>
+      </div>
+
+      <!-- Sobel Test -->
+      <div class="path-display" id="med-sobel-display">
+        <h4 style="margin: 0 0 10px; font-size: 0.9rem; color: #374151;">Testul Sobel</h4>
+        <div class="path-row"><span class="path-label">z (Sobel)</span><span class="path-value" id="med-sobel-z">--</span></div>
+        <div class="path-row"><span class="path-label">p-valoare (bicaudal)</span><span class="path-value" id="med-sobel-p">--</span></div>
+        <div class="path-row"><span class="path-label">SE (efect indirect)</span><span class="path-value" id="med-sobel-se">--</span></div>
+      </div>
+
+      <!-- Bootstrap CI -->
+      <div class="ci-display" id="med-bootstrap-ci">
+        <strong>Interval de incredere bootstrap 95% (efect indirect):</strong><br>
+        <span id="med-ci-text">Se calculeaza...</span>
+      </div>
+
+      <!-- Stats Bar - Mediation -->
+      <div class="stats-bar" id="med-stats-bar">
+        <div class="stat-item">
+          <div class="stat-value" id="mstat-a">--</div>
+          <div class="stat-label">a</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="mstat-b">--</div>
+          <div class="stat-label">b</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="mstat-ab">--</div>
+          <div class="stat-label">a&times;b</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="mstat-cp">--</div>
+          <div class="stat-label">c'</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="mstat-sobel">--</div>
+          <div class="stat-label">Sobel z</div>
+        </div>
+      </div>
+
+      <!-- Canvas - Mediation -->
+      <div class="viz-panel" style="margin-bottom: 24px;">
+        <canvas id="med-canvas" class="viz-canvas" width="960" height="500"></canvas>
+      </div>
+    </div>
+
+    <!-- ==================== MODERATION TAB ==================== -->
+    <div class="tab-content" id="tab-moderation">
+
+      <!-- Demo Presets -->
+      <div class="controls-panel demo-presets" style="margin-bottom: 20px;">
+        <label>Scenarii demonstrative:</label>
+        <div class="sim-btn-group">
+          <button class="sim-btn sim-btn-primary mod-demo" data-b1="0.50" data-b2="0.20" data-b3="0.40">Moderare puternica</button>
+          <button class="sim-btn sim-btn-primary mod-demo" data-b1="0.50" data-b2="0.30" data-b3="0.00">Fara moderare</button>
+          <button class="sim-btn sim-btn-primary mod-demo" data-b1="0.30" data-b2="0.10" data-b3="-0.50">Moderare negativa</button>
+          <button class="sim-btn sim-btn-secondary mod-demo" data-b1="0.00" data-b2="0.40" data-b3="0.60">Efect ascuns</button>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-panel" style="margin-bottom: 20px;">
+        <div class="slider-group">
+          <label class="control-label">
+            b&#8321; (efect principal X): <span class="slider-val" id="mod-b1-val">0.50</span>
+          </label>
+          <input type="range" id="mod-b1-slider" min="-1" max="1" step="0.01" value="0.50">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            b&#8322; (efect principal M): <span class="slider-val" id="mod-b2-val">0.20</span>
+          </label>
+          <input type="range" id="mod-b2-slider" min="-1" max="1" step="0.01" value="0.20">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            b&#8323; (interactiunea X&times;M): <span class="slider-val" id="mod-b3-val">0.30</span>
+          </label>
+          <input type="range" id="mod-b3-slider" min="-1" max="1" step="0.01" value="0.30">
+        </div>
+      </div>
+
+      <!-- Moderation Info -->
+      <div class="path-display" id="mod-slopes">
+        <h4 style="margin: 0 0 10px; font-size: 0.9rem; color: #374151;">Panta Y pe X la diferite niveluri ale moderatorului</h4>
+        <div class="path-row"><span class="path-label">M scazut (-1 SD): panta =</span><span class="path-value" id="mod-slope-low">--</span></div>
+        <div class="path-row"><span class="path-label">M mediu (medie): panta =</span><span class="path-value" id="mod-slope-mid">--</span></div>
+        <div class="path-row"><span class="path-label">M ridicat (+1 SD): panta =</span><span class="path-value" id="mod-slope-high">--</span></div>
+        <div class="path-row"><span class="path-label">R&sup2; total</span><span class="path-value" id="mod-r2">--</span></div>
+      </div>
+
+      <!-- Johnson-Neyman -->
+      <div class="jn-info" id="mod-jn-info">
+        <strong>Regiunea Johnson-Neyman:</strong><br>
+        <span id="mod-jn-text">Efectul X devine semnificativ cand...</span>
+      </div>
+
+      <!-- Stats Bar - Moderation -->
+      <div class="stats-bar" id="mod-stats-bar">
+        <div class="stat-item">
+          <div class="stat-value" id="modstat-b1">--</div>
+          <div class="stat-label">b&#8321;</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="modstat-b2">--</div>
+          <div class="stat-label">b&#8322;</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="modstat-b3">--</div>
+          <div class="stat-label">b&#8323;</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="modstat-r2">--</div>
+          <div class="stat-label">R&sup2;</div>
+        </div>
+      </div>
+
+      <!-- Canvas - Moderation -->
+      <div class="viz-panel" style="margin-bottom: 24px;">
+        <canvas id="mod-canvas" class="viz-canvas" width="960" height="500"></canvas>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati coeficientii sau selectati un scenariu demonstrativ.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var logPanel = document.getElementById('log-panel');
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    // ======== TAB SWITCHING ========
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        tabBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(function(tc) { tc.classList.remove('active'); });
+        var tab = btn.getAttribute('data-tab');
+        document.getElementById('tab-' + tab).classList.add('active');
+        addLog('Tab schimbat: ' + (tab === 'mediation' ? 'Mediere' : 'Moderare'));
+      });
+    });
+
+    // ======== STATISTICAL HELPERS ========
+    function normalCDF(z) {
+      // Approximation of standard normal CDF
+      var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429;
+      var p = 0.3275911;
+      var sign = z < 0 ? -1 : 1;
+      z = Math.abs(z) / Math.sqrt(2);
+      var t = 1.0 / (1.0 + p * z);
+      var y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-z * z);
+      return 0.5 * (1.0 + sign * y);
+    }
+
+    function pFromZ(z) {
+      return 2 * (1 - normalCDF(Math.abs(z)));
+    }
+
+    function randn() {
+      var u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    // ======== MEDIATION ========
+    var medCanvas = document.getElementById('med-canvas');
+    var medCtx = medCanvas.getContext('2d');
+    var medSliderA = document.getElementById('med-a-slider');
+    var medSliderB = document.getElementById('med-b-slider');
+    var medSliderCp = document.getElementById('med-cp-slider');
+    var medSliderN = document.getElementById('med-n-slider');
+
+    function getMedParams() {
+      return {
+        a: parseFloat(medSliderA.value),
+        b: parseFloat(medSliderB.value),
+        cp: parseFloat(medSliderCp.value),
+        n: parseInt(medSliderN.value)
+      };
+    }
+
+    function sobelTest(a, b, n) {
+      // Standard errors assuming standardized coefficients
+      // se_a ~ sqrt((1 - a^2) / (n - 2))
+      // se_b ~ sqrt((1 - b^2) / (n - 3))
+      var se_a = Math.sqrt(Math.max(0.001, 1 - a * a) / Math.max(1, n - 2));
+      var se_b = Math.sqrt(Math.max(0.001, 1 - b * b) / Math.max(1, n - 3));
+      var se_ab = Math.sqrt(a * a * se_b * se_b + b * b * se_a * se_a);
+      var ab = a * b;
+      var z = se_ab > 0 ? ab / se_ab : 0;
+      var p = pFromZ(z);
+      return { z: z, p: p, se: se_ab, se_a: se_a, se_b: se_b };
+    }
+
+    function bootstrapCI(a, b, n, nBoot) {
+      nBoot = nBoot || 5000;
+      var indirect = [];
+
+      // Simulate bootstrap: generate data from the model and re-estimate
+      for (var i = 0; i < nBoot; i++) {
+        // Generate X ~ N(0,1)
+        var xs = [], ms = [], ys = [];
+        for (var j = 0; j < n; j++) {
+          var x = randn();
+          var m = a * x + Math.sqrt(1 - a * a) * randn();
+          var resVar = Math.max(0.01, 1 - b * b - getMedParams().cp * getMedParams().cp - 2 * a * b * getMedParams().cp);
+          var y = getMedParams().cp * x + b * m + Math.sqrt(Math.max(0.01, resVar)) * randn();
+          xs.push(x);
+          ms.push(m);
+          ys.push(y);
+        }
+
+        // Estimate a_hat: regression of M on X
+        var sumXX = 0, sumXM = 0;
+        for (var j = 0; j < n; j++) {
+          sumXX += xs[j] * xs[j];
+          sumXM += xs[j] * ms[j];
+        }
+        var a_hat = sumXX > 0 ? sumXM / sumXX : 0;
+
+        // Estimate b_hat (and cp_hat): regression of Y on X and M
+        // Y = cp*X + b*M + e
+        // Using normal equations for 2 predictors
+        var sXX = 0, sMM = 0, sXM2 = 0, sXY = 0, sMY = 0;
+        for (var j = 0; j < n; j++) {
+          sXX += xs[j] * xs[j];
+          sMM += ms[j] * ms[j];
+          sXM2 += xs[j] * ms[j];
+          sXY += xs[j] * ys[j];
+          sMY += ms[j] * ys[j];
+        }
+        var det = sXX * sMM - sXM2 * sXM2;
+        var b_hat = det !== 0 ? (sXX * sMY - sXM2 * sXY) / det : 0;
+
+        indirect.push(a_hat * b_hat);
+      }
+
+      indirect.sort(function(x, y) { return x - y; });
+      var lo = indirect[Math.floor(0.025 * nBoot)];
+      var hi = indirect[Math.floor(0.975 * nBoot)];
+      var mean = 0;
+      for (var i = 0; i < nBoot; i++) mean += indirect[i];
+      mean /= nBoot;
+      return { lo: lo, hi: hi, mean: mean };
+    }
+
+    function updateMediation() {
+      var p = getMedParams();
+      var ab = p.a * p.b;
+      var c = p.cp + ab;
+      var propMediated = Math.abs(c) > 0.001 ? ab / c : 0;
+
+      // Update display values
+      document.getElementById('med-a-val').textContent = p.a.toFixed(2);
+      document.getElementById('med-b-val').textContent = p.b.toFixed(2);
+      document.getElementById('med-cp-val').textContent = p.cp.toFixed(2);
+      document.getElementById('med-n-val').textContent = p.n;
+
+      document.getElementById('med-indirect').textContent = ab.toFixed(4);
+      document.getElementById('med-direct').textContent = p.cp.toFixed(4);
+      document.getElementById('med-total').textContent = c.toFixed(4);
+
+      if (Math.abs(c) > 0.001 && Math.sign(ab) === Math.sign(c)) {
+        document.getElementById('med-proportion').textContent = (propMediated * 100).toFixed(1) + '%';
+      } else if (Math.abs(c) <= 0.001) {
+        document.getElementById('med-proportion').textContent = 'N/A (c \u2248 0)';
+      } else {
+        document.getElementById('med-proportion').textContent = (propMediated * 100).toFixed(1) + '% (inconsistenta)';
+      }
+
+      // Sobel test
+      var sobel = sobelTest(p.a, p.b, p.n);
+      document.getElementById('med-sobel-z').textContent = sobel.z.toFixed(3);
+      document.getElementById('med-sobel-p').textContent = sobel.p < 0.001 ? '< 0.001' : sobel.p.toFixed(4);
+      document.getElementById('med-sobel-p').className = 'path-value ' + (sobel.p < 0.05 ? 'path-significant' : 'path-nonsignificant');
+      document.getElementById('med-sobel-se').textContent = sobel.se.toFixed(4);
+
+      // Bootstrap CI (use smaller nBoot for responsiveness)
+      var ci = bootstrapCI(p.a, p.b, p.n, 2000);
+      var ciContainsZero = ci.lo <= 0 && ci.hi >= 0;
+      var ciEl = document.getElementById('med-bootstrap-ci');
+      document.getElementById('med-ci-text').textContent =
+        '[' + ci.lo.toFixed(4) + ', ' + ci.hi.toFixed(4) + ']' +
+        (ciContainsZero ? ' — contine 0, efect indirect nesemnificativ' : ' — nu contine 0, efect indirect SEMNIFICATIV');
+      ciEl.className = ciContainsZero ? 'ci-display ci-nonsig' : 'ci-display';
+
+      // Stats bar
+      document.getElementById('mstat-a').textContent = p.a.toFixed(2);
+      document.getElementById('mstat-b').textContent = p.b.toFixed(2);
+      document.getElementById('mstat-ab').textContent = ab.toFixed(3);
+      document.getElementById('mstat-cp').textContent = p.cp.toFixed(2);
+      document.getElementById('mstat-sobel').textContent = sobel.z.toFixed(2);
+
+      drawMediation(p, ab, c, sobel);
+    }
+
+    function drawMediation(p, ab, c, sobel) {
+      var W = medCanvas.width, H = medCanvas.height;
+      var ctx = medCtx;
+      ctx.clearRect(0, 0, W, H);
+
+      // Layout: X at left-center, M at top-center, Y at right-center
+      var xPos = { x: 140, y: 340 };
+      var mPos = { x: W / 2, y: 100 };
+      var yPos = { x: W - 140, y: 340 };
+      var boxW = 100, boxH = 50;
+
+      // Helper: draw arrow with label
+      function drawArrow(from, to, label, coeff, isSignificant, offsetX, offsetY) {
+        var dx = to.x - from.x;
+        var dy = to.y - from.y;
+        var len = Math.sqrt(dx * dx + dy * dy);
+        var ux = dx / len, uy = dy / len;
+
+        // Start/end offset for boxes
+        var startX = from.x + ux * 55;
+        var startY = from.y + uy * 30;
+        var endX = to.x - ux * 55;
+        var endY = to.y - uy * 30;
+
+        var thickness = Math.max(1.5, Math.min(8, Math.abs(coeff) * 10));
+
+        ctx.strokeStyle = isSignificant ? '#059669' : '#d1d5db';
+        ctx.lineWidth = thickness;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        // Arrowhead
+        var arrLen = 12;
+        var angle = Math.atan2(endY - startY, endX - startX);
+        ctx.fillStyle = isSignificant ? '#059669' : '#d1d5db';
+        ctx.beginPath();
+        ctx.moveTo(endX, endY);
+        ctx.lineTo(endX - arrLen * Math.cos(angle - 0.35), endY - arrLen * Math.sin(angle - 0.35));
+        ctx.lineTo(endX - arrLen * Math.cos(angle + 0.35), endY - arrLen * Math.sin(angle + 0.35));
+        ctx.closePath();
+        ctx.fill();
+
+        // Label
+        var midX = (startX + endX) / 2 + (offsetX || 0);
+        var midY = (startY + endY) / 2 + (offsetY || 0);
+        ctx.fillStyle = isSignificant ? '#047857' : '#9ca3af';
+        ctx.font = 'bold 14px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(label + ' = ' + coeff.toFixed(2), midX, midY);
+      }
+
+      // Draw paths
+      var sigThresh = 0.1; // visual threshold for "significance"
+
+      // a path: X -> M
+      drawArrow(xPos, mPos, 'a', p.a, Math.abs(p.a) > sigThresh, -50, 0);
+
+      // b path: M -> Y
+      drawArrow(mPos, yPos, 'b', p.b, Math.abs(p.b) > sigThresh, 50, 0);
+
+      // c' path: X -> Y (direct)
+      drawArrow(xPos, yPos, "c'", p.cp, Math.abs(p.cp) > sigThresh, 0, 30);
+
+      // Draw boxes
+      function drawBox(pos, label, sublabel) {
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 2.5;
+        var rx = pos.x - boxW / 2, ry = pos.y - boxH / 2;
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, boxW, boxH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 18px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, pos.x, pos.y + 2);
+
+        if (sublabel) {
+          ctx.fillStyle = '#6b7280';
+          ctx.font = '11px system-ui';
+          ctx.fillText(sublabel, pos.x, pos.y + boxH / 2 + 16);
+        }
+      }
+
+      drawBox(xPos, 'X', 'Predictor');
+      drawBox(mPos, 'M', 'Mediator');
+      drawBox(yPos, 'Y', 'Rezultat');
+
+      // Summary text at bottom
+      ctx.fillStyle = '#374151';
+      ctx.font = '13px system-ui';
+      ctx.textAlign = 'center';
+      var summaryY = H - 40;
+      ctx.fillText('Efect indirect (a\u00D7b) = ' + ab.toFixed(3) +
+        '   |   Efect direct (c\') = ' + p.cp.toFixed(3) +
+        '   |   Efect total (c) = ' + (p.cp + ab).toFixed(3), W / 2, summaryY);
+
+      // Type label
+      var typeLabel = '';
+      if (Math.abs(ab) > 0.05 && Math.abs(p.cp) < 0.05) typeLabel = 'Mediere completa';
+      else if (Math.abs(ab) > 0.05 && Math.abs(p.cp) >= 0.05) typeLabel = 'Mediere partiala';
+      else if (Math.abs(ab) <= 0.05) typeLabel = 'Fara mediere semnificativa';
+
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 15px system-ui';
+      ctx.fillText(typeLabel, W / 2, summaryY + 22);
+
+      // Total effect arrow label at very bottom of diagram
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '12px system-ui';
+      ctx.fillText('c (total) = ' + c.toFixed(3), (xPos.x + yPos.x) / 2, yPos.y + boxH / 2 + 50);
+    }
+
+    // Mediation slider listeners
+    [medSliderA, medSliderB, medSliderCp, medSliderN].forEach(function(sl) {
+      sl.addEventListener('input', function() {
+        updateMediation();
+      });
+    });
+
+    // Mediation demo presets
+    document.querySelectorAll('.med-demo').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        medSliderA.value = btn.getAttribute('data-a');
+        medSliderB.value = btn.getAttribute('data-b');
+        medSliderCp.value = btn.getAttribute('data-cp');
+        updateMediation();
+        addLog('Scenariu mediere: a=' + btn.getAttribute('data-a') + ', b=' + btn.getAttribute('data-b') + ", c'=" + btn.getAttribute('data-cp'));
+      });
+    });
+
+    // ======== MODERATION ========
+    var modCanvas = document.getElementById('mod-canvas');
+    var modCtx = modCanvas.getContext('2d');
+    var modSliderB1 = document.getElementById('mod-b1-slider');
+    var modSliderB2 = document.getElementById('mod-b2-slider');
+    var modSliderB3 = document.getElementById('mod-b3-slider');
+
+    function getModParams() {
+      return {
+        b1: parseFloat(modSliderB1.value),
+        b2: parseFloat(modSliderB2.value),
+        b3: parseFloat(modSliderB3.value)
+      };
+    }
+
+    function updateModeration() {
+      var p = getModParams();
+
+      document.getElementById('mod-b1-val').textContent = p.b1.toFixed(2);
+      document.getElementById('mod-b2-val').textContent = p.b2.toFixed(2);
+      document.getElementById('mod-b3-val').textContent = p.b3.toFixed(2);
+
+      // Slopes at M = -1, 0, +1 (standardized)
+      var slopeLow = p.b1 + p.b3 * (-1);
+      var slopeMid = p.b1 + p.b3 * (0);
+      var slopeHigh = p.b1 + p.b3 * (1);
+
+      document.getElementById('mod-slope-low').textContent = slopeLow.toFixed(3);
+      document.getElementById('mod-slope-mid').textContent = slopeMid.toFixed(3);
+      document.getElementById('mod-slope-high').textContent = slopeHigh.toFixed(3);
+
+      // Approximate R^2 (for display; assuming standardized variables, uncorrelated X and M)
+      var r2 = p.b1 * p.b1 + p.b2 * p.b2 + p.b3 * p.b3;
+      r2 = Math.min(0.99, Math.max(0, r2));
+      document.getElementById('mod-r2').textContent = r2.toFixed(3);
+
+      // Johnson-Neyman: find M where effect of X becomes significant
+      // slope(M) = b1 + b3*M = 0 => M = -b1/b3
+      // For significance: we need |slope(M)| / SE(slope(M)) > 1.96
+      // SE(slope(M)) ~ sqrt(var_b1 + M^2 * var_b3 + 2*M*cov_b1b3)
+      // Simplified: assume n=100, SE_b1 ~ 0.1, SE_b3 ~ 0.1, cov ~ 0
+      var se_b1 = 0.1, se_b3 = 0.1;
+      var jnText = '';
+      if (Math.abs(p.b3) < 0.01) {
+        jnText = 'Fara moderare semnificativa (b\u2083 \u2248 0). Efectul X este constant la toate nivelurile de M.';
+      } else {
+        // Find M values where |b1 + b3*M| / sqrt(se_b1^2 + M^2*se_b3^2) = 1.96
+        // Solve: (b1 + b3*M)^2 = 1.96^2 * (se_b1^2 + M^2*se_b3^2)
+        // (b3^2 - 3.8416*se_b3^2)*M^2 + 2*b1*b3*M + (b1^2 - 3.8416*se_b1^2) = 0
+        var A = p.b3 * p.b3 - 3.8416 * se_b3 * se_b3;
+        var B = 2 * p.b1 * p.b3;
+        var C = p.b1 * p.b1 - 3.8416 * se_b1 * se_b1;
+        var disc = B * B - 4 * A * C;
+        if (disc >= 0 && Math.abs(A) > 0.0001) {
+          var m1 = (-B - Math.sqrt(disc)) / (2 * A);
+          var m2 = (-B + Math.sqrt(disc)) / (2 * A);
+          var mLo = Math.min(m1, m2);
+          var mHi = Math.max(m1, m2);
+          if (mLo > -3 && mLo < 3 && mHi > -3 && mHi < 3) {
+            jnText = 'Efectul X pe Y este semnificativ cand M < ' + mLo.toFixed(2) + ' sau M > ' + mHi.toFixed(2) + ' (zone de semnificanta).';
+          } else if (mLo > -3 && mLo < 3) {
+            jnText = 'Efectul X devine semnificativ pentru M > ' + mLo.toFixed(2) + '.';
+          } else if (mHi > -3 && mHi < 3) {
+            jnText = 'Efectul X devine semnificativ pentru M < ' + mHi.toFixed(2) + '.';
+          } else {
+            jnText = 'Efectul X este semnificativ la toate nivelurile observabile de M.';
+          }
+        } else {
+          jnText = 'Efectul X este semnificativ la toate nivelurile observabile de M.';
+        }
+      }
+      document.getElementById('mod-jn-text').textContent = jnText;
+
+      // Stats bar
+      document.getElementById('modstat-b1').textContent = p.b1.toFixed(2);
+      document.getElementById('modstat-b2').textContent = p.b2.toFixed(2);
+      document.getElementById('modstat-b3').textContent = p.b3.toFixed(2);
+      document.getElementById('modstat-r2').textContent = r2.toFixed(3);
+
+      drawModeration(p, slopeLow, slopeMid, slopeHigh);
+    }
+
+    function drawModeration(p, slopeLow, slopeMid, slopeHigh) {
+      var W = modCanvas.width, H = modCanvas.height;
+      var ctx = modCtx;
+      ctx.clearRect(0, 0, W, H);
+
+      var pad = { top: 50, right: 40, bottom: 60, left: 70 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      // We plot X from -2 to 2, Y scaled accordingly
+      var xRange = [-2.5, 2.5];
+
+      // Calculate Y range from the three lines
+      var allY = [];
+      [slopeLow, slopeMid, slopeHigh].forEach(function(slope) {
+        [-1, 0, 1].forEach(function(mVal) {
+          xRange.forEach(function(xVal) {
+            allY.push(p.b1 * xVal + p.b2 * mVal + p.b3 * xVal * mVal);
+          });
+        });
+      });
+      var yMin = Math.min.apply(null, allY) - 0.5;
+      var yMax = Math.max.apply(null, allY) + 0.5;
+      if (yMax - yMin < 2) { var mid = (yMax + yMin) / 2; yMin = mid - 1; yMax = mid + 1; }
+
+      function toX(x) { return pad.left + (x - xRange[0]) / (xRange[1] - xRange[0]) * plotW; }
+      function toY(y) { return pad.top + plotH - (y - yMin) / (yMax - yMin) * plotH; }
+
+      // Grid
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      for (var i = 0; i <= 5; i++) {
+        var gy = pad.top + (i / 5) * plotH;
+        ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + plotW, gy); ctx.stroke();
+        var gx = pad.left + (i / 5) * plotW;
+        ctx.beginPath(); ctx.moveTo(gx, pad.top); ctx.lineTo(gx, pad.top + plotH); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('X (predictor)', pad.left + plotW / 2, pad.top + plotH + 45);
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(18, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Y (rezultat)', 0, 0);
+      ctx.restore();
+
+      // Tick labels
+      ctx.font = '10px system-ui';
+      ctx.fillStyle = '#9ca3af';
+      ctx.textAlign = 'center';
+      for (var xv = -2; xv <= 2; xv++) {
+        ctx.fillText(xv.toString(), toX(xv), pad.top + plotH + 16);
+      }
+      ctx.textAlign = 'right';
+      var nYTicks = 5;
+      for (var i = 0; i <= nYTicks; i++) {
+        var yv = yMin + (i / nYTicks) * (yMax - yMin);
+        ctx.fillText(yv.toFixed(1), pad.left - 8, toY(yv) + 4);
+      }
+
+      // Generate scatter points for each level of M
+      var scatterSeed = 42;
+      function seededRand() {
+        scatterSeed = (scatterSeed * 16807) % 2147483647;
+        return scatterSeed / 2147483647;
+      }
+
+      var mLevels = [
+        { val: -1, label: 'M scazut (-1 SD)', color: '#3b82f6', colorLight: 'rgba(59,130,246,0.3)' },
+        { val: 0, label: 'M mediu (medie)', color: '#6b7280', colorLight: 'rgba(107,114,128,0.3)' },
+        { val: 1, label: 'M ridicat (+1 SD)', color: '#ef4444', colorLight: 'rgba(239,68,68,0.3)' }
+      ];
+
+      // Draw scatter points
+      scatterSeed = 42;
+      mLevels.forEach(function(ml) {
+        ctx.fillStyle = ml.colorLight;
+        for (var i = 0; i < 20; i++) {
+          var xVal = (seededRand() - 0.5) * 4;
+          var yPred = p.b1 * xVal + p.b2 * ml.val + p.b3 * xVal * ml.val;
+          var noise = (seededRand() - 0.5) * 1.2;
+          var yVal = yPred + noise;
+          var px = toX(xVal);
+          var py = toY(yVal);
+          if (py > pad.top && py < pad.top + plotH && px > pad.left && px < pad.left + plotW) {
+            ctx.beginPath();
+            ctx.arc(px, py, 4, 0, 2 * Math.PI);
+            ctx.fill();
+          }
+        }
+      });
+
+      // Draw regression lines
+      mLevels.forEach(function(ml) {
+        var slope = p.b1 + p.b3 * ml.val;
+        var intercept = p.b2 * ml.val;
+
+        ctx.strokeStyle = ml.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+
+        var x1 = xRange[0], y1 = slope * x1 + intercept;
+        var x2 = xRange[1], y2 = slope * x2 + intercept;
+
+        ctx.moveTo(toX(x1), toY(y1));
+        ctx.lineTo(toX(x2), toY(y2));
+        ctx.stroke();
+
+        // Line label at right end
+        var labelX = toX(x2) + 5;
+        var labelY = toY(y2);
+        ctx.fillStyle = ml.color;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'left';
+        if (labelY > pad.top + 10 && labelY < pad.top + plotH - 10) {
+          ctx.fillText(ml.label.split('(')[0].trim(), labelX - plotW + 60, labelY);
+        }
+      });
+
+      // Legend
+      var lx = pad.left + 10;
+      var ly = pad.top + 10;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillRect(lx, ly, 175, 80);
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(lx, ly, 175, 80);
+
+      mLevels.forEach(function(ml, i) {
+        var ry = ly + 12 + i * 22;
+        ctx.fillStyle = ml.color;
+        ctx.fillRect(lx + 8, ry - 4, 20, 3);
+        ctx.beginPath(); ctx.arc(lx + 18, ry - 2.5, 4, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = '#374151';
+        ctx.font = '11px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText(ml.label, lx + 34, ry);
+      });
+
+      // Title
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 13px system-ui';
+      ctx.textAlign = 'left';
+      var modLabel = Math.abs(p.b3) < 0.05 ? 'Fara moderare (linii paralele)' : 'Moderare activa (linii convergente/divergente)';
+      ctx.fillText('Efectul conditionat al lui X pe Y — ' + modLabel, pad.left + 4, pad.top - 14);
+    }
+
+    // Moderation slider listeners
+    [modSliderB1, modSliderB2, modSliderB3].forEach(function(sl) {
+      sl.addEventListener('input', function() {
+        updateModeration();
+      });
+    });
+
+    // Moderation demo presets
+    document.querySelectorAll('.mod-demo').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        modSliderB1.value = btn.getAttribute('data-b1');
+        modSliderB2.value = btn.getAttribute('data-b2');
+        modSliderB3.value = btn.getAttribute('data-b3');
+        updateModeration();
+        addLog('Scenariu moderare: b\u2081=' + btn.getAttribute('data-b1') + ', b\u2082=' + btn.getAttribute('data-b2') + ', b\u2083=' + btn.getAttribute('data-b3'));
+      });
+    });
+
+    // Initial render
+    updateMediation();
+    updateModeration();
+  })();
+  </script>
+</body>
+</html>

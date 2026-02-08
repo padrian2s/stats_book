@@ -169,7 +169,7 @@
     <!-- Simulators -->
     <section id="simulators" class="section">
       <h2 class="section__heading">Simulatoare Interactive</h2>
-      <p class="section__description">31 de simulatoare care acoper&#x103; toate capitolele &mdash; de la bazele statisticii p&acirc;n&#x103; la modele avansate.</p>
+      <p class="section__description">45 de simulatoare care acoper&#x103; toate capitolele &mdash; de la bazele statisticii p&acirc;n&#x103; la modele avansate.</p>
 
       <style>
         .simulator-card--teal    { border-top-color: #0d9488; }
@@ -177,6 +177,11 @@
         .simulator-card--cyan    { border-top-color: #06b6d4; }
         .simulator-card--emerald { border-top-color: #10b981; }
         .simulator-card--pink    { border-top-color: #ec4899; }
+        .simulator-card--sky     { border-top-color: #0ea5e9; }
+        .simulator-card--violet  { border-top-color: #8b5cf6; }
+        .simulator-card--fuchsia { border-top-color: #d946ef; }
+        .simulator-card--red     { border-top-color: #ef4444; }
+        .simulator-card--deeporange { border-top-color: #ea580c; }
         .simulators-subsection {
           font-family: Georgia, "Times New Roman", serif;
           font-size: 1.35rem;
@@ -249,6 +254,30 @@
           <p class="simulator-card__desc">Convergen&#x21B;a la distribu&#x21B;ia normal&#x103;.</p>
         </a>
 
+        <a href="simulators/distributii-statistice.html" class="simulator-card simulator-card--sky">
+          <span class="simulator-card__icon">&#x1F4C8;</span>
+          <h3 class="simulator-card__title">Distribu&#x21B;ii Statistice</h3>
+          <p class="simulator-card__desc">Explorer interactiv: t, F, &#x3C7;&#xB2;, binomial&#x103;.</p>
+        </a>
+
+        <a href="simulators/esantionarea.html" class="simulator-card simulator-card--violet">
+          <span class="simulator-card__icon">&#x1F3B2;</span>
+          <h3 class="simulator-card__title">Metode de E&#x219;antionare</h3>
+          <p class="simulator-card__desc">Aleatorie, stratificat&#x103;, pe clustere, sistematic&#x103;.</p>
+        </a>
+
+        <a href="simulators/puterea-statistica.html" class="simulator-card simulator-card--emerald">
+          <span class="simulator-card__icon">&#x1F4AA;</span>
+          <h3 class="simulator-card__title">Puterea Statistic&#x103;</h3>
+          <p class="simulator-card__desc">Analiza puterii: n, d, &#x3B1;, &#x3B2;.</p>
+        </a>
+
+        <a href="simulators/bayes-intro.html" class="simulator-card simulator-card--indigo">
+          <span class="simulator-card__icon">&#x1F52E;</span>
+          <h3 class="simulator-card__title">Inferen&#x21B;a Bayesian&#x103;</h3>
+          <p class="simulator-card__desc">Prior, likelihood, posterior vizualizate.</p>
+        </a>
+
       </div>
 
       <!-- ===== Explorare si Ipoteze (Capitolele 4-5) ===== -->
@@ -283,6 +312,12 @@
           <span class="simulator-card__icon">&#x1F9EA;</span>
           <h3 class="simulator-card__title">Testarea Ipotezelor</h3>
           <p class="simulator-card__desc">Erori Tip I/II &#x219;i putere statistic&#x103;.</p>
+        </a>
+
+        <a href="simulators/bootstrapping.html" class="simulator-card simulator-card--orange">
+          <span class="simulator-card__icon">&#x1F504;</span>
+          <h3 class="simulator-card__title">Bootstrapping</h3>
+          <p class="simulator-card__desc">Re-e&#x219;antionare cu intervale de &icirc;ncredere.</p>
         </a>
 
       </div>
@@ -327,6 +362,30 @@
           <p class="simulator-card__desc">Curba sigmoid&#x103; &#x219;i odds ratio.</p>
         </a>
 
+        <a href="simulators/spearman-kendall.html" class="simulator-card simulator-card--teal">
+          <span class="simulator-card__icon">&#x1F4CA;</span>
+          <h3 class="simulator-card__title">Corela&#x21B;ii pe Ranguri</h3>
+          <p class="simulator-card__desc">Spearman &#x3C1;, Kendall &#x3C4; vs Pearson r.</p>
+        </a>
+
+        <a href="simulators/multicolinearitate.html" class="simulator-card simulator-card--red">
+          <span class="simulator-card__icon">&#x26A0;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Multicolinearitatea</h3>
+          <p class="simulator-card__desc">VIF, toleran&#x21B;&#x103; &#x219;i colinearitate.</p>
+        </a>
+
+        <a href="simulators/curba-roc.html" class="simulator-card simulator-card--violet">
+          <span class="simulator-card__icon">&#x1F4C9;</span>
+          <h3 class="simulator-card__title">Curba ROC</h3>
+          <p class="simulator-card__desc">AUC, sensibilitate, specificitate.</p>
+        </a>
+
+        <a href="simulators/medierea-moderarea.html" class="simulator-card simulator-card--emerald">
+          <span class="simulator-card__icon">&#x1F6E4;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Mediere &#x219;i Moderare</h3>
+          <p class="simulator-card__desc">Analiza c&#x103;ilor &#x219;i interac&#x21B;iunilor.</p>
+        </a>
+
       </div>
 
       <!-- ===== Compararea Mediilor (Capitolele 9-12) ===== -->
@@ -363,6 +422,12 @@
           <p class="simulator-card__desc">Efecte principale &#x219;i de interac&#x21B;iune.</p>
         </a>
 
+        <a href="simulators/corectii-multiple.html" class="simulator-card simulator-card--deeporange">
+          <span class="simulator-card__icon">&#x1F6AB;</span>
+          <h3 class="simulator-card__title">Corec&#x21B;ii Multiple</h3>
+          <p class="simulator-card__desc">Bonferroni, Holm, Benjamini-Hochberg.</p>
+        </a>
+
       </div>
 
       <!-- ===== Modele Avansate (Capitolele 13-16) ===== -->
@@ -385,6 +450,12 @@
           <span class="simulator-card__icon">&#x1F3F7;&#xFE0F;</span>
           <h3 class="simulator-card__title">Teste Non-Parametrice</h3>
           <p class="simulator-card__desc">Mann-Whitney, Wilcoxon, Kruskal-Wallis.</p>
+        </a>
+
+        <a href="simulators/sfericitatea.html" class="simulator-card simulator-card--fuchsia">
+          <span class="simulator-card__icon">&#x1F534;</span>
+          <h3 class="simulator-card__title">Sfericitatea</h3>
+          <p class="simulator-card__desc">Mauchly, Greenhouse-Geisser, Huynh-Feldt.</p>
         </a>
 
         <a href="simulators/manova-vizualizator.html" class="simulator-card simulator-card--blue">
@@ -411,10 +482,28 @@
           <p class="simulator-card__desc">Tabele de contingen&#x21B;&#x103; &#x219;i asociere.</p>
         </a>
 
+        <a href="simulators/fiabilitatea.html" class="simulator-card simulator-card--cyan">
+          <span class="simulator-card__icon">&#x1F4CB;</span>
+          <h3 class="simulator-card__title">Fiabilitatea Scalelor</h3>
+          <p class="simulator-card__desc">Cronbach &#x3B1;, analiza itemilor.</p>
+        </a>
+
+        <a href="simulators/analiza-loglineara.html" class="simulator-card simulator-card--pink">
+          <span class="simulator-card__icon">&#x1F4CA;</span>
+          <h3 class="simulator-card__title">Analiza Loglinear&#x103;</h3>
+          <p class="simulator-card__desc">Modele loglineare multi-way.</p>
+        </a>
+
         <a href="simulators/modele-multinivel.html" class="simulator-card simulator-card--green">
           <span class="simulator-card__icon">&#x1F3D7;&#xFE0F;</span>
           <h3 class="simulator-card__title">Modele Multinivel</h3>
           <p class="simulator-card__desc">ICC &#x219;i pante aleatoare.</p>
+        </a>
+
+        <a href="simulators/efecte-aleatoare.html" class="simulator-card simulator-card--teal">
+          <span class="simulator-card__icon">&#x1F3AF;</span>
+          <h3 class="simulator-card__title">Efecte Aleatoare &#x219;i Shrinkage</h3>
+          <p class="simulator-card__desc">Intercepturi/pante aleatoare vizualizate.</p>
         </a>
 
       </div>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="multiple-regression">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regresia Multipla — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="multiple-regression"] {
+      --sim-primary: #ea580c;
+      --sim-primary-light: #fff7ed;
+      --sim-primary-dark: #c2410c;
+      --sim-gradient: linear-gradient(135deg, #7c2d12, #ea580c);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .equation-box { background: #1f2937; color: #f9fafb; padding: 16px 20px; border-radius: 10px; font-family: var(--font-code); font-size: 1.1rem; text-align: center; margin-bottom: 16px; letter-spacing: 0.02em; }
+    .equation-box .eq-hat { position: relative; }
+    .vif-warning { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; }
+    .vif-ok { background: #d1fae5; color: #065f46; }
+    .vif-caution { background: #fef3c7; color: #92400e; }
+    .vif-danger { background: #fee2e2; color: #991b1b; }
+    .vif-dot { width: 16px; height: 16px; border-radius: 50%; }
+    .vif-ok .vif-dot { background: #10b981; }
+    .vif-caution .vif-dot { background: #f59e0b; }
+    .vif-danger .vif-dot { background: #ef4444; }
+    .canvas-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .canvas-col { flex: 1; min-width: 300px; }
+    .canvas-col h4 { text-align: center; margin: 0 0 6px; font-size: 0.9rem; color: #374151; }
+    .coef-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem; }
+    .coef-table th, .coef-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #e5e7eb; }
+    .coef-table th { background: #f3f4f6; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+    .coef-table td { font-family: var(--font-code); }
+    .predictor-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pred-card { background: #f9fafb; border-radius: 8px; padding: 14px; }
+    .pred-card h4 { margin: 0 0 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Regresia Multipla</h1>
+    <p class="sim-subtitle">Exploreaza regresia cu doi predictori, multicolinearitatea si factorul de inflatie a variantei (VIF)</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Regresia multipla permite prezicerea unei variabile dependente (Y) din doua sau mai multe variabile independente (X<sub>1</sub>, X<sub>2</sub>). Acest simulator vizualizeaza datele, ecuatia de regresie, coeficientii si demonstreaza efectul multicoliniaritatii (corelatie intre predictori) asupra stabilitatii modelului.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiunea esantionului (n): <span class="slider-val" id="n-val">100</span>
+        </label>
+        <input type="range" id="n-slider" min="30" max="300" step="10" value="100">
+      </div>
+      <div class="predictor-controls">
+        <div class="pred-card">
+          <h4>Predictor X<sub>1</sub></h4>
+          <div class="slider-group">
+            <label class="control-label">Efect real (b<sub>1</sub>): <span class="slider-val" id="b1-val">2.5</span></label>
+            <input type="range" id="b1-slider" min="-5" max="5" step="0.1" value="2.5">
+          </div>
+        </div>
+        <div class="pred-card">
+          <h4>Predictor X<sub>2</sub></h4>
+          <div class="slider-group">
+            <label class="control-label">Efect real (b<sub>2</sub>): <span class="slider-val" id="b2-val">1.5</span></label>
+            <input type="range" id="b2-slider" min="-5" max="5" step="0.1" value="1.5">
+          </div>
+        </div>
+      </div>
+      <div class="slider-group" style="margin-top: 16px;">
+        <label class="control-label">
+          Corelatie intre predictori (multicolinearitate): <span class="slider-val" id="mc-val">0.20</span>
+        </label>
+        <input type="range" id="mc-slider" min="0" max="0.99" step="0.01" value="0.20">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Eroare reziduala (zgomot): <span class="slider-val" id="noise-val">5.0</span>
+        </label>
+        <input type="range" id="noise-slider" min="1" max="20" step="0.5" value="5">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-primary" id="btn-low-mc">Multicolinearitate scazuta</button>
+        <button class="sim-btn sim-btn-primary" id="btn-high-mc">Multicolinearitate ridicata</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Equation -->
+    <div class="equation-box" id="equation-box">
+      Y&#770; = b<sub>0</sub> + b<sub>1</sub>X<sub>1</sub> + b<sub>2</sub>X<sub>2</sub>
+    </div>
+
+    <!-- VIF Warning -->
+    <div class="vif-warning vif-ok" id="vif-warning">
+      <div class="vif-dot"></div>
+      <span id="vif-text">VIF normal - fara probleme de multicolinearitate</span>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" style="margin-bottom: 16px;">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-r2">--</div>
+        <div class="stat-label">R&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-r2adj">--</div>
+        <div class="stat-label">R&sup2; ajustat</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-f">--</div>
+        <div class="stat-label">F</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-vif">--</div>
+        <div class="stat-label">VIF</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-tol">--</div>
+        <div class="stat-label">Toleranta</div>
+      </div>
+    </div>
+
+    <!-- Coefficients Table -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Coeficienti de regresie</h4>
+    <table class="coef-table">
+      <thead>
+        <tr>
+          <th>Predictor</th>
+          <th>b (nestandardizat)</th>
+          <th>Beta (standardizat)</th>
+          <th>Eroare standard</th>
+          <th>t</th>
+          <th>VIF</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Constanta (b<sub>0</sub>)</td>
+          <td id="coef-b0">--</td>
+          <td>--</td>
+          <td id="coef-se0">--</td>
+          <td id="coef-t0">--</td>
+          <td>--</td>
+        </tr>
+        <tr>
+          <td>X<sub>1</sub></td>
+          <td id="coef-b1">--</td>
+          <td id="coef-beta1">--</td>
+          <td id="coef-se1">--</td>
+          <td id="coef-t1">--</td>
+          <td id="coef-vif1">--</td>
+        </tr>
+        <tr>
+          <td>X<sub>2</sub></td>
+          <td id="coef-b2">--</td>
+          <td id="coef-beta2">--</td>
+          <td id="coef-se2">--</td>
+          <td id="coef-t2">--</td>
+          <td id="coef-vif2">--</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Canvas -->
+    <div class="canvas-row">
+      <div class="canvas-col">
+        <h4>Y vs X<sub>1</sub> (culoare = X<sub>2</sub>)</h4>
+        <div class="viz-panel"><canvas id="canvas-yx1" class="viz-canvas" width="460" height="360"></canvas></div>
+      </div>
+      <div class="canvas-col">
+        <h4>Y vs X<sub>2</sub> (culoare = X<sub>1</sub>)</h4>
+        <div class="viz-panel"><canvas id="canvas-yx2" class="viz-canvas" width="460" height="360"></canvas></div>
+      </div>
+    </div>
+    <div class="canvas-row">
+      <div class="canvas-col">
+        <h4>X<sub>1</sub> vs X<sub>2</sub> (multicolinearitate)</h4>
+        <div class="viz-panel"><canvas id="canvas-x1x2" class="viz-canvas" width="460" height="360"></canvas></div>
+      </div>
+      <div class="canvas-col">
+        <h4>Valorile prezise vs observate</h4>
+        <div class="viz-panel"><canvas id="canvas-pred" class="viz-canvas" width="460" height="360"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Generati date pentru a explora regresia multipla.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const logPanel = document.getElementById('log-panel');
+    const nSlider = document.getElementById('n-slider');
+    const b1Slider = document.getElementById('b1-slider');
+    const b2Slider = document.getElementById('b2-slider');
+    const mcSlider = document.getElementById('mc-slider');
+    const noiseSlider = document.getElementById('noise-slider');
+    const nVal = document.getElementById('n-val');
+    const b1Val = document.getElementById('b1-val');
+    const b2Val = document.getElementById('b2-val');
+    const mcVal = document.getElementById('mc-val');
+    const noiseVal = document.getElementById('noise-val');
+
+    const canvasYX1 = document.getElementById('canvas-yx1');
+    const canvasYX2 = document.getElementById('canvas-yx2');
+    const canvasX1X2 = document.getElementById('canvas-x1x2');
+    const canvasPred = document.getElementById('canvas-pred');
+    const ctxYX1 = canvasYX1.getContext('2d');
+    const ctxYX2 = canvasYX2.getContext('2d');
+    const ctxX1X2 = canvasX1X2.getContext('2d');
+    const ctxPred = canvasPred.getContext('2d');
+
+    let dataX1 = [], dataX2 = [], dataY = [];
+    let regResult = null;
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+    function sd(arr) {
+      const m = mean(arr);
+      return Math.sqrt(arr.reduce((s, x) => s + (x - m) ** 2, 0) / (arr.length - 1));
+    }
+    function cor(a, b) {
+      const ma = mean(a), mb = mean(b), sa = sd(a), sb = sd(b);
+      let s = 0;
+      for (let i = 0; i < a.length; i++) s += (a[i] - ma) * (b[i] - mb);
+      return s / ((a.length - 1) * sa * sb) || 0;
+    }
+
+    function generateData() {
+      const n = parseInt(nSlider.value);
+      const trueB1 = parseFloat(b1Slider.value);
+      const trueB2 = parseFloat(b2Slider.value);
+      const mc = parseFloat(mcSlider.value);
+      const noise = parseFloat(noiseSlider.value);
+
+      dataX1 = []; dataX2 = []; dataY = [];
+
+      for (let i = 0; i < n; i++) {
+        const z1 = randn();
+        const z2 = randn();
+        // Create correlated predictors using Cholesky decomposition
+        const x1 = z1 * 10 + 50;
+        const x2 = (mc * z1 + Math.sqrt(1 - mc * mc) * z2) * 10 + 50;
+        const y = 10 + trueB1 * (x1 - 50) / 10 + trueB2 * (x2 - 50) / 10 + noise * randn();
+        dataX1.push(x1);
+        dataX2.push(x2);
+        dataY.push(y);
+      }
+    }
+
+    // Multiple regression using normal equations (X'X)^-1 X'Y
+    function multipleRegression(y, x1, x2) {
+      const n = y.length;
+      // Design matrix: [1, x1, x2]
+      // X'X
+      let s1 = 0, s2 = 0, sx1 = 0, sx2 = 0, sx1sq = 0, sx2sq = 0, sx1x2 = 0;
+      let sy = 0, sx1y = 0, sx2y = 0;
+      for (let i = 0; i < n; i++) {
+        s1 += x1[i]; s2 += x2[i];
+        sx1sq += x1[i] * x1[i];
+        sx2sq += x2[i] * x2[i];
+        sx1x2 += x1[i] * x2[i];
+        sy += y[i];
+        sx1y += x1[i] * y[i];
+        sx2y += x2[i] * y[i];
+      }
+
+      // Solve using Cramer's rule for 3x3 system
+      // [n,    s1,    s2   ] [b0]   [sy  ]
+      // [s1,   sx1sq, sx1x2] [b1] = [sx1y]
+      // [s2,   sx1x2, sx2sq] [b2]   [sx2y]
+      const A = [
+        [n, s1, s2],
+        [s1, sx1sq, sx1x2],
+        [s2, sx1x2, sx2sq]
+      ];
+      const B = [sy, sx1y, sx2y];
+
+      function det3(m) {
+        return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+               m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+               m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+      }
+
+      const detA = det3(A);
+      if (Math.abs(detA) < 1e-10) return null;
+
+      function replaceCol(mat, col, vec) {
+        const m = mat.map(r => [...r]);
+        for (let i = 0; i < 3; i++) m[i][col] = vec[i];
+        return m;
+      }
+
+      const b0 = det3(replaceCol(A, 0, B)) / detA;
+      const b1 = det3(replaceCol(A, 1, B)) / detA;
+      const b2 = det3(replaceCol(A, 2, B)) / detA;
+
+      // Predicted values and residuals
+      const yPred = [];
+      let ssRes = 0, ssTot = 0;
+      const yMean = sy / n;
+      for (let i = 0; i < n; i++) {
+        const yp = b0 + b1 * x1[i] + b2 * x2[i];
+        yPred.push(yp);
+        ssRes += (y[i] - yp) ** 2;
+        ssTot += (y[i] - yMean) ** 2;
+      }
+
+      const r2 = 1 - ssRes / ssTot;
+      const k = 2; // number of predictors
+      const r2adj = 1 - ((1 - r2) * (n - 1)) / (n - k - 1);
+      const msReg = (ssTot - ssRes) / k;
+      const msRes = ssRes / (n - k - 1);
+      const F = msReg / msRes;
+
+      // VIF: 1 / (1 - r12^2)
+      const r12 = cor(x1, x2);
+      const vif = 1 / (1 - r12 * r12);
+      const tolerance = 1 - r12 * r12;
+
+      // Standard errors of coefficients
+      // Using diagonal of (X'X)^-1 * MSE
+      // Inverse of A (3x3) manually
+      function inv3(m) {
+        const d = det3(m);
+        if (Math.abs(d) < 1e-10) return null;
+        const inv = [
+          [(m[1][1]*m[2][2]-m[1][2]*m[2][1])/d, (m[0][2]*m[2][1]-m[0][1]*m[2][2])/d, (m[0][1]*m[1][2]-m[0][2]*m[1][1])/d],
+          [(m[1][2]*m[2][0]-m[1][0]*m[2][2])/d, (m[0][0]*m[2][2]-m[0][2]*m[2][0])/d, (m[0][2]*m[1][0]-m[0][0]*m[1][2])/d],
+          [(m[1][0]*m[2][1]-m[1][1]*m[2][0])/d, (m[0][1]*m[2][0]-m[0][0]*m[2][1])/d, (m[0][0]*m[1][1]-m[0][1]*m[1][0])/d]
+        ];
+        return inv;
+      }
+
+      const Ainv = inv3(A);
+      const se0 = Ainv ? Math.sqrt(Ainv[0][0] * msRes) : 0;
+      const se1 = Ainv ? Math.sqrt(Ainv[1][1] * msRes) : 0;
+      const se2 = Ainv ? Math.sqrt(Ainv[2][2] * msRes) : 0;
+
+      // Standardized betas
+      const sdY = sd(y), sdX1 = sd(x1), sdX2 = sd(x2);
+      const beta1 = b1 * sdX1 / sdY;
+      const beta2 = b2 * sdX2 / sdY;
+
+      return {
+        b0, b1, b2, r2, r2adj, F, vif, tolerance,
+        se0, se1, se2, beta1, beta2,
+        t0: se0 > 0 ? b0 / se0 : 0,
+        t1: se1 > 0 ? b1 / se1 : 0,
+        t2: se2 > 0 ? b2 / se2 : 0,
+        yPred, r12
+      };
+    }
+
+    // Color interpolation for scatter points
+    function valToColor(val, min, max) {
+      const t = (val - min) / (max - min) || 0;
+      // Blue -> Red gradient
+      const r = Math.round(30 + t * 225);
+      const g = Math.round(100 - t * 70);
+      const b = Math.round(220 - t * 190);
+      return 'rgba(' + r + ',' + g + ',' + b + ',0.7)';
+    }
+
+    function drawScatter(ctx, canvas, xData, yData, colorData, xlabel, ylabel, colorLabel, showLine) {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 20, right: 20, bottom: 45, left: 55 };
+      const pw = W - pad.left - pad.right;
+      const ph = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      if (xData.length === 0) return;
+
+      const xMin = Math.min(...xData), xMax = Math.max(...xData);
+      const yMin = Math.min(...yData), yMax = Math.max(...yData);
+      const cMin = Math.min(...colorData), cMax = Math.max(...colorData);
+
+      function tx(v) { return pad.left + ((v - xMin) / (xMax - xMin || 1)) * pw; }
+      function ty(v) { return pad.top + ph - ((v - yMin) / (yMax - yMin || 1)) * ph; }
+
+      // Grid
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (i / 4) * ph;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + pw, y); ctx.stroke();
+        const x = pad.left + (i / 4) * pw;
+        ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + ph); ctx.stroke();
+      }
+
+      // Data points
+      for (let i = 0; i < xData.length; i++) {
+        ctx.fillStyle = valToColor(colorData[i], cMin, cMax);
+        ctx.beginPath();
+        ctx.arc(tx(xData[i]), ty(yData[i]), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Regression line if requested
+      if (showLine && regResult) {
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        // Simple regression line for this predictor
+        const n = xData.length;
+        const mx = mean(xData), my = mean(yData);
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) {
+          num += (xData[i] - mx) * (yData[i] - my);
+          den += (xData[i] - mx) ** 2;
+        }
+        const slope = den > 0 ? num / den : 0;
+        const intercept = my - slope * mx;
+        ctx.beginPath();
+        ctx.moveTo(tx(xMin), ty(intercept + slope * xMin));
+        ctx.lineTo(tx(xMax), ty(intercept + slope * xMax));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + ph);
+      ctx.lineTo(pad.left + pw, pad.top + ph);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText(xlabel, pad.left + pw / 2, H - 6);
+
+      // X ticks
+      for (let i = 0; i <= 4; i++) {
+        const v = xMin + (i / 4) * (xMax - xMin);
+        ctx.fillText(v.toFixed(1), pad.left + (i / 4) * pw, pad.top + ph + 18);
+      }
+
+      ctx.save();
+      ctx.translate(14, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText(ylabel, 0, 0);
+      ctx.restore();
+
+      // Color bar legend (small)
+      const barX = pad.left + pw - 80, barY = pad.top + 6, barW = 70, barH = 8;
+      const grad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      grad.addColorStop(0, valToColor(cMin, cMin, cMax));
+      grad.addColorStop(1, valToColor(cMax, cMin, cMax));
+      ctx.fillStyle = grad;
+      ctx.fillRect(barX, barY, barW, barH);
+      ctx.strokeStyle = '#9ca3af';
+      ctx.lineWidth = 0.5;
+      ctx.strokeRect(barX, barY, barW, barH);
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '9px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText(cMin.toFixed(0), barX, barY + barH + 10);
+      ctx.textAlign = 'right';
+      ctx.fillText(cMax.toFixed(0), barX + barW, barY + barH + 10);
+      ctx.textAlign = 'center';
+      ctx.fillText(colorLabel, barX + barW / 2, barY + barH + 20);
+    }
+
+    function updateAll() {
+      nVal.textContent = nSlider.value;
+      b1Val.textContent = parseFloat(b1Slider.value).toFixed(1);
+      b2Val.textContent = parseFloat(b2Slider.value).toFixed(1);
+      mcVal.textContent = parseFloat(mcSlider.value).toFixed(2);
+      noiseVal.textContent = parseFloat(noiseSlider.value).toFixed(1);
+
+      if (dataX1.length === 0) return;
+
+      regResult = multipleRegression(dataY, dataX1, dataX2);
+      if (!regResult) return;
+
+      const r = regResult;
+
+      // Equation
+      document.getElementById('equation-box').innerHTML =
+        'Y&#770; = ' + r.b0.toFixed(3) + ' + ' + r.b1.toFixed(3) + ' &middot; X<sub>1</sub> + ' + r.b2.toFixed(3) + ' &middot; X<sub>2</sub>';
+
+      // Stats
+      document.getElementById('stat-r2').textContent = r.r2.toFixed(4);
+      document.getElementById('stat-r2adj').textContent = r.r2adj.toFixed(4);
+      document.getElementById('stat-f').textContent = r.F.toFixed(2);
+      document.getElementById('stat-vif').textContent = r.vif.toFixed(2);
+      document.getElementById('stat-tol').textContent = r.tolerance.toFixed(4);
+
+      // Coefficient table
+      document.getElementById('coef-b0').textContent = r.b0.toFixed(4);
+      document.getElementById('coef-se0').textContent = r.se0.toFixed(4);
+      document.getElementById('coef-t0').textContent = r.t0.toFixed(3);
+      document.getElementById('coef-b1').textContent = r.b1.toFixed(4);
+      document.getElementById('coef-beta1').textContent = r.beta1.toFixed(4);
+      document.getElementById('coef-se1').textContent = r.se1.toFixed(4);
+      document.getElementById('coef-t1').textContent = r.t1.toFixed(3);
+      document.getElementById('coef-vif1').textContent = r.vif.toFixed(2);
+      document.getElementById('coef-b2').textContent = r.b2.toFixed(4);
+      document.getElementById('coef-beta2').textContent = r.beta2.toFixed(4);
+      document.getElementById('coef-se2').textContent = r.se2.toFixed(4);
+      document.getElementById('coef-t2').textContent = r.t2.toFixed(3);
+      document.getElementById('coef-vif2').textContent = r.vif.toFixed(2);
+
+      // VIF warning
+      const vw = document.getElementById('vif-warning');
+      const vt = document.getElementById('vif-text');
+      if (r.vif < 5) {
+        vw.className = 'vif-warning vif-ok';
+        vt.textContent = 'VIF = ' + r.vif.toFixed(2) + ' — Fara probleme de multicolinearitate (r(X1,X2) = ' + r.r12.toFixed(2) + ')';
+      } else if (r.vif < 10) {
+        vw.className = 'vif-warning vif-caution';
+        vt.textContent = 'VIF = ' + r.vif.toFixed(2) + ' — Multicolinearitate moderata! Coeficientii pot fi instabili (r(X1,X2) = ' + r.r12.toFixed(2) + ')';
+      } else {
+        vw.className = 'vif-warning vif-danger';
+        vt.textContent = 'VIF = ' + r.vif.toFixed(2) + ' — Multicolinearitate severa! Coeficientii sunt nesiguri (r(X1,X2) = ' + r.r12.toFixed(2) + ')';
+      }
+
+      // Draw plots
+      drawScatter(ctxYX1, canvasYX1, dataX1, dataY, dataX2, 'X\u2081', 'Y', 'X\u2082', true);
+      drawScatter(ctxYX2, canvasYX2, dataX2, dataY, dataX1, 'X\u2082', 'Y', 'X\u2081', true);
+      drawScatter(ctxX1X2, canvasX1X2, dataX1, dataX2, dataY, 'X\u2081', 'X\u2082', 'Y', false);
+
+      // Predicted vs observed
+      drawScatter(ctxPred, canvasPred, r.yPred, dataY, dataX1, 'Y prezis', 'Y observat', 'X\u2081', false);
+      // Add perfect prediction line
+      const allVals = [...r.yPred, ...dataY];
+      const vMin = Math.min(...allVals), vMax = Math.max(...allVals);
+      const padP = { top: 20, right: 20, bottom: 45, left: 55 };
+      const pwP = canvasPred.width - padP.left - padP.right;
+      const phP = canvasPred.height - padP.top - padP.bottom;
+      const predMin = Math.min(...r.yPred), predMax = Math.max(...r.yPred);
+      const obsMin = Math.min(...dataY), obsMax = Math.max(...dataY);
+      function txP(v) { return padP.left + ((v - predMin) / (predMax - predMin || 1)) * pwP; }
+      function tyP(v) { return padP.top + phP - ((v - obsMin) / (obsMax - obsMin || 1)) * phP; }
+      ctxPred.strokeStyle = '#10b981';
+      ctxPred.lineWidth = 1.5;
+      ctxPred.setLineDash([5, 5]);
+      const lineMin = Math.max(predMin, obsMin);
+      const lineMax = Math.min(predMax, obsMax);
+      ctxPred.beginPath();
+      ctxPred.moveTo(txP(lineMin), tyP(lineMin));
+      ctxPred.lineTo(txP(lineMax), tyP(lineMax));
+      ctxPred.stroke();
+      ctxPred.setLineDash([]);
+    }
+
+    // Listeners
+    [nSlider, b1Slider, b2Slider, mcSlider, noiseSlider].forEach(function(sl) {
+      sl.addEventListener('input', function() {
+        nVal.textContent = nSlider.value;
+        b1Val.textContent = parseFloat(b1Slider.value).toFixed(1);
+        b2Val.textContent = parseFloat(b2Slider.value).toFixed(1);
+        mcVal.textContent = parseFloat(mcSlider.value).toFixed(2);
+        noiseVal.textContent = parseFloat(noiseSlider.value).toFixed(1);
+      });
+    });
+
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      generateData();
+      updateAll();
+      addLog('Date generate: n=' + nSlider.value + ', b1=' + b1Slider.value + ', b2=' + b2Slider.value +
+             ', multicolinearitate=' + mcSlider.value + ', zgomot=' + noiseSlider.value);
+    });
+
+    document.getElementById('btn-low-mc').addEventListener('click', function() {
+      mcSlider.value = 0.10;
+      mcVal.textContent = '0.10';
+      generateData();
+      updateAll();
+      addLog('Multicolinearitate scazuta setata (r = 0.10). VIF aproape de 1.');
+    });
+
+    document.getElementById('btn-high-mc').addEventListener('click', function() {
+      mcSlider.value = 0.95;
+      mcVal.textContent = '0.95';
+      generateData();
+      updateAll();
+      addLog('Multicolinearitate ridicata setata (r = 0.95). Observati VIF-ul si erorile standard crescute.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      nSlider.value = 100; b1Slider.value = 2.5; b2Slider.value = 1.5;
+      mcSlider.value = 0.20; noiseSlider.value = 5;
+      nVal.textContent = '100'; b1Val.textContent = '2.5'; b2Val.textContent = '1.5';
+      mcVal.textContent = '0.20'; noiseVal.textContent = '5.0';
+      generateData();
+      updateAll();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    // Init
+    generateData();
+    updateAll();
+  })();
+  </script>
+</body>
+</html>

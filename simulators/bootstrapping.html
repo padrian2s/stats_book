@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="bootstrap-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrapping — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="bootstrap-sim"] {
+      --sim-primary: #f97316;
+      --sim-primary-light: #fff7ed;
+      --sim-primary-dark: #ea580c;
+      --sim-gradient: linear-gradient(135deg, #7c2d12, #f97316);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .data-input-group { margin-bottom: 14px; }
+    .data-input-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+    .data-textarea { width: 100%; min-height: 60px; padding: 10px; border: 2px solid #d1d5db; border-radius: 8px; font-family: var(--font-code); font-size: 0.85rem; resize: vertical; transition: border-color 0.2s; box-sizing: border-box; }
+    .data-textarea:focus { outline: none; border-color: var(--sim-primary); }
+    .stat-selector { display: flex; gap: 8px; margin-top: 6px; }
+    .stat-btn { padding: 6px 14px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+    .stat-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .progress-bar-container { width: 100%; height: 6px; background: #e5e7eb; border-radius: 3px; margin-top: 8px; overflow: hidden; display: none; }
+    .progress-bar-fill { height: 100%; background: var(--sim-primary); border-radius: 3px; transition: width 0.1s; width: 0%; }
+    .canvas-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 12px 0 4px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Bootstrapping</h1>
+    <p class="sim-subtitle">Vizualizati reeșantionarea bootstrap si construiti intervale de incredere fara presupuneri distributionale</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Bootstrapping-ul este o metoda de reeșantionare (cu inlocuire) care permite estimarea distributiei de esantionare a unei statistici fara a presupune o distributie teoretica. Din datele originale se extrag mii de esantioane bootstrap, se calculeaza statistica de interes pentru fiecare, si se construieste un interval de incredere folosind percentilele distributiei bootstrap.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="data-input-group">
+        <label class="control-label">Date originale (valori separate prin virgula):</label>
+        <textarea class="data-textarea" id="data-input">12, 15, 18, 22, 14, 9, 25, 31, 17, 20, 11, 28, 16, 23, 19</textarea>
+      </div>
+      <div class="sim-btn-group" style="margin-bottom: 14px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate-data">Genereaza date</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-clear-data">Sterge datele</button>
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Numar de esantioane bootstrap: <span class="slider-val" id="nboot-val">1000</span>
+        </label>
+        <input type="range" id="nboot-slider" min="100" max="5000" step="100" value="1000">
+      </div>
+      <div class="control-group">
+        <label class="control-label">Statistica bootstrap:</label>
+        <div class="stat-selector">
+          <button class="stat-btn active" data-stat="mean">Media</button>
+          <button class="stat-btn" data-stat="median">Mediana</button>
+          <button class="stat-btn" data-stat="sd">Abaterea standard</button>
+        </div>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 14px;">
+        <button class="sim-btn sim-btn-primary" id="btn-start">Porneste bootstrap</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+      <div class="progress-bar-container" id="progress-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-original" style="color: #dc2626;">--</div>
+        <div class="stat-label">Statistica originala</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-boot-mean" style="color: #2563eb;">--</div>
+        <div class="stat-label">Media bootstrap</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-ci-low" style="color: #7c3aed;">--</div>
+        <div class="stat-label">IC 95% inferior</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-ci-high" style="color: #7c3aed;">--</div>
+        <div class="stat-label">IC 95% superior</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-se">--</div>
+        <div class="stat-label">Eroarea standard bootstrap</div>
+      </div>
+    </div>
+
+    <!-- Viz Panels -->
+    <div class="viz-panel" style="margin-bottom: 8px;">
+      <div class="canvas-label">Datele originale (dot plot)</div>
+      <canvas id="canvas-data" class="viz-canvas" width="960" height="180"></canvas>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="canvas-label">Distributia bootstrap</div>
+      <canvas id="canvas-boot" class="viz-canvas" width="960" height="380"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #f97316;"></div> Distributia bootstrap</div>
+        <div class="legend-item"><div class="legend-color" style="background: #dc2626;"></div> Statistica originala</div>
+        <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> Media bootstrap</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(124,58,237,0.25);"></div> Interval de incredere 95%</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Introduceti date si apasati "Porneste bootstrap".</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvasData = document.getElementById('canvas-data');
+    var ctxData = canvasData.getContext('2d');
+    var canvasBoot = document.getElementById('canvas-boot');
+    var ctxBoot = canvasBoot.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+    var dataInput = document.getElementById('data-input');
+    var nbootSlider = document.getElementById('nboot-slider');
+    var nbootVal = document.getElementById('nboot-val');
+    var progressContainer = document.getElementById('progress-container');
+    var progressFill = document.getElementById('progress-fill');
+
+    var currentStat = 'mean';
+    var bootstrapResults = [];
+    var animationRunning = false;
+    var animationId = null;
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function parseData() {
+      var text = dataInput.value.trim();
+      if (!text) return [];
+      return text.split(/[,\s]+/).map(function(s) { return parseFloat(s.trim()); }).filter(function(v) { return !isNaN(v); });
+    }
+
+    function computeStat(arr, type) {
+      if (arr.length === 0) return NaN;
+      var sorted = arr.slice().sort(function(a, b) { return a - b; });
+      if (type === 'mean') {
+        var sum = 0;
+        for (var i = 0; i < arr.length; i++) sum += arr[i];
+        return sum / arr.length;
+      } else if (type === 'median') {
+        var mid = Math.floor(sorted.length / 2);
+        if (sorted.length % 2 === 0) return (sorted[mid - 1] + sorted[mid]) / 2;
+        return sorted[mid];
+      } else if (type === 'sd') {
+        var sum = 0;
+        for (var i = 0; i < arr.length; i++) sum += arr[i];
+        var mean = sum / arr.length;
+        var ss = 0;
+        for (var i = 0; i < arr.length; i++) ss += (arr[i] - mean) * (arr[i] - mean);
+        return Math.sqrt(ss / (arr.length - 1));
+      }
+      return NaN;
+    }
+
+    function getStatLabel() {
+      if (currentStat === 'mean') return 'Media';
+      if (currentStat === 'median') return 'Mediana';
+      return 'Abaterea standard';
+    }
+
+    function bootstrapSample(data) {
+      var sample = [];
+      for (var i = 0; i < data.length; i++) {
+        sample.push(data[Math.floor(Math.random() * data.length)]);
+      }
+      return sample;
+    }
+
+    function drawDataCanvas(data) {
+      var W = canvasData.width, H = canvasData.height;
+      var pad = { top: 25, right: 40, bottom: 30, left: 50 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctxData.clearRect(0, 0, W, H);
+
+      if (data.length === 0) {
+        ctxData.fillStyle = '#9ca3af';
+        ctxData.font = '14px system-ui';
+        ctxData.textAlign = 'center';
+        ctxData.fillText('Introduceti date in caseta de mai sus.', W / 2, H / 2);
+        return;
+      }
+
+      var minVal = Math.min.apply(null, data);
+      var maxVal = Math.max.apply(null, data);
+      var range = maxVal - minVal;
+      if (range === 0) range = 1;
+      var margin = range * 0.1;
+      var xMin = minVal - margin;
+      var xMax = maxVal + margin;
+
+      function toX(v) { return pad.left + (v - xMin) / (xMax - xMin) * plotW; }
+
+      // Axis
+      ctxData.strokeStyle = '#374151';
+      ctxData.lineWidth = 1;
+      ctxData.beginPath();
+      ctxData.moveTo(pad.left, pad.top + plotH);
+      ctxData.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxData.stroke();
+
+      // Tick marks
+      ctxData.fillStyle = '#374151';
+      ctxData.font = '11px system-ui';
+      ctxData.textAlign = 'center';
+      var tickCount = 8;
+      var tickStep = (xMax - xMin) / tickCount;
+      // Round to nice number
+      var mag = Math.pow(10, Math.floor(Math.log10(tickStep)));
+      tickStep = Math.ceil(tickStep / mag) * mag;
+      var firstTick = Math.ceil(xMin / tickStep) * tickStep;
+      for (var t = firstTick; t <= xMax; t += tickStep) {
+        var tx = toX(t);
+        if (tx >= pad.left && tx <= pad.left + plotW) {
+          ctxData.beginPath();
+          ctxData.moveTo(tx, pad.top + plotH);
+          ctxData.lineTo(tx, pad.top + plotH + 4);
+          ctxData.stroke();
+          ctxData.fillText(t % 1 === 0 ? t.toString() : t.toFixed(1), tx, pad.top + plotH + 16);
+        }
+      }
+
+      // Stack dots by value (jitter vertically for overlapping)
+      var dotRadius = Math.min(8, plotH / 4);
+      // Group by approximate x position for stacking
+      var stacks = {};
+      var binWidth = (xMax - xMin) / (plotW / (dotRadius * 2.5));
+      for (var i = 0; i < data.length; i++) {
+        var bin = Math.round(data[i] / binWidth);
+        if (!stacks[bin]) stacks[bin] = [];
+        stacks[bin].push(data[i]);
+      }
+
+      for (var bin in stacks) {
+        var vals = stacks[bin];
+        for (var j = 0; j < vals.length; j++) {
+          var cx = toX(vals[j]);
+          var cy = pad.top + plotH - dotRadius - 2 - j * (dotRadius * 2.2);
+          ctxData.fillStyle = '#f97316';
+          ctxData.strokeStyle = '#ea580c';
+          ctxData.lineWidth = 1.5;
+          ctxData.beginPath();
+          ctxData.arc(cx, cy, dotRadius, 0, 2 * Math.PI);
+          ctxData.fill();
+          ctxData.stroke();
+        }
+      }
+
+      // Mean line
+      var mean = computeStat(data, 'mean');
+      ctxData.strokeStyle = '#dc2626';
+      ctxData.lineWidth = 2;
+      ctxData.setLineDash([4, 4]);
+      ctxData.beginPath();
+      ctxData.moveTo(toX(mean), pad.top);
+      ctxData.lineTo(toX(mean), pad.top + plotH);
+      ctxData.stroke();
+      ctxData.setLineDash([]);
+      ctxData.fillStyle = '#dc2626';
+      ctxData.font = 'bold 11px system-ui';
+      ctxData.textAlign = 'left';
+      ctxData.fillText('\u0305x = ' + mean.toFixed(2), toX(mean) + 4, pad.top + 12);
+    }
+
+    function drawBootCanvas(results, data) {
+      var W = canvasBoot.width, H = canvasBoot.height;
+      var pad = { top: 30, right: 40, bottom: 50, left: 60 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctxBoot.clearRect(0, 0, W, H);
+
+      if (results.length === 0) {
+        ctxBoot.fillStyle = '#9ca3af';
+        ctxBoot.font = '14px system-ui';
+        ctxBoot.textAlign = 'center';
+        ctxBoot.fillText('Apasati "Porneste bootstrap" pentru a genera distributia.', W / 2, H / 2);
+        return;
+      }
+
+      // Histogram bins
+      var sorted = results.slice().sort(function(a, b) { return a - b; });
+      var minR = sorted[0];
+      var maxR = sorted[sorted.length - 1];
+      var range = maxR - minR;
+      if (range === 0) range = 1;
+      var nBins = Math.min(50, Math.max(20, Math.round(Math.sqrt(results.length))));
+      var binWidth = range / nBins;
+      var margin = range * 0.08;
+      var xMin = minR - margin;
+      var xMax = maxR + margin;
+
+      var bins = new Array(nBins).fill(0);
+      for (var i = 0; i < results.length; i++) {
+        var idx = Math.floor((results[i] - minR) / binWidth);
+        if (idx >= nBins) idx = nBins - 1;
+        if (idx < 0) idx = 0;
+        bins[idx]++;
+      }
+
+      var maxCount = 0;
+      for (var i = 0; i < bins.length; i++) {
+        if (bins[i] > maxCount) maxCount = bins[i];
+      }
+      var yMax = maxCount * 1.15;
+
+      function toX(v) { return pad.left + (v - xMin) / (xMax - xMin) * plotW; }
+      function toY(v) { return pad.top + plotH - (v / yMax) * plotH; }
+
+      // CI bounds (percentile method)
+      var ciLow = sorted[Math.floor(results.length * 0.025)];
+      var ciHigh = sorted[Math.floor(results.length * 0.975)];
+
+      // Shade CI region
+      var ciLeftX = toX(ciLow);
+      var ciRightX = toX(ciHigh);
+      ctxBoot.fillStyle = 'rgba(124, 58, 237, 0.15)';
+      ctxBoot.fillRect(ciLeftX, pad.top, ciRightX - ciLeftX, plotH);
+
+      // Draw histogram bars
+      for (var i = 0; i < nBins; i++) {
+        var binLeft = minR + i * binWidth;
+        var binRight = binLeft + binWidth;
+        var x1 = toX(binLeft);
+        var x2 = toX(binRight);
+        var barH = (bins[i] / yMax) * plotH;
+        var barY = pad.top + plotH - barH;
+
+        // Color based on whether it's inside CI
+        var binCenter = (binLeft + binRight) / 2;
+        if (binCenter >= ciLow && binCenter <= ciHigh) {
+          ctxBoot.fillStyle = 'rgba(249, 115, 22, 0.7)';
+        } else {
+          ctxBoot.fillStyle = 'rgba(249, 115, 22, 0.35)';
+        }
+        ctxBoot.fillRect(x1 + 1, barY, x2 - x1 - 2, barH);
+
+        // Bar border
+        ctxBoot.strokeStyle = '#ea580c';
+        ctxBoot.lineWidth = 0.5;
+        ctxBoot.strokeRect(x1 + 1, barY, x2 - x1 - 2, barH);
+      }
+
+      // Original statistic line (red)
+      var origStat = computeStat(data, currentStat);
+      ctxBoot.strokeStyle = '#dc2626';
+      ctxBoot.lineWidth = 2.5;
+      ctxBoot.setLineDash([]);
+      ctxBoot.beginPath();
+      ctxBoot.moveTo(toX(origStat), pad.top);
+      ctxBoot.lineTo(toX(origStat), pad.top + plotH);
+      ctxBoot.stroke();
+
+      // Bootstrap mean line (blue)
+      var bootMean = computeStat(results, 'mean');
+      ctxBoot.strokeStyle = '#2563eb';
+      ctxBoot.lineWidth = 2;
+      ctxBoot.beginPath();
+      ctxBoot.moveTo(toX(bootMean), pad.top);
+      ctxBoot.lineTo(toX(bootMean), pad.top + plotH);
+      ctxBoot.stroke();
+
+      // CI bound lines (dashed purple)
+      ctxBoot.strokeStyle = '#7c3aed';
+      ctxBoot.lineWidth = 2;
+      ctxBoot.setLineDash([6, 4]);
+      ctxBoot.beginPath();
+      ctxBoot.moveTo(toX(ciLow), pad.top);
+      ctxBoot.lineTo(toX(ciLow), pad.top + plotH);
+      ctxBoot.stroke();
+      ctxBoot.beginPath();
+      ctxBoot.moveTo(toX(ciHigh), pad.top);
+      ctxBoot.lineTo(toX(ciHigh), pad.top + plotH);
+      ctxBoot.stroke();
+      ctxBoot.setLineDash([]);
+
+      // Labels on lines
+      ctxBoot.font = 'bold 11px system-ui';
+      ctxBoot.textAlign = 'center';
+
+      // Original stat label
+      ctxBoot.fillStyle = '#dc2626';
+      ctxBoot.fillText('Original: ' + origStat.toFixed(2), toX(origStat), pad.top + 14);
+
+      // Bootstrap mean label
+      ctxBoot.fillStyle = '#2563eb';
+      var bootMeanLabelX = toX(bootMean);
+      // Offset if too close to original
+      if (Math.abs(bootMeanLabelX - toX(origStat)) < 80) {
+        ctxBoot.textAlign = 'left';
+        ctxBoot.fillText('Bootstrap: ' + bootMean.toFixed(2), bootMeanLabelX + 4, pad.top + 28);
+      } else {
+        ctxBoot.fillText('Bootstrap: ' + bootMean.toFixed(2), bootMeanLabelX, pad.top + 28);
+      }
+
+      // CI labels
+      ctxBoot.fillStyle = '#7c3aed';
+      ctxBoot.font = '11px system-ui';
+      ctxBoot.textAlign = 'right';
+      ctxBoot.fillText('IC 2.5%: ' + ciLow.toFixed(2), toX(ciLow) - 4, pad.top + plotH - 8);
+      ctxBoot.textAlign = 'left';
+      ctxBoot.fillText('IC 97.5%: ' + ciHigh.toFixed(2), toX(ciHigh) + 4, pad.top + plotH - 8);
+
+      // Axes
+      ctxBoot.strokeStyle = '#374151';
+      ctxBoot.lineWidth = 1;
+      ctxBoot.beginPath();
+      ctxBoot.moveTo(pad.left, pad.top + plotH);
+      ctxBoot.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxBoot.moveTo(pad.left, pad.top);
+      ctxBoot.lineTo(pad.left, pad.top + plotH);
+      ctxBoot.stroke();
+
+      // X-axis ticks
+      ctxBoot.fillStyle = '#374151';
+      ctxBoot.font = '11px system-ui';
+      ctxBoot.textAlign = 'center';
+      var xTickCount = 8;
+      var xTickStep = range / xTickCount;
+      var xMag = Math.pow(10, Math.floor(Math.log10(xTickStep)));
+      xTickStep = Math.ceil(xTickStep / xMag) * xMag;
+      if (xTickStep === 0) xTickStep = 1;
+      var xFirst = Math.ceil(xMin / xTickStep) * xTickStep;
+      for (var t = xFirst; t <= xMax; t += xTickStep) {
+        var tx = toX(t);
+        if (tx >= pad.left && tx <= pad.left + plotW) {
+          ctxBoot.beginPath();
+          ctxBoot.moveTo(tx, pad.top + plotH);
+          ctxBoot.lineTo(tx, pad.top + plotH + 4);
+          ctxBoot.stroke();
+          ctxBoot.fillText(t.toFixed(1), tx, pad.top + plotH + 18);
+        }
+      }
+      ctxBoot.fillText(getStatLabel() + ' bootstrap', pad.left + plotW / 2, pad.top + plotH + 38);
+
+      // Y-axis ticks
+      ctxBoot.textAlign = 'right';
+      var yTickStep = Math.ceil(yMax / 5);
+      if (yTickStep === 0) yTickStep = 1;
+      for (var y = 0; y <= yMax; y += yTickStep) {
+        var ty = toY(y);
+        ctxBoot.beginPath();
+        ctxBoot.moveTo(pad.left - 4, ty);
+        ctxBoot.lineTo(pad.left, ty);
+        ctxBoot.stroke();
+        ctxBoot.fillText(Math.round(y).toString(), pad.left - 8, ty + 4);
+      }
+      ctxBoot.save();
+      ctxBoot.translate(14, pad.top + plotH / 2);
+      ctxBoot.rotate(-Math.PI / 2);
+      ctxBoot.textAlign = 'center';
+      ctxBoot.fillText('Frecventa', 0, 0);
+      ctxBoot.restore();
+
+      // Info in top-right
+      ctxBoot.fillStyle = '#374151';
+      ctxBoot.font = 'bold 12px system-ui';
+      ctxBoot.textAlign = 'right';
+      ctxBoot.fillText('n esantioane = ' + results.length, pad.left + plotW - 8, pad.top + 14);
+
+      // Update stats bar
+      var bootSE = computeStat(results, 'sd');
+      document.getElementById('stat-original').textContent = origStat.toFixed(4);
+      document.getElementById('stat-boot-mean').textContent = bootMean.toFixed(4);
+      document.getElementById('stat-ci-low').textContent = ciLow.toFixed(4);
+      document.getElementById('stat-ci-high').textContent = ciHigh.toFixed(4);
+      document.getElementById('stat-se').textContent = bootSE.toFixed(4);
+    }
+
+    function runBootstrap() {
+      if (animationRunning) return;
+
+      var data = parseData();
+      if (data.length < 3) {
+        addLog('Eroare: aveti nevoie de cel putin 3 valori pentru bootstrap.');
+        return;
+      }
+
+      var nBoot = parseInt(nbootSlider.value);
+      bootstrapResults = [];
+      animationRunning = true;
+      progressContainer.style.display = 'block';
+      progressFill.style.width = '0%';
+
+      document.getElementById('btn-start').disabled = true;
+
+      addLog('Bootstrap pornit: ' + nBoot + ' esantioane, statistica = ' + getStatLabel() + ', n date = ' + data.length);
+
+      var ANIMATE_FIRST = 50; // Animate first 50 one by one
+      var BATCH_SIZE = 50;    // Then process in batches
+      var currentIndex = 0;
+
+      function animateStep() {
+        if (currentIndex >= nBoot) {
+          // Done
+          animationRunning = false;
+          progressFill.style.width = '100%';
+          document.getElementById('btn-start').disabled = false;
+          drawBootCanvas(bootstrapResults, data);
+
+          var sorted = bootstrapResults.slice().sort(function(a, b) { return a - b; });
+          var ciLow = sorted[Math.floor(bootstrapResults.length * 0.025)];
+          var ciHigh = sorted[Math.floor(bootstrapResults.length * 0.975)];
+          addLog('Bootstrap finalizat. IC 95%: [' + ciLow.toFixed(3) + ', ' + ciHigh.toFixed(3) + ']');
+          return;
+        }
+
+        if (currentIndex < ANIMATE_FIRST) {
+          // Animate one by one
+          var sample = bootstrapSample(data);
+          var stat = computeStat(sample, currentStat);
+          bootstrapResults.push(stat);
+          currentIndex++;
+          progressFill.style.width = ((currentIndex / nBoot) * 100).toFixed(1) + '%';
+          drawBootCanvas(bootstrapResults, data);
+          animationId = requestAnimationFrame(animateStep);
+        } else {
+          // Batch processing
+          var batchEnd = Math.min(currentIndex + BATCH_SIZE, nBoot);
+          for (var i = currentIndex; i < batchEnd; i++) {
+            var sample = bootstrapSample(data);
+            var stat = computeStat(sample, currentStat);
+            bootstrapResults.push(stat);
+          }
+          currentIndex = batchEnd;
+          progressFill.style.width = ((currentIndex / nBoot) * 100).toFixed(1) + '%';
+          drawBootCanvas(bootstrapResults, data);
+          animationId = requestAnimationFrame(animateStep);
+        }
+      }
+
+      animateStep();
+    }
+
+    // ---- Event listeners ----
+
+    nbootSlider.addEventListener('input', function() {
+      nbootVal.textContent = this.value;
+    });
+
+    // Stat selector buttons
+    document.querySelectorAll('.stat-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.stat-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        currentStat = this.dataset.stat;
+        addLog('Statistica selectata: ' + getStatLabel());
+        // Re-draw data canvas
+        drawDataCanvas(parseData());
+        // If we have results, redraw (but note: results are from previous stat)
+        if (bootstrapResults.length > 0) {
+          addLog('Atentie: distributia bootstrap afisata este pentru statistica anterioara. Rulati din nou bootstrap-ul.');
+        }
+      });
+    });
+
+    // Generate random data
+    document.getElementById('btn-generate-data').addEventListener('click', function() {
+      var n = 15 + Math.floor(Math.random() * 16); // 15-30 values
+      var vals = [];
+      // Random mean and sd
+      var mean = 10 + Math.random() * 40;
+      var sd = 3 + Math.random() * 10;
+      for (var i = 0; i < n; i++) {
+        // Use Box-Muller for normal-ish data
+        var u1 = Math.random(), u2 = Math.random();
+        var z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+        var val = mean + sd * z;
+        vals.push(Math.round(val * 10) / 10);
+      }
+      dataInput.value = vals.join(', ');
+      bootstrapResults = [];
+      drawDataCanvas(vals);
+      drawBootCanvas([], vals);
+      // Reset stats
+      document.getElementById('stat-original').textContent = '--';
+      document.getElementById('stat-boot-mean').textContent = '--';
+      document.getElementById('stat-ci-low').textContent = '--';
+      document.getElementById('stat-ci-high').textContent = '--';
+      document.getElementById('stat-se').textContent = '--';
+      addLog('Date aleatoare generate: ' + n + ' valori (media \u2248 ' + mean.toFixed(1) + ', sd \u2248 ' + sd.toFixed(1) + ')');
+    });
+
+    // Clear data
+    document.getElementById('btn-clear-data').addEventListener('click', function() {
+      dataInput.value = '';
+      bootstrapResults = [];
+      drawDataCanvas([]);
+      drawBootCanvas([], []);
+      document.getElementById('stat-original').textContent = '--';
+      document.getElementById('stat-boot-mean').textContent = '--';
+      document.getElementById('stat-ci-low').textContent = '--';
+      document.getElementById('stat-ci-high').textContent = '--';
+      document.getElementById('stat-se').textContent = '--';
+      addLog('Datele au fost sterse.');
+    });
+
+    // Start bootstrap
+    document.getElementById('btn-start').addEventListener('click', runBootstrap);
+
+    // Reset
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      if (animationRunning) {
+        animationRunning = false;
+        if (animationId) cancelAnimationFrame(animationId);
+      }
+      dataInput.value = '12, 15, 18, 22, 14, 9, 25, 31, 17, 20, 11, 28, 16, 23, 19';
+      nbootSlider.value = 1000;
+      nbootVal.textContent = '1000';
+      currentStat = 'mean';
+      document.querySelectorAll('.stat-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelector('.stat-btn[data-stat="mean"]').classList.add('active');
+      bootstrapResults = [];
+      progressContainer.style.display = 'none';
+      progressFill.style.width = '0%';
+      document.getElementById('btn-start').disabled = false;
+      document.getElementById('stat-original').textContent = '--';
+      document.getElementById('stat-boot-mean').textContent = '--';
+      document.getElementById('stat-ci-low').textContent = '--';
+      document.getElementById('stat-ci-high').textContent = '--';
+      document.getElementById('stat-se').textContent = '--';
+      var data = parseData();
+      drawDataCanvas(data);
+      drawBootCanvas([], data);
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    // Data input change -> redraw dots
+    dataInput.addEventListener('input', function() {
+      var data = parseData();
+      drawDataCanvas(data);
+    });
+
+    // Initial draw
+    var initialData = parseData();
+    drawDataCanvas(initialData);
+    drawBootCanvas([], initialData);
+  })();
+  </script>
+</body>
+</html>

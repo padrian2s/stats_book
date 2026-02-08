@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="contrasts-posthoc">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrasturi si Teste Post-Hoc — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="contrasts-posthoc"] {
+      --sim-primary: #d97706;
+      --sim-primary-light: #fef3c7;
+      --sim-primary-dark: #b45309;
+      --sim-gradient: linear-gradient(135deg, #78350f, #d97706);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: monospace; }
+    .panel-tabs { display: flex; gap: 0; margin-bottom: 0; }
+    .panel-tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+      background: #f3f4f6; color: #6b7280; border: none; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .panel-tab.active { background: #fff; color: var(--sim-primary-dark); border-bottom-color: var(--sim-primary); }
+    .panel-tab:first-child { border-radius: 8px 0 0 0; }
+    .panel-tab:last-child { border-radius: 0 8px 0 0; }
+    .panel-content { display: none; background: #fff; padding: 20px; border-radius: 0 0 8px 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .panel-content.active { display: block; }
+    .contrast-table, .posthoc-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 12px; }
+    .contrast-table th, .contrast-table td, .posthoc-table th, .posthoc-table td {
+      padding: 8px 12px; border: 1px solid #e5e7eb; text-align: center; }
+    .contrast-table th, .posthoc-table th { background: var(--sim-primary); color: #fff; font-weight: 600; }
+    .sig-yes { background: #d1fae5; color: #065f46; font-weight: 700; }
+    .sig-no { background: #f3f4f6; color: #6b7280; }
+    .contrast-select, .posthoc-select { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .group-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Contrasturi Planificate si Teste Post-Hoc</h1>
+    <p class="sim-subtitle">Explorati comparatiile intre grupuri: contrasturi ortogonale si teste de comparatii multiple</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Dupa o ANOVA semnificativa, trebuie sa identificam care grupuri difera. Contrasturile planificate testeaza ipoteze specifice, iar testele post-hoc exploreaza toate comparatiile posibile controlind rata erorilor de tip I.</p>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">Numar de grupuri (k): <span class="slider-val" id="k-val">4</span></label>
+        <input type="range" id="k-slider" min="3" max="5" step="1" value="4">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Dimensiune esantion per grup (n): <span class="slider-val" id="n-val">20</span></label>
+        <input type="range" id="n-slider" min="5" max="50" step="1" value="20">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Deviatie standard comuna (&sigma;): <span class="slider-val" id="sd-val">5.0</span></label>
+        <input type="range" id="sd-slider" min="1" max="15" step="0.5" value="5">
+      </div>
+      <div id="group-means-container" class="group-controls"></div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteza</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-value" id="stat-f">-</div><div class="stat-label">F</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-p">-</div><div class="stat-label">p (ANOVA)</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-eta">-</div><div class="stat-label">&eta;&sup2;</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-sig">0</div><div class="stat-label">Comparatii semnificative</div></div>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div style="text-align: center; font-weight: 600; margin-bottom: 8px; color: #374151;">Medii si intervale de incredere (95%)</div>
+      <canvas id="canvas-means" class="viz-canvas" width="960" height="400"></canvas>
+    </div>
+
+    <!-- Panels -->
+    <div style="margin-bottom: 24px;">
+      <div class="panel-tabs">
+        <button class="panel-tab active" id="tab-contrast">Contrasturi planificate</button>
+        <button class="panel-tab" id="tab-posthoc">Teste Post-Hoc</button>
+      </div>
+
+      <div class="panel-content active" id="content-contrast">
+        <div class="contrast-select">
+          <button class="sim-btn sim-btn-primary" data-type="helmert">Helmert</button>
+          <button class="sim-btn sim-btn-primary" data-type="simple">Simple</button>
+          <button class="sim-btn sim-btn-primary" data-type="repeated">Repeated</button>
+          <button class="sim-btn sim-btn-primary" data-type="polynomial">Polynomial</button>
+        </div>
+        <div id="contrast-info" style="font-size: 0.85rem; color: #4b5563; margin-bottom: 8px;"></div>
+        <canvas id="canvas-contrast" width="960" height="200" style="width: 100%; border: 1px dashed #d1d5db; border-radius: 6px;"></canvas>
+        <div id="contrast-table-container"></div>
+      </div>
+
+      <div class="panel-content" id="content-posthoc">
+        <div class="contrast-select">
+          <button class="sim-btn sim-btn-primary" data-method="bonferroni">Bonferroni</button>
+          <button class="sim-btn sim-btn-primary" data-method="tukey">Tukey HSD</button>
+          <button class="sim-btn sim-btn-primary" data-method="games-howell">Games-Howell</button>
+        </div>
+        <div id="posthoc-info" style="font-size: 0.85rem; color: #4b5563; margin-bottom: 8px;"></div>
+        <div id="posthoc-table-container"></div>
+      </div>
+    </div>
+
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati mediile grupurilor si generati date.</div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const logPanel = document.getElementById('log-panel');
+    const pad = { top: 30, right: 40, bottom: 60, left: 70 };
+    let k = 4, n = 20, sd = 5;
+    let groupMeans = [40, 45, 50, 55];
+    let groupData = [];
+    let currentContrast = 'helmert';
+    let currentPosthoc = 'bonferroni';
+    const groupNames = ['Grup A', 'Grup B', 'Grup C', 'Grup D', 'Grup E'];
+    const groupColors = ['#2563eb', '#dc2626', '#10b981', '#f59e0b', '#8b5cf6'];
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const e = document.createElement('div');
+      e.className = 'log-entry';
+      e.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(e);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randNorm() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function lnGamma(z) {
+      const c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+        -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+      let x = z, y = z, tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      let ser = 1.000000000190015;
+      for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+
+    function fCDF(f, d1, d2) {
+      if (f <= 0) return 0;
+      const x = d1 * f / (d1 * f + d2);
+      return regBetaI(x, d1 / 2, d2 / 2);
+    }
+
+    function tCDF(t, df) {
+      const x = df / (df + t * t);
+      if (t < 0) return 0.5 * regBetaI(x, df / 2, 0.5);
+      return 1 - 0.5 * regBetaI(x, df / 2, 0.5);
+    }
+
+    function regBetaI(x, a, b) {
+      if (x === 0 || x === 1) return x === 0 ? 0 : 1;
+      const lnB = lnGamma(a) + lnGamma(b) - lnGamma(a + b);
+      const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnB);
+      if (x < (a + 1) / (a + b + 2)) return front * betaCF(x, a, b) / a;
+      return 1 - front * betaCF(1 - x, b, a) / b;
+    }
+
+    function betaCF(x, a, b) {
+      let qab = a + b, qap = a + 1, qam = a - 1;
+      let c = 1, d = 1 - qab * x / qap;
+      if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d;
+      for (let m = 1; m <= 200; m++) {
+        let m2 = 2 * m;
+        let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+        d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        h *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+        d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        let del = d * c; h *= del;
+        if (Math.abs(del - 1) < 3e-7) break;
+      }
+      return h;
+    }
+
+    // Studentized range approximation for Tukey
+    function qCritTukey(k, df, alpha) {
+      // Approximation: use t-critical with Bonferroni-like adjustment
+      const nComp = k * (k - 1) / 2;
+      const adjAlpha = alpha / nComp;
+      return tCritical(df, adjAlpha) * Math.sqrt(2);
+    }
+
+    function tCritical(df, alpha) {
+      const tPDF = function(t) {
+        const g1 = lnGamma((df + 1) / 2), g2 = lnGamma(df / 2);
+        return Math.exp(g1 - g2 - 0.5 * Math.log(df * Math.PI) - (df + 1) / 2 * Math.log(1 + t * t / df));
+      };
+      let t = 2.0;
+      for (let i = 0; i < 60; i++) {
+        const p = tCDF(t, df);
+        const target = 1 - alpha / 2;
+        const f = p - target;
+        const fp = tPDF(t);
+        if (Math.abs(fp) < 1e-15) break;
+        t -= f / fp;
+        if (t < 0.01) t = 0.01;
+      }
+      return t;
+    }
+
+    function buildMeanSliders() {
+      const container = document.getElementById('group-means-container');
+      container.innerHTML = '';
+      const defaults = [40, 45, 50, 55, 60];
+      for (let i = 0; i < k; i++) {
+        if (i >= groupMeans.length) groupMeans.push(defaults[i] || 50);
+        const div = document.createElement('div');
+        div.className = 'slider-group';
+        div.innerHTML = '<label class="control-label">Media ' + groupNames[i] + ': <span class="slider-val" id="gm-val-' + i + '">' +
+          groupMeans[i].toFixed(1) + '</span></label>' +
+          '<input type="range" id="gm-slider-' + i + '" min="20" max="80" step="0.5" value="' + groupMeans[i] + '">';
+        container.appendChild(div);
+        document.getElementById('gm-slider-' + i).addEventListener('input', function() {
+          groupMeans[i] = parseFloat(this.value);
+          document.getElementById('gm-val-' + i).textContent = groupMeans[i].toFixed(1);
+        });
+      }
+      groupMeans = groupMeans.slice(0, k);
+    }
+
+    function generateData() {
+      n = parseInt(document.getElementById('n-slider').value);
+      sd = parseFloat(document.getElementById('sd-slider').value);
+      groupData = [];
+      for (let g = 0; g < k; g++) {
+        const data = [];
+        for (let i = 0; i < n; i++) data.push(groupMeans[g] + randNorm() * sd);
+        groupData.push(data);
+      }
+      addLog('Generate ' + k + ' grupuri cu n=' + n + ' per grup, \u03C3=' + sd.toFixed(1));
+      drawAll();
+    }
+
+    function computeANOVA() {
+      if (groupData.length === 0) return null;
+      const N = groupData.reduce((s, g) => s + g.length, 0);
+      const grandMean = groupData.flat().reduce((a, b) => a + b) / N;
+      let ssBetween = 0, ssWithin = 0;
+      const means = [], vars = [];
+      for (let g = 0; g < k; g++) {
+        const gm = groupData[g].reduce((a, b) => a + b) / groupData[g].length;
+        means.push(gm);
+        ssBetween += groupData[g].length * (gm - grandMean) ** 2;
+        const v = groupData[g].reduce((s, x) => s + (x - gm) ** 2, 0);
+        ssWithin += v;
+        vars.push(v / (groupData[g].length - 1));
+      }
+      const dfBetween = k - 1, dfWithin = N - k;
+      const msBetween = ssBetween / dfBetween;
+      const msWithin = ssWithin / dfWithin;
+      const F = msWithin > 0 ? msBetween / msWithin : 0;
+      const p = 1 - fCDF(F, dfBetween, dfWithin);
+      const eta2 = ssBetween / (ssBetween + ssWithin);
+      return { F, p, eta2, means, vars, msWithin, dfWithin, dfBetween, N, grandMean };
+    }
+
+    function drawMeans() {
+      const canvas = document.getElementById('canvas-means');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (groupData.length === 0) {
+        ctx.fillStyle = '#6b7280'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Apasati "Genereaza date"', W / 2, H / 2);
+        return;
+      }
+
+      const anova = computeANOVA();
+      const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
+      const allVals = groupData.flat();
+      const yMin = Math.min(...allVals) - 3, yMax = Math.max(...allVals) + 3;
+      const toY = v => pad.top + ph - (v - yMin) / (yMax - yMin) * ph;
+      const barW = pw / (k * 2 + 1);
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, H - pad.bottom); ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom); ctx.stroke();
+
+      // Y ticks
+      ctx.fillStyle = '#6b7280'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const v = yMin + (yMax - yMin) * i / 5;
+        ctx.fillText(v.toFixed(1), pad.left - 6, toY(v) + 4);
+        ctx.strokeStyle = '#f3f4f6'; ctx.lineWidth = 0.5;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(v)); ctx.lineTo(W - pad.right, toY(v)); ctx.stroke();
+      }
+
+      for (let g = 0; g < k; g++) {
+        const cx = pad.left + (2 * g + 1.5) * barW;
+        const mean = anova.means[g];
+        const se = Math.sqrt(anova.vars[g] / groupData[g].length);
+        const tc = tCritical(groupData[g].length - 1, 0.05);
+        const ciLo = mean - tc * se, ciHi = mean + tc * se;
+
+        // Error bar
+        ctx.strokeStyle = groupColors[g]; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, toY(ciLo)); ctx.lineTo(cx, toY(ciHi)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 8, toY(ciLo)); ctx.lineTo(cx + 8, toY(ciLo)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 8, toY(ciHi)); ctx.lineTo(cx + 8, toY(ciHi)); ctx.stroke();
+
+        // Mean dot
+        ctx.beginPath(); ctx.arc(cx, toY(mean), 7, 0, Math.PI * 2);
+        ctx.fillStyle = groupColors[g]; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+        // Scatter points
+        groupData[g].forEach(v => {
+          const jitter = (Math.random() - 0.5) * barW * 0.6;
+          ctx.beginPath(); ctx.arc(cx + jitter, toY(v), 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = groupColors[g] + '55'; ctx.fill();
+        });
+
+        // Label
+        ctx.fillStyle = '#374151'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(groupNames[g], cx, H - pad.bottom + 20);
+        ctx.font = '10px system-ui'; ctx.fillStyle = '#6b7280';
+        ctx.fillText('\u03BC=' + mean.toFixed(1), cx, H - pad.bottom + 35);
+      }
+
+      return anova;
+    }
+
+    function getContrastWeights(type) {
+      const weights = [];
+      if (type === 'helmert') {
+        for (let i = 0; i < k - 1; i++) {
+          const w = new Array(k).fill(0);
+          for (let j = 0; j <= i; j++) w[j] = 1 / (i + 1);
+          w[i + 1] = -1;
+          weights.push({ name: groupNames.slice(0, i + 1).join('+') + ' vs ' + groupNames[i + 1], w });
+        }
+      } else if (type === 'simple') {
+        for (let i = 1; i < k; i++) {
+          const w = new Array(k).fill(0);
+          w[0] = 1; w[i] = -1;
+          weights.push({ name: groupNames[0] + ' vs ' + groupNames[i], w });
+        }
+      } else if (type === 'repeated') {
+        for (let i = 0; i < k - 1; i++) {
+          const w = new Array(k).fill(0);
+          w[i] = 1; w[i + 1] = -1;
+          weights.push({ name: groupNames[i] + ' vs ' + groupNames[i + 1], w });
+        }
+      } else if (type === 'polynomial') {
+        const labels = ['Liniar', 'Patratic', 'Cubic', 'Quartic'];
+        const polyCoeffs = {
+          3: [[1, 0, -1], [1, -2, 1]],
+          4: [[3, 1, -1, -3], [1, -1, -1, 1], [1, -3, 3, -1]],
+          5: [[2, 1, 0, -1, -2], [2, -1, -2, -1, 2], [1, -2, 0, 2, -1], [1, -4, 6, -4, 1]]
+        };
+        const coeffs = polyCoeffs[k] || polyCoeffs[3];
+        for (let i = 0; i < coeffs.length && i < k - 1; i++) {
+          weights.push({ name: labels[i] || ('Grad ' + (i + 1)), w: coeffs[i] });
+        }
+      }
+      return weights;
+    }
+
+    function drawContrasts() {
+      const anova = computeANOVA();
+      if (!anova) return;
+      const contrasts = getContrastWeights(currentContrast);
+
+      // Draw arrows on contrast canvas
+      const canvas = document.getElementById('canvas-contrast');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const barW = (W - pad.left - pad.right) / (k * 2 + 1);
+
+      // Group positions
+      const positions = [];
+      for (let g = 0; g < k; g++) positions.push(pad.left + (2 * g + 1.5) * barW);
+
+      // Draw group labels
+      ctx.fillStyle = '#374151'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+      for (let g = 0; g < k; g++) {
+        ctx.beginPath(); ctx.arc(positions[g], 30, 15, 0, Math.PI * 2);
+        ctx.fillStyle = groupColors[g]; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui';
+        ctx.fillText(groupNames[g].slice(-1), positions[g], 34);
+      }
+
+      // Draw contrast arrows
+      const contrastColors = ['#2563eb', '#dc2626', '#10b981', '#f59e0b'];
+      contrasts.forEach((c, ci) => {
+        const y = 65 + ci * 35;
+        const positive = [], negative = [];
+        c.w.forEach((w, i) => { if (w > 0) positive.push(i); if (w < 0) negative.push(i); });
+
+        ctx.strokeStyle = contrastColors[ci % contrastColors.length];
+        ctx.lineWidth = 2;
+        ctx.fillStyle = contrastColors[ci % contrastColors.length];
+
+        if (positive.length > 0 && negative.length > 0) {
+          const px = positive.reduce((s, i) => s + positions[i], 0) / positive.length;
+          const nx = negative.reduce((s, i) => s + positions[i], 0) / negative.length;
+          const fromX = Math.min(px, nx), toX = Math.max(px, nx);
+
+          ctx.beginPath(); ctx.moveTo(fromX, y); ctx.lineTo(toX, y); ctx.stroke();
+          // Arrow head
+          ctx.beginPath(); ctx.moveTo(toX - 8, y - 4); ctx.lineTo(toX, y); ctx.lineTo(toX - 8, y + 4); ctx.fill();
+          // Label
+          ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(c.name, (fromX + toX) / 2, y - 8);
+        }
+      });
+
+      // Build contrast table
+      const container = document.getElementById('contrast-table-container');
+      let html = '<table class="contrast-table"><tr><th>Contrast</th>';
+      for (let g = 0; g < k; g++) html += '<th>' + groupNames[g] + '</th>';
+      html += '<th>t</th><th>p</th><th>Semnificativ</th></tr>';
+
+      let sigCount = 0;
+      contrasts.forEach(c => {
+        let psi = 0, sumW2 = 0;
+        c.w.forEach((w, i) => { psi += w * anova.means[i]; sumW2 += w * w / n; });
+        const se = Math.sqrt(anova.msWithin * sumW2);
+        const t = se > 0 ? psi / se : 0;
+        const p = 2 * (1 - tCDF(Math.abs(t), anova.dfWithin));
+        const sig = p < 0.05;
+        if (sig) sigCount++;
+        html += '<tr><td style="font-weight:600;">' + c.name + '</td>';
+        c.w.forEach(w => html += '<td>' + (w > 0 ? '+' : '') + w.toFixed(2) + '</td>');
+        html += '<td>' + t.toFixed(3) + '</td>';
+        html += '<td>' + (p < 0.001 ? '<0.001' : p.toFixed(4)) + '</td>';
+        html += '<td class="' + (sig ? 'sig-yes' : 'sig-no') + '">' + (sig ? 'Da' : 'Nu') + '</td></tr>';
+      });
+      html += '</table>';
+      container.innerHTML = html;
+
+      document.getElementById('contrast-info').textContent = 'Tip contrast: ' + currentContrast.charAt(0).toUpperCase() + currentContrast.slice(1) +
+        ' — ' + contrasts.length + ' comparatii, ' + sigCount + ' semnificative';
+    }
+
+    function drawPosthoc() {
+      const anova = computeANOVA();
+      if (!anova) return;
+      const container = document.getElementById('posthoc-table-container');
+      const pairs = [];
+      for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) pairs.push([i, j]);
+      const nComp = pairs.length;
+
+      let html = '<table class="posthoc-table"><tr><th>Comparatie</th><th>Diferenta medii</th><th>SE</th><th>t / q</th><th>p</th><th>p ajustat</th><th>Semnificativ</th></tr>';
+      let sigCount = 0;
+
+      pairs.forEach(([i, j]) => {
+        const diff = anova.means[i] - anova.means[j];
+        let se, stat, pRaw, pAdj;
+
+        if (currentPosthoc === 'bonferroni') {
+          se = Math.sqrt(anova.msWithin * (1 / n + 1 / n));
+          stat = se > 0 ? Math.abs(diff) / se : 0;
+          pRaw = 2 * (1 - tCDF(stat, anova.dfWithin));
+          pAdj = Math.min(1, pRaw * nComp);
+        } else if (currentPosthoc === 'tukey') {
+          se = Math.sqrt(anova.msWithin / n);
+          stat = se > 0 ? Math.abs(diff) / se : 0;
+          // Approximate Tukey p using Bonferroni-adjusted t
+          pRaw = 2 * (1 - tCDF(stat / Math.sqrt(2), anova.dfWithin));
+          pAdj = Math.min(1, pRaw * nComp * 0.6); // rough approximation
+        } else { // Games-Howell
+          const v1 = anova.vars[i], v2 = anova.vars[j];
+          se = Math.sqrt(v1 / n + v2 / n);
+          stat = se > 0 ? Math.abs(diff) / se : 0;
+          const dfGH = (v1 / n + v2 / n) ** 2 / ((v1 / n) ** 2 / (n - 1) + (v2 / n) ** 2 / (n - 1));
+          pRaw = 2 * (1 - tCDF(stat, dfGH));
+          pAdj = Math.min(1, pRaw * nComp * 0.6);
+        }
+
+        const sig = pAdj < 0.05;
+        if (sig) sigCount++;
+
+        html += '<tr><td style="font-weight:600;">' + groupNames[i] + ' vs ' + groupNames[j] + '</td>';
+        html += '<td>' + diff.toFixed(3) + '</td>';
+        html += '<td>' + se.toFixed(3) + '</td>';
+        html += '<td>' + stat.toFixed(3) + '</td>';
+        html += '<td>' + (pRaw < 0.001 ? '<0.001' : pRaw.toFixed(4)) + '</td>';
+        html += '<td>' + (pAdj < 0.001 ? '<0.001' : pAdj.toFixed(4)) + '</td>';
+        html += '<td class="' + (sig ? 'sig-yes' : 'sig-no') + '">' + (sig ? 'Da' : 'Nu') + '</td></tr>';
+      });
+      html += '</table>';
+      container.innerHTML = html;
+
+      const methodNames = { bonferroni: 'Bonferroni', tukey: 'Tukey HSD', 'games-howell': 'Games-Howell' };
+      document.getElementById('posthoc-info').textContent = 'Metoda: ' + methodNames[currentPosthoc] +
+        ' — ' + nComp + ' comparatii, ' + sigCount + ' semnificative';
+      document.getElementById('stat-sig').textContent = sigCount;
+    }
+
+    function drawAll() {
+      const anova = drawMeans();
+      if (anova) {
+        document.getElementById('stat-f').textContent = anova.F.toFixed(3);
+        const pText = anova.p < 0.001 ? '<0.001' : anova.p.toFixed(4);
+        document.getElementById('stat-p').textContent = pText;
+        document.getElementById('stat-p').style.color = anova.p < 0.05 ? '#dc2626' : '';
+        document.getElementById('stat-eta').textContent = anova.eta2.toFixed(4);
+        drawContrasts();
+        drawPosthoc();
+      }
+    }
+
+    // Tabs
+    document.getElementById('tab-contrast').addEventListener('click', function() {
+      this.classList.add('active');
+      document.getElementById('tab-posthoc').classList.remove('active');
+      document.getElementById('content-contrast').classList.add('active');
+      document.getElementById('content-posthoc').classList.remove('active');
+    });
+    document.getElementById('tab-posthoc').addEventListener('click', function() {
+      this.classList.add('active');
+      document.getElementById('tab-contrast').classList.remove('active');
+      document.getElementById('content-posthoc').classList.add('active');
+      document.getElementById('content-contrast').classList.remove('active');
+    });
+
+    // Contrast type buttons
+    document.querySelectorAll('[data-type]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        currentContrast = this.dataset.type;
+        addLog('Contrast selectat: ' + currentContrast);
+        drawContrasts();
+      });
+    });
+
+    // Post-hoc method buttons
+    document.querySelectorAll('[data-method]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        currentPosthoc = this.dataset.method;
+        addLog('Metoda post-hoc selectata: ' + currentPosthoc);
+        drawPosthoc();
+      });
+    });
+
+    // Sliders
+    document.getElementById('k-slider').addEventListener('input', function() {
+      k = parseInt(this.value);
+      document.getElementById('k-val').textContent = k;
+      buildMeanSliders();
+    });
+    document.getElementById('n-slider').addEventListener('input', function() {
+      document.getElementById('n-val').textContent = this.value;
+    });
+    document.getElementById('sd-slider').addEventListener('input', function() {
+      document.getElementById('sd-val').textContent = parseFloat(this.value).toFixed(1);
+    });
+
+    document.getElementById('btn-generate').addEventListener('click', generateData);
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      k = 4; groupMeans = [40, 45, 50, 55];
+      document.getElementById('k-slider').value = 4;
+      document.getElementById('n-slider').value = 20;
+      document.getElementById('sd-slider').value = 5;
+      document.getElementById('k-val').textContent = '4';
+      document.getElementById('n-val').textContent = '20';
+      document.getElementById('sd-val').textContent = '5.0';
+      groupData = [];
+      buildMeanSliders();
+      addLog('Simulatorul a fost resetat.');
+      drawAll();
+    });
+
+    // Init
+    buildMeanSliders();
+    generateData();
+  })();
+  </script>
+</body>
+</html>

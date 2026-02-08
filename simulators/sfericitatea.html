@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="sphericity-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sfericitatea — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="sphericity-sim"] {
+      --sim-primary: #d946ef;
+      --sim-primary-light: #fae8ff;
+      --sim-primary-dark: #c026d3;
+      --sim-gradient: linear-gradient(135deg, #701a75, #d946ef);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .dual-canvas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .canvas-wrap { position: relative; }
+    .canvas-wrap h4 { margin: 0 0 8px; font-size: 0.85rem; color: #374151; text-align: center; font-weight: 700; }
+    .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 12px 0; }
+    .matrix-table th { background: var(--sim-primary); color: #fff; padding: 8px 10px; font-weight: 600; font-size: 0.75rem; }
+    .matrix-table th:first-child { border-radius: 6px 0 0 0; }
+    .matrix-table th:last-child { border-radius: 0 6px 0 0; }
+    .matrix-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #e5e7eb; font-family: var(--font-code, monospace); font-size: 0.8rem; }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .matrix-table .row-header { background: #fae8ff; font-weight: 700; color: #701a75; text-align: left; font-family: inherit; }
+    .ftest-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 12px 0; }
+    .ftest-table th { background: #374151; color: #fff; padding: 8px 10px; font-weight: 600; font-size: 0.75rem; }
+    .ftest-table th:first-child { border-radius: 6px 0 0 0; }
+    .ftest-table th:last-child { border-radius: 0 6px 0 0; }
+    .ftest-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #e5e7eb; font-size: 0.8rem; }
+    .ftest-table tr:last-child td { border-bottom: none; }
+    .ftest-table .row-header { background: #f9fafb; font-weight: 700; color: #374151; text-align: left; }
+    .sphericity-status { text-align: center; font-size: 1rem; font-weight: 700; padding: 10px; border-radius: 8px; margin: 12px 0; }
+    .sphericity-ok { background: rgba(16, 185, 129, 0.15); color: #065f46; border: 2px solid rgba(16, 185, 129, 0.3); }
+    .sphericity-violated { background: rgba(239, 68, 68, 0.12); color: #991b1b; border: 2px solid rgba(239, 68, 68, 0.3); }
+    .section-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; margin-bottom: 16px; }
+    .section-card h4 { margin: 0 0 10px; font-size: 0.9rem; color: #374151; }
+    .df-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+    .df-item { flex: 1; min-width: 140px; padding: 10px; border-radius: 6px; text-align: center; }
+    .df-item .df-label { font-size: 0.7rem; text-transform: uppercase; color: #6b7280; letter-spacing: 0.04em; }
+    .df-item .df-value { font-size: 1.1rem; font-weight: 700; font-family: var(--font-code, monospace); }
+    .df-original { background: #f3f4f6; }
+    .df-gg { background: #fef3c7; }
+    .df-hf { background: #dbeafe; }
+    .df-lb { background: #fee2e2; }
+    .corr-label { font-size: 0.78rem; color: #6b7280; margin-bottom: 2px; }
+    @media (max-width: 768px) {
+      .dual-canvas { grid-template-columns: 1fr; }
+      .df-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Sfericitatea</h1>
+    <p class="sim-subtitle">Explorati asumptia de sfericitate in masuratori repetate: testul Mauchly, corectiile Greenhouse-Geisser si Huynh-Feldt</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Sfericitatea este o asumptie a ANOVA cu masuratori repetate care cere ca variantele diferentelor intre toate perechile de conditii sa fie egale. Cand sfericitatea este violata, testul F devine prea liberal. Acest simulator demonstreaza cum corelatiile intre conditii afecteaza sfericitatea, testul Mauchly, si corectiile epsilon (Greenhouse-Geisser si Huynh-Feldt) aplicate gradelor de libertate.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <p class="corr-label" style="margin-bottom: 12px; font-weight: 600; color: #374151;">Corelatii intre cele 4 conditii (r):</p>
+      <div class="slider-group">
+        <label class="control-label">r(C1, C2): <span class="slider-val" id="r12-val">0.60</span></label>
+        <input type="range" id="r12-slider" min="0.01" max="0.99" step="0.01" value="0.60">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">r(C1, C3): <span class="slider-val" id="r13-val">0.60</span></label>
+        <input type="range" id="r13-slider" min="0.01" max="0.99" step="0.01" value="0.60">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">r(C1, C4): <span class="slider-val" id="r14-val">0.60</span></label>
+        <input type="range" id="r14-slider" min="0.01" max="0.99" step="0.01" value="0.60">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">r(C2, C3): <span class="slider-val" id="r23-val">0.60</span></label>
+        <input type="range" id="r23-slider" min="0.01" max="0.99" step="0.01" value="0.60">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">r(C2, C4): <span class="slider-val" id="r24-val">0.60</span></label>
+        <input type="range" id="r24-slider" min="0.01" max="0.99" step="0.01" value="0.60">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">r(C3, C4): <span class="slider-val" id="r34-val">0.60</span></label>
+        <input type="range" id="r34-slider" min="0.01" max="0.99" step="0.01" value="0.60">
+      </div>
+      <div class="slider-group" style="margin-top: 16px; border-top: 1px solid #e5e7eb; padding-top: 14px;">
+        <label class="control-label">Nr. subiecti (n): <span class="slider-val" id="n-val">20</span></label>
+        <input type="range" id="n-slider" min="10" max="60" step="1" value="20">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-perfect">Sfericitate perfecta</button>
+        <button class="sim-btn sim-btn-primary" id="btn-violated">Sfericitate violata</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Sphericity status -->
+    <div class="sphericity-status" id="sphericity-status">--</div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-w">--</div>
+        <div class="stat-label">Mauchly W</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-p">--</div>
+        <div class="stat-label">p (Mauchly)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-gg">--</div>
+        <div class="stat-label">&epsilon; GG</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-hf">--</div>
+        <div class="stat-label">&epsilon; HF</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-dfcorr">--</div>
+        <div class="stat-label">df corectate (GG)</div>
+      </div>
+    </div>
+
+    <!-- Dual Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="dual-canvas">
+        <div class="canvas-wrap">
+          <h4>Matricea de corelatie (heatmap)</h4>
+          <canvas id="canvas-corr" class="viz-canvas" width="400" height="400"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <h4>Traiectorii individuale (spaghetti plot)</h4>
+          <canvas id="canvas-spaghetti" class="viz-canvas" width="480" height="400"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Variance-Covariance Matrix -->
+    <div class="section-card">
+      <h4>Matricea varianta-covarianta</h4>
+      <table class="matrix-table" id="varcov-table">
+        <thead>
+          <tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>
+        </thead>
+        <tbody id="varcov-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Degrees of Freedom Comparison -->
+    <div class="section-card">
+      <h4>Ajustarea gradelor de libertate</h4>
+      <p style="font-size: 0.82rem; color: #6b7280; margin: 0 0 12px;">k = 4 conditii, df<sub>efect</sub> = k - 1 = 3, df<sub>eroare</sub> = (k - 1)(n - 1)</p>
+      <div class="df-row">
+        <div class="df-item df-original">
+          <div class="df-label">Necorectat</div>
+          <div class="df-value" id="df-orig">3, 57</div>
+        </div>
+        <div class="df-item df-gg">
+          <div class="df-label">Greenhouse-Geisser</div>
+          <div class="df-value" id="df-gg">--, --</div>
+        </div>
+        <div class="df-item df-hf">
+          <div class="df-label">Huynh-Feldt</div>
+          <div class="df-value" id="df-hf">--, --</div>
+        </div>
+        <div class="df-item df-lb">
+          <div class="df-label">Limita inferioara</div>
+          <div class="df-value" id="df-lb">1, 19</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F-test Table -->
+    <div class="section-card">
+      <h4>Rezultatele testului F cu diferite corectii</h4>
+      <table class="ftest-table" id="ftest-table">
+        <thead>
+          <tr><th>Corectie</th><th>&epsilon;</th><th>df<sub>efect</sub></th><th>df<sub>eroare</sub></th><th>F</th><th>p</th><th>Decizie</th></tr>
+        </thead>
+        <tbody id="ftest-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati corelatiile intre conditii pentru a explora sfericitatea.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvasCorr = document.getElementById('canvas-corr');
+    var ctxC = canvasCorr.getContext('2d');
+    var canvasSpaghetti = document.getElementById('canvas-spaghetti');
+    var ctxS = canvasSpaghetti.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+
+    var k = 4; /* number of conditions */
+
+    var sliders = {
+      r12: document.getElementById('r12-slider'),
+      r13: document.getElementById('r13-slider'),
+      r14: document.getElementById('r14-slider'),
+      r23: document.getElementById('r23-slider'),
+      r24: document.getElementById('r24-slider'),
+      r34: document.getElementById('r34-slider')
+    };
+    var nSlider = document.getElementById('n-slider');
+
+    /* Seeded random for reproducible data */
+    var seed = 42;
+    function seededRandom() {
+      seed = (seed * 16807 + 0) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+
+    function randn() {
+      var u = 0, v = 0;
+      while (u === 0) u = seededRandom();
+      while (v === 0) v = seededRandom();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    /* --- Build correlation matrix from sliders --- */
+    function getCorrelationMatrix() {
+      var R = [
+        [1, parseFloat(sliders.r12.value), parseFloat(sliders.r13.value), parseFloat(sliders.r14.value)],
+        [parseFloat(sliders.r12.value), 1, parseFloat(sliders.r23.value), parseFloat(sliders.r24.value)],
+        [parseFloat(sliders.r13.value), parseFloat(sliders.r23.value), 1, parseFloat(sliders.r34.value)],
+        [parseFloat(sliders.r14.value), parseFloat(sliders.r24.value), parseFloat(sliders.r34.value), 1]
+      ];
+      return R;
+    }
+
+    /* --- Cholesky decomposition (returns lower triangular L) --- */
+    function cholesky(A) {
+      var n = A.length;
+      var L = [];
+      for (var i = 0; i < n; i++) {
+        L[i] = [];
+        for (var j = 0; j < n; j++) L[i][j] = 0;
+      }
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j <= i; j++) {
+          var sum = 0;
+          for (var kk = 0; kk < j; kk++) sum += L[i][kk] * L[j][kk];
+          if (i === j) {
+            var val = A[i][i] - sum;
+            L[i][j] = val > 0 ? Math.sqrt(val) : 0.001;
+          } else {
+            L[i][j] = L[j][j] !== 0 ? (A[i][j] - sum) / L[j][j] : 0;
+          }
+        }
+      }
+      return L;
+    }
+
+    /* --- Generate correlated data using Cholesky --- */
+    function generateData(R, n) {
+      seed = 42;
+      var L = cholesky(R);
+      var data = []; /* data[subject][condition] */
+      var conditionMeans = [50, 55, 52, 58]; /* slight differences for F-test */
+      for (var s = 0; s < n; s++) {
+        var z = [];
+        for (var c = 0; c < k; c++) z.push(randn());
+        var x = [];
+        for (var c = 0; c < k; c++) {
+          var val = 0;
+          for (var j = 0; j <= c; j++) val += L[c][j] * z[j];
+          x.push(conditionMeans[c] + val * 10); /* scale to meaningful range */
+        }
+        data.push(x);
+      }
+      return data;
+    }
+
+    /* --- Compute variance-covariance matrix from data --- */
+    function computeVarCov(data) {
+      var n = data.length;
+      var means = [];
+      for (var c = 0; c < k; c++) {
+        var s = 0;
+        for (var i = 0; i < n; i++) s += data[i][c];
+        means.push(s / n);
+      }
+      var S = [];
+      for (var i = 0; i < k; i++) {
+        S[i] = [];
+        for (var j = 0; j < k; j++) {
+          var sum = 0;
+          for (var s = 0; s < n; s++) {
+            sum += (data[s][i] - means[i]) * (data[s][j] - means[j]);
+          }
+          S[i][j] = sum / (n - 1);
+        }
+      }
+      return { S: S, means: means };
+    }
+
+    /* --- Compute Mauchly's W from variance-covariance matrix --- */
+    function computeMauchlyW(S) {
+      /* Construct the orthonormalized contrast matrix C (k-1 x k) */
+      /* For simplicity, we use difference contrasts and then compute
+         the transformed matrix C'SC */
+      var p = k - 1; /* = 3 */
+
+      /* Helmert-like orthogonal contrasts */
+      var C = [];
+      for (var i = 0; i < p; i++) {
+        C[i] = [];
+        for (var j = 0; j < k; j++) C[i][j] = 0;
+      }
+      /* C1: [1, -1, 0, 0] / sqrt(2) */
+      C[0][0] = 1 / Math.sqrt(2); C[0][1] = -1 / Math.sqrt(2);
+      /* C2: [1, 1, -2, 0] / sqrt(6) */
+      C[1][0] = 1 / Math.sqrt(6); C[1][1] = 1 / Math.sqrt(6); C[1][2] = -2 / Math.sqrt(6);
+      /* C3: [1, 1, 1, -3] / sqrt(12) */
+      C[2][0] = 1 / Math.sqrt(12); C[2][1] = 1 / Math.sqrt(12); C[2][2] = 1 / Math.sqrt(12); C[2][3] = -3 / Math.sqrt(12);
+
+      /* Compute T = C * S * C' (p x p matrix) */
+      var CS = [];
+      for (var i = 0; i < p; i++) {
+        CS[i] = [];
+        for (var j = 0; j < k; j++) {
+          var s = 0;
+          for (var m = 0; m < k; m++) s += C[i][m] * S[m][j];
+          CS[i][j] = s;
+        }
+      }
+      var T = [];
+      for (var i = 0; i < p; i++) {
+        T[i] = [];
+        for (var j = 0; j < p; j++) {
+          var s = 0;
+          for (var m = 0; m < k; m++) s += CS[i][m] * C[j][m];
+          T[i][j] = s;
+        }
+      }
+
+      /* Mauchly's W = det(T) / (tr(T)/p)^p */
+      var detT = det3x3(T);
+      var trT = T[0][0] + T[1][1] + T[2][2];
+      var W = detT / Math.pow(trT / p, p);
+      if (W < 0) W = 0;
+      if (W > 1) W = 1;
+
+      return { W: W, T: T };
+    }
+
+    /* --- 3x3 Determinant --- */
+    function det3x3(M) {
+      return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+           - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+           + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+    }
+
+    /* --- Approximate chi-squared CDF (Wilson-Hilferty) --- */
+    function chiSquaredCDF(x, df) {
+      if (x <= 0 || df <= 0) return 0;
+      /* Use normal approximation */
+      var z = Math.pow(x / df, 1 / 3) - (1 - 2 / (9 * df));
+      z = z / Math.sqrt(2 / (9 * df));
+      return normalCDF_std(z);
+    }
+
+    function normalCDF_std(z) {
+      var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      var a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      var sign = z < 0 ? -1 : 1;
+      var x = Math.abs(z);
+      var t = 1.0 / (1.0 + p * x);
+      var y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return 0.5 * (1 + sign * y);
+    }
+
+    /* --- Mauchly p-value via chi-squared approximation --- */
+    function mauchlyPValue(W, n) {
+      var p = k - 1; /* 3 */
+      var f = (2 * p * p + p + 2) / (6 * p * (n - 1));
+      var df = p * (p + 1) / 2 - 1; /* df for chi-squared */
+      var chiSq = -((n - 1) - f) * Math.log(Math.max(W, 1e-15));
+      var pValue = 1 - chiSquaredCDF(chiSq, df);
+      return { chiSq: chiSq, df: df, pValue: Math.max(0, Math.min(1, pValue)) };
+    }
+
+    /* --- Greenhouse-Geisser epsilon --- */
+    function epsilonGG(S) {
+      var p = k;
+      /* Compute from the variance-covariance matrix */
+      var meanDiag = 0;
+      for (var i = 0; i < p; i++) meanDiag += S[i][i];
+      meanDiag /= p;
+
+      var rowMeans = [];
+      for (var i = 0; i < p; i++) {
+        var s = 0;
+        for (var j = 0; j < p; j++) s += S[i][j];
+        rowMeans.push(s / p);
+      }
+
+      var grandMean = 0;
+      for (var i = 0; i < p; i++) {
+        for (var j = 0; j < p; j++) grandMean += S[i][j];
+      }
+      grandMean /= (p * p);
+
+      var num = 0;
+      for (var i = 0; i < p; i++) {
+        num += (S[i][i] - grandMean) * (S[i][i] - grandMean);
+      }
+      /* Actually, GG epsilon formula:
+         epsilon = (sum(sii) - p*s_bar)^2 / ((p-1) * (sum_ij(sij^2) - 2p*sum_i(si.^2) + p^2*s..^2))
+         where sii are diagonal, s_bar = mean of all, si. = row means */
+
+      var sumSii = 0;
+      for (var i = 0; i < p; i++) sumSii += S[i][i];
+
+      var sumSij2 = 0;
+      for (var i = 0; i < p; i++) {
+        for (var j = 0; j < p; j++) sumSij2 += S[i][j] * S[i][j];
+      }
+
+      var sumRowMean2 = 0;
+      for (var i = 0; i < p; i++) sumRowMean2 += rowMeans[i] * rowMeans[i];
+
+      var numerator = (sumSii - p * grandMean) * (sumSii - p * grandMean);
+      var denominator = (p - 1) * (sumSij2 - 2 * p * sumRowMean2 + p * p * grandMean * grandMean);
+
+      if (denominator === 0) return 1;
+      var eps = numerator / denominator;
+      return Math.max(1 / (p - 1), Math.min(1, eps));
+    }
+
+    /* --- Huynh-Feldt epsilon --- */
+    function epsilonHF(epsGG, n) {
+      var p = k;
+      var num = n * (p - 1) * epsGG - 2;
+      var den = (p - 1) * (n - 1 - (p - 1) * epsGG);
+      if (den <= 0) return 1;
+      var eps = num / den;
+      return Math.max(epsGG, Math.min(1, eps));
+    }
+
+    /* --- Approximate F-distribution CDF --- */
+    function fCDF(F, df1, df2) {
+      if (F <= 0) return 0;
+      /* Use incomplete beta function approximation */
+      var x = df2 / (df2 + df1 * F);
+      return 1 - incompleteBeta(x, df2 / 2, df1 / 2);
+    }
+
+    /* --- Incomplete beta via continued fraction (Lentz) --- */
+    function incompleteBeta(x, a, b) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+
+      /* Use simple series expansion for regularized incomplete beta */
+      var lnBeta = lnGamma(a) + lnGamma(b) - lnGamma(a + b);
+      var front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta);
+
+      if (x < (a + 1) / (a + b + 2)) {
+        return front * betaCF(x, a, b) / a;
+      } else {
+        return 1 - front * betaCF(1 - x, b, a) / b;
+      }
+    }
+
+    function betaCF(x, a, b) {
+      var maxIter = 200;
+      var eps = 1e-10;
+      var qab = a + b;
+      var qap = a + 1;
+      var qam = a - 1;
+      var c = 1;
+      var d = 1 - qab * x / qap;
+      if (Math.abs(d) < 1e-30) d = 1e-30;
+      d = 1 / d;
+      var h = d;
+      for (var m = 1; m <= maxIter; m++) {
+        var m2 = 2 * m;
+        var aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+        d = 1 + aa * d;
+        if (Math.abs(d) < 1e-30) d = 1e-30;
+        c = 1 + aa / c;
+        if (Math.abs(c) < 1e-30) c = 1e-30;
+        d = 1 / d;
+        h *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+        d = 1 + aa * d;
+        if (Math.abs(d) < 1e-30) d = 1e-30;
+        c = 1 + aa / c;
+        if (Math.abs(c) < 1e-30) c = 1e-30;
+        d = 1 / d;
+        var del = d * c;
+        h *= del;
+        if (Math.abs(del - 1) < eps) break;
+      }
+      return h;
+    }
+
+    function lnGamma(z) {
+      var coef = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+                  -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+      var y = z;
+      var tmp = z + 5.5;
+      tmp -= (z + 0.5) * Math.log(tmp);
+      var ser = 1.000000000190015;
+      for (var j = 0; j < 6; j++) {
+        y += 1;
+        ser += coef[j] / y;
+      }
+      return -tmp + Math.log(2.5066282746310005 * ser / z);
+    }
+
+    /* --- Compute simulated F statistic from data --- */
+    function computeFstat(data) {
+      var n = data.length;
+      var condMeans = [];
+      for (var c = 0; c < k; c++) {
+        var s = 0;
+        for (var i = 0; i < n; i++) s += data[i][c];
+        condMeans.push(s / n);
+      }
+      var grandMean = 0;
+      for (var c = 0; c < k; c++) grandMean += condMeans[c];
+      grandMean /= k;
+
+      var subjectMeans = [];
+      for (var i = 0; i < n; i++) {
+        var s = 0;
+        for (var c = 0; c < k; c++) s += data[i][c];
+        subjectMeans.push(s / k);
+      }
+
+      var SSeffect = 0;
+      for (var c = 0; c < k; c++) {
+        SSeffect += n * (condMeans[c] - grandMean) * (condMeans[c] - grandMean);
+      }
+
+      var SSresidual = 0;
+      for (var i = 0; i < n; i++) {
+        for (var c = 0; c < k; c++) {
+          var residual = data[i][c] - condMeans[c] - subjectMeans[i] + grandMean;
+          SSresidual += residual * residual;
+        }
+      }
+
+      var dfEffect = k - 1;
+      var dfError = (k - 1) * (n - 1);
+      var MSeffect = SSeffect / dfEffect;
+      var MSresidual = SSresidual / dfError;
+      var F = MSresidual > 0 ? MSeffect / MSresidual : 0;
+
+      return { F: F, dfEffect: dfEffect, dfError: dfError };
+    }
+
+    /* --- Draw correlation heatmap --- */
+    function drawCorrelationHeatmap() {
+      var R = getCorrelationMatrix();
+      var W = canvasCorr.width, H = canvasCorr.height;
+      ctxC.clearRect(0, 0, W, H);
+
+      var pad = { top: 40, right: 20, bottom: 20, left: 50 };
+      var cellW = (W - pad.left - pad.right) / k;
+      var cellH = (H - pad.top - pad.bottom) / k;
+      var labels = ['C1', 'C2', 'C3', 'C4'];
+
+      for (var i = 0; i < k; i++) {
+        for (var j = 0; j < k; j++) {
+          var val = R[i][j];
+          var x = pad.left + j * cellW;
+          var y = pad.top + i * cellH;
+
+          /* Color mapping: low correlation = cool, high = warm */
+          var r, g, b;
+          if (val >= 0) {
+            /* 0 = white, 1 = deep fuchsia */
+            r = Math.round(255 - val * 38);
+            g = Math.round(255 - val * 185);
+            b = Math.round(255 - val * 16);
+          } else {
+            r = Math.round(255 + val * 196);
+            g = Math.round(255 + val * 126);
+            b = 255;
+          }
+          ctxC.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+          ctxC.fillRect(x, y, cellW, cellH);
+
+          /* Cell border */
+          ctxC.strokeStyle = '#fff';
+          ctxC.lineWidth = 2;
+          ctxC.strokeRect(x, y, cellW, cellH);
+
+          /* Value text */
+          ctxC.fillStyle = val > 0.7 ? '#fff' : '#1f2937';
+          ctxC.font = 'bold 14px system-ui';
+          ctxC.textAlign = 'center';
+          ctxC.textBaseline = 'middle';
+          ctxC.fillText(val.toFixed(2), x + cellW / 2, y + cellH / 2);
+        }
+      }
+
+      /* Labels */
+      ctxC.fillStyle = '#374151';
+      ctxC.font = 'bold 13px system-ui';
+      ctxC.textAlign = 'center';
+      ctxC.textBaseline = 'bottom';
+      for (var j = 0; j < k; j++) {
+        ctxC.fillText(labels[j], pad.left + j * cellW + cellW / 2, pad.top - 8);
+      }
+      ctxC.textAlign = 'right';
+      ctxC.textBaseline = 'middle';
+      for (var i = 0; i < k; i++) {
+        ctxC.fillText(labels[i], pad.left - 10, pad.top + i * cellH + cellH / 2);
+      }
+    }
+
+    /* --- Draw spaghetti plot --- */
+    function drawSpaghetti(data) {
+      var W = canvasSpaghetti.width, H = canvasSpaghetti.height;
+      ctxS.clearRect(0, 0, W, H);
+
+      var pad = { top: 20, right: 30, bottom: 50, left: 50 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+      var n = data.length;
+
+      /* Find data range */
+      var yMin = Infinity, yMax = -Infinity;
+      for (var s = 0; s < n; s++) {
+        for (var c = 0; c < k; c++) {
+          if (data[s][c] < yMin) yMin = data[s][c];
+          if (data[s][c] > yMax) yMax = data[s][c];
+        }
+      }
+      var yPad = (yMax - yMin) * 0.1;
+      yMin -= yPad;
+      yMax += yPad;
+
+      function toX(c) { return pad.left + (c / (k - 1)) * plotW; }
+      function toY(v) { return pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+
+      /* Grid */
+      ctxS.strokeStyle = '#f3f4f6';
+      ctxS.lineWidth = 0.5;
+      for (var c = 0; c < k; c++) {
+        ctxS.beginPath();
+        ctxS.moveTo(toX(c), pad.top);
+        ctxS.lineTo(toX(c), pad.top + plotH);
+        ctxS.stroke();
+      }
+
+      /* Subject trajectories */
+      var colors = [
+        '#d946ef', '#a855f7', '#8b5cf6', '#7c3aed', '#6d28d9',
+        '#ec4899', '#f43f5e', '#f59e0b', '#10b981', '#3b82f6',
+        '#14b8a6', '#f97316', '#84cc16', '#06b6d4', '#e11d48'
+      ];
+      for (var s = 0; s < n; s++) {
+        ctxS.strokeStyle = colors[s % colors.length];
+        ctxS.globalAlpha = 0.4;
+        ctxS.lineWidth = 1.5;
+        ctxS.beginPath();
+        for (var c = 0; c < k; c++) {
+          if (c === 0) ctxS.moveTo(toX(c), toY(data[s][c]));
+          else ctxS.lineTo(toX(c), toY(data[s][c]));
+        }
+        ctxS.stroke();
+
+        /* Dots */
+        ctxS.fillStyle = colors[s % colors.length];
+        for (var c = 0; c < k; c++) {
+          ctxS.beginPath();
+          ctxS.arc(toX(c), toY(data[s][c]), 3, 0, 2 * Math.PI);
+          ctxS.fill();
+        }
+      }
+      ctxS.globalAlpha = 1;
+
+      /* Condition means */
+      var condMeans = [];
+      for (var c = 0; c < k; c++) {
+        var sum = 0;
+        for (var s = 0; s < n; s++) sum += data[s][c];
+        condMeans.push(sum / n);
+      }
+      ctxS.strokeStyle = '#1f2937';
+      ctxS.lineWidth = 3;
+      ctxS.beginPath();
+      for (var c = 0; c < k; c++) {
+        if (c === 0) ctxS.moveTo(toX(c), toY(condMeans[c]));
+        else ctxS.lineTo(toX(c), toY(condMeans[c]));
+      }
+      ctxS.stroke();
+      ctxS.fillStyle = '#1f2937';
+      for (var c = 0; c < k; c++) {
+        ctxS.beginPath();
+        ctxS.arc(toX(c), toY(condMeans[c]), 5, 0, 2 * Math.PI);
+        ctxS.fill();
+      }
+
+      /* Axes */
+      ctxS.strokeStyle = '#374151';
+      ctxS.lineWidth = 1;
+      ctxS.beginPath();
+      ctxS.moveTo(pad.left, pad.top + plotH);
+      ctxS.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxS.moveTo(pad.left, pad.top);
+      ctxS.lineTo(pad.left, pad.top + plotH);
+      ctxS.stroke();
+
+      /* X labels */
+      ctxS.fillStyle = '#374151';
+      ctxS.font = 'bold 12px system-ui';
+      ctxS.textAlign = 'center';
+      var labels = ['C1', 'C2', 'C3', 'C4'];
+      for (var c = 0; c < k; c++) {
+        ctxS.fillText(labels[c], toX(c), pad.top + plotH + 18);
+      }
+      ctxS.font = '11px system-ui';
+      ctxS.fillText('Conditia', pad.left + plotW / 2, pad.top + plotH + 40);
+
+      /* Y labels */
+      ctxS.textAlign = 'right';
+      ctxS.font = '10px system-ui';
+      var ySteps = 5;
+      for (var i = 0; i <= ySteps; i++) {
+        var val = yMin + (yMax - yMin) * (i / ySteps);
+        ctxS.fillText(val.toFixed(0), pad.left - 8, toY(val) + 4);
+      }
+      ctxS.save();
+      ctxS.translate(12, pad.top + plotH / 2);
+      ctxS.rotate(-Math.PI / 2);
+      ctxS.textAlign = 'center';
+      ctxS.fillText('Scor', 0, 0);
+      ctxS.restore();
+
+      /* Mean label */
+      ctxS.font = 'bold 10px system-ui';
+      ctxS.fillStyle = '#1f2937';
+      ctxS.textAlign = 'left';
+      ctxS.fillText('Media', toX(k - 1) + 8, toY(condMeans[k - 1]) + 4);
+    }
+
+    /* --- Update variance-covariance table --- */
+    function updateVarCovTable(S) {
+      var labels = ['C1', 'C2', 'C3', 'C4'];
+      var tbody = document.getElementById('varcov-body');
+      tbody.innerHTML = '';
+      for (var i = 0; i < k; i++) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('td');
+        th.className = 'row-header';
+        th.textContent = labels[i];
+        tr.appendChild(th);
+        for (var j = 0; j < k; j++) {
+          var td = document.createElement('td');
+          td.textContent = S[i][j].toFixed(2);
+          if (i === j) td.style.fontWeight = '700';
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    }
+
+    /* --- Update F-test table --- */
+    function updateFtestTable(Fval, dfEff, dfErr, epsGG, epsHF) {
+      var tbody = document.getElementById('ftest-body');
+      tbody.innerHTML = '';
+
+      var corrections = [
+        { name: 'Necorectat', eps: 1.0 },
+        { name: 'Greenhouse-Geisser', eps: epsGG },
+        { name: 'Huynh-Feldt', eps: epsHF },
+        { name: 'Limita inferioara', eps: 1 / (k - 1) }
+      ];
+
+      for (var i = 0; i < corrections.length; i++) {
+        var c = corrections[i];
+        var adjDfEff = dfEff * c.eps;
+        var adjDfErr = dfErr * c.eps;
+        var pVal = 1 - fCDF(Fval, adjDfEff, adjDfErr);
+        var sig = pVal < 0.05;
+
+        var tr = document.createElement('tr');
+        if (sig) tr.style.background = 'rgba(16, 185, 129, 0.08)';
+
+        var tdName = document.createElement('td');
+        tdName.className = 'row-header';
+        tdName.textContent = c.name;
+        tr.appendChild(tdName);
+
+        var tdEps = document.createElement('td');
+        tdEps.textContent = c.eps.toFixed(3);
+        tr.appendChild(tdEps);
+
+        var tdDf1 = document.createElement('td');
+        tdDf1.textContent = adjDfEff.toFixed(2);
+        tr.appendChild(tdDf1);
+
+        var tdDf2 = document.createElement('td');
+        tdDf2.textContent = adjDfErr.toFixed(2);
+        tr.appendChild(tdDf2);
+
+        var tdF = document.createElement('td');
+        tdF.textContent = Fval.toFixed(3);
+        tdF.style.fontWeight = '700';
+        tr.appendChild(tdF);
+
+        var tdP = document.createElement('td');
+        tdP.textContent = pVal < 0.001 ? '< .001' : pVal.toFixed(3);
+        tdP.style.color = sig ? '#059669' : '#ef4444';
+        tdP.style.fontWeight = '700';
+        tr.appendChild(tdP);
+
+        var tdDec = document.createElement('td');
+        tdDec.textContent = sig ? 'Semnificativ' : 'Nesemnificativ';
+        tdDec.style.color = sig ? '#059669' : '#ef4444';
+        tdDec.style.fontWeight = '600';
+        tr.appendChild(tdDec);
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    /* --- Master draw --- */
+    function draw() {
+      /* Update slider displays */
+      var sliderIds = ['r12', 'r13', 'r14', 'r23', 'r24', 'r34'];
+      for (var i = 0; i < sliderIds.length; i++) {
+        document.getElementById(sliderIds[i] + '-val').textContent = parseFloat(sliders[sliderIds[i]].value).toFixed(2);
+      }
+      var n = parseInt(nSlider.value);
+      document.getElementById('n-val').textContent = n;
+
+      var R = getCorrelationMatrix();
+      var data = generateData(R, n);
+      var vc = computeVarCov(data);
+      var S = vc.S;
+
+      /* Mauchly */
+      var mauchly = computeMauchlyW(S);
+      var pResult = mauchlyPValue(mauchly.W, n);
+
+      /* Epsilon corrections */
+      var gg = epsilonGG(S);
+      var hf = epsilonHF(gg, n);
+      var lowerBound = 1 / (k - 1);
+
+      /* F statistic */
+      var fResult = computeFstat(data);
+      var dfEff = fResult.dfEffect;
+      var dfErr = fResult.dfError;
+
+      /* Update stats bar */
+      document.getElementById('stat-w').textContent = mauchly.W.toFixed(3);
+      var pEl = document.getElementById('stat-p');
+      pEl.textContent = pResult.pValue < 0.001 ? '< .001' : pResult.pValue.toFixed(3);
+      pEl.style.color = pResult.pValue < 0.05 ? '#ef4444' : '#059669';
+      document.getElementById('stat-gg').textContent = gg.toFixed(3);
+      document.getElementById('stat-hf').textContent = hf.toFixed(3);
+      document.getElementById('stat-dfcorr').textContent = (dfEff * gg).toFixed(1) + ', ' + (dfErr * gg).toFixed(1);
+
+      /* Sphericity status */
+      var statusEl = document.getElementById('sphericity-status');
+      if (pResult.pValue < 0.05) {
+        statusEl.textContent = 'Sfericitatea VIOLATA (Mauchly p = ' + (pResult.pValue < 0.001 ? '< .001' : pResult.pValue.toFixed(3)) + ') — Se recomanda corectia GG sau HF';
+        statusEl.className = 'sphericity-status sphericity-violated';
+      } else {
+        statusEl.textContent = 'Sfericitatea RESPECTATA (Mauchly p = ' + pResult.pValue.toFixed(3) + ') — Nu este necesara corectia';
+        statusEl.className = 'sphericity-status sphericity-ok';
+      }
+
+      /* Degrees of freedom */
+      document.getElementById('df-orig').textContent = dfEff + ', ' + dfErr;
+      document.getElementById('df-gg').textContent = (dfEff * gg).toFixed(2) + ', ' + (dfErr * gg).toFixed(2);
+      document.getElementById('df-hf').textContent = (dfEff * hf).toFixed(2) + ', ' + (dfErr * hf).toFixed(2);
+      document.getElementById('df-lb').textContent = (dfEff * lowerBound).toFixed(2) + ', ' + (dfErr * lowerBound).toFixed(2);
+
+      /* Draw visuals */
+      drawCorrelationHeatmap();
+      drawSpaghetti(data);
+      updateVarCovTable(S);
+      updateFtestTable(fResult.F, dfEff, dfErr, gg, hf);
+    }
+
+    /* --- Event listeners --- */
+    var allSliders = Object.values(sliders).concat([nSlider]);
+    for (var i = 0; i < allSliders.length; i++) {
+      allSliders[i].addEventListener('input', draw);
+    }
+
+    /* Log on change (not every input) */
+    for (var key in sliders) {
+      (function(k) {
+        sliders[k].addEventListener('change', function() {
+          addLog('Corelatie ' + k.replace('r', 'r(C').replace(/(\d)(\d)/, '$1, C$2') + ') = ' + parseFloat(this.value).toFixed(2));
+        });
+      })(key);
+    }
+    nSlider.addEventListener('change', function() {
+      addLog('Nr. subiecti = ' + this.value);
+    });
+
+    document.getElementById('btn-perfect').addEventListener('click', function() {
+      var sliderIds = ['r12', 'r13', 'r14', 'r23', 'r24', 'r34'];
+      for (var i = 0; i < sliderIds.length; i++) {
+        sliders[sliderIds[i]].value = 0.60;
+      }
+      draw();
+      addLog('Sfericitate perfecta: toate corelatiile setate la 0.60 (simetrie compusa).');
+    });
+
+    document.getElementById('btn-violated').addEventListener('click', function() {
+      sliders.r12.value = 0.90;
+      sliders.r13.value = 0.30;
+      sliders.r14.value = 0.10;
+      sliders.r23.value = 0.45;
+      sliders.r24.value = 0.15;
+      sliders.r34.value = 0.85;
+      draw();
+      addLog('Sfericitate violata: corelatii setate la valori foarte diferite.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      var sliderIds = ['r12', 'r13', 'r14', 'r23', 'r24', 'r34'];
+      for (var i = 0; i < sliderIds.length; i++) {
+        sliders[sliderIds[i]].value = 0.60;
+      }
+      nSlider.value = 20;
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    /* Initial draw */
+    draw();
+  })();
+  </script>
+</body>
+</html>

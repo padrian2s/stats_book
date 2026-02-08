@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="bayesian-inference">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inferenta Bayesiana — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="bayesian-inference"] {
+      --sim-primary: #6366f1;
+      --sim-primary-light: #e0e7ff;
+      --sim-primary-dark: #4f46e5;
+      --sim-gradient: linear-gradient(135deg, #312e81, #6366f1);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 4px; border-radius: 2px; }
+    .legend-color.dashed { border-top: 2px dashed; background: none; }
+    .toggle-group { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.9rem; }
+    .toggle-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sim-primary); }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Inferenta Bayesiana</h1>
+    <p class="sim-subtitle">Explorati cum priorul si datele observate se combina pentru a forma posteriorul, si comparati cu estimarea frecventista</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Inferenta bayesiana combina cunostintele anterioare (priorul) cu datele observate (likelihood) pentru a obtine o distributie actualizata (posteriorul). Folosind distributia Beta ca prior conjugat pentru o proportie, posteriorul se calculeaza analitic: daca priorul este Beta(&alpha;, &beta;) si observam <em>s</em> succese si <em>f</em> esecuri, posteriorul este Beta(&alpha;+s, &beta;+f). Aceasta vizualizare arata cum priorul se actualizeaza pe masura ce adaugam date.</p>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Prior: parametrul &alpha;: <span class="slider-val" id="alpha-val">2</span>
+        </label>
+        <input type="range" id="alpha-slider" min="1" max="20" step="1" value="2">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Prior: parametrul &beta;: <span class="slider-val" id="beta-val">2</span>
+        </label>
+        <input type="range" id="beta-slider" min="1" max="20" step="1" value="2">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Date observate: succese: <span class="slider-val" id="succ-val">10</span>
+        </label>
+        <input type="range" id="succ-slider" min="0" max="50" step="1" value="10">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Date observate: esecuri: <span class="slider-val" id="fail-val">5</span>
+        </label>
+        <input type="range" id="fail-slider" min="0" max="50" step="1" value="5">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-add10">Adauga 10 observatii</button>
+        <button class="sim-btn sim-btn-primary" id="btn-uninform">Prior neinformativ</button>
+        <button class="sim-btn sim-btn-primary" id="btn-strong">Prior puternic</button>
+        <button class="sim-btn sim-btn-primary" id="btn-asym">Prior asimetric</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+      <div class="toggle-group">
+        <input type="checkbox" id="chk-freq">
+        <label for="chk-freq">Arata comparatie frecventista (interval de incredere 95%)</label>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-prior-mean">--</div>
+        <div class="stat-label">Media prior</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-post-mean">--</div>
+        <div class="stat-label">Media posterior</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mle">--</div>
+        <div class="stat-label">MLE</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-hdi-lo">--</div>
+        <div class="stat-label">HDI 95% inferior</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-hdi-hi">--</div>
+        <div class="stat-label">HDI 95% superior</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-bf">--</div>
+        <div class="stat-label">BF&#8321;&#8320;</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="520"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color dashed" style="border-color: #3b82f6;"></div> Prior Beta(&alpha;, &beta;)</div>
+        <div class="legend-item"><div class="legend-color dashed" style="border-color: #ef4444;"></div> Likelihood</div>
+        <div class="legend-item"><div class="legend-color" style="background: #7c3aed; height: 4px;"></div> Posterior Beta(&alpha;+s, &beta;+f)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(124,58,237,0.2);"></div> HDI 95%</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati parametrii prior si datele observate pentru a explora inferenta bayesiana.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvas = document.getElementById('canvas');
+    var ctx = canvas.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+
+    var alphaSlider = document.getElementById('alpha-slider');
+    var betaSlider = document.getElementById('beta-slider');
+    var succSlider = document.getElementById('succ-slider');
+    var failSlider = document.getElementById('fail-slider');
+    var chkFreq = document.getElementById('chk-freq');
+
+    // --- Math helpers ---
+
+    function gammaln(x) {
+      var c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+               -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+      var y = x, tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      var ser = 1.000000000190015;
+      for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+
+    function betaFn(a, b) {
+      return Math.exp(gammaln(a) + gammaln(b) - gammaln(a + b));
+    }
+
+    function betaPDF(x, a, b) {
+      if (x <= 0 || x >= 1) return 0;
+      if (a <= 0 || b <= 0) return 0;
+      var logPdf = (a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - gammaln(a) - gammaln(b) + gammaln(a + b);
+      return Math.exp(logPdf);
+    }
+
+    // Regularized incomplete beta function via continued fraction (Lentz)
+    function betaIncomplete(a, b, x) {
+      if (x < 0 || x > 1) return 0;
+      if (x === 0) return 0;
+      if (x === 1) return 1;
+      var lnBeta = gammaln(a) + gammaln(b) - gammaln(a + b);
+      var front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta);
+      var f = 1, c = 1, d = 0;
+      for (var i = 0; i <= 200; i++) {
+        var m = Math.floor(i / 2);
+        var numerator;
+        if (i === 0) {
+          numerator = 1;
+        } else if (i % 2 === 0) {
+          numerator = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
+        } else {
+          numerator = -((a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
+        }
+        d = 1 + numerator * d;
+        if (Math.abs(d) < 1e-30) d = 1e-30;
+        d = 1 / d;
+        c = 1 + numerator / c;
+        if (Math.abs(c) < 1e-30) c = 1e-30;
+        f *= c * d;
+        if (Math.abs(c * d - 1) < 1e-8) break;
+      }
+      return front * (f - 1) / a;
+    }
+
+    function betaCDF(x, a, b) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      if (x < (a + 1) / (a + b + 2)) {
+        return betaIncomplete(a, b, x);
+      } else {
+        return 1 - betaIncomplete(b, a, 1 - x);
+      }
+    }
+
+    // Inverse Beta CDF via bisection
+    function betaQuantile(p, a, b) {
+      var lo = 0, hi = 1, mid;
+      for (var i = 0; i < 80; i++) {
+        mid = (lo + hi) / 2;
+        if (betaCDF(mid, a, b) < p) lo = mid;
+        else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    // HDI: find narrowest interval containing 95% mass
+    // For unimodal Beta, use the equal-tailed approach as starting point,
+    // then optimize via search
+    function computeHDI(a, b, mass) {
+      if (a <= 1 && b <= 1) {
+        // U-shaped: return equal-tailed
+        return [betaQuantile((1 - mass) / 2, a, b), betaQuantile(1 - (1 - mass) / 2, a, b)];
+      }
+      // Search for narrowest interval
+      var bestLo = 0, bestHi = 1, bestWidth = 1;
+      var steps = 200;
+      var tail = 1 - mass;
+      for (var i = 0; i <= steps; i++) {
+        var pLo = tail * i / steps;
+        var pHi = 1 - tail + pLo;
+        var lo = betaQuantile(pLo, a, b);
+        var hi = betaQuantile(pHi, a, b);
+        if (hi - lo < bestWidth) {
+          bestWidth = hi - lo;
+          bestLo = lo;
+          bestHi = hi;
+        }
+      }
+      return [bestLo, bestHi];
+    }
+
+    // Likelihood function (binomial, unnormalized, as function of theta)
+    function likelihoodFn(theta, s, f) {
+      if (theta <= 0 || theta >= 1) return 0;
+      return Math.pow(theta, s) * Math.pow(1 - theta, f);
+    }
+
+    // Savage-Dickey BF10 approximation: test H0: theta=0.5
+    // BF10 = p(theta=0.5 | prior) / p(theta=0.5 | posterior)
+    function computeBF10(priorA, priorB, postA, postB) {
+      var dPrior = betaPDF(0.5, priorA, priorB);
+      var dPost = betaPDF(0.5, postA, postB);
+      if (dPost === 0) return Infinity;
+      return dPost / dPrior;
+    }
+
+    // Frequentist CI for proportion using Wald interval
+    function freqCI(s, f) {
+      var n = s + f;
+      if (n === 0) return null;
+      var p = s / n;
+      var se = Math.sqrt(p * (1 - p) / n);
+      return [Math.max(0, p - 1.96 * se), Math.min(1, p + 1.96 * se)];
+    }
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    // Sequential add animation state
+    var animQueue = [];
+    var animRunning = false;
+
+    function processAnimQueue() {
+      if (animQueue.length === 0) { animRunning = false; return; }
+      animRunning = true;
+      var item = animQueue.shift();
+      var curSucc = parseInt(succSlider.value);
+      var curFail = parseInt(failSlider.value);
+      if (item === 'success') {
+        succSlider.value = Math.min(50, curSucc + 1);
+      } else {
+        failSlider.value = Math.min(50, curFail + 1);
+      }
+      draw();
+      setTimeout(processAnimQueue, 120);
+    }
+
+    function draw() {
+      var a = parseInt(alphaSlider.value);
+      var b = parseInt(betaSlider.value);
+      var s = parseInt(succSlider.value);
+      var f = parseInt(failSlider.value);
+      var showFreq = chkFreq.checked;
+
+      // Update displays
+      document.getElementById('alpha-val').textContent = a;
+      document.getElementById('beta-val').textContent = b;
+      document.getElementById('succ-val').textContent = s;
+      document.getElementById('fail-val').textContent = f;
+
+      // Posterior parameters
+      var postA = a + s;
+      var postB = b + f;
+
+      // Means
+      var priorMean = a / (a + b);
+      var postMean = postA / (postA + postB);
+      var mle = (s + f) > 0 ? s / (s + f) : 0.5;
+
+      // HDI
+      var hdi = computeHDI(postA, postB, 0.95);
+
+      // BF10
+      var bf10 = computeBF10(a, b, postA, postB);
+
+      // Update stats bar
+      document.getElementById('stat-prior-mean').textContent = priorMean.toFixed(3);
+      document.getElementById('stat-post-mean').textContent = postMean.toFixed(3);
+      document.getElementById('stat-mle').textContent = (s + f) > 0 ? mle.toFixed(3) : '--';
+      document.getElementById('stat-hdi-lo').textContent = hdi[0].toFixed(3);
+      document.getElementById('stat-hdi-hi').textContent = hdi[1].toFixed(3);
+      document.getElementById('stat-bf').textContent = bf10 === Infinity ? '\u221e' : bf10.toFixed(2);
+
+      // Canvas
+      var W = canvas.width;
+      var H = canvas.height;
+      var pad = { top: 40, right: 40, bottom: 55, left: 55 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Compute y-max across all three curves
+      var yMax = 0;
+      var steps = 500;
+      var priorVals = new Array(steps + 1);
+      var likVals = new Array(steps + 1);
+      var postVals = new Array(steps + 1);
+
+      // Compute likelihood max for normalization
+      var likMax = 0;
+      for (var i = 0; i <= steps; i++) {
+        var theta = i / steps;
+        if (theta <= 0 || theta >= 1) { likVals[i] = 0; continue; }
+        likVals[i] = likelihoodFn(theta, s, f);
+        if (likVals[i] > likMax) likMax = likVals[i];
+      }
+
+      for (var i = 0; i <= steps; i++) {
+        var theta = i / steps;
+        priorVals[i] = betaPDF(theta, a, b);
+        postVals[i] = betaPDF(theta, postA, postB);
+        // Normalize likelihood to have same visual scale as posterior peak
+        if (likMax > 0) {
+          likVals[i] = likVals[i] / likMax;
+        }
+        if (priorVals[i] > yMax) yMax = priorVals[i];
+        if (postVals[i] > yMax) yMax = postVals[i];
+      }
+
+      // Scale likelihood to match posterior peak for visual clarity
+      var postMax = 0;
+      for (var i = 0; i <= steps; i++) {
+        if (postVals[i] > postMax) postMax = postVals[i];
+      }
+      if (postMax > 0) {
+        for (var i = 0; i <= steps; i++) {
+          likVals[i] = likVals[i] * postMax * 0.8;
+        }
+      }
+      // Recalculate yMax with scaled likelihood
+      for (var i = 0; i <= steps; i++) {
+        if (likVals[i] > yMax) yMax = likVals[i];
+      }
+
+      yMax *= 1.12;
+      if (yMax === 0) yMax = 1;
+
+      function toX(theta) { return pad.left + theta * plotW; }
+      function toY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      // Grid
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      for (var v = 0; v <= 10; v++) {
+        var gx = pad.left + (v / 10) * plotW;
+        ctx.beginPath();
+        ctx.moveTo(gx, pad.top);
+        ctx.lineTo(gx, pad.top + plotH);
+        ctx.stroke();
+      }
+
+      // HDI shaded region on posterior
+      ctx.fillStyle = 'rgba(124, 58, 237, 0.15)';
+      ctx.beginPath();
+      var hdiLoIdx = Math.round(hdi[0] * steps);
+      var hdiHiIdx = Math.round(hdi[1] * steps);
+      ctx.moveTo(toX(hdi[0]), toY(0));
+      for (var i = hdiLoIdx; i <= hdiHiIdx; i++) {
+        ctx.lineTo(toX(i / steps), toY(postVals[i]));
+      }
+      ctx.lineTo(toX(hdi[1]), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // HDI boundary lines
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.5)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(hdi[0]), toY(0));
+      ctx.lineTo(toX(hdi[0]), toY(betaPDF(hdi[0], postA, postB)));
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(toX(hdi[1]), toY(0));
+      ctx.lineTo(toX(hdi[1]), toY(betaPDF(hdi[1], postA, postB)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // HDI labels
+      ctx.fillStyle = '#7c3aed';
+      ctx.font = 'bold 10px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText(hdi[0].toFixed(3), toX(hdi[0]), toY(0) + 12);
+      ctx.fillText(hdi[1].toFixed(3), toX(hdi[1]), toY(0) + 12);
+      ctx.fillText('HDI 95%', toX((hdi[0] + hdi[1]) / 2), toY(betaPDF((hdi[0] + hdi[1]) / 2, postA, postB)) - 6);
+
+      // Frequentist CI overlay
+      if (showFreq && (s + f) > 0) {
+        var ci = freqCI(s, f);
+        if (ci) {
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+          ctx.fillRect(toX(ci[0]), pad.top, toX(ci[1]) - toX(ci[0]), plotH);
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(toX(ci[0]), pad.top);
+          ctx.lineTo(toX(ci[0]), pad.top + plotH);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(toX(ci[1]), pad.top);
+          ctx.lineTo(toX(ci[1]), pad.top + plotH);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#d97706';
+          ctx.font = 'bold 10px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText('CI freq. 95%', toX((ci[0] + ci[1]) / 2), pad.top + 14);
+        }
+      }
+
+      // Draw Prior (dashed blue)
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 5]);
+      ctx.beginPath();
+      for (var i = 0; i <= steps; i++) {
+        var x = toX(i / steps);
+        var y = toY(priorVals[i]);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw Likelihood (dashed red)
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (var i = 0; i <= steps; i++) {
+        var x = toX(i / steps);
+        var y = toY(likVals[i]);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw Posterior (solid purple, thick)
+      ctx.strokeStyle = '#7c3aed';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (var i = 0; i <= steps; i++) {
+        var x = toX(i / steps);
+        var y = toY(postVals[i]);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Vertical reference lines: prior mean, posterior mean, MLE
+      // Prior mean (blue dotted)
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(priorMean), toY(0));
+      ctx.lineTo(toX(priorMean), pad.top + 5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#3b82f6';
+      ctx.font = 'bold 11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Prior: ' + priorMean.toFixed(2), toX(priorMean), pad.top - 4);
+
+      // Posterior mean (purple dotted)
+      ctx.strokeStyle = '#7c3aed';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(postMean), toY(0));
+      ctx.lineTo(toX(postMean), pad.top + 5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#7c3aed';
+      ctx.font = 'bold 11px system-ui';
+      ctx.fillText('Post: ' + postMean.toFixed(2), toX(postMean), pad.top - 16);
+
+      // MLE (green dotted)
+      if (s + f > 0) {
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(mle), toY(0));
+        ctx.lineTo(toX(mle), pad.top + 5);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 11px system-ui';
+        ctx.fillText('MLE: ' + mle.toFixed(2), toX(mle), pad.top - 28);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // X-axis labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      for (var v = 0; v <= 10; v++) {
+        var xVal = v / 10;
+        ctx.fillText(xVal.toFixed(1), toX(xVal), pad.top + plotH + 20);
+        ctx.beginPath();
+        ctx.moveTo(toX(xVal), pad.top + plotH);
+        ctx.lineTo(toX(xVal), pad.top + plotH + 5);
+        ctx.stroke();
+      }
+      ctx.fillText('\u03B8 (probabilitatea de succes)', pad.left + plotW / 2, pad.top + plotH + 42);
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(16, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Densitate', 0, 0);
+      ctx.restore();
+
+      // Info text on canvas
+      ctx.font = '12px system-ui';
+      ctx.fillStyle = '#6b7280';
+      ctx.textAlign = 'right';
+      ctx.fillText('Prior: Beta(' + a + ', ' + b + ')  |  Posterior: Beta(' + postA + ', ' + postB + ')  |  Date: ' + s + 's/' + f + 'f', pad.left + plotW - 5, pad.top + plotH - 10);
+    }
+
+    // Event listeners
+    alphaSlider.addEventListener('input', draw);
+    betaSlider.addEventListener('input', draw);
+    succSlider.addEventListener('input', draw);
+    failSlider.addEventListener('input', draw);
+    chkFreq.addEventListener('change', function() {
+      draw();
+      addLog(chkFreq.checked ? 'Comparatie frecventista activata.' : 'Comparatie frecventista dezactivata.');
+    });
+
+    document.getElementById('btn-add10').addEventListener('click', function() {
+      // Generate 10 observations with probability = current MLE or posterior mean
+      var a = parseInt(alphaSlider.value);
+      var b = parseInt(betaSlider.value);
+      var s = parseInt(succSlider.value);
+      var f = parseInt(failSlider.value);
+      var trueP = (s + f > 0) ? s / (s + f) : a / (a + b);
+      var newSucc = 0;
+      for (var i = 0; i < 10; i++) {
+        if (Math.random() < trueP) newSucc++;
+      }
+      var newFail = 10 - newSucc;
+      // Animate addition
+      animQueue = [];
+      for (var i = 0; i < newSucc; i++) animQueue.push('success');
+      for (var i = 0; i < newFail; i++) animQueue.push('failure');
+      // Shuffle for realism
+      for (var i = animQueue.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = animQueue[i]; animQueue[i] = animQueue[j]; animQueue[j] = tmp;
+      }
+      addLog('Adaugam 10 observatii (p\u2248' + trueP.toFixed(2) + '): ' + newSucc + ' succese, ' + newFail + ' esecuri');
+      if (!animRunning) processAnimQueue();
+    });
+
+    document.getElementById('btn-uninform').addEventListener('click', function() {
+      alphaSlider.value = 1;
+      betaSlider.value = 1;
+      draw();
+      addLog('Prior neinformativ setat: Beta(1, 1) - distributie uniforma.');
+    });
+
+    document.getElementById('btn-strong').addEventListener('click', function() {
+      alphaSlider.value = 20;
+      betaSlider.value = 20;
+      draw();
+      addLog('Prior puternic setat: Beta(20, 20) - concentrat in jurul lui 0.5.');
+    });
+
+    document.getElementById('btn-asym').addEventListener('click', function() {
+      alphaSlider.value = 2;
+      betaSlider.value = 8;
+      draw();
+      addLog('Prior asimetric setat: Beta(2, 8) - prior care favorizeaza valori mici ale lui \u03B8.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      alphaSlider.value = 2;
+      betaSlider.value = 2;
+      succSlider.value = 10;
+      failSlider.value = 5;
+      chkFreq.checked = false;
+      animQueue = [];
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="loglinear-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analiza Loglineara — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="loglinear-sim"] {
+      --sim-primary: #be185d;
+      --sim-primary-light: #fce7f3;
+      --sim-primary-dark: #9d174d;
+      --sim-gradient: linear-gradient(135deg, #831843, #be185d);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+
+    .contingency-section { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 20px; }
+    .contingency-section h4 { margin: 0 0 12px; font-size: 0.95rem; color: #374151; }
+
+    .table-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px; }
+    @media (max-width: 768px) { .table-pair { grid-template-columns: 1fr; } }
+
+    .freq-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-family: var(--font-code); }
+    .freq-table caption { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; color: #374151; margin-bottom: 6px; text-align: left; }
+    .freq-table th { background: var(--sim-primary); color: #fff; padding: 8px 10px; text-align: center; font-weight: 600; font-size: 0.78rem; }
+    .freq-table th:first-child { border-radius: 6px 0 0 0; }
+    .freq-table th:last-child { border-radius: 0 6px 0 0; }
+    .freq-table td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; text-align: center; }
+    .freq-table td:first-child { font-weight: 700; background: #f9fafb; text-align: left; }
+    .freq-table input[type="number"] { width: 60px; padding: 4px 6px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center; font-family: var(--font-code); font-size: 0.85rem; }
+    .freq-table input[type="number"]:focus { outline: none; border-color: var(--sim-primary); box-shadow: 0 0 0 2px var(--sim-primary-light); }
+
+    .expected-val { color: #6b7280; font-size: 0.82rem; }
+
+    .residual-pos { color: #059669; font-weight: 700; }
+    .residual-neg { color: #dc2626; font-weight: 700; }
+    .residual-neutral { color: #6b7280; }
+
+    .model-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .model-btn { padding: 8px 14px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: #374151; transition: all 0.2s; }
+    .model-btn:hover { border-color: var(--sim-primary-light); background: #fdf2f8; }
+    .model-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+
+    .model-info { background: #fdf2f8; border-left: 3px solid var(--sim-primary); padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.88rem; color: #831843; }
+    .model-formula { font-family: var(--font-code); font-size: 0.82rem; background: #fff; padding: 6px 10px; border-radius: 4px; display: inline-block; margin-top: 6px; }
+
+    .residuals-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-family: var(--font-code); margin-top: 12px; }
+    .residuals-table th { background: #f3f4f6; padding: 6px 10px; font-weight: 600; color: #374151; text-align: center; border-bottom: 2px solid #d1d5db; }
+    .residuals-table td { padding: 6px 10px; text-align: center; border-bottom: 1px solid #e5e7eb; }
+
+    .fit-summary { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px 20px; margin-bottom: 20px; }
+    .fit-summary h4 { margin: 0 0 10px; font-size: 0.9rem; }
+    .fit-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.88rem; border-bottom: 1px solid #f3f4f6; }
+    .fit-row:last-child { border-bottom: none; }
+    .fit-label { color: #6b7280; }
+    .fit-value { font-weight: 700; font-family: var(--font-code); color: #111827; }
+    .fit-significant { color: #dc2626; }
+    .fit-nonsignificant { color: #059669; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Analiza Loglineara</h1>
+    <p class="sim-subtitle">Explorati modele loglineare pentru tabele de contingenta 2x2x2 cu trei variabile categoriale</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Analiza loglineara modeleaza frecventele dintr-un tabel de contingenta multidimensional. Putem compara modele cu diferite combinatii de efecte principale si interactiuni. Un model se potriveste bine datelor cand statistica G&sup2; (raportul de verosimilitate) este nesemnificativa, adica frecventele asteptate sub model sunt aproape de cele observate.</p>
+    </div>
+
+    <div class="model-info" id="model-info">
+      Selectati un model din lista de mai jos pentru a vedea frecventele asteptate si potrivirea modelului.
+    </div>
+
+    <!-- Model Selector -->
+    <div class="contingency-section">
+      <h4>Selectati modelul</h4>
+      <div class="model-selector" id="model-selector">
+        <button class="model-btn active" data-model="saturated">Saturant (A&times;B&times;C)</button>
+        <button class="model-btn" data-model="no3way">Fara interact. ord. 3</button>
+        <button class="model-btn" data-model="ab_ac">A&times;B + A&times;C</button>
+        <button class="model-btn" data-model="ab_bc">A&times;B + B&times;C</button>
+        <button class="model-btn" data-model="ac_bc">A&times;C + B&times;C</button>
+        <button class="model-btn" data-model="ab_only">Doar A&times;B</button>
+        <button class="model-btn" data-model="ac_only">Doar A&times;C</button>
+        <button class="model-btn" data-model="bc_only">Doar B&times;C</button>
+        <button class="model-btn" data-model="main">Efecte principale</button>
+        <button class="model-btn" data-model="null">Modelul nul</button>
+      </div>
+      <div class="model-formula" id="model-formula">ln(F<sub>ijk</sub>) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AB</sub> + &lambda;<sub>AC</sub> + &lambda;<sub>BC</sub> + &lambda;<sub>ABC</sub></div>
+    </div>
+
+    <!-- Data Presets -->
+    <div class="controls-panel" style="margin-bottom: 20px;">
+      <label class="control-label" style="margin-bottom: 8px;">Generati date predefinite:</label>
+      <div class="sim-btn-group">
+        <button class="sim-btn sim-btn-primary" id="btn-independent">Independente</button>
+        <button class="sim-btn sim-btn-primary" id="btn-ab-interaction">Interactiune A&times;B</button>
+        <button class="sim-btn sim-btn-primary" id="btn-3way">Interactiune ord. 3</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-random">Date aleatoare</button>
+      </div>
+    </div>
+
+    <!-- Contingency Tables -->
+    <div class="contingency-section">
+      <h4>Frecvente observate (editabile)</h4>
+      <div class="table-pair">
+        <div>
+          <table class="freq-table">
+            <caption>C = nivel 1 (C&#8321;)</caption>
+            <tr><th></th><th>B&#8321;</th><th>B&#8322;</th></tr>
+            <tr><td>A&#8321;</td><td><input type="number" id="o000" min="1" max="999" value="30"></td><td><input type="number" id="o010" min="1" max="999" value="20"></td></tr>
+            <tr><td>A&#8322;</td><td><input type="number" id="o100" min="1" max="999" value="25"></td><td><input type="number" id="o110" min="1" max="999" value="25"></td></tr>
+          </table>
+        </div>
+        <div>
+          <table class="freq-table">
+            <caption>C = nivel 2 (C&#8322;)</caption>
+            <tr><th></th><th>B&#8321;</th><th>B&#8322;</th></tr>
+            <tr><td>A&#8321;</td><td><input type="number" id="o001" min="1" max="999" value="25"></td><td><input type="number" id="o011" min="1" max="999" value="25"></td></tr>
+            <tr><td>A&#8322;</td><td><input type="number" id="o101" min="1" max="999" value="20"></td><td><input type="number" id="o111" min="1" max="999" value="30"></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expected Frequencies -->
+    <div class="contingency-section" id="expected-section">
+      <h4>Frecvente asteptate sub modelul selectat</h4>
+      <div class="table-pair">
+        <div>
+          <table class="freq-table">
+            <caption>C = nivel 1 (C&#8321;)</caption>
+            <tr><th></th><th>B&#8321;</th><th>B&#8322;</th></tr>
+            <tr><td>A&#8321;</td><td><span class="expected-val" id="e000">--</span></td><td><span class="expected-val" id="e010">--</span></td></tr>
+            <tr><td>A&#8322;</td><td><span class="expected-val" id="e100">--</span></td><td><span class="expected-val" id="e110">--</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <table class="freq-table">
+            <caption>C = nivel 2 (C&#8322;)</caption>
+            <tr><th></th><th>B&#8321;</th><th>B&#8322;</th></tr>
+            <tr><td>A&#8321;</td><td><span class="expected-val" id="e001">--</span></td><td><span class="expected-val" id="e011">--</span></td></tr>
+            <tr><td>A&#8322;</td><td><span class="expected-val" id="e101">--</span></td><td><span class="expected-val" id="e111">--</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Residuals -->
+    <div class="contingency-section" id="residuals-section">
+      <h4>Reziduuri standardizate</h4>
+      <table class="residuals-table">
+        <tr><th>Celula</th><th>Observat</th><th>Asteptat</th><th>Reziduu std.</th></tr>
+        <tr id="res-row-000"><td>A&#8321;B&#8321;C&#8321;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-010"><td>A&#8321;B&#8322;C&#8321;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-100"><td>A&#8322;B&#8321;C&#8321;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-110"><td>A&#8322;B&#8322;C&#8321;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-001"><td>A&#8321;B&#8321;C&#8322;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-011"><td>A&#8321;B&#8322;C&#8322;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-101"><td>A&#8322;B&#8321;C&#8322;</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr id="res-row-111"><td>A&#8322;B&#8322;C&#8322;</td><td>--</td><td>--</td><td>--</td></tr>
+      </table>
+    </div>
+
+    <!-- Fit Summary -->
+    <div class="fit-summary" id="fit-summary">
+      <h4>Potrivirea modelului</h4>
+      <div class="fit-row"><span class="fit-label">G&sup2; (devian&tcedil;a)</span><span class="fit-value" id="fit-g2">--</span></div>
+      <div class="fit-row"><span class="fit-label">Grade de libertate (df)</span><span class="fit-value" id="fit-df">--</span></div>
+      <div class="fit-row"><span class="fit-label">p-valoare</span><span class="fit-value" id="fit-p">--</span></div>
+      <div class="fit-row"><span class="fit-label">AIC</span><span class="fit-value" id="fit-aic">--</span></div>
+      <div class="fit-row"><span class="fit-label">BIC</span><span class="fit-value" id="fit-bic">--</span></div>
+      <div class="fit-row"><span class="fit-label">Verdict</span><span class="fit-value" id="fit-verdict">--</span></div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-g2">--</div>
+        <div class="stat-label">G&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-df">--</div>
+        <div class="stat-label">df</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-p">--</div>
+        <div class="stat-label">p</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-aic">--</div>
+        <div class="stat-label">AIC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-bic">--</div>
+        <div class="stat-label">BIC</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="500"></canvas>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Editati frecventele sau generati date predefinite.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    // Cell indices: ijk where i=A, j=B, k=C (each 0 or 1)
+    const cellKeys = ['000','010','100','110','001','011','101','111'];
+    const cellLabels = ['A1B1C1','A1B2C1','A2B1C1','A2B2C1','A1B1C2','A1B2C2','A2B1C2','A2B2C2'];
+
+    let currentModel = 'saturated';
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function getObserved() {
+      const o = {};
+      cellKeys.forEach(function(k) {
+        o[k] = Math.max(1, parseInt(document.getElementById('o' + k).value) || 1);
+      });
+      return o;
+    }
+
+    function setObserved(vals) {
+      cellKeys.forEach(function(k) {
+        document.getElementById('o' + k).value = vals[k];
+      });
+    }
+
+    // Marginal computation helpers
+    function sumAll(o) { let s = 0; cellKeys.forEach(function(k){ s += o[k]; }); return s; }
+
+    function margA(o, a) {
+      let s = 0;
+      cellKeys.forEach(function(k){ if (parseInt(k[0]) === a) s += o[k]; });
+      return s;
+    }
+    function margB(o, b) {
+      let s = 0;
+      cellKeys.forEach(function(k){ if (parseInt(k[1]) === b) s += o[k]; });
+      return s;
+    }
+    function margC(o, c) {
+      let s = 0;
+      cellKeys.forEach(function(k){ if (parseInt(k[2]) === c) s += o[k]; });
+      return s;
+    }
+    function margAB(o, a, b) {
+      let s = 0;
+      cellKeys.forEach(function(k){ if (parseInt(k[0]) === a && parseInt(k[1]) === b) s += o[k]; });
+      return s;
+    }
+    function margAC(o, a, c) {
+      let s = 0;
+      cellKeys.forEach(function(k){ if (parseInt(k[0]) === a && parseInt(k[2]) === c) s += o[k]; });
+      return s;
+    }
+    function margBC(o, b, c) {
+      let s = 0;
+      cellKeys.forEach(function(k){ if (parseInt(k[1]) === b && parseInt(k[2]) === c) s += o[k]; });
+      return s;
+    }
+
+    // Compute expected frequencies using IPF (Iterative Proportional Fitting)
+    function computeExpected(o, model) {
+      var N = sumAll(o);
+      var e = {};
+
+      if (model === 'saturated') {
+        // Saturated model: expected = observed
+        cellKeys.forEach(function(k) { e[k] = o[k]; });
+        return e;
+      }
+
+      // Determine which marginals to preserve
+      var margins = getModelMargins(model);
+
+      // Initialize expected to uniform
+      cellKeys.forEach(function(k) { e[k] = N / 8; });
+
+      // IPF iterations
+      for (var iter = 0; iter < 100; iter++) {
+        margins.forEach(function(margin) {
+          if (margin === 'AB') {
+            for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) {
+              var obsM = margAB(o, a, b);
+              var expM = 0;
+              cellKeys.forEach(function(k){ if (parseInt(k[0])===a && parseInt(k[1])===b) expM += e[k]; });
+              if (expM > 0) {
+                var ratio = obsM / expM;
+                cellKeys.forEach(function(k){ if (parseInt(k[0])===a && parseInt(k[1])===b) e[k] *= ratio; });
+              }
+            }
+          } else if (margin === 'AC') {
+            for (var a = 0; a < 2; a++) for (var c = 0; c < 2; c++) {
+              var obsM = margAC(o, a, c);
+              var expM = 0;
+              cellKeys.forEach(function(k){ if (parseInt(k[0])===a && parseInt(k[2])===c) expM += e[k]; });
+              if (expM > 0) {
+                var ratio = obsM / expM;
+                cellKeys.forEach(function(k){ if (parseInt(k[0])===a && parseInt(k[2])===c) e[k] *= ratio; });
+              }
+            }
+          } else if (margin === 'BC') {
+            for (var b = 0; b < 2; b++) for (var c = 0; c < 2; c++) {
+              var obsM = margBC(o, b, c);
+              var expM = 0;
+              cellKeys.forEach(function(k){ if (parseInt(k[1])===b && parseInt(k[2])===c) expM += e[k]; });
+              if (expM > 0) {
+                var ratio = obsM / expM;
+                cellKeys.forEach(function(k){ if (parseInt(k[1])===b && parseInt(k[2])===c) e[k] *= ratio; });
+              }
+            }
+          } else if (margin === 'A') {
+            for (var a = 0; a < 2; a++) {
+              var obsM = margA(o, a);
+              var expM = 0;
+              cellKeys.forEach(function(k){ if (parseInt(k[0])===a) expM += e[k]; });
+              if (expM > 0) {
+                var ratio = obsM / expM;
+                cellKeys.forEach(function(k){ if (parseInt(k[0])===a) e[k] *= ratio; });
+              }
+            }
+          } else if (margin === 'B') {
+            for (var b = 0; b < 2; b++) {
+              var obsM = margB(o, b);
+              var expM = 0;
+              cellKeys.forEach(function(k){ if (parseInt(k[1])===b) expM += e[k]; });
+              if (expM > 0) {
+                var ratio = obsM / expM;
+                cellKeys.forEach(function(k){ if (parseInt(k[1])===b) e[k] *= ratio; });
+              }
+            }
+          } else if (margin === 'C') {
+            for (var c = 0; c < 2; c++) {
+              var obsM = margC(o, c);
+              var expM = 0;
+              cellKeys.forEach(function(k){ if (parseInt(k[2])===c) expM += e[k]; });
+              if (expM > 0) {
+                var ratio = obsM / expM;
+                cellKeys.forEach(function(k){ if (parseInt(k[2])===c) e[k] *= ratio; });
+              }
+            }
+          }
+        });
+      }
+
+      return e;
+    }
+
+    function getModelMargins(model) {
+      switch(model) {
+        case 'saturated': return ['AB','AC','BC']; // placeholder, won't be used
+        case 'no3way': return ['AB','AC','BC'];
+        case 'ab_ac': return ['AB','AC'];
+        case 'ab_bc': return ['AB','BC'];
+        case 'ac_bc': return ['AC','BC'];
+        case 'ab_only': return ['AB','C'];
+        case 'ac_only': return ['AC','B'];
+        case 'bc_only': return ['BC','A'];
+        case 'main': return ['A','B','C'];
+        case 'null': return [];
+        default: return ['AB','AC','BC'];
+      }
+    }
+
+    function getModelDf(model) {
+      // df = number of cells - 1 - number of independent parameters
+      // For 2x2x2 (8 cells):
+      switch(model) {
+        case 'saturated': return 0;
+        case 'no3way': return 1;
+        case 'ab_ac': return 2;
+        case 'ab_bc': return 2;
+        case 'ac_bc': return 2;
+        case 'ab_only': return 3;
+        case 'ac_only': return 3;
+        case 'bc_only': return 3;
+        case 'main': return 4;
+        case 'null': return 7;
+        default: return 0;
+      }
+    }
+
+    function getModelFormula(model) {
+      switch(model) {
+        case 'saturated': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AB</sub> + &lambda;<sub>AC</sub> + &lambda;<sub>BC</sub> + &lambda;<sub>ABC</sub>';
+        case 'no3way': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AB</sub> + &lambda;<sub>AC</sub> + &lambda;<sub>BC</sub>';
+        case 'ab_ac': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AB</sub> + &lambda;<sub>AC</sub>';
+        case 'ab_bc': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AB</sub> + &lambda;<sub>BC</sub>';
+        case 'ac_bc': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AC</sub> + &lambda;<sub>BC</sub>';
+        case 'ab_only': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AB</sub>';
+        case 'ac_only': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>AC</sub>';
+        case 'bc_only': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub> + &lambda;<sub>BC</sub>';
+        case 'main': return 'ln(F) = &lambda; + &lambda;<sub>A</sub> + &lambda;<sub>B</sub> + &lambda;<sub>C</sub>';
+        case 'null': return 'ln(F) = &lambda; (toate celulele egale)';
+        default: return '';
+      }
+    }
+
+    function getModelName(model) {
+      switch(model) {
+        case 'saturated': return 'Modelul saturant';
+        case 'no3way': return 'Fara interactiunea de ordin 3';
+        case 'ab_ac': return 'Interactiuni A\u00D7B + A\u00D7C';
+        case 'ab_bc': return 'Interactiuni A\u00D7B + B\u00D7C';
+        case 'ac_bc': return 'Interactiuni A\u00D7C + B\u00D7C';
+        case 'ab_only': return 'Doar interactiunea A\u00D7B';
+        case 'ac_only': return 'Doar interactiunea A\u00D7C';
+        case 'bc_only': return 'Doar interactiunea B\u00D7C';
+        case 'main': return 'Doar efecte principale';
+        case 'null': return 'Modelul nul (independenta)';
+        default: return '';
+      }
+    }
+
+    // Chi-square p-value approximation using regularized incomplete gamma function
+    function gammainc(a, x) {
+      // Lower regularized incomplete gamma function using series expansion
+      if (x < 0) return 0;
+      if (x === 0) return 0;
+      var sum = 0, term = 1.0 / a;
+      sum = term;
+      for (var n = 1; n < 200; n++) {
+        term *= x / (a + n);
+        sum += term;
+        if (Math.abs(term) < 1e-12 * Math.abs(sum)) break;
+      }
+      return sum * Math.exp(-x + a * Math.log(x) - lgamma(a));
+    }
+
+    function lgamma(x) {
+      // Lanczos approximation
+      var g = 7;
+      var coef = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+        771.32342877765313, -176.61502916214059, 12.507343278686905,
+        -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+      if (x < 0.5) {
+        return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+      }
+      x -= 1;
+      var a = coef[0];
+      var t = x + g + 0.5;
+      for (var i = 1; i < g + 2; i++) {
+        a += coef[i] / (x + i);
+      }
+      return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+    }
+
+    function chi2pvalue(x, df) {
+      if (df <= 0 || x <= 0) return 1;
+      var p = gammainc(df / 2, x / 2);
+      return Math.max(0, Math.min(1, 1 - p));
+    }
+
+    function computeG2(o, e) {
+      var g2 = 0;
+      cellKeys.forEach(function(k) {
+        if (o[k] > 0 && e[k] > 0) {
+          g2 += 2 * o[k] * Math.log(o[k] / e[k]);
+        }
+      });
+      return g2;
+    }
+
+    function computeResiduals(o, e) {
+      var res = {};
+      cellKeys.forEach(function(k) {
+        if (e[k] > 0) {
+          res[k] = (o[k] - e[k]) / Math.sqrt(e[k]);
+        } else {
+          res[k] = 0;
+        }
+      });
+      return res;
+    }
+
+    function getNumParams(model) {
+      return 8 - getModelDf(model);
+    }
+
+    function update() {
+      var o = getObserved();
+      var e = computeExpected(o, currentModel);
+      var g2 = computeG2(o, e);
+      var df = getModelDf(currentModel);
+      var p = chi2pvalue(g2, df);
+      var residuals = computeResiduals(o, e);
+      var N = sumAll(o);
+      var nParams = getNumParams(currentModel);
+      var aic = g2 - 2 * df;
+      var bic = g2 - df * Math.log(N);
+
+      // Update expected frequency display
+      cellKeys.forEach(function(k) {
+        document.getElementById('e' + k).textContent = e[k].toFixed(2);
+      });
+
+      // Update residuals table
+      cellKeys.forEach(function(k, i) {
+        var row = document.getElementById('res-row-' + k);
+        var cells = row.getElementsByTagName('td');
+        cells[1].textContent = o[k];
+        cells[2].textContent = e[k].toFixed(2);
+        var r = residuals[k];
+        cells[3].textContent = r.toFixed(3);
+        if (Math.abs(r) > 1.96) {
+          cells[3].className = r > 0 ? 'residual-pos' : 'residual-neg';
+        } else {
+          cells[3].className = 'residual-neutral';
+        }
+      });
+
+      // Update fit summary
+      document.getElementById('fit-g2').textContent = currentModel === 'saturated' ? '0.000 (perfect)' : g2.toFixed(3);
+      document.getElementById('fit-df').textContent = df;
+
+      if (currentModel === 'saturated') {
+        document.getElementById('fit-p').textContent = '---';
+        document.getElementById('fit-p').className = 'fit-value';
+        document.getElementById('fit-verdict').textContent = 'Potrivire perfecta (model saturant)';
+        document.getElementById('fit-verdict').className = 'fit-value fit-nonsignificant';
+      } else {
+        document.getElementById('fit-p').textContent = p < 0.001 ? '< 0.001' : p.toFixed(4);
+        document.getElementById('fit-p').className = 'fit-value ' + (p < 0.05 ? 'fit-significant' : 'fit-nonsignificant');
+
+        if (p >= 0.05) {
+          document.getElementById('fit-verdict').textContent = 'Modelul se potriveste (p >= 0.05)';
+          document.getElementById('fit-verdict').className = 'fit-value fit-nonsignificant';
+        } else {
+          document.getElementById('fit-verdict').textContent = 'Modelul NU se potriveste (p < 0.05)';
+          document.getElementById('fit-verdict').className = 'fit-value fit-significant';
+        }
+      }
+
+      document.getElementById('fit-aic').textContent = currentModel === 'saturated' ? '0.000' : aic.toFixed(3);
+      document.getElementById('fit-bic').textContent = currentModel === 'saturated' ? '0.000' : bic.toFixed(3);
+
+      // Update stats bar
+      document.getElementById('stat-g2').textContent = currentModel === 'saturated' ? '0' : g2.toFixed(2);
+      document.getElementById('stat-df').textContent = df;
+      document.getElementById('stat-p').textContent = currentModel === 'saturated' ? '---' : (p < 0.001 ? '<.001' : p.toFixed(3));
+      document.getElementById('stat-aic').textContent = currentModel === 'saturated' ? '0' : aic.toFixed(1);
+      document.getElementById('stat-bic').textContent = currentModel === 'saturated' ? '0' : bic.toFixed(1);
+
+      // Update model info
+      document.getElementById('model-formula').innerHTML = getModelFormula(currentModel);
+      document.getElementById('model-info').innerHTML = '<strong>' + getModelName(currentModel) + '</strong> &mdash; ' +
+        (currentModel === 'saturated'
+          ? 'Contine toti parametrii posibili. Se potriveste perfect, dar nu simplifica datele.'
+          : 'df = ' + df + ', parametri = ' + nParams + '. ' +
+            (p >= 0.05 ? 'Modelul retine informatia esentiala din date.' : 'Modelul pierde informatie semnificativa.')
+        );
+
+      drawChart(o, e, residuals);
+    }
+
+    function drawChart(o, e, residuals) {
+      var W = canvas.width, H = canvas.height;
+      var pad = { top: 40, right: 30, bottom: 80, left: 60 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Find max value for scale
+      var maxVal = 0;
+      cellKeys.forEach(function(k) {
+        maxVal = Math.max(maxVal, o[k], e[k]);
+      });
+      maxVal = Math.ceil(maxVal * 1.15);
+      if (maxVal < 10) maxVal = 10;
+
+      // Grid lines
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      var nGrid = 5;
+      for (var i = 0; i <= nGrid; i++) {
+        var y = pad.top + plotH - (i / nGrid) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '11px system-ui';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(maxVal * i / nGrid).toString(), pad.left - 8, y + 4);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(16, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.fillText('Frecventa', 0, 0);
+      ctx.restore();
+
+      // Draw grouped bars: 8 groups (one per cell), 2 bars each (observed & expected)
+      var groupCount = 8;
+      var groupWidth = plotW / groupCount;
+      var barWidth = groupWidth * 0.32;
+      var gap = groupWidth * 0.06;
+
+      // Colors for C layers
+      var obsColors = ['#be185d', '#ec4899']; // C1 dark rose, C2 pink
+      var expColors = ['rgba(190,24,93,0.35)', 'rgba(236,72,153,0.35)'];
+
+      // Order: group by C layer visually
+      // C1: 000, 010, 100, 110
+      // C2: 001, 011, 101, 111
+      var displayOrder = ['000','010','100','110','001','011','101','111'];
+      var displayLabels = ['A\u2081B\u2081','A\u2081B\u2082','A\u2082B\u2081','A\u2082B\u2082','A\u2081B\u2081','A\u2081B\u2082','A\u2082B\u2081','A\u2082B\u2082'];
+
+      for (var gi = 0; gi < groupCount; gi++) {
+        var k = displayOrder[gi];
+        var cIdx = parseInt(k[2]); // C index
+        var x0 = pad.left + gi * groupWidth;
+
+        // Observed bar
+        var bh = (o[k] / maxVal) * plotH;
+        var bx = x0 + gap;
+        var by = pad.top + plotH - bh;
+        ctx.fillStyle = obsColors[cIdx];
+        ctx.fillRect(bx, by, barWidth, bh);
+
+        // Observed value on top
+        ctx.fillStyle = '#374151';
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(o[k].toString(), bx + barWidth / 2, by - 4);
+
+        // Expected bar
+        var eh = (e[k] / maxVal) * plotH;
+        var ex = x0 + gap + barWidth + gap;
+        var ey = pad.top + plotH - eh;
+        ctx.fillStyle = expColors[cIdx];
+        ctx.fillRect(ex, ey, barWidth, eh);
+
+        // Expected dashed border
+        ctx.strokeStyle = obsColors[cIdx];
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(ex, ey, barWidth, eh);
+        ctx.setLineDash([]);
+
+        // Expected value on top
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '10px system-ui';
+        ctx.fillText(e[k].toFixed(1), ex + barWidth / 2, ey - 4);
+
+        // Cell label
+        ctx.fillStyle = '#374151';
+        ctx.font = '10px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(displayLabels[gi], x0 + groupWidth / 2, pad.top + plotH + 16);
+
+        // Separator between C1 and C2 groups
+        if (gi === 3) {
+          ctx.strokeStyle = '#d1d5db';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x0 + groupWidth, pad.top);
+          ctx.lineTo(x0 + groupWidth, pad.top + plotH + 30);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // C labels
+      ctx.fillStyle = '#be185d';
+      ctx.font = 'bold 12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('C\u2081', pad.left + 2 * groupWidth, pad.top + plotH + 38);
+      ctx.fillStyle = '#ec4899';
+      ctx.fillText('C\u2082', pad.left + 6 * groupWidth, pad.top + plotH + 38);
+
+      // Legend
+      var lx = pad.left + plotW - 180;
+      var ly = pad.top + 10;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(lx - 8, ly - 4, 190, 52);
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(lx - 8, ly - 4, 190, 52);
+
+      ctx.fillStyle = '#be185d';
+      ctx.fillRect(lx, ly + 4, 14, 10);
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Observat', lx + 20, ly + 13);
+
+      ctx.fillStyle = 'rgba(190,24,93,0.35)';
+      ctx.fillRect(lx, ly + 24, 14, 10);
+      ctx.strokeStyle = '#be185d';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 2]);
+      ctx.strokeRect(lx, ly + 24, 14, 10);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#374151';
+      ctx.fillText('Asteptat (model)', lx + 20, ly + 33);
+
+      // Title
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 13px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Frecvente observate vs. asteptate — ' + getModelName(currentModel), pad.left + 4, pad.top - 10);
+    }
+
+    // Model selection
+    document.getElementById('model-selector').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('.model-btn');
+      if (!btn) return;
+      document.querySelectorAll('.model-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentModel = btn.getAttribute('data-model');
+      addLog('Model selectat: ' + getModelName(currentModel));
+      update();
+    });
+
+    // Input change listeners
+    cellKeys.forEach(function(k) {
+      document.getElementById('o' + k).addEventListener('input', function() {
+        update();
+      });
+    });
+
+    // Preset: Independent data
+    document.getElementById('btn-independent').addEventListener('click', function() {
+      var vals = { '000': 25, '010': 25, '100': 25, '110': 25, '001': 25, '011': 25, '101': 25, '111': 25 };
+      setObserved(vals);
+      addLog('Date generate: Independenta completa (toate celulele egale).');
+      update();
+    });
+
+    // Preset: A x B interaction
+    document.getElementById('btn-ab-interaction').addEventListener('click', function() {
+      var vals = { '000': 40, '010': 10, '100': 10, '110': 40, '001': 40, '011': 10, '101': 10, '111': 40 };
+      setObserved(vals);
+      addLog('Date generate: Interactiune puternica A\u00D7B (aceeasi structura in ambele niveluri C).');
+      update();
+    });
+
+    // Preset: 3-way interaction
+    document.getElementById('btn-3way').addEventListener('click', function() {
+      var vals = { '000': 40, '010': 10, '100': 10, '110': 40, '001': 10, '011': 40, '101': 40, '111': 10 };
+      setObserved(vals);
+      addLog('Date generate: Interactiune de ordin 3 (asocierea A\u00D7B se inverseaza in functie de C).');
+      update();
+    });
+
+    // Random data
+    document.getElementById('btn-random').addEventListener('click', function() {
+      var vals = {};
+      cellKeys.forEach(function(k) {
+        vals[k] = Math.floor(Math.random() * 45) + 5;
+      });
+      setObserved(vals);
+      addLog('Date aleatoare generate.');
+      update();
+    });
+
+    // Initial update
+    update();
+  })();
+  </script>
+</body>
+</html>

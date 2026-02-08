@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="chi-square">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testul Chi-Patrat — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="chi-square"] {
+      --sim-primary: #f43f5e;
+      --sim-primary-light: #ffe4e6;
+      --sim-primary-dark: #e11d48;
+      --sim-gradient: linear-gradient(135deg, #881337, #f43f5e);
+    }
+    .table-grid { display: inline-block; margin: 12px 0; }
+    .freq-table { border-collapse: collapse; font-size: 0.88rem; }
+    .freq-table th { background: var(--sim-primary); color: #fff; padding: 10px 16px; text-align: center; font-weight: 600; min-width: 80px; }
+    .freq-table td { padding: 4px; text-align: center; border: 1px solid #e5e7eb; }
+    .freq-table input { width: 70px; padding: 8px; text-align: center; border: 1px solid #d1d5db; border-radius: 4px; font-family: var(--font-code); font-size: 0.9rem; }
+    .freq-table input:focus { outline: none; border-color: var(--sim-primary); box-shadow: 0 0 0 2px var(--sim-primary-light); }
+    .freq-table .row-total, .freq-table .col-total { background: #f3f4f6; font-weight: 700; padding: 10px 16px; }
+    .freq-table .grand-total { background: #e5e7eb; font-weight: 700; padding: 10px 16px; }
+    .exp-table { border-collapse: collapse; font-size: 0.85rem; width: 100%; margin: 12px 0; }
+    .exp-table th { background: #374151; color: #fff; padding: 8px 12px; text-align: center; font-weight: 600; }
+    .exp-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #e5e7eb; font-family: var(--font-code); }
+    .contrib-cell { border-radius: 4px; padding: 8px 12px; font-family: var(--font-code); font-weight: 600; }
+    .result-box { background: #f9fafb; border-radius: 8px; padding: 16px; margin: 12px 0; border-left: 3px solid var(--sim-primary); }
+    .result-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: #111827; }
+    .result-line { font-size: 0.88rem; color: #374151; margin: 4px 0; font-family: var(--font-code); }
+    .result-line .val { font-weight: 700; color: var(--sim-primary-dark); }
+    .formula-box { background: #fff7ed; border-radius: 8px; padding: 16px; margin: 12px 0; border-left: 3px solid #f59e0b; }
+    .formula-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: #92400e; }
+    .formula-step { font-size: 0.82rem; color: #374151; margin: 4px 0; font-family: var(--font-code); line-height: 1.6; }
+    .size-toggle { display: flex; gap: 8px; margin: 12px 0; }
+    .size-btn { padding: 8px 16px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #374151; transition: all 0.2s; font-family: inherit; }
+    .size-btn:hover { border-color: var(--sim-primary); }
+    .size-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .chart-toggle { display: flex; gap: 8px; margin: 8px 0; }
+    .residual-cell { font-weight: 600; }
+    .res-pos { color: #dc2626; }
+    .res-neg { color: #2563eb; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Testul Chi-Patrat (&#967;&#178;)</h1>
+    <p class="sim-subtitle">Exploreaza asocierea dintre variabile categoriale cu testul chi-patrat de independenta</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Testul chi-patrat (&#967;&#178;) evalueaza daca exista o asociere semnificativa intre doua variabile categoriale. Compara frecventele observate cu cele asteptate sub ipoteza nula de independenta. Acest simulator permite construirea tabelei de contingenta, vizualizarea contributiilor si calculul rezidualurilor standardizate.</p>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-value" id="stat-chi2">--</div><div class="stat-label">&#967;&#178;</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-df">--</div><div class="stat-label">df</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-p">--</div><div class="stat-label">p-value</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-v">--</div><div class="stat-label">Cramer's V</div></div>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <label class="control-label" style="margin-bottom: 6px;">Dimensiunea tabelei:</label>
+      <div class="size-toggle">
+        <button class="size-btn active" data-size="2">2 x 2</button>
+        <button class="size-btn" data-size="3">3 x 3</button>
+      </div>
+
+      <label class="control-label" style="margin-top: 12px; margin-bottom: 6px;">Exemple presetate:</label>
+      <div class="sim-btn-group" style="margin-bottom: 16px;">
+        <button class="sim-btn sim-btn-primary" id="btn-indep">Independent</button>
+        <button class="sim-btn sim-btn-primary" id="btn-strong">Asociat puternic</button>
+        <button class="sim-btn sim-btn-primary" id="btn-weak">Asociat slab</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-calc">Calculeaza &#967;&#178;</button>
+      </div>
+
+      <h4 style="margin: 0 0 8px; font-size: 0.95rem; color: #111827;">Frecvente observate (introduceti valorile):</h4>
+      <div class="table-grid" id="input-table"></div>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="chart-toggle">
+        <button class="size-btn active" data-chart="grouped">Grafic grupat</button>
+        <button class="size-btn" data-chart="stacked">Grafic stivuit</button>
+      </div>
+      <canvas id="canvas" class="viz-canvas" width="960" height="420"></canvas>
+    </div>
+
+    <div id="results-area"></div>
+
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Introduceti frecventele observate si apasati Calculeaza.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    let tableSize = 2;
+    let chartType = 'grouped';
+    let observed = [[30, 10], [20, 40]];
+    let expected = [];
+    let contributions = [];
+    let residuals = [];
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0,8);
+      const e = document.createElement('div');
+      e.className = 'log-entry';
+      e.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(e);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function buildInputTable() {
+      const rowLabels = tableSize === 2 ? ['Rand 1', 'Rand 2'] : ['Rand 1', 'Rand 2', 'Rand 3'];
+      const colLabels = tableSize === 2 ? ['Coloana 1', 'Coloana 2'] : ['Coloana 1', 'Coloana 2', 'Coloana 3'];
+
+      // Ensure observed has right dimensions
+      if(observed.length !== tableSize || observed[0].length !== tableSize) {
+        if(tableSize === 2) observed = [[30, 10], [20, 40]];
+        else observed = [[30, 10, 5], [20, 40, 15], [10, 15, 25]];
+      }
+
+      let html = '<table class="freq-table"><tr><th></th>';
+      colLabels.forEach(c => { html += '<th>' + c + '</th>'; });
+      html += '<th class="row-total">Total rand</th></tr>';
+
+      for(let r = 0; r < tableSize; r++) {
+        html += '<tr><th>' + rowLabels[r] + '</th>';
+        for(let c = 0; c < tableSize; c++) {
+          html += '<td><input type="number" min="0" value="' + observed[r][c] + '" data-r="' + r + '" data-c="' + c + '" class="obs-input"></td>';
+        }
+        const rowSum = observed[r].reduce((s,v)=>s+v,0);
+        html += '<td class="row-total">' + rowSum + '</td></tr>';
+      }
+
+      html += '<tr><th class="col-total">Total coloana</th>';
+      for(let c = 0; c < tableSize; c++) {
+        let colSum = 0;
+        for(let r = 0; r < tableSize; r++) colSum += observed[r][c];
+        html += '<td class="col-total">' + colSum + '</td>';
+      }
+      let grand = 0;
+      observed.forEach(row => row.forEach(v => grand += v));
+      html += '<td class="grand-total">' + grand + '</td></tr>';
+      html += '</table>';
+
+      document.getElementById('input-table').innerHTML = html;
+
+      // Attach input events
+      document.querySelectorAll('.obs-input').forEach(inp => {
+        inp.addEventListener('input', function() {
+          const r = parseInt(this.dataset.r);
+          const c = parseInt(this.dataset.c);
+          observed[r][c] = parseInt(this.value) || 0;
+        });
+      });
+    }
+
+    function chiSqCDF(x, k) {
+      if(x <= 0) return 0;
+      const hk = k/2;
+      function lG(s, x2) { let sum=0, t=1/s; for(let n=1;n<200;n++){t*=x2/(s+n);sum+=t;} return Math.pow(x2,s)*Math.exp(-x2)*(1/s+sum); }
+      function gm(s) { if(s===1) return 1; if(s===0.5) return Math.sqrt(Math.PI); return (s-1)*gm(s-1); }
+      return lG(hk, x/2) / gm(hk);
+    }
+
+    // Fisher's exact test for 2x2 (using hypergeometric)
+    function fisherExact2x2(a, b, c, d) {
+      const n = a+b+c+d;
+      function logFact(x) { let s=0; for(let i=2;i<=x;i++) s+=Math.log(i); return s; }
+      function pHyper(a2,b2,c2,d2) {
+        return Math.exp(logFact(a2+b2)+logFact(c2+d2)+logFact(a2+c2)+logFact(b2+d2)-logFact(n)-logFact(a2)-logFact(b2)-logFact(c2)-logFact(d2));
+      }
+      const pObs = pHyper(a,b,c,d);
+      let pVal = 0;
+      const r1 = a+b, r2 = c+d, c1 = a+c;
+      for(let i = Math.max(0, c1-r2); i <= Math.min(r1, c1); i++) {
+        const j = r1-i, k2 = c1-i, l = r2-k2;
+        if(j>=0 && k2>=0 && l>=0) {
+          const p2 = pHyper(i, j, k2, l);
+          if(p2 <= pObs + 1e-12) pVal += p2;
+        }
+      }
+      return Math.min(1, pVal);
+    }
+
+    function calculate() {
+      // Read current values
+      document.querySelectorAll('.obs-input').forEach(inp => {
+        observed[parseInt(inp.dataset.r)][parseInt(inp.dataset.c)] = parseInt(inp.value) || 0;
+      });
+
+      const nR = tableSize, nC = tableSize;
+      const rowTotals = observed.map(row => row.reduce((s,v)=>s+v,0));
+      const colTotals = [];
+      for(let c = 0; c < nC; c++) {
+        let sum = 0;
+        for(let r = 0; r < nR; r++) sum += observed[r][c];
+        colTotals.push(sum);
+      }
+      const N = rowTotals.reduce((s,v)=>s+v,0);
+
+      if(N === 0) { addLog('Eroare: totalul trebuie sa fie > 0.'); return; }
+
+      // Expected frequencies
+      expected = [];
+      for(let r = 0; r < nR; r++) {
+        expected[r] = [];
+        for(let c = 0; c < nC; c++) {
+          expected[r][c] = (rowTotals[r] * colTotals[c]) / N;
+        }
+      }
+
+      // Chi-square contributions
+      contributions = [];
+      let chi2 = 0;
+      for(let r = 0; r < nR; r++) {
+        contributions[r] = [];
+        for(let c = 0; c < nC; c++) {
+          const contrib = expected[r][c] > 0 ? Math.pow(observed[r][c] - expected[r][c], 2) / expected[r][c] : 0;
+          contributions[r][c] = contrib;
+          chi2 += contrib;
+        }
+      }
+
+      // Standardized residuals
+      residuals = [];
+      for(let r = 0; r < nR; r++) {
+        residuals[r] = [];
+        for(let c = 0; c < nC; c++) {
+          residuals[r][c] = expected[r][c] > 0 ? (observed[r][c] - expected[r][c]) / Math.sqrt(expected[r][c]) : 0;
+        }
+      }
+
+      const df = (nR-1) * (nC-1);
+      const p = Math.max(0, 1 - chiSqCDF(chi2, df));
+      const k = Math.min(nR, nC);
+      const cramersV = N > 0 && k > 1 ? Math.sqrt(chi2 / (N * (k-1))) : 0;
+      const phi = nR === 2 && nC === 2 ? Math.sqrt(chi2 / N) : null;
+
+      // Update stats
+      document.getElementById('stat-chi2').textContent = chi2.toFixed(3);
+      document.getElementById('stat-df').textContent = df;
+      document.getElementById('stat-p').textContent = p.toFixed(4);
+      document.getElementById('stat-v').textContent = cramersV.toFixed(3);
+
+      // Build results
+      let html = '';
+
+      // Expected frequencies table
+      html += '<div class="result-box"><h4>Frecvente asteptate (E = total_rand x total_coloana / N)</h4>';
+      html += '<table class="exp-table"><tr><th></th>';
+      for(let c = 0; c < nC; c++) html += '<th>Col ' + (c+1) + '</th>';
+      html += '</tr>';
+      for(let r = 0; r < nR; r++) {
+        html += '<tr><td style="font-weight:700;background:#f9fafb;">Rand ' + (r+1) + '</td>';
+        for(let c = 0; c < nC; c++) {
+          html += '<td>' + expected[r][c].toFixed(2) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</table></div>';
+
+      // Contributions (color-coded)
+      html += '<div class="result-box"><h4>Contributii &#967;&#178; per celula = (O-E)&#178;/E</h4>';
+      html += '<table class="exp-table"><tr><th></th>';
+      for(let c = 0; c < nC; c++) html += '<th>Col ' + (c+1) + '</th>';
+      html += '</tr>';
+      const maxContrib = Math.max(...contributions.flat(), 0.01);
+      for(let r = 0; r < nR; r++) {
+        html += '<tr><td style="font-weight:700;background:#f9fafb;">Rand ' + (r+1) + '</td>';
+        for(let c = 0; c < nC; c++) {
+          const intensity = Math.min(1, contributions[r][c] / maxContrib);
+          const red = Math.round(220 + (239-220)*intensity);
+          const green = Math.round(220 - 150*intensity);
+          const blue = Math.round(220 - 150*intensity);
+          html += '<td class="contrib-cell" style="background:rgb(' + red + ',' + green + ',' + blue + ');color:' + (intensity>0.5?'#fff':'#374151') + ';">' + contributions[r][c].toFixed(3) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</table></div>';
+
+      // Standardized residuals
+      html += '<div class="result-box"><h4>Rezidualuri standardizate (O-E)/&#8730;E</h4>';
+      html += '<table class="exp-table"><tr><th></th>';
+      for(let c = 0; c < nC; c++) html += '<th>Col ' + (c+1) + '</th>';
+      html += '</tr>';
+      for(let r = 0; r < nR; r++) {
+        html += '<tr><td style="font-weight:700;background:#f9fafb;">Rand ' + (r+1) + '</td>';
+        for(let c = 0; c < nC; c++) {
+          const cls = residuals[r][c] > 0 ? 'res-pos' : 'res-neg';
+          const sig = Math.abs(residuals[r][c]) > 1.96 ? ' *' : '';
+          html += '<td class="residual-cell ' + cls + '">' + residuals[r][c].toFixed(3) + sig + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</table>';
+      html += '<p style="font-size:0.78rem;color:#6b7280;margin:4px 0 0;">* = |rezidual| > 1.96 (semnificativ la nivel 0.05). <span class="res-pos">Rosu = mai mult decat asteptat</span>, <span class="res-neg">Albastru = mai putin decat asteptat</span>.</p>';
+      html += '</div>';
+
+      // Formula breakdown
+      html += '<div class="formula-box"><h4>Descompunerea formulei: &#967;&#178; = &#931;(O-E)&#178;/E</h4>';
+      for(let r = 0; r < nR; r++) {
+        for(let c = 0; c < nC; c++) {
+          html += '<div class="formula-step">Celula (' + (r+1) + ',' + (c+1) + '): (' + observed[r][c] + ' - ' + expected[r][c].toFixed(2) + ')&#178; / ' + expected[r][c].toFixed(2) + ' = ' + contributions[r][c].toFixed(4) + '</div>';
+        }
+      }
+      html += '<div class="formula-step" style="font-weight:700;margin-top:8px;font-size:0.95rem;">&#967;&#178; = ' + contributions.flat().map(v=>v.toFixed(4)).join(' + ') + ' = ' + chi2.toFixed(4) + '</div>';
+      html += '</div>';
+
+      // Effect sizes
+      html += '<div class="result-box"><h4>Rezultate finale</h4>';
+      html += '<div class="result-line">&#967;&#178;(' + df + ') = <span class="val">' + chi2.toFixed(4) + '</span></div>';
+      html += '<div class="result-line">p = <span class="val" style="color:' + (p<0.05?'#dc2626':'#059669') + ';">' + p.toFixed(4) + '</span> ' + (p<0.05?'(semnificativ)':'(nesemnificativ)') + '</div>';
+      html += '<div class="result-line">Cramer\'s V = <span class="val">' + cramersV.toFixed(4) + '</span>';
+      if(cramersV < 0.1) html += ' (efect neglijabil)';
+      else if(cramersV < 0.3) html += ' (efect mic)';
+      else if(cramersV < 0.5) html += ' (efect mediu)';
+      else html += ' (efect mare)';
+      html += '</div>';
+
+      if(phi !== null) {
+        html += '<div class="result-line">Phi (&#966;) = <span class="val">' + phi.toFixed(4) + '</span> (doar pentru 2x2)</div>';
+      }
+
+      if(nR === 2 && nC === 2) {
+        const fisherP = fisherExact2x2(observed[0][0], observed[0][1], observed[1][0], observed[1][1]);
+        html += '<div class="result-line">Fisher exact test p = <span class="val">' + fisherP.toFixed(4) + '</span> (recomandat pentru N mic)</div>';
+      }
+      html += '</div>';
+
+      document.getElementById('results-area').innerHTML = html;
+      drawChart();
+      buildInputTable(); // Refresh totals
+
+      addLog('\u03C7\u00B2 calculat: \u03C7\u00B2(' + df + ')=' + chi2.toFixed(4) + ', p=' + p.toFixed(4) + ', V=' + cramersV.toFixed(4));
+    }
+
+    function drawChart() {
+      const W = canvas.width, H = canvas.height;
+      const pad = {top:30, right:40, bottom:60, left:60};
+      const pW = W-pad.left-pad.right, pH = H-pad.top-pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      if(expected.length === 0) return;
+
+      const nR = tableSize, nC = tableSize;
+      const obsColors = ['#f43f5e','#6366f1','#10b981'];
+      const expColors = ['#fda4af','#a5b4fc','#6ee7b7'];
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top+pH); ctx.lineTo(pad.left+pW, pad.top+pH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top+pH); ctx.stroke();
+
+      const allVals = observed.flat().concat(expected.flat());
+      let maxVal = Math.max(...allVals) * 1.15;
+
+      if(chartType === 'stacked') {
+        // Stacked bar chart - one bar per column
+        const barW = pW / (nC * 2.5);
+        const gapW = pW / nC;
+
+        for(let c = 0; c < nC; c++) {
+          // Observed stacked bar
+          let yObs = pad.top + pH;
+          const xObs = pad.left + c * gapW + gapW * 0.15;
+          let totalObs = 0;
+          for(let r = 0; r < nR; r++) totalObs += observed[r][c];
+          maxVal = Math.max(maxVal, totalObs * 1.15);
+        }
+
+        for(let c = 0; c < nC; c++) {
+          let yObs = pad.top + pH;
+          const xObs = pad.left + c * gapW + gapW * 0.15;
+          for(let r = 0; r < nR; r++) {
+            const h = (observed[r][c] / maxVal) * pH;
+            yObs -= h;
+            ctx.fillStyle = obsColors[r];
+            ctx.fillRect(xObs, yObs, barW, h);
+            if(h > 15) {
+              ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+              ctx.fillText(observed[r][c], xObs + barW/2, yObs + h/2 + 4);
+            }
+          }
+
+          // Expected stacked bar
+          let yExp = pad.top + pH;
+          const xExp = xObs + barW + 4;
+          for(let r = 0; r < nR; r++) {
+            const h = (expected[r][c] / maxVal) * pH;
+            yExp -= h;
+            ctx.fillStyle = expColors[r];
+            ctx.fillRect(xExp, yExp, barW, h);
+            if(h > 15) {
+              ctx.fillStyle = '#374151'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+              ctx.fillText(expected[r][c].toFixed(1), xExp + barW/2, yExp + h/2 + 4);
+            }
+          }
+
+          ctx.fillStyle = '#374151'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Col ' + (c+1), xObs + barW + 2, pad.top + pH + 18);
+        }
+
+      } else {
+        // Grouped bar chart
+        const nGroups = nR * nC;
+        const groupW = pW / nC;
+        const barW = groupW / (nR * 2 + 1);
+
+        for(let c = 0; c < nC; c++) {
+          for(let r = 0; r < nR; r++) {
+            const idx = r;
+            const xBase = pad.left + c * groupW + (r * 2 + 0.5) * barW;
+
+            // Observed bar
+            const hObs = (observed[r][c] / maxVal) * pH;
+            ctx.fillStyle = obsColors[r];
+            ctx.fillRect(xBase, pad.top + pH - hObs, barW * 0.9, hObs);
+            ctx.fillStyle = '#374151'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText(observed[r][c], xBase + barW*0.45, pad.top + pH - hObs - 5);
+
+            // Expected bar (outline)
+            const hExp = (expected[r][c] / maxVal) * pH;
+            ctx.strokeStyle = obsColors[r]; ctx.lineWidth = 2; ctx.setLineDash([4,3]);
+            ctx.strokeRect(xBase, pad.top + pH - hExp, barW * 0.9, hExp);
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = '#374151'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Col ' + (c+1), pad.left + c*groupW + groupW/2, pad.top + pH + 18);
+        }
+      }
+
+      // Legend
+      const legY = pad.top + pH + 35;
+      let legX = pad.left;
+      for(let r = 0; r < nR; r++) {
+        ctx.fillStyle = obsColors[r];
+        ctx.fillRect(legX, legY, 12, 12);
+        ctx.fillStyle = '#374151'; ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText('Rand ' + (r+1) + ' (observat)', legX + 16, legY + 10);
+        legX += 130;
+      }
+      legX += 10;
+      ctx.strokeStyle = '#374151'; ctx.setLineDash([4,3]); ctx.lineWidth = 2;
+      ctx.strokeRect(legX, legY, 12, 12); ctx.setLineDash([]);
+      ctx.fillStyle = '#374151'; ctx.fillText('Asteptat (E)', legX + 16, legY + 10);
+
+      // Y-axis label
+      ctx.save(); ctx.translate(18, pad.top+pH/2); ctx.rotate(-Math.PI/2);
+      ctx.fillStyle = '#6b7280'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('Frecventa', 0, 0); ctx.restore();
+
+      // Y-axis ticks
+      ctx.fillStyle = '#6b7280'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
+      for(let v = 0; v <= maxVal; v += Math.max(1, Math.ceil(maxVal/6))) {
+        const y = pad.top + pH - (v/maxVal)*pH;
+        ctx.fillText(v.toString(), pad.left - 8, y + 4);
+        ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 0.5;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left+pW, y); ctx.stroke();
+      }
+
+      ctx.fillStyle = '#111827'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('Frecvente observate vs. asteptate', W/2, 18);
+    }
+
+    // Events: size toggle
+    document.querySelectorAll('.size-btn[data-size]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.size-btn[data-size]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        tableSize = parseInt(this.dataset.size);
+        if(tableSize === 2) observed = [[30, 10], [20, 40]];
+        else observed = [[30, 10, 5], [20, 40, 15], [10, 15, 25]];
+        buildInputTable();
+        expected = []; contributions = []; residuals = [];
+        document.getElementById('results-area').innerHTML = '';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        addLog('Dimensiunea tabelei schimbata la ' + tableSize + 'x' + tableSize);
+      });
+    });
+
+    // Chart type toggle
+    document.querySelectorAll('.size-btn[data-chart]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.size-btn[data-chart]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        chartType = this.dataset.chart;
+        if(expected.length > 0) drawChart();
+        addLog('Tip grafic schimbat: ' + this.textContent);
+      });
+    });
+
+    // Presets
+    document.getElementById('btn-indep').addEventListener('click', function() {
+      if(tableSize === 2) observed = [[25, 25], [25, 25]];
+      else observed = [[20, 20, 20], [20, 20, 20], [20, 20, 20]];
+      buildInputTable();
+      calculate();
+      addLog('Exemplu incarcat: variabile independente (fara asociere).');
+    });
+
+    document.getElementById('btn-strong').addEventListener('click', function() {
+      if(tableSize === 2) observed = [[50, 5], [3, 42]];
+      else observed = [[45, 3, 2], [5, 40, 5], [2, 4, 44]];
+      buildInputTable();
+      calculate();
+      addLog('Exemplu incarcat: asociere puternica.');
+    });
+
+    document.getElementById('btn-weak').addEventListener('click', function() {
+      if(tableSize === 2) observed = [[30, 20], [22, 28]];
+      else observed = [[25, 18, 12], [15, 22, 18], [12, 16, 22]];
+      buildInputTable();
+      calculate();
+      addLog('Exemplu incarcat: asociere slaba.');
+    });
+
+    document.getElementById('btn-calc').addEventListener('click', calculate);
+
+    // Init
+    buildInputTable();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="statistical-power">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puterea Statistica — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="statistical-power"] {
+      --sim-primary: #10b981;
+      --sim-primary-light: #d1fae5;
+      --sim-primary-dark: #059669;
+      --sim-gradient: linear-gradient(135deg, #064e3b, #10b981);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .alpha-selector { display: flex; gap: 8px; margin-top: 6px; }
+    .alpha-btn { padding: 6px 14px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+    .alpha-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .required-n-display { text-align: center; font-size: 1.3rem; font-weight: 700; margin: 12px 0; padding: 12px; background: var(--sim-primary-light); border-radius: 8px; color: var(--sim-primary-dark); font-family: var(--font-code); }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Puterea Statistica</h1>
+    <p class="sim-subtitle">Explorati relatia dintre marimea esantionului, marimea efectului, nivelul alpha si puterea statistica</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Puterea statistica (1 - &#946;) reprezinta probabilitatea de a detecta corect un efect real. Aceasta depinde de marimea esantionului (n), marimea efectului (Cohen's d) si nivelul de semnificatie (&#945;). Simulatorul arata doua distributii suprapuse &mdash; ipoteza nula (H&#8320;) si ipoteza alternativa (H&#8321;) &mdash; cu regiunile colorate pentru eroarea de tip I (&#945;), eroarea de tip II (&#946;) si puterea (1 - &#946;). Cei patru parametri sunt interdependenti: schimbarea unuia afecteaza automat pe celelalte.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Marimea esantionului (n): <span class="slider-val" id="n-val">30</span>
+        </label>
+        <input type="range" id="n-slider" min="5" max="200" step="1" value="30">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Marimea efectului (Cohen's d): <span class="slider-val" id="d-val">0.50</span>
+        </label>
+        <input type="range" id="d-slider" min="0.1" max="2.0" step="0.05" value="0.5">
+      </div>
+      <div class="control-group">
+        <label class="control-label">Nivelul alpha (&#945;):</label>
+        <div class="alpha-selector">
+          <button class="alpha-btn" data-alpha="0.01">0.01</button>
+          <button class="alpha-btn active" data-alpha="0.05">0.05</button>
+          <button class="alpha-btn" data-alpha="0.10">0.10</button>
+        </div>
+      </div>
+      <div class="slider-group" style="margin-top: 14px;">
+        <label class="control-label">
+          Puterea dorita (1 - &#946;): <span class="slider-val" id="power-target-val">0.80</span>
+        </label>
+        <input type="range" id="power-target-slider" min="0.50" max="0.99" step="0.01" value="0.80">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-find-n">Afla n necesar</button>
+        <button class="sim-btn sim-btn-primary" id="btn-convention">d = 0.5, putere = 0.80</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">30</div>
+        <div class="stat-label">n (esantion)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-d">0.50</div>
+        <div class="stat-label">d (efect)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-alpha" style="color: #ef4444;">5.0%</div>
+        <div class="stat-label">&#945; (eroare tip I)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-beta" style="color: #f59e0b;">--</div>
+        <div class="stat-label">&#946; (eroare tip II)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-power" style="color: #10b981;">--</div>
+        <div class="stat-label">Puterea (1 - &#946;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n-required">--</div>
+        <div class="stat-label">n necesar</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="520"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> Distributia H&#8320; (nula)</div>
+        <div class="legend-item"><div class="legend-color" style="background: #10b981;"></div> Distributia H&#8321; (alternativa)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(239,68,68,0.4);"></div> &#945; &mdash; Eroare tip I</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(245,158,11,0.4);"></div> &#946; &mdash; Eroare tip II</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(16,185,129,0.35);"></div> Putere (1 - &#946;)</div>
+      </div>
+    </div>
+
+    <div class="required-n-display" id="required-n-display" style="display:none;"></div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati parametrii pentru a explora puterea statistica.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvas = document.getElementById('canvas');
+    var ctx = canvas.getContext('2d');
+    var nSlider = document.getElementById('n-slider');
+    var dSlider = document.getElementById('d-slider');
+    var powerTargetSlider = document.getElementById('power-target-slider');
+    var nValEl = document.getElementById('n-val');
+    var dValEl = document.getElementById('d-val');
+    var powerTargetValEl = document.getElementById('power-target-val');
+    var logPanel = document.getElementById('log-panel');
+    var alpha = 0.05;
+
+    // ---- Math utilities ----
+    function normalPDF(x, mu, sigma) {
+      var z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function erf(x) {
+      var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      var a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      var sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      var t = 1.0 / (1.0 + p * x);
+      var y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function normalQuantile(p) {
+      if (p <= 0) return -Infinity;
+      if (p >= 1) return Infinity;
+      if (p === 0.5) return 0;
+      var t;
+      if (p < 0.5) {
+        t = Math.sqrt(-2 * Math.log(p));
+      } else {
+        t = Math.sqrt(-2 * Math.log(1 - p));
+      }
+      var c0 = 2.515517, c1 = 0.802853, c2 = 0.010328;
+      var d1 = 1.432788, d2 = 0.189269, d3 = 0.001308;
+      var q = t - (c0 + c1 * t + c2 * t * t) / (1 + d1 * t + d2 * t * t + d3 * t * t * t);
+      return p < 0.5 ? -q : q;
+    }
+
+    // Compute power for given n, d, alpha (two-tailed z-test)
+    function computePower(n, d, alpha) {
+      var se = Math.sqrt(2 / n);
+      var zCrit = normalQuantile(1 - alpha / 2);
+      var critUpper = zCrit * se;
+      var critLower = -zCrit * se;
+      var muH1 = d;
+      var powerRight = 1 - normalCDF(critUpper, muH1, se);
+      var powerLeft = normalCDF(critLower, muH1, se);
+      return powerRight + powerLeft;
+    }
+
+    // Compute required n for given d, alpha, desired power via binary search
+    function computeRequiredN(d, alpha, desiredPower) {
+      if (d <= 0) return Infinity;
+      var lo = 2, hi = 100000;
+      // Check if even huge n can't achieve it (shouldn't happen for d > 0)
+      if (computePower(hi, d, alpha) < desiredPower) return hi;
+      while (hi - lo > 1) {
+        var mid = Math.floor((lo + hi) / 2);
+        if (computePower(mid, d, alpha) >= desiredPower) {
+          hi = mid;
+        } else {
+          lo = mid;
+        }
+      }
+      return hi;
+    }
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function draw() {
+      var n = parseInt(nSlider.value);
+      var d = parseFloat(dSlider.value);
+      var desiredPower = parseFloat(powerTargetSlider.value);
+
+      nValEl.textContent = n;
+      dValEl.textContent = d.toFixed(2);
+      powerTargetValEl.textContent = desiredPower.toFixed(2);
+
+      // Standard error for two-sample z-test
+      var se = Math.sqrt(2 / n);
+      var muH0 = 0;
+      var muH1 = d;
+      var sigma = se;
+
+      // Critical values (two-tailed)
+      var zCrit = normalQuantile(1 - alpha / 2);
+      var critUpper = zCrit * sigma;
+      var critLower = -zCrit * sigma;
+
+      // Power calculation
+      var powerRight = 1 - normalCDF(critUpper, muH1, sigma);
+      var powerLeft = normalCDF(critLower, muH1, sigma);
+      var power = powerRight + powerLeft;
+      var beta = 1 - power;
+
+      // Required n
+      var nRequired = computeRequiredN(d, alpha, desiredPower);
+
+      // Update stats bar
+      document.getElementById('stat-n').textContent = n;
+      document.getElementById('stat-d').textContent = d.toFixed(2);
+      document.getElementById('stat-alpha').textContent = (alpha * 100).toFixed(1) + '%';
+      document.getElementById('stat-beta').textContent = (beta * 100).toFixed(1) + '%';
+      document.getElementById('stat-power').textContent = (power * 100).toFixed(1) + '%';
+      document.getElementById('stat-n-required').textContent = nRequired > 99999 ? '>100k' : nRequired;
+
+      // Canvas drawing
+      var W = canvas.width, H = canvas.height;
+      var pad = { top: 40, right: 40, bottom: 50, left: 50 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Determine axis range
+      var xMin = Math.min(muH0, muH1) - 4 * sigma;
+      var xMax = Math.max(muH0, muH1) + 4 * sigma;
+      var yMaxH0 = normalPDF(muH0, muH0, sigma);
+      var yMaxH1 = normalPDF(muH1, muH1, sigma);
+      var yMax = Math.max(yMaxH0, yMaxH1) * 1.25;
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      var step = (xMax - xMin) / 600;
+
+      // ---- Shaded regions ----
+
+      // 1. Alpha region (Type I error): tails of H0 beyond critical values — RED
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.40)';
+      // Right tail of H0
+      ctx.beginPath();
+      ctx.moveTo(toX(critUpper), toY(0));
+      for (var x = critUpper; x <= xMax; x += step) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH0, sigma)));
+      }
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+      // Left tail of H0
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (var x = xMin; x <= critLower; x += step) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH0, sigma)));
+      }
+      ctx.lineTo(toX(critLower), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // 2. Beta region (Type II error): H1 between critical values — ORANGE
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.38)';
+      ctx.beginPath();
+      ctx.moveTo(toX(critLower), toY(0));
+      for (var x = critLower; x <= critUpper; x += step) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH1, sigma)));
+      }
+      ctx.lineTo(toX(critUpper), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // 3. Power region (1-beta): H1 beyond critical values — GREEN
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.35)';
+      // Right tail of H1
+      ctx.beginPath();
+      ctx.moveTo(toX(critUpper), toY(0));
+      for (var x = critUpper; x <= xMax; x += step) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH1, sigma)));
+      }
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+      // Left tail of H1
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (var x = xMin; x <= critLower; x += step) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH1, sigma)));
+      }
+      ctx.lineTo(toX(critLower), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // ---- Curves ----
+
+      // H0 curve (blue)
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var px = 0; px <= plotW; px++) {
+        var x = xMin + (px / plotW) * (xMax - xMin);
+        var y = normalPDF(x, muH0, sigma);
+        if (px === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // H1 curve (emerald)
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var px = 0; px <= plotW; px++) {
+        var x = xMin + (px / plotW) * (xMax - xMin);
+        var y = normalPDF(x, muH1, sigma);
+        if (px === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // ---- Critical value lines (dashed red) ----
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(toX(critUpper), toY(0));
+      ctx.lineTo(toX(critUpper), toY(yMax * 0.92));
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(toX(critLower), toY(0));
+      ctx.lineTo(toX(critLower), toY(yMax * 0.92));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // ---- Labels on canvas ----
+
+      // H0 label
+      ctx.fillStyle = '#2563eb';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('H\u2080', toX(muH0), toY(normalPDF(muH0, muH0, sigma)) - 14);
+
+      // H1 label
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 14px system-ui';
+      ctx.fillText('H\u2081', toX(muH1), toY(normalPDF(muH1, muH1, sigma)) - 14);
+
+      // Alpha label (right tail)
+      var alphaLabelX = critUpper + 1.2 * sigma;
+      if (alphaLabelX > xMax - 0.5 * sigma) alphaLabelX = critUpper + 0.5 * sigma;
+      var alphaLabelY = normalPDF(critUpper + 0.5 * sigma, muH0, sigma);
+      ctx.fillStyle = '#dc2626';
+      ctx.font = 'bold 12px system-ui';
+      ctx.fillText('\u03B1', toX(alphaLabelX), toY(alphaLabelY) - 4);
+
+      // Beta label (center of beta region)
+      var betaCenterX = (critLower + critUpper) / 2;
+      // Shift beta label toward center of the H1 overlap
+      if (muH1 > 0) betaCenterX = Math.min(betaCenterX + 0.3 * sigma, critUpper - 0.2 * sigma);
+      var betaLabelY = normalPDF(betaCenterX, muH1, sigma) * 0.55;
+      ctx.fillStyle = '#d97706';
+      ctx.font = 'bold 12px system-ui';
+      ctx.fillText('\u03B2', toX(betaCenterX), toY(betaLabelY));
+
+      // Power label (right of critical value on H1)
+      var powerLabelX = critUpper + 1.0 * sigma;
+      if (powerLabelX > xMax - 0.5 * sigma) powerLabelX = critUpper + 0.4 * sigma;
+      var powerLabelY = normalPDF(powerLabelX, muH1, sigma);
+      if (powerLabelY > 0.001) {
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 12px system-ui';
+        ctx.fillText('1-\u03B2', toX(powerLabelX), toY(powerLabelY) - 4);
+      }
+
+      // Critical value label
+      ctx.fillStyle = '#ef4444';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('z\u209C = \u00B1' + zCrit.toFixed(2), toX(critUpper), pad.top + 14);
+
+      // Power display on canvas (top-left)
+      ctx.fillStyle = '#064e3b';
+      ctx.font = 'bold 15px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Putere = ' + (power * 100).toFixed(1) + '%', pad.left + 10, pad.top + 18);
+      ctx.font = '12px system-ui';
+      ctx.fillStyle = '#6b7280';
+      ctx.fillText('n = ' + n + '  |  d = ' + d.toFixed(2) + '  |  \u03B1 = ' + alpha, pad.left + 10, pad.top + 36);
+
+      // ---- Axes ----
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Statistica test', pad.left + plotW / 2, pad.top + plotH + 38);
+
+      // X-axis tick marks
+      var tickStep = sigma;
+      if (tickStep < 0.01) tickStep = 0.1;
+      var firstTick = Math.ceil(xMin / tickStep) * tickStep;
+      for (var xT = firstTick; xT <= xMax; xT += tickStep) {
+        var tx = toX(xT);
+        if (tx > pad.left + 10 && tx < pad.left + plotW - 10) {
+          ctx.beginPath();
+          ctx.moveTo(tx, pad.top + plotH);
+          ctx.lineTo(tx, pad.top + plotH + 5);
+          ctx.stroke();
+          ctx.fillText(xT.toFixed(2), tx, pad.top + plotH + 20);
+        }
+      }
+    }
+
+    // ---- Event listeners ----
+    nSlider.addEventListener('input', draw);
+    dSlider.addEventListener('input', draw);
+    powerTargetSlider.addEventListener('input', function() {
+      powerTargetValEl.textContent = parseFloat(this.value).toFixed(2);
+    });
+
+    // Alpha buttons
+    document.querySelectorAll('.alpha-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.alpha-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        alpha = parseFloat(this.dataset.alpha);
+        draw();
+        addLog('Nivelul alpha setat la ' + alpha);
+      });
+    });
+
+    // "Find required n" button
+    document.getElementById('btn-find-n').addEventListener('click', function() {
+      var d = parseFloat(dSlider.value);
+      var desiredPower = parseFloat(powerTargetSlider.value);
+      var nReq = computeRequiredN(d, alpha, desiredPower);
+
+      var display = document.getElementById('required-n-display');
+      display.style.display = 'block';
+      display.textContent = 'Pentru d = ' + d.toFixed(2) + ', \u03B1 = ' + alpha + ', putere = ' + desiredPower.toFixed(2) + '  \u2192  n necesar = ' + nReq + ' per grup';
+
+      // Update n slider to the required n (clamped to max)
+      var clampedN = Math.min(nReq, 200);
+      nSlider.value = clampedN;
+      draw();
+
+      addLog('Calcul n necesar: d = ' + d.toFixed(2) + ', \u03B1 = ' + alpha + ', putere = ' + desiredPower.toFixed(2) + ' \u2192 n = ' + nReq + ' per grup');
+    });
+
+    // Convention button
+    document.getElementById('btn-convention').addEventListener('click', function() {
+      dSlider.value = 0.5;
+      powerTargetSlider.value = 0.80;
+      powerTargetValEl.textContent = '0.80';
+      // Set alpha to 0.05
+      alpha = 0.05;
+      document.querySelectorAll('.alpha-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelector('.alpha-btn[data-alpha="0.05"]').classList.add('active');
+
+      var nReq = computeRequiredN(0.5, 0.05, 0.80);
+      nSlider.value = Math.min(nReq, 200);
+
+      var display = document.getElementById('required-n-display');
+      display.style.display = 'block';
+      display.textContent = 'Conventia Cohen: d = 0.50, \u03B1 = 0.05, putere = 0.80  \u2192  n necesar = ' + nReq + ' per grup';
+
+      draw();
+      addLog('Conventia Cohen aplicata: d = 0.50, \u03B1 = 0.05, putere dorita = 0.80 \u2192 n = ' + nReq);
+    });
+
+    // Reset
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      nSlider.value = 30;
+      dSlider.value = 0.5;
+      powerTargetSlider.value = 0.80;
+      powerTargetValEl.textContent = '0.80';
+      alpha = 0.05;
+      document.querySelectorAll('.alpha-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelector('.alpha-btn[data-alpha="0.05"]').classList.add('active');
+      document.getElementById('required-n-display').style.display = 'none';
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    // Log on slider change (not on every input, just on release)
+    nSlider.addEventListener('change', function() {
+      addLog('Marimea esantionului: n = ' + this.value + ' per grup');
+    });
+    dSlider.addEventListener('change', function() {
+      var d = parseFloat(this.value);
+      var size = 'mic';
+      if (d >= 0.8) size = 'mare';
+      else if (d >= 0.5) size = 'mediu';
+      addLog('Marimea efectului: d = ' + d.toFixed(2) + ' (efect ' + size + ')');
+    });
+
+    // Initial draw
+    draw();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="roc-curve">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curba ROC — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="roc-curve"] {
+      --sim-primary: #7c3aed;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #6d28d9;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #7c3aed);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .dual-canvas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .canvas-wrap { position: relative; }
+    .canvas-wrap h4 { margin: 0 0 8px; font-size: 0.85rem; color: #374151; text-align: center; font-weight: 700; }
+    .confusion-matrix { display: grid; grid-template-columns: auto 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 2px; margin: 16px auto; max-width: 360px; font-size: 0.85rem; }
+    .cm-cell { padding: 12px 8px; text-align: center; border-radius: 4px; font-weight: 600; }
+    .cm-header { background: #f3f4f6; color: #374151; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+    .cm-corner { background: transparent; }
+    .cm-tp { background: rgba(16, 185, 129, 0.2); color: #065f46; }
+    .cm-fp { background: rgba(239, 68, 68, 0.2); color: #991b1b; }
+    .cm-fn { background: rgba(245, 158, 11, 0.2); color: #92400e; }
+    .cm-tn { background: rgba(59, 130, 246, 0.2); color: #1e40af; }
+    .cm-label { font-size: 0.65rem; display: block; font-weight: 400; color: #6b7280; margin-top: 2px; }
+    .toggle-group { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    .toggle-label { font-size: 0.875rem; font-weight: 600; color: #374151; }
+    .toggle-switch { position: relative; width: 44px; height: 24px; cursor: pointer; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-track { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #d1d5db; border-radius: 12px; transition: background 0.3s; }
+    .toggle-switch input:checked + .toggle-track { background: var(--sim-primary); }
+    .toggle-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .toggle-switch input:checked ~ .toggle-knob { transform: translateX(20px); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    @media (max-width: 768px) {
+      .dual-canvas { grid-template-columns: 1fr; }
+      .confusion-matrix { max-width: 100%; }
+    }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Curba ROC</h1>
+    <p class="sim-subtitle">Explorati analiza ROC: sensibilitate, specificitate, pragul de decizie si aria sub curba (AUC)</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Curba ROC (Receiver Operating Characteristic) vizualizeaza performanta unui clasificator binar la diferite praguri de decizie. Distributiile celor doua clase (pozitiv si negativ) se suprapun partial. Prin mutarea pragului, observati cum se schimba rata adevaratilor pozitivi (sensibilitatea) si rata falsilor pozitivi (1 - specificitatea), construind curba ROC punct cu punct.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Separarea grupurilor (d'): <span class="slider-val" id="dprime-val">2.00</span>
+        </label>
+        <input type="range" id="dprime-slider" min="0.5" max="4.0" step="0.1" value="2.0">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Prevalenta (rata de baza): <span class="slider-val" id="prev-val">50%</span>
+        </label>
+        <input type="range" id="prev-slider" min="10" max="90" step="5" value="50">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Prag de decizie: <span class="slider-val" id="thresh-val">1.00</span>
+        </label>
+        <input type="range" id="thresh-slider" min="-3" max="7" step="0.05" value="1.0">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-optimal">Prag optim (Youden)</button>
+        <button class="sim-btn sim-btn-primary" id="btn-balanced">Prag echilibrat</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+      <div class="toggle-group">
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-pr">
+          <span class="toggle-track"></span>
+          <span class="toggle-knob"></span>
+        </label>
+        <span class="toggle-label">Arata curba Precision-Recall</span>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sens">--</div>
+        <div class="stat-label">Sensibilitate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-spec">--</div>
+        <div class="stat-label">Specificitate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-ppv">--</div>
+        <div class="stat-label">PPV</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-npv">--</div>
+        <div class="stat-label">NPV</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-auc">--</div>
+        <div class="stat-label">AUC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-acc">--</div>
+        <div class="stat-label">Acuratete</div>
+      </div>
+    </div>
+
+    <!-- Dual Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="dual-canvas">
+        <div class="canvas-wrap">
+          <h4>Distributii: Negativ vs. Pozitiv</h4>
+          <canvas id="canvas-dist" class="viz-canvas" width="480" height="400"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <h4 id="right-canvas-title">Curba ROC</h4>
+          <canvas id="canvas-roc" class="viz-canvas" width="480" height="400"></canvas>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: rgba(59,130,246,0.5);"></div> Clasa negativa</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(239,68,68,0.5);"></div> Clasa pozitiva</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(16,185,129,0.3);"></div> TP (Adevarat pozitiv)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(239,68,68,0.3);"></div> FP (Fals pozitiv)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(245,158,11,0.3);"></div> FN (Fals negativ)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(59,130,246,0.15);"></div> TN (Adevarat negativ)</div>
+      </div>
+    </div>
+
+    <!-- Confusion Matrix -->
+    <div style="background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; margin-bottom: 24px;">
+      <h4 style="margin: 0 0 12px; font-size: 0.9rem; color: #374151; text-align: center;">Matricea de confuzie</h4>
+      <div class="confusion-matrix">
+        <div class="cm-cell cm-corner"></div>
+        <div class="cm-cell cm-header">Prezis Pozitiv</div>
+        <div class="cm-cell cm-header">Prezis Negativ</div>
+        <div class="cm-cell cm-header">Real Pozitiv</div>
+        <div class="cm-cell cm-tp" id="cm-tp">--<span class="cm-label">TP</span></div>
+        <div class="cm-cell cm-fn" id="cm-fn">--<span class="cm-label">FN</span></div>
+        <div class="cm-cell cm-header">Real Negativ</div>
+        <div class="cm-cell cm-fp" id="cm-fp">--<span class="cm-label">FP</span></div>
+        <div class="cm-cell cm-tn" id="cm-tn">--<span class="cm-label">TN</span></div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati separarea grupurilor si pragul de decizie pentru a explora curba ROC.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvasDist = document.getElementById('canvas-dist');
+    var ctxD = canvasDist.getContext('2d');
+    var canvasROC = document.getElementById('canvas-roc');
+    var ctxR = canvasROC.getContext('2d');
+
+    var dprimeSlider = document.getElementById('dprime-slider');
+    var prevSlider = document.getElementById('prev-slider');
+    var threshSlider = document.getElementById('thresh-slider');
+    var togglePR = document.getElementById('toggle-pr');
+    var logPanel = document.getElementById('log-panel');
+
+    /* --- Math utilities --- */
+    function normalPDF(x, mu, sigma) {
+      var z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function erf(x) {
+      var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      var a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      var sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      var t = 1.0 / (1.0 + p * x);
+      var y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    /* --- Compute metrics at a given threshold --- */
+    function computeMetrics(thresh, dprime, prevalence) {
+      var muNeg = 0, sigmaNeg = 1;
+      var muPos = dprime, sigmaPos = 1;
+
+      /* Sensitivity = P(X >= thresh | positive) = 1 - CDF_pos(thresh) */
+      var sensitivity = 1 - normalCDF(thresh, muPos, sigmaPos);
+      /* Specificity = P(X < thresh | negative) = CDF_neg(thresh) */
+      var specificity = normalCDF(thresh, muNeg, sigmaNeg);
+      var fpr = 1 - specificity;
+
+      var prev = prevalence / 100;
+      var tp = sensitivity * prev;
+      var fn = (1 - sensitivity) * prev;
+      var fp = fpr * (1 - prev);
+      var tn = specificity * (1 - prev);
+
+      var ppv = (tp + fp) > 0 ? tp / (tp + fp) : 0;
+      var npv = (tn + fn) > 0 ? tn / (tn + fn) : 0;
+      var accuracy = tp + tn;
+
+      return {
+        sensitivity: sensitivity,
+        specificity: specificity,
+        fpr: fpr,
+        tp: tp, fn: fn, fp: fp, tn: tn,
+        ppv: ppv, npv: npv, accuracy: accuracy
+      };
+    }
+
+    /* --- Compute full ROC curve & AUC --- */
+    function computeROC(dprime, nPoints) {
+      var pts = [];
+      for (var i = 0; i <= nPoints; i++) {
+        var t = -4 + (dprime + 8) * (i / nPoints);
+        var sens = 1 - normalCDF(t, dprime, 1);
+        var fpr = 1 - normalCDF(t, 0, 1);
+        pts.push({ fpr: fpr, tpr: sens, thresh: t });
+      }
+      /* Sort by FPR ascending */
+      pts.sort(function(a, b) { return a.fpr - b.fpr; });
+
+      /* Compute AUC via trapezoidal rule */
+      var auc = 0;
+      for (var j = 1; j < pts.length; j++) {
+        var dx = pts[j].fpr - pts[j - 1].fpr;
+        var avgY = (pts[j].tpr + pts[j - 1].tpr) / 2;
+        auc += dx * avgY;
+      }
+      return { points: pts, auc: auc };
+    }
+
+    /* --- Compute Precision-Recall curve --- */
+    function computePR(dprime, prevalence, nPoints) {
+      var prev = prevalence / 100;
+      var pts = [];
+      for (var i = 0; i <= nPoints; i++) {
+        var t = -4 + (dprime + 8) * (i / nPoints);
+        var sens = 1 - normalCDF(t, dprime, 1);
+        var fpr = 1 - normalCDF(t, 0, 1);
+        var tp = sens * prev;
+        var fp = fpr * (1 - prev);
+        var precision = (tp + fp) > 0 ? tp / (tp + fp) : 1;
+        var recall = sens;
+        pts.push({ recall: recall, precision: precision });
+      }
+      pts.sort(function(a, b) { return a.recall - b.recall; });
+      return pts;
+    }
+
+    /* --- Find Youden optimal threshold --- */
+    function findYoudenOptimal(dprime) {
+      var best = -Infinity, bestT = 0;
+      for (var t = -4; t <= dprime + 4; t += 0.01) {
+        var sens = 1 - normalCDF(t, dprime, 1);
+        var spec = normalCDF(t, 0, 1);
+        var j = sens + spec - 1;
+        if (j > best) { best = j; bestT = t; }
+      }
+      return bestT;
+    }
+
+    /* --- Draw distributions canvas --- */
+    function drawDistributions() {
+      var dprime = parseFloat(dprimeSlider.value);
+      var thresh = parseFloat(threshSlider.value);
+      var W = canvasDist.width, H = canvasDist.height;
+      var pad = { top: 20, right: 20, bottom: 40, left: 40 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctxD.clearRect(0, 0, W, H);
+
+      var muNeg = 0, muPos = dprime;
+      var xMin = Math.min(muNeg, muPos) - 3.5;
+      var xMax = Math.max(muNeg, muPos) + 3.5;
+      var yMax = normalPDF(0, 0, 1) * 1.15;
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      /* TN region: negative curve, x < thresh */
+      ctxD.fillStyle = 'rgba(59, 130, 246, 0.15)';
+      ctxD.beginPath();
+      ctxD.moveTo(toX(xMin), toY(0));
+      for (var x = xMin; x <= Math.min(thresh, xMax); x += 0.05) {
+        ctxD.lineTo(toX(x), toY(normalPDF(x, muNeg, 1)));
+      }
+      ctxD.lineTo(toX(Math.min(thresh, xMax)), toY(0));
+      ctxD.closePath();
+      ctxD.fill();
+
+      /* FP region: negative curve, x >= thresh */
+      ctxD.fillStyle = 'rgba(239, 68, 68, 0.25)';
+      ctxD.beginPath();
+      ctxD.moveTo(toX(Math.max(thresh, xMin)), toY(0));
+      for (var x2 = Math.max(thresh, xMin); x2 <= xMax; x2 += 0.05) {
+        ctxD.lineTo(toX(x2), toY(normalPDF(x2, muNeg, 1)));
+      }
+      ctxD.lineTo(toX(xMax), toY(0));
+      ctxD.closePath();
+      ctxD.fill();
+
+      /* FN region: positive curve, x < thresh */
+      ctxD.fillStyle = 'rgba(245, 158, 11, 0.25)';
+      ctxD.beginPath();
+      ctxD.moveTo(toX(xMin), toY(0));
+      for (var x3 = xMin; x3 <= Math.min(thresh, xMax); x3 += 0.05) {
+        ctxD.lineTo(toX(x3), toY(normalPDF(x3, muPos, 1)));
+      }
+      ctxD.lineTo(toX(Math.min(thresh, xMax)), toY(0));
+      ctxD.closePath();
+      ctxD.fill();
+
+      /* TP region: positive curve, x >= thresh */
+      ctxD.fillStyle = 'rgba(16, 185, 129, 0.25)';
+      ctxD.beginPath();
+      ctxD.moveTo(toX(Math.max(thresh, xMin)), toY(0));
+      for (var x4 = Math.max(thresh, xMin); x4 <= xMax; x4 += 0.05) {
+        ctxD.lineTo(toX(x4), toY(normalPDF(x4, muPos, 1)));
+      }
+      ctxD.lineTo(toX(xMax), toY(0));
+      ctxD.closePath();
+      ctxD.fill();
+
+      /* Negative curve outline */
+      ctxD.strokeStyle = '#3b82f6';
+      ctxD.lineWidth = 2.5;
+      ctxD.beginPath();
+      for (var px = 0; px <= plotW; px++) {
+        var xv = xMin + (px / plotW) * (xMax - xMin);
+        var yv = normalPDF(xv, muNeg, 1);
+        if (px === 0) ctxD.moveTo(toX(xv), toY(yv));
+        else ctxD.lineTo(toX(xv), toY(yv));
+      }
+      ctxD.stroke();
+
+      /* Positive curve outline */
+      ctxD.strokeStyle = '#ef4444';
+      ctxD.lineWidth = 2.5;
+      ctxD.beginPath();
+      for (var px2 = 0; px2 <= plotW; px2++) {
+        var xv2 = xMin + (px2 / plotW) * (xMax - xMin);
+        var yv2 = normalPDF(xv2, muPos, 1);
+        if (px2 === 0) ctxD.moveTo(toX(xv2), toY(yv2));
+        else ctxD.lineTo(toX(xv2), toY(yv2));
+      }
+      ctxD.stroke();
+
+      /* Threshold line */
+      ctxD.strokeStyle = '#7c3aed';
+      ctxD.lineWidth = 2.5;
+      ctxD.setLineDash([6, 4]);
+      ctxD.beginPath();
+      ctxD.moveTo(toX(thresh), toY(0));
+      ctxD.lineTo(toX(thresh), pad.top);
+      ctxD.stroke();
+      ctxD.setLineDash([]);
+
+      /* Threshold label */
+      ctxD.fillStyle = '#7c3aed';
+      ctxD.font = 'bold 11px system-ui';
+      ctxD.textAlign = 'center';
+      ctxD.fillText('Prag = ' + thresh.toFixed(2), toX(thresh), pad.top + 12);
+
+      /* Curve labels */
+      ctxD.font = 'bold 12px system-ui';
+      ctxD.fillStyle = '#3b82f6';
+      ctxD.fillText('Negativ', toX(muNeg), toY(normalPDF(muNeg, muNeg, 1)) - 10);
+      ctxD.fillStyle = '#ef4444';
+      ctxD.fillText('Pozitiv', toX(muPos), toY(normalPDF(muPos, muPos, 1)) - 10);
+
+      /* Region labels */
+      ctxD.font = '10px system-ui';
+      var threshX = toX(thresh);
+      if (threshX - pad.left > 50) {
+        ctxD.fillStyle = '#1e40af';
+        ctxD.fillText('TN', pad.left + (threshX - pad.left) * 0.3, toY(0) - 8);
+        ctxD.fillStyle = '#92400e';
+        ctxD.fillText('FN', pad.left + (threshX - pad.left) * 0.7, toY(0) - 8);
+      }
+      if (pad.left + plotW - threshX > 50) {
+        ctxD.fillStyle = '#991b1b';
+        ctxD.fillText('FP', threshX + (pad.left + plotW - threshX) * 0.3, toY(0) - 8);
+        ctxD.fillStyle = '#065f46';
+        ctxD.fillText('TP', threshX + (pad.left + plotW - threshX) * 0.7, toY(0) - 8);
+      }
+
+      /* X axis */
+      ctxD.strokeStyle = '#374151';
+      ctxD.lineWidth = 1;
+      ctxD.beginPath();
+      ctxD.moveTo(pad.left, pad.top + plotH);
+      ctxD.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxD.stroke();
+
+      ctxD.fillStyle = '#374151';
+      ctxD.font = '11px system-ui';
+      ctxD.textAlign = 'center';
+      var step = Math.max(1, Math.round((xMax - xMin) / 8));
+      for (var tick = Math.ceil(xMin); tick <= Math.floor(xMax); tick += step) {
+        ctxD.fillText(tick.toString(), toX(tick), pad.top + plotH + 16);
+        ctxD.beginPath();
+        ctxD.moveTo(toX(tick), pad.top + plotH);
+        ctxD.lineTo(toX(tick), pad.top + plotH + 4);
+        ctxD.stroke();
+      }
+      ctxD.fillText('Scorul testului', pad.left + plotW / 2, pad.top + plotH + 32);
+    }
+
+    /* --- Draw ROC or PR canvas --- */
+    function drawROC() {
+      var dprime = parseFloat(dprimeSlider.value);
+      var prevalence = parseFloat(prevSlider.value);
+      var thresh = parseFloat(threshSlider.value);
+      var showPR = togglePR.checked;
+
+      var W = canvasROC.width, H = canvasROC.height;
+      var pad = { top: 20, right: 20, bottom: 40, left: 50 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctxR.clearRect(0, 0, W, H);
+
+      function toX(v) { return pad.left + v * plotW; }
+      function toY(v) { return pad.top + plotH - v * plotH; }
+
+      /* Grid */
+      ctxR.strokeStyle = '#f3f4f6';
+      ctxR.lineWidth = 0.5;
+      for (var g = 0; g <= 1; g += 0.2) {
+        ctxR.beginPath();
+        ctxR.moveTo(toX(g), pad.top);
+        ctxR.lineTo(toX(g), pad.top + plotH);
+        ctxR.stroke();
+        ctxR.beginPath();
+        ctxR.moveTo(pad.left, toY(g));
+        ctxR.lineTo(pad.left + plotW, toY(g));
+        ctxR.stroke();
+      }
+
+      if (showPR) {
+        /* Precision-Recall curve */
+        document.getElementById('right-canvas-title').textContent = 'Curba Precision-Recall';
+        var prPts = computePR(dprime, prevalence, 500);
+
+        /* Baseline: prevalence line */
+        var prev = prevalence / 100;
+        ctxR.strokeStyle = '#9ca3af';
+        ctxR.lineWidth = 1;
+        ctxR.setLineDash([4, 4]);
+        ctxR.beginPath();
+        ctxR.moveTo(toX(0), toY(prev));
+        ctxR.lineTo(toX(1), toY(prev));
+        ctxR.stroke();
+        ctxR.setLineDash([]);
+        ctxR.fillStyle = '#9ca3af';
+        ctxR.font = '10px system-ui';
+        ctxR.textAlign = 'left';
+        ctxR.fillText('Clasificator aleator', toX(0.02), toY(prev) - 6);
+
+        /* Shade area under PR curve */
+        ctxR.fillStyle = 'rgba(124, 58, 237, 0.12)';
+        ctxR.beginPath();
+        ctxR.moveTo(toX(prPts[0].recall), toY(0));
+        for (var i = 0; i < prPts.length; i++) {
+          ctxR.lineTo(toX(prPts[i].recall), toY(prPts[i].precision));
+        }
+        ctxR.lineTo(toX(prPts[prPts.length - 1].recall), toY(0));
+        ctxR.closePath();
+        ctxR.fill();
+
+        /* PR curve line */
+        ctxR.strokeStyle = '#7c3aed';
+        ctxR.lineWidth = 2.5;
+        ctxR.beginPath();
+        for (var j = 0; j < prPts.length; j++) {
+          if (j === 0) ctxR.moveTo(toX(prPts[j].recall), toY(prPts[j].precision));
+          else ctxR.lineTo(toX(prPts[j].recall), toY(prPts[j].precision));
+        }
+        ctxR.stroke();
+
+        /* Current operating point */
+        var metrics = computeMetrics(thresh, dprime, prevalence);
+        var curRecall = metrics.sensitivity;
+        var curPrec = metrics.ppv;
+        ctxR.fillStyle = '#7c3aed';
+        ctxR.strokeStyle = '#fff';
+        ctxR.lineWidth = 2;
+        ctxR.beginPath();
+        ctxR.arc(toX(curRecall), toY(curPrec), 7, 0, 2 * Math.PI);
+        ctxR.fill();
+        ctxR.stroke();
+
+        /* Axis labels */
+        ctxR.fillStyle = '#374151';
+        ctxR.font = '11px system-ui';
+        ctxR.textAlign = 'center';
+        ctxR.fillText('Recall (Sensibilitate)', pad.left + plotW / 2, pad.top + plotH + 32);
+        ctxR.save();
+        ctxR.translate(14, pad.top + plotH / 2);
+        ctxR.rotate(-Math.PI / 2);
+        ctxR.fillText('Precision (PPV)', 0, 0);
+        ctxR.restore();
+      } else {
+        /* ROC curve */
+        document.getElementById('right-canvas-title').textContent = 'Curba ROC';
+        var roc = computeROC(dprime, 500);
+
+        /* Diagonal (random classifier) */
+        ctxR.strokeStyle = '#9ca3af';
+        ctxR.lineWidth = 1;
+        ctxR.setLineDash([4, 4]);
+        ctxR.beginPath();
+        ctxR.moveTo(toX(0), toY(0));
+        ctxR.lineTo(toX(1), toY(1));
+        ctxR.stroke();
+        ctxR.setLineDash([]);
+        ctxR.fillStyle = '#9ca3af';
+        ctxR.font = '10px system-ui';
+        ctxR.textAlign = 'center';
+        ctxR.fillText('Clasificator aleator', toX(0.65), toY(0.55));
+
+        /* Shade AUC */
+        ctxR.fillStyle = 'rgba(124, 58, 237, 0.12)';
+        ctxR.beginPath();
+        ctxR.moveTo(toX(roc.points[0].fpr), toY(0));
+        for (var k = 0; k < roc.points.length; k++) {
+          ctxR.lineTo(toX(roc.points[k].fpr), toY(roc.points[k].tpr));
+        }
+        ctxR.lineTo(toX(roc.points[roc.points.length - 1].fpr), toY(0));
+        ctxR.closePath();
+        ctxR.fill();
+
+        /* ROC curve line */
+        ctxR.strokeStyle = '#7c3aed';
+        ctxR.lineWidth = 2.5;
+        ctxR.beginPath();
+        for (var m = 0; m < roc.points.length; m++) {
+          if (m === 0) ctxR.moveTo(toX(roc.points[m].fpr), toY(roc.points[m].tpr));
+          else ctxR.lineTo(toX(roc.points[m].fpr), toY(roc.points[m].tpr));
+        }
+        ctxR.stroke();
+
+        /* AUC text */
+        ctxR.fillStyle = '#7c3aed';
+        ctxR.font = 'bold 13px system-ui';
+        ctxR.textAlign = 'center';
+        ctxR.fillText('AUC = ' + roc.auc.toFixed(3), toX(0.6), toY(0.25));
+
+        /* Current operating point */
+        var mCur = computeMetrics(thresh, dprime, prevalence);
+        var curFPR = mCur.fpr;
+        var curTPR = mCur.sensitivity;
+        ctxR.fillStyle = '#7c3aed';
+        ctxR.strokeStyle = '#fff';
+        ctxR.lineWidth = 2;
+        ctxR.beginPath();
+        ctxR.arc(toX(curFPR), toY(curTPR), 7, 0, 2 * Math.PI);
+        ctxR.fill();
+        ctxR.stroke();
+
+        /* Point label */
+        ctxR.fillStyle = '#4c1d95';
+        ctxR.font = '10px system-ui';
+        ctxR.textAlign = 'left';
+        ctxR.fillText('(' + curFPR.toFixed(2) + ', ' + curTPR.toFixed(2) + ')', toX(curFPR) + 10, toY(curTPR) - 4);
+
+        /* Axis labels */
+        ctxR.fillStyle = '#374151';
+        ctxR.font = '11px system-ui';
+        ctxR.textAlign = 'center';
+        ctxR.fillText('1 - Specificitate (FPR)', pad.left + plotW / 2, pad.top + plotH + 32);
+        ctxR.save();
+        ctxR.translate(14, pad.top + plotH / 2);
+        ctxR.rotate(-Math.PI / 2);
+        ctxR.fillText('Sensibilitate (TPR)', 0, 0);
+        ctxR.restore();
+      }
+
+      /* Axis tick labels */
+      ctxR.fillStyle = '#374151';
+      ctxR.font = '10px system-ui';
+      ctxR.textAlign = 'center';
+      for (var at = 0; at <= 1; at += 0.2) {
+        ctxR.fillText(at.toFixed(1), toX(at), pad.top + plotH + 14);
+      }
+      ctxR.textAlign = 'right';
+      for (var at2 = 0; at2 <= 1; at2 += 0.2) {
+        ctxR.fillText(at2.toFixed(1), pad.left - 6, toY(at2) + 4);
+      }
+
+      /* Axes */
+      ctxR.strokeStyle = '#374151';
+      ctxR.lineWidth = 1;
+      ctxR.beginPath();
+      ctxR.moveTo(pad.left, pad.top + plotH);
+      ctxR.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxR.moveTo(pad.left, pad.top);
+      ctxR.lineTo(pad.left, pad.top + plotH);
+      ctxR.stroke();
+    }
+
+    /* --- Update stats & confusion matrix --- */
+    function updateStats() {
+      var dprime = parseFloat(dprimeSlider.value);
+      var prevalence = parseFloat(prevSlider.value);
+      var thresh = parseFloat(threshSlider.value);
+
+      var m = computeMetrics(thresh, dprime, prevalence);
+      var roc = computeROC(dprime, 500);
+
+      document.getElementById('stat-sens').textContent = (m.sensitivity * 100).toFixed(1) + '%';
+      document.getElementById('stat-spec').textContent = (m.specificity * 100).toFixed(1) + '%';
+      document.getElementById('stat-ppv').textContent = (m.ppv * 100).toFixed(1) + '%';
+      document.getElementById('stat-npv').textContent = (m.npv * 100).toFixed(1) + '%';
+      document.getElementById('stat-auc').textContent = roc.auc.toFixed(3);
+      document.getElementById('stat-acc').textContent = (m.accuracy * 100).toFixed(1) + '%';
+
+      /* Confusion matrix with N=1000 */
+      var N = 1000;
+      var tp = Math.round(m.tp * N);
+      var fn = Math.round(m.fn * N);
+      var fp = Math.round(m.fp * N);
+      var tn = Math.round(m.tn * N);
+      document.getElementById('cm-tp').innerHTML = tp + '<span class="cm-label">TP</span>';
+      document.getElementById('cm-fn').innerHTML = fn + '<span class="cm-label">FN</span>';
+      document.getElementById('cm-fp').innerHTML = fp + '<span class="cm-label">FP</span>';
+      document.getElementById('cm-tn').innerHTML = tn + '<span class="cm-label">TN</span>';
+    }
+
+    /* --- Update slider displays --- */
+    function updateDisplays() {
+      document.getElementById('dprime-val').textContent = parseFloat(dprimeSlider.value).toFixed(2);
+      document.getElementById('prev-val').textContent = prevSlider.value + '%';
+      document.getElementById('thresh-val').textContent = parseFloat(threshSlider.value).toFixed(2);
+    }
+
+    /* --- Master draw --- */
+    function draw() {
+      updateDisplays();
+      drawDistributions();
+      drawROC();
+      updateStats();
+    }
+
+    /* --- Event listeners --- */
+    dprimeSlider.addEventListener('input', function() {
+      /* Auto-adjust threshold range */
+      var dp = parseFloat(this.value);
+      threshSlider.max = dp + 3;
+      draw();
+    });
+    prevSlider.addEventListener('input', draw);
+    threshSlider.addEventListener('input', draw);
+    togglePR.addEventListener('change', function() {
+      draw();
+      addLog(this.checked ? 'Comutare pe curba Precision-Recall.' : 'Comutare pe curba ROC.');
+    });
+
+    dprimeSlider.addEventListener('change', function() {
+      addLog("Separarea grupurilor (d') = " + parseFloat(this.value).toFixed(2));
+    });
+    prevSlider.addEventListener('change', function() {
+      addLog('Prevalenta = ' + this.value + '%');
+    });
+    threshSlider.addEventListener('change', function() {
+      var m = computeMetrics(parseFloat(this.value), parseFloat(dprimeSlider.value), parseFloat(prevSlider.value));
+      addLog('Prag = ' + parseFloat(this.value).toFixed(2) + ' | Sens = ' + (m.sensitivity * 100).toFixed(1) + '% | Spec = ' + (m.specificity * 100).toFixed(1) + '%');
+    });
+
+    document.getElementById('btn-optimal').addEventListener('click', function() {
+      var dp = parseFloat(dprimeSlider.value);
+      var optT = findYoudenOptimal(dp);
+      threshSlider.value = optT.toFixed(2);
+      draw();
+      addLog('Prag optim (Youden J) setat la ' + optT.toFixed(2) + ' — maximizeaza Sensibilitate + Specificitate.');
+    });
+
+    document.getElementById('btn-balanced').addEventListener('click', function() {
+      var dp = parseFloat(dprimeSlider.value);
+      var balT = dp / 2;
+      threshSlider.value = balT.toFixed(2);
+      draw();
+      addLog('Prag echilibrat setat la d\'/2 = ' + balT.toFixed(2));
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      dprimeSlider.value = 2.0;
+      prevSlider.value = 50;
+      threshSlider.value = 1.0;
+      threshSlider.max = 7;
+      togglePR.checked = false;
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    /* Initial draw */
+    draw();
+  })();
+  </script>
+</body>
+</html>

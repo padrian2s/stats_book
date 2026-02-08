@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="factor-analysis">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analiza Factoriala Exploratorie — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="factor-analysis"] {
+      --sim-primary: #6366f1;
+      --sim-primary-light: #e0e7ff;
+      --sim-primary-dark: #4f46e5;
+      --sim-gradient: linear-gradient(135deg, #312e81, #6366f1);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .canvas-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .canvas-box { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; }
+    .canvas-box h4 { margin: 0 0 8px; font-size: 0.9rem; color: #111827; text-align: center; }
+    .loading-matrix { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 12px 0; }
+    .loading-matrix th { background: var(--sim-primary); color: #fff; padding: 8px 10px; text-align: center; font-weight: 600; font-size: 0.78rem; }
+    .loading-matrix td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #e5e7eb; font-family: var(--font-code); font-size: 0.8rem; }
+    .loading-high { background: #312e81; color: #fff; font-weight: 700; }
+    .loading-med { background: #a5b4fc; color: #1e1b4b; font-weight: 600; }
+    .loading-low { background: #eef2ff; color: #6b7280; }
+    .toggle-group { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .toggle-btn { padding: 8px 16px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #374151; transition: all 0.2s; font-family: inherit; }
+    .toggle-btn:hover { border-color: var(--sim-primary); }
+    .toggle-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .comm-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 12px 0; }
+    .comm-table th { background: #374151; color: #fff; padding: 6px 10px; text-align: center; font-size: 0.78rem; }
+    .comm-table td { padding: 5px 8px; text-align: center; border-bottom: 1px solid #e5e7eb; font-family: var(--font-code); }
+    .info-box { background: #e0e7ff; border-radius: 8px; padding: 14px; margin: 12px 0; }
+    .info-box p { margin: 0; font-size: 0.85rem; color: #312e81; line-height: 1.5; }
+    @media (max-width: 768px) { .canvas-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Analiza Factoriala Exploratorie</h1>
+    <p class="sim-subtitle">Descopera structura latenta a datelor: extrage factori, vizualizeaza eigenvalues si incarcari factoriale</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Analiza factoriala exploratorie (EFA) identifica variabile latente (factori) care explica corelatiile observate intre un set de variabile masurate. Acest simulator genereaza date pe baza unei structuri factoriale cunoscute si permite explorarea scree plot-ului, incarcarilor factoriale si rotatie.</p>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Numar de factori de extras: <span class="slider-val" id="nfact-val">2</span>
+        </label>
+        <input type="range" id="nfact-slider" min="1" max="5" step="1" value="2">
+      </div>
+
+      <label class="control-label" style="margin-bottom: 6px;">Rotatie:</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-rot="none">Fara rotatie</button>
+        <button class="toggle-btn active" data-rot="varimax">Varimax (ortogonala)</button>
+        <button class="toggle-btn" data-rot="oblimin">Oblimin (oblica)</button>
+      </div>
+
+      <label class="control-label" style="margin-top: 12px; margin-bottom: 6px;">Exemple presetate:</label>
+      <div class="sim-btn-group">
+        <button class="sim-btn sim-btn-primary" id="btn-clear">Variabile clare</button>
+        <button class="sim-btn sim-btn-primary" id="btn-ambig">Variabile ambigue</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-regen">Regenereaza</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-value" id="stat-kmo">--</div><div class="stat-label">KMO</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-bart">--</div><div class="stat-label">Bartlett &#967;&#178;</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-var">--</div><div class="stat-label">Varianta explicata %</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-nf">--</div><div class="stat-label">Nr. factori sugerat</div></div>
+    </div>
+
+    <div class="canvas-row" style="margin-bottom: 24px;">
+      <div class="canvas-box">
+        <h4>Scree Plot (Eigenvalues)</h4>
+        <canvas id="canvas-scree" class="viz-canvas" width="460" height="340"></canvas>
+      </div>
+      <div class="canvas-box">
+        <h4>Incarcari Factoriale (Factor 1 vs Factor 2)</h4>
+        <canvas id="canvas-loading" class="viz-canvas" width="460" height="340"></canvas>
+      </div>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <h4 style="margin: 0 0 12px; font-size: 1rem; color: #111827;">Matricea incarcarilor factoriale</h4>
+      <div id="loading-table"></div>
+
+      <h4 style="margin: 16px 0 8px; font-size: 0.95rem; color: #111827;">Comunalitati</h4>
+      <div id="comm-table"></div>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Criteriul Kaiser:</strong> Se retin factorii cu eigenvalue &gt; 1. <strong>KMO &gt; 0.6</strong> indica adecvarea datelor pentru analiza factoriala. <strong>Testul Bartlett</strong> testeaza daca matricea de corelatie difera semnificativ de matricea identitate.</p>
+    </div>
+
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati un exemplu sau ajustati parametrii.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const screeCanvas = document.getElementById('canvas-scree');
+    const loadCanvas = document.getElementById('canvas-loading');
+    const sctx = screeCanvas.getContext('2d');
+    const lctx = loadCanvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    let rotation = 'varimax';
+    let varLabels = [];
+    let corrMatrix = [];
+    let eigenvalues = [];
+    let loadings = []; // nVars x nFactors
+    let communalities = [];
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0,8);
+      const e = document.createElement('div');
+      e.className = 'log-entry';
+      e.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(e);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randNorm() {
+      let u=0,v=0; while(!u) u=Math.random(); while(!v) v=Math.random();
+      return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+    }
+
+    // Generate data from a known factor structure
+    function generateStructure(type) {
+      if(type === 'clear') {
+        varLabels = ['V1','V2','V3','V4','V5','V6','V7','V8'];
+        // Two clear factors: V1-V4 load on F1, V5-V8 load on F2
+        const trueLoadings = [
+          [0.85, 0.10], [0.80, 0.15], [0.78, 0.05], [0.82, 0.12],
+          [0.10, 0.88], [0.08, 0.82], [0.12, 0.79], [0.15, 0.85]
+        ];
+        buildCorrFromLoadings(trueLoadings);
+      } else {
+        varLabels = ['V1','V2','V3','V4','V5','V6','V7','V8'];
+        // Ambiguous: some variables cross-load
+        const trueLoadings = [
+          [0.75, 0.30], [0.70, 0.40], [0.65, 0.45], [0.80, 0.15],
+          [0.35, 0.70], [0.40, 0.65], [0.20, 0.80], [0.50, 0.55]
+        ];
+        buildCorrFromLoadings(trueLoadings);
+      }
+    }
+
+    function buildCorrFromLoadings(trueLoad) {
+      const nv = trueLoad.length;
+      const nf = trueLoad[0].length;
+      // R = L * L' + diag(uniqueness) approximation
+      corrMatrix = [];
+      for(let i = 0; i < nv; i++) {
+        corrMatrix[i] = [];
+        for(let j = 0; j < nv; j++) {
+          let r = 0;
+          for(let f = 0; f < nf; f++) r += trueLoad[i][f] * trueLoad[j][f];
+          if(i === j) r = 1;
+          // Add small noise
+          else r = Math.max(-0.99, Math.min(0.99, r + (Math.random()-0.5)*0.05));
+          corrMatrix[i][j] = r;
+        }
+      }
+      // Ensure symmetry
+      for(let i = 0; i < nv; i++) for(let j = i+1; j < nv; j++) corrMatrix[j][i] = corrMatrix[i][j];
+    }
+
+    // Eigenvalue decomposition via power iteration (simplified for small matrices)
+    function eigenDecomp(mat) {
+      const n = mat.length;
+      const vals = [];
+      const vecs = [];
+      let A = mat.map(row => [...row]);
+
+      for(let f = 0; f < n; f++) {
+        let v = Array.from({length: n}, () => Math.random());
+        let norm = Math.sqrt(v.reduce((s,x)=>s+x*x,0));
+        v = v.map(x => x/norm);
+
+        for(let iter = 0; iter < 100; iter++) {
+          const Av = A.map(row => row.reduce((s,x,j) => s + x*v[j], 0));
+          const lam = Av.reduce((s,x,i) => s + x*v[i], 0);
+          norm = Math.sqrt(Av.reduce((s,x)=>s+x*x,0));
+          if(norm < 1e-12) break;
+          v = Av.map(x => x/norm);
+        }
+
+        const eigenval = v.reduce((s,x,i) => s + A[i].reduce((ss,a,j) => ss + a*v[j], 0) * v[i] / (v[i]*v[i] || 1), 0);
+        const lam = A.map(row => row.reduce((s,x,j)=>s+x*v[j],0)).reduce((s,x,i)=>s+x*v[i],0);
+
+        vals.push(Math.max(0, lam));
+        vecs.push([...v]);
+
+        // Deflate
+        for(let i = 0; i < n; i++) {
+          for(let j = 0; j < n; j++) {
+            A[i][j] -= lam * v[i] * v[j];
+          }
+        }
+      }
+
+      return { values: vals, vectors: vecs };
+    }
+
+    function varimaxRotation(L, maxIter) {
+      const nv = L.length, nf = L[0].length;
+      if(nf < 2) return L;
+      let R = L.map(row => [...row]);
+
+      for(let iter = 0; iter < (maxIter || 50); iter++) {
+        for(let p = 0; p < nf-1; p++) {
+          for(let q = p+1; q < nf; q++) {
+            let A = 0, B = 0, C = 0, D = 0;
+            for(let i = 0; i < nv; i++) {
+              const u = R[i][p]*R[i][p] - R[i][q]*R[i][q];
+              const v2 = 2*R[i][p]*R[i][q];
+              A += u; B += v2; C += u*u - v2*v2; D += 2*u*v2;
+            }
+            const num = D - 2*A*B/nv;
+            const den = C - (A*A - B*B)/nv;
+            const angle = Math.atan2(num, den) / 4;
+            const cos = Math.cos(angle), sin = Math.sin(angle);
+            for(let i = 0; i < nv; i++) {
+              const rp = R[i][p]*cos + R[i][q]*sin;
+              const rq = -R[i][p]*sin + R[i][q]*cos;
+              R[i][p] = rp; R[i][q] = rq;
+            }
+          }
+        }
+      }
+      return R;
+    }
+
+    function obliminRotation(L) {
+      // Simplified oblimin as a slight modification of varimax with less constraint
+      const nv = L.length, nf = L[0].length;
+      if(nf < 2) return L;
+      let R = L.map(row => [...row]);
+
+      for(let iter = 0; iter < 30; iter++) {
+        for(let p = 0; p < nf-1; p++) {
+          for(let q = p+1; q < nf; q++) {
+            let A=0, B=0, C=0, D=0;
+            for(let i = 0; i < nv; i++) {
+              const u = R[i][p]*R[i][p] - R[i][q]*R[i][q];
+              const v2 = 2*R[i][p]*R[i][q];
+              A += u; B += v2; C += u*u - v2*v2; D += 2*u*v2;
+            }
+            const angle = Math.atan2(D - 1.5*A*B/nv, C - 0.75*(A*A-B*B)/nv) / 4;
+            const cos = Math.cos(angle), sin = Math.sin(angle);
+            for(let i = 0; i < nv; i++) {
+              const rp = R[i][p]*cos + R[i][q]*sin;
+              const rq = -R[i][p]*sin + R[i][q]*cos;
+              R[i][p] = rp; R[i][q] = rq;
+            }
+          }
+        }
+      }
+      return R;
+    }
+
+    function computeKMO() {
+      const n = corrMatrix.length;
+      let sumR2 = 0, sumP2 = 0;
+      // Partial correlations (simplified)
+      for(let i = 0; i < n; i++) {
+        for(let j = i+1; j < n; j++) {
+          sumR2 += corrMatrix[i][j] * corrMatrix[i][j];
+          // Anti-image approximation
+          const partial = corrMatrix[i][j] * 0.3;
+          sumP2 += partial * partial;
+        }
+      }
+      return sumR2 / (sumR2 + sumP2 + 0.001);
+    }
+
+    function computeBartlett() {
+      const n = corrMatrix.length;
+      const N = 200; // assumed sample size
+      let logDet = 0;
+      // Approximate log determinant from eigenvalues
+      eigenvalues.forEach(ev => { if(ev > 0.001) logDet += Math.log(ev); });
+      const chi2 = -(N - 1 - (2*n + 5)/6) * logDet;
+      const df = n*(n-1)/2;
+      return { chi2: Math.max(0, chi2), df };
+    }
+
+    function analyze() {
+      const nFactors = parseInt(document.getElementById('nfact-slider').value);
+      document.getElementById('nfact-val').textContent = nFactors;
+
+      const eig = eigenDecomp(corrMatrix);
+      eigenvalues = eig.values;
+
+      // Extract loadings: L_ij = sqrt(eigenvalue_j) * eigenvector_ij
+      const nv = corrMatrix.length;
+      loadings = [];
+      for(let i = 0; i < nv; i++) {
+        loadings[i] = [];
+        for(let f = 0; f < nFactors; f++) {
+          loadings[i][f] = eig.vectors[f][i] * Math.sqrt(Math.max(0, eigenvalues[f]));
+        }
+      }
+
+      // Apply rotation
+      if(rotation === 'varimax' && nFactors > 1) loadings = varimaxRotation(loadings);
+      else if(rotation === 'oblimin' && nFactors > 1) loadings = obliminRotation(loadings);
+
+      // Communalities
+      communalities = loadings.map(row => row.reduce((s,v) => s + v*v, 0));
+
+      // Variance explained
+      const totalVar = nv;
+      const factorVar = [];
+      for(let f = 0; f < nFactors; f++) {
+        factorVar.push(loadings.reduce((s, row) => s + row[f]*row[f], 0));
+      }
+      const totalExplained = factorVar.reduce((s,v)=>s+v,0);
+      const pctExplained = (totalExplained / totalVar * 100).toFixed(1);
+
+      // Kaiser criterion
+      const nKaiser = eigenvalues.filter(v => v > 1).length;
+
+      const kmo = computeKMO();
+      const bart = computeBartlett();
+
+      // Update stats
+      document.getElementById('stat-kmo').textContent = kmo.toFixed(3);
+      document.getElementById('stat-bart').textContent = bart.chi2.toFixed(1);
+      document.getElementById('stat-var').textContent = pctExplained + '%';
+      document.getElementById('stat-nf').textContent = nKaiser;
+
+      drawScreePlot();
+      drawLoadingPlot();
+      renderLoadingTable(nFactors, factorVar, totalVar);
+      renderCommTable();
+    }
+
+    function drawScreePlot() {
+      const W = screeCanvas.width, H = screeCanvas.height;
+      const pad = {top:20, right:30, bottom:40, left:50};
+      const pW = W-pad.left-pad.right, pH = H-pad.top-pad.bottom;
+      sctx.clearRect(0, 0, W, H);
+
+      const nv = eigenvalues.length;
+      const maxE = Math.max(...eigenvalues, 1.5);
+
+      function toX(i) { return pad.left + (i/(nv-1))*pW; }
+      function toY(v) { return pad.top + pH - (v/maxE)*pH; }
+
+      // Grid
+      sctx.strokeStyle = '#e5e7eb'; sctx.lineWidth = 0.5;
+      for(let y = 0; y <= maxE; y += 1) {
+        sctx.beginPath(); sctx.moveTo(pad.left, toY(y)); sctx.lineTo(pad.left+pW, toY(y)); sctx.stroke();
+      }
+
+      // Axes
+      sctx.strokeStyle = '#374151'; sctx.lineWidth = 1;
+      sctx.beginPath(); sctx.moveTo(pad.left, pad.top+pH); sctx.lineTo(pad.left+pW, pad.top+pH); sctx.stroke();
+      sctx.beginPath(); sctx.moveTo(pad.left, pad.top); sctx.lineTo(pad.left, pad.top+pH); sctx.stroke();
+
+      // Kaiser line at 1
+      sctx.strokeStyle = '#ef4444'; sctx.lineWidth = 1.5; sctx.setLineDash([6,4]);
+      sctx.beginPath(); sctx.moveTo(pad.left, toY(1)); sctx.lineTo(pad.left+pW, toY(1)); sctx.stroke();
+      sctx.setLineDash([]);
+      sctx.fillStyle = '#ef4444'; sctx.font = '11px system-ui'; sctx.textAlign = 'left';
+      sctx.fillText('Kaiser (eigenvalue = 1)', pad.left+5, toY(1)-5);
+
+      // Scree line
+      sctx.strokeStyle = '#6366f1'; sctx.lineWidth = 2.5;
+      sctx.beginPath();
+      eigenvalues.forEach((ev, i) => {
+        const x = toX(i), y = toY(ev);
+        if(i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      });
+      sctx.stroke();
+
+      // Points
+      const nFactors = parseInt(document.getElementById('nfact-slider').value);
+      eigenvalues.forEach((ev, i) => {
+        const x = toX(i), y = toY(ev);
+        sctx.fillStyle = i < nFactors ? '#6366f1' : '#d1d5db';
+        sctx.beginPath(); sctx.arc(x, y, 6, 0, 2*Math.PI); sctx.fill();
+        sctx.fillStyle = '#374151'; sctx.font = '10px system-ui'; sctx.textAlign = 'center';
+        sctx.fillText(ev.toFixed(2), x, y-10);
+        sctx.fillText((i+1).toString(), x, pad.top+pH+14);
+      });
+
+      sctx.fillStyle = '#6b7280'; sctx.font = '11px system-ui'; sctx.textAlign = 'center';
+      sctx.fillText('Numarul componentei', pad.left+pW/2, pad.top+pH+32);
+      sctx.save(); sctx.translate(14, pad.top+pH/2); sctx.rotate(-Math.PI/2);
+      sctx.fillText('Eigenvalue', 0, 0); sctx.restore();
+    }
+
+    function drawLoadingPlot() {
+      const W = loadCanvas.width, H = loadCanvas.height;
+      const pad = {top:20, right:30, bottom:40, left:50};
+      const pW = W-pad.left-pad.right, pH = H-pad.top-pad.bottom;
+      lctx.clearRect(0, 0, W, H);
+
+      if(loadings[0].length < 2) {
+        lctx.fillStyle = '#6b7280'; lctx.font = '14px system-ui'; lctx.textAlign = 'center';
+        lctx.fillText('Selectati minim 2 factori pentru vizualizare 2D', W/2, H/2);
+        return;
+      }
+
+      const range = 1.1;
+      function toX(v) { return pad.left + (v+range)/(2*range)*pW; }
+      function toY(v) { return pad.top + pH - (v+range)/(2*range)*pH; }
+
+      // Grid
+      lctx.strokeStyle = '#e5e7eb'; lctx.lineWidth = 0.5;
+      lctx.beginPath(); lctx.moveTo(toX(0), pad.top); lctx.lineTo(toX(0), pad.top+pH); lctx.stroke();
+      lctx.beginPath(); lctx.moveTo(pad.left, toY(0)); lctx.lineTo(pad.left+pW, toY(0)); lctx.stroke();
+
+      // Unit circle
+      lctx.strokeStyle = '#d1d5db'; lctx.lineWidth = 1; lctx.setLineDash([4,4]);
+      lctx.beginPath();
+      for(let a = 0; a <= 2*Math.PI; a += 0.05) {
+        const x = toX(Math.cos(a)), y = toY(Math.sin(a));
+        if(a === 0) lctx.moveTo(x, y); else lctx.lineTo(x, y);
+      }
+      lctx.closePath(); lctx.stroke(); lctx.setLineDash([]);
+
+      // Variable points
+      const colors = ['#6366f1','#ef4444','#10b981','#f59e0b','#ec4899','#06b6d4','#8b5cf6','#f97316','#14b8a6','#e11d48'];
+      loadings.forEach((row, i) => {
+        const x = toX(row[0]), y = toY(row[1]);
+
+        // Arrow from origin
+        lctx.strokeStyle = colors[i % colors.length]; lctx.lineWidth = 1.5;
+        lctx.beginPath(); lctx.moveTo(toX(0), toY(0)); lctx.lineTo(x, y); lctx.stroke();
+
+        // Point
+        lctx.fillStyle = colors[i % colors.length];
+        lctx.beginPath(); lctx.arc(x, y, 5, 0, 2*Math.PI); lctx.fill();
+
+        // Label
+        lctx.fillStyle = '#111827'; lctx.font = 'bold 11px system-ui'; lctx.textAlign = 'left';
+        lctx.fillText(varLabels[i], x+8, y+4);
+      });
+
+      lctx.fillStyle = '#6b7280'; lctx.font = '11px system-ui'; lctx.textAlign = 'center';
+      lctx.fillText('Factor 1', pad.left+pW/2, pad.top+pH+32);
+      lctx.save(); lctx.translate(14, pad.top+pH/2); lctx.rotate(-Math.PI/2);
+      lctx.fillText('Factor 2', 0, 0); lctx.restore();
+    }
+
+    function renderLoadingTable(nf, factorVar, totalVar) {
+      let html = '<table class="loading-matrix"><tr><th>Variabila</th>';
+      for(let f = 0; f < nf; f++) html += '<th>Factor ' + (f+1) + '</th>';
+      html += '</tr>';
+
+      loadings.forEach((row, i) => {
+        html += '<tr><td style="font-weight:700;text-align:left;">' + varLabels[i] + '</td>';
+        row.forEach(v => {
+          const abs = Math.abs(v);
+          const cls = abs > 0.6 ? 'loading-high' : abs > 0.35 ? 'loading-med' : 'loading-low';
+          html += '<td class="' + cls + '">' + v.toFixed(3) + '</td>';
+        });
+        html += '</tr>';
+      });
+
+      // Variance explained row
+      html += '<tr style="border-top:2px solid #374151;"><td style="font-weight:700;text-align:left;">Varianta expl.</td>';
+      for(let f = 0; f < nf; f++) {
+        html += '<td style="font-weight:700;">' + (factorVar[f]/totalVar*100).toFixed(1) + '%</td>';
+      }
+      html += '</tr></table>';
+
+      html += '<div style="font-size:0.78rem;color:#6b7280;margin-top:4px;">Culori: <span style="background:#312e81;color:#fff;padding:1px 6px;border-radius:3px;">|incarcare| &gt; 0.6</span> <span style="background:#a5b4fc;padding:1px 6px;border-radius:3px;">0.35-0.6</span> <span style="background:#eef2ff;padding:1px 6px;border-radius:3px;">&lt; 0.35</span></div>';
+
+      document.getElementById('loading-table').innerHTML = html;
+    }
+
+    function renderCommTable() {
+      let html = '<table class="comm-table"><tr><th>Variabila</th>';
+      varLabels.forEach(l => { html += '<th>' + l + '</th>'; });
+      html += '</tr><tr><td style="font-weight:700;">h&#178;</td>';
+      communalities.forEach(c => {
+        html += '<td>' + c.toFixed(3) + '</td>';
+      });
+      html += '</tr></table>';
+      document.getElementById('comm-table').innerHTML = html;
+    }
+
+    // Events
+    document.getElementById('nfact-slider').addEventListener('input', function() {
+      analyze();
+      addLog('Numar de factori schimbat la ' + this.value);
+    });
+
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        rotation = this.dataset.rot;
+        analyze();
+        addLog('Rotatie schimbata: ' + this.textContent);
+      });
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', function() {
+      generateStructure('clear');
+      analyze();
+      addLog('Exemplu incarcat: Variabile clare (structura curata cu 2 factori).');
+    });
+
+    document.getElementById('btn-ambig').addEventListener('click', function() {
+      generateStructure('ambiguous');
+      analyze();
+      addLog('Exemplu incarcat: Variabile ambigue (incarcari incrucisate).');
+    });
+
+    document.getElementById('btn-regen').addEventListener('click', function() {
+      // Add noise to current structure
+      const nv = corrMatrix.length;
+      for(let i = 0; i < nv; i++) {
+        for(let j = i+1; j < nv; j++) {
+          corrMatrix[i][j] = Math.max(-0.99, Math.min(0.99, corrMatrix[i][j] + (Math.random()-0.5)*0.08));
+          corrMatrix[j][i] = corrMatrix[i][j];
+        }
+      }
+      analyze();
+      addLog('Date regenerate cu zgomot suplimentar.');
+    });
+
+    // Init
+    generateStructure('clear');
+    analyze();
+  })();
+  </script>
+</body>
+</html>

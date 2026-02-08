@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="rank-corr-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corelatii pe Ranguri — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="rank-corr-sim"] {
+      --sim-primary: #14b8a6;
+      --sim-primary-light: #ccfbf1;
+      --sim-primary-dark: #0d9488;
+      --sim-gradient: linear-gradient(135deg, #134e4a, #14b8a6);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .tab-bar { display: flex; gap: 0; margin-bottom: 16px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+    .tab-btn { flex: 1; padding: 12px 16px; border: none; background: #fff; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #6b7280; border-bottom: 3px solid transparent; transition: all 0.2s ease; font-family: inherit; }
+    .tab-btn:hover { background: #f9fafb; color: #1f2937; }
+    .tab-btn.active { border-bottom-color: var(--sim-primary); color: var(--sim-primary-dark); background: var(--sim-primary-light); }
+    .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-btn { padding: 8px 14px; border-radius: 6px; border: 2px solid #e5e7eb; background: #fff; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: #374151; transition: all 0.2s ease; font-family: inherit; }
+    .preset-btn:hover { border-color: var(--sim-primary); color: var(--sim-primary-dark); }
+    .preset-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .instructions { background: #ccfbf1; border-left: 3px solid #14b8a6; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.9rem; color: #134e4a; }
+    .coeff-comparison { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .coeff-card { background: #fff; border-radius: 10px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 2px solid transparent; transition: border-color 0.2s; }
+    .coeff-card.highlight { border-color: var(--sim-primary); }
+    .coeff-card h4 { margin: 0 0 4px; font-size: 0.78rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+    .coeff-val { font-size: 1.6rem; font-weight: 800; font-family: var(--font-code); }
+    .coeff-p { font-size: 0.75rem; color: #9ca3af; margin-top: 2px; }
+    .color-pearson { color: #6366f1; }
+    .color-spearman { color: #14b8a6; }
+    .color-kendall { color: #f59e0b; }
+    .legend-row { display: flex; gap: 20px; justify-content: center; margin: 10px 0; font-size: 0.82rem; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Corelatii pe Ranguri</h1>
+    <p class="sim-subtitle">Comparati Pearson r, Spearman &rho; si Kendall &tau; &mdash; vizualizati ranguri, perechi concordante si discordante</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Coeficientul Pearson (r) masoara relatia <strong>liniara</strong>, Spearman (&rho;) masoara relatia <strong>monotona</strong> bazata pe ranguri, iar Kendall (&tau;) numara perechile <strong>concordante si discordante</strong>. Cand relatia este non-liniara dar monotona, Spearman si Kendall detecteaza asocierea mai bine decat Pearson. Cand exista outlieri, metodele pe ranguri sunt mai robuste.</p>
+    </div>
+
+    <div class="instructions">
+      Selectati un preset, ajustati zgomotul si marimea esantionului, sau faceti clic pe grafic pentru a adauga puncte manual. Comutati intre tab-uri pentru a vedea vizualizari diferite.
+    </div>
+
+    <!-- Tab bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="pearson">Pearson r</button>
+      <button class="tab-btn" data-tab="spearman">Spearman &rho;</button>
+      <button class="tab-btn" data-tab="kendall">Kendall &tau;</button>
+    </div>
+
+    <!-- Preset buttons -->
+    <div class="preset-bar">
+      <button class="preset-btn active" data-preset="linear">Relatie liniara</button>
+      <button class="preset-btn" data-preset="monotone">Monotona non-liniara</button>
+      <button class="preset-btn" data-preset="outliers">Cu outlieri</button>
+      <button class="preset-btn" data-preset="none">Fara corelatie</button>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Nivel zgomot: <span class="slider-val" id="noise-val">30%</span>
+        </label>
+        <input type="range" id="noise-slider" min="0" max="100" step="1" value="30">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Marimea esantionului (n): <span class="slider-val" id="n-val">20</span>
+        </label>
+        <input type="range" id="n-slider" min="8" max="50" step="1" value="20">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-primary" id="btn-outlier">Adauga outlier</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-clear">Sterge tot</button>
+      </div>
+    </div>
+
+    <!-- Coefficient comparison cards -->
+    <div class="coeff-comparison">
+      <div class="coeff-card" id="card-pearson">
+        <h4>Pearson r</h4>
+        <div class="coeff-val color-pearson" id="val-pearson">--</div>
+        <div class="coeff-p" id="p-pearson">p = --</div>
+      </div>
+      <div class="coeff-card" id="card-spearman">
+        <h4>Spearman &rho;</h4>
+        <div class="coeff-val color-spearman" id="val-spearman">--</div>
+        <div class="coeff-p" id="p-spearman">p = --</div>
+      </div>
+      <div class="coeff-card" id="card-kendall">
+        <h4>Kendall &tau;</h4>
+        <div class="coeff-val color-kendall" id="val-kendall">--</div>
+        <div class="coeff-p" id="p-kendall">p = --</div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-pearson">--</div>
+        <div class="stat-label">Pearson r</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-spearman">--</div>
+        <div class="stat-label">Spearman &rho;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-kendall">--</div>
+        <div class="stat-label">Kendall &tau;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">0</div>
+        <div class="stat-label">n</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-concordant">--</div>
+        <div class="stat-label">Concordante</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-discordant">--</div>
+        <div class="stat-label">Discordante</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px; cursor: crosshair;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="600"></canvas>
+      <div class="legend-row" id="legend-row">
+        <div class="legend-item"><div class="legend-dot" style="background:#6366f1;"></div> Date originale</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati un preset sau generati date.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvas = document.getElementById('canvas');
+    var ctx = canvas.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+    var noiseSlider = document.getElementById('noise-slider');
+    var nSlider = document.getElementById('n-slider');
+
+    var points = [];
+    var activeTab = 'pearson';
+    var activePreset = 'linear';
+    var pad = { top: 40, right: 40, bottom: 55, left: 65 };
+
+    // --- Utilities ---
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randn() {
+      var u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function clamp(val, lo, hi) { return Math.max(lo, Math.min(hi, val)); }
+
+    // --- Data generation ---
+    function generateData() {
+      var n = parseInt(nSlider.value);
+      var noise = parseInt(noiseSlider.value) / 100;
+      points = [];
+
+      if (activePreset === 'linear') {
+        for (var i = 0; i < n; i++) {
+          var x = 5 + 90 * i / (n - 1);
+          var y = 5 + 0.9 * (x - 5) + randn() * noise * 25;
+          points.push({ x: clamp(x, 1, 99), y: clamp(y, 1, 99), isOutlier: false });
+        }
+      } else if (activePreset === 'monotone') {
+        // Exponential/logarithmic monotone but non-linear
+        for (var i = 0; i < n; i++) {
+          var t = i / (n - 1);
+          var x = 5 + 90 * t;
+          var y = 5 + 90 * Math.pow(t, 0.3) + randn() * noise * 12;
+          points.push({ x: clamp(x, 1, 99), y: clamp(y, 1, 99), isOutlier: false });
+        }
+      } else if (activePreset === 'outliers') {
+        // Linear with outliers
+        for (var i = 0; i < n - 3; i++) {
+          var x = 10 + 70 * i / (n - 4);
+          var y = 10 + 0.85 * (x - 10) + randn() * noise * 10;
+          points.push({ x: clamp(x, 1, 99), y: clamp(y, 1, 99), isOutlier: false });
+        }
+        // Add 3 outliers
+        points.push({ x: 90, y: 10, isOutlier: true });
+        points.push({ x: 5, y: 90, isOutlier: true });
+        points.push({ x: 92, y: 15, isOutlier: true });
+      } else {
+        // No correlation
+        for (var i = 0; i < n; i++) {
+          points.push({ x: 5 + Math.random() * 90, y: 5 + Math.random() * 90, isOutlier: false });
+        }
+      }
+    }
+
+    // --- Rank computation ---
+    function computeRanks(arr) {
+      var indexed = arr.map(function(v, i) { return { val: v, idx: i }; });
+      indexed.sort(function(a, b) { return a.val - b.val; });
+      var ranks = new Array(arr.length);
+      var i = 0;
+      while (i < indexed.length) {
+        var j = i;
+        while (j < indexed.length && indexed[j].val === indexed[i].val) j++;
+        var avgRank = (i + j + 1) / 2; // average rank for ties (1-based)
+        for (var k = i; k < j; k++) {
+          ranks[indexed[k].idx] = avgRank;
+        }
+        i = j;
+      }
+      return ranks;
+    }
+
+    // --- Pearson ---
+    function pearson(xs, ys) {
+      var n = xs.length;
+      if (n < 3) return { r: 0, p: 1 };
+      var sx = 0, sy = 0, sxy = 0, sx2 = 0, sy2 = 0;
+      for (var i = 0; i < n; i++) {
+        sx += xs[i]; sy += ys[i];
+        sxy += xs[i] * ys[i];
+        sx2 += xs[i] * xs[i];
+        sy2 += ys[i] * ys[i];
+      }
+      var mx = sx / n, my = sy / n;
+      var ssxy = sxy - n * mx * my;
+      var ssxx = sx2 - n * mx * mx;
+      var ssyy = sy2 - n * my * my;
+      if (ssxx === 0 || ssyy === 0) return { r: 0, p: 1 };
+      var r = ssxy / Math.sqrt(ssxx * ssyy);
+      r = clamp(r, -1, 1);
+      var t = r * Math.sqrt((n - 2) / (1 - r * r + 1e-15));
+      var p = tPValue(Math.abs(t), n - 2) * 2;
+      return { r: r, p: Math.min(p, 1) };
+    }
+
+    // --- Spearman ---
+    function spearman(xs, ys) {
+      var ranksX = computeRanks(xs);
+      var ranksY = computeRanks(ys);
+      var res = pearson(ranksX, ranksY);
+      return { rho: res.r, p: res.p, ranksX: ranksX, ranksY: ranksY };
+    }
+
+    // --- Kendall ---
+    function kendall(xs, ys) {
+      var n = xs.length;
+      if (n < 3) return { tau: 0, p: 1, concordant: 0, discordant: 0 };
+      var concordant = 0, discordant = 0, tiedX = 0, tiedY = 0;
+      for (var i = 0; i < n - 1; i++) {
+        for (var j = i + 1; j < n; j++) {
+          var dx = xs[i] - xs[j];
+          var dy = ys[i] - ys[j];
+          var prod = dx * dy;
+          if (prod > 0) concordant++;
+          else if (prod < 0) discordant++;
+          else {
+            if (dx === 0) tiedX++;
+            if (dy === 0) tiedY++;
+          }
+        }
+      }
+      var n0 = n * (n - 1) / 2;
+      var denom = Math.sqrt((n0 - tiedX) * (n0 - tiedY));
+      var tau = denom === 0 ? 0 : (concordant - discordant) / denom;
+      // Approximate p-value using normal approximation
+      var v = (2 * (2 * n + 5)) / (9 * n * (n - 1));
+      var z = tau / Math.sqrt(v + 1e-15);
+      var p = 2 * (1 - normalCDF(Math.abs(z)));
+      return { tau: tau, p: Math.min(p, 1), concordant: concordant, discordant: discordant };
+    }
+
+    // --- Statistical helpers ---
+    function gammaln(x) {
+      var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+      var y = x, tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      var ser = 1.000000000190015;
+      for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+
+    function betaIncomplete(a, b, x) {
+      if (x < 0 || x > 1) return 0;
+      if (x === 0) return 0;
+      if (x === 1) return 1;
+      var lnBeta = gammaln(a) + gammaln(b) - gammaln(a + b);
+      var front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta);
+      var f = 1, c = 1, d = 0;
+      for (var i = 0; i <= 200; i++) {
+        var m = Math.floor(i / 2);
+        var numerator;
+        if (i === 0) numerator = 1;
+        else if (i % 2 === 0) numerator = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
+        else numerator = -((a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
+        d = 1 + numerator * d;
+        if (Math.abs(d) < 1e-30) d = 1e-30;
+        d = 1 / d;
+        c = 1 + numerator / c;
+        if (Math.abs(c) < 1e-30) c = 1e-30;
+        f *= c * d;
+        if (Math.abs(c * d - 1) < 1e-8) break;
+      }
+      return front * (f - 1) / a;
+    }
+
+    function tPValue(t, df) {
+      var x = df / (df + t * t);
+      return betaIncomplete(df / 2, 0.5, x);
+    }
+
+    function normalCDF(z) {
+      var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      var sign = z < 0 ? -1 : 1;
+      z = Math.abs(z) / Math.sqrt(2);
+      var t = 1.0 / (1.0 + p * z);
+      var y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-z * z);
+      return 0.5 * (1.0 + sign * y);
+    }
+
+    // --- Coordinate transforms ---
+    function dataExtent() {
+      if (points.length === 0) return { xMin: 0, xMax: 100, yMin: 0, yMax: 100 };
+      return { xMin: 0, xMax: 100, yMin: 0, yMax: 100 };
+    }
+
+    function toCanvasX(v) {
+      var e = dataExtent();
+      return pad.left + (v - e.xMin) / (e.xMax - e.xMin) * (canvas.width - pad.left - pad.right);
+    }
+    function toCanvasY(v) {
+      var e = dataExtent();
+      return pad.top + (canvas.height - pad.top - pad.bottom) - (v - e.yMin) / (e.yMax - e.yMin) * (canvas.height - pad.top - pad.bottom);
+    }
+    function fromCanvasX(cx) {
+      var e = dataExtent();
+      return e.xMin + (cx - pad.left) / (canvas.width - pad.left - pad.right) * (e.xMax - e.xMin);
+    }
+    function fromCanvasY(cy) {
+      var e = dataExtent();
+      return e.yMin + ((canvas.height - pad.top - pad.bottom) - (cy - pad.top)) / (canvas.height - pad.top - pad.bottom) * (e.yMax - e.yMin);
+    }
+
+    // --- Drawing helpers ---
+    function drawAxesAndGrid(xLabel, yLabel) {
+      var W = canvas.width, H = canvas.height;
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      // Grid
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      for (var v = 0; v <= 100; v += 10) {
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(v), pad.top);
+        ctx.lineTo(toCanvasX(v), pad.top + plotH);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(pad.left, toCanvasY(v));
+        ctx.lineTo(pad.left + plotW, toCanvasY(v));
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      for (var v = 0; v <= 100; v += 20) {
+        ctx.fillText(v.toString(), toCanvasX(v), pad.top + plotH + 18);
+      }
+      ctx.fillText(xLabel, pad.left + plotW / 2, pad.top + plotH + 42);
+      ctx.textAlign = 'right';
+      for (var v = 0; v <= 100; v += 20) {
+        ctx.fillText(v.toString(), pad.left - 8, toCanvasY(v) + 4);
+      }
+      ctx.save();
+      ctx.translate(16, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText(yLabel, 0, 0);
+      ctx.restore();
+    }
+
+    function drawPoints(xs, ys, color, outlineColor, size) {
+      for (var i = 0; i < xs.length; i++) {
+        var isOut = points[i] && points[i].isOutlier;
+        ctx.fillStyle = isOut ? '#f59e0b' : color;
+        ctx.strokeStyle = isOut ? '#d97706' : outlineColor;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(toCanvasX(xs[i]), toCanvasY(ys[i]), isOut ? size + 2 : size, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    // --- Main draw ---
+    function draw() {
+      document.getElementById('noise-val').textContent = noiseSlider.value + '%';
+      document.getElementById('n-val').textContent = nSlider.value;
+
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (points.length < 2) {
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '16px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Generati date sau faceti clic pe grafic pentru a adauga puncte', W / 2, H / 2);
+        clearStats();
+        return;
+      }
+
+      var xs = points.map(function(p) { return p.x; });
+      var ys = points.map(function(p) { return p.y; });
+
+      // Compute all stats
+      var pRes = pearson(xs, ys);
+      var sRes = spearman(xs, ys);
+      var kRes = kendall(xs, ys);
+
+      // Update coefficient cards
+      document.getElementById('val-pearson').textContent = pRes.r.toFixed(4);
+      document.getElementById('p-pearson').textContent = 'p = ' + formatP(pRes.p);
+      document.getElementById('val-spearman').textContent = sRes.rho.toFixed(4);
+      document.getElementById('p-spearman').textContent = 'p = ' + formatP(sRes.p);
+      document.getElementById('val-kendall').textContent = kRes.tau.toFixed(4);
+      document.getElementById('p-kendall').textContent = 'p = ' + formatP(kRes.p);
+
+      // Update stats bar
+      document.getElementById('stat-pearson').textContent = pRes.r.toFixed(3);
+      document.getElementById('stat-spearman').textContent = sRes.rho.toFixed(3);
+      document.getElementById('stat-kendall').textContent = kRes.tau.toFixed(3);
+      document.getElementById('stat-n').textContent = points.length;
+      document.getElementById('stat-concordant').textContent = kRes.concordant;
+      document.getElementById('stat-discordant').textContent = kRes.discordant;
+
+      // Highlight active card
+      document.getElementById('card-pearson').className = 'coeff-card' + (activeTab === 'pearson' ? ' highlight' : '');
+      document.getElementById('card-spearman').className = 'coeff-card' + (activeTab === 'spearman' ? ' highlight' : '');
+      document.getElementById('card-kendall').className = 'coeff-card' + (activeTab === 'kendall' ? ' highlight' : '');
+
+      // Draw based on active tab
+      if (activeTab === 'pearson') {
+        drawPearsonView(xs, ys, pRes);
+      } else if (activeTab === 'spearman') {
+        drawSpearmanView(xs, ys, sRes);
+      } else {
+        drawKendallView(xs, ys, kRes);
+      }
+
+      // Update legend
+      updateLegend();
+    }
+
+    function drawPearsonView(xs, ys, res) {
+      drawAxesAndGrid('X', 'Y');
+
+      // Regression line
+      if (points.length >= 2) {
+        var n = xs.length;
+        var sx = 0, sy = 0, sxy = 0, sx2 = 0;
+        for (var i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; sxy += xs[i] * ys[i]; sx2 += xs[i] * xs[i]; }
+        var mx = sx / n, my = sy / n;
+        var ssxy = sxy - n * mx * my;
+        var ssxx = sx2 - n * mx * mx;
+        if (ssxx !== 0) {
+          var slope = ssxy / ssxx;
+          var intercept = my - slope * mx;
+          ctx.strokeStyle = 'rgba(99, 102, 241, 0.5)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(toCanvasX(0), toCanvasY(intercept));
+          ctx.lineTo(toCanvasX(100), toCanvasY(slope * 100 + intercept));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      drawPoints(xs, ys, '#6366f1', '#4f46e5', 5);
+
+      // Label
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#6366f1';
+      ctx.fillText('Pearson r = ' + res.r.toFixed(3) + '  (p = ' + formatP(res.p) + ')', canvas.width - pad.right - 10, pad.top + 20);
+    }
+
+    function drawSpearmanView(xs, ys, res) {
+      var n = xs.length;
+      var ranksX = res.ranksX;
+      var ranksY = res.ranksY;
+      var maxRank = n;
+
+      // We show the rank scatterplot
+      // Adjust coordinate mapping for ranks (1..n)
+      var plotW = canvas.width - pad.left - pad.right;
+      var plotH = canvas.height - pad.top - pad.bottom;
+
+      function toRX(r) { return pad.left + (r - 0.5) / (maxRank + 0.5) * plotW; }
+      function toRY(r) { return pad.top + plotH - (r - 0.5) / (maxRank + 0.5) * plotH; }
+
+      // Grid
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      var step = Math.max(1, Math.floor(n / 10));
+      for (var v = 1; v <= n; v += step) {
+        ctx.beginPath();
+        ctx.moveTo(toRX(v), pad.top);
+        ctx.lineTo(toRX(v), pad.top + plotH);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(pad.left, toRY(v));
+        ctx.lineTo(pad.left + plotW, toRY(v));
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // Tick labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      for (var v = 1; v <= n; v += step) {
+        ctx.fillText(v.toString(), toRX(v), pad.top + plotH + 18);
+      }
+      ctx.fillText('Rang X', pad.left + plotW / 2, pad.top + plotH + 42);
+      ctx.textAlign = 'right';
+      for (var v = 1; v <= n; v += step) {
+        ctx.fillText(v.toString(), pad.left - 8, toRY(v) + 4);
+      }
+      ctx.save();
+      ctx.translate(16, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Rang Y', 0, 0);
+      ctx.restore();
+
+      // Draw arrows from original positions to rank positions
+      // First draw faint original points mapped into the rank space for context
+      // Instead, show arrows from a small inset of original values to rank positions
+      for (var i = 0; i < n; i++) {
+        var rx = toRX(ranksX[i]);
+        var ry = toRY(ranksY[i]);
+
+        // Draw arrow from original scaled position
+        var origSX = pad.left + (xs[i] / 100) * plotW;
+        var origSY = pad.top + plotH - (ys[i] / 100) * plotH;
+
+        // Faint arrow
+        ctx.strokeStyle = 'rgba(20, 184, 166, 0.2)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(origSX, origSY);
+        ctx.lineTo(rx, ry);
+        ctx.stroke();
+
+        // Small original point (faint)
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.3)';
+        ctx.beginPath();
+        ctx.arc(origSX, origSY, 3, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+
+      // Draw rank points
+      for (var i = 0; i < n; i++) {
+        var isOut = points[i].isOutlier;
+        ctx.fillStyle = isOut ? '#f59e0b' : '#14b8a6';
+        ctx.strokeStyle = isOut ? '#d97706' : '#0d9488';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(toRX(ranksX[i]), toRY(ranksY[i]), isOut ? 7 : 5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Rank regression line
+      var rankP = pearson(ranksX, ranksY);
+      if (ranksX.length >= 2) {
+        var sxr = 0, syr = 0, sxyr = 0, sx2r = 0;
+        for (var i = 0; i < n; i++) { sxr += ranksX[i]; syr += ranksY[i]; sxyr += ranksX[i] * ranksY[i]; sx2r += ranksX[i] * ranksX[i]; }
+        var mxr = sxr / n, myr = syr / n;
+        var ssxyr = sxyr - n * mxr * myr;
+        var ssxxr = sx2r - n * mxr * mxr;
+        if (ssxxr !== 0) {
+          var slope = ssxyr / ssxxr;
+          var intercept = myr - slope * mxr;
+          ctx.strokeStyle = 'rgba(20, 184, 166, 0.5)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(toRX(1), toRY(slope * 1 + intercept));
+          ctx.lineTo(toRX(n), toRY(slope * n + intercept));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // Label
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#14b8a6';
+      ctx.fillText('Spearman \u03C1 = ' + res.rho.toFixed(3) + '  (p = ' + formatP(res.p) + ')', canvas.width - pad.right - 10, pad.top + 20);
+    }
+
+    function drawKendallView(xs, ys, res) {
+      drawAxesAndGrid('X', 'Y');
+
+      var n = xs.length;
+
+      // Draw concordant/discordant lines
+      // Limit to avoid too many lines for large n
+      var maxPairs = 300;
+      var totalPairs = n * (n - 1) / 2;
+      var drawFraction = totalPairs > maxPairs ? maxPairs / totalPairs : 1;
+
+      for (var i = 0; i < n - 1; i++) {
+        for (var j = i + 1; j < n; j++) {
+          if (drawFraction < 1 && Math.random() > drawFraction) continue;
+
+          var dx = xs[i] - xs[j];
+          var dy = ys[i] - ys[j];
+          var prod = dx * dy;
+
+          if (prod === 0) continue; // tied pair
+
+          var cx1 = toCanvasX(xs[i]);
+          var cy1 = toCanvasY(ys[i]);
+          var cx2 = toCanvasX(xs[j]);
+          var cy2 = toCanvasY(ys[j]);
+
+          if (prod > 0) {
+            ctx.strokeStyle = 'rgba(34, 197, 94, 0.15)';
+          } else {
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.2)';
+          }
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx1, cy1);
+          ctx.lineTo(cx2, cy2);
+          ctx.stroke();
+        }
+      }
+
+      drawPoints(xs, ys, '#6366f1', '#4f46e5', 5);
+
+      // Concordant/discordant summary
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText('Kendall \u03C4 = ' + res.tau.toFixed(3) + '  (p = ' + formatP(res.p) + ')', canvas.width - pad.right - 10, pad.top + 20);
+
+      ctx.font = '12px system-ui';
+      ctx.fillStyle = '#22c55e';
+      ctx.fillText('Concordante: ' + res.concordant, canvas.width - pad.right - 10, pad.top + 40);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('Discordante: ' + res.discordant, canvas.width - pad.right - 10, pad.top + 56);
+    }
+
+    function updateLegend() {
+      var legend = document.getElementById('legend-row');
+      if (activeTab === 'pearson') {
+        legend.innerHTML = '<div class="legend-item"><div class="legend-dot" style="background:#6366f1;"></div> Date originale</div>' +
+          '<div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div> Outlieri</div>';
+      } else if (activeTab === 'spearman') {
+        legend.innerHTML = '<div class="legend-item"><div class="legend-dot" style="background:rgba(99,102,241,0.3);"></div> Pozitii originale</div>' +
+          '<div class="legend-item"><div class="legend-dot" style="background:#14b8a6;"></div> Ranguri</div>' +
+          '<div class="legend-item" style="color:#14b8a6;">\u2192 Transformare rang</div>';
+      } else {
+        legend.innerHTML = '<div class="legend-item"><div class="legend-dot" style="background:#6366f1;"></div> Date originale</div>' +
+          '<div class="legend-item"><div class="legend-dot" style="background:#22c55e;"></div> Concordante</div>' +
+          '<div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div> Discordante</div>';
+      }
+    }
+
+    function formatP(p) {
+      if (p < 0.001) return '< .001';
+      return p.toFixed(4);
+    }
+
+    function clearStats() {
+      document.getElementById('val-pearson').textContent = '--';
+      document.getElementById('p-pearson').textContent = 'p = --';
+      document.getElementById('val-spearman').textContent = '--';
+      document.getElementById('p-spearman').textContent = 'p = --';
+      document.getElementById('val-kendall').textContent = '--';
+      document.getElementById('p-kendall').textContent = 'p = --';
+      document.getElementById('stat-pearson').textContent = '--';
+      document.getElementById('stat-spearman').textContent = '--';
+      document.getElementById('stat-kendall').textContent = '--';
+      document.getElementById('stat-n').textContent = '0';
+      document.getElementById('stat-concordant').textContent = '--';
+      document.getElementById('stat-discordant').textContent = '--';
+    }
+
+    // --- Event handlers ---
+    // Tab buttons
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        tabBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeTab = btn.getAttribute('data-tab');
+        draw();
+        addLog('Tab schimbat: ' + (activeTab === 'pearson' ? 'Pearson r' : activeTab === 'spearman' ? 'Spearman \u03C1' : 'Kendall \u03C4'));
+      });
+    });
+
+    // Preset buttons
+    var presetBtns = document.querySelectorAll('.preset-btn');
+    presetBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        presetBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activePreset = btn.getAttribute('data-preset');
+        generateData();
+        draw();
+        var labels = { linear: 'Relatie liniara', monotone: 'Monotona non-liniara', outliers: 'Cu outlieri', none: 'Fara corelatie' };
+        addLog('Preset selectat: ' + labels[activePreset] + ' (n=' + points.length + ')');
+      });
+    });
+
+    // Sliders
+    noiseSlider.addEventListener('input', function() {
+      document.getElementById('noise-val').textContent = noiseSlider.value + '%';
+    });
+    nSlider.addEventListener('input', function() {
+      document.getElementById('n-val').textContent = nSlider.value;
+    });
+
+    // Generate button
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      generateData();
+      draw();
+      addLog('Date generate: n=' + points.length + ', preset=' + activePreset + ', zgomot=' + noiseSlider.value + '%');
+    });
+
+    // Outlier button
+    document.getElementById('btn-outlier').addEventListener('click', function() {
+      var ox, oy;
+      // Place outlier in opposite corner of the trend
+      var xs = points.map(function(p) { return p.x; });
+      var ys = points.map(function(p) { return p.y; });
+      var pRes = pearson(xs, ys);
+
+      if (pRes.r > 0) {
+        if (Math.random() > 0.5) { ox = 3 + Math.random() * 8; oy = 88 + Math.random() * 8; }
+        else { ox = 88 + Math.random() * 8; oy = 3 + Math.random() * 8; }
+      } else {
+        if (Math.random() > 0.5) { ox = 88 + Math.random() * 8; oy = 88 + Math.random() * 8; }
+        else { ox = 3 + Math.random() * 8; oy = 3 + Math.random() * 8; }
+      }
+      var beforeP = pRes.r.toFixed(3);
+      var beforeS = points.length >= 2 ? spearman(xs, ys).rho.toFixed(3) : '--';
+      points.push({ x: ox, y: oy, isOutlier: true });
+      draw();
+      var newXs = points.map(function(p) { return p.x; });
+      var newYs = points.map(function(p) { return p.y; });
+      var afterP = pearson(newXs, newYs).r.toFixed(3);
+      var afterS = spearman(newXs, newYs).rho.toFixed(3);
+      addLog('Outlier adaugat la (' + ox.toFixed(1) + ', ' + oy.toFixed(1) + '). Pearson: ' + beforeP + ' \u2192 ' + afterP + ', Spearman: ' + beforeS + ' \u2192 ' + afterS);
+    });
+
+    // Clear button
+    document.getElementById('btn-clear').addEventListener('click', function() {
+      points = [];
+      draw();
+      addLog('Toate punctele au fost sterse.');
+    });
+
+    // Click on canvas to add point
+    canvas.addEventListener('click', function(e) {
+      var rect = canvas.getBoundingClientRect();
+      var scaleX = canvas.width / rect.width;
+      var scaleY = canvas.height / rect.height;
+      var cx = (e.clientX - rect.left) * scaleX;
+      var cy = (e.clientY - rect.top) * scaleY;
+
+      // Only add if in Pearson or Kendall view (original space)
+      if (activeTab === 'spearman') {
+        addLog('Comutati la tab-ul Pearson sau Kendall pentru a adauga puncte pe grafic.');
+        return;
+      }
+
+      var x = fromCanvasX(cx);
+      var y = fromCanvasY(cy);
+      if (x >= 0 && x <= 100 && y >= 0 && y <= 100) {
+        points.push({ x: x, y: y, isOutlier: false });
+        draw();
+        addLog('Punct adaugat: (' + x.toFixed(1) + ', ' + y.toFixed(1) + ')');
+      }
+    });
+
+    // Initial generation
+    generateData();
+    draw();
+  })();
+  </script>
+</body>
+</html>

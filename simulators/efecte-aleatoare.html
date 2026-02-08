@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="random-effects">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Efecte Aleatoare si Shrinkage — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="random-effects"] {
+      --sim-primary: #0d9488;
+      --sim-primary-light: #ccfbf1;
+      --sim-primary-dark: #0f766e;
+      --sim-gradient: linear-gradient(135deg, #134e4a, #0d9488);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 4px; border-radius: 2px; }
+    .legend-color.dashed { border-top: 2px dashed; background: none; }
+    .canvas-row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .canvas-col { flex: 1; min-width: 300px; }
+    .canvas-col h4 { margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; text-align: center; }
+    .toggle-group { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .toggle-btn { padding: 8px 16px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; font-family: inherit; }
+    .toggle-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .shrinkage-note { background: #f0fdfa; border-left: 3px solid #0d9488; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.9rem; color: #134e4a; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Efecte Aleatoare si Shrinkage</h1>
+    <p class="sim-subtitle">Explorati modelele multinivel, shrinkage catre media generala si diferenta dintre estimarile OLS si cele mixte</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Modelele cu efecte aleatoare (modele multinivel/ierarhice) trateaza grupurile ca esantioane dintr-o populatie de grupuri. Estimarile specifice grupului sunt "trase" (shrinkage) catre media generala, mai ales cand grupul are putine observatii sau cand variabilitatea intre grupuri (&tau;&sup2;) este mica relativ la eroarea reziduala (&sigma;&sup2;). Acest simulator compara regresiile OLS per grup cu estimarile modelului mixt, evidentiind fenomenul de shrinkage.</p>
+    </div>
+
+    <div class="shrinkage-note" id="shrinkage-note">
+      Observati cum liniile solide (model mixt) sunt mai aproape de media generala decat liniile punctate (OLS). Grupurile cu mai putine date sau valori extreme sunt trase mai puternic.
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Numarul de grupuri (J): <span class="slider-val" id="j-val">6</span>
+        </label>
+        <input type="range" id="j-slider" min="3" max="15" step="1" value="6">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Observatii per grup: <span class="slider-val" id="n-val">15</span>
+        </label>
+        <input type="range" id="n-slider" min="5" max="30" step="1" value="15">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Variabilitatea intre grupuri (&tau;&sup2;): <span class="slider-val" id="tau-val">2.00</span>
+        </label>
+        <input type="range" id="tau-slider" min="0" max="5" step="0.1" value="2">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Eroarea reziduala (&sigma;&sup2;): <span class="slider-val" id="sigma-val">2.00</span>
+        </label>
+        <input type="range" id="sigma-slider" min="0.5" max="5" step="0.1" value="2">
+      </div>
+      <div class="control-group">
+        <label class="control-label">Tipul efectelor aleatoare:</label>
+        <div class="toggle-group" id="effect-toggle">
+          <button class="toggle-btn active" data-mode="intercept">Intercepturi aleatoare</button>
+          <button class="toggle-btn" data-mode="slope">Pante aleatoare</button>
+          <button class="toggle-btn" data-mode="both">Ambele</button>
+        </div>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-primary" id="btn-smallbig">Grup mic vs Grup mare</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-icc">--</div>
+        <div class="stat-label">ICC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-tau">--</div>
+        <div class="stat-label">&tau;&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sigma">--</div>
+        <div class="stat-label">&sigma;&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-aic">--</div>
+        <div class="stat-label">AIC (aprox.)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-ngroups">--</div>
+        <div class="stat-label">Nr. grupuri</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-re-mean">--</div>
+        <div class="stat-label">Media ef. aleatoare</div>
+      </div>
+    </div>
+
+    <!-- Viz Panels -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="canvas-row">
+        <div class="canvas-col">
+          <h4>Scatterplot cu regresii OLS vs Model Mixt</h4>
+          <canvas id="canvas1" class="viz-canvas" width="560" height="460"></canvas>
+        </div>
+        <div class="canvas-col">
+          <h4>Caterpillar plot &mdash; Efecte aleatoare cu IC 95%</h4>
+          <canvas id="canvas2" class="viz-canvas" width="400" height="460"></canvas>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color dashed" style="border-color: #9ca3af;"></div> Regresie OLS per grup</div>
+        <div class="legend-item"><div class="legend-color" style="background: #0d9488; height: 4px;"></div> Model mixt per grup</div>
+        <div class="legend-item"><div class="legend-color" style="background: #111827; height: 3px;"></div> Media generala</div>
+        <div class="legend-item"><div class="legend-color" style="background: #f59e0b; height: 8px; width: 8px; border-radius: 50%;"></div> Grup evidentiat</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati parametrii si apasati "Genereaza date".</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvas1 = document.getElementById('canvas1');
+    var ctx1 = canvas1.getContext('2d');
+    var canvas2 = document.getElementById('canvas2');
+    var ctx2 = canvas2.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+
+    var jSlider = document.getElementById('j-slider');
+    var nSlider = document.getElementById('n-slider');
+    var tauSlider = document.getElementById('tau-slider');
+    var sigmaSlider = document.getElementById('sigma-slider');
+
+    var effectMode = 'intercept'; // 'intercept', 'slope', 'both'
+    var groups = []; // array of {x:[], y:[], olsIntercept, olsSlope, mixedIntercept, mixedSlope, n, color}
+    var grandIntercept = 0, grandSlope = 0;
+    var highlightGroup = 0;
+
+    var groupPalette = [
+      '#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#8b5cf6',
+      '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1',
+      '#14b8a6', '#e11d48', '#2563eb', '#16a34a', '#ca8a04'
+    ];
+
+    function randn() {
+      var u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function olsRegression(xs, ys) {
+      var n = xs.length;
+      if (n < 2) return { intercept: 0, slope: 0 };
+      var sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+      for (var i = 0; i < n; i++) {
+        sumX += xs[i]; sumY += ys[i];
+        sumXY += xs[i] * ys[i];
+        sumX2 += xs[i] * xs[i];
+      }
+      var meanX = sumX / n;
+      var meanY = sumY / n;
+      var ssXY = sumXY - n * meanX * meanY;
+      var ssXX = sumX2 - n * meanX * meanX;
+      if (ssXX === 0) return { intercept: meanY, slope: 0 };
+      var slope = ssXY / ssXX;
+      var intercept = meanY - slope * meanX;
+      return { intercept: intercept, slope: slope };
+    }
+
+    function generateData(customSizes) {
+      var J = parseInt(jSlider.value);
+      var nPerGroup = parseInt(nSlider.value);
+      var tau2 = parseFloat(tauSlider.value);
+      var sigma2 = parseFloat(sigmaSlider.value);
+      var tau = Math.sqrt(tau2);
+      var sigma = Math.sqrt(sigma2);
+
+      // True grand parameters
+      var trueGrandIntercept = 5;
+      var trueGrandSlope = 1.0;
+
+      // Slope variation (for slope and both modes)
+      var tauSlope = tau * 0.5; // slope variation is smaller
+
+      groups = [];
+      var sizes = customSizes || null;
+
+      for (var j = 0; j < J; j++) {
+        var nj = sizes ? sizes[j] : nPerGroup;
+        var randIntercept = (effectMode === 'intercept' || effectMode === 'both') ? randn() * tau : 0;
+        var randSlope = (effectMode === 'slope' || effectMode === 'both') ? randn() * tauSlope : 0;
+        var groupIntercept = trueGrandIntercept + randIntercept;
+        var groupSlope = trueGrandSlope + randSlope;
+
+        var xs = [], ys = [];
+        for (var i = 0; i < nj; i++) {
+          var x = 1 + Math.random() * 8; // x in [1, 9]
+          var y = groupIntercept + groupSlope * x + randn() * sigma;
+          xs.push(x);
+          ys.push(y);
+        }
+
+        var ols = olsRegression(xs, ys);
+        groups.push({
+          x: xs, y: ys, n: nj,
+          olsIntercept: ols.intercept,
+          olsSlope: ols.slope,
+          mixedIntercept: 0, // computed below
+          mixedSlope: 0,
+          color: groupPalette[j % groupPalette.length],
+          trueRandInt: randIntercept,
+          trueRandSlope: randSlope
+        });
+      }
+
+      // Compute grand mean regression (pooled OLS)
+      var allX = [], allY = [];
+      for (var j = 0; j < groups.length; j++) {
+        for (var i = 0; i < groups[j].x.length; i++) {
+          allX.push(groups[j].x[i]);
+          allY.push(groups[j].y[i]);
+        }
+      }
+      var grandOls = olsRegression(allX, allY);
+      grandIntercept = grandOls.intercept;
+      grandSlope = grandOls.slope;
+
+      // Compute mixed model estimates (empirical Bayes shrinkage)
+      // For random intercepts: mixed_intercept_j = grand + shrinkage * (ols_j - grand)
+      // Shrinkage factor (reliability) = tau2 / (tau2 + sigma2/n_j)
+      // For random slopes: similar logic
+
+      for (var j = 0; j < groups.length; j++) {
+        var nj = groups[j].n;
+        var shrinkInt, shrinkSlp;
+
+        if (effectMode === 'intercept' || effectMode === 'both') {
+          var reliabilityInt = tau2 / (tau2 + sigma2 / nj);
+          if (tau2 === 0) reliabilityInt = 0;
+          shrinkInt = reliabilityInt;
+          groups[j].mixedIntercept = grandIntercept + shrinkInt * (groups[j].olsIntercept - grandIntercept);
+        } else {
+          groups[j].mixedIntercept = groups[j].olsIntercept;
+        }
+
+        if (effectMode === 'slope' || effectMode === 'both') {
+          var tauSlope2 = tau2 * 0.25;
+          // For slopes, effective variance depends on variance of x within group
+          var meanX = 0;
+          for (var i = 0; i < nj; i++) meanX += groups[j].x[i];
+          meanX /= nj;
+          var ssxj = 0;
+          for (var i = 0; i < nj; i++) ssxj += (groups[j].x[i] - meanX) * (groups[j].x[i] - meanX);
+          var slopeSE2 = ssxj > 0 ? sigma2 / ssxj : 999;
+          var reliabilitySlp = tauSlope2 / (tauSlope2 + slopeSE2);
+          if (tauSlope2 === 0) reliabilitySlp = 0;
+          shrinkSlp = reliabilitySlp;
+          groups[j].mixedSlope = grandSlope + shrinkSlp * (groups[j].olsSlope - grandSlope);
+        } else {
+          groups[j].mixedSlope = groups[j].olsSlope;
+        }
+
+        groups[j].shrinkageInt = (effectMode === 'intercept' || effectMode === 'both') ? (tau2 / (tau2 + sigma2 / nj)) : 1;
+        groups[j].shrinkageSlp = shrinkSlp || 1;
+      }
+
+      // Find the group with most extreme OLS intercept for highlighting
+      var maxDev = 0;
+      highlightGroup = 0;
+      for (var j = 0; j < groups.length; j++) {
+        var dev = Math.abs(groups[j].olsIntercept - grandIntercept);
+        if (dev > maxDev) { maxDev = dev; highlightGroup = j; }
+      }
+    }
+
+    function computeAIC() {
+      // Approximate AIC based on residual sum of squares from the mixed model
+      var rss = 0;
+      var N = 0;
+      var k = 4; // intercept, slope, tau2, sigma2
+      for (var j = 0; j < groups.length; j++) {
+        for (var i = 0; i < groups[j].x.length; i++) {
+          var pred = groups[j].mixedIntercept + groups[j].mixedSlope * groups[j].x[i];
+          var resid = groups[j].y[i] - pred;
+          rss += resid * resid;
+          N++;
+        }
+      }
+      if (N <= k + 1) return '--';
+      var logLik = -N / 2 * Math.log(2 * Math.PI) - N / 2 * Math.log(rss / N) - N / 2;
+      return (2 * k - 2 * logLik).toFixed(1);
+    }
+
+    function drawScatterplot() {
+      var W = canvas1.width, H = canvas1.height;
+      var pad = { top: 20, right: 20, bottom: 50, left: 55 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctx1.clearRect(0, 0, W, H);
+
+      if (groups.length === 0) {
+        ctx1.fillStyle = '#6b7280';
+        ctx1.font = '14px system-ui';
+        ctx1.textAlign = 'center';
+        ctx1.fillText('Apasati "Genereaza date" pentru a incepe', W / 2, H / 2);
+        return;
+      }
+
+      // Find data ranges
+      var xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+      for (var j = 0; j < groups.length; j++) {
+        for (var i = 0; i < groups[j].x.length; i++) {
+          if (groups[j].x[i] < xMin) xMin = groups[j].x[i];
+          if (groups[j].x[i] > xMax) xMax = groups[j].x[i];
+          if (groups[j].y[i] < yMin) yMin = groups[j].y[i];
+          if (groups[j].y[i] > yMax) yMax = groups[j].y[i];
+        }
+      }
+      var xPad = (xMax - xMin) * 0.08;
+      var yPad = (yMax - yMin) * 0.08;
+      xMin -= xPad; xMax += xPad;
+      yMin -= yPad; yMax += yPad;
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toY(y) { return pad.top + plotH - (y - yMin) / (yMax - yMin) * plotH; }
+
+      // Grid
+      ctx1.strokeStyle = '#f3f4f6';
+      ctx1.lineWidth = 0.5;
+      for (var v = 0; v <= 5; v++) {
+        var gx = pad.left + (v / 5) * plotW;
+        ctx1.beginPath(); ctx1.moveTo(gx, pad.top); ctx1.lineTo(gx, pad.top + plotH); ctx1.stroke();
+        var gy = pad.top + (v / 5) * plotH;
+        ctx1.beginPath(); ctx1.moveTo(pad.left, gy); ctx1.lineTo(pad.left + plotW, gy); ctx1.stroke();
+      }
+
+      // Grand mean line (thick black)
+      ctx1.strokeStyle = '#111827';
+      ctx1.lineWidth = 2.5;
+      ctx1.beginPath();
+      ctx1.moveTo(toX(xMin), toY(grandIntercept + grandSlope * xMin));
+      ctx1.lineTo(toX(xMax), toY(grandIntercept + grandSlope * xMax));
+      ctx1.stroke();
+
+      // Per-group lines and points
+      for (var j = 0; j < groups.length; j++) {
+        var g = groups[j];
+        var isHL = (j === highlightGroup);
+
+        // Data points
+        ctx1.fillStyle = g.color;
+        ctx1.globalAlpha = isHL ? 1.0 : 0.6;
+        for (var i = 0; i < g.x.length; i++) {
+          ctx1.beginPath();
+          ctx1.arc(toX(g.x[i]), toY(g.y[i]), isHL ? 5 : 3.5, 0, 2 * Math.PI);
+          ctx1.fill();
+        }
+        ctx1.globalAlpha = 1.0;
+
+        // OLS line (dashed, thin)
+        ctx1.strokeStyle = g.color;
+        ctx1.globalAlpha = 0.5;
+        ctx1.lineWidth = 1.5;
+        ctx1.setLineDash([5, 4]);
+        ctx1.beginPath();
+        ctx1.moveTo(toX(xMin), toY(g.olsIntercept + g.olsSlope * xMin));
+        ctx1.lineTo(toX(xMax), toY(g.olsIntercept + g.olsSlope * xMax));
+        ctx1.stroke();
+        ctx1.setLineDash([]);
+        ctx1.globalAlpha = 1.0;
+
+        // Mixed model line (solid, thick)
+        ctx1.strokeStyle = g.color;
+        ctx1.lineWidth = isHL ? 3 : 2;
+        ctx1.beginPath();
+        ctx1.moveTo(toX(xMin), toY(g.mixedIntercept + g.mixedSlope * xMin));
+        ctx1.lineTo(toX(xMax), toY(g.mixedIntercept + g.mixedSlope * xMax));
+        ctx1.stroke();
+      }
+
+      // Highlight arrow for the selected group: OLS intercept -> Mixed intercept
+      var hg = groups[highlightGroup];
+      var arrowX = (xMin + xMax) / 2;
+      var olsY = hg.olsIntercept + hg.olsSlope * arrowX;
+      var mixY = hg.mixedIntercept + hg.mixedSlope * arrowX;
+
+      // Shrinkage arrow
+      ctx1.strokeStyle = '#f59e0b';
+      ctx1.lineWidth = 2.5;
+      ctx1.setLineDash([]);
+      ctx1.beginPath();
+      ctx1.moveTo(toX(arrowX), toY(olsY));
+      ctx1.lineTo(toX(arrowX), toY(mixY));
+      ctx1.stroke();
+
+      // Arrowhead
+      var arrowDir = mixY > olsY ? -1 : 1;
+      var ax = toX(arrowX);
+      var ay = toY(mixY);
+      ctx1.fillStyle = '#f59e0b';
+      ctx1.beginPath();
+      ctx1.moveTo(ax, ay);
+      ctx1.lineTo(ax - 5, ay + arrowDir * 10);
+      ctx1.lineTo(ax + 5, ay + arrowDir * 10);
+      ctx1.closePath();
+      ctx1.fill();
+
+      // Label
+      ctx1.fillStyle = '#f59e0b';
+      ctx1.font = 'bold 11px system-ui';
+      ctx1.textAlign = 'left';
+      var labelY = (toY(olsY) + toY(mixY)) / 2;
+      ctx1.fillText('Shrinkage (Grup ' + (highlightGroup + 1) + ', n=' + hg.n + ')', ax + 8, labelY);
+      ctx1.font = '10px system-ui';
+      ctx1.fillText('OLS: ' + hg.olsIntercept.toFixed(2) + ' \u2192 Mixt: ' + hg.mixedIntercept.toFixed(2), ax + 8, labelY + 14);
+
+      // Axes
+      ctx1.strokeStyle = '#374151';
+      ctx1.lineWidth = 1;
+      ctx1.beginPath();
+      ctx1.moveTo(pad.left, pad.top + plotH);
+      ctx1.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx1.moveTo(pad.left, pad.top);
+      ctx1.lineTo(pad.left, pad.top + plotH);
+      ctx1.stroke();
+
+      ctx1.fillStyle = '#374151';
+      ctx1.font = '11px system-ui';
+      ctx1.textAlign = 'center';
+      var xStep = Math.ceil((xMax - xMin) / 6);
+      for (var x = Math.ceil(xMin); x <= xMax; x += xStep) {
+        ctx1.fillText(x.toFixed(0), toX(x), pad.top + plotH + 18);
+      }
+      ctx1.fillText('X (predictor)', pad.left + plotW / 2, pad.top + plotH + 38);
+
+      ctx1.save();
+      ctx1.translate(16, pad.top + plotH / 2);
+      ctx1.rotate(-Math.PI / 2);
+      ctx1.textAlign = 'center';
+      ctx1.fillText('Y (raspuns)', 0, 0);
+      ctx1.restore();
+    }
+
+    function drawCaterpillar() {
+      var W = canvas2.width, H = canvas2.height;
+      var pad = { top: 20, right: 30, bottom: 50, left: 55 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctx2.clearRect(0, 0, W, H);
+
+      if (groups.length === 0) {
+        ctx2.fillStyle = '#6b7280';
+        ctx2.font = '14px system-ui';
+        ctx2.textAlign = 'center';
+        ctx2.fillText('Genereaza date mai intai', W / 2, H / 2);
+        return;
+      }
+
+      var tau2 = parseFloat(tauSlider.value);
+      var sigma2 = parseFloat(sigmaSlider.value);
+
+      // Compute random effects (deviation from grand mean)
+      var effects = [];
+      for (var j = 0; j < groups.length; j++) {
+        var re = groups[j].mixedIntercept - grandIntercept;
+        // SE of random effect: sqrt(shrinkage * sigma2/nj)
+        var shrink = groups[j].shrinkageInt;
+        var se = Math.sqrt(shrink * sigma2 / groups[j].n);
+        effects.push({
+          group: j,
+          re: re,
+          lo: re - 1.96 * se,
+          hi: re + 1.96 * se,
+          color: groups[j].color,
+          n: groups[j].n
+        });
+      }
+
+      // Sort by random effect magnitude
+      effects.sort(function(a, b) { return a.re - b.re; });
+
+      // Find x range
+      var xMin = Infinity, xMax = -Infinity;
+      for (var i = 0; i < effects.length; i++) {
+        if (effects[i].lo < xMin) xMin = effects[i].lo;
+        if (effects[i].hi > xMax) xMax = effects[i].hi;
+      }
+      var xPad = Math.max((xMax - xMin) * 0.15, 0.5);
+      xMin -= xPad; xMax += xPad;
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+
+      var barH = plotH / (effects.length + 1);
+      var barGap = barH * 0.2;
+      var barActual = barH - barGap;
+
+      // Zero line
+      ctx2.strokeStyle = '#374151';
+      ctx2.lineWidth = 1;
+      ctx2.setLineDash([4, 3]);
+      ctx2.beginPath();
+      ctx2.moveTo(toX(0), pad.top);
+      ctx2.lineTo(toX(0), pad.top + plotH);
+      ctx2.stroke();
+      ctx2.setLineDash([]);
+
+      // Draw bars
+      for (var i = 0; i < effects.length; i++) {
+        var e = effects[i];
+        var cy = pad.top + (i + 0.5) * barH;
+        var isHL = (e.group === highlightGroup);
+
+        // CI line
+        ctx2.strokeStyle = isHL ? '#f59e0b' : e.color;
+        ctx2.lineWidth = isHL ? 3 : 2;
+        ctx2.beginPath();
+        ctx2.moveTo(toX(e.lo), cy);
+        ctx2.lineTo(toX(e.hi), cy);
+        ctx2.stroke();
+
+        // CI caps
+        ctx2.beginPath();
+        ctx2.moveTo(toX(e.lo), cy - 5);
+        ctx2.lineTo(toX(e.lo), cy + 5);
+        ctx2.stroke();
+        ctx2.beginPath();
+        ctx2.moveTo(toX(e.hi), cy - 5);
+        ctx2.lineTo(toX(e.hi), cy + 5);
+        ctx2.stroke();
+
+        // Point estimate
+        ctx2.fillStyle = isHL ? '#f59e0b' : e.color;
+        ctx2.beginPath();
+        ctx2.arc(toX(e.re), cy, isHL ? 6 : 4, 0, 2 * Math.PI);
+        ctx2.fill();
+
+        // Label
+        ctx2.fillStyle = '#374151';
+        ctx2.font = isHL ? 'bold 11px system-ui' : '10px system-ui';
+        ctx2.textAlign = 'right';
+        ctx2.fillText('G' + (e.group + 1) + ' (n=' + e.n + ')', pad.left - 5, cy + 4);
+      }
+
+      // Axes
+      ctx2.strokeStyle = '#374151';
+      ctx2.lineWidth = 1;
+      ctx2.beginPath();
+      ctx2.moveTo(pad.left, pad.top + plotH);
+      ctx2.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx2.stroke();
+
+      ctx2.fillStyle = '#374151';
+      ctx2.font = '11px system-ui';
+      ctx2.textAlign = 'center';
+      var range = xMax - xMin;
+      var step = Math.pow(10, Math.floor(Math.log10(range / 4)));
+      if (range / step > 8) step *= 2;
+      for (var x = Math.ceil(xMin / step) * step; x <= xMax; x += step) {
+        ctx2.fillText(x.toFixed(1), toX(x), pad.top + plotH + 18);
+      }
+      ctx2.fillText('Efect aleator (deviere de la media generala)', pad.left + plotW / 2, pad.top + plotH + 38);
+
+      // Zero label
+      ctx2.fillStyle = '#6b7280';
+      ctx2.font = 'bold 10px system-ui';
+      ctx2.textAlign = 'center';
+      ctx2.fillText('0', toX(0), pad.top - 5);
+    }
+
+    function updateStats() {
+      var tau2 = parseFloat(tauSlider.value);
+      var sigma2 = parseFloat(sigmaSlider.value);
+      var icc = (tau2 + sigma2) > 0 ? tau2 / (tau2 + sigma2) : 0;
+
+      document.getElementById('stat-icc').textContent = icc.toFixed(3);
+      document.getElementById('stat-tau').textContent = tau2.toFixed(2);
+      document.getElementById('stat-sigma').textContent = sigma2.toFixed(2);
+      document.getElementById('stat-ngroups').textContent = groups.length;
+
+      if (groups.length > 0) {
+        document.getElementById('stat-aic').textContent = computeAIC();
+        var reMean = 0;
+        for (var j = 0; j < groups.length; j++) {
+          reMean += (groups[j].mixedIntercept - grandIntercept);
+        }
+        reMean /= groups.length;
+        document.getElementById('stat-re-mean').textContent = reMean.toFixed(3);
+      }
+    }
+
+    function updateSliderDisplays() {
+      document.getElementById('j-val').textContent = jSlider.value;
+      document.getElementById('n-val').textContent = nSlider.value;
+      document.getElementById('tau-val').textContent = parseFloat(tauSlider.value).toFixed(2);
+      document.getElementById('sigma-val').textContent = parseFloat(sigmaSlider.value).toFixed(2);
+    }
+
+    function generate(customSizes) {
+      updateSliderDisplays();
+      generateData(customSizes || null);
+      drawScatterplot();
+      drawCaterpillar();
+      updateStats();
+    }
+
+    // Event listeners
+    jSlider.addEventListener('input', updateSliderDisplays);
+    nSlider.addEventListener('input', updateSliderDisplays);
+    tauSlider.addEventListener('input', updateSliderDisplays);
+    sigmaSlider.addEventListener('input', updateSliderDisplays);
+
+    // Effect mode toggle
+    var toggleBtns = document.querySelectorAll('#effect-toggle .toggle-btn');
+    for (var i = 0; i < toggleBtns.length; i++) {
+      toggleBtns[i].addEventListener('click', function() {
+        for (var k = 0; k < toggleBtns.length; k++) toggleBtns[k].classList.remove('active');
+        this.classList.add('active');
+        effectMode = this.getAttribute('data-mode');
+        addLog('Modul efectelor schimbat: ' + (effectMode === 'intercept' ? 'intercepturi aleatoare' : effectMode === 'slope' ? 'pante aleatoare' : 'ambele'));
+      });
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      generate();
+      var J = parseInt(jSlider.value);
+      var n = parseInt(nSlider.value);
+      var tau2 = parseFloat(tauSlider.value);
+      var sigma2 = parseFloat(sigmaSlider.value);
+      var icc = (tau2 + sigma2) > 0 ? (tau2 / (tau2 + sigma2)).toFixed(3) : '0';
+      addLog('Date generate: ' + J + ' grupuri, ' + n + ' obs/grup, \u03C4\u00B2=' + tau2.toFixed(2) + ', \u03C3\u00B2=' + sigma2.toFixed(2) + ', ICC=' + icc);
+    });
+
+    document.getElementById('btn-smallbig').addEventListener('click', function() {
+      // Override with differential group sizes to demonstrate shrinkage
+      var J = parseInt(jSlider.value);
+      var sizes = [];
+      // First group: very small (5), second: very large (50), rest: medium
+      sizes.push(5);
+      sizes.push(50);
+      for (var j = 2; j < J; j++) {
+        sizes.push(parseInt(nSlider.value));
+      }
+      generate(sizes);
+      addLog('Demo shrinkage diferential: Grup 1 (n=5) vs Grup 2 (n=50). Observati cum grupul mic este tras mai puternic catre media generala.');
+
+      // Highlight the small group
+      highlightGroup = 0;
+      // Find the smallest group for highlighting
+      var minN = Infinity;
+      for (var j = 0; j < groups.length; j++) {
+        if (groups[j].n < minN) { minN = groups[j].n; highlightGroup = j; }
+      }
+      drawScatterplot();
+      drawCaterpillar();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      jSlider.value = 6;
+      nSlider.value = 15;
+      tauSlider.value = 2;
+      sigmaSlider.value = 2;
+      effectMode = 'intercept';
+      for (var k = 0; k < toggleBtns.length; k++) {
+        toggleBtns[k].classList.remove('active');
+        if (toggleBtns[k].getAttribute('data-mode') === 'intercept') toggleBtns[k].classList.add('active');
+      }
+      groups = [];
+      updateSliderDisplays();
+      ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
+      ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+      ctx1.fillStyle = '#6b7280';
+      ctx1.font = '14px system-ui';
+      ctx1.textAlign = 'center';
+      ctx1.fillText('Apasati "Genereaza date" pentru a incepe', canvas1.width / 2, canvas1.height / 2);
+      ctx2.fillStyle = '#6b7280';
+      ctx2.font = '14px system-ui';
+      ctx2.textAlign = 'center';
+      ctx2.fillText('Genereaza date mai intai', canvas2.width / 2, canvas2.height / 2);
+      document.getElementById('stat-icc').textContent = '--';
+      document.getElementById('stat-tau').textContent = '--';
+      document.getElementById('stat-sigma').textContent = '--';
+      document.getElementById('stat-aic').textContent = '--';
+      document.getElementById('stat-ngroups').textContent = '--';
+      document.getElementById('stat-re-mean').textContent = '--';
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    updateSliderDisplays();
+    generate();
+    addLog('Date initiale generate cu parametrii impliciti.');
+  })();
+  </script>
+</body>
+</html>

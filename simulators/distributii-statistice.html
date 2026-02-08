@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="stat-distributions">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributii Statistice — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="stat-distributions"] {
+      --sim-primary: #0ea5e9;
+      --sim-primary-light: #e0f2fe;
+      --sim-primary-dark: #0284c7;
+      --sim-gradient: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .tab-bar { display: flex; gap: 0; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; overflow: hidden; }
+    .tab-btn { flex: 1; padding: 14px 12px; border: none; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.875rem; color: #6b7280; border-bottom: 3px solid transparent; transition: all 0.2s; text-align: center; font-family: inherit; }
+    .tab-btn:hover { background: #f9fafb; color: #1f2937; }
+    .tab-btn.active { border-bottom-color: var(--sim-primary); color: var(--sim-primary-dark); background: var(--sim-primary-light); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .formula-box { background: #f0f9ff; border-left: 3px solid var(--sim-primary); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 14px; font-size: 0.85rem; color: #0c4a6e; font-family: var(--font-code); }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Distributii Statistice</h1>
+    <p class="sim-subtitle">Explorati distributiile t, F, Chi-Patrat si Binomiala cu regiuni critice si parametri interactivi</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Distributiile statistice sunt fundatia testelor de semnificanta. Acest simulator va permite sa explorati patru distributii esentiale: distributia t (folosita in testul t), distributia F (folosita in ANOVA), distributia Chi-Patrat (pentru teste de asociere) si distributia Binomiala (pentru date discrete). Ajustati gradele de libertate si observati cum se schimba forma distributiei si valorile critice.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="t">Distributia t</button>
+      <button class="tab-btn" data-tab="f">Distributia F</button>
+      <button class="tab-btn" data-tab="chi">Distributia &chi;&sup2;</button>
+      <button class="tab-btn" data-tab="binom">Dist. Binomiala</button>
+    </div>
+
+    <!-- Tab t -->
+    <div class="tab-content active" id="tab-t">
+      <div class="controls-panel" style="margin-bottom: 24px;">
+        <div class="formula-box">f(t) = &Gamma;((df+1)/2) / (&radic;(df&middot;&pi;) &middot; &Gamma;(df/2)) &middot; (1 + t&sup2;/df)^(-(df+1)/2)</div>
+        <div class="slider-group">
+          <label class="control-label">
+            Grade de libertate (df): <span class="slider-val" id="t-df-val">5</span>
+          </label>
+          <input type="range" id="t-df-slider" min="1" max="100" step="1" value="5">
+        </div>
+        <div class="sim-btn-group" style="margin-top: 12px;">
+          <button class="sim-btn sim-btn-primary" id="btn-t-reset">Reseteaza</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab F -->
+    <div class="tab-content" id="tab-f">
+      <div class="controls-panel" style="margin-bottom: 24px;">
+        <div class="formula-box">f(x) = &radic;(((d1&middot;x)^d1 &middot; d2^d2) / (d1&middot;x+d2)^(d1+d2)) / (x &middot; B(d1/2, d2/2))</div>
+        <div class="slider-group">
+          <label class="control-label">
+            df1 (numitor): <span class="slider-val" id="f-df1-val">5</span>
+          </label>
+          <input type="range" id="f-df1-slider" min="1" max="30" step="1" value="5">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            df2 (numitor): <span class="slider-val" id="f-df2-val">20</span>
+          </label>
+          <input type="range" id="f-df2-slider" min="1" max="100" step="1" value="20">
+        </div>
+        <div class="sim-btn-group" style="margin-top: 12px;">
+          <button class="sim-btn sim-btn-primary" id="btn-f-reset">Reseteaza</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Chi-Square -->
+    <div class="tab-content" id="tab-chi">
+      <div class="controls-panel" style="margin-bottom: 24px;">
+        <div class="formula-box">f(x) = (x^(k/2-1) &middot; e^(-x/2)) / (2^(k/2) &middot; &Gamma;(k/2)),  x &ge; 0</div>
+        <div class="slider-group">
+          <label class="control-label">
+            Grade de libertate (df): <span class="slider-val" id="chi-df-val">4</span>
+          </label>
+          <input type="range" id="chi-df-slider" min="1" max="30" step="1" value="4">
+        </div>
+        <div class="sim-btn-group" style="margin-top: 12px;">
+          <button class="sim-btn sim-btn-primary" id="btn-chi-reset">Reseteaza</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Binomial -->
+    <div class="tab-content" id="tab-binom">
+      <div class="controls-panel" style="margin-bottom: 24px;">
+        <div class="formula-box">P(X=k) = C(n,k) &middot; p^k &middot; (1-p)^(n-k)</div>
+        <div class="slider-group">
+          <label class="control-label">
+            Numar de incercari (n): <span class="slider-val" id="binom-n-val">20</span>
+          </label>
+          <input type="range" id="binom-n-slider" min="1" max="50" step="1" value="20">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">
+            Probabilitate succes (p): <span class="slider-val" id="binom-p-val">0.50</span>
+          </label>
+          <input type="range" id="binom-p-slider" min="0" max="1" step="0.01" value="0.5">
+        </div>
+        <div class="sim-btn-group" style="margin-top: 12px;">
+          <button class="sim-btn sim-btn-primary" id="btn-binom-reset">Reseteaza</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-param1">df = 5</div>
+        <div class="stat-label">Parametri</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-critical">&#177;2.571</div>
+        <div class="stat-label">Valoare critica (&alpha;=0.05)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mean">0.000</div>
+        <div class="stat-label">Media</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-var">1.667</div>
+        <div class="stat-label">Varianta</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="520"></canvas>
+      <div id="legend-area" style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center;">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 3px; background: #0ea5e9;"></div> Distributia curenta
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;" id="legend-normal">
+          <div style="width: 14px; height: 14px; border-radius: 3px; background: rgba(239,68,68,0.6);"></div> Normala standard (comparatie)
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 3px; background: rgba(14,165,233,0.2);"></div> Regiune critica (&alpha;=0.05)
+        </div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati o distributie si ajustati parametrii.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvas = document.getElementById('canvas');
+    var ctx = canvas.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+    var currentTab = 't';
+
+    var pad = { top: 30, right: 40, bottom: 50, left: 60 };
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    // --- Math utilities ---
+
+    function lnGamma(z) {
+      // Lanczos approximation
+      if (z < 0.5) {
+        return Math.log(Math.PI / Math.sin(Math.PI * z)) - lnGamma(1 - z);
+      }
+      z -= 1;
+      var g = 7;
+      var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+        771.32342877765313, -176.61502916214059, 12.507343278686905,
+        -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+      var x = c[0];
+      for (var i = 1; i < g + 2; i++) {
+        x += c[i] / (z + i);
+      }
+      var t = z + g + 0.5;
+      return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+    }
+
+    function gamma(z) {
+      return Math.exp(lnGamma(z));
+    }
+
+    function betaFn(a, b) {
+      return Math.exp(lnGamma(a) + lnGamma(b) - lnGamma(a + b));
+    }
+
+    // --- PDF functions ---
+
+    function tPDF(t, df) {
+      var coef = Math.exp(lnGamma((df + 1) / 2) - lnGamma(df / 2)) / Math.sqrt(df * Math.PI);
+      return coef * Math.pow(1 + t * t / df, -(df + 1) / 2);
+    }
+
+    function normalPDF(x) {
+      return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+    }
+
+    function fPDF(x, d1, d2) {
+      if (x <= 0) return 0;
+      var num = Math.pow(d1 * x, d1) * Math.pow(d2, d2);
+      var den = Math.pow(d1 * x + d2, d1 + d2);
+      return Math.sqrt(num / den) / (x * betaFn(d1 / 2, d2 / 2));
+    }
+
+    function chiPDF(x, k) {
+      if (x <= 0) return 0;
+      return Math.exp((k / 2 - 1) * Math.log(x) - x / 2 - (k / 2) * Math.log(2) - lnGamma(k / 2));
+    }
+
+    function binomPMF(k, n, p) {
+      // log-space to avoid overflow
+      var lnCoeff = lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1);
+      if (p === 0) return k === 0 ? 1 : 0;
+      if (p === 1) return k === n ? 1 : 0;
+      return Math.exp(lnCoeff + k * Math.log(p) + (n - k) * Math.log(1 - p));
+    }
+
+    // --- Critical values (numerical inverse CDF via bisection) ---
+
+    // Regularized incomplete beta function
+    function regBetaIncomplete(x, a, b) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      // Continued fraction (Lentz's method)
+      var fpmin = 1e-30;
+      var qab = a + b;
+      var qap = a + 1;
+      var qam = a - 1;
+      var c = 1;
+      var d = 1 - qab * x / qap;
+      if (Math.abs(d) < fpmin) d = fpmin;
+      d = 1 / d;
+      var h = d;
+      for (var m = 1; m <= 200; m++) {
+        var m2 = 2 * m;
+        var aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+        d = 1 + aa * d;
+        if (Math.abs(d) < fpmin) d = fpmin;
+        c = 1 + aa / c;
+        if (Math.abs(c) < fpmin) c = fpmin;
+        d = 1 / d;
+        h *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+        d = 1 + aa * d;
+        if (Math.abs(d) < fpmin) d = fpmin;
+        c = 1 + aa / c;
+        if (Math.abs(c) < fpmin) c = fpmin;
+        d = 1 / d;
+        var del = d * c;
+        h *= del;
+        if (Math.abs(del - 1) < 1e-10) break;
+      }
+      return Math.exp(lnGamma(a + b) - lnGamma(a) - lnGamma(b) + a * Math.log(x) + b * Math.log(1 - x)) * h / a;
+    }
+
+    function tCDF(t, df) {
+      var x = df / (df + t * t);
+      var ib = regBetaIncomplete(x, df / 2, 0.5);
+      if (t >= 0) return 1 - 0.5 * ib;
+      return 0.5 * ib;
+    }
+
+    function fCDF(x, d1, d2) {
+      if (x <= 0) return 0;
+      var val = d1 * x / (d1 * x + d2);
+      return 1 - regBetaIncomplete(1 - val, d2 / 2, d1 / 2);
+    }
+
+    function chiCDF(x, k) {
+      if (x <= 0) return 0;
+      // chi-square CDF via regularized incomplete gamma
+      return regGammaIncomplete(k / 2, x / 2);
+    }
+
+    function regGammaIncomplete(a, x) {
+      // Lower regularized incomplete gamma P(a, x)
+      if (x < 0) return 0;
+      if (x === 0) return 0;
+      if (x < a + 1) {
+        // Series representation
+        var sum = 1 / a;
+        var term = 1 / a;
+        for (var n = 1; n < 200; n++) {
+          term *= x / (a + n);
+          sum += term;
+          if (Math.abs(term) < Math.abs(sum) * 1e-10) break;
+        }
+        return sum * Math.exp(-x + a * Math.log(x) - lnGamma(a));
+      } else {
+        // Continued fraction
+        var f = 1e-30;
+        var c = 1e-30;
+        var d = 1 / (x + 1 - a);
+        var h = d;
+        for (var i = 1; i < 200; i++) {
+          var an = -i * (i - a);
+          var bn = x + 2 * i + 1 - a;
+          d = bn + an * d;
+          if (Math.abs(d) < 1e-30) d = 1e-30;
+          c = bn + an / c;
+          if (Math.abs(c) < 1e-30) c = 1e-30;
+          d = 1 / d;
+          var del = d * c;
+          h *= del;
+          if (Math.abs(del - 1) < 1e-10) break;
+        }
+        return 1 - Math.exp(-x + a * Math.log(x) - lnGamma(a)) * h;
+      }
+    }
+
+    // Inverse via bisection
+    function tCritical(df, alpha) {
+      // Two-tailed: find t such that P(T > t) = alpha/2
+      var lo = 0, hi = 100;
+      for (var i = 0; i < 100; i++) {
+        var mid = (lo + hi) / 2;
+        if (1 - tCDF(mid, df) < alpha / 2) hi = mid;
+        else lo = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function fCritical(d1, d2, alpha) {
+      var lo = 0, hi = 200;
+      for (var i = 0; i < 100; i++) {
+        var mid = (lo + hi) / 2;
+        if (1 - fCDF(mid, d1, d2) < alpha) hi = mid;
+        else lo = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function chiCritical(df, alpha) {
+      var lo = 0, hi = 200;
+      for (var i = 0; i < 100; i++) {
+        var mid = (lo + hi) / 2;
+        if (1 - chiCDF(mid, df) < alpha) hi = mid;
+        else lo = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    // --- Drawing functions ---
+
+    function drawAxes(xMin, xMax, yMax, xLabel) {
+      var W = canvas.width, H = canvas.height;
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // X ticks
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      var xRange = xMax - xMin;
+      var step = xRange <= 10 ? 1 : (xRange <= 30 ? 2 : (xRange <= 60 ? 5 : 10));
+      var firstTick = Math.ceil(xMin / step) * step;
+      for (var v = firstTick; v <= xMax; v += step) {
+        var px = pad.left + (v - xMin) / (xMax - xMin) * plotW;
+        ctx.fillText(v.toFixed(v === Math.round(v) ? 0 : 1), px, pad.top + plotH + 18);
+        ctx.beginPath();
+        ctx.moveTo(px, pad.top + plotH);
+        ctx.lineTo(px, pad.top + plotH + 5);
+        ctx.stroke();
+      }
+      ctx.fillText(xLabel || 'x', pad.left + plotW / 2, pad.top + plotH + 40);
+
+      // Y label
+      ctx.save();
+      ctx.translate(15, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Densitate', 0, 0);
+      ctx.restore();
+    }
+
+    function toCanvasX(x, xMin, xMax) {
+      var plotW = canvas.width - pad.left - pad.right;
+      return pad.left + (x - xMin) / (xMax - xMin) * plotW;
+    }
+    function toCanvasY(y, yMax) {
+      var plotH = canvas.height - pad.top - pad.bottom;
+      return pad.top + plotH - (y / yMax) * plotH;
+    }
+
+    // --- Tab: t distribution ---
+    function drawT() {
+      var df = parseInt(document.getElementById('t-df-slider').value);
+      document.getElementById('t-df-val').textContent = df;
+
+      var tc = tCritical(df, 0.05);
+      var mean = 0;
+      var variance = df > 2 ? df / (df - 2) : (df > 1 ? Infinity : NaN);
+
+      document.getElementById('stat-param1').textContent = 'df = ' + df;
+      document.getElementById('stat-critical').textContent = '\u00B1' + tc.toFixed(3);
+      document.getElementById('stat-mean').textContent = mean.toFixed(3);
+      document.getElementById('stat-var').textContent = isFinite(variance) ? variance.toFixed(3) : '\u221E';
+
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      var xMin = -5, xMax = 5;
+      var yMax = normalPDF(0) * 1.15;
+
+      // Shade critical regions (two-tailed)
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.2)';
+      // Left tail
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(xMin, xMin, xMax), toCanvasY(0, yMax));
+      for (var x = xMin; x <= -tc; x += 0.02) {
+        ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(tPDF(x, df), yMax));
+      }
+      ctx.lineTo(toCanvasX(-tc, xMin, xMax), toCanvasY(0, yMax));
+      ctx.closePath();
+      ctx.fill();
+      // Right tail
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(tc, xMin, xMax), toCanvasY(0, yMax));
+      for (var x = tc; x <= xMax; x += 0.02) {
+        ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(tPDF(x, df), yMax));
+      }
+      ctx.lineTo(toCanvasX(xMax, xMin, xMax), toCanvasY(0, yMax));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw standard normal (comparison)
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (var px = 0; px <= W - pad.left - pad.right; px++) {
+        var x = xMin + (px / (W - pad.left - pad.right)) * (xMax - xMin);
+        var y = normalPDF(x);
+        if (px === 0) ctx.moveTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+        else ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw t distribution
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var px = 0; px <= W - pad.left - pad.right; px++) {
+        var x = xMin + (px / (W - pad.left - pad.right)) * (xMax - xMin);
+        var y = tPDF(x, df);
+        if (px === 0) ctx.moveTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+        else ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+      }
+      ctx.stroke();
+
+      // Critical value lines
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(-tc, xMin, xMax), toCanvasY(0, yMax));
+      ctx.lineTo(toCanvasX(-tc, xMin, xMax), toCanvasY(tPDF(-tc, df), yMax));
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(tc, xMin, xMax), toCanvasY(0, yMax));
+      ctx.lineTo(toCanvasX(tc, xMin, xMax), toCanvasY(tPDF(tc, df), yMax));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Labels for critical values
+      ctx.fillStyle = '#ef4444';
+      ctx.font = 'bold 11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('-' + tc.toFixed(2), toCanvasX(-tc, xMin, xMax), toCanvasY(0, yMax) + 32);
+      ctx.fillText('+' + tc.toFixed(2), toCanvasX(tc, xMin, xMax), toCanvasY(0, yMax) + 32);
+
+      // Title on canvas
+      ctx.fillStyle = '#0c4a6e';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Distributia t (df=' + df + ') vs. Normala Standard', pad.left + 10, pad.top + 20);
+
+      drawAxes(xMin, xMax, yMax, 't');
+    }
+
+    // --- Tab: F distribution ---
+    function drawF() {
+      var d1 = parseInt(document.getElementById('f-df1-slider').value);
+      var d2 = parseInt(document.getElementById('f-df2-slider').value);
+      document.getElementById('f-df1-val').textContent = d1;
+      document.getElementById('f-df2-val').textContent = d2;
+
+      var fc = fCritical(d1, d2, 0.05);
+      var mean = d2 > 2 ? d2 / (d2 - 2) : NaN;
+      var variance = (d2 > 4) ? (2 * d2 * d2 * (d1 + d2 - 2)) / (d1 * (d2 - 2) * (d2 - 2) * (d2 - 4)) : NaN;
+
+      document.getElementById('stat-param1').textContent = 'df1=' + d1 + ', df2=' + d2;
+      document.getElementById('stat-critical').textContent = fc.toFixed(3);
+      document.getElementById('stat-mean').textContent = isFinite(mean) ? mean.toFixed(3) : '\u221E';
+      document.getElementById('stat-var').textContent = isFinite(variance) ? variance.toFixed(3) : '\u221E';
+
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      var xMin = 0, xMax = Math.max(fc * 2.5, 6);
+      // Find yMax
+      var yMax = 0;
+      for (var x = 0.01; x <= xMax; x += 0.01) {
+        var y = fPDF(x, d1, d2);
+        if (isFinite(y) && y > yMax) yMax = y;
+      }
+      yMax *= 1.15;
+      if (yMax < 0.1) yMax = 0.5;
+
+      // Shade critical region (right tail)
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.2)';
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(fc, xMin, xMax), toCanvasY(0, yMax));
+      for (var x = fc; x <= xMax; x += 0.02) {
+        var y = fPDF(x, d1, d2);
+        if (isFinite(y)) ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+      }
+      ctx.lineTo(toCanvasX(xMax, xMin, xMax), toCanvasY(0, yMax));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw F curve
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      var started = false;
+      for (var x = 0.01; x <= xMax; x += 0.02) {
+        var y = fPDF(x, d1, d2);
+        if (!isFinite(y) || y > yMax * 2) continue;
+        if (!started) { ctx.moveTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax)); started = true; }
+        else ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+      }
+      ctx.stroke();
+
+      // Critical line
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(fc, xMin, xMax), toCanvasY(0, yMax));
+      var fcY = fPDF(fc, d1, d2);
+      ctx.lineTo(toCanvasX(fc, xMin, xMax), toCanvasY(isFinite(fcY) ? fcY : 0, yMax));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#ef4444';
+      ctx.font = 'bold 11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('F=' + fc.toFixed(2), toCanvasX(fc, xMin, xMax), toCanvasY(0, yMax) + 32);
+
+      ctx.fillStyle = '#0c4a6e';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Distributia F (df1=' + d1 + ', df2=' + d2 + ')', pad.left + 10, pad.top + 20);
+
+      drawAxes(xMin, xMax, yMax, 'F');
+    }
+
+    // --- Tab: Chi-square ---
+    function drawChi() {
+      var df = parseInt(document.getElementById('chi-df-slider').value);
+      document.getElementById('chi-df-val').textContent = df;
+
+      var cc = chiCritical(df, 0.05);
+      var mean = df;
+      var variance = 2 * df;
+
+      document.getElementById('stat-param1').textContent = 'df = ' + df;
+      document.getElementById('stat-critical').textContent = cc.toFixed(3);
+      document.getElementById('stat-mean').textContent = mean.toFixed(3);
+      document.getElementById('stat-var').textContent = variance.toFixed(3);
+
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      var xMin = 0, xMax = Math.max(cc * 2, df + 5 * Math.sqrt(2 * df), 10);
+      // Find yMax
+      var yMax = 0;
+      for (var x = 0.05; x <= xMax; x += 0.05) {
+        var y = chiPDF(x, df);
+        if (isFinite(y) && y > yMax) yMax = y;
+      }
+      yMax *= 1.15;
+      if (yMax < 0.05) yMax = 0.3;
+
+      // Shade critical region
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.2)';
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(cc, xMin, xMax), toCanvasY(0, yMax));
+      for (var x = cc; x <= xMax; x += 0.05) {
+        var y = chiPDF(x, df);
+        if (isFinite(y)) ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+      }
+      ctx.lineTo(toCanvasX(xMax, xMin, xMax), toCanvasY(0, yMax));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw chi-square curve
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      var started = false;
+      for (var x = 0.05; x <= xMax; x += 0.05) {
+        var y = chiPDF(x, df);
+        if (!isFinite(y) || y > yMax * 2) continue;
+        if (!started) { ctx.moveTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax)); started = true; }
+        else ctx.lineTo(toCanvasX(x, xMin, xMax), toCanvasY(y, yMax));
+      }
+      ctx.stroke();
+
+      // Critical line
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(cc, xMin, xMax), toCanvasY(0, yMax));
+      var ccY = chiPDF(cc, df);
+      ctx.lineTo(toCanvasX(cc, xMin, xMax), toCanvasY(isFinite(ccY) ? ccY : 0, yMax));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#ef4444';
+      ctx.font = 'bold 11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('\u03C7\u00B2=' + cc.toFixed(2), toCanvasX(cc, xMin, xMax), toCanvasY(0, yMax) + 32);
+
+      ctx.fillStyle = '#0c4a6e';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Distributia \u03C7\u00B2 (df=' + df + ')', pad.left + 10, pad.top + 20);
+
+      drawAxes(xMin, xMax, yMax, '\u03C7\u00B2');
+    }
+
+    // --- Tab: Binomial ---
+    function drawBinom() {
+      var n = parseInt(document.getElementById('binom-n-slider').value);
+      var p = parseFloat(document.getElementById('binom-p-slider').value);
+      document.getElementById('binom-n-val').textContent = n;
+      document.getElementById('binom-p-val').textContent = p.toFixed(2);
+
+      var mean = n * p;
+      var q = 1 - p;
+      var variance = n * p * q;
+      var sd = Math.sqrt(variance);
+
+      document.getElementById('stat-param1').textContent = 'n=' + n + ', p=' + p.toFixed(2);
+      document.getElementById('stat-critical').textContent = 'n/a';
+      document.getElementById('stat-mean').textContent = mean.toFixed(3);
+      document.getElementById('stat-var').textContent = variance.toFixed(3);
+
+      var W = canvas.width, H = canvas.height;
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      // Compute PMFs
+      var pmfs = [];
+      var yMax = 0;
+      for (var k = 0; k <= n; k++) {
+        var pk = binomPMF(k, n, p);
+        pmfs.push(pk);
+        if (pk > yMax) yMax = pk;
+      }
+      yMax *= 1.15;
+      if (yMax < 0.01) yMax = 0.1;
+
+      var xMin = -0.5, xMax = n + 0.5;
+      var barW = plotW / (n + 1) * 0.7;
+      if (barW > 30) barW = 30;
+
+      // Draw bars
+      for (var k = 0; k <= n; k++) {
+        var cx = toCanvasX(k, xMin, xMax);
+        var barH = (pmfs[k] / yMax) * plotH;
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.5)';
+        ctx.strokeStyle = '#0ea5e9';
+        ctx.lineWidth = 1;
+        ctx.fillRect(cx - barW / 2, pad.top + plotH - barH, barW, barH);
+        ctx.strokeRect(cx - barW / 2, pad.top + plotH - barH, barW, barH);
+      }
+
+      // Normal approximation overlay when n*p > 5 and n*q > 5
+      var showNormal = (n * p > 5 && n * q > 5);
+      document.getElementById('legend-normal').style.display = (currentTab === 't' || showNormal) ? 'flex' : 'none';
+
+      if (showNormal) {
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.7)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (var px = 0; px <= plotW; px++) {
+          var x = xMin + (px / plotW) * (xMax - xMin);
+          var y = normalApproxPDF(x, mean, sd);
+          if (px === 0) ctx.moveTo(pad.left + px, toCanvasY(y, yMax));
+          else ctx.lineTo(pad.left + px, toCanvasY(y, yMax));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Mean line
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(mean, xMin, xMax), toCanvasY(0, yMax));
+      ctx.lineTo(toCanvasX(mean, xMin, xMax), pad.top);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#0284c7';
+      ctx.font = 'bold 11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('\u03BC=' + mean.toFixed(1), toCanvasX(mean, xMin, xMax), pad.top + 15);
+
+      ctx.fillStyle = '#0c4a6e';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText('Distributia Binomiala (n=' + n + ', p=' + p.toFixed(2) + ')', pad.left + 10, pad.top + 20);
+
+      if (showNormal) {
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '11px system-ui';
+        ctx.textAlign = 'right';
+        ctx.fillText('Aproximare normala: N(' + mean.toFixed(1) + ', ' + sd.toFixed(2) + ')', pad.left + plotW - 10, pad.top + 20);
+      }
+
+      // Axes for binomial
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // X ticks
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      var tickStep = n <= 20 ? 1 : (n <= 35 ? 2 : 5);
+      for (var v = 0; v <= n; v += tickStep) {
+        ctx.fillText(v.toString(), toCanvasX(v, xMin, xMax), pad.top + plotH + 18);
+      }
+      ctx.fillText('k', pad.left + plotW / 2, pad.top + plotH + 40);
+
+      ctx.save();
+      ctx.translate(15, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('P(X = k)', 0, 0);
+      ctx.restore();
+    }
+
+    function normalApproxPDF(x, mu, sigma) {
+      if (sigma <= 0) return 0;
+      var z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    // --- Main draw dispatcher ---
+    function draw() {
+      if (currentTab === 't') drawT();
+      else if (currentTab === 'f') drawF();
+      else if (currentTab === 'chi') drawChi();
+      else if (currentTab === 'binom') drawBinom();
+
+      // Show/hide normal legend appropriately
+      if (currentTab === 't') {
+        document.getElementById('legend-normal').style.display = 'flex';
+      } else if (currentTab !== 'binom') {
+        document.getElementById('legend-normal').style.display = 'none';
+      }
+    }
+
+    // --- Tab switching ---
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var tabContents = document.querySelectorAll('.tab-content');
+    tabBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        tabBtns.forEach(function(b) { b.classList.remove('active'); });
+        tabContents.forEach(function(tc) { tc.classList.remove('active'); });
+        btn.classList.add('active');
+        var tabId = btn.getAttribute('data-tab');
+        document.getElementById('tab-' + tabId).classList.add('active');
+        currentTab = tabId;
+        draw();
+        var names = { t: 't-Student', f: 'F (Fisher-Snedecor)', chi: 'Chi-Patrat (\u03C7\u00B2)', binom: 'Binomiala' };
+        addLog('Tab schimbat: Distributia ' + names[tabId]);
+      });
+    });
+
+    // --- Slider listeners ---
+    document.getElementById('t-df-slider').addEventListener('input', function() {
+      draw();
+    });
+    document.getElementById('f-df1-slider').addEventListener('input', function() {
+      draw();
+    });
+    document.getElementById('f-df2-slider').addEventListener('input', function() {
+      draw();
+    });
+    document.getElementById('chi-df-slider').addEventListener('input', function() {
+      draw();
+    });
+    document.getElementById('binom-n-slider').addEventListener('input', function() {
+      draw();
+    });
+    document.getElementById('binom-p-slider').addEventListener('input', function() {
+      draw();
+    });
+
+    // --- Reset buttons ---
+    document.getElementById('btn-t-reset').addEventListener('click', function() {
+      document.getElementById('t-df-slider').value = 5;
+      draw();
+      addLog('Distributia t resetata: df=5');
+    });
+    document.getElementById('btn-f-reset').addEventListener('click', function() {
+      document.getElementById('f-df1-slider').value = 5;
+      document.getElementById('f-df2-slider').value = 20;
+      draw();
+      addLog('Distributia F resetata: df1=5, df2=20');
+    });
+    document.getElementById('btn-chi-reset').addEventListener('click', function() {
+      document.getElementById('chi-df-slider').value = 4;
+      draw();
+      addLog('Distributia \u03C7\u00B2 resetata: df=4');
+    });
+    document.getElementById('btn-binom-reset').addEventListener('click', function() {
+      document.getElementById('binom-n-slider').value = 20;
+      document.getElementById('binom-p-slider').value = 0.5;
+      draw();
+      addLog('Distributia Binomiala resetata: n=20, p=0.50');
+    });
+
+    // Initial draw
+    draw();
+  })();
+  </script>
+</body>
+</html>

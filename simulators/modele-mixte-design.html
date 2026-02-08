@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="mixed-design">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Mixt (Between + Within)</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="mixed-design"] {
+      --sim-primary: #f43f5e;
+      --sim-primary-light: #ffe4e6;
+      --sim-primary-dark: #e11d48;
+      --sim-gradient: linear-gradient(135deg, #881337, #f43f5e);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .toggle-row { display: flex; gap: 14px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+    .toggle-row label { font-size: 0.875rem; font-weight: 600; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .decomp-panel { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; margin-bottom: 16px; }
+    .decomp-panel h4 { margin: 0 0 10px; font-size: 0.9rem; color: #374151; }
+    .decomp-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .decomp-table td, .decomp-table th { border: 1px solid #e5e7eb; padding: 6px 10px; text-align: center; }
+    .decomp-table th { background: #f3f4f6; font-weight: 600; color: #374151; }
+    .decomp-table td.sig { background: #d1fae5; font-weight: 700; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Design Mixt (Between + Within)</h1>
+    <p class="sim-subtitle">Combina un factor inter-subiecti (2 grupuri) cu un factor intra-subiecti (3 conditii) intr-un singur design experimental</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Designul mixt (split-plot) combina cel putin un factor between-subjects (participanti diferiti) si un factor within-subjects (aceiasi participanti). Aceasta permite examinarea simultana a efectelor intre grupuri, a efectelor intra-conditii si a interactiunii. Erorile standard difera pentru efectele between si within.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">Diferenta intre grupuri (between): <span class="slider-val" id="between-val">5.0</span></label>
+        <input type="range" id="between-slider" min="0" max="15" step="0.5" value="5">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Efect intra-conditii (within): <span class="slider-val" id="within-val">4.0</span></label>
+        <input type="range" id="within-slider" min="0" max="15" step="0.5" value="4">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Magnitudinea interactiunii: <span class="slider-val" id="interact-val">0.0</span></label>
+        <input type="range" id="interact-slider" min="-10" max="10" step="0.5" value="0">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Numar participanti per grup: <span class="slider-val" id="n-val">15</span></label>
+        <input type="range" id="n-slider" min="8" max="30" step="1" value="15">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Variabilitate (sigma): <span class="slider-val" id="sigma-val">4.0</span></label>
+        <input type="range" id="sigma-slider" min="1" max="10" step="0.5" value="4">
+      </div>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="toggle-errorbars" checked> Afiseaza bare de eroare</label>
+        <label><input type="checkbox" id="toggle-points"> Afiseaza puncte individuale</label>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-between-only">Doar efect between</button>
+        <button class="sim-btn sim-btn-primary" id="btn-within-only">Doar efect within</button>
+        <button class="sim-btn sim-btn-primary" id="btn-interaction">Interactiune</button>
+        <button class="sim-btn sim-btn-primary" id="btn-all">Toate efectele</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-regen">Regenereaza</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fb">--</div>
+        <div class="stat-label">F between</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fw">--</div>
+        <div class="stat-label">F within</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fi">--</div>
+        <div class="stat-label">F interactiune</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta-b">--</div>
+        <div class="stat-label">&eta;&sup2;p (between)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta-w">--</div>
+        <div class="stat-label">&eta;&sup2;p (within)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta-i">--</div>
+        <div class="stat-label">&eta;&sup2;p (interact.)</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="viz-panel" style="margin-bottom: 16px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="480"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Grup 1 (Between)</div>
+        <div class="legend-item"><div class="legend-color" style="background: #3b82f6;"></div> Grup 2 (Between)</div>
+      </div>
+    </div>
+
+    <!-- ANOVA Table -->
+    <div class="decomp-panel">
+      <h4>Tabelul ANOVA mixt</h4>
+      <table class="decomp-table">
+        <thead>
+          <tr><th>Sursa</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th><th>&eta;&sup2;p</th></tr>
+        </thead>
+        <tbody id="anova-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul design mixt este pregatit. Ajustati parametrii pentru a explora efectele between, within si interactiunea.</div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    const betweenSlider = document.getElementById('between-slider');
+    const withinSlider = document.getElementById('within-slider');
+    const interactSlider = document.getElementById('interact-slider');
+    const nSlider = document.getElementById('n-slider');
+    const sigmaSlider = document.getElementById('sigma-slider');
+    const toggleErrorBars = document.getElementById('toggle-errorbars');
+    const togglePoints = document.getElementById('toggle-points');
+
+    const COLORS = ['#ef4444', '#3b82f6'];
+    const COLORS_LIGHT = ['rgba(239,68,68,0.2)', 'rgba(59,130,246,0.2)'];
+    const K = 3; // within conditions
+    const G = 2; // between groups
+    let participants = []; // [{group, scores:[]}]
+    let seed = 42;
+
+    function seededRandom() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function boxMuller() { let u = seededRandom(), v = seededRandom(); while (u === 0) u = seededRandom(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function generateData() {
+      seed = Math.floor(Math.random() * 100000);
+      const n = parseInt(nSlider.value);
+      const sigma = parseFloat(sigmaSlider.value);
+      const betweenEff = parseFloat(betweenSlider.value);
+      const withinEff = parseFloat(withinSlider.value);
+      const interactEff = parseFloat(interactSlider.value);
+      const baseMean = 25;
+
+      participants = [];
+      for (let g = 0; g < G; g++) {
+        for (let i = 0; i < n; i++) {
+          const subjectOffset = boxMuller() * sigma * 0.6;
+          const scores = [];
+          for (let c = 0; c < K; c++) {
+            const groupEffect = g === 1 ? betweenEff : 0;
+            const condEffect = withinEff * c;
+            const intEffect = g === 1 ? interactEff * c : 0;
+            const noise = boxMuller() * sigma * 0.7;
+            scores.push(baseMean + groupEffect + condEffect + intEffect + subjectOffset + noise);
+          }
+          participants.push({ group: g, scores });
+        }
+      }
+    }
+
+    function computeStats() {
+      const n = parseInt(nSlider.value);
+      const N = G * n;
+
+      // Cell means
+      const cellMeans = [];
+      const cellData = [];
+      for (let g = 0; g < G; g++) {
+        cellMeans[g] = [];
+        cellData[g] = [];
+        const gp = participants.filter(p => p.group === g);
+        for (let c = 0; c < K; c++) {
+          const vals = gp.map(p => p.scores[c]);
+          cellMeans[g][c] = vals.reduce((a, b) => a + b, 0) / vals.length;
+          cellData[g][c] = vals;
+        }
+      }
+
+      // Marginal means
+      const groupMeans = [];
+      for (let g = 0; g < G; g++) {
+        let s = 0;
+        for (let c = 0; c < K; c++) s += cellMeans[g][c];
+        groupMeans[g] = s / K;
+      }
+
+      const condMeans = [];
+      for (let c = 0; c < K; c++) {
+        let s = 0;
+        for (let g = 0; g < G; g++) s += cellMeans[g][c];
+        condMeans[c] = s / G;
+      }
+
+      const grandMean = groupMeans.reduce((a, b) => a + b, 0) / G;
+
+      // Subject means
+      const subjMeans = participants.map(p => p.scores.reduce((a, b) => a + b, 0) / K);
+
+      // === Between-subjects ===
+      // SS_between (group effect)
+      let ssBetween = 0;
+      for (let g = 0; g < G; g++) ssBetween += n * K * (groupMeans[g] - grandMean) * (groupMeans[g] - grandMean);
+
+      // SS_subjects_within_groups (error for between)
+      let ssSubjWithin = 0;
+      for (let g = 0; g < G; g++) {
+        const gp = participants.filter(p => p.group === g);
+        const gMean = groupMeans[g];
+        for (const p of gp) {
+          const pMean = p.scores.reduce((a, b) => a + b, 0) / K;
+          ssSubjWithin += K * (pMean - gMean) * (pMean - gMean);
+        }
+      }
+
+      // === Within-subjects ===
+      // SS_within (condition main effect)
+      let ssWithin = 0;
+      for (let c = 0; c < K; c++) ssWithin += N * (condMeans[c] - grandMean) * (condMeans[c] - grandMean);
+
+      // SS_interaction
+      let ssInteraction = 0;
+      for (let g = 0; g < G; g++) {
+        for (let c = 0; c < K; c++) {
+          const dev = cellMeans[g][c] - groupMeans[g] - condMeans[c] + grandMean;
+          ssInteraction += n * dev * dev;
+        }
+      }
+
+      // SS_error_within (condition x subjects within groups)
+      let ssErrorWithin = 0;
+      for (let g = 0; g < G; g++) {
+        const gp = participants.filter(p => p.group === g);
+        for (const p of gp) {
+          const pMean = p.scores.reduce((a, b) => a + b, 0) / K;
+          for (let c = 0; c < K; c++) {
+            const dev = p.scores[c] - cellMeans[g][c] - pMean + groupMeans[g];
+            ssErrorWithin += dev * dev;
+          }
+        }
+      }
+
+      // Degrees of freedom
+      const dfBetween = G - 1;
+      const dfSubjWithin = N - G;
+      const dfWithin = K - 1;
+      const dfInteraction = (G - 1) * (K - 1);
+      const dfErrorWithin = (N - G) * (K - 1);
+
+      const msBetween = ssBetween / Math.max(dfBetween, 1);
+      const msSubjWithin = ssSubjWithin / Math.max(dfSubjWithin, 1);
+      const msWithin = ssWithin / Math.max(dfWithin, 1);
+      const msInteraction = ssInteraction / Math.max(dfInteraction, 1);
+      const msErrorWithin = ssErrorWithin / Math.max(dfErrorWithin, 1);
+
+      const fBetween = msSubjWithin > 0 ? msBetween / msSubjWithin : 0;
+      const fWithin = msErrorWithin > 0 ? msWithin / msErrorWithin : 0;
+      const fInteraction = msErrorWithin > 0 ? msInteraction / msErrorWithin : 0;
+
+      const eta2B = ssBetween / (ssBetween + ssSubjWithin);
+      const eta2W = ssWithin / (ssWithin + ssErrorWithin);
+      const eta2I = ssInteraction / (ssInteraction + ssErrorWithin);
+
+      // p-values
+      const pB = fPvalue(fBetween, dfBetween, dfSubjWithin);
+      const pW = fPvalue(fWithin, dfWithin, dfErrorWithin);
+      const pI = fPvalue(fInteraction, dfInteraction, dfErrorWithin);
+
+      // SE for error bars
+      const seBetween = [];
+      for (let g = 0; g < G; g++) {
+        for (let c = 0; c < K; c++) {
+          const vals = cellData[g][c];
+          const m = cellMeans[g][c];
+          let ss = 0;
+          for (const v of vals) ss += (v - m) * (v - m);
+          seBetween.push(Math.sqrt(ss / (vals.length * (vals.length - 1))));
+        }
+      }
+
+      const seWithinVal = Math.sqrt(msErrorWithin / n);
+
+      return {
+        cellMeans, groupMeans, condMeans, grandMean, cellData,
+        ssBetween, ssSubjWithin, ssWithin, ssInteraction, ssErrorWithin,
+        dfBetween, dfSubjWithin, dfWithin, dfInteraction, dfErrorWithin,
+        msBetween, msSubjWithin, msWithin, msInteraction, msErrorWithin,
+        fBetween, fWithin, fInteraction,
+        eta2B, eta2W, eta2I,
+        pB, pW, pI,
+        seWithinVal
+      };
+    }
+
+    function fPvalue(f, df1, df2) {
+      if (f <= 0 || df1 <= 0 || df2 <= 0) return 1;
+      const x = df2 / (df2 + df1 * f);
+      return betaInc(df2 / 2, df1 / 2, x);
+    }
+
+    function betaInc(a, b, x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      const lbeta = lgamma(a) + lgamma(b) - lgamma(a + b);
+      const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lbeta) / a;
+      let f = 1, c = 1, d = 1 - (a + b) * x / (a + 1);
+      if (Math.abs(d) < 1e-30) d = 1e-30;
+      d = 1 / d; f = d;
+      for (let m = 1; m <= 200; m++) {
+        let num = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m));
+        d = 1 + num * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + num / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        f *= d * c;
+        num = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1));
+        d = 1 + num * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + num / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        const delta = d * c; f *= delta;
+        if (Math.abs(delta - 1) < 1e-8) break;
+      }
+      return 1 - front * f;
+    }
+
+    function lgamma(x) {
+      const coef = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+        -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+      if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+      x -= 1;
+      let a = coef[0];
+      for (let i = 1; i < 9; i++) a += coef[i] / (x + i);
+      const t = x + 7.5;
+      return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+    }
+
+    function draw() {
+      document.getElementById('between-val').textContent = parseFloat(betweenSlider.value).toFixed(1);
+      document.getElementById('within-val').textContent = parseFloat(withinSlider.value).toFixed(1);
+      document.getElementById('interact-val').textContent = parseFloat(interactSlider.value).toFixed(1);
+      document.getElementById('n-val').textContent = nSlider.value;
+      document.getElementById('sigma-val').textContent = parseFloat(sigmaSlider.value).toFixed(1);
+
+      const stats = computeStats();
+      const showErrorBars = toggleErrorBars.checked;
+      const showPoints = togglePoints.checked;
+      const n = parseInt(nSlider.value);
+
+      // Update stats display
+      document.getElementById('stat-fb').textContent = stats.fBetween.toFixed(2);
+      document.getElementById('stat-fw').textContent = stats.fWithin.toFixed(2);
+      document.getElementById('stat-fi').textContent = stats.fInteraction.toFixed(2);
+      document.getElementById('stat-eta-b').textContent = stats.eta2B.toFixed(3);
+      document.getElementById('stat-eta-w').textContent = stats.eta2W.toFixed(3);
+      document.getElementById('stat-eta-i').textContent = stats.eta2I.toFixed(3);
+
+      // ANOVA table
+      const tbody = document.getElementById('anova-tbody');
+      const rows = [
+        { label: 'Intre subiecti', children: [
+          { label: 'Grup (Between)', ss: stats.ssBetween, df: stats.dfBetween, ms: stats.msBetween, f: stats.fBetween, p: stats.pB, eta: stats.eta2B },
+          { label: 'Eroare (subiecti)', ss: stats.ssSubjWithin, df: stats.dfSubjWithin, ms: stats.msSubjWithin, f: '', p: '', eta: '' }
+        ]},
+        { label: 'Intra subiecti', children: [
+          { label: 'Conditie (Within)', ss: stats.ssWithin, df: stats.dfWithin, ms: stats.msWithin, f: stats.fWithin, p: stats.pW, eta: stats.eta2W },
+          { label: 'Grup x Conditie', ss: stats.ssInteraction, df: stats.dfInteraction, ms: stats.msInteraction, f: stats.fInteraction, p: stats.pI, eta: stats.eta2I },
+          { label: 'Eroare (within)', ss: stats.ssErrorWithin, df: stats.dfErrorWithin, ms: stats.msErrorWithin, f: '', p: '', eta: '' }
+        ]}
+      ];
+
+      let html = '';
+      for (const section of rows) {
+        html += '<tr><td colspan="7" style="background:#f9fafb;font-weight:700;text-align:left;padding-left:10px;">' + section.label + '</td></tr>';
+        for (const r of section.children) {
+          const isSig = typeof r.p === 'number' && r.p < 0.05;
+          html += '<tr>';
+          html += '<td style="text-align:left;padding-left:20px;">' + r.label + '</td>';
+          html += '<td>' + (typeof r.ss === 'number' ? r.ss.toFixed(2) : '') + '</td>';
+          html += '<td>' + (typeof r.df === 'number' ? r.df.toFixed(0) : '') + '</td>';
+          html += '<td>' + (typeof r.ms === 'number' ? r.ms.toFixed(2) : '') + '</td>';
+          html += '<td>' + (typeof r.f === 'number' ? r.f.toFixed(2) : '') + '</td>';
+          html += '<td' + (isSig ? ' class="sig"' : '') + '>' + (typeof r.p === 'number' ? (r.p < 0.001 ? '< .001' : r.p.toFixed(3)) : '') + '</td>';
+          html += '<td>' + (typeof r.eta === 'number' ? r.eta.toFixed(3) : '') + '</td>';
+          html += '</tr>';
+        }
+      }
+      tbody.innerHTML = html;
+
+      // Draw canvas
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 50, left: 60 };
+      const pW = W - pad.left - pad.right;
+      const pH = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      // Y range
+      let yMin = Infinity, yMax = -Infinity;
+      for (const p of participants) for (const s of p.scores) { yMin = Math.min(yMin, s); yMax = Math.max(yMax, s); }
+      const yPad = (yMax - yMin) * 0.15 + 2;
+      yMin -= yPad; yMax += yPad;
+
+      function toX(c) { return pad.left + ((c + 0.5) / K) * pW; }
+      function toY(v) { return pad.top + pH - (v - yMin) / (yMax - yMin) * pH; }
+
+      // Grid
+      ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(yv)); ctx.lineTo(pad.left + pW, toY(yv)); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top + pH);
+      ctx.lineTo(pad.left + pW, pad.top + pH); ctx.stroke();
+
+      // X labels
+      ctx.fillStyle = '#374151'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+      const condLabels = ['Conditia 1', 'Conditia 2', 'Conditia 3'];
+      for (let c = 0; c < K; c++) ctx.fillText(condLabels[c], toX(c), pad.top + pH + 20);
+      ctx.fillText('Factor Within (Conditie)', pad.left + pW / 2, pad.top + pH + 42);
+
+      // Y labels
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctx.fillText(yv.toFixed(0), pad.left - 8, toY(yv) + 4);
+      }
+      ctx.save(); ctx.translate(16, pad.top + pH / 2); ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center'; ctx.fillText('Variabila Dependenta', 0, 0); ctx.restore();
+
+      // Individual points
+      if (showPoints) {
+        for (let g = 0; g < G; g++) {
+          const gp = participants.filter(p => p.group === g);
+          for (const p of gp) {
+            for (let c = 0; c < K; c++) {
+              const jitter = (seededRandom() - 0.5) * 12 + (g === 0 ? -6 : 6);
+              seed = (seed + 1) % 2147483647; // Ensure different jitter
+              ctx.fillStyle = COLORS_LIGHT[g];
+              ctx.beginPath();
+              ctx.arc(toX(c) + jitter, toY(p.scores[c]), 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      // Group mean lines
+      for (let g = 0; g < G; g++) {
+        ctx.strokeStyle = COLORS[g]; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let c = 0; c < K; c++) {
+          const px = toX(c), py = toY(stats.cellMeans[g][c]);
+          if (c === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Error bars
+        if (showErrorBars) {
+          for (let c = 0; c < K; c++) {
+            const m = stats.cellMeans[g][c];
+            const se = stats.seWithinVal;
+            const px = toX(c) + (g === 0 ? -4 : 4);
+            ctx.strokeStyle = COLORS[g]; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(px, toY(m - se)); ctx.lineTo(px, toY(m + se));
+            ctx.moveTo(px - 5, toY(m - se)); ctx.lineTo(px + 5, toY(m - se));
+            ctx.moveTo(px - 5, toY(m + se)); ctx.lineTo(px + 5, toY(m + se));
+            ctx.stroke();
+          }
+        }
+
+        // Mean dots
+        for (let c = 0; c < K; c++) {
+          ctx.fillStyle = COLORS[g];
+          ctx.beginPath();
+          ctx.arc(toX(c), toY(stats.cellMeans[g][c]), 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+          // Label
+          ctx.fillStyle = g === 0 ? '#991b1b' : '#1e3a8a';
+          ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(stats.cellMeans[g][c].toFixed(1), toX(c) + (g === 0 ? -20 : 20), toY(stats.cellMeans[g][c]) - 12);
+        }
+      }
+
+      // Legend on canvas
+      ctx.font = 'bold 12px system-ui';
+      for (let g = 0; g < G; g++) {
+        ctx.fillStyle = COLORS[g];
+        ctx.fillRect(pad.left + pW - 150, pad.top + 10 + g * 22, 14, 14);
+        ctx.fillStyle = '#374151'; ctx.textAlign = 'left';
+        ctx.fillText('Grup ' + (g + 1), pad.left + pW - 130, pad.top + 22 + g * 22);
+      }
+    }
+
+    function generateAndDraw() { generateData(); draw(); }
+
+    betweenSlider.addEventListener('input', generateAndDraw);
+    withinSlider.addEventListener('input', generateAndDraw);
+    interactSlider.addEventListener('input', generateAndDraw);
+    nSlider.addEventListener('input', generateAndDraw);
+    sigmaSlider.addEventListener('input', generateAndDraw);
+    toggleErrorBars.addEventListener('change', draw);
+    togglePoints.addEventListener('change', draw);
+
+    document.getElementById('btn-between-only').addEventListener('click', function() {
+      betweenSlider.value = 8; withinSlider.value = 0; interactSlider.value = 0;
+      generateAndDraw();
+      addLog('Presetare: doar efect between (grupurile difera, fara efect de conditie).');
+    });
+
+    document.getElementById('btn-within-only').addEventListener('click', function() {
+      betweenSlider.value = 0; withinSlider.value = 5; interactSlider.value = 0;
+      generateAndDraw();
+      addLog('Presetare: doar efect within (conditiile difera, fara efect de grup).');
+    });
+
+    document.getElementById('btn-interaction').addEventListener('click', function() {
+      betweenSlider.value = 2; withinSlider.value = 2; interactSlider.value = 6;
+      generateAndDraw();
+      addLog('Presetare: interactiune (efectul conditiei depinde de grup).');
+    });
+
+    document.getElementById('btn-all').addEventListener('click', function() {
+      betweenSlider.value = 6; withinSlider.value = 4; interactSlider.value = 3;
+      generateAndDraw();
+      addLog('Presetare: toate efectele prezente (between, within, interactiune).');
+    });
+
+    document.getElementById('btn-regen').addEventListener('click', function() {
+      generateAndDraw();
+      addLog('Date regenerate cu parametrii actuali.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      betweenSlider.value = 5; withinSlider.value = 4; interactSlider.value = 0;
+      nSlider.value = 15; sigmaSlider.value = 4;
+      toggleErrorBars.checked = true; togglePoints.checked = false;
+      generateAndDraw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    generateAndDraw();
+  })();
+  </script>
+</body>
+</html>

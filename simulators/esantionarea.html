@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="sampling-methods">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metode de Esantionare — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="sampling-methods"] {
+      --sim-primary: #8b5cf6;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #7c3aed;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #8b5cf6);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .method-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .method-btn { padding: 10px 16px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; font-family: inherit; color: #374151; }
+    .method-btn:hover { border-color: #a78bfa; background: #f5f3ff; }
+    .method-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .dual-canvas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .canvas-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 6px; }
+    .method-description { background: #f5f3ff; border-left: 3px solid var(--sim-primary); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 14px; font-size: 0.875rem; color: #4c1d95; min-height: 50px; }
+    @media (max-width: 768px) {
+      .dual-canvas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Metode de Esantionare</h1>
+    <p class="sim-subtitle">Vizualizati si comparati patru metode de selectie a esantioanelor dintr-o populatie</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Esantionarea este procesul de selectie a unui subset din populatie pentru a face inferente statistice. Metoda de esantionare aleasa influenteaza reprezentativitatea esantionului si acuratetea estimarilor. Acest simulator demonstreaza patru metode clasice: aleatorie simpla, stratificata, pe clustere si sistematica. Observati cum fiecare metoda selecteaza diferit din populatie si cum aceasta influenteaza bias-ul si eroarea standard.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <label class="control-label" style="margin-bottom: 8px;">Selectati metoda de esantionare:</label>
+      <div class="method-btns">
+        <button class="method-btn active" data-method="simple">Aleatorie Simpla</button>
+        <button class="method-btn" data-method="stratified">Stratificata</button>
+        <button class="method-btn" data-method="cluster">Pe Clustere</button>
+        <button class="method-btn" data-method="systematic">Sistematica</button>
+      </div>
+      <div class="method-description" id="method-desc">
+        <strong>Esantionare Aleatorie Simpla:</strong> Fiecare individ din populatie are o sansa egala de a fi selectat. Selectia este complet aleatorie, fara nicio structura.
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiune esantion: <span class="slider-val" id="sample-size-val">30</span>
+        </label>
+        <input type="range" id="sample-size-slider" min="10" max="80" step="1" value="30">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-sample">Extrage esantion</button>
+        <button class="sim-btn sim-btn-primary" id="btn-repeat">Repeta esantionarea (100x)</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-new-pop">Populatie noua</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sample-mean">--</div>
+        <div class="stat-label">Media esantion</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-pop-mean">--</div>
+        <div class="stat-label">Media populatie</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-bias">--</div>
+        <div class="stat-label">Bias</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-se">--</div>
+        <div class="stat-label">Eroare Standard</div>
+      </div>
+    </div>
+
+    <!-- Dual Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="dual-canvas">
+        <div>
+          <div class="canvas-label">Populatie si esantion</div>
+          <canvas id="canvas-pop" class="viz-canvas" width="470" height="470"></canvas>
+        </div>
+        <div>
+          <div class="canvas-label" id="dist-label">Distributia mediilor (dupa 100 repetitii)</div>
+          <canvas id="canvas-dist" class="viz-canvas" width="470" height="470"></canvas>
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center;">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 50%; background: #d1d5db;"></div> Populatie (neselectat)
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6;"></div> Esantion selectat
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 3px; border-radius: 2px; background: #ef4444;"></div> Media populatiei
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 3px; border-radius: 2px; background: #8b5cf6;"></div> Media esantionului
+        </div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati o metoda de esantionare si apasati "Extrage esantion".</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    var canvasPop = document.getElementById('canvas-pop');
+    var ctxPop = canvasPop.getContext('2d');
+    var canvasDist = document.getElementById('canvas-dist');
+    var ctxDist = canvasDist.getContext('2d');
+    var logPanel = document.getElementById('log-panel');
+
+    var POP_SIZE = 200;
+    var NUM_STRATA = 5;
+    var NUM_CLUSTERS = 6;
+
+    var population = [];
+    var selectedIndices = [];
+    var currentMethod = 'simple';
+    var samplingMeans = [];
+    var animating = false;
+    var animQueue = [];
+    var animFrame = null;
+
+    var strataColors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#ec4899'];
+    var strataColorsFaded = ['rgba(239,68,68,0.2)', 'rgba(245,158,11,0.2)', 'rgba(16,185,129,0.2)', 'rgba(59,130,246,0.2)', 'rgba(236,72,153,0.2)'];
+    var clusterCenters = [];
+
+    var methodDescriptions = {
+      simple: '<strong>Esantionare Aleatorie Simpla:</strong> Fiecare individ din populatie are o sansa egala de a fi selectat. Selectia este complet aleatorie, fara nicio structura.',
+      stratified: '<strong>Esantionare Stratificata:</strong> Populatia este impartita in straturi (subgrupuri omogene) si se selecteaza proportional din fiecare strat. Asigura reprezentativitate.',
+      cluster: '<strong>Esantionare pe Clustere:</strong> Populatia este impartita in clustere (grupuri), se selecteaza aleatoriu cateva clustere intregi. Eficienta dar variabilitate mai mare.',
+      systematic: '<strong>Esantionare Sistematica:</strong> Se selecteaza fiecare al k-lea individ dintr-o lista ordonata, pornind de la un punct aleatoriu. Simpla si uniforma.'
+    };
+
+    function addLog(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      var entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    // Generate population
+    function generatePopulation() {
+      population = [];
+      clusterCenters = [];
+
+      // Generate cluster centers
+      for (var c = 0; c < NUM_CLUSTERS; c++) {
+        clusterCenters.push({
+          x: 60 + Math.random() * 350,
+          y: 60 + Math.random() * 350
+        });
+      }
+
+      // Generate strata boundaries (horizontal bands)
+      var strataHeight = 470 / NUM_STRATA;
+
+      for (var i = 0; i < POP_SIZE; i++) {
+        // Assign to closest cluster for spatial grouping
+        var clusterIdx = Math.floor(Math.random() * NUM_CLUSTERS);
+        var cx = clusterCenters[clusterIdx].x + (Math.random() - 0.5) * 100;
+        var cy = clusterCenters[clusterIdx].y + (Math.random() - 0.5) * 100;
+
+        // Clamp to canvas
+        cx = Math.max(15, Math.min(455, cx));
+        cy = Math.max(15, Math.min(455, cy));
+
+        // Determine stratum based on y position
+        var stratumIdx = Math.min(NUM_STRATA - 1, Math.floor(cy / strataHeight));
+
+        // Generate a value (e.g., income, test score) - correlated with stratum
+        var value = 30 + stratumIdx * 15 + (Math.random() - 0.5) * 20 + Math.random() * 10;
+
+        population.push({
+          x: cx,
+          y: cy,
+          cluster: clusterIdx,
+          stratum: stratumIdx,
+          value: value,
+          index: i
+        });
+      }
+
+      selectedIndices = [];
+      samplingMeans = [];
+    }
+
+    // Calculate stats
+    function mean(arr) {
+      if (arr.length === 0) return 0;
+      var sum = 0;
+      for (var i = 0; i < arr.length; i++) sum += arr[i];
+      return sum / arr.length;
+    }
+
+    function sd(arr) {
+      if (arr.length < 2) return 0;
+      var m = mean(arr);
+      var sumSq = 0;
+      for (var i = 0; i < arr.length; i++) sumSq += (arr[i] - m) * (arr[i] - m);
+      return Math.sqrt(sumSq / (arr.length - 1));
+    }
+
+    function popMean() {
+      return mean(population.map(function(p) { return p.value; }));
+    }
+
+    function popSD() {
+      return sd(population.map(function(p) { return p.value; }));
+    }
+
+    // Sampling methods
+    function sampleSimple(n) {
+      var indices = [];
+      var available = [];
+      for (var i = 0; i < population.length; i++) available.push(i);
+      for (var i = 0; i < Math.min(n, population.length); i++) {
+        var idx = Math.floor(Math.random() * available.length);
+        indices.push(available[idx]);
+        available.splice(idx, 1);
+      }
+      return indices;
+    }
+
+    function sampleStratified(n) {
+      var indices = [];
+      // Count per stratum
+      var strataCounts = [];
+      var strataIndices = [];
+      for (var s = 0; s < NUM_STRATA; s++) {
+        strataCounts.push(0);
+        strataIndices.push([]);
+      }
+      for (var i = 0; i < population.length; i++) {
+        var s = population[i].stratum;
+        strataCounts[s]++;
+        strataIndices[s].push(i);
+      }
+
+      // Proportional allocation
+      for (var s = 0; s < NUM_STRATA; s++) {
+        var nFromStratum = Math.round(n * strataCounts[s] / population.length);
+        if (nFromStratum < 1 && strataCounts[s] > 0) nFromStratum = 1;
+        // Shuffle stratum indices
+        var shuffled = strataIndices[s].slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var tmp = shuffled[j]; shuffled[j] = shuffled[k]; shuffled[k] = tmp;
+        }
+        for (var j = 0; j < Math.min(nFromStratum, shuffled.length); j++) {
+          indices.push(shuffled[j]);
+        }
+      }
+      return indices;
+    }
+
+    function sampleCluster(n) {
+      // Select random clusters until we have enough
+      var clusterOrder = [];
+      for (var c = 0; c < NUM_CLUSTERS; c++) clusterOrder.push(c);
+      // Shuffle
+      for (var j = clusterOrder.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = clusterOrder[j]; clusterOrder[j] = clusterOrder[k]; clusterOrder[k] = tmp;
+      }
+
+      var indices = [];
+      var clustersUsed = [];
+      for (var ci = 0; ci < clusterOrder.length; ci++) {
+        var c = clusterOrder[ci];
+        var members = [];
+        for (var i = 0; i < population.length; i++) {
+          if (population[i].cluster === c) members.push(i);
+        }
+        if (indices.length + members.length <= n * 1.5 || indices.length === 0) {
+          indices = indices.concat(members);
+          clustersUsed.push(c);
+        }
+        if (indices.length >= n) break;
+      }
+      return indices;
+    }
+
+    function sampleSystematic(n) {
+      var k = Math.max(1, Math.floor(population.length / n));
+      var start = Math.floor(Math.random() * k);
+      var indices = [];
+      for (var i = start; i < population.length && indices.length < n; i += k) {
+        indices.push(i);
+      }
+      return indices;
+    }
+
+    function doSample() {
+      var n = parseInt(document.getElementById('sample-size-slider').value);
+      switch (currentMethod) {
+        case 'simple': selectedIndices = sampleSimple(n); break;
+        case 'stratified': selectedIndices = sampleStratified(n); break;
+        case 'cluster': selectedIndices = sampleCluster(n); break;
+        case 'systematic': selectedIndices = sampleSystematic(n); break;
+      }
+      return selectedIndices;
+    }
+
+    function getSampleValues() {
+      return selectedIndices.map(function(i) { return population[i].value; });
+    }
+
+    // --- Drawing ---
+    function drawPopulation() {
+      var W = canvasPop.width, H = canvasPop.height;
+      ctxPop.clearRect(0, 0, W, H);
+
+      var strataHeight = H / NUM_STRATA;
+
+      // Draw strata bands (faint)
+      if (currentMethod === 'stratified') {
+        for (var s = 0; s < NUM_STRATA; s++) {
+          ctxPop.fillStyle = strataColorsFaded[s];
+          ctxPop.fillRect(0, s * strataHeight, W, strataHeight);
+          // Strata label
+          ctxPop.fillStyle = strataColors[s];
+          ctxPop.font = 'bold 10px system-ui';
+          ctxPop.textAlign = 'left';
+          ctxPop.fillText('Strat ' + (s + 1), 4, s * strataHeight + 14);
+        }
+        // Horizontal lines
+        ctxPop.strokeStyle = '#d1d5db';
+        ctxPop.lineWidth = 1;
+        ctxPop.setLineDash([4, 4]);
+        for (var s = 1; s < NUM_STRATA; s++) {
+          ctxPop.beginPath();
+          ctxPop.moveTo(0, s * strataHeight);
+          ctxPop.lineTo(W, s * strataHeight);
+          ctxPop.stroke();
+        }
+        ctxPop.setLineDash([]);
+      }
+
+      // Draw cluster regions (faint circles)
+      if (currentMethod === 'cluster') {
+        for (var c = 0; c < NUM_CLUSTERS; c++) {
+          // Find bounding box of cluster members
+          var members = population.filter(function(p) { return p.cluster === c; });
+          if (members.length === 0) continue;
+          var cx = mean(members.map(function(m) { return m.x; }));
+          var cy = mean(members.map(function(m) { return m.y; }));
+          var maxDist = 0;
+          for (var i = 0; i < members.length; i++) {
+            var d = Math.sqrt((members[i].x - cx) * (members[i].x - cx) + (members[i].y - cy) * (members[i].y - cy));
+            if (d > maxDist) maxDist = d;
+          }
+          // Check if this cluster is selected
+          var isSelected = selectedIndices.some(function(idx) { return population[idx].cluster === c; });
+          ctxPop.beginPath();
+          ctxPop.arc(cx, cy, maxDist + 15, 0, 2 * Math.PI);
+          ctxPop.fillStyle = isSelected ? 'rgba(139, 92, 246, 0.1)' : 'rgba(209, 213, 219, 0.15)';
+          ctxPop.fill();
+          ctxPop.strokeStyle = isSelected ? 'rgba(139, 92, 246, 0.4)' : 'rgba(209, 213, 219, 0.4)';
+          ctxPop.lineWidth = 1.5;
+          ctxPop.setLineDash([4, 4]);
+          ctxPop.stroke();
+          ctxPop.setLineDash([]);
+          // Label
+          ctxPop.fillStyle = isSelected ? '#7c3aed' : '#9ca3af';
+          ctxPop.font = 'bold 10px system-ui';
+          ctxPop.textAlign = 'center';
+          ctxPop.fillText('Cluster ' + (c + 1), cx, cy - maxDist - 6);
+        }
+      }
+
+      // Draw systematic order lines
+      if (currentMethod === 'systematic' && selectedIndices.length > 1) {
+        ctxPop.strokeStyle = 'rgba(139, 92, 246, 0.25)';
+        ctxPop.lineWidth = 1;
+        for (var i = 0; i < selectedIndices.length - 1; i++) {
+          var p1 = population[selectedIndices[i]];
+          var p2 = population[selectedIndices[i + 1]];
+          ctxPop.beginPath();
+          ctxPop.moveTo(p1.x, p1.y);
+          ctxPop.lineTo(p2.x, p2.y);
+          ctxPop.stroke();
+        }
+      }
+
+      // Draw all dots
+      var selectedSet = {};
+      for (var i = 0; i < selectedIndices.length; i++) selectedSet[selectedIndices[i]] = true;
+
+      // Unselected first
+      for (var i = 0; i < population.length; i++) {
+        if (selectedSet[i]) continue;
+        var p = population[i];
+        ctxPop.beginPath();
+        ctxPop.arc(p.x, p.y, 4, 0, 2 * Math.PI);
+        ctxPop.fillStyle = '#d1d5db';
+        ctxPop.fill();
+        ctxPop.strokeStyle = '#9ca3af';
+        ctxPop.lineWidth = 0.5;
+        ctxPop.stroke();
+      }
+
+      // Selected on top
+      for (var i = 0; i < selectedIndices.length; i++) {
+        var p = population[selectedIndices[i]];
+        ctxPop.beginPath();
+        ctxPop.arc(p.x, p.y, 6, 0, 2 * Math.PI);
+        ctxPop.fillStyle = '#8b5cf6';
+        ctxPop.fill();
+        ctxPop.strokeStyle = '#6d28d9';
+        ctxPop.lineWidth = 1.5;
+        ctxPop.stroke();
+      }
+
+      // Info text
+      ctxPop.fillStyle = '#4c1d95';
+      ctxPop.font = 'bold 12px system-ui';
+      ctxPop.textAlign = 'left';
+      ctxPop.fillText('Populatie: N=' + population.length + '  |  Esantion: n=' + selectedIndices.length, 8, H - 8);
+    }
+
+    function drawSamplingDistribution() {
+      var W = canvasDist.width, H = canvasDist.height;
+      var pad = { top: 30, right: 20, bottom: 50, left: 50 };
+      var plotW = W - pad.left - pad.right;
+      var plotH = H - pad.top - pad.bottom;
+
+      ctxDist.clearRect(0, 0, W, H);
+
+      if (samplingMeans.length === 0) {
+        ctxDist.fillStyle = '#9ca3af';
+        ctxDist.font = '14px system-ui';
+        ctxDist.textAlign = 'center';
+        ctxDist.fillText('Apasati "Repeta esantionarea (100x)"', W / 2, H / 2 - 10);
+        ctxDist.fillText('pentru a vedea distributia mediilor', W / 2, H / 2 + 14);
+        return;
+      }
+
+      // Histogram of sampling means
+      var pMean = popMean();
+      var allValues = samplingMeans.slice();
+      var minVal = Math.min.apply(null, allValues);
+      var maxVal = Math.max.apply(null, allValues);
+      // Add some padding
+      var range = maxVal - minVal;
+      if (range < 1) range = 10;
+      minVal = minVal - range * 0.1;
+      maxVal = maxVal + range * 0.1;
+
+      var nBins = 20;
+      var binWidth = (maxVal - minVal) / nBins;
+      var bins = [];
+      for (var i = 0; i < nBins; i++) bins.push(0);
+
+      for (var i = 0; i < allValues.length; i++) {
+        var bin = Math.min(nBins - 1, Math.floor((allValues[i] - minVal) / binWidth));
+        if (bin >= 0 && bin < nBins) bins[bin]++;
+      }
+
+      var maxCount = Math.max.apply(null, bins);
+      if (maxCount === 0) maxCount = 1;
+
+      // Draw bars
+      var barPx = plotW / nBins;
+      for (var i = 0; i < nBins; i++) {
+        var barH = (bins[i] / maxCount) * plotH * 0.9;
+        var bx = pad.left + i * barPx;
+        ctxDist.fillStyle = 'rgba(139, 92, 246, 0.4)';
+        ctxDist.strokeStyle = '#8b5cf6';
+        ctxDist.lineWidth = 1;
+        ctxDist.fillRect(bx + 1, pad.top + plotH - barH, barPx - 2, barH);
+        ctxDist.strokeRect(bx + 1, pad.top + plotH - barH, barPx - 2, barH);
+      }
+
+      // Population mean line
+      var pMeanPx = pad.left + (pMean - minVal) / (maxVal - minVal) * plotW;
+      ctxDist.strokeStyle = '#ef4444';
+      ctxDist.lineWidth = 2;
+      ctxDist.setLineDash([5, 5]);
+      ctxDist.beginPath();
+      ctxDist.moveTo(pMeanPx, pad.top);
+      ctxDist.lineTo(pMeanPx, pad.top + plotH);
+      ctxDist.stroke();
+      ctxDist.setLineDash([]);
+
+      // Mean of sampling means
+      var sMean = mean(samplingMeans);
+      var sMeanPx = pad.left + (sMean - minVal) / (maxVal - minVal) * plotW;
+      ctxDist.strokeStyle = '#8b5cf6';
+      ctxDist.lineWidth = 2;
+      ctxDist.setLineDash([3, 3]);
+      ctxDist.beginPath();
+      ctxDist.moveTo(sMeanPx, pad.top);
+      ctxDist.lineTo(sMeanPx, pad.top + plotH);
+      ctxDist.stroke();
+      ctxDist.setLineDash([]);
+
+      // Labels
+      ctxDist.font = 'bold 10px system-ui';
+      ctxDist.textAlign = 'center';
+      ctxDist.fillStyle = '#ef4444';
+      ctxDist.fillText('\u03BC=' + pMean.toFixed(1), pMeanPx, pad.top - 5);
+      ctxDist.fillStyle = '#7c3aed';
+      ctxDist.fillText('x\u0304=' + sMean.toFixed(1), sMeanPx, pad.top + 10);
+
+      // Axes
+      ctxDist.strokeStyle = '#374151';
+      ctxDist.lineWidth = 1;
+      ctxDist.beginPath();
+      ctxDist.moveTo(pad.left, pad.top + plotH);
+      ctxDist.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxDist.moveTo(pad.left, pad.top);
+      ctxDist.lineTo(pad.left, pad.top + plotH);
+      ctxDist.stroke();
+
+      // X ticks
+      ctxDist.fillStyle = '#374151';
+      ctxDist.font = '10px system-ui';
+      ctxDist.textAlign = 'center';
+      var xStep = range / 5;
+      for (var v = minVal; v <= maxVal; v += xStep) {
+        var px = pad.left + (v - minVal) / (maxVal - minVal) * plotW;
+        ctxDist.fillText(v.toFixed(1), px, pad.top + plotH + 16);
+      }
+      ctxDist.fillText('Media esantionului', pad.left + plotW / 2, pad.top + plotH + 36);
+
+      // Y label
+      ctxDist.save();
+      ctxDist.translate(14, pad.top + plotH / 2);
+      ctxDist.rotate(-Math.PI / 2);
+      ctxDist.textAlign = 'center';
+      ctxDist.fillText('Frecventa', 0, 0);
+      ctxDist.restore();
+
+      // Info
+      ctxDist.fillStyle = '#4c1d95';
+      ctxDist.font = 'bold 11px system-ui';
+      ctxDist.textAlign = 'right';
+      var seEst = sd(samplingMeans);
+      ctxDist.fillText('SE=' + seEst.toFixed(3) + '  |  n repetitii=' + samplingMeans.length, pad.left + plotW, pad.top + plotH + 46);
+    }
+
+    function updateStats() {
+      var pm = popMean();
+      document.getElementById('stat-pop-mean').textContent = pm.toFixed(3);
+
+      if (selectedIndices.length > 0) {
+        var sv = getSampleValues();
+        var sm = mean(sv);
+        document.getElementById('stat-sample-mean').textContent = sm.toFixed(3);
+        document.getElementById('stat-bias').textContent = (sm - pm).toFixed(3);
+      } else {
+        document.getElementById('stat-sample-mean').textContent = '--';
+        document.getElementById('stat-bias').textContent = '--';
+      }
+
+      if (samplingMeans.length > 1) {
+        document.getElementById('stat-se').textContent = sd(samplingMeans).toFixed(3);
+      } else {
+        document.getElementById('stat-se').textContent = '--';
+      }
+    }
+
+    function drawAll() {
+      drawPopulation();
+      drawSamplingDistribution();
+      updateStats();
+    }
+
+    // --- Animation for sampling ---
+    function animateSampling(callback) {
+      if (animating) return;
+      var n = parseInt(document.getElementById('sample-size-slider').value);
+      var finalIndices;
+      switch (currentMethod) {
+        case 'simple': finalIndices = sampleSimple(n); break;
+        case 'stratified': finalIndices = sampleStratified(n); break;
+        case 'cluster': finalIndices = sampleCluster(n); break;
+        case 'systematic': finalIndices = sampleSystematic(n); break;
+      }
+
+      animating = true;
+      selectedIndices = [];
+      var step = 0;
+      var delay = Math.max(10, Math.min(80, 1500 / finalIndices.length));
+
+      function animStep() {
+        if (step < finalIndices.length) {
+          selectedIndices.push(finalIndices[step]);
+          step++;
+          drawPopulation();
+          updateStats();
+          animFrame = setTimeout(animStep, delay);
+        } else {
+          animating = false;
+          drawAll();
+          if (callback) callback();
+        }
+      }
+      animStep();
+    }
+
+    // --- Event listeners ---
+
+    // Method buttons
+    var methodBtns = document.querySelectorAll('.method-btn');
+    methodBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        methodBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentMethod = btn.getAttribute('data-method');
+        document.getElementById('method-desc').innerHTML = methodDescriptions[currentMethod];
+        selectedIndices = [];
+        drawAll();
+        var names = { simple: 'Aleatorie Simpla', stratified: 'Stratificata', cluster: 'pe Clustere', systematic: 'Sistematica' };
+        addLog('Metoda schimbata: Esantionare ' + names[currentMethod]);
+      });
+    });
+
+    // Sample size slider
+    document.getElementById('sample-size-slider').addEventListener('input', function() {
+      document.getElementById('sample-size-val').textContent = this.value;
+    });
+
+    // Extract sample button
+    document.getElementById('btn-sample').addEventListener('click', function() {
+      if (animating) return;
+      samplingMeans = [];
+      animateSampling(function() {
+        var sv = getSampleValues();
+        var sm = mean(sv);
+        addLog('Esantion extras: n=' + selectedIndices.length + ', media=' + sm.toFixed(2) + ', media populatie=' + popMean().toFixed(2));
+      });
+    });
+
+    // Repeat sampling button
+    document.getElementById('btn-repeat').addEventListener('click', function() {
+      if (animating) return;
+      samplingMeans = [];
+      var n = parseInt(document.getElementById('sample-size-slider').value);
+
+      for (var rep = 0; rep < 100; rep++) {
+        var indices;
+        switch (currentMethod) {
+          case 'simple': indices = sampleSimple(n); break;
+          case 'stratified': indices = sampleStratified(n); break;
+          case 'cluster': indices = sampleCluster(n); break;
+          case 'systematic': indices = sampleSystematic(n); break;
+        }
+        var values = indices.map(function(i) { return population[i].value; });
+        samplingMeans.push(mean(values));
+      }
+
+      // Show last sample on population canvas
+      selectedIndices = (function() {
+        switch (currentMethod) {
+          case 'simple': return sampleSimple(n);
+          case 'stratified': return sampleStratified(n);
+          case 'cluster': return sampleCluster(n);
+          case 'systematic': return sampleSystematic(n);
+        }
+      })();
+
+      drawAll();
+
+      var se = sd(samplingMeans);
+      var avgMean = mean(samplingMeans);
+      var pm = popMean();
+      addLog('100 repetitii complete. Media mediilor=' + avgMean.toFixed(2) + ', SE=' + se.toFixed(3) + ', Bias mediu=' + (avgMean - pm).toFixed(3));
+      document.getElementById('dist-label').textContent = 'Distributia mediilor (100 repetitii, metoda: ' + currentMethod + ')';
+    });
+
+    // New population button
+    document.getElementById('btn-new-pop').addEventListener('click', function() {
+      if (animating) return;
+      generatePopulation();
+      drawAll();
+      addLog('Populatie noua generata: N=' + POP_SIZE + ', media=' + popMean().toFixed(2));
+    });
+
+    // Reset button
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      if (animating) {
+        clearTimeout(animFrame);
+        animating = false;
+      }
+      selectedIndices = [];
+      samplingMeans = [];
+      document.getElementById('sample-size-slider').value = 30;
+      document.getElementById('sample-size-val').textContent = '30';
+      document.getElementById('dist-label').textContent = 'Distributia mediilor (dupa 100 repetitii)';
+      drawAll();
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    // Initialize
+    generatePopulation();
+    drawAll();
+    addLog('Populatie generata: N=' + POP_SIZE + ', ' + NUM_STRATA + ' straturi, ' + NUM_CLUSTERS + ' clustere, media=' + popMean().toFixed(2));
+  })();
+  </script>
+</body>
+</html>
