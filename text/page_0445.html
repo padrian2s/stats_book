@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Suma patratelor reziduala (SS_R)</h2>
+  <p>Pagina explica in detaliu cum se calculeaza suma patratelor reziduala (SS_R), care masoara variabilitatea neexplicata de model - eroarea.</p>
+
+  <div class="definition-box">
+    <strong>Suma patratelor reziduala (SS_R)</strong>: Masoara cat de multa variatie NU poate fi explicata de model. Reprezinta variabilitatea cauzata de factori externi (diferente individuale, greutate, testosteron etc.). Formula: SS_R = suma((x_ik - X_k)^2).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Doua metode de calcul SS_R</strong>:
+    Metoda 1: SS_R = SS_T - SS_M = 43.74 - 20.14 = 23.60;
+    Metoda 2: SS_R = suma(s_k^2 * (n_k - 1)) = 1.70*4 + 1.70*4 + 2.50*4 = 6.8 + 6.8 + 10 = 23.60.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul detaliat SS_R</strong>:
+    Grup placebo: 1.70 * (5-1) = 6.8;
+    Grup doza mica: 1.70 * (5-1) = 6.8;
+    Grup doza mare: 2.50 * (5-1) = 10.0;
+    SS_R = 6.8 + 6.8 + 10.0 = 23.60.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Grade de libertate reziduale (df_R)</strong>: df_R = df_T - df_M = 14 - 2 = 12. Alternativ: df_R = N - k = 15 - 3 = 12.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>SS_R este suma variantelor din cadrul fiecarui grup. Masoara cat de mult variaza scorurile in jurul mediilor grupurilor lor. Se poate calcula fie prin scadere (SS_T - SS_M), fie prin adunarea variantelor din fiecare grup inmultite cu (n_k - 1). Verificarea: SS_T = SS_M + SS_R, adica 43.74 = 20.14 + 23.60.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>SS_R masoara variabilitatea "in cadrul grupurilor" (within-groups). Aceasta variabilitate se datoreaza diferentelor individuale si altor factori necontrolati. SS_R = suma SS-urilor individuale ale fiecarui grup. Gradele de libertate reziduale sunt N - k deoarece din fiecare grup "pierdem" un grad de libertate pentru estimarea mediei grupului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tabelul ANOVA, verificati intotdeauna ca SS_T = SS_M + SS_R si df_T = df_M + df_R. Acum avem toate elementele necesare pentru calculul F-ratio: F = (SS_M/df_M) / (SS_R/df_R) = MS_M / MS_R.</p>
+    </div>
+  </div>
+</div>

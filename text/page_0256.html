@@ -1,0 +1,19 @@
+<div class="page-content">
+  <h2>Matricea de Corelații cu rcorr() și Pachetul Hmisc</h2>
+  <p>Pagina arată cum se calculează matricea de corelații cu p-values folosind funcția rcorr() din pachetul Hmisc, incluzând conversia dataframe la matrice.</p>
+  <div class="highlight-box">
+    <strong>Pașii pentru rcorr():</strong>
+    <ul>
+      <li>Încărcarea pachetului: <code>library(Hmisc)</code></li>
+      <li>Conversia la matrice: <code>examMatrix &lt;- as.matrix(examData[, c("Exam", "Anxiety", "Revise")])</code></li>
+      <li>Calculul corelațiilor: <code>rcorr(examMatrix)</code></li>
+      <li>Varianta compactă: <code>rcorr(as.matrix(examData[, c("Exam", "Anxiety", "Revise")]))</code></li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Funcția rcorr() necesită o matrice ca input, nu un dataframe. Conversia se face cu as.matrix(), dar trebuie să includem doar variabilele numerice. Avantajul rcorr() față de cor() este că produce automat p-values pentru fiecare corelație din matrice — esențial pentru raportarea rezultatelor.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Diferența dintre matrice și dataframe în R: un dataframe poate conține coloane de tipuri diferite (numerice, caracter, factor), dar o matrice conține doar un singur tip. De aceea trebuie să selectăm doar variabilele numerice înainte de conversie.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Varianta compactă pe o singură linie este eficientă, dar versiunea în doi pași este mai clară și permite reutilizarea matricii. Alegeți varianta care face codul mai ușor de înțeles. Outputul rcorr() arată separat: matricea corelațiilor, numărul de observații și matricea p-values.</p></div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                               647
+
+
+                Note that we have applied this command to the molten data set (profileMelt). The value =
+                “friend_requests” explicitly tells the function in which column to find the outcome variables. (The
+                function will work without this command because it will take an educated guess at which col-
+                umns contains the scores, but it’s good practice to specify the outcome variable in the function.)
+                   The result is that the data have been transformed to the wide format. However, because
+                we added the variable row to the dataframe, our new dataframe also contains this variable,
+                and for the analysis we don’t want it. We can remove this variable by executing:
+
+                profileData$row<-NULL
+
+                If you look at the dataframe you’ll see a lovely wide format set of data (I have abbreviated
+                ‘in a relationship’ to ‘IAR’):
+
+                profileData
+
+                IAR_With Man                 IAR_Alone            Single_With Man    Single_Alone
+                4                                  4                     6              8
+                4                                  6                     3              8
+                4                                  7                     4              9
+                3                                  5                     4              9
+                4                                  3                     3             10
+                2                                  5                     3             11
+                4                                  6                     4              7
+                3                                  4                     4              6
+                3                                  7                     2              8
+                3                                  5                     6              5
+                3                                  8                     4              9
+                4                                  7                     4              6
+                3                                  6                     3              5
+                1                                  4                     2              8
+                3                                  6                     4             11
+                4                                  6                     5              8
+                4                                  7                     3              7
+                NA                                 NA                    2              5
+                NA                                 NA                    5             10
+                NA                                 NA                    4              8
+                NA                                 NA                    6              9
+                NA                                 NA                    7             10
+                NA                                 NA                    3              5
+
+                Note that because the in ‘a relationship’ group contained fewer cases (17 rather than 23)
+                there are NAs in the data set. These won’t affect the functions for robust analyses.
+                   It’s important to note the order of the columns because this affects how we specify the
+                robust analysis. In this case, the hierarchy of the independent variables is relationship_status
+                followed by profile_picture. In other words, we have taken the four groups of scores and first
+                divided them into in a relationship and single, then within these groups we have subdivided
+                according to the type of profile picture that was used. We would say that relationship_status is
+                factor A and profile_picture factor B (Figure 14.18). As such, the order of the columns reflects
+                a 2 × 2 design (two levels of relationship status divided up into two levels of profile picture).
+                   The function tsplit() takes the general form:
+                tsplit(levels of factor A, levels of factor B, data, tr = .2)
+
+                As with other functions we’ve encountered, the level of trimming is by default 20% (tr
+                = .2), but can be changed by including the tr = option. Assuming we are happy with the
+                default level of trimming, we need only specify the dataframe (profileData) and the levels
+
+
+
+
+14-Field_R-4368-Ch-14.indd 647                                                                                        28/02/2012 3:44:32 PM
+

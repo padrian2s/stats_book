@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Ce facem cand presupunerile ANOVA sunt incalcate</h2>
+  <p>Pagina prezinta solutiile disponibile cand presupunerile ANOVA sunt incalcate: transformari de date, F-ul lui Welch, metode robuste (bootstrap, medii trunchiate) si testul neparametric Kruskal-Wallis.</p>
+
+  <div class="definition-box">
+    <strong>Solutii pentru incalcarea presupunerilor (Jane Superbrain 10.2)</strong>:
+    1. Transformari de date (Capitolul 5);
+    2. Welch's F - robust la incalcarea homogenitatii variantelor;
+    3. Metode robuste Wilcox (bootstrap, medii trunchiate, M-estimatori);
+    4. Testul neparametric Kruskal-Wallis (Capitolul 15).
+  </div>
+
+  <div class="definition-box">
+    <strong>Welch's F</strong>: Versiune ajustata a F-ratio care corecteaza gradele de libertate reziduale pentru a fi robusta la incalcarea homogenitatii variantelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exista multiple solutii pentru presupunerile incalcate. Metodele robuste ale lui Wilcox (implementate in R prin pachetul WRS) sunt probabil cea mai buna abordare generala. Welch's F este util specific pentru incalcarea homogenitatii. Kruskal-Wallis este alternativa neparametrica completa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ierarhia solutiilor: (1) Welch's F daca doar homogenitatea este problema; (2) Metode robuste Wilcox (bootstrap/trimmed means) pentru probleme distributionale; (3) Kruskal-Wallis ca ultima optiune neparametrica. Transformarile de date sunt controversate deoarece schimba scala de masurare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, Welch's F se obtine cu oneway.test(). Metodele robuste se acceseaza prin pachetul WRS. Kruskal-Wallis se ruleaza cu kruskal.test(). Alegerea intre aceste metode depinde de natura incalcarii si de preferintele cercetatorului.</p>
+    </div>
+  </div>
+</div>

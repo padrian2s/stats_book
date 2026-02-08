@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Teste post hoc cu perechi si corectia Bonferroni</h2>
+  <p>Se prezinta testele post hoc pairwise.t.test() cu paired = TRUE si corectia Bonferroni. Rezultatele (Output 13.3): stick insect vs. testicol p = .012 (semnificativ), stick insect vs. ochi p = .006 (semnificativ), celelalte comparatii nesemnificative.</p>
+
+  <div class="highlight-box">
+    <strong>Rezultate post hoc Bonferroni</strong>: Stick insect vs. Kangaroo testicle: p = .012*; Stick insect vs. Fish eye: p = .006*; Stick insect vs. Witchetty grub: p = 1.000; Testicle vs. Fish eye: p = 1.000; Testicle vs. Grub: p = 1.000; Eye vs. Grub: p = 1.000.
+  </div>
+
+  <div class="definition-box">
+    <strong>paired = TRUE</strong>: Parametrul care indica ca testele t sunt pentru perechi dependente (aceleasi persoane in ambele conditii), nu independente. Esential in designuri cu masuri repetate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testele post hoc arata ca singurele diferente semnificative sunt intre stick insect si testicol, si intre stick insect si ochi de peste. Aceasta confirma ca stick insect-ul este semnificativ mai 'palatabil' decat alimentele care seamana cu parti ale corpului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Corectia Bonferroni este recomandata pentru masuri repetate deoarece este robusta la incalcarea sfericatii. Testele t cu perechi sunt versiunea corecta pentru masuri repetate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi pairwise.t.test() cu paired = TRUE si p.adjust.method = "bonferroni" pentru comparatii multiple in masuri repetate.</p>
+    </div>
+  </div>
+</div>

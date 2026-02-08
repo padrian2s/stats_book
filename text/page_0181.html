@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Detectarea Outlierilor cu Scoruri Z — Jane Superbrain Box 4.2</h2>
+
+  <p>Pagina prezintă metoda numerică de detectare a outlierilor prin scoruri z și funcția outlierSummary() creată de autor.</p>
+
+  <div class="definition-box">
+    <strong>Scoruri z pentru detectarea outlierilor:</strong> Scorurile z standardizează datele (medie = 0, deviație standard = 1). Pragurile pentru outlieri:
+    <ul>
+      <li>|z| > 1.96: așteptăm ~5% din cazuri</li>
+      <li>|z| > 2.58: așteptăm ~1% din cazuri</li>
+      <li>|z| > 3.29: nu ar trebui să existe cazuri (outlieri semnificativi)</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Funcția outlierSummary():</strong>
+    <code>outlierSummary(festivalData$day2)</code>
+    — Rezultat: 6.82% > 1.96, 2.27% > 2.58, 0.76% > 3.29. Procentele sunt mai mari decât cele așteptate, sugerând prea mulți outlieri.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Scorurile z oferă o metodă cantitativă de evaluare a outlierilor. Dacă proporția de scoruri z extreme depășește valorile așteptate (5%, 1%, 0%), aceasta sugerează prezența outlierilor problematici. Funcția outlierSummary() automatizează acest calcul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Valorile absolute ale scorurilor z sunt folosite deoarece ne interesează distanța de la medie, indiferent de direcție. Un scor z de -3.5 este la fel de problematic ca unul de +3.5. Pragurile 1.96, 2.58 și 3.29 corespund nivelurilor de semnificație de 0.05, 0.01 și 0.001.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Funcția outlierSummary() este disponibilă în pachetul companion al cărții. Pentru a o folosi, încărcați mai întâi pachetul (secțiunea 3.4.5). Această metodă este complementară vizualizării: histogramele și boxploturile arată unde sunt outlierii, iar scorurile z cuantifică cât de extremi sunt.</p>
+    </div>
+  </div>
+</div>

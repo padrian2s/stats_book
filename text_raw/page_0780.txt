@@ -1,0 +1,57 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                     745
+
+
+                a no-treatment group at changing obsessive thoughts and behaviours. We also discovered
+                that BT and CBT could be distinguished by variate 1, a variate that had the opposite effects
+                on thoughts and behaviours.
+                   We could conclude that BT is better at changing behaviours and CBT is better at chang-
+                ing thoughts. So, the NT group can be distinguished from the CBT and BT graphs using
+                a variable that affects both thoughts and behaviours. Also, the CBT and BT groups can be
+                distinguished by a variate that has opposite effects on thoughts and behaviours. So, some
+                therapy is better than none, but the choice of CBT or BT depends on whether you think
+                it’s more important to target thoughts (CBT) or behaviours (BT).
+
+
+
+                  16.11.2.   Univariate ANOVA or discriminant analysis? 2
+                This example should have made clear that univariate ANOVA and discriminant analysis are
+                ways of answering different questions arising from a significant MANOVA. If univariate
+                ANOVAs are chosen, Bonferroni corrections should be applied to the level at which you
+                accept significance. The truth is that you should run both analyses to get a full picture of
+                what is happening in your data. The advantage of discriminant analysis is that it tells you
+                something about the underlying dimensions within your data (which is especially useful
+                if you have employed several dependent measures in an attempt to capture some social
+                or psychological construct). Even if univariate ANOVAs are significant, the discriminant
+                analysis provides useful insight into your data and should be used. I hope that this chapter
+                will convince you of this recommendation.
+
+
+
+
+                What have I discovered about statistics? 2
+                In this chapter we’ve cackled maniacally in the ear of MANOVA, force-fed discriminant
+                function analysis cod-liver oil, and discovered to our horror that Roy has a large root.
+                There are sometimes situations in which several outcomes have been measured in dif-
+                ferent groups, and we discovered that in these situations the ANOVA technique can be
+                extended and is called MANOVA (multivariate analysis of variance). The reasons for
+                using this technique rather than running lots of ANOVAs are that we retain control over
+                the Type I error rate, and we can incorporate the relationships between outcome vari-
+                ables into the analysis. Some of you will have then discovered that MANOVA works in
+                very similar ways to ANOVA, but just with matrices rather than single values. Others
+                will have discovered that it’s best to ignore the theory sections of this book. We had a
+                look at an example of MANOVA and discovered that, just to make life as confusing
+                as possible, you get four test statistics relating to the same effect! Of these, I tried to
+                convince you that Pillai’s trace was the safest option. Finally, we had a look at the two
+                options for following up MANOVA: running lots of ANOVAs, or doing a discriminant
+                function analysis. Of these, discriminant function analysis gives us the most information,
+                but can be a bit of a nightmare to interpret.
+                   We also discovered that pets can be therapeutic. I left the whereabouts of Fuzzy a mys-
+                tery. Now admit it, how many of you thought he was dead? He’s not: he is lying next to
+                me as I type this sentence. After frantically searching the house I went back to the room
+                that he had vanished from to check again whether there was a hole that he could have
+
+
+
+
+16-Field_R-4368-Ch-16.indd 745                                                                                 29/02/2012 6:33:50 PM
+

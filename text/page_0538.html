@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Interpretarea coeficientului de interactiune b3</h2>
+  <p>Pagina demonstreaza calculul si interpretarea coeficientului de interactiune b3 din modelul ANOVA factoriala si prezinta Figura 12.2.</p>
+
+  <div class="highlight-box">
+    <strong>Calculul b3 (interactiunea)</strong>:
+    Femei, 4 pints: gender=1, alcohol=1, interaction=1.
+    X_Women,4Pints = b0 + b1 + b2 + b3 = X_Men,None + (X_Women,None - X_Men,None) + (X_Men,4Pints - X_Men,None) + b3.
+    b3 = X_Men,None - X_Women,None + X_Women,4Pints - X_Men,4Pints = 66.875 - 60.625 + 57.500 - 35.625 = 28.125.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ce inseamna b3?</strong>: b3 compara diferenta barbati-femei FARA alcool cu diferenta barbati-femei DUPA 4 pints. Fara alcool: diferenta = 6.25; Cu 4 pints: diferenta = -21.875. b3 = 6.25 - (-21.875) = 28.125. Aceasta este panta liniei care conecteaza cele doua diferente.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 12.2 - Descompunerea interactiunii</strong>:
+    Stanga sus: grafic interactiune (liniile se intersecteaza) - interactiune prezenta;
+    Dreapta sus: grafic fara interactiune (linii paralele) - fara interactiune;
+    Jos: diferentele barbati-femei la fiecare nivel de alcool - linie inclinata = interactiune, linie plata = fara interactiune.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Interactiunea b3 are o interpretare vizuala eleganta: este panta liniei care conecteaza "efectul genului fara alcool" cu "efectul genului dupa 4 pints". Daca aceasta linie este plata (b3 ~ 0), nu exista interactiune - efectul genului este constant indiferent de alcool. Daca linia este inclinata (b3 departe de 0), exista interactiune - efectul genului depinde de alcool.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interactiunea poate fi formulata in ambele directii: "efectul genului depinde de alcool" sau echivalent "efectul alcoolului depinde de gen". In datele noastre, b3=28.125 (mare si pozitiv) indica o interactiune puternica. In graficul de interactiune, liniile care se intersecteaza indica mereu o interactiune.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Output 12.1 confirma prin regresie multipla: b0=66.875, b1=-6.25 (gender), b2=-31.25 (alcohol), b3=28.125 (interaction). Aceasta demonstreaza ca ANOVA factoriala este identica cu regresia multipla cu variabile dummy si termen de interactiune.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Crearea Graficului Liniar cu stat_summary()</h2>
+
+  <p>Pagina arată cum se creează un grafic liniar pas cu pas, folosind stat_summary() cu geom-urile „point" și „line".</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.27</strong>: Datele despre sughiț în format long — pregătite pentru ggplot2.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea punctelor medii:</strong>
+    <code>line + stat_summary(fun.y = mean, geom = "point")</code>
+    — Plotează un simbol pentru media fiecărei condiții de tratament.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Conectarea punctelor cu linii:</strong>
+    <code>+ stat_summary(fun.y = mean, geom = "line", aes(group = 1))</code>
+    — Conectează punctele medii cu o linie. aes(group = 1) este necesar pentru a indica că toate punctele aparțin aceluiași grup.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Un grafic liniar se construiește din două straturi stat_summary(): unul cu geom = "point" pentru punctele medii și unul cu geom = "line" pentru linia care le conectează. aes(group = 1) este un detaliu tehnic important — spune lui ggplot2 să trateze toate punctele ca parte a aceluiași grup.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Fără aes(group = 1), ggplot2 nu știe cum să conecteze punctele. Aceasta se datorează faptului că variabila de pe axa X este categorială, și ggplot2 tratează fiecare categorie separat. group = 1 forțează conectarea tuturor punctelor cu o singură linie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Combinarea geom = "point" cu geom = "line" este un pattern frecvent. Punctele arată valorile exacte, iar linia facilitează percepția tendințelor. Ordinea straturilor contează: dacă doriți punctele deasupra liniei, adăugați stratul cu puncte după cel cu linia.</p>
+    </div>
+  </div>
+</div>

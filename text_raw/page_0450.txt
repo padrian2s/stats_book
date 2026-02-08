@@ -1,0 +1,63 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                     415
+
+
+                carry out further analysis to find out which groups differ. In multiple regression, each
+                b coefficient is tested individually using a t-test and we could do the same for ANOVA.
+                However, we would need to carry out two t-tests, which would inflate the familywise
+                error rate (see section 10.2). Therefore, we need a way to contrast the different groups
+                without inflating the Type I error rate. There are two ways in which to achieve this goal:
+                the first is to break down the variance accounted for by the model into component parts:
+                the second is to compare every group (as if conducting several t-tests) but to use a stricter
+                acceptance criterion such that the familywise error rate does not rise above .05. The
+                first option can be done using planned comparisons (also known as planned contrasts),4
+                whereas the latter option is done using post hoc comparisons (see next section). The dif-
+                ference between planned comparisons and post hoc tests can be likened to the difference
+                between one- and two-tailed tests in that planned comparisons are done when you have
+                specific hypotheses that you want to test, whereas post hoc tests are done when you have
+                no specific hypotheses. Let’s first look at planned contrasts.
+
+
+
+                    10.4.1.   Choosing which contrasts to do 2
+                In the Viagra example we could have had very specific hypotheses. For one thing, we
+                would expect any dose of Viagra to change libido compared to the placebo group. As a
+                second hypothesis we might believe that a high dose should increase libido more than a
+                low dose. To do planned comparisons, these hypotheses must be derived before the data are
+                collected. It is fairly standard in science to want to compare experimental conditions to the
+                control conditions as the first contrast, and then to see where the differences lie between
+                the experimental groups. ANOVA is based upon splitting the total variation into two com-
+                ponent parts: the variation due to the experimental manipulation (SSM) and the variation
+                due to unsystematic factors (SSR) (see Figure 10.4).
+
+
+
+                                                                                                                FIGURE 10.4
+                                                            SST (43.73)                                         Partitioning
+                                                     Total Variance in the Data                                 variance for
+                                                                                                                ANOVA
+
+                                                                                              ANOVA
+
+
+                                           SSM (20.13)                       SSR (23.60)
+                                        Variance Explained                   Unexplained
+                                           by the Model                       Variance
+
+
+
+
+                   Planned comparisons take this logic a step further by breaking down the variation due
+                to the experiment into component parts (see Figure 10.5). The exact comparisons that are
+                carried out depend upon the hypotheses you want to test. Figure 10.5 shows a situation in
+                which the experimental variance is broken down to look at how much variation is created
+                by the two drug conditions compared to the placebo condition (contrast 1). Then the varia-
+                tion explained by taking Viagra is broken down to see how much is explained by taking a
+                high dose relative to a low dose (contrast 2).
+                4
+                    The terms comparison and contrast are used interchangeably.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 415                                                                                          29/02/2012 6:16:38 PM
+

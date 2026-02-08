@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>De ce nu putem folosi regresia liniara pentru rezultate categorice</h2>
+  <p>Pagina explica de ce regresia liniara nu functioneaza pentru rezultate categorice si introduce conceptele de estimare prin maximum-likelihood si log-likelihood.</p>
+
+  <div class="highlight-box">
+    <strong>Problema linearitatii:</strong> Regresia liniara presupune relatii liniare intre variabile. Cand rezultatul este categoric (0/1), aceasta asumptie este violata. Transformarea logaritmica (logit) rezolva problema.
+  </div>
+  <div class="highlight-box">
+    <strong>Estimarea parametrilor:</strong> Coeficientii sunt estimati prin maximum-likelihood (nu least squares ca in regresia liniara). Se selecteaza coeficientii care fac ca valorile observate sa fie cele mai probabile.
+  </div>
+  <div class="definition-box">
+    <strong>Log-likelihood (ecuatia 8.5):</strong> log-likelihood = suma[Yi*ln(P(Yi)) + (1-Yi)*ln(1-P(Yi))]. Masoara cat de bine modelul prezice datele. Valori mari = model slab.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Log-likelihood-ul este analogul sumei patratelor reziduale din regresia liniara: indica cat de multa informatie ramane neexplicata dupa ajustarea modelului. Valorile mari inseamna un model care se potriveste slab datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Maximum-likelihood inlocuieste metoda celor mai mici patrate. In loc sa minimizam erorile la patrat, maximizam probabilitatea de a observa datele pe care le avem. Log-likelihood-ul sumarizeaza aceasta potrivire.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati log-likelihood-ul ca indicator de potrivire globala a modelului. Comparati log-likelihood-uri intre modele pentru a determina daca adaugarea predictorilor imbunatateste semnificativ modelul.</p>
+    </div>
+  </div>
+</div>

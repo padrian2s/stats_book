@@ -1,0 +1,78 @@
+     262                                                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 7.8
+        Scatterplot of
+        the relationship
+                                                                         500
+        between album
+        sales, advertising
+        budget and radio                                                 400
+
+
+
+
+                                               Album Sales (Thousands)
+        play
+
+                                                                         300                                                                   badverts
+
+
+                                                                         200
+
+
+
+                                                                         100
+                                                                                                            bairplay
+
+                                                                                                                                                                 2500
+                                                                               0    10      20                                                       5 0 0  2000
+                                                                                                30 40                                              1
+                                                                                   No. of                  50 6                        1000                dget
+                                                                                            Plays                  0   70       500                 g Bu nds)
+                                                                                                  on Ra                     0              rt s i n
+                                                                                                        dio 1 p                        v e                P ou
+                                               b0                                               Week            er                 A d
+                                                                                                                                                ds o
+                                                                                                                                                       f
+                                                                                                                                       usan
+                                                                                                                                 (Tho
+
+
+
+
+                                    Equation (7.9) describes the tinted trapezium in the diagram (this is known as the regres-
+                                 sion plane) and the dots represent the observed data points. Like simple regression, the
+                                 plane fitted to the data aims to best predict the observed data. However, there are invari-
+                                 ably some differences between the model and the real-life data (this fact is evident because
+                                 some of the dots do not lie exactly on the tinted area of the graph). The b-value for adver-
+                                 tising describes the slope of the left and right sides of the regression plane, whereas the
+                                 b-value for airplay describes the slope of the top and bottom of the regression plane. Just
+                                 like simple regression, knowledge of these two slopes tells us about the shape of the model
+                                 (what it looks like) and the intercept locates the regression plane in space.
+                                    It is fairly easy to visualize a regression model with two predictors, because it is possible
+                                 to plot the regression plane using a 3-D scatterplot. However, multiple regression can be
+                                 used with three, four or even ten or more predictors. Although you can’t immediately
+                                 visualize what such complex models look like, or visualize what the b-values represent, you
+                                 should be able to apply the principles of these basic models to more complex scenarios.
+
+
+
+                                  7.6.2.   Sums of squares, R and R2 2
+                                 When we have several predictors, the partitioning of sums of squares is the same as in the
+                                 single variable case except that the model we refer to takes the form of equation (7.9) rather
+                                 than simply being a 2-D straight line. Therefore, SST can be calculated that represents the
+                                 difference between the observed values and the mean value of the outcome variable. SSR still
+                                 represents the difference between the values of Y predicted by the model and the observed
+                                 values. Finally, SSM can still be calculated and represents the difference between the values
+                                 of Y predicted by the model and the mean value. Although the computation of these values
+                                 is much more complex than in simple regression, conceptually these values are the same.
+                                    When there are several predictors we can’t look at the simple R2, and instead R produces
+                                 a multiple R2. Multiple R2 is the square of the correlation between the observed values of
+                                 Y and the values of Y predicted by the multiple regression model. Therefore, large values
+
+
+
+
+07-Field_R-4368-Ch-07.indd 262                                                                                                                                                      29/02/2012 5:55:21 PM
+

@@ -1,0 +1,63 @@
+     392                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    This output provides a 95% confidence interval for the mean difference. Imagine we took
+                                                                                                                        –
+                                 100 samples from a population of difference scores and calculated their means (D) and a con-
+                                 fidence interval for that mean. In 95 of those samples the constructed confidence intervals
+                                 contains the true value of the mean difference. The confidence interval tells us the boundaries
+                                 within which the true mean difference is likely to lie. So, assuming this sample’s confidence
+                                 interval is one of the 95 out of 100 that contains the population value, we can say that the true
+                                 mean difference lies between 0.77 and 13.23. The importance of this interval is that it does not
+                                 contain zero (i.e., both limits are positive) because this tells us that the true value of the mean
+                                 difference is unlikely to be zero. Crucially, if we were to compare pairs of random samples
+                                 from a population we would expect most of the differences between sample means to be zero.
+                                 But since our interval, based on our two samples, does not contain zero, we can be confident
+                                 that our two samples do not represent random samples from the same population. Instead they
+                                 represent samples from different populations induced by the experimental manipulation.
+
+
+                                 9.6.3.7. Robust methods to compare dependent means 2
+                                 As with independent means, there are equivalent robust functions to test dependent groups
+                                 in Rand Wilcox’s (2005) book. Load these functions using the instructions in section 5.8.4.
+                                 As with the functions for independent designs, the data need to be in two different columns
+                                 (one for each experimental condition). We already have the data in this format in the spi-
+                                 derWide dataframe.
+                                    The first robust function, yuend(), is based on a trimmed mean. It takes the general form:
+                                 yuend(scores group 1, scores group 2,              tr = .2, alpha = .05)
+
+                                 In other words, it works in exactly the same way as the yuen() function in section 9.5.2.7.
+                                 Refer back to that section for a more detailed description of the format of these functions.
+                                 As such, for a test of dependent means based on 20% trimming we simply execute:
+                                 yuend(spiderWide$real, spiderWide$picture)
+
+                                 If you execute this command you will see Output 9.6, which shows that based on this
+                                 robust test there is not a significant difference in anxiety scores across the two spider
+                                 groups, Ty(7) = 1.86, p = .106.
+
+                                              yuend() output                           ydbt() output
+
+                                              $ci                                      $ci
+                                              [1] -1.843818 15.343818                  [1]-1.6298 15.1298
+
+                                              $siglevel                                $dif
+                                              [1] 0.1056308                            [1] 6.75
+
+                                              $dif                                     $p.value
+                                              [1] 6.75                                 [1] 0.105 [1] NA
+
+                                              $se
+                                              [1] 3.634327
+
+                                              $teststat
+                                              [1] 1.85729
+
+                                              $df
+                                              [1] 7
+                                 Output 9.6
+
+
+
+
+09-Field_R-4368-Ch-09.indd 392                                                                                                                 28/02/2012 6:05:26 PM
+

@@ -1,0 +1,65 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                           227
+
+
+                line displays a summary of the boot_kendall object. To get the 95% confidence interval for
+                the boot_kendall object we execute:5
+                boot.ci(boot_kendall)
+
+                   Output 6.7 shows the contents of both boot_kendall and also the output of the boot.ci()
+                function. First, we get the original value of Kendall’s tau (−.300), which we computed in
+                the previous section. We also get an estimate of the bias in that value (which in this case
+                is very small) and the standard error (0.098) based on the bootstrap samples. The out-
+                put from boot.ci() gives us four different confidence intervals (the basic bootstrapped CI,
+                percentile and BCa). The good news is that none of these confidence intervals cross zero,
+                which gives us good reason to think that the population value of this relationship between
+                creativity and success at being a liar is in the same direction as the sample value. In other
+                words, our original conclusions stand.
+                ORDINARY NONPARAMETRIC BOOTSTRAP
+
+                Call:
+                boot(data = liarData, statistic = bootTau, R = 2000)
+
+                Bootstrap Statistics :
+                      original      bias                   std. error
+                t1* -0.3002413 0.001058191                   0.097663
+
+
+                > boot.ci(boot_kendall)
+
+                BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+                Based on 2000 bootstrap replicates
+
+                CALL :
+                boot.ci(boot.out = boot_kendall)
+
+                Intervals :
+                Level       Normal                            Basic
+                95%   (-0.4927, -0.1099 )                  (-0.4956, -0.1126 )
+
+                Level     Percentile            BCa
+                95%   (-0.4879, -0.1049 )   (-0.4777, -0.0941 )
+                Calculations and Intervals on Original Scale
+                Warning message:
+                In boot.ci(boot_kendall) :
+                  bootstrap variances needed for studentized intervals
+                Output 6.7
+
+
+                                                 SELF-TEST
+
+                                                 ü Conduct bootstrap analysis of the Pearson and
+                                                   Spearman correlations for the examData2 dataframe.
+
+
+
+                5
+                 If we want something other than a 95% confidence interval we can add conf = x, in which x is the value of the
+                confidence interval as a proportion. For example, we can get a 99% confidence interval by executing:
+
+                boot.ci(boot_kendall, conf = 0.99)
+
+
+
+
+06-Field_R-4368-Ch-06.indd 227                                                                                                   28/02/2012 6:03:20 PM
+

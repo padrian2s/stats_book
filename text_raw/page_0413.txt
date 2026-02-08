@@ -1,0 +1,68 @@
+     378                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    To run an independent t-test, choose Statistics⇒Means⇒Independent samples t-test.
+                                 Figure 9.4 shows the dialog box that appears. On the left-hand side, in the list labelled
+                                 Groups (pick one), choose a variable that distinguishes your two experimental groups. R
+                                 Commander expects this variable to be a factor – there is only one in our data set, so this
+                                 variable has been highlighted already (Group). On the right-hand side, in the list labelled
+                                 Response Variable (pick one), choose the outcome variable. R Commander expects this
+                                 variable to be numeric, and has highlighted the only variable in our data set, Anxiety.
+                                    Our hypothesis is two-sided (or two-tailed), so that option can be left as it is, and we’d
+                                 like 95% confidence intervals – although if we’d like a different confidence level, we can
+                                 change .95 to a different value (.99, to get 99% confidence intervals, for example). Finally,
+                                 we don’t want to make the assumption of equal variances: if we make the assumption,
+                                 and we’re wrong, then our p-value will be wrong; however, if we don’t make the assump-
+                                 tion when it would have been OK to make the assumption, it doesn’t matter, because the
+                                 p-value won’t change (Jane Superbrain Box 9.2). To run the analysis click on            . The
+                                 output is described in section 9.5.2.6.
+
+
+                                 9.5.2.4. Exploring data and testing assumptions 1
+                                 In Chapter 4 we saw that it is always a good idea to look at a graph of your data. In this
+                                 case we will produce a line graph with error bars.
+
+
+                                                                 SELF-TEST
+
+                                                                 ü Use ggplot2 to produce a boxplot and bar chart with
+                                                                   error bars showing confidence intervals for the spider
+                                                                   data.
+
+
+
+                                   The bar chart should look like Figure 9.2 and the boxplot is shown in Figure 9.5. The
+                                 bar chart shows that the error bars overlap, indicating that, on face value, there are no
+
+        FIGURE 9.5                                      100
+        Boxplot of the
+        anxiety data                                        90
+
+                                                            80
+
+                                                            70
+
+                                                            60
+
+
+                                                  Anxiety
+                                                            50
+
+                                                            40
+
+                                                            30
+
+                                                            20
+
+                                                            10
+
+                                                            0
+
+                                                                         Picture                  Real Spider
+                                                                                   Type of Stimulus
+
+
+
+
+09-Field_R-4368-Ch-09.indd 378                                                                                                                      28/02/2012 6:05:21 PM
+

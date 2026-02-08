@@ -1,0 +1,71 @@
+     120                                                                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                     4.2.3.   Lies, damned lies, and … erm … graphs 1
+                                 Governments lie with statistics, but scientists shouldn’t. How you present your data makes
+                                 a huge difference to the message conveyed to the audience. As a big fan of cheese, I’m often
+                                 curious about whether the urban myth that it gives you nightmares is true. Shee (1964)
+                                 reported the case of a man who had nightmares about his workmates: ‘He dreamt of one,
+                                 terribly mutilated, hanging from a meat-hook.4 Another he dreamt of falling into a bottom-
+                                 less abyss. When cheese was withdrawn from his diet the nightmares ceased.’ This would
+                                 not be good news if you were the minister for cheese in your country.
+
+        FIGURE 4.4                                                      12                                                                50
+        Two graphs
+
+
+
+
+                                      Number of Nighgtmares in a Week                                   Number of Nighgtmares in a Week
+        about cheese                                                    10
+                                                                                                                                          40
+
+                                                                         8
+                                                                                                                                          30
+                                                                         6
+                                                                                                                                          20
+                                                                         4
+
+                                                                                                                                          10
+                                                                         2
+
+                                                                         0                                                                 0
+                                                                             Cheese         No Cheese                                          Cheese         No Cheese
+                                                                                   Cheese Group                                                     Cheese Group
+
+
+                                   Figure 4.4 shows two graphs that, believe it or not, display exactly the same data: the
+                                 number of nightmares had after eating cheese. The left-hand panel shows how the graph
+                                 should probably be scaled. The y-axis reflects the maximum of the scale, and this cre-
+                                 ates the correct impression: that people have more nightmares about colleagues hanging
+                                 from meat-hooks if they eat cheese before bed. However, as minister for cheese, you want
+                                 people to think the opposite; all you have to do is rescale the graph (by extending the
+                                 y-axis way beyond the average number of nightmares) and there suddenly seems to be little
+                                 difference. Tempting as it is, don’t do this (unless, of course, you plan to be a politician at
+                                 some point in your life).
+
+
+
+                                 CRAMMING SAM’S TIPS                                               Graphs 1
+
+
+            The vertical axis of a graph is known as the y-axis of the graph.
+            The horizontal axis of a graph is known as the x-axis of the graph.
+
+           If you want to draw a good graph follow the cult of Tufte:
+
+            Don’t create false impressions of what the data actually show (likewise, don’t hide effects!) by scaling the y-axis in some
+             weird way.
+            Abolish chartjunk: Don’t use patterns, 3-D effects, shadows, pictures of spleens, photos of your Uncle Fred or anything else.
+            Avoid excess ink: don’t include features unless they are necessary to interpret or understand the data.
+
+                                 4
+                                     I have similar dreams, but that has more to do with some of my workmates than cheese!
+
+
+
+
+04-Field_R-4368-Ch-04.indd 120                                                                                                                                                               28/02/2012 8:06:10 PM
+

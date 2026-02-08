@@ -1,0 +1,62 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                               269
+
+
+                different models and use what we know about the properties of z-scores to devise universal
+                guidelines for what constitutes an acceptable (or unacceptable) value. For example, we know
+                from Chapter 1 that in a normally distributed sample, 95% of z-scores should lie between
+                −1.96 and +1.96, 99% should lie between −2.58 and +2.58, and 99.9% (i.e., nearly all of
+                them) should lie between −3.29 and +3.29. Some general rules for standardized residuals are
+                derived from these facts: (1) standardized residuals with an absolute value greater than 3.29
+                (we can use 3 as an approximation) are cause for concern because in an average sample a
+                value this high is unlikely to happen by chance; (2) if more than 1% of our sample cases have
+                standardized residuals with an absolute value greater than 2.58 (we usually just say 2.5) there
+                is evidence that the level of error within our model is unacceptable (the model is a fairly poor
+                fit of the sample data); and (3) if more than 5% of cases have standardized residuals with an
+                absolute value greater than 1.96 (we can use 2 for convenience) then there is also evidence
+                that the model is a poor representation of the actual data.
+
+
+                7.7.1.2. Influential cases 3
+                As well as testing for outliers by looking at the error in the model, it is also possible to look
+                at whether certain cases exert undue influence over the parameters of the model. So, if we
+                were to delete a certain case, would we obtain different regression coefficients? This type
+                of analysis can help to determine whether the regression model is stable across the sample,
+                or whether it is biased by a few influential cases. Again, this process will unveil outliers.
+                   There are several residual statistics that can be used to assess the influence of a particular
+                case. One statistic is the adjusted predicted value for a case when that case is excluded from the
+                analysis. In effect, the computer calculates a new model without a particular case and then uses
+                this new model to predict the value of the outcome variable for the case that was excluded.
+                If a case does not exert a large influence over the model then we would expect the adjusted
+                predicted value to be very similar to the predicted value when the case is included. Put sim-
+                ply, if the model is stable then the predicted value of a case should be the same regardless of
+                whether or not that case was used to calculate the model. The difference between the adjusted
+                predicted value and the original predicted value is known as DFFit (see below). We can also
+                look at the residual based on the adjusted predicted value: that is, the difference between the
+                adjusted predicted value and the original observed value. When this residual is divided by the
+                standard error it gives a standardized value known as the studentized residual. This residual
+                can be compared across different regression analyses because it is measured in standard units,
+                and is called a studentized residual because it follows a Student’s t-distribution.
+                   The studentized residuals are very useful to assess the influence of a case on the ability
+                of the model to predict that case. However, they do not provide any information about
+                how a case influences the model as a whole (i.e., the impact that a case has on the model’s
+                ability to predict all cases). One statistic that does consider the effect of a single case on the
+                model as a whole is Cook’s distance. Cook’s distance is a measure of the overall influence
+                of a case on the model, and Cook and Weisberg (1982) have suggested that values greater
+                than 1 may be cause for concern.
+                   A second measure of influence is hat values (sometimes called leverage), which gauge
+                the influence of the observed value of the outcome variable over the predicted values. The
+                average leverage value is defined as (k+1)/n, in which k is the number of predictors in the
+                model and n is the number of participants.7 Leverage values can lie between 0 (indicating
+                that the case has no influence whatsoever) and 1 (indicating that the case has complete
+
+
+                7
+                  You may come across the average leverage denoted as p/n, in which p is the number of parameters being
+                estimated. In multiple regression, we estimate parameters for each predictor and also for a constant and so p is
+                equivalent to the number of predictors plus one (k + 1).
+
+
+
+
+07-Field_R-4368-Ch-07.indd 269                                                                                                     29/02/2012 5:55:24 PM
+

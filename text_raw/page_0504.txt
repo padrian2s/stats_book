@@ -1,0 +1,54 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                              469
+
+
+                called Dose and, as in Chapter 10, let’s use 1 = placebo, 2 = low dose, 3 = high dose. There
+                were different numbers of participants in each condition, so you need to enter nine values
+                of 1 into this column (so that the first nine rows contain the value 1), followed by eight
+                rows containing the value 2, followed by 13 rows containing the value 3. At this point,
+                you should have one column with 30 rows of data entered. Next, create a second variable
+                called libido and enter the 30 scores that correspond to the person’s libido. Finally, cre-
+                ate a third variable called partnerLibido. Then, enter the 30 scores that correspond to the
+                partner’s libido.
+
+
+
+
+                TABLE 11.1 Data from ViagraCovariate.dat
+
+                 Dose                                          Participant’s libido          Partner’s libido
+                 Placebo                                                    3                       4
+                                                                            2                       1
+                                                                            5                       5
+                                                                            2                       1
+                                                                            2                       2
+                                                                            2                       2
+                                                                            7                       7
+                                                                            2                       4
+                                                                            4                       5
+                 Low dose                                                   7                       5
+                                                                            5                       3
+                                                                            3                       1
+                                                                            4                       2
+                                                                            4                       2
+                                                                            7                       6
+                                                                            5                       4
+                                                                            4                       2
+                 High dose                                                  9                       1
+                                                                            2                       3
+                                                                            6                       5
+                                                                            3                       4
+                                                                            4                       3
+                                                                            4                       3
+                                                                            4                       2
+                                                                            6                       0
+                                                                            4                       1
+                                                                            6                       3
+                                                                            2                       0
+                                                                            8                       1
+                                                                            5                       0
+
+
+
+
+11-Field_R-4368-Ch-11.indd 469                                                                                  28/02/2012 3:36:53 PM
+

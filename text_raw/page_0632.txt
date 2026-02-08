@@ -1,0 +1,91 @@
+                  CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                                                                                 597
+
+
+                  positive and neutral combined). This contrast is non-significant. This result tells us that the
+                  decreased liking found when negative imagery is used (compared to other forms) is the same
+                  for both alcoholic drinks and water. The top left panel of Figure 13.10 shows the means
+                  being compared. The gap between the lines, which represents the effect of negative imagery
+                  compared to other forms, is roughly the same for alcoholic drinks and water. This finding
+                  indicates that the effect of negative imagery (compared to other forms) in lowering attitudes
+                  is comparable in alcoholic and non-alcoholic drinks, b = 0.19, t(114) = 0.69, p = .492.
+
+
+                  13.7.5.2. Beer vs. wine, negative vs. other imagery 2
+                  The second interaction term looks at whether the effect of negative imagery compared
+                  to other types of imagery (i.e., positive and neutral combined) is comparable in beer and
+                  wine. This contrast is significant. This result tells us that the decreased liking found when
+                  negative imagery is used (compared to other forms) is different in beer and wine. The top
+                  right panel of Figure 13.10 shows the means being compared. The gap between the lines,
+                  which represents the effect of negative imagery compared to other forms, is much bigger
+                  for wine than it is for beer. This finding suggests that the effect of negative imagery (com-
+                  pared to other forms) in lowering attitudes to beer was significantly smaller than for wine,
+                  b = 3.24, t(114) = 6.77, p < .001.
+
+
+
+                                                                     Contrast 1                                                                      Contrast 2
+                                                                                                                                                                                         FIGURE 13.10
+                                                                                                                                                                                         Graphs to show
+                                                     40                                                                                 40                                               the four contrasts
+                                                                                                                                                                                         in the drink
+                                                     30                                                                                 30
+                                                                                                                                                                                         × imagery
+
+
+
+
+                       Mean Attitude towards Drink                                                        Mean Attitude towards Drink
+                                                                                                                                                                                         interaction
+                                                     20                                                                                 20
+
+                                                                                            Imagery                                                                        Imagery
+                                                     10                                                                                 10
+                                                                                               Control                                                                        Control
+                                                                                               Negative                                                                       Negative
+                                                      0                                                                                 0
+
+
+                                              −10                                                                                −10
+
+
+                                              −20                                                                                −20
+
+
+                                                          Alcohol                   Water                                                    Beer                   Wine
+                                                                    Type of Drink                                                                   Type of Drink
+                                                                     Contrast 3                                                                      Contrast 4
+
+                                                     40
+                                                                                                                                        40
+
+                                                     30
+                                                                                                                                        30
+
+
+
+
+                Mean Attitude towards Drink                                                               Mean Attitude towards Drink
+                                                     20                                                                                 20
+
+                                                                                            Imagery                                                                        Imagery
+                                                     10                                                                                 10
+                                                                                               Positive                                                                       Positive
+                                                                                               Neutral                                                                        Neutral
+
+                                                      0                                                                                 0
+
+
+                                                                                                                                 −10
+                                              −10
+
+                                                                                                                                 −20
+                                              −20
+
+                                                          Alcohol                   Water                                                    Beer                   Wine
+                                                                    Type of Drink                                                                   Type of Drink
+
+
+
+
+13-Field_R-4368-Ch-13.indd 597                                                                                                                                                                   29/02/2012 5:51:12 PM
+

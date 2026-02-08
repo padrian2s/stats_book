@@ -1,0 +1,56 @@
+       52                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 2.9
+        Sir Ronald A.
+        Fisher, probably
+        the cleverest
+        person ever
+        (p < .0001)
+
+
+
+
+                                                                                   (Fisher, 1925)10 Fisher produced tables of these critical
+                                                                                   values, but to save space produced tables for particular
+                                                                                   probability values (.05, .02 and .01). The impact of this
+                                                                                   book should not be underestimated (to get some idea of
+                                                                                   its influence 25 years after publication see Mather, 1951;
+                                                                                   Yates, 1951) and these tables were very frequently used
+                                                                                   – even Neyman and Pearson admitted the influence that
+                                                                                   these tables had on them (Lehmann, 1993). This disas-
+                       JANE SUPERBRAIN 2.5
+                                                                                   trous combination of researchers confused about the
+                           Why do we use .05? 1                                    Fisher and Neyman–Pearson approaches and the avail-
+                                                                                   ability of critical values for only certain levels of probability
+        This criterion of 95% confidence, or a .05 probability, forms              led to a trend to report test statistics as being significant
+        the basis of modern statistics, and yet there is very little               at the now infamous p < .05 and p < .01 (because critical
+        justification for it. How it arose is a complicated mystery to             values were readily available at these probabilities).
+        unravel. The significance testing that we use today is a blend                 However, Fisher acknowledged that the dogmatic
+        of Fisher’s idea of using the probability value p as an index of           use of a fixed level of significance was silly: ‘no scientific
+        the weight of evidence against a null hypothesis, and Jerzy                worker has a fixed level of significance at which from year
+        Neyman and Egron Pearson’s idea of testing a null hypoth-                  to year, and in all circumstances, he rejects hypotheses;
+        esis against an alternative hypothesis. Fisher objected to                 he rather gives his mind to each particular case in the
+        Neyman’s use of an alternative hypothesis (among other                     light of his evidence and his ideas’(Fisher, 1956).
+        things), and Neyman objected to Fisher’s exact probability                     The use of effect sizes (section 2.6.4) strikes a balance
+        approach (Berger, 2003; Lehmann, 1993). The confusion                      between using arbitrary cut-off points such as p < .05
+        arising from both parties’ hostility to each other’s ideas led             and assessing whether an effect is meaningful within the
+        scientists to create a sort of bastard child of both approaches.           research context. The fact that we still worship at the shrine
+            This doesn’t answer the question of why we use .05.                    of p < .05 and that research papers are more likely to be
+        Well, it probably comes down to the fact that back in the                  published if they contain significant results does make
+        days before computers, scientists had to compare their                     me wonder about a parallel universe where Fisher had
+        test statistics against published tables of ‘critical values’              woken up in a p < .10 kind of mood. My filing cabinet full
+        (they did not have R to calculate exact probabilities for                  of research with p just bigger than .05 gets published and I
+        them). These critical values had to be calculated by excep-                am Vice-Chancellor of my university (although, if this were
+        tionally clever people like Fisher. In his incredibly influen-             true, the parallel universe version of my university would
+        tial textbook Statistical Methods for Research Workers                     be in utter chaos, but it would have a campus full of cats).
+
+
+                                10
+                                     You can read this online at http://psychclassics.yorku.ca/Fisher/Methods/
+
+
+
+
+02-Field_R-4368-Ch-02.indd 52                                                                                                                             29/02/2012 3:36:28 PM
+

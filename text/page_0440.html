@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Logica F-ratio si extensia la patru grupuri</h2>
+  <p>Pagina prezinta output-ul complet al regresiei (R^2, F-statistic), extensia codarii dummy la 4 grupuri si incepe explicarea logicii F-ratio.</p>
+
+  <div class="highlight-box">
+    <strong>Output complet</strong>: R^2 = 0.4604, R^2 ajustat = 0.3704. F(2, 12) = 5.119, p = 0.02469. Eroarea standard reziduala = 1.402 pe 12 grade de libertate.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Extensia la 4 grupuri (Tabelul 10.3)</strong>: Cu 4 grupuri, avem nevoie de 3 variabile dummy. Grupul 4 (baza) este codat (0,0,0). Fiecare alt grup are un 1 pe variabila dummy corespunzatoare si 0 pe celelalte.
+  </div>
+
+  <div class="definition-box">
+    <strong>Logica F-ratio</strong>: F compara cat de bine se potriveste modelul (mediile grupurilor) la date comparativ cu eroarea ramasa. Este raportul dintre varianta explicata (imbunatatirea adusa de model) si varianta neexplicata (eroarea). Cu cat F este mai mare, cu atat modelul este mai bun.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R^2 de 0.46 inseamna ca apartenenta la grup explica 46% din varianta libidoului - un efect considerabil. F-ratio = 5.119 cu p = .025 confirma ca modelul este semnificativ mai bun decat media mare. Schema de codare dummy se extinde natural la orice numar de grupuri: intotdeauna k-1 variabile dummy.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>F-ratio este analogul din ANOVA al testului F din regresie (sectiunea 7.2.3). Masoara cat de mult se imbunatateste predictia cand trecem de la modelul de baza (media mare) la modelul cu grupuri (mediile grupurilor). Daca grupurile nu ar diferi, F ar fi aproape de 1. Daca b-urile sunt zero, grupurile au aceeasi medie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica, R gestioneaza automat codarea dummy, indiferent de numarul de grupuri. Cu cat aveti mai multe grupuri, cu atat aveti nevoie de mai multe variabile dummy si mai multi participanti pentru putere statistica adecvata.</p>
+    </div>
+  </div>
+</div>

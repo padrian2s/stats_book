@@ -1,0 +1,56 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                            71
+
+
+
+                Table 3.3       Overview of the menus in R for MacOS
+
+                  Menu
+                  File: This menu allows you to do general things such as saving scripts or graphs. Likewise, you
+                  can open previously saved files and print graphs, data or output. In essence, it contains all of the
+                  options that are customarily found in File menus.
+                  Edit: This menu contains edit functions such as cut and paste. From here you can also clear the
+                  console (i.e., remove all of the text from it), execute commands, find a particular bit of text and so
+                  on.
+                  Format: This menu lets you change the text styles used (colour, font, etc.).
+                  Workspace: This menu enables you to save the workspace (i.e., analysis output – see section
+                  3.4), load an old workspace or browse your recent workspace files.
+                  Packages & Data: This menu is very important because it is where you load, install and update
+                  packages.
+                  Misc: This menu enables you to set or change the working directory. The working directory is the
+                  default location where R will search for and save files (see section 3.4.4).
+                  Window: If you have multiple windows, this menu allows you to change how the windows in R
+                  are arranged.
+                  Help: This is an invaluable menu because it offers you a searchable repository of help and
+                  frequently asked questions.
+
+
+
+
+                3.4. Using R 1
+                  3.4.1.   Commands, objects and functions 1
+                I have already said that R uses ‘commands’ that are typed into the console window. As
+                such, unlike other data analysis packages with which you might be familiar (e.g., SPSS,
+                SAS), there are no friendly dialog boxes that you can activate to run analyses. Instead,
+                everything you want to do has to be typed into the console (or executed from a script file).
+                This might sound like about as much fun as having one of the living dead slowly chewing
+                on your brain, but there are advantages to working in this way: although there is a steep
+                initial learning curve, after time it becomes very quick to run analyses.
+                   Commands in R are generally made up of two parts: objects and functions. These are
+                separated by ‘<-’, which you can think of as meaning ‘is created from’. As such, the general
+                form of a command is:
+                Object<-function
+
+                Which means ‘object is created from function’. An object is anything created in R. It could
+                be a variable, a collection of variables, a statistical model, etc. Objects can be single values
+                (such as the mean of a set of scores) or collections of information; for example, when you
+                run an analysis, you create an object that contains the output of that analysis, which means
+                that this object contains many different values and variables. Functions are the things that
+                you do in R to create your objects. In the console, to execute a command you simply type
+                it into the console and press the return key. (You can put more than one command on a
+                single line if you prefer – see R’s Souls’ Tip 3.2)
+
+
+
+
+03-Field_R-4368-Ch-03.indd 71                                                                                              28/02/2012 3:24:30 PM
+

@@ -1,0 +1,59 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                 747
+
+
+
+
+                    Key terms that I’ve discovered
+                      Box’s test                                              Multivariate analysis of variance (MANOVA)
+                      Discriminant function analysis (DFA)                    Multivariate normality
+                      Discriminant function variates                          Pillai–Bartlett trace (V)
+                      Discriminant scores                                     Random sampling
+                      Error SSCP (E)                                          Roy’s largest root
+                      HE−1                                                    Square matrix
+                      Homogeneity of covariance matrices                      Sum of squares and cross-products
+                      Hotelling–Lawley trace (T2)                             matrix (SSCP)
+                      Hypothesis SSCP (H)                                     Total SSCP (T)
+                      Identity matrix                                         Univariate
+                      Independence                                            Variance–covariance matrix
+                      Multivariate                                            Wilks’s lambda (Λ)
+
+
+
+
+                Smart Alex’s tasks
+                    MM   Task 1: A clinical psychologist noticed that several of his manic psychotic patients
+                         did chicken impersonations in public. He wondered whether this behaviour could
+                         be used to diagnose this disorder and so compared 10 of his patients against 10 of
+                         the most normal people he could find: naturally he chose to observe lecturers at the
+                         University of Sussex. He measured how many chicken impersonations they did over
+                         the course of a day, and how good their impersonations were (as scored out of 10
+                         by an independent farmyard noise expert). The data are in the file chicken.dat. Use
+                         MANOVA and DFA to find out whether these variables could be used to distinguish
+                         manic psychotic patients from those without the disorder. 3
+                    MM   Task 2: I was intrigued by a news story claiming that children who lie would become
+                         successful citizens (http://bit.ly/ammQNT). I was particularly intrigued because
+                         although the article cited a lot of well-conducted work by Dr Khang Lee that shows
+                         that children lie, I couldn’t find anything at all in that well-conducted work that
+                         supported the journalist’s claim that children who lie become successful citizens.
+                         However, let’s imagine a Huxleyesque parallel universe in which the government is
+                         stupid enough to believe the contents of this newspaper story and decides to imple-
+                         ment a systematic programme of infant conditioning. Some infants were trained not
+                         to lie, others were bought up as normal, and a final group was trained in the art of
+                         lying. Thirty years later, they collected data on how successful these children were as
+                         adults. They measured their salary, and two indices of how successful they were in
+                         their family and work life, on a 0–10 scale (10 = as successful as could possibly be,
+                         0 = better luck in your next life). The data are in lying.dat. Use MANOVA and DFA
+                         to find out whether, in this completely fabricated parallel universe, lying really does
+                         make you a better citizen. 3
+                    MM   Task 3: I was interested in whether students’ knowledge of different aspects of psy-
+                         chology improved throughout their degree. I took a sample of first years, second
+                         years and third years and gave them five tests (scored out of 15) representing dif-
+                         ferent aspects of psychology: exper (experimental psychology, such as cognitive and
+                         neuropsychology); stats (statistics); social (social psychology); develop (developmen-
+                         tal psychology); person (personality). Your task is to: (1) carry out an appropriate
+
+
+
+
+16-Field_R-4368-Ch-16.indd 747                                                                                             29/02/2012 6:33:52 PM
+

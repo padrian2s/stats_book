@@ -1,0 +1,60 @@
+     466                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    This problem can be avoided by randomizing participants to experimental groups, or by
+                                 matching experimental groups on the covariate (in our anxiety example, you could try to
+                                 find participants for the low anxious group who score high on depression). We can check
+                                 whether this problem is likely to be an issue by checking whether experimental groups dif-
+                                 fer on the covariate before we run the ANCOVA. To use our anxiety example again, we
+                                 could test whether our high and low anxious groups differ on levels of depression (with a
+                                 t-test or ANOVA). If the groups do not significantly differ then we can use depression as
+                                 a covariate.
+
+
+
+
+                                  11.3.2.   Homogeneity of regression slopes 3
+                                 When an ANCOVA is conducted we look at the overall relationship between the outcome
+                                 (dependent variable) and the covariate: we fit a regression line to the entire data set, ignor-
+                                 ing to which group a person belongs. In fitting this overall model we, therefore, assume
+                                 that this overall relationship is true for all groups of participants. For example, if there’s a
+                                 positive relationship between the covariate and the outcome in one group, we assume that
+                                 there is a positive relationship in all of the other groups too. If, however, the relationship
+                                 between the outcome (dependent variable) and covariate differs across the groups then
+                                 the overall regression model is inaccurate (it does not represent all of the groups). This
+                                 assumption is very important and is called the assumption of homogeneity of regression
+                                 slopes. The best way to think of this assumption is to imagine plotting a scatterplot for each
+                                 experimental condition with the covariate on one axis and the outcome on the other. If
+                                 you then calculated, and drew, the regression line for each of these scatterplots you should
+                                 find that the regression lines look more or less the same (i.e., the values of b in each group
+                                 should be equal).
+                                    Let’s try to make this concept a bit more concrete. The main example in this chapter
+                                 leads on from the example in the previous chapter in which we explored whether different
+                                 doses of Viagra affect libido. Imagine that we repeated this experiment, but measured part-
+                                 ner’s libido as well and wanted to include this variable as a covariate. The homogeneity of
+                                 regression slopes assumption means that we assume that the relationship between the out-
+                                 come (dependent variable) and the covariate is the same in each of our treatment groups.
+                                 Figure 11.3 shows a scatterplot that displays this relationship (i.e., the relationship between
+                                 partner’s libido, the covariate, and participant’s libido, the outcome) for each of the three
+                                 experimental conditions. Each symbol represents the data from a particular participant,
+                                 and the type of symbol tells us the group (circles = placebo, triangles = low dose, squares =
+                                 high dose). The lines are the regression slopes for the particular group; they summarize the
+                                 relationship between libido and partner’s libido shown by the dots (black = placebo group,
+                                 light blue = low-dose group, dark blue = high-dose group).
+                                    It should be clear that there is a positive relationship (the regression line slopes upwards
+                                 from left to right) between partner’s libido and participant’s libido in both the placebo
+                                 and low-dose conditions. In fact, the slopes of the lines for these two groups (black and
+                                 light blue) are very similar, showing that the relationship between libido and partner’s
+                                 libido is very similar in these two groups. This situation is an example of homogeneity
+                                 of regression slopes (the regression slopes in the two groups are similar). However, in
+                                 the high-dose condition there appears to be no relationship at all between participant’s
+                                 libido and that of their partner (the squares are fairly randomly scattered and the regres-
+                                 sion line is very flat and shows a slightly negative relationship). The slope of this line is
+                                 very different from the other two, and this difference gives us cause to doubt whether
+                                 there is homogeneity of regression slopes (because the relationship between participant’s
+
+
+
+
+11-Field_R-4368-Ch-11.indd 466                                                                                                               28/02/2012 3:36:53 PM
+

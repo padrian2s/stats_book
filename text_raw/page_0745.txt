@@ -1,0 +1,64 @@
+     710                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+                                                                             Column 1 Actions         Column 2 Thoughts
+                                                    Row 1 Actions            SSM(Actions)              CPM
+
+                                                    Row 2 Thoughts           CPM                       SSM(Thoughts)
+
+
+                                 We calculated these values in the previous sections and so we can simply place the appro-
+                                 priate values in the appropriate cell of the matrix:
+
+                                         10.47 −7.53
+                                      H=
+                                         −7.53 19.47
+
+                                   From the values in the matrix (and what they represent) it should be clear that the model
+                                 SSCP represents both the systematic variation that exists for each dependent variable and
+                                 the co-dependence between the dependent variables that is due to the model (i.e., is due
+                                 to the experimental manipulation). As before, the off-diagonal elements are the same (they
+                                 are both the model cross-product).
+                                   Matrices are additive, which means that you can add (or subtract) two matrices together
+                                 by adding (or subtracting) corresponding elements. Now, when we calculated univariate
+                                 ANOVA we saw that the total sum of squares was the sum of the model sum of squares and
+                                 the residual sum of squares (i.e., SST = SSM + SSR). The same is true in MANOVA except
+                                 that we are adding matrices rather than single values:
+
+                                      T = H+E
+                                         10.47 −7.53  51 13
+                                      T=              +
+                                         −7.53 19.47  13 122
+                                         10.47 + 51 −7.53 + 13
+                                       =
+                                         −7.53 + 13 19.47 + 122
+                                         61.47  5.47
+                                       =
+                                         5.47 141.47
+
+
+                                 The demonstration that these matrices add up should (hopefully) help you to understand
+                                 that the MANOVA calculations are conceptually the same as for univariate ANOVA – the
+                                 difference is that matrices are used rather than single values.
+
+
+
+                                     16.4.4. Principle of the MANOVA test statistic 4
+                                 In univariate ANOVA we calculate the ratio of the systematic variance to the unsystematic
+                                 variance (i.e., we divide SSM by SSR).3 The conceptual equivalent would therefore be to
+                                 divide the matrix H by the matrix E. There is, however, a problem in that matrices are not
+                                 divisible by other matrices. However, there is a matrix equivalent to division, which is to
+                                 multiply by what’s known as the inverse of a matrix. So, if we want to divide H by E we
+                                 have to multiply H by the inverse of E (denoted as E−1). So, therefore, the test statistic is
+                                 based upon the matrix that results from multiplying the model SSCP with the inverse of the
+                                 residual SSCP. This matrix is called HE−1.
+                                 3
+                                   In reality we use the mean squares, but these values are merely the sums of squares corrected for the degrees of
+                                 freedom.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 710                                                                                                                           29/02/2012 6:33:30 PM
+

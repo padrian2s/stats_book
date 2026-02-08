@@ -1,0 +1,61 @@
+     520                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 attr(,"contrasts")
+                                        [,1]
+                                 Female   -1
+                                 Male      1
+                                 Levels: Female Male
+
+                                   Remembering that positive numbers are compared with negative and a zero means that
+                                 the group is not involved at all, we can see that for alcohol we have set the first contrast
+                                 to compare ‘none’ with the 2- and 4-pints groups (combined) and a second contrast that
+                                 ignores the no-alcohol group and compares only the 2-pints against the 4-pints group.
+
+
+
+                                  12.5.7.   Fitting a factorial ANOVA model 2
+                                 To create a factorial ANOVA model we can use the aov() function that we have used in
+                                 the previous two chapters (see section 10.6.6.1). Remember that the aov() function is just
+                                 the lm() function in disguise, so we can use what we learnt in Chapter 7 to add new vari-
+                                 ables into our ANOVA model. Remember, that to add a predictor, we simply write ‘+ vari-
+                                 ableName’ into the model. In the current model we wish to predict attractiveness scores
+                                 from both gender and alcohol so our model is simply ‘attractiveness ~ gender + alcohol’,
+                                 isn’t it? Actually, it’s not, because we also need to include the interaction term. To specify an
+                                 interaction term we link variable names with a colon. For example, the interaction of gender
+                                 and alcohol would be written in R as gender:alcohol (or indeed alcohol:gender, it doesn’t
+                                 matter). Therefore, to specify the model including the interaction term, we could execute:
+                                 gogglesModel<-aov(attractiveness ~ gender + alcohol + gender:alcohol, data
+                                 = gogglesData)
+
+                                 This command creates a model called gogglesModel, which includes the two independent
+                                 variables and their interaction.
+                                    The above method is good because it makes very explicit the predictors in the model
+                                 (and is a useful reminder that we’re simply using a linear model, as we have throughout the
+                                 book so far). However, there is a quicker method. You can include two variables and their
+                                 interactions in a model by specifying variable1*variable2 as the predictor. Doing so will
+                                 enter not just the interaction but also the effects of the individual variables as well. So, for
+                                 example, this command:
+                                 gogglesModel<-aov(attractiveness ~ alcohol*gender, data = gogglesData)
+
+                                 does exactly the same thing as the previous command (see R’s Souls’ Tip 12.1).
+                                   We had a fairly lengthy discussion about sums of squares in the previous chapter (see
+                                 Jane Superbrain Box 11.1) and I refer you back there if what I’m about to say doesn’t make
+                                 any sense. If we want to look at the Type III sums of squares for the model, we need to also
+                                 execute this command after we have created the model:
+                                 Anova(gogglesModel, type="III")
+
+                                 This takes the model that we have just created (gogglesModel) but, rather than displaying
+                                 the Type I sums of squares (the default), it will show us the Type III sums of squares.
+
+
+
+                                  12.5.8.   Interpreting factorial ANOVA 2
+                                 Output 12.4 tells us whether any of the independent variables have had an effect on the
+                                 dependent variable. The important things to look at in the table are the significance values
+
+
+
+
+12-Field_R-4368-Ch-12.indd 520                                                                                                                29/02/2012 6:31:33 PM
+

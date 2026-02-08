@@ -1,0 +1,65 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                               857
+
+
+                                                                                                                      FIGURE 19.2
+                   Level                                                                                              An example
+                                                                                                                      of a two-level
+                            Class 1      Class 2       Class 3       Class 4    Class 5    Class 6          Class n
+                   2                                                                                  ...             hierarchical data
+                                                                                                                      structure: children
+                                                                                                                      (level 1) are
+                            Child 1      Child 9       Child 13      Child 20   Child 28   Child 33         Child a
+                                                                                                                      organized within
+                            Child 2      Child 10      Child 14      Child 21   Child 29   Child 34         Child b
+                            Child 3      Child 11      Child 15      Child 22   Child 30   Child 35         Child c
+                                                                                                                      classrooms
+                            Child 4      Child 12      Child 16      Child 23   Child 31   Child 36         Child d   (level 2)
+                            Child 5                    Child 17      Child 24   Child 32   Child 37         Child e
+                   1
+                            Child 6                    Child 18      Child 25              Child 38
+                            Child 7                    Child 19      Child 26
+                            Child 8                                  Child 27
+
+
+
+
+                friendly. Now obviously I’m expecting the information I give the children to affect their
+                enthusiasm for stroking the animal. However, it’s also possible that their classroom has
+                an effect. Therefore, my manipulation of the information that I give the children also has
+                to be placed within the context of the classroom to which the child belongs. My threat
+                information is likely to have more impact on Mr. Nervous’s children than it will on Miss
+                Daredevil’s children. One consequence of this is that children within Mr. Nervous’s class
+                will be more similar to each other than they are to children in Miss Daredevil’s class and
+                vice versa.
+                   Figure 19.2 illustrates this scenario more generally. In a big data set, we might have col-
+                lected data from lots of children. This is the bottom of the hierarchy and is known as a
+                level 1 variable. So, children (or cases) are our level 1 variable. However, these children are
+                organized by classroom (children are said to be nested within classes). The class to which
+                a child belongs is a level up from the participant in the hierarchy and is said to be a level
+                2 variable.
+                   The situation that I have just described is the simplest hierarchy that you can have
+                because there are just two levels. However, you can have other layers to your hierarchy.
+                The easiest way to explain this is to stick with our example of my testing children in dif-
+                ferent classes and then to point out the obvious fact that classrooms are themselves nested
+                within schools. Therefore, if I ran a study incorporating lots of different schools, as well
+                as different classrooms within those schools, then I would have to add another level to the
+                hierarchy. We can apply the same logic as before, in that children in particular schools will
+                be more similar to each other than to children in different schools. This is because schools
+                tend to reflect their social demographic (which can differ from school to school) and they
+                may differ in their policies also. Figure 19.3 shows this scenario. There are now three lev-
+                els in the hierarchy: the child (level 1), the class to which the child belongs (level 2) and
+                the school within which that class exists (level 3). In this situation we have two contextual
+                variables: school and classroom.
+                   Hierarchical data structures need not apply only to between-participant situations. We
+                can also think of data as being nested within people. In this situation the case, or person, is
+                not at the bottom of the hierarchy (level 1), but is further up. A good example is memory.
+                Imagine that after giving children threat information about my caged animal I asked them a
+                week later to recall everything they could about the animal. For each child there are many
+                facts that they could recall. Let’s say that I originally gave them 15 pieces of information;
+                some children might recall all 15 pieces of information, but others might remember only
+
+
+
+
+19-Field_R-4368-Ch-19.indd 857                                                                                                29/02/2012 6:00:23 PM
+

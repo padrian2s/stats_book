@@ -1,0 +1,64 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                      565
+
+
+                   Notice that each participant (identified by the Participant variable) has four scores (dis-
+                tinguished by the variable Animal). These four scores are now represented by four different
+                rows rather than four columns as they were before.
+                   If we wanted to enter the data directly into R, we would first need to create the variable
+                that identifies participants by using the gl() function (Chapter 3). Remember that this func-
+                tion takes the general form:
+                factor<-gl(number of levels, cases in each level, total cases, labels =
+                c("label1", "label2"…))
+
+                This function creates a factor variable called factor; you specify the number of levels or
+                groups of the factor, how many cases are in each level/group, optionally the total number
+                of cases (the default is to multiply the number of groups by the number of cases per group),
+                and you can also use the labels option to list names eight participants, so we can specify it as:
+                Participant<-gl(8, 4, labels = c("P1", "P2", "P3", "P4", "P5", "P6", "P7",
+                "P8" ))
+
+                The numbers in the function tell R that we had eight sets of four scores, and the labels
+                option then specifies the names to attach to these eight sets, which correspond to their par-
+                ticipant number. To create the Animal variable we want four groups, each containing one
+                score. This will create four cases (4 × 1 = 4), or, put another way, it will create the codes
+                for the first participant. However, we want this pattern to be repeated for the remaining
+                participants; we can do this by adding a third value to the function that is the total number
+                of cases (i.e., 32). By specifying the total number of cases the gl() function will repeat the
+                pattern of four codes until it reaches this total number of cases:
+                Animal<-gl(4, 1, 32, labels = c("Stick Insect", "Kangaroo Testicle", "Fish
+                Eye", "Witchetty Grub"))
+
+                   We can add the times to retch by creating a numeric variable in the usual way:
+                Retch<-c(8, 7, 1, 6, 9, 5, 2, 5, 6, 2, 3, 8, 5, 3, 1, 9, 8, 4, 5, 8, 7, 5,
+                6, 7, 10, 2, 7, 2, 12, 6, 8, 1)
+
+                   Finally, we can merge these variables into a dataframe called longBush by executing:
+                longBush<-data.frame(Participant, Animal, Retch)
+
+
+
+
+                  13.4.5.   Exploring the data 2
+                As ever, we’ll look at some graphs first. Let’s start with the means across the different
+                conditions.
+
+
+
+                                                   SELF-TEST
+
+                                                   ü Use ggplot2 to plot a bar graph (with error bars) of
+                                                     the time to retch with the type of animal eaten on the
+                                                     x-axis.
+
+
+
+
+                   The resulting plot (Figure 13.4) shows that on average celebrities were quickest to retch
+                after eating a testicle or eyeball (the means are lowest). Comparatively speaking, the stick
+                insect was the most palatable because it took the longest time to induce retching.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 565                                                                                      29/02/2012 5:50:57 PM
+

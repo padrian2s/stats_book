@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="t-test">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testul t — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="t-test"] {
+      --sim-primary: #0d9488;
+      --sim-primary-light: #ccfbf1;
+      --sim-primary-dark: #0f766e;
+      --sim-gradient: linear-gradient(135deg, #134e4a, #0d9488);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: monospace; }
+    .tab-bar { display: flex; gap: 0; margin-bottom: 24px; }
+    .tab-btn { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      background: #f3f4f6; color: #6b7280; border: none; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .tab-btn.active { background: #fff; color: var(--sim-primary-dark); border-bottom-color: var(--sim-primary); }
+    .tab-btn:first-child { border-radius: 8px 0 0 0; }
+    .tab-btn:last-child { border-radius: 0 8px 0 0; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Testul t</h1>
+    <p class="sim-subtitle">Comparati medii folosind testul t independent sau pentru esantioane pereche</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Testul t compara mediile a doua grupuri (independent) sau masuratori inainte/dupa (pereche). Ajustati mediile, deviatiile standard si dimensiunea esantionului pentru a vedea cum se modifica statistica t, valoarea p si marimea efectului (Cohen's d).</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-indep">Testul t Independent</button>
+      <button class="tab-btn" id="tab-paired">Testul t Pereche</button>
+    </div>
+
+    <!-- INDEPENDENT T-TEST -->
+    <div class="tab-content active" id="content-indep">
+      <div class="controls-panel" style="margin-bottom: 24px;">
+        <div class="slider-group">
+          <label class="control-label">Media Grup 1 (&mu;&#8321;): <span class="slider-val" id="m1-val">50.0</span></label>
+          <input type="range" id="m1-slider" min="30" max="70" step="0.5" value="50">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Media Grup 2 (&mu;&#8322;): <span class="slider-val" id="m2-val">55.0</span></label>
+          <input type="range" id="m2-slider" min="30" max="70" step="0.5" value="55">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Deviatie standard Grup 1 (&sigma;&#8321;): <span class="slider-val" id="sd1-val">10.0</span></label>
+          <input type="range" id="sd1-slider" min="1" max="25" step="0.5" value="10">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Deviatie standard Grup 2 (&sigma;&#8322;): <span class="slider-val" id="sd2-val">10.0</span></label>
+          <input type="range" id="sd2-slider" min="1" max="25" step="0.5" value="10">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Dimensiune esantion (n per grup): <span class="slider-val" id="ni-val">30</span></label>
+          <input type="range" id="ni-slider" min="5" max="100" step="1" value="30">
+        </div>
+        <div class="sim-btn-group" style="margin-top: 12px;">
+          <button class="sim-btn sim-btn-primary" id="btn-gen-indep">Genereaza date</button>
+          <button class="sim-btn sim-btn-secondary" id="btn-reset-indep">Reseteza</button>
+        </div>
+      </div>
+
+      <div class="stats-bar" id="stats-indep">
+        <div class="stat-item"><div class="stat-value" id="si-t">-</div><div class="stat-label">t</div></div>
+        <div class="stat-item"><div class="stat-value" id="si-df">-</div><div class="stat-label">df</div></div>
+        <div class="stat-item"><div class="stat-value" id="si-p">-</div><div class="stat-label">p</div></div>
+        <div class="stat-item"><div class="stat-value" id="si-d">-</div><div class="stat-label">Cohen's d</div></div>
+        <div class="stat-item"><div class="stat-value" id="si-ci">-</div><div class="stat-label">IC 95%</div></div>
+      </div>
+
+      <div class="viz-panel" style="margin-bottom: 24px;">
+        <canvas id="canvas-indep" class="viz-canvas" width="960" height="450"></canvas>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-color" style="background: rgba(37,99,235,0.5);"></div> Grup 1</div>
+          <div class="legend-item"><div class="legend-color" style="background: rgba(239,68,68,0.5);"></div> Grup 2</div>
+          <div class="legend-item"><div class="legend-color" style="background: rgba(245,158,11,0.3);"></div> Regiune critica</div>
+        </div>
+      </div>
+
+      <div class="viz-panel" style="margin-bottom: 24px;">
+        <div style="text-align: center; font-weight: 600; margin-bottom: 8px; color: #374151;">Distributia t cu regiuni critice</div>
+        <canvas id="canvas-tdist" class="viz-canvas" width="960" height="300"></canvas>
+      </div>
+    </div>
+
+    <!-- PAIRED T-TEST -->
+    <div class="tab-content" id="content-paired">
+      <div class="controls-panel" style="margin-bottom: 24px;">
+        <div class="slider-group">
+          <label class="control-label">Media Inainte: <span class="slider-val" id="mb-val">50.0</span></label>
+          <input type="range" id="mb-slider" min="30" max="70" step="0.5" value="50">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Media Dupa: <span class="slider-val" id="ma-val">55.0</span></label>
+          <input type="range" id="ma-slider" min="30" max="70" step="0.5" value="55">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Deviatie standard: <span class="slider-val" id="sdp-val">8.0</span></label>
+          <input type="range" id="sdp-slider" min="1" max="25" step="0.5" value="8">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Corelatie inainte-dupa: <span class="slider-val" id="corr-val">0.50</span></label>
+          <input type="range" id="corr-slider" min="0" max="0.95" step="0.05" value="0.50">
+        </div>
+        <div class="slider-group">
+          <label class="control-label">Dimensiune esantion (n): <span class="slider-val" id="np-val">20</span></label>
+          <input type="range" id="np-slider" min="5" max="100" step="1" value="20">
+        </div>
+        <div class="sim-btn-group" style="margin-top: 12px;">
+          <button class="sim-btn sim-btn-primary" id="btn-gen-paired">Genereaza date</button>
+          <button class="sim-btn sim-btn-secondary" id="btn-reset-paired">Reseteza</button>
+        </div>
+      </div>
+
+      <div class="stats-bar" id="stats-paired">
+        <div class="stat-item"><div class="stat-value" id="sp-t">-</div><div class="stat-label">t</div></div>
+        <div class="stat-item"><div class="stat-value" id="sp-df">-</div><div class="stat-label">df</div></div>
+        <div class="stat-item"><div class="stat-value" id="sp-p">-</div><div class="stat-label">p</div></div>
+        <div class="stat-item"><div class="stat-value" id="sp-d">-</div><div class="stat-label">Cohen's d</div></div>
+        <div class="stat-item"><div class="stat-value" id="sp-ci">-</div><div class="stat-label">IC 95%</div></div>
+      </div>
+
+      <div class="viz-panel" style="margin-bottom: 24px;">
+        <div style="text-align: center; font-weight: 600; margin-bottom: 8px; color: #374151;">Inainte vs Dupa (linii conecteaza perechile)</div>
+        <canvas id="canvas-paired" class="viz-canvas" width="960" height="400"></canvas>
+      </div>
+
+      <div class="viz-panel" style="margin-bottom: 24px;">
+        <div style="text-align: center; font-weight: 600; margin-bottom: 8px; color: #374151;">Distributia diferentelor</div>
+        <canvas id="canvas-diff" class="viz-canvas" width="960" height="300"></canvas>
+      </div>
+    </div>
+
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati un mod si generati date.</div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const logPanel = document.getElementById('log-panel');
+    const pad = { top: 30, right: 30, bottom: 50, left: 60 };
+
+    let indepData = { g1: [], g2: [] };
+    let pairedData = { before: [], after: [] };
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const e = document.createElement('div');
+      e.className = 'log-entry';
+      e.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(e);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randNorm() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function normalPDF(x, mu, sigma) {
+      return Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function tPDF(t, df) {
+      const g1 = lnGamma((df + 1) / 2);
+      const g2 = lnGamma(df / 2);
+      return Math.exp(g1 - g2 - 0.5 * Math.log(df * Math.PI) - (df + 1) / 2 * Math.log(1 + t * t / df));
+    }
+
+    function lnGamma(z) {
+      const c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+        -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+      let x = z, y = z, tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      let ser = 1.000000000190015;
+      for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+
+    function tCDF(t, df) {
+      // Regularized incomplete beta approximation
+      const x = df / (df + t * t);
+      if (t < 0) return 0.5 * regBetaI(x, df / 2, 0.5);
+      return 1 - 0.5 * regBetaI(x, df / 2, 0.5);
+    }
+
+    function regBetaI(x, a, b) {
+      // Continued fraction approximation
+      if (x === 0 || x === 1) return x === 0 ? 0 : 1;
+      const lnBeta = lnGamma(a) + lnGamma(b) - lnGamma(a + b);
+      const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta);
+      if (x < (a + 1) / (a + b + 2)) return front * betaCF(x, a, b) / a;
+      return 1 - front * betaCF(1 - x, b, a) / b;
+    }
+
+    function betaCF(x, a, b) {
+      const maxIter = 200;
+      let qab = a + b, qap = a + 1, qam = a - 1;
+      let c = 1, d = 1 - qab * x / qap;
+      if (Math.abs(d) < 1e-30) d = 1e-30;
+      d = 1 / d;
+      let h = d;
+      for (let m = 1; m <= maxIter; m++) {
+        let m2 = 2 * m;
+        let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+        d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        h *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+        d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        let del = d * c;
+        h *= del;
+        if (Math.abs(del - 1) < 3e-7) break;
+      }
+      return h;
+    }
+
+    function tCritical(df, alpha) {
+      // Newton-Raphson
+      let t = 1.96;
+      for (let i = 0; i < 50; i++) {
+        const p = tCDF(t, df);
+        const target = 1 - alpha / 2;
+        const f = p - target;
+        const fp = tPDF(t, df);
+        if (Math.abs(fp) < 1e-15) break;
+        t -= f / fp;
+      }
+      return t;
+    }
+
+    // Tabs
+    document.getElementById('tab-indep').addEventListener('click', function() {
+      document.getElementById('tab-indep').classList.add('active');
+      document.getElementById('tab-paired').classList.remove('active');
+      document.getElementById('content-indep').classList.add('active');
+      document.getElementById('content-paired').classList.remove('active');
+    });
+    document.getElementById('tab-paired').addEventListener('click', function() {
+      document.getElementById('tab-paired').classList.add('active');
+      document.getElementById('tab-indep').classList.remove('active');
+      document.getElementById('content-paired').classList.add('active');
+      document.getElementById('content-indep').classList.remove('active');
+    });
+
+    // INDEPENDENT
+    function genIndep() {
+      const n = parseInt(document.getElementById('ni-slider').value);
+      const m1 = parseFloat(document.getElementById('m1-slider').value);
+      const m2 = parseFloat(document.getElementById('m2-slider').value);
+      const s1 = parseFloat(document.getElementById('sd1-slider').value);
+      const s2 = parseFloat(document.getElementById('sd2-slider').value);
+      indepData.g1 = []; indepData.g2 = [];
+      for (let i = 0; i < n; i++) { indepData.g1.push(m1 + randNorm() * s1); indepData.g2.push(m2 + randNorm() * s2); }
+      addLog('Test t independent: generate ' + n + ' observatii per grup (\u03BC\u2081=' + m1 + ', \u03BC\u2082=' + m2 + ')');
+      drawIndep();
+    }
+
+    function drawIndep() {
+      const m1v = document.getElementById('m1-slider'), m2v = document.getElementById('m2-slider');
+      const sd1v = document.getElementById('sd1-slider'), sd2v = document.getElementById('sd2-slider');
+      const nv = document.getElementById('ni-slider');
+      document.getElementById('m1-val').textContent = parseFloat(m1v.value).toFixed(1);
+      document.getElementById('m2-val').textContent = parseFloat(m2v.value).toFixed(1);
+      document.getElementById('sd1-val').textContent = parseFloat(sd1v.value).toFixed(1);
+      document.getElementById('sd2-val').textContent = parseFloat(sd2v.value).toFixed(1);
+      document.getElementById('ni-val').textContent = nv.value;
+
+      const canvas = document.getElementById('canvas-indep');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const m1 = parseFloat(m1v.value), m2 = parseFloat(m2v.value);
+      const s1 = parseFloat(sd1v.value), s2 = parseFloat(sd2v.value);
+      const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
+
+      const xMin = Math.min(m1 - 3.5 * s1, m2 - 3.5 * s2);
+      const xMax = Math.max(m1 + 3.5 * s1, m2 + 3.5 * s2);
+      const yMax = Math.max(normalPDF(m1, m1, s1), normalPDF(m2, m2, s2)) * 1.2;
+      const toX = v => pad.left + (v - xMin) / (xMax - xMin) * pw;
+      const toY = v => pad.top + ph - (v / yMax) * ph;
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, H - pad.bottom); ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom); ctx.stroke();
+
+      ctx.fillStyle = '#6b7280'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
+      for (let i = 0; i <= 5; i++) {
+        const v = xMin + (xMax - xMin) * i / 5;
+        ctx.fillText(v.toFixed(1), toX(v), H - pad.bottom + 18);
+      }
+
+      // Distribution 1
+      ctx.fillStyle = 'rgba(37,99,235,0.2)'; ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (let x = xMin; x <= xMax; x += (xMax - xMin) / 200) ctx.lineTo(toX(x), toY(normalPDF(x, m1, s1)));
+      ctx.lineTo(toX(xMax), toY(0)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = xMin; x <= xMax; x += (xMax - xMin) / 200) {
+        if (x === xMin) ctx.moveTo(toX(x), toY(normalPDF(x, m1, s1)));
+        else ctx.lineTo(toX(x), toY(normalPDF(x, m1, s1)));
+      }
+      ctx.stroke();
+
+      // Distribution 2
+      ctx.fillStyle = 'rgba(239,68,68,0.2)'; ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (let x = xMin; x <= xMax; x += (xMax - xMin) / 200) ctx.lineTo(toX(x), toY(normalPDF(x, m2, s2)));
+      ctx.lineTo(toX(xMax), toY(0)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = xMin; x <= xMax; x += (xMax - xMin) / 200) {
+        if (x === xMin) ctx.moveTo(toX(x), toY(normalPDF(x, m2, s2)));
+        else ctx.lineTo(toX(x), toY(normalPDF(x, m2, s2)));
+      }
+      ctx.stroke();
+
+      // Mean lines
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#2563eb'; ctx.beginPath(); ctx.moveTo(toX(m1), toY(0)); ctx.lineTo(toX(m1), toY(normalPDF(m1, m1, s1))); ctx.stroke();
+      ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(toX(m2), toY(0)); ctx.lineTo(toX(m2), toY(normalPDF(m2, m2, s2))); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = 'bold 12px system-ui';
+      ctx.fillStyle = '#2563eb'; ctx.fillText('\u03BC\u2081=' + m1.toFixed(1), toX(m1), toY(normalPDF(m1, m1, s1)) - 10);
+      ctx.fillStyle = '#ef4444'; ctx.fillText('\u03BC\u2082=' + m2.toFixed(1), toX(m2), toY(normalPDF(m2, m2, s2)) - 10);
+
+      // Compute stats from generated data
+      if (indepData.g1.length > 0) {
+        const g1 = indepData.g1, g2 = indepData.g2, n = g1.length;
+        const mean1 = g1.reduce((a, b) => a + b) / n;
+        const mean2 = g2.reduce((a, b) => a + b) / n;
+        const var1 = g1.reduce((s, v) => s + (v - mean1) ** 2, 0) / (n - 1);
+        const var2 = g2.reduce((s, v) => s + (v - mean2) ** 2, 0) / (n - 1);
+        const se = Math.sqrt(var1 / n + var2 / n);
+        const t = se > 0 ? (mean1 - mean2) / se : 0;
+        const df_num = (var1 / n + var2 / n) ** 2;
+        const df_den = (var1 / n) ** 2 / (n - 1) + (var2 / n) ** 2 / (n - 1);
+        const df = df_den > 0 ? df_num / df_den : 2 * n - 2;
+        const p = 2 * (1 - tCDF(Math.abs(t), df));
+        const pooledSD = Math.sqrt(((n - 1) * var1 + (n - 1) * var2) / (2 * n - 2));
+        const d = pooledSD > 0 ? (mean1 - mean2) / pooledSD : 0;
+        const tc = tCritical(df, 0.05);
+        const ciLo = (mean1 - mean2) - tc * se;
+        const ciHi = (mean1 - mean2) + tc * se;
+
+        document.getElementById('si-t').textContent = t.toFixed(3);
+        document.getElementById('si-df').textContent = df.toFixed(1);
+        document.getElementById('si-p').textContent = p < 0.001 ? '<0.001' : p.toFixed(4);
+        document.getElementById('si-d').textContent = d.toFixed(3);
+        document.getElementById('si-ci').textContent = '[' + ciLo.toFixed(2) + ', ' + ciHi.toFixed(2) + ']';
+        document.getElementById('si-p').style.color = p < 0.05 ? '#dc2626' : '';
+
+        drawTDist(t, df);
+      }
+    }
+
+    function drawTDist(tObs, df) {
+      const canvas = document.getElementById('canvas-tdist');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
+      const tc = tCritical(df, 0.05);
+      const xLim = Math.max(4, Math.abs(tObs) * 1.3, tc * 1.3);
+      const yMax = tPDF(0, df) * 1.2;
+      const toX = v => pad.left + (v + xLim) / (2 * xLim) * pw;
+      const toY = v => pad.top + ph - (v / yMax) * ph;
+
+      // Critical regions
+      ctx.fillStyle = 'rgba(245,158,11,0.3)';
+      // Left tail
+      ctx.beginPath(); ctx.moveTo(toX(-xLim), toY(0));
+      for (let x = -xLim; x <= -tc; x += 0.02) ctx.lineTo(toX(x), toY(tPDF(x, df)));
+      ctx.lineTo(toX(-tc), toY(0)); ctx.closePath(); ctx.fill();
+      // Right tail
+      ctx.beginPath(); ctx.moveTo(toX(tc), toY(0));
+      for (let x = tc; x <= xLim; x += 0.02) ctx.lineTo(toX(x), toY(tPDF(x, df)));
+      ctx.lineTo(toX(xLim), toY(0)); ctx.closePath(); ctx.fill();
+
+      // Curve
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = -xLim; x <= xLim; x += 0.02) {
+        if (x === -xLim) ctx.moveTo(toX(x), toY(tPDF(x, df)));
+        else ctx.lineTo(toX(x), toY(tPDF(x, df)));
+      }
+      ctx.stroke();
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, H - pad.bottom); ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+
+      // t observed line
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(toX(tObs), toY(0)); ctx.lineTo(toX(tObs), toY(tPDF(tObs, df))); ctx.stroke();
+      ctx.fillStyle = '#dc2626'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('t=' + tObs.toFixed(2), toX(tObs), toY(tPDF(tObs, df)) - 8);
+
+      // Critical values
+      ctx.fillStyle = '#d97706'; ctx.font = '10px system-ui';
+      ctx.fillText('-t\u2090=' + (-tc).toFixed(2), toX(-tc), H - pad.bottom + 15);
+      ctx.fillText('t\u2090=' + tc.toFixed(2), toX(tc), H - pad.bottom + 15);
+    }
+
+    ['m1-slider', 'm2-slider', 'sd1-slider', 'sd2-slider', 'ni-slider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawIndep);
+    });
+    document.getElementById('btn-gen-indep').addEventListener('click', genIndep);
+    document.getElementById('btn-reset-indep').addEventListener('click', function() {
+      document.getElementById('m1-slider').value = 50; document.getElementById('m2-slider').value = 55;
+      document.getElementById('sd1-slider').value = 10; document.getElementById('sd2-slider').value = 10;
+      document.getElementById('ni-slider').value = 30;
+      indepData = { g1: [], g2: [] };
+      addLog('Testul t independent resetat.');
+      drawIndep();
+    });
+
+    // PAIRED T-TEST
+    function genPaired() {
+      const n = parseInt(document.getElementById('np-slider').value);
+      const mb = parseFloat(document.getElementById('mb-slider').value);
+      const ma = parseFloat(document.getElementById('ma-slider').value);
+      const sd = parseFloat(document.getElementById('sdp-slider').value);
+      const r = parseFloat(document.getElementById('corr-slider').value);
+      pairedData.before = []; pairedData.after = [];
+      for (let i = 0; i < n; i++) {
+        const z1 = randNorm(), z2 = randNorm();
+        const b = mb + sd * z1;
+        const a = ma + sd * (r * z1 + Math.sqrt(1 - r * r) * z2);
+        pairedData.before.push(b);
+        pairedData.after.push(a);
+      }
+      addLog('Test t pereche: generate ' + n + ' perechi (Inainte: \u03BC=' + mb + ', Dupa: \u03BC=' + ma + ')');
+      drawPaired();
+    }
+
+    function drawPaired() {
+      ['mb', 'ma', 'sdp', 'corr', 'np'].forEach(id => {
+        const el = document.getElementById(id + '-slider');
+        const disp = document.getElementById(id + '-val');
+        disp.textContent = id === 'corr' ? parseFloat(el.value).toFixed(2) : parseFloat(el.value).toFixed(1);
+        if (id === 'np') disp.textContent = el.value;
+      });
+
+      const canvas = document.getElementById('canvas-paired');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (pairedData.before.length === 0) {
+        ctx.fillStyle = '#6b7280'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Apasati "Genereaza date" pentru a incepe', W / 2, H / 2);
+        return;
+      }
+
+      const n = pairedData.before.length;
+      const allVals = [...pairedData.before, ...pairedData.after];
+      const yMin = Math.min(...allVals) - 2, yMax = Math.max(...allVals) + 2;
+      const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
+      const toY = v => pad.top + ph - (v - yMin) / (yMax - yMin) * ph;
+      const x1 = pad.left + pw * 0.3, x2 = pad.left + pw * 0.7;
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, H - pad.bottom); ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom); ctx.stroke();
+
+      ctx.fillStyle = '#374151'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('Inainte', x1, H - pad.bottom + 25);
+      ctx.fillText('Dupa', x2, H - pad.bottom + 25);
+
+      ctx.textAlign = 'right'; ctx.font = '10px system-ui'; ctx.fillStyle = '#6b7280';
+      for (let i = 0; i <= 5; i++) {
+        const v = yMin + (yMax - yMin) * i / 5;
+        ctx.fillText(v.toFixed(1), pad.left - 6, toY(v) + 4);
+      }
+
+      // Connect lines
+      for (let i = 0; i < n; i++) {
+        const diff = pairedData.after[i] - pairedData.before[i];
+        ctx.strokeStyle = diff >= 0 ? 'rgba(16,185,129,0.4)' : 'rgba(239,68,68,0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x1, toY(pairedData.before[i])); ctx.lineTo(x2, toY(pairedData.after[i])); ctx.stroke();
+      }
+
+      // Points
+      for (let i = 0; i < n; i++) {
+        ctx.beginPath(); ctx.arc(x1, toY(pairedData.before[i]), 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#2563eb'; ctx.fill();
+        ctx.beginPath(); ctx.arc(x2, toY(pairedData.after[i]), 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444'; ctx.fill();
+      }
+
+      // Compute paired stats
+      const diffs = pairedData.before.map((b, i) => pairedData.after[i] - b);
+      const meanD = diffs.reduce((a, b) => a + b) / n;
+      const sdD = Math.sqrt(diffs.reduce((s, d) => s + (d - meanD) ** 2, 0) / (n - 1));
+      const seD = sdD / Math.sqrt(n);
+      const t = seD > 0 ? meanD / seD : 0;
+      const df = n - 1;
+      const p = 2 * (1 - tCDF(Math.abs(t), df));
+      const dCohen = sdD > 0 ? meanD / sdD : 0;
+      const tc = tCritical(df, 0.05);
+      const ciLo = meanD - tc * seD;
+      const ciHi = meanD + tc * seD;
+
+      document.getElementById('sp-t').textContent = t.toFixed(3);
+      document.getElementById('sp-df').textContent = df;
+      document.getElementById('sp-p').textContent = p < 0.001 ? '<0.001' : p.toFixed(4);
+      document.getElementById('sp-d').textContent = dCohen.toFixed(3);
+      document.getElementById('sp-ci').textContent = '[' + ciLo.toFixed(2) + ', ' + ciHi.toFixed(2) + ']';
+      document.getElementById('sp-p').style.color = p < 0.05 ? '#dc2626' : '';
+
+      // Draw difference distribution
+      const cDiff = document.getElementById('canvas-diff');
+      const ctxD = cDiff.getContext('2d');
+      const WD = cDiff.width, HD = cDiff.height;
+      ctxD.clearRect(0, 0, WD, HD);
+      const pwD = WD - pad.left - pad.right, phD = HD - pad.top - pad.bottom;
+      const dxMin = meanD - 4 * sdD, dxMax = meanD + 4 * sdD;
+      const dyMax = normalPDF(meanD, meanD, sdD) * 1.3;
+      const toDX = v => pad.left + (v - dxMin) / (dxMax - dxMin) * pwD;
+      const toDY = v => pad.top + phD - (v / dyMax) * phD;
+
+      // Curve
+      ctxD.fillStyle = 'rgba(13,148,136,0.2)'; ctxD.beginPath();
+      ctxD.moveTo(toDX(dxMin), toDY(0));
+      for (let x = dxMin; x <= dxMax; x += (dxMax - dxMin) / 200) ctxD.lineTo(toDX(x), toDY(normalPDF(x, meanD, sdD)));
+      ctxD.lineTo(toDX(dxMax), toDY(0)); ctxD.closePath(); ctxD.fill();
+      ctxD.strokeStyle = '#0d9488'; ctxD.lineWidth = 2; ctxD.beginPath();
+      for (let x = dxMin; x <= dxMax; x += (dxMax - dxMin) / 200) {
+        if (x === dxMin) ctxD.moveTo(toDX(x), toDY(normalPDF(x, meanD, sdD)));
+        else ctxD.lineTo(toDX(x), toDY(normalPDF(x, meanD, sdD)));
+      }
+      ctxD.stroke();
+
+      // Zero line
+      if (0 >= dxMin && 0 <= dxMax) {
+        ctxD.strokeStyle = '#6b7280'; ctxD.lineWidth = 1; ctxD.setLineDash([4, 4]);
+        ctxD.beginPath(); ctxD.moveTo(toDX(0), toDY(0)); ctxD.lineTo(toDX(0), toDY(normalPDF(0, meanD, sdD))); ctxD.stroke();
+        ctxD.setLineDash([]);
+        ctxD.fillStyle = '#6b7280'; ctxD.font = '10px system-ui'; ctxD.textAlign = 'center';
+        ctxD.fillText('0', toDX(0), toDY(0) + 14);
+      }
+
+      // Mean diff line
+      ctxD.strokeStyle = '#dc2626'; ctxD.lineWidth = 2;
+      ctxD.beginPath(); ctxD.moveTo(toDX(meanD), toDY(0)); ctxD.lineTo(toDX(meanD), toDY(normalPDF(meanD, meanD, sdD))); ctxD.stroke();
+      ctxD.fillStyle = '#dc2626'; ctxD.font = 'bold 11px system-ui'; ctxD.textAlign = 'center';
+      ctxD.fillText('d\u0305=' + meanD.toFixed(2), toDX(meanD), toDY(normalPDF(meanD, meanD, sdD)) - 8);
+
+      // Axis
+      ctxD.strokeStyle = '#374151'; ctxD.lineWidth = 1;
+      ctxD.beginPath(); ctxD.moveTo(pad.left, HD - pad.bottom); ctxD.lineTo(WD - pad.right, HD - pad.bottom); ctxD.stroke();
+      ctxD.fillStyle = '#374151'; ctxD.font = '11px system-ui'; ctxD.textAlign = 'center';
+      ctxD.fillText('Diferente (Dupa - Inainte)', pad.left + pwD / 2, HD - 8);
+    }
+
+    ['mb-slider', 'ma-slider', 'sdp-slider', 'corr-slider', 'np-slider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawPaired);
+    });
+    document.getElementById('btn-gen-paired').addEventListener('click', genPaired);
+    document.getElementById('btn-reset-paired').addEventListener('click', function() {
+      document.getElementById('mb-slider').value = 50; document.getElementById('ma-slider').value = 55;
+      document.getElementById('sdp-slider').value = 8; document.getElementById('corr-slider').value = 0.5;
+      document.getElementById('np-slider').value = 20;
+      pairedData = { before: [], after: [] };
+      addLog('Testul t pereche resetat.');
+      drawPaired();
+    });
+
+    // Init
+    genIndep();
+    drawIndep();
+  })();
+  </script>
+</body>
+</html>

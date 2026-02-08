@@ -1,0 +1,61 @@
+     788                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  17.6.4.   Rotation 2
+                                 We have already seen that the interpretability of factors can be improved through rotation.
+                                 Rotation maximizes the loading of each variable on one of the extracted factors while mini-
+                                 mizing the loading on all other factors. This process makes it much clearer which variables
+                                 relate to which factors. Rotation works through changing the absolute values of the variables
+                                 while keeping their differential values constant. I’ve discussed the various rotation options in
+                                 section 17.3.9.1, but, to summarize, the exact choice of rotation will depend on whether or
+                                 not you think that the underlying factors should be related. If there are theoretical grounds
+                                 to think that the factors are independent (unrelated) then you should choose one of the
+                                 orthogonal rotations (I recommend varimax). However, if theory suggests that your factors
+                                 might correlate then one of the oblique rotations (oblimin or promax) should be selected.
+
+
+                                 17.6.4.1. Orthogonal rotation (varimax) 2
+                                 To carry out a varimax rotation, we change the rotate option in the principal() function
+                                 from “none” to “varimax” (we could also exclude it altogether because varimax is the
+                                 default if the option is not specified):
+                                 pc3 <-    principal(raqData, nfactors = 4, rotate = "varimax")
+                                 pc3 <-    principal(raqMatrix, nfactors = 4, rotate = "varimax")
+
+                                 The first command is to run the analysis from the raw data and the second is if you’re using
+                                 the correlation matrix. In both cases the commands create a model called pc3 that is the
+                                 same as the previous model (pc2) except that we have used varimax rotation on the model.
+                                 We can look at this model by executing its name:
+                                 pc2
+
+                                    Output 17.8 shows the first part of the rotated component matrix (also called the
+                                 rotated factor matrix), which is a matrix of the factor loadings for each variable on each
+                                 factor. This matrix contains the same information as the component matrix in Output
+                                 17.5, except that it is calculated after rotation. Notice that the loadings have changed, but
+                                 the h2 (communality) and u2 (uniqueness) columns have not. Rotation changes factors to
+                                 distribute the variance differently, but it cannot account for more or less variance in the
+                                 variables than it could before rotation. Also notice that the eigenvalues (SS loadings) have
+                                 changed. One of the aims of rotation is to even up the eigenvalues; however, the sum of the
+                                 eigenvalues (and the proportion of variance accounted for) cannot change during rotation.
+                                    Interpreting the factor loading matrix is a little complex, and we can make it easier by
+                                 using the print.psych() function. This does two things: first, it removes loadings that are
+                                 below a certain value that we specify (by using the cut option); and second, it reorders
+                                 the items to try to put them into their factors, which we request using the sort option.
+                                 Generally you should be very careful with the cut-off value – if you think that a loading of
+                                 .4 will be interesting, you should use a lower cut-off (say, .3), because you don’t want to
+                                 miss a loading that was .39. Execute this command:
+                                 print.psych(pc3, cut = 0.3, sort = TRUE)
+
+                                 This command prints the factor loading matrix associated with the model pc3, but display-
+                                 ing only loadings above .3 (cut = 0.3) and sorting items by the size of their loadings (sort
+                                 = TRUE).
+                                 Principal Components Analysis
+                                 Call: principal(r = raqData, nfactors = 4, residuals = TRUE, rotate =
+                                 "varimax")
+
+
+
+
+17-Field_R-4368-Ch-17.indd 788                                                                                                               29/02/2012 5:59:02 PM
+

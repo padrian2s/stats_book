@@ -1,0 +1,75 @@
+     486                                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 We can convert the numeric variable cloak into a factor (i.e., categorical variable) by executing:
+                                 invisibilityData$cloak<-factor(invisibilityData$cloak,                                                 levels          =      c(1:2),
+                                 labels = c("No Cloak", "Cloak"))
+
+                                 We have specified that the levels of cloak are 1 and 2 (levels = c(1:2)), and that we want to
+                                 label these levels as No Cloak and Cloak (labels = c(“No Cloak”, “Cloak”)).
+
+
+
+                                                                                      SELF-TEST
+
+                                                                                      ü Use ggplot2 to produce boxplots for the invisibility
+                                                                                        data. Try to re-create Figure 11.7.
+
+
+
+
+       FIGURE 11.7                                                                    Baseline (Weeks 1–3)        Baseline (Weeks 4–6)
+       Boxplots of the
+       invisibility data                                                         12
+
+
+                                                                                 10
+
+
+
+
+                                                    Number of Mischievous Acts
+                                                                                  8
+
+
+                                                                                  6
+
+
+                                                                                  4
+
+
+                                                                                  2
+
+
+                                                                                  0
+
+                                                                                      No Cloak      Cloak        No Cloak          Cloak
+                                                                                                    Cloak of Invisibility
+
+
+
+                                    Figure 11.7 shows boxplots for the number of mischievous acts before and after the
+                                 cloaks were given out by whether or not the person was given a cloak. Levels of mischief
+                                 are comparable at baseline, and increase in both groups (not surprising given that those
+                                 without cloaks were told that the cameras were being switched off). The whiskers show
+                                 that the spread of scores is greater for the participants who received cloaks.
+
+
+
+
+                                                                                      SELF-TEST
+
+                                                                                      ü Create a standard ANCOVA model of these data.
+                                                                                        What conclusions can you draw?
+
+
+
+                                   The main difficulty in running robust regression is getting the data into the right format.
+                                 Figure 11.8 shows the data from the invisibilityData dataframe (edited to save space).
+                                 You can see that the groups have been stacked and the covariates and dependent variable
+
+
+
+
+11-Field_R-4368-Ch-11.indd 486                                                                                                                                          28/02/2012 3:37:10 PM
+

@@ -1,0 +1,64 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                             585
+
+
+                   This dataframe contains three columns: the first identifies the participant, the second
+                identifies the name of the column from which the data originate, and the third contains the
+                attitude scores. By default, these columns will be named participant, variable, and value,
+                which are not the most helpful of labels. Let’s rename these columns so that we actually
+                know what they represent by executing:
+                names(longAttitude)<-c("participant", "groups", "attitude")
+
+                  The variable groups is a mixture of our two predictor variables (imagery and type of
+                drink). Note for example, that the first 60 rows are scores for the drink beer and within
+                these 60 rows, 20 are positive imagery, 20 negative imagery and 20 neutral imagery. We
+                therefore, need to create two variables that dissociate the type of imagery from the type of
+                drink; these two variables will be the two predictors in our model. First, let’s create a vari-
+                able called drink, which specifies whether beer, wine or water was in the advert. We can
+                do this using the gl() function that we used earlier in the chapter. Execute this command:
+                longAttitude$drink<-gl(3, 60, labels = c("Beer", "Wine", "Water"))
+
+                This creates a variable drink in the dataframe longAttitude. The numbers in the function
+                tell R that we had three sets three sets, which correspond to the type of drink. Essentially,
+                this will create 60 rows with the label Beer then 60 labelled Wine then 60 labelled Water.
+                   We also need a variable that tells us the type of imagery that was used. To do this we
+                want three groups that each contain 20 scores. This will create 60 cases (3 × 20 = 60), or,
+                put another way, it will create the codes for the first level (beer) of the drink variable. We
+                want this pattern to be repeated for the remaining 2 levels of drink (i.e., wine and water).
+                We can do this by adding a third value to the function that is the total number of cases (i.e.,
+                180). By specifying the total number of cases the gl() function will repeat the pattern of
+                codes until it reaches this total number of cases
+                longAttitude$imagery<-gl(3,                    20,     180,     labels   =   c("Positive",   "Negative",
+                "Neutral"))
+
+                The data now look like this (edited and ordered by participant):
+                       participant groups attitude drink imagery
+                1                P1 beerpos      1 Beer Positive
+                21               P1 beerneg      6 Beer Negative
+                41               P1 beerneut     5 Beer Neutral
+                61               P1 winepos    38 Wine Positive
+                81               P1 wineneg    -5 Wine Negative
+                101              P1 wineneut     4 Wine Neutral
+                121              P1 waterpos   10 Water Positive
+                141              P1 waterneg  -14 Water Negative
+                161              P1 waterneu   -2 Water Neutral
+                …              …         …     …     …   …
+                10             P10 beerpos     26 Beer Positive
+                30             P10 beerneg     27 Beer Negative
+                50             P10 beerneut    27 Beer Neutral
+                70             P10 winepos     23 Wine Positive
+                90             P10 wineneg    -15 Wine Negative
+                110            P10 wineneut    14 Wine Neutral
+                130            P10 waterpos    21 Water Positive
+                150            P10 waterneg    -6 Water Negative
+                170            P10 waterneu      0 Water Neutrall
+
+                   Notice that each participant (identified by the participant variable) has nine scores (dis-
+                tinguished by the variables drink and imagery). In the reformatted data the nine scores
+                within each participant are now represented by nine different rows rather than nine col-
+                umns as they were before.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 585                                                                                             29/02/2012 5:51:03 PM
+

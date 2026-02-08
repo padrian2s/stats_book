@@ -1,0 +1,59 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                 241
+
+
+                the correlation coefficient is an effect size in its own right!). Five things to note are that: (1)
+                if you follow the conventions of the American Psychological Association, there should be no
+                zero before the decimal point for the correlation coefficient or the probability value (because
+                neither can exceed 1); (2) coefficients are reported to 2 decimal places; (3) if you are quoting
+                a one-tailed probability, you should say so; (4) each correlation coefficient is represented by
+                a different letter (and some of them are Greek); and (5) there are standard criteria of prob-
+                abilities that we use (.05, .01 and .001). Let’s take a few examples from this chapter:
+
+                    � There was a significant relationship between the number of adverts watched and the
+                      number of packets of sweets purchased, r = .87, p (one-tailed) < .05.
+                    � Exam performance was significantly correlated with exam anxiety, r = −.44, and time
+                      spent revising, r = .40; the time spent revising was also correlated with exam anxiety,
+                      r = −.71 (all ps < .001).
+                    � Creativity was significantly related to how well people did in the World’s Biggest Liar
+                      competition, rs = −.37, p < .001.
+                    � Creativity was significantly related to how well people did in the World’s Biggest Liar
+                      competition, τ = −.30, p < .001. (Note that I’ve quoted Kendall’s τ here.)
+                    � The gender of the cat was significantly related to the time the cat spent away from
+                      home, rpb = .38, p < .01.
+                    � The gender of the cat was significantly related to the time the cat spent away from
+                      home, rb = .48, p < .01.
+
+                   Scientists, rightly or wrongly, tend to use several standard levels of statistical significance.
+                Primarily, the most important criterion is that the significance value is less than .05; however,
+                if the exact significance value is much lower then we can be much more confident about the
+                strength of the effect. In these circumstances we like to make a big song and dance about the
+                fact that our result isn’t just significant at .05, but is significant at a much lower level as well
+                (hooray!). The values we use are .05, .01, .001 and .0001. You are rarely going to be in the
+                fortunate position of being able to report an effect that is significant at a level less than .0001!
+                   When we have lots of correlations we sometimes put them into a table. For example, our
+                exam anxiety correlations could be reported as in Table 6.3. Note that above the diagonal
+                I have reported the correlation coefficients and used symbols to represent different levels
+                of significance. Under the table there is a legend to tell readers what symbols represent.
+                (Actually, none of the correlations were non-significant or had p bigger than .001, so most
+                of these are here simply to give you a reference point – you would normally include sym-
+                bols that you had actually used in the table in your legend.) Finally, in the lower part of the
+                table I have reported the sample sizes. These are all the same (103), but sometimes when
+                you have missing data it is useful to report the sample sizes in this way because different
+                values of the correlation will be based on different sample sizes. For some more ideas on
+                how to report correlations have a look at Labcoat Leni’s Real Research 6.1.
+
+                Table 6.3        An example of reporting a table of correlations
+
+                                              Exam
+                                                                          Exam Anxiety     Revision Time
+                                              Performance
+                 Exam Performance             1                           −.44***          .40***
+                 Exam Anxiety                 103                         1                −.71***
+                 Revision Time                103                         103              1
+                ns = not significant (p > .05), * p < .05, ** p < .01, *** p < .001
+
+
+
+
+06-Field_R-4368-Ch-06.indd 241                                                                                         28/02/2012 6:03:31 PM
+

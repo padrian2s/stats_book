@@ -1,0 +1,58 @@
+     892                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 those on the waiting list (although not significantly so!). The interaction effect, therefore,
+                                 reflects the difference in slopes for surgery as a predictor of quality of life in those who had
+                                 surgery for physical problems (slight positive slope) and those who had surgery purely for
+                                 vanity (a negative slope).
+                                    We could sum up these results by saying that quality of life after surgery, after control-
+                                 ling for quality of life before surgery, was lower for those who had surgery to change their
+                                 appearance than those who had surgery for a physical reason. This makes sense because for
+                                 those having surgery to correct a physical problem, the surgery has probably brought relief
+                                 and so their quality of life will improve. However, for those having surgery for vanity they
+                                 might well discover that having a different appearance wasn’t actually at the root of their
+                                 unhappiness, so their quality of life is lower.
+
+
+
+
+                                 CRAMMING SAM’S TIPS                           Multilevel models R output
+
+
+
+           • The -2LL and its significance can be used to compare models that are the same in all but one parameter. The AIC and BIC
+             can also be compared across models (but not significance tested).
+           • The fixed effects tell you whether your predictors significantly predict the outcome. If the significance value is less than .05
+             then the effect is significant.
+           • Interpret the nature of the effect using the regression coefficient and its confidence interval. The direction of these coefficients
+             tells us whether the relationship between each predictor and the outcome is positive or negative. To get the confidence inter-
+             vals you need to use the intervals() function.
+           • The standard deviation of random effects can tell us how much intercepts and slopes varied over our level 1 variable. The
+             significance of these estimates can be ascertained from their confidence intervals, obtained using the intervals() function.
+
+
+
+
+                                 19.7. Growth models 4
+                                 Growth models are extremely important in many areas of science, including psychology,
+                                 medicine, physics, chemistry and economics. In a growth model the aim is to look at the
+                                 rate of change of a variable over time: for example, we could look at white blood cell
+                                 counts, attitudes, radioactive decay or profits. In all cases we’re trying to see which model
+                                 best describes the change over time.
+
+
+
+                                  19.7.1.   Growth curves (polynomials) 4
+                                 Figure 19.10 gives some examples of possible growth curves. This diagram shows three
+                                 polynomials representing a linear trend (the dark blue line) otherwise known as a first-order
+                                 polynomial, a quadratic trend (the light blue line) otherwise known as a second-order poly-
+                                 nomial, and a cubic trend (the black line) otherwise known as a third-order polynomial.
+                                 Notice first that the linear trend is a straight line, but as the polynomials increase they
+                                 get more and more curved, indicating more rapid growth over time. Also, as polynomials
+                                 increase, the change in the curve is quite dramatic (so dramatic that I adjusted the scale of
+
+
+
+
+19-Field_R-4368-Ch-19.indd 892                                                                                                                            29/02/2012 6:00:41 PM
+

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>t-test-ul ca model liniar general (GLM)</h2>
+  <p>Pagina demonstreaza ca t-test-ul independent este echivalent cu regresia cu o variabila dummy, folosind exemplul spider.</p>
+
+  <div class="definition-box">
+    <strong>Ecuatia (9.2):</strong> Ai = (b0 + b1*Gi) + ei. Unde: Ai = anxietate, Gi = grup (0 sau 1), b0 = interceptul (media grupului codat 0), b1 = diferenta intre medii.
+  </div>
+  <div class="highlight-box">
+    <strong>Demonstratie:</strong> Cand G = 0 (Picture): b0 = X_picture = 40. Cand G = 1 (Real): b1 = X_real - X_picture = 47 - 40 = 7. Deci b1 = diferenta intre mediile grupurilor!
+  </div>
+  <div class="highlight-box">
+    <strong>Echivalenta t-test = regresie:</strong> t-test-ul testeaza daca b1 (diferenta intre medii) difera semnificativ de 0. Este IDENTIC cu testarea coeficientului de regresie al variabilei dummy. Output 9.1: b0 = 40, b1 = 7, t = 1.681, p = .107.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta este una dintre cele mai importante lectii din carte: t-test-ul NU este un test diferit de regresie -- este acelasi lucru! Compararea a doua medii poate fi exprimata ca o regresie cu o variabila dummy (0/1). Intelegerea acestei echivalente este cheia pentru capitolele urmatoare (ANOVA = regresie multipla cu variabile dummy).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cohen (1968) a demonstrat ca toate testele statistice parametrice sunt cazuri speciale ale modelului liniar general. Variabila dummy codifica apartenenta la grup: 0 = grup de referinta, 1 = celalt grup. b0 = media grupului de referinta, b1 = diferenta intre medii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Rulati lm(Anxiety ~ Group, data = spiderLong) si comparati cu t.test() -- veti obtine aceleasi valori t si p. Aceasta echivalenta functioneaza si pentru ANOVA (capitolele 10-16), doar cu mai multe variabile dummy.</p>
+    </div>
+  </div>
+</div>

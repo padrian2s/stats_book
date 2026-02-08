@@ -1,0 +1,61 @@
+     534                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 What you’re looking for is for the differences between coloured bars to be different at
+                                 different points along the x-axis. So, for panel (a) you’d look at the difference between
+                                 the light and dark blue bars for no alcohol, and then look to 2 pints and ask, ‘Is the dif-
+                                 ference between the bars different than when I looked at no alcohol?’ In this case the
+                                 dark and light blue bars look the same at no alcohol as they do at 2 pints – hence, no
+                                 interaction. However, we’d then move on to look at 4 pints, and we’d again ask, ‘Is the
+                                 difference between the light and dark blue bars different than what it has been in any of
+                                 the other conditions?’ In this case the answer is yes: for no alcohol and 2 pints, the light
+                                 and dark blue bars were about the same height, but at 4 pints the dark blue bar is much
+                                 higher than the light one. This shows an interaction: the pattern of responses changes at
+                                 4 pints. Panel (b) shows the same thing but plotted the other way around. Again we look
+                                 at the pattern of responses. So, first we look at the men and see that the pattern is that
+                                 the first two bars are the same height, but the last bar is much shorter. The interaction
+                                 effect is shown up by the fact that for the women there is a different pattern: all three
+                                 bars are about the same height.
+
+
+
+
+                                                               SELF-TEST
+
+                                                               ü What about panels (c) and (d): do you think there is
+                                                                 an interaction?
+
+
+
+
+                                    Again, they display the same data in two different ways, but it’s different data than what
+                                 we’ve used in this chapter. First let’s look at panel (c): for the no-alcohol data, the dark
+                                 bar is a little bit bigger than the light one; moving on to the 2-pints data, the dark bar is
+                                 also a little bit taller than the light bar; and finally for the 4-pints data the dark bar is again
+                                 higher than the light one. In all conditions the same pattern is shown – the dark blue bar
+                                 is a bit higher than the light blue one (i.e., females pick more attractive dates than men
+                                 regardless of alcohol consumption) – therefore, there is no interaction. Looking at panel
+                                 (d), we see a similar result. For men, the pattern is that attractiveness ratings fall as more
+                                 alcohol is drunk (the bars decrease in height) and then for the women we see the same pat-
+                                 tern: ratings fall as more is drunk. This again is indicative of no interaction: the change in
+                                 attractiveness due to alcohol is similar in men and women.
+
+
+
+                                 12.7. Robust factorial ANOVA 3
+                                 As with one-way ANOVA, Wilcox (2005) describes robust procedures for conducting fac-
+                                 torial ANOVA. To access these we need to load the WRS package (see section 5.8.4.). There
+                                 are four functions that we will look at:
+
+                                    MM   t2way(): This performs a two-way independent ANOVA on trimmed means.
+                                    MM   mcp2atm(): This performs post hoc tests for a two-way independent design based on
+                                         trimmed means.
+                                    MM   pbad2way(): This performs a two-way independent ANOVA using M-measures of
+                                         location (e.g., the median) and a bootstrap.
+                                    MM   mcp2a(): This performs post hoc tests for the above function.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 534                                                                                                                 29/02/2012 6:31:40 PM
+

@@ -1,0 +1,59 @@
+     182                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 exam marks the distributions are both fairly normal. This seems odd because the overall
+                                 distribution was bimodal. However, it starts to make sense when you consider that for
+                                 Duncetown the distribution is centred on a mark of about 40%, but for Sussex the distri-
+                                 bution is centred on a mark of about 76%. This illustrates how important it is to look at
+                                 distributions within groups. If we were interested in comparing Duncetown to Sussex it
+                                 wouldn’t matter that overall the distribution of scores was bimodal; all that’s important is
+                                 that each group comes from a normal distribution, and in this case it appears to be true.
+                                 When the two samples are combined, these two normal distributions create a bimodal
+                                 one (one of the modes being around the centre of the Duncetown distribution, and the
+                                 other being around the centre of the Sussex data). For numeracy scores, the distribution is
+                                 slightly positively skewed (there is a larger concentration at the lower end of scores) in both
+                                 the Duncetown and Sussex groups. Therefore, the overall positive skew observed before is
+                                 due to the mixture of universities.
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Repeat these analyses for the computer literacy and
+                                                               percentage of lectures attended and interpret the
+                                                               results.
+
+
+
+
+                                 5.6. Testing whether a distribution is normal 1
+                                              Another way of looking at the problem is to see whether the distribution as
+            Is it possible to test            a whole deviates from a comparable normal distribution. The Shapiro–Wilk
+           whether I am normal?               test does just this: it compares the scores in the sample to a normally dis-
+                                              tributed set of scores with the same mean and standard deviation. If the test
+                                              is non-significant (p > .05) it tells us that the distribution of the sample is
+                                              not significantly different from a normal distribution. If, however, the test is
+                                              significant (p < .05) then the distribution in question is significantly differ-
+                                              ent from a normal distribution (i.e., it is non-normal). This test seems great:
+                                              in one easy procedure it tells us whether our scores are normally distributed
+                                              (nice!). However, it has limitations because with large sample sizes it is very
+                                              easy to get significant results from small deviations from normality, and so a
+                                 significant test doesn’t necessarily tell us whether the deviation from normality is enough
+                                 to bias any statistical procedures that we apply to the data. I guess the take-home message
+                                 is: by all means use these tests, but plot your data as well and try to make an informed
+                                 decision about the extent of non-normality.
+
+
+
+
+                                  5.6.1.   Doing the Shapiro–Wilk test in R 1
+                                 We have already encountered the Shapiro–Wilk test as part of the output from the stat.
+                                 desc() function (see Output 5.2 and, for these data, Output 5.3). However, we can also use
+                                 the shapiro.test() function. This function takes the general form:
+                                 shapiro.test(variable)
+
+
+
+
+05-Field_R-4368-Ch-05.indd 182                                                                                                              29/02/2012 5:54:05 PM
+

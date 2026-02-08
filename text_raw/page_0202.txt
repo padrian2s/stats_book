@@ -1,0 +1,64 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                               167
+
+
+                water, though, he saw not an ugly grey bird but a beautiful swan. Data are much the same.
+                Sometimes they’re just big, grey and ugly and don’t do any of the things that they’re sup-
+                posed to do. When we get data like these, we swear at them, curse them, peck them and
+                hope that they’ll fly away and be killed by the swans. Alternatively, we can try to force our
+                data into becoming beautiful swans. That’s what this chapter is all about: assessing how
+                much of an ugly duckling of a data set you have, and discovering how to turn it into a swan.
+                Remember, though, a swan can break your arm.1
+
+
+
+                5.2. What are assumptions? 1
+                Some academics tend to regard assumptions as rather tedious things about which
+                no one really need worry. When I mention statistical assumptions to my fellow           Why bother with
+                                                                                                         assumptions?
+                psychologists they tend to give me that raised eyebrow, ‘good grief, get a life’
+                look and then ignore me. However, there are good reasons for taking assump-
+                tions seriously. Imagine that I go over to a friend’s house, the lights are on and
+                it’s obvious that someone is at home. I ring the doorbell and no one answers.
+                From that experience, I conclude that my friend hates me and that I am a ter-
+                rible, unlovable person. How tenable is this conclusion? Well, there is a reality
+                that I am trying to tap (i.e., whether my friend likes or hates me), and I have
+                collected data about that reality (I’ve gone to his house, seen that he’s at home,
+                rung the doorbell and got no response). Imagine that in reality my friend likes me (he’s a
+                lousy judge of character); in this scenario, my conclusion is false. Why have my data led me
+                to the wrong conclusion? The answer is simple: I had assumed that my friend’s doorbell
+                was working and under this assumption the conclusion that I made from my data was accu-
+                rate (my friend heard the bell but chose to ignore it because he hates me). However, this
+                assumption was not true – his doorbell was not working, which is why he didn’t answer
+                the door – and as a consequence the conclusion I drew about reality was completely false.
+                It pays to check assumptions and your doorbell batteries.
+                   Enough about doorbells, friends and my social life: the point to remember is that when
+                assumptions are broken we stop being able to draw accurate conclusions about reality.
+                Different statistical models assume different things, and if these models are going to reflect
+                reality accurately then these assumptions need to be true. This chapter is going to deal with
+                some particularly ubiquitous assumptions so that you know how to slay these particular
+                beasts as we battle our way through the rest of the book. However, be warned: some tests
+                have their own unique two-headed, fire-breathing, green-scaled assumptions and these will
+                jump out from behind a mound of blood-soaked moss and try to eat us alive when we least
+                expect them to. Onward into battle …
+
+
+
+                5.3. Assumptions of parametric data 1
+                                                                                                                    What are the
+                Many of the statistical procedures described in this book are paramet-                         assumptions of parametric
+                ric tests based on the normal distribution (which is described in section                               data?
+                1.7.4). A parametric test is one that requires data from one of the large
+                catalogue of distributions that statisticians have described, and for data to
+                be parametric certain assumptions must be true. If you use a parametric
+                test when your data are not parametric then the results are likely to be
+                inaccurate. Therefore, it is very important that you check the assump-
+                tions before deciding which statistical test is appropriate. Throughout
+                1
+                 Although it is theoretically possible, apparently you’d have to be weak boned, and swans are nice and wouldn’t
+                do that sort of thing.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 167                                                                                                         29/02/2012 5:53:56 PM
+

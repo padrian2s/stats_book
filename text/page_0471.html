@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Explorarea datelor: grafice, statistici descriptive si testul Levene</h2>
+  <p>Pagina arata cum se exploreaza datele Viagra inainte de ANOVA: graficul cu bare de eroare si statisticile descriptive cu functia by().</p>
+
+  <div class="figure-box">
+    <strong>Figura 10.12</strong>: Grafic cu bare de eroare (intervale de incredere 95% bootstrap) pentru datele Viagra. Toate barele de eroare se suprapun, sugerand (aproximativ) lipsa diferentelor semnificative. Linia care uneste mediile indica un trend liniar crescator.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Statistici descriptive (Output 10.3)</strong>:
+    Placebo: M = 2.20, SD = 1.30, SE = 0.58, CI = [0.58, 3.82];
+    Low Dose: M = 3.20, SD = 1.30, SE = 0.58, CI = [1.58, 4.82];
+    High Dose: M = 5.00, SD = 1.58, SE = 0.71, CI = [3.04, 6.96].
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comanda R</strong>: by(viagraData$libido, viagraData$dose, stat.desc) - produce statistici descriptive separate pentru fiecare grup.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficul cu bare de eroare sugereaza lipsa diferentelor (barele se suprapun), dar aceasta este doar o aproximare. ANOVA va arata ulterior ca exista totusi o diferenta semnificativa - ilustrand ca graficele cu bare de eroare sunt doar un ghid aproximativ. Mediile cresc progresiv de la placebo (2.2) la doza mare (5.0).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>CI.mean.0.95 din stat.desc() nu este intervalul in sine, ci valoarea de adaugat/scazut din medie. Intervalul real: [medie - CI.mean.0.95, medie + CI.mean.0.95]. Variantele placebo si doza mica sunt identice (1.70), ceea ce este un semn bun pentru presupunerea de homogenitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Intotdeauna explorati datele vizual si numeric inainte de ANOVA. Graficele pot revela outlier-i, distributii asimetrice sau pattern-uri neasteptate. Functia by() combinata cu stat.desc() este o modalitate eficienta de a obtine descriptive per grup.</p>
+    </div>
+  </div>
+</div>

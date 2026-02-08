@@ -1,0 +1,72 @@
+     924                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+            to which we want to generalize a set        is curved in one place); the line is,        the intercept in the model is free
+            of findings or a statistical model.         therefore, U-shaped. There must be           to vary across different groups or
+         Positive skew: see skew.                       at least three ordered conditions.           contexts (cf. fixed intercept).
+         Post hoc tests: a set of comparisons         Qualitative methods: extrapolating          Random slope: A term used in
+            between group means that were               evidence for a theory from what              multilevel modelling to denote when
+            not thought of before data were             people say or write (contrast with           the slope of the model is free to vary
+            collected. Typically these tests            quantitative methods).                       across different groups or contexts
+            involve comparing the means of all        Quantiles: values that split a data            (cf. fixed slope).
+            combinations of pairs of groups. To         set into equal portions. Quartiles,       Random variable: a random variable is
+            compensate for the number of tests          for example, are a special case of           one that varies over time (e.g., your
+            conducted, each test uses a strict          quantiles that split the data into four      weight is likely to fluctuate over time).
+            criterion for significance. As such,        equal parts. Similarly, percentiles       Random variance: variance that is
+            they tend to have less power than           are points that split the data into 100      unique to a particular variable but
+            planned contrasts. They are usually         equal parts and noniles are points           not reliably so.
+            used for exploratory work for which         that split the data into nine equal       Randomization: the process of doing
+            no firm hypotheses were available on        parts (you get the general idea).            things in an unsystematic or random
+            which to base planned contrasts.          Quantitative methods: inferring                way. In the context of experimental
+         Power: the ability of a test to detect an      evidence for a theory through                research the word usually applies
+            effect of a particular size (a value of     measurement of variables that                to the random assignment of
+            .8 is a good level to aim for).             produce numeric outcomes (contrast           participants to different treatment
+         Practice effect: refers to the possibility     with qualitative methods).                   conditions.
+            that participants’ performance in a       Quartic trend: if the means in ordered      Range: the range of scores is value of
+            task may be influenced (positively          conditions are connected with a              the smallest score subtracted from
+            or negatively) if they repeat the           line then a quartic trend is shown           the highest score. It is a measure
+            task because of familiarity with the        by three changes in the direction of         of the dispersion of a set of scores.
+            experimental situation and/or the           this line. There must be at least five       See also variance, standard
+            measures being used.                        ordered conditions.                          deviation, and interquartile range.
+         Predictor variable: a variable that          Quartiles: a generic term for the three     Ranking: the process of transforming
+            is used to try to predict values            values that cut an ordered data              raw scores into numbers that
+            of another variable known as an             set into four equal parts. The three         represent their position in an ordered
+            outcome variable.                           quartiles are known as the lower             list of those scores. i.e., the raw
+         Principal components analysis                  quartile, the second quartile (or            scores are ordered from lowest
+            (PCA): a multivariate technique for         median) and the upper quartile.              to highest and the lowest score
+            identifying the linear components of      Quartimax: a method of orthogonal              is assigned a rank of 1, the next
+            a set of variables.                         rotation. It attempts to maximize            highest score is assigned a rank of
+         Probability distribution: a curve              the spread of factor loadings for a          2, and so on.
+            describing an idealized frequency           variable across all factors. This often   Ratio variable: an interval variable but
+            distribution of a particular variable       results in lots of variables loading         with the additional property that
+            from which it is possible to ascertain      highly on a single factor.                   ratios are meaningful. For example,
+            the probability with which specific       Quartz window: the name of the                 people’s ratings of this book on
+            values of that variable will occur. For     window in which graphics and                 Amazon.com can range from 1
+            categorical variables it is simply a        graphs appear if you use MacOS.              to 5; for these data to be ratio not
+            formula yielding the probability with     Random coefficient: a coefficient or           only must they have the properties
+            which each category occurs.                 model parameter that is free to vary         of interval variables, but in addition
+         Promax: a method of oblique rotation           over situations or contexts (cf. fixed       a rating of 4 should genuinely
+            that is computationally faster than         coefficient).                                represent someone who enjoyed this
+            direct oblimin and so useful for large    Random effect: an effect is said to be         book twice as much as someone
+            data sets.                                  random if the experiment contains            who rated it as 2. Likewise, someone
+         Q-Q plot: Short for quantile–quantile          only a sample of possible treatment          who rated it as 1 should be half as
+            plot. A graph plotting the quantiles of     conditions. Random effects can be            impressed as someone who rated
+            a variable against the quantiles of a       generalized beyond the treatment             it as 2.
+            particular distribution (often a normal     conditions in the experiment. For         Regression coefficient: see bi and βi.
+            distribution). If values fall on the        example, the effect is random if          Regression model: see multiple
+            diagonal of the plot then the variable      we say that the conditions in our            regression and simple regression.
+            shares the same distribution as the         experiment (e.g., placebo, low dose       Regression line: a line on a scatterplot
+            one specified. Deviations from the          and high dose) are only a sample             representing the regression model
+            diagonal show deviations from the           of possible conditions (maybe we             of the relationship between the two
+            distribution of interest.                   could have tried a very high dose).          variables plotted.
+         Quadratic trend: if the means in               We can generalize this random effect      Related design: another name for a
+            ordered conditions are connected            beyond just placebos, low doses              repeated-measures design.
+            with a line then a quadratic trend          and high doses.                           Related factorial design: an
+            is shown by one change in the             Random intercept: A term used in               experimental design incorporating
+            direction of this line (e.g., the line      multilevel modelling to denote when          two or more predictors (or
+
+
+
+
+22-Field-4368-Glossary.indd 924                                                                                                                  28/02/2012 3:53:27 PM
+

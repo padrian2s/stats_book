@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Figura 11.3 - Scatterplot pantelor de regresie si introducere ANCOVA in R</h2>
+  <p>Pagina prezinta Figura 11.3 cu pantele de regresie pe grupuri si introduce sectiunea de implementare a ANCOVA in R.</p>
+
+  <div class="figure-box">
+    <strong>Figura 11.3 - Scatterplot cu pantele de regresie</strong>:
+    Axa X: libidoul partenerului (0-7); Axa Y: libidoul participantului (2-8).
+    Placebo (cercuri, negru): panta pozitiva;
+    Doza mica (triunghiuri, albastru deschis): panta pozitiva similara cu placebo;
+    Doza mare (patrate, albastru inchis): panta aproape zero / usor negativa.
+    Heterogenitatea pantelor este vizibila pentru grupul doza mare.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Heterogenitatea pantelor - implicatii</strong>: Desi in ANCOVA traditionala este o problema, in unele situatii (ex: cercetare multi-site) este de asteptat ca efectele sa difere. Modelele liniare multinivel (Capitolul 19) pot modela explicit aceasta variabilitate a pantelor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pachete R necesare pentru ANCOVA</strong>: car (testul Levene, sume de patrate Tip III), compute.es (marimea efectului), effects (medii ajustate), ggplot2 (grafice), multcomp (teste post hoc), pastecs (descriptive), WRS (teste robuste).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Figura 11.3 demonstreaza vizual problema omogeneitatii pantelor: doua grupuri arata relatii similare intre covariabila si VD, dar al treilea grup (doza mare) arata o relatie diferita. Sectiunea practica a capitolului incepe cu listarea pachetelor R necesare pentru ANCOVA.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interpretarea vizuala a pantelor: linii paralele = omogenitate buna; linii divergente sau cu directii diferite = heterogenitate. Pachetul "effects" este nou fata de ANOVA din capitolul anterior - este necesar pentru calculul mediilor ajustate (marginal means), care sunt esentiale in interpretarea ANCOVA.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Instalare pachete noi: install.packages("effects"). Incarcarea tuturor pachetelor: library(car); library(compute.es); library(effects); library(ggplot2); library(multcomp); library(pastecs); library(WRS). Pachetul WRS se instaleaza de pe R-Forge, nu de pe CRAN.</p>
+    </div>
+  </div>
+</div>

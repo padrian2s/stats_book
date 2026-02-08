@@ -1,0 +1,60 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                177
+
+
+
+                  5.5.3.   Exploring groups of data 1
+                Sometimes we have data in which there are different groups of entities (cats
+                and dogs, different universities, people with depression and people without,           Can I analyse
+                                                                                                      groups of data?
+                for example). There are several ways to produce basic descriptive statistics for
+                separate groups of people (and we will come across some of these methods in
+                section 5.6.1). However, I intend to use this opportunity to introduce you to
+                the by() function and reintroduce the subset() function from Chapter 3. These
+                functions allow you to specify a grouping variable which splits the data, or to
+                select a subset of cases.
+                   You’re probably getting sick of the hygiene data from the Download Festival
+                so let’s use the data in the file RExam.dat. This file contains data regarding stu-
+                dents’ performance on an R exam. Four variables were measured: exam (first-
+                year R exam scores as a percentage), computer (measure of computer literacy
+                as a percentage), lecture (percentage of R lectures attended) and numeracy (a
+                measure of numerical ability out of 15). There is a variable called uni indicating whether
+                the student attended Sussex University (where I work) or Duncetown University. Let’s
+                begin by looking at the data as a whole.
+
+
+
+                5.5.3.1. Running the analysis for all data 1
+                To begin with, open the file RExam.dat by executing:
+                rexam <- read.delim("rexam.dat", header=TRUE)
+
+                  The variable uni will have loaded in as numbers rather than as text, because that was
+                how it was specified in the data file; therefore, we need to set the variable uni to be a factor
+                by executing (see section 3.5.4.3):
+                rexam$uni<-factor(rexam$uni, levels                     =    c(0:1),     labels     =    c("Duncetown
+                University", "Sussex University"))
+
+                Remember that this command takes the variable uni from the rexam dataframe (rexam$uni),
+                specifies the numbers used to code the two universities, 0 and 1 (levels = c(0:1)), and then
+                assigns labels to them so that 0 represents Duncetown University, and 1 represents Sussex
+                University (labels = c(“Duncetown University”, “Sussex University”)).
+
+
+                                                    SELF-TEST
+
+                                                    ü Using what you have learnt so far, obtain descriptive
+                                                      statistics and draw histograms of first-year exam
+                                                      scores, computer literacy, numeracy and lectures
+                                                      attended.
+
+
+                  Assuming you completed the self-test, you should see something similar to what’s in
+                Output 5.3 (I used stat.desc()) and Figure 5.3. From Output 5.3, we can see that, on
+                average, students attended nearly 60% of lectures, obtained 58% in their R exam,
+                scored only 51% on the computer literacy test, and only 4.85 out of 15 on the numer-
+                acy test. In addition, the standard deviation for computer literacy was relatively small
+
+
+
+
+05-Field_R-4368-Ch-05.indd 177                                                                                          29/02/2012 5:54:03 PM
+

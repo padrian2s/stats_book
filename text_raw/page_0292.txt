@@ -1,0 +1,62 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                  257
+
+
+                in which ~ (tilde) means ‘predicted from’. (We can’t write ‘=’ because that would confuse
+                R, plus we’re not saying the outcome is equal to the predictor, just that the outcome has
+                something to do with the predictor.)
+                   As with functions we have come across before, we can reference variables in two ways:
+                we can either put the whole variable name, including the dataframe:
+                albumSales.1 <- lm(album1$sales ~ album1$adverts)
+
+                or we can tell R what dataframe to use (using data = nameOfDataFrame), and then specify
+                the variables without the dataFrameName$ before them:
+                albumSales.1 <- lm(sales ~ adverts, data = album1)
+
+                I prefer this second method, but both of these commands create an object called album-
+                Sales1 that contains information about the model. (Note that the command we have just
+                written is the same as the command that R Commander generates for us using the menus.)
+
+
+
+
+                                  R ’ s S o u l s ’ T i p 7.1      Missing data 1
+
+
+                    Often data sets have missing data, which might be denoted with a placeholder such as ‘NA’, ‘Missing’, or a
+                    number that denotes missing such as 9999. As we have seen before, when missing data are imported into R you
+                    typically get an NA in your dataframe to denote the missing value.
+                        If you try to estimate a model with dataframes that have missing values you will get an error because lm() does
+                    not know what to do with the NAs that it finds in the data. Therefore, you can add na.action = action to the function
+                    to let it know what to do. There are two main options:
+
+                        1. na.action = na.fail: This is the default and it simply means that if there are any missing values the model will
+                           fail to compute.
+                        2. na.action = na.omit or na.exclude: This estimates the model but excludes any case that has any missing
+                           data on any variable in the model (this is sometimes known as casewise deletion). There are subtle differ-
+                           ences between the two but they are so subtle I haven’t worked out what they are.
+
+                    Therefore, if we had missing values in the data we should specify our album sales model as:
+                    albumSales.1 <- lm(sales ~ adverts, data = album1, na.action = na.exclude)
+
+
+
+
+                7.5. Interpreting a simple regression 1
+                We have created an object called albumSales.1 that contains the results of our analysis. We can
+                show the object by executing:
+                summary(albumSales.1)
+
+                which displays the information in Output 7.1.
+
+                Call:
+                lm(formula = sales ~ adverts, data = album1)
+
+                Residuals:
+                     Min      1Q               Median           3Q         Max
+                -152.949 -43.796               -0.393       37.040     211.866
+
+
+
+
+07-Field_R-4368-Ch-07.indd 257                                                                                                       29/02/2012 5:55:18 PM
+

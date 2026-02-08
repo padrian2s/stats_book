@@ -1,0 +1,63 @@
+     882                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 However, we originally had hypotheses about how surgery and baseline quality of life will
+                                 affect quality of life after surgery. Now that we have a baseline model with random inter-
+                                 cepts, we can start to build up the final model by adding these predictors. Let’s first add
+                                 in the Surgery variable, which defines whether a person had surgery or was on the waiting
+                                 list. Our model now becomes:
+
+                                     QoL After Surgery ij = b0 j + b1Surgery ij + εij
+                                                         b0 j = b0 + u0 j
+
+                                   To add this predictor we again create a new object in R (which I have called random­
+                                 InterceptSurgery) using the lme() function. This function is exactly the same as before
+                                 except that we have replaced Post_QoL~1 with Post_QoL~Surgery. As such, the model
+                                 now predicts quality of life after surgery from the variable Surgery and the intercept.5
+                                 randomInterceptSurgery <-lme(Post_QoL ~ Surgery, data = surgeryData, random
+                                 = ~1|Clinic, method = "ML")
+                                 summary(randomInterceptSurgery)
+
+                                    The resulting Output 19.8 shows this model. Note that the BIC has actually increased
+                                 from 1922.33 in the previous model to 1924.62 in this one, which suggests that adding
+                                 Surgery has not improved the fit of the model (consistent with this interpretation the log-
+                                 likelihood has increased also). This interpretation is also borne out by the fixed effect of
+                                 Surgery, which is not significant, b = 1.66, t(265) = −1.83, p = .068.
+                                    Although Surgery does not appear to be a significant predictor, we had a final model that
+                                 also included baseline quality of life, so we should add that fixed effect too. Our model is
+                                 now described by:
+
+                                     QoL After Surgery ij = b0 j + b1Surgery ij + b2 QoL Before Surgery ij + εij
+                                                         b0 j = b0 + u0 j
+
+
+                                 To add this predictor we again use lme() to create a new object (which I have called ran­
+                                 domInterceptSurgeryQoL). This function is exactly the same as before except that we have
+                                 replaced Post_QoL~Surgery with Post_QoL~Surgery + Base_QoL. Hopefully, you can see
+                                 that each time we specify a model we simply write out the equation that describes the
+                                 model, but without the bs. As such, the model now predicts quality of life after surgery
+                                 from the variables Surgery, Base_QoL and the intercept, with intercepts varying across
+                                 clinics.
+                                 randomInterceptSurgeryQoL <-lme(Post_QoL ~ Surgery + Base_QoL, data = sur-
+                                 geryData, random = ~1|Clinic, method = "ML")
+                                 summary(randomInterceptSurgeryQoL)
+
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: surgeryData
+                                        AIC      BIC    logLik
+                                   1910.137 1924.619 -951.0686
+
+                                 Random effects:
+                                  Formula: ~1 | Clinic
+
+                                 5
+                                  You might wonder where the ‘1’ representing the intercept has gone. The intercept is implied within the model
+                                 so we don’t need to specify it, although we could be explicit and write Post_QoL ~ 1 + Surgery. The end result
+                                 would be the same. Similarly, we could write Post_QoL ~ 0 + Surgery if we wanted to remove the intercept from
+                                 the model.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 882                                                                                                                        29/02/2012 6:00:39 PM
+

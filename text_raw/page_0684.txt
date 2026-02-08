@@ -1,0 +1,73 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                        649
+
+
+                                                                                                                       FIGURE 14.19
+                                                     10
+                                                                                                                       Graph showing
+                                                                                                                       the mean number
+                                                                                                                       of friend requests
+                                                                                                                       on a social
+                                                             8                                                         networking site
+                                                                                                                       from weird men
+
+
+
+
+                                 Number of Friend Requests
+                                                                                                                       as a function
+                                                                                                                       of a woman’s
+                                                             6                                       Contents of       relationship status
+                                                                                                     Profile Picture
+                                                                                                                       and whether their
+                                                                                                        With Man
+                                                                                                                       profile picture
+                                                                                                        Alone
+                                                                                                                       shows them alone
+                                                             4                                                         or with a man
+
+
+
+
+                                                             2
+
+
+
+
+                                                             0
+
+                                                                 In a Relationship          Single
+                                                                           Relationship Status
+
+
+
+
+                   The output of these commands is shown in Output 14.11. For tsplit() (left-hand side
+                of Output 14.11) we are given a test statistic for factor A ($Qa), factor B ($Qb) and their
+                interaction ($Qab) as well as the corresponding p-value ($Qa.siglevel, $Qb.siglevel and
+                $Qab.siglevel, respectively). Remember that factor A was relationship status and factor
+                B the profile picture used; therefore, we could conclude that there were significant main
+                effects of relationship status, Q = 10.79, p = .003, and type of profile picture, Q = 92.13,
+                p < .001, and a significant relationship status × type of profile picture interaction, Q = 8.17,
+                p = .008.
+                   The sppba(), sppbb() and sppbi() outputs (right-hand side of Output 12.8) tell us much
+                the same things, and in each case we get a test statistic ($psihat) and an associated p-value
+                ($p.value). There were significant main effects of relationship status, Ψ̂ = -1.46, p = .001,
+                and type of profile picture,Ψ̂ = -3.17, p < .001, and a significant relationship status × type
+                of profile picture interaction, Ψ̂ = 1.44, p = .015.
+                   These results are shown in Figure 14.19. The main effect of profile picture reflects
+                the fact that more friend requests generally are made when the picture shows the
+                woman on her own (the blue line is higher than the black), the main effect of relation-
+                ship status reflects the fact that for both lines the number of requests is higher when the
+                person’s status is ‘single’ than when it says ‘in a relationship’. The significant interaction
+                seems to reflect the fact that the blue line is steeper than the black. In other words, the
+                increases in friend requests obtained when your relationship status is ‘single’ (compared
+                to ‘in a relationship’) is more when your profile picture shows you alone. Basically, in
+                terms of attracting friend requests from strange men you’ve never met, your best bet
+                is to say you’re single and put a picture of you alone on your profile. The weirdos will
+                come in droves.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 649                                                                                                 28/02/2012 3:44:33 PM
+

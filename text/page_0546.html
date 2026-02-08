@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Pachete R si procedura generala pentru ANOVA factoriala</h2>
+  <p>Pagina prezinta pachetele R necesare si procedura in 5 pasi pentru ANOVA factoriala.</p>
+
+  <div class="highlight-box">
+    <strong>Pachete R necesare</strong>: car (Levene, Tip III SS), compute.es (marimi efect), ggplot2 (grafice), multcomp (post hoc), pastecs (descriptive), reshape (restructurarea datelor), WRS (teste robuste).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Procedura generala ANOVA factoriala (5 pasi)</strong>:
+    1. Introduceti datele;
+    2. Explorati datele (grafice, descriptive, testul Levene);
+    3. Construiti sau alegeti contrastele (ortogonale pentru Tip III SS);
+    4. Calculati ANOVA (sau versiunea robusta daca presupunerile sunt incalcate);
+    5. Calculati contraste/teste post hoc.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procedura pentru ANOVA factoriala este similara cu cea pentru one-way ANOVA, cu diferenta ca avem mai multi factori si interactiuni de luat in considerare. Pachetul reshape este nou - este necesar pentru restructurarea datelor in formate diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pasul 2 (explorarea) trebuie sa includa grafice de interactiune care ajuta la vizualizarea efectelor combinate ale factorilor. Pasul 3 este critic pentru Tip III SS: contrastele trebuie sa fie ortogonale pentru FIECARE factor separat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R Commander, ANOVA factoriala se poate rula prin Statistics > Means > Multi-way ANOVA, dar fara contraste planificate sau post hoc. Se recomanda utilizarea comenzilor directe pentru control complet. R Commander foloseste default Tip II SS.</p>
+    </div>
+  </div>
+</div>

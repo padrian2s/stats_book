@@ -1,0 +1,60 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                             409
+
+
+
+                  10.2.6.   Model sum of squares (SSM) 2
+                So far, we know that the total amount of variation within the data is 43.74 units. We now
+                need to know how much of this variation the regression model can explain. In the ANOVA
+                scenario, the model is based upon differences between group means, and so the model
+                sums of squares tell us how much of the total variation can be explained by the fact that
+                different data points come from different groups.
+                   In section 7.2.3 we saw that the model sum of squares is calculated by taking the differ-
+                ence between the values predicted by the model and the grand mean (see Figure 7.4). In
+                ANOVA, the values predicted by the model are the group means (the dashed horizontal
+                lines in Figure 10.3). The bottom panel in Figure 10.3 shows the model sum of squared
+                error: it is the sum of the squared distances between what the model predicts for each data
+                point (i.e., the dotted horizontal line for the group to which the data point belongs) and
+                the overall mean of the data (the solid horizontal line).
+                   For each participant the value predicted by the model is the mean for the group to which
+                the participant belongs. In the Viagra example, the predicted value for the five participants
+                in the placebo group will be 2.2, for the five participants in the low-dose condition it will
+                be 3.2, and for the five participants in the high-dose condition it will be 5. The model sum
+                of squares requires us to calculate the differences between each participant’s predicted
+                value and the grand mean. These differences are then squared and added together (for
+                reasons that should be clear in your mind by now). We know that the predicted value for
+                participants in a particular group is the mean of that group. Therefore, the easiest way to
+                calculate SSM is to do the following:
+
+
+                    1 Calculate the difference between the mean of each group and the grand mean.
+                    2 Square each of these differences.
+                    3 Multiply each result by the number of participants within that group (nk).
+                    4 Add the values for each group together.
+
+                The mathematical expression for this process is:
+
+                                 k
+                    SSM = ∑ nk ( xk − xgrand )2                                                       (10.5)
+                             n =1
+
+
+
+                Using the means from the Viagra data, we can calculate SSM as follows:
+
+
+                    SSM = 5(2.200 − 3.467)2 + 5(3.200 − 3.467)2 + 5(5.00 − 3.467)2
+                          = 5( −1.267)2 + 5( −0.267)2 + 5(1.533)2
+                          = 8.025 + 0.335 + 11.755
+                          = 20.135
+
+                For SSM, the degrees of freedom (dfM) will always be one less than the number of param-
+                eters estimated. In short, this value will be the number of groups minus one (which you’ll
+                see denoted as k − 1). So, in the three-group case the degrees of freedom will always be 2
+                (because the calculation of the sums of squares is based on the group means, two of which
+                will be free to vary in the population if the third is held constant).
+
+
+
+
+10-Field_R-4368-Ch-10.indd 409                                                                                  29/02/2012 6:16:34 PM
+

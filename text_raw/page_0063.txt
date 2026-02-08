@@ -1,0 +1,61 @@
+       28                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 1.7.5. Fitting statistical models to the data 1
+                                Having looked at your data (and there is a lot more information on different ways to do
+                                this in Chapter 4), the next step is to fit a statistical model to the data. I should really just
+                                write ‘insert the rest of the book here’, because most of the remaining chapters discuss the
+                                various models that you can fit to the data. However, I do want to talk here briefly about
+                                two very important types of hypotheses that are used when analysing the data. Scientific
+                                statements, as we have seen, can be split into testable hypotheses. The hypothesis or pre-
+                                diction that comes from your theory is usually saying that an effect will be present. This
+                                hypothesis is called the alternative hypothesis and is denoted by H1. (It is sometimes also
+                                called the experimental hypothesis but because this term relates to a specific type of meth-
+                                odology it’s probably best to use ‘alternative hypothesis’.) There is another type of hypoth-
+                                esis, though, and this is called the null hypothesis and is denoted by H0. This hypothesis is
+                                the opposite of the alternative hypothesis and so would usually state that an effect is absent.
+                                Taking our Big Brother example from earlier in the chapter we might generate the follow-
+                                ing hypotheses:
+
+                                   MM   Alternative hypothesis: Big Brother contestants will score higher on personality disor-
+                                        der questionnaires than members of the public.
+                                   MM   Null hypothesis: Big Brother contestants and members of the public will not differ in
+                                        their scores on personality disorder questionnaires.
+
+                                   The reason that we need the null hypothesis is because we cannot prove the experi-
+                                mental hypothesis using statistics, but we can reject the null hypothesis. If our data give us
+                                confidence to reject the null hypothesis then this provides support for our experimental
+                                hypothesis. However, be aware that even if we can reject the null hypothesis, this doesn’t
+                                prove the experimental hypothesis – it merely supports it. So, rather than talking about
+                                accepting or rejecting a hypothesis (which some textbooks tell you to do) we should be
+                                talking about ‘the chances of obtaining the data we’ve collected assuming that the null
+                                hypothesis is true’.
+                                   Using our Big Brother example, when we collected data from the auditions about the
+                                contestant’s personalities we found that 75% of them had a disorder. When we analyse our
+                                data, we are really asking, ‘Assuming that contestants are no more likely to have personal-
+                                ity disorders than members of the public, is it likely that 75% or more of the contestants
+                                would have personality disorders?’ Intuitively the answer is that the chances are very low:
+                                if the null hypothesis is true, then most contestants would not have personality disorders
+                                because they are relatively rare. Therefore, we are very unlikely to have got the data that
+                                we did if the null hypothesis were true.
+                                   What if we found that only 1 contestant reported having a personality disorder (about
+                                8%)? If the null hypothesis is true, and contestants are no different in personality than the
+                                general population, then only a small number of contestants would be expected to have
+                                a personality disorder. The chances of getting these data if the null hypothesis is true are,
+                                therefore, higher than before.
+                                    When we collect data to test theories we have to work in these terms: we cannot talk
+                                about the null hypothesis being true or the experimental hypothesis being true, we can
+                                only talk in terms of the probability of obtaining a particular set of data if, hypothetically
+                                speaking, the null hypothesis was true. We will elaborate on this idea in the next chapter.
+                                   Finally, hypotheses can also be directional or non-directional. A directional hypothesis
+                                states that an effect will occur, but it also states the direction of the effect. For example,
+                                ‘readers will know more about research methods after reading this chapter’ is a one-
+                                tailed hypothesis because it states the direction of the effect (readers will know more). A
+
+
+
+
+01-Field_R-4368-Ch-01.indd 28                                                                                                                28/02/2012 3:23:12 PM
+

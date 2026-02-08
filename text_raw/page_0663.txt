@@ -1,0 +1,66 @@
+     628                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  14.6.7.   The interaction between gender and personality 2
+                                 Gender interacted with how charismatic the date was (Output 14.3). We can report that
+                                 there was a significant interaction between the attractiveness of the date and the gender
+                                 of the participant, χ2(2) = 57.96, p < .0001. This effect suggests that the profile of ratings
+                                 across dates of different levels of charisma was different for men and women.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Using ggplot2 and stat.desc, plot a line graph
+                                                              and get the means for the personality × gender
+                                                              interaction.
+
+
+
+
+                                 : Charismatic
+                                 : Male
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 82.00     75.97   2.77      5.67       230.72    15.19       0.20
+                                 -----------------------------------------------------------------------
+                                 : Average : Male
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 71.000    69.533 3.197      6.538      306.533   17.508      0.252
+                                 -----------------------------------------------------------------------
+                                 : Dullard
+                                 : Male
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 49.00     60.30   3.63      7.43       396.36    19.91       0.33
+                                 -----------------------------------------------------------------------
+                                 : Charismatic
+                                 : Female
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 89.0000   88.2333 1.2361    2.5282      45.8402   6.7705     0.0767
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Female
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 68.000    69.067 2.926      5.984      256.823   16.026      0.232
+                                 -----------------------------------------------------------------------
+                                 : Dullard
+                                 : Female
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 48.0000   48.3000 0.7629    1.5602      17.4586   4.1784     0.0865
+                                 Output 14.9
+
+                                    The means tell us the meaning of this interaction (see Figure 14.7 and Output 14.9). The
+                                 graph shows the average male ratings of dates of different levels of charisma, ignoring how
+                                 attractive they were (blue line). The women’s scores are shown as a black line. The graph
+                                 shows almost the reverse pattern as for the attractiveness data; again male and female rat-
+                                 ings are very similar for dates with average amounts of charisma, but this time men show
+                                 more interest in dates who are dullards than women do, and women show slightly more
+                                 interest in very charismatic dates than men do. In general, this interaction seems to sug-
+                                 gest than women’s interest in dating a person is more influenced by their charisma than
+
+
+
+
+14-Field_R-4368-Ch-14.indd 628                                                                                                              28/02/2012 3:44:18 PM
+

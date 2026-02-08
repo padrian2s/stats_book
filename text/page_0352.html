@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Masuri R-patrat si criterii informationale in regresia logistica</h2>
+  <p>Pagina prezinta Cox-Snell R², Nagelkerke R² si criteriile informationale AIC/BIC ca masuri de evaluare a modelului logistic.</p>
+
+  <div class="definition-box">
+    <strong>Cox si Snell R²CS (ecuatia 8.9):</strong> R²CS = 1 - exp((-2LL(nou) - (-2LL(baseline))) / n). Nu atinge niciodata maximul teoretic de 1.
+  </div>
+  <div class="definition-box">
+    <strong>Nagelkerke R²N (ecuatia 8.10):</strong> Corecteaza R²CS astfel incat sa poata ajunge la 1. R²N = R²CS / (1 - exp(-(-2LL(baseline)/n))).
+  </div>
+  <div class="highlight-box">
+    <strong>AIC si BIC:</strong> AIC = -2LL + 2k. BIC = -2LL + 2k x log(n). Penalizeaza modelele cu mai multi predictori. Valori mai mici = model mai bun.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exista mai multe analogii R² in regresia logistica, fiecare cu propriul calcul. Hosmer-Lemeshow, Cox-Snell si Nagelkerke ofera perspective diferite asupra proportiei de varianta explicata. Toate servesc ca masuri ale semnificatiei substantive a modelului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Niciun R² nu este „corect" unic -- raportati mai multe masuri. Cox-Snell nu poate atinge 1, deci Nagelkerke il corecteaza. AIC/BIC sunt utile pentru comparatii: penalizeaza complexitatea modelului, prevenind supraajustarea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati cel putin doua masuri R² (de ex. Cox-Snell si Nagelkerke). Folositi AIC pentru a compara modele cu numar diferit de predictori. Modelul cu AIC mai mic este preferat.</p>
+    </div>
+  </div>
+</div>

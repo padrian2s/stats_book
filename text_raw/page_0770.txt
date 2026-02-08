@@ -1,0 +1,66 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                         735
+
+
+                   Next we need to make the data molten so that we can cast them into the wide format. To
+                do this we use the melt() function (see section 3.9.4). Remember that in this function we
+                differentiate variables that identify attributes of the scores (in this example, Group and row
+                tell us about a given score, for example, that it was the fifth score in the CBT group) from
+                the scores themselves (in this case the columns labelled Actions and Thoughts both contain
+                scores). Attributes are specified with the id option, and scores with the measured option.
+                Therefore, we can create a molten dataframe called ocdMelt by executing:
+                ocdMelt<-melt(ocdData,                 id     =   c("Group",          "row"),        measured   =   c("Actions",
+                "Thoughts"))
+
+                The data now look like this (I have edited out many cases to save space):
+                     Group row                     variable                 value
+                1      CBT   1                      Actions                    5
+                …        …   …                        …                        …
+                10     CBT 10                       Actions                    4
+                11      BT   1                      Actions                    4
+                …        …   …                        …                        …
+                19      BT   9                      Actions                    2
+                …        …   …                        …                        …
+                26      NT   6                      Actions                    4
+                27      NT   7                      Actions                    7
+                …        …   …                        …                        …
+                33     CBT   3                     Thoughts                   16
+                34     CBT   4                     Thoughts                   13
+                …        …   …                        …                        …
+                41      BT   1                     Thoughts                   14
+                42      BT   2                     Thoughts                   15
+                …        …   …                        …                        …
+                51      NT   1                     Thoughts                   13
+                …        …   …                        …                        …
+                60      NT 10                      Thoughts                   18
+
+                  The variable that differentiates whether the outcome measure was thoughts or actions
+                has been labelled variable and the variable that contains the frequencies of thoughts/
+                behaviours is called value. These labels are not that informative, so let’s rename them as
+                Outcome_Measure and Frequency using the names() function.
+                names(ocdMelt)<-c("Group", "row", "Outcome_Measure", "Frequency")
+
+                Executing this command takes the dataframe ocdMelt and assigns the names in c() to each
+                column. As such, our variables all now have names that relate to what they represent.
+                  Finally, we want to cast our data into the wide format using cast(). To do this we use a
+                formula in the form: variables specifying the rows ~ variables specifying the columns. In
+                this case, row tells us which row to place a score, and we want the Group and Outcome_
+                Measures variables split across different columns, so we’d use the formula:6 row ~ Group
+                + Outcome_Measures. Therefore, we can make a wide dataframe called ocdRobust by
+                executing:
+                ocdRobust<-cast(ocdMelt, row ~ Group + Outcome_Measure, value =
+                "Frequency")
+
+                Note that we have applied this command to the molten data set (ocdMelt). The value =
+                “Frequency” explicitly tells the function in which column to find the outcome variable
+                (without this command the function will take an educated guess, but it’s good practice to
+                be specific).
+                6
+                 It’s important that you specify Group and Outcome_Measure in this order becaue this arranges the data correctly
+                for Wilcox’s functions. If you use row ~ Outcome_Measures + Group then the resulting data would be structured
+                as CBT_Action, BT_Action, NT_Action, CBT_Thoughts, BT_Thoughts, NT_Thoughts.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 735                                                                                                     29/02/2012 6:33:47 PM
+

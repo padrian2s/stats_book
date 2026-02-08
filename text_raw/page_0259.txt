@@ -1,0 +1,53 @@
+     224                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 which is done using method = “spearman” for cor() and cor.test(), and type = “spearman”
+                                 for rcorr(). Let’s load the data into a dataframe and then create a dataframe by executing:
+                                 liarData = read.delim("The Biggest Liar.dat",              header = TRUE)
+
+                                 or if you haven’t set your working directory, execute this command and use the dialog box
+                                 to select the file:
+                                 liarData = read.delim(file.choose(),           header = TRUE)
+
+
+                                                             SELF-TEST
+
+                                                             ü See whether you can use what you have learned so
+                                                               far to compute a Spearman’s correlation between
+                                                               Position and Creativity.
+
+
+
+                                   To obtain the correlation coefficient for a pair of variables we can execute:
+                                 cor(liarData$Position, liarData$Creativity, method = "spearman")
+
+                                 Note that we have simply specified the two variables of interest, and then set the method
+                                 to be a Spearman correlation. The output of this command will be:
+                                 [1] -0.3732184
+
+                                 If we want a significance value for this correlation we could either use rcorr() by executing
+                                 (remembering that we have to first convert the dataframe to a matrix):
+                                 liarMatrix<-as.matrix(liarData[, c("Position", "Creativity")])
+                                 rcorr(liarMatrix)
+
+                                 or simply use cor.test(), which has the advantage that we can set a directional hypothesis.
+                                 I predicted that more creative people would tell better lies. Doing well in the competition
+                                 (i.e., telling better lies) actually equates to a lower number for the variable Position (first
+                                 place = 1, second place = 2 etc.), so we’re predicting a negative relationship. High scores
+                                 on Creativity should equate to a lower value of Position (because a low value means you
+                                 did well!). Therefore, we predict that the correlation will be less than zero, and we can
+                                 reflect this prediction by using alternative = “less” in the command:
+                                 cor.test(liarData$Position,         liarData$Creativity,         alternative               =     "less",
+                                 method = "spearman")
+
+
+        FIGURE 6.6
+        Charles
+        Spearman,
+        ranking furiously
+
+
+
+
+06-Field_R-4368-Ch-06.indd 224                                                                                                              28/02/2012 6:03:18 PM
+

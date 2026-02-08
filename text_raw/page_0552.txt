@@ -1,0 +1,64 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                         517
+
+
+                  We have used the by() and stat.desc() functions before to get descriptive statistics for
+                separate groups (see section 10.6.5 for more detail). Therefore, if we wanted to explore
+                the effects of alcohol and gender on the attractiveness of the dates selected, we could do so
+                by executing separate commands:
+                by(gogglesData$attractiveness, gogglesData$gender, stat.desc)
+                by(gogglesData$attractiveness, gogglesData$alcohol, stat.desc)
+
+                The resulting output is useful for interpreting the main effects of alcohol and gender
+                on the attractiveness of mates. However, we are also interested in how these variables
+                interact. This requires obtaining statistics for all combinations of alcohol and gender.
+                To do this we need to use the list() function to create a list of variables that we can
+                then feed into the by() function. If, for example, we execute list(gogglesData$alcohol,
+                gogglesData$gender) we create a list (just like a shopping list) that contains the variables
+                alcohol and gender. If we place this list within the by() function, then we will get descrip-
+                tive statistics for all combinations of levels of the variables within the list. To see what I
+                mean, execute:
+                by(gogglesData$attractiveness, list(gogglesData$alcohol,
+                gogglesData$gender), stat.desc)
+
+                   The resulting (edited) output is in Output 12.2. Notice that the descriptive statistics
+                are split by every combination of gender and alcohol, resulting in six different groups of
+                information. So, for example, we can see that in the no-alcohol condition, males typically
+                chatted up a female who was rated at about 67% on the attractiveness scale, whereas
+                females selected a male who was rated as 61% on that scale. These means will be useful in
+                interpreting the direction of any effects that emerge in the analysis.
+                : None
+                : Female
+                       median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                       60.000 60.625 1.752      4.143      24.554 4.9551   0.0817
+                ------------------------------------------------------------------
+                : 2 Pints
+                : Female
+                       median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                       62.500 62.500 2.315    5.473         42.857 6.547   0.105
+                -------------------------------------------------------------------
+                : 4 Pints
+                : Female
+                       median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                       55.000 57.500 2.500    5.912         50.000 7.071   0.123
+                -------------------------------------------------------------------
+                : None
+                : Male
+                       median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                       67.500 66.875 3.652    8.636         106.696 10.329 0.154
+                -------------------------------------------------------------------
+                : 2 Pints
+                : Male
+                median mean SE.mean CI.mean.0.95 var std.dev coef.var             67.500
+                66.875     4.426   10.465         156.696 12.518    0.187
+                -------------------------------------------------------------------
+                : 4 Pints
+                : Male
+                       median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                       32.500 35.625 3.831    9.059         117.411 10.836 0.304
+                Output 12.2
+
+
+
+
+12-Field_R-4368-Ch-12.indd 517                                                                                   29/02/2012 6:31:32 PM
+

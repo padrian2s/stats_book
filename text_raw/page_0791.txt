@@ -1,0 +1,60 @@
+     756                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 factors exist, and estimated the equation that describes them, it should be possible to also
+                                 estimate a person’s score on a factor, based on their scores for the constituent variables.
+                                 These scores are known as factor scores. As such, if we wanted to derive a score of socia-
+                                 bility for a particular person, we could place their scores on the various measures into
+                                 equation (17.3). This method is known as a weighted average. In fact, this method is overly
+                                 simplistic and rarely used, but it is probably the easiest way to explain the principle. For
+                                 example, imagine the six scales all range from 1 to 10 and that someone scored the follow-
+                                 ing: Talk1 (4), Social Skills (9), Interest (8), Talk2 (6), Selfish (8), and Liar (6). We could
+                                 put these values into equation (17.3) to get a score for this person’s sociability and their
+                                 consideration to others:
+
+                                        Sociability = 0.87Talk1 + 0.96SocialSkills + 0.92Interest
+                                                     + 0.00Talk2 − 0.10Selfish + 0.09Liar
+                                                    = (0.87 × 4) + (0.96 × 9) + (0.92 × 8) + (0.00 × 6)
+                                                     − (0.10 × 8) + (0.09 × 6)
+                                                    = 19.22
+                                                                                                                                         (17.4)
+                                   Consideration = 0.01Talk1 − 0.03Social Skills + 0.04Interest
+                                                  + 0.82Talk2 + 0.75Selfish + 0.70Liar
+                                                 = (0.01 × 4) − (0.03 × 9) + (0.04 × 8) + (0.82 × 6)
+                                                  + (0.75 × 8) + (0.70 × 6)
+                                                 = 15.21
+
+                                 The resulting scores of 19.22 and 15.21 reflect the degree to which this person is sociable
+                                 and their inconsideration to others, respectively. This person scores higher on sociability
+                                 than inconsideration. However, the scales of measurement used will influence the resulting
+                                 scores, and if different variables use different measurement scales, then factor scores for
+                                 different factors cannot be compared. As such, this method of calculating factor scores is
+                                 poor and more sophisticated methods are usually used.
+
+
+                                 17.3.3.1. The regression method 4
+                                 There are several sophisticated techniques for calculating factor scores that use factor score
+                                 coefficients as weights in equation (17.1) rather than using the factor loadings. The form
+                                 of the equation remains the same, but the bs in the equation are replaced with these factor
+                                 score coefficients. Factor score coefficients can be calculated in several ways. The simplest
+                                 way is the regression method. In this method the factor loadings are adjusted to take
+                                 account of the initial correlations between variables; in doing so, differences in units of
+                                 measurement and variable variances are stabilized.
+                                    To obtain the matrix of factor score coefficients (B) we multiply the matrix of factor load-
+                                 ings by the inverse (R−1) of the original correlation or R-matrix. You might remember from
+                                 the previous chapter that matrices cannot be divided (see section 16.4.4.1). Therefore,
+                                 if we want to divide by a matrix it cannot be done directly and instead we multiply by
+                                 its inverse. Therefore, by multiplying the matrix of factor loadings by the inverse of the
+                                 correlation matrix we are, conceptually speaking, dividing the factor loadings by the cor-
+                                 relation coefficients. The resulting factor score matrix, therefore, represents the relation-
+                                 ship between each variable and each factor, taking into account the original relationships
+                                 between pairs of variables. As such, this matrix represents a purer measure of the unique
+                                 relationship between variables and factors.
+                                    The matrices for the popularity data are shown below. The resulting matrix of factor score
+                                 coefficients, B, comes from the R (the program) output. The matrices R−1 and A can be multiplied
+
+
+
+
+17-Field_R-4368-Ch-17.indd 756                                                                                                                 29/02/2012 5:58:52 PM
+

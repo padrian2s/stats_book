@@ -1,0 +1,62 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                  847
+
+
+                summarizes this model; Output 18.9 shows the main statistics, and as we expect it has a
+                likelihood ratio of 0, and a p-value of 1, because it is a perfect fit of the data.
+                Formula:
+                ~Animal * Training * Dance
+
+                Statistics:
+                                          X^2 df P(> X^2)
+                Likelihood Ratio            0 0         1
+                Pearson                     0 0         1
+                Output 18.9
+
+                  Next we’ll fit the model with all of the main effects and two-way interactions. In other
+                words, we’ll remove the three-way interaction; because this model tells us the effect of
+                removing the three-way interaction we’ll call it threeWay. We could create this model by
+                respecifying the model with all terms except the three-way interaction:
+                threeWay <- loglm(~ Animal + Training + Dance + Animal:Training + Animal:Dance
+                + Dance:Training, data = CatDogContingencyTable)
+
+                This command uses the same format as before to create a model called threeWay. The only
+                difference (apart from that we have changed the name of the model) is that the three-way
+                interaction isn’t included. This is a lot of typing, so you could also consider using the
+                update() function (see R’s Souls’ Tip 7.2). Remember that this function allows us to take
+                an existing model and ‘update’ it. In the past we have updated models by adding in new
+                variables, but we can also remove them using this function. For example, to remove the
+                three-way interaction from the saturated model we would execute:
+                threeWay<-update(caturated, .~. -Animal:Training:Dance)
+
+                Remember that the .~. simply means ‘keep the same outcome variable and predictor as
+                before’; so, we’ve specified that we want to take the model called caturated, we want to keep
+                the same outcomes and predictors as before, but by including ‘−Animal:Training:Dance’ we
+                ask to remove the three-way interaction (the minus sign means ‘remove’). We can summa-
+                rize this model by executing:
+                summary(threeWay)
+
+                The pertinent parts of the resulting output are in Output 18.10. The model has a likeli-
+                hood ratio of 20.30, with 1 df and p < .001. It seems as though this model is a poor fit
+                to the data.
+
+                Formula:
+                . ~ Animal + Training + Dance + Animal:Training + Animal:Dance +
+                    Training:Dance
+
+                Statistics:
+                                      X^2 df    P(> X^2)
+                Likelihood Ratio 20.30491 1 6.603088e-06
+                Pearson          20.77759 1 5.158318e-06
+                Output 18.10
+
+                To compare models is very easy, we just subtract the likelihood ratios, and the degrees of
+                freedom. But we’re kind of lazy, and so we’ll use the anova() function, which will do this
+                for us (see section 7.8.4). We can compare the saturated model to the one without the
+                three-way interaction by executing:
+                anova(caturated, threeWay)
+
+
+
+
+18-Field_R-4368-Ch-18.indd 847                                                                                  29/02/2012 6:39:58 PM
+

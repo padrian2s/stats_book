@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Diagrama de Împrăștiere (Scatterplot) — Introducere</h2>
+
+  <p>Pagina introduce secțiunea despre scatterploturi și exemplul practic cu anxietatea la examen și performanța la examen.</p>
+
+  <div class="definition-box">
+    <strong>Scatterplot (diagramă de împrăștiere):</strong> Un grafic care reprezintă scorurile fiecărei persoane pe o variabilă în raport cu scorurile pe altă variabilă. Permite vizualizarea relațiilor, tipului de relație și identificarea outlierilor.
+  </div>
+
+  <div class="definition-box">
+    <strong>Outlier:</strong> Un caz care diferă substanțial de tendința generală a datelor. Outlierii pot influența puternic procedurile statistice.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplul practic:</strong> Un psiholog a măsurat anxietatea la examen (EAQ, scor 0-100) și performanța la examen (procent) pentru a investiga relația dintre ele.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Încărcarea datelor:</strong>
+    <code>examData &lt;- read.delim("Exam Anxiety.dat", header = TRUE)</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Scatterplotul este unul dintre cele mai informative grafice din statistică. El permite vizualizarea simultană a: direcției relației (pozitivă/negativă), formei relației (lineară/curbată), puterii relației (cât de aproape sunt punctele de o linie) și a outlierilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Un scatterplot este esențial înainte de orice analiză de corelație sau regresie. El poate dezvălui: relații neliniare pe care corelația Pearson nu le captează, grupuri distincte în date, și outlieri care pot distorsiona rezultatele. Este un instrument de diagnostic, nu doar de prezentare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Exemplul anxietate-performanță este clasic în psihologia educațională. Ne așteptăm la o relație negativă: anxietate mare → performanță scăzută. Scatterplotul va confirma sau infirma această așteptare și va arăta dacă relația este liniară sau nu.</p>
+    </div>
+  </div>
+</div>

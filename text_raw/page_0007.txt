@@ -1,0 +1,61 @@
+        vi                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                     2.3.   Populations and samples 1                                                                     36
+                                     2.4.   Simple statistical models 1                                                                   36
+                                            2.4.1.     The mean: a very simple statistical model 1                                        36
+                                            2.4.2.     Assessing the fit of the mean: sums of squares, variance
+                                                       and standard deviations 1                                                          37
+                                            2.4.3.     Expressing the mean as a model 2                                                   40
+                                     2.5.   Going beyond the data 1                                                                       41
+                                            2.5.1.     The standard error 1                                                               42
+                                            2.5.2.     Confidence intervals 2                                                             43
+                                     2.6.   Using statistical models to test research questions 1                                         49
+                                            2.6.1.     Test statistics 1                                                                  53
+                                            2.6.2.     One- and two-tailed tests 1                                                        55
+                                            2.6.3.     Type I and Type II errors 1                                                        56
+                                            2.6.4.     Effect sizes 2                                                                     57
+                                            2.6.5.     Statistical power 2                                                                58
+                                            What have I discovered about statistics? 1                                                    59
+                                            Key terms that I’ve discovered                                                                60
+                                            Smart Alex’s tasks                                                                            60
+                                            Further reading                                                                               60
+                                            Interesting real research                                                                     61
+
+
+                                 3		 The R environment                                                                                  62
+                                     3.1.   What will this chapter tell me? 1                                                             62
+                                     3.2.   Before you start 1                                                                            63
+                                            3.2.1.     The R-chitecture 1                                                                 63
+                                            3.2.2.     Pros and cons of R 1                                                               64
+                                            3.2.3.     Downloading and installing R 1                                                     65
+                                            3.2.4.     Versions of R 1                                                                    66
+                                     3.3.   Getting started 1                                                                             66
+                                            3.3.1.     The main windows in R 1                                                            67
+                                            3.3.2.     Menus in R 1                                                                       67
+                                     3.4.   Using R 1                                                                                     71
+                                            3.4.1.     Commands, objects and functions 1                                                  71
+                                            3.4.2.     Using scripts 1                                                                    75
+                                            3.4.3.     The R workspace 1                                                                  76
+                                            3.4.4.     Setting a working directory 2                                                      77
+                                            3.4.5.     Installing packages 1                                                              78
+                                            3.4.6.     Getting help 1                                                                     80
+                                     3.5.   Getting data into R 1                                                                         81
+                                            3.5.1.     Creating variables 1                                                               81
+                                            3.5.2.     Creating dataframes 1                                                              81
+                                            3.5.3.     Calculating new variables from exisiting ones 1                                    83
+                                            3.5.4.     Organizing your data 1                                                             85
+                                            3.5.5.     Missing values 1                                                                   92
+                                     3.6.   Entering data with R Commander 1                                                              92
+                                            3.6.1.	Creating variables and entering data with R Commander 1                               94
+                                            3.6.2.     Creating coding variables with R Commander 1                                       95
+                                     3.7.   Using other software to enter and edit data 1                                                 95
+                                            3.7.1.     Importing data 1                                                                   97
+                                            3.7.2.     Importing SPSS data files directly 1                                               99
+
+
+
+
+00-Field_R-4368-Prelims.indd 6                                                                                                            29/02/2012 5:52:36 PM
+

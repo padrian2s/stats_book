@@ -1,0 +1,57 @@
+     602                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  R packages used in this chapter
+                                   compute.es                                nlme
+                                   ez                                        pastecs
+                                   ggplot2                                   reshape
+                                   multcomp                                  WRS
+
+
+
+                                  R functions used in this chapter
+                                   Anova()                                   lme()
+                                   aov()                                     melt()
+                                   by()                                      pairdepb()
+                                   cast()                                    rmanova()
+                                   contrasts()                               rmanovab()
+                                   ezANOVA()                                 rmmcp()
+                                   ggplot()                                  stat.desc()
+                                   gl()                                      summary()
+                                   glht()                                    update()
+                                   lm()
+
+
+
+                                  Key terms that I’ve discovered
+                                   Compound symmetry                         Mauchly’s test
+                                   Greenhouse–Geisser correction             Repeated-measures ANOVA
+                                   Huynh–Feldt correction                    Sphericity
+                                   Lower bound
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: Students often worry about the consistency of marking between lecturers.
+                                       Lecturers obtain reputations for being ‘hard’ or ‘light’ markers (or to use the stu-
+                                       dents’ terminology, ‘evil manifestations from Beelzebub’s bowels’ and ‘nice people’),
+                                       but there is often little to substantiate these reputations. A group of students put
+                                       the idea to the test by submitting the same essays to four different lecturers. The
+                                       mark given by each lecturer was recorded for each of the eight essays. This design
+                                       is repeated measures because every lecturer marked every essay. The independent
+                                       variable was the lecturer who marked the report and the dependent variable was the
+                                       percentage mark given. The data are in the file TutorMarks.dat. Conduct a one-way
+                                       ANOVA on these data by hand. 2
+                                  MM   Task 2: Repeat the analysis above using R and interpret the results. 2
+                                  MM   Task 3: Imagine I wanted to look at the effect alcohol has on the roving eye. The ‘rov-
+                                       ing eye’ effect is the propensity of people in relationships to ‘eye up’ members of the
+                                       opposite sex. I took 20 men and fitted them with incredibly sophisticated glasses that
+
+
+
+
+13-Field_R-4368-Ch-13.indd 602                                                                                                             29/02/2012 5:51:14 PM
+

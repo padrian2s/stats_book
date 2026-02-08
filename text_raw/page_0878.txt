@@ -1,0 +1,61 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                   843
+
+
+                (in which model is the name of the model). For the saturated model, the expected values
+                will be the same as the raw data (because the model is a perfect fit of the data), but for the
+                second model these expected values will be the same as the expected cell values for the
+                chi-square test that we computed at the beginning of the chapter (i.e., 14.44, 23.56, 61.56,
+                and 100.44).
+                   To create a mosaic plot for the saturated model we can simply execute:
+                mosaicplot(catSaturated$fit, shade = TRUE, main = "Cats: Saturated Model")
+
+                This command will create a plot of the expected values from the catSaturated model,
+                it gives it a title of ‘Cats: Saturated Model’, and shades it to highlight significant areas.
+                Similarly, the expected values for the second model can be plotted by executing:
+                mosaicplot(catNoInteraction$fit, shade = TRUE, main = "Cats: Expected Values")
+
+
+
+
+                  18.9.3.   Output from loglinear analysis as a chi-square test 2
+                Output 18.7 shows the output of the saturated model and Output 18.8 the model without
+                the interaction term – I’ve cut out some of the boring details that you don’t need to worry
+                about. The summary of the saturated model shows that the model is not significant. In fact,
+                the chi-square is zero, and the p-value is 1. Remember that these are goodness-of-fit tests,
+                which means that they test whether the expected values from the model deviate from the
+                observed data. A non-significant result therefore means a good fit. In fact, the statistic is
+                0 (and p-value is 1) because this model fits the data perfectly: the expected values are the
+                same as the actual data.
+                Formula:
+                ~Training + Dance + Training:Dance
+
+                Statistics:
+                                          X^2 df P(> X^2)
+                Likelihood Ratio            0 0         1
+                Pearson                     0 0         1
+                Output 18.7
+                   In the second model, we drop the interaction term. This term allowed the proportion of
+                cats that danced to vary across conditions. In other words, it allowed an association between
+                the Dance and Training variables. When this association is removed from the model, the
+                model does not fit the data well any more: likelihood ratio and Pearson chi-square test are
+                very similar, and both are highly significant, which means that the model deviates signifi-
+                cantly from the data. In other words, when we remove the association between Dance and
+                Training, the model becomes a poor fit to the data. This is what the chi-square test that
+                we did at the beginning of the chapter measures: what is the effect of the association or
+                interaction between Dance and Training on cell frequencies. Note that the values of the
+                likelihood ratio and chi-square test in Output 18.8 are the same as those we computed at
+                the start of the chapter.
+                Formula:
+                ~Training + Dance
+
+                Statistics:
+                                      X^2 df    P(> X^2)
+                Likelihood Ratio 24.93159 1 5.940113e-07
+                Pearson          25.35569 1 4.767434e-07
+                Output 18.8
+
+
+
+
+18-Field_R-4368-Ch-18.indd 843                                                                                   29/02/2012 6:39:57 PM
+

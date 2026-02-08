@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Explorarea datelor si verificarea asumptiilor pentru t-test independent</h2>
+  <p>Pagina arata explorarea vizuala a datelor (boxplot, bar chart) si statisticile descriptive cu by() si stat.desc().</p>
+
+  <div class="figure-box">
+    <strong>Figura 9.5:</strong> Boxplot al datelor de anxietate. Distributiile sunt relativ similare in cele doua grupuri. Grupul Real Spider are o extindere mai mare sub mediana.
+  </div>
+  <div class="highlight-box">
+    <strong>Statistici descriptive (Output 9.2):</strong> Picture: M = 40, SD = 9.29, SE = 2.68, Shapiro-Wilk p = .852. Real Spider: M = 47, SD = 11.03, SE = 3.18, Shapiro-Wilk p = .621. Ambele grupuri trec testul de normalitate.
+  </div>
+  <div class="highlight-box">
+    <strong>Cod R:</strong> by(spiderLong$Anxiety, spiderLong$Group, stat.desc, basic = FALSE, norm = TRUE). Combina by() cu stat.desc() pentru statistici descriptive per grup.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Explorarea datelor confirma ca asumptiile sunt indeplinite: distributiile sunt relativ normale (Shapiro-Wilk nesemnificativ in ambele grupuri) si variantele sunt comparabile. Boxplot-ul arata distributii similare, cu Real Spider avand o mediana mai mare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>SE = SD/sqrt(N): Picture SE = 9.293/sqrt(12) = 2.68; Real SE = 11.029/sqrt(12) = 3.18. Shapiro-Wilk p > .05 inseamna ca nu putem respinge normalitatea. Barele de eroare suprapuse sugereaza ca diferenta poate sa nu fie semnificativa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Intotdeauna explorati datele vizual inainte de a rula teste. Boxplot-urile arata outlieri si simetria. stat.desc() cu norm = TRUE include automat testul Shapiro-Wilk. Raportati M, SD si SE in tabele.</p>
+    </div>
+  </div>
+</div>

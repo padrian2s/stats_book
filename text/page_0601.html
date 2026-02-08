@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Alegerea contrastelor ortogonale</h2>
+  <p>Se definesc trei contraste ortogonale: (1) parti vs. intreg (ochi+testicol vs. stick insect+larva), (2) testicol vs. ochi, (3) stick insect vs. larva witchetty. Contrastele sunt setate folosind cbind() si functia contrasts().</p>
+
+  <div class="highlight-box">
+    <strong>Contraste definite</strong>: PartvsWhole = c(1,-1,-1,1); TesticlevsEye = c(0,-1,1,0); StickvsGrub = c(-1,0,0,1). Se seteaza cu contrasts(longBush$Animal) &lt;- cbind(PartvsWhole, TesticlevsEye, StickvsGrub).
+  </div>
+
+  <div class="definition-box">
+    <strong>Logica contrastelor</strong>: Alimentele care seamana cu parti ale corpului uman (ochi, testicol) ar putea fi mai dezgustatoare decat cele intregi (stick insect, larva). Primul contrast testeaza aceasta ipoteza.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele ortogonale sunt definite pe baza ipotezelor de cercetare: se testeaza daca alimentele care seamana cu parti ale corpului provoaca greata mai rapid. Contrastele suplimentare separa efectele in cadrul fiecarei categorii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Contrastele trebuie sa fie ortogonale (independente) pentru sume de patrate de tip III. In codurile de contrast, numerele pozitive sunt comparate cu cele negative, iar zero indica excluderea grupului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Definiti contrastele INAINTE de a rula analiza. Contrastele ar trebui sa reflecte ipoteze specifice, nu comparatii aleatorii. Verificati setarea cu longBush$Animal.</p>
+    </div>
+  </div>
+</div>

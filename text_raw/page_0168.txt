@@ -1,0 +1,62 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                       133
+
+
+
+
+                                 R ’ s S o u l s ’ T i p 4 .1           Saving graphs 3
+
+
+                    By default ggsave() saves plots in your working directory (which hopefully you have set as something sensible). I
+                    find it useful sometimes to set up a specific location for saving images and to feed this into the ggsave() function.
+                    For example, executing:
+
+                    imageDirectory<-file.path(Sys.getenv("HOME"),                     "Documents",        "Academic",        "Books",
+                    "Discovering Statistics", "DSUR I Images")
+
+                    uses the file.path() and Sys.getenv() functions to create an object imageDirectory which is a text string defining
+                    a folder called ‘DSUR I Images’, which is in a folder called ‘Discovering Statistics’ in a folder called ‘Books’ in a
+                    folder called ‘Academic’ which is in my main ‘Documents’ folder. On my computer (an iMac) this command sets
+                    imageDirectory to be:
+
+                    "/Users/andyfield/Documents/Academic/Books/Discovering Statistics/DSUR I Images"
+
+                    Sys.getenv(“HOME”) is a quick way to get the filepath of your home directory (in my case /Users/andy-
+                    field/), and we use the file.path() function to paste the specified folder names together in an intelligent
+                    way based on the operating system that you use. Because I use a Mac it has connected the folders using
+                    an ‘/’, but if I used Windows it would have used ‘\\’ instead (because this is the symbol Windows uses to
+                    denote folders).
+                        Having defined this location, we can use it to create a file path for a new image:
+
+                    imageFile <- file.path(imageDirectory,"Graph.png")
+                    ggsave(imageFile)
+
+                    This produces a text string called imageFile, which is the filepath we have just defined (imageDirectory) with the
+                    filename that we want (Graph.png) added to it. We can reuse this code for a new graph by just changing the
+                    filename specified in imageFile:
+
+                    imageFile <- file.path(imageDirectory,"Outlier Amazon.png")
+                    ggsave(imageFile)
+
+
+
+
+                  Earlier in the chapter we mentioned a study that looked at ratings of Facebook profile
+                pictures (rated on coolness, fashion, attractiveness and glamour) and predicting them from
+                how highly the person posting the picture scores on narcissism (Ong et al., 2011). The data
+                are in the file FacebookNarcissism.dat.
+                  First set your working directory to be the location of the data file (see section 3.4.4).
+                Then create a dataframe called facebookData by executing the following command:
+                facebookData <- read.delim("FacebookNarcissism.dat", header = TRUE)
+
+                Figure 4.10 shows the contents of the dataframe. There are four variables:
+                    1 id: a number indicating from which participant the profile photo came.
+                    2 NPQC_R_Total: the total score on the narcissism questionnaire.
+                    3 Rating_Type: whether the rating was for coolness, glamour, fashion or attractiveness
+                      (stored as strings of text).
+                    4 Rating: the rating given (on a scale from 1 to 5).
+
+
+
+
+04-Field_R-4368-Ch-04.indd 133                                                                                                     28/02/2012 8:06:13 PM
+

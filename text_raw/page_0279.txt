@@ -1,0 +1,38 @@
+     244                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                       at their degree grades for my statistics course at the end of their first year at univer-
+                                       sity: first, upper second, lower second or third class. I also asked these students what
+                                       grade they got in their GCSE maths exams. In the UK, GCSEs are school exams taken
+                                       at age 16 that are graded A, B, C, D, E or F (an A grade is better than all of the lower
+                                       grades). The data for this study are in the file grades.csv. Carry out the appropriate
+                                       analysis to see if GCSE maths grades correlate with first-year statistics grades. 1
+
+                                 Answers can be found on the companion website.
+
+
+
+                                 Further reading
+                                 Chen, P. Y., & Popovich, P. M. (2002). Correlation: Parametric and nonparametric measures.
+                                   Thousand Oaks, CA: Sage.
+                                 Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                                   might prefer his Fundamental Statistics for the Behavioral Sciences, also in its 6th edition, 2007.
+                                   Both are excellent texts that are a bit more technical than this book, so they are a useful next step.)
+                                 Miles, J. N. V., & Banyard, P. (2007). Understanding and using statistics in psychology: A practical
+                                   introduction. London: Sage. (A fantastic and amusing introduction to statistical theory.)
+                                 Wright, D. B.,& London, K. (2009). First steps in statistics (2nd ed.). London: Sage. (This book is a
+                                   very gentle introduction to statistical theory.)
+
+
+
+
+                                 Interesting real research
+                                 Chamorro-Premuzic, T., Furnham, A., Christopher, A. N., Garwood, J., & Martin, N. (2008). Birds
+                                   of a feather: Students’ preferences for lecturers’ personalities as predicted by their own personal-
+                                   ity and learning approaches. Personality and Individual Differences, 44, 965–976.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 244                                                                                                                     28/02/2012 6:03:32 PM
+

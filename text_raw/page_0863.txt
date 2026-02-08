@@ -1,0 +1,57 @@
+     828                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                           The chi-square test
+
+
+
+           • If you want to test the relationship between two categorical variables you can do this with the chi-square test.
+           • Look at the value of the chi-squared test; if the p-value is less than .05 then there is a significant relationship between your
+             two variables.
+           • Check to make sure that no expected frequencies are less than 5.
+           • Look at the crosstabulation table to work out what the relationship between the variables is. Better still, look out for significant
+             standardized residuals (values outside of ±1.96), and calculate the odds ratio.
+           • Report the χ2 statistic, the degrees of freedom and the significance value. Also report the contingency table.
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 18.1 Ihappy?
+                                                                               s the black American
+                                                                                       1
+
+
+            Beckham, A. S. (1929). Journal of Abnormal and Social Psychology, 24, 186–190.
+
+            When I was doing my psychology degree I spent a lot of time reading about the civil rights movement in the
+            USA. Although I was supposed to be reading psychology, I became more interested in Malcolm X and Martin
+            Luther King Jr. This is why I find Beckham’s 1929 study of black Americans such an interesting piece of research.
+            Beckham was a black American academic who founded the psychology laboratory at Howard University,
+            Washington, DC, and his wife Ruth was the first black woman ever to be awarded a Ph.D. (also in psychology)
+            at the University of Minnesota. The article needs to be placed within the era in which it was published. To put
+            some context on the study, it was published 36 years before the Jim Crow laws were finally overthrown by the
+            Civil Rights Act of 1964, and in a time when black Americans were segregated, openly discriminated against and
+            were victims of the most abominable violations of civil liberties and human rights. For a richer context I suggest
+            reading James Baldwin’s superb novel The Fire Next Time. Even the language of the study and the data from it
+            are an uncomfortable reminder of the era in which it was conducted.
+                Beckham sought to measure the psychological state of black Americans with three questions put to 3443
+            black Americans from different walks of life. He asked them whether they thought black Americans were happy,
+            whether they personally were happy as a black American, and whether black Americans should be happy. They
+            could answer only yes or no to each question. By today’s standards the study is quite simple, and he did no
+            formal statistical analysis of his data (Fisher’s article containing the popularized version of the chi-square test
+            was published only 7 years earlier in a statistics journal that would not have been read by psychologists). I love
+            this study, though, because it demonstrates that you do not need elaborate methods to answer important and
+            far-reaching questions; with just three questions, Beckham told the world an enormous amount about very real
+            and important psychological and sociological phenomena.
+                           The frequency data (number of yes and no responses within each employment category) from this
+                       study are in the file Beckham1929.dat. Labcoat Leni wants you to carry out three chi-square tests
+                       (one for each question that was asked). What conclusions can you draw?
+                           Answers are in the additional material on the companion website.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 828                                                                                                                            29/02/2012 6:39:47 PM
+

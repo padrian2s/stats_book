@@ -1,0 +1,60 @@
+     808                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  R functions used in this chapter
+                                   abs()                                     hist()
+                                   alpha()                                   kmo()
+                                   as.matrix()                               mean()
+                                   c()                                       nrow()
+                                   cat()                                     plot()
+                                   cbind()                                   polychor()
+                                   cor()                                     principal()
+                                   cortest.bartlett()                        print.psych()
+                                   det()                                     residual.stats()
+                                   factor.model()                            round()
+                                   factor.residuals()                        sqrt()
+                                   factor.structure()                        sum()
+                                   ggplot2()                                 upper.tri()
+
+
+
+                                  Key terms that I’ve discovered
+                                   Alpha factoring                           Kaiser–Meyer–Olkin (KMO) measure of
+                                   Bartlett’s test of sphericity                sampling adequacy
+                                   Common variance                           Latent variable
+                                   Communality                               Oblique rotation
+                                   Component matrix                          Orthogonal rotation
+                                   Confirmatory factor analysis (CFA)        Pattern matrix
+                                   Cronbach’s α                              Principal components analysis (PCA)
+                                   Direct oblimin                            Promax
+                                   Extraction                                Quartimax
+                                   Factor                                    Random variance
+                                   Factor analysis                           Rotation
+                                   Factor loading                            Scree plot
+                                   Factor matrix                             Singularity
+                                   Factor scores                             Split-half reliability
+                                   Factor transformation matrix,             Structure matrix
+                                   Kaiser’s criterion                        Unique variance
+                                                                             Varimax
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: The University of Sussex is constantly seeking to employ the best people
+                                       possible as lecturers (no, really, it is). Anyway, they wanted to revise a questionnaire
+                                       based on Bland’s theory of research methods lecturers. This theory predicts that good
+                                       research methods lecturers should have four characteristics: (1) a profound love
+                                       of statistics; (2) an enthusiasm for experimental design; (3) a love of teaching; and
+                                       (4) a complete absence of normal interpersonal skills. These characteristics should
+                                       be related (i.e., correlated). The ‘Teaching of Statistics for Scientific Experiments’
+                                       (TOSSE) already existed, but the university revised this questionnaire and it became
+                                       the ‘Teaching of Statistics for Scientific Experiments – Revised’ (TOSSE–R). They
+
+
+
+
+17-Field_R-4368-Ch-17.indd 808                                                                                                               29/02/2012 5:59:12 PM
+

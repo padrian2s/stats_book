@@ -1,0 +1,46 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                    115
+
+
+
+                                          Male                                    Female
+                        Partner’s Face             Own Face       Partner’s Face           Own Face
+                                 69                       33             70                     97
+                                 76                       26             74                     80
+                                 70                       10             64                     88
+                                 76                       51             43                    100
+                                 72                       34             51                    100
+                                 65                       28             93                     58
+                                 82                       27             48                     95
+                                 71                       9              51                     83
+                                 71                       33             74                     97
+                                 75                       11             73                     89
+                                 52                       14             41                     69
+                                 34                       46             84                     82
+
+                Answers can be found on the companion website.
+
+
+
+                Further reading
+                There are many good introductory R books on the market that go through similar material to this
+                chapter. Here a few:
+
+                Crawley, M. (2007). The R book. Chichester: Wiley. (A really good and thorough book. You could
+                   also try his Statistics: An Introduction Using R, published by Wiley in 2005.)
+                Venables, W. N., & Smith, D. M., and the R Development Core Team (2002). An introduction to R.
+                   Bristol: Network Theory.
+                Zuur, A. F., Ieno, E. N., & Meesters, E. H. W. G. (2009) A beginner’s guide to R. Dordrecht:
+                   Springer-Verlag.
+
+                There are also many good web resources:
+
+                • The main project website: http://www.r-project.org/
+                • Quick-R, a particular favourite of mine, is an excellent introductory website: http://www.stat
+                  methods.net/index.htm
+                • John Fox’s R Commander website: http://socserv.mcmaster.ca/jfox/Misc/Rcmdr/
+
+
+
+
+03-Field_R-4368-Ch-03.indd 115                                                                                     28/02/2012 3:26:07 PM
+

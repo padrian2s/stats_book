@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Verificarea independentei covariabilei si introducerea modelului ANCOVA</h2>
+  <p>Pagina demonstreaza verificarea independentei covariabilei de variabila independenta si incepe constructia modelului ANCOVA in R.</p>
+
+  <div class="highlight-box">
+    <strong>Verificarea independentei covariabilei</strong>: Se ruleaza o ANOVA cu partnerLibido ca VD si dose ca predictor. Intrebarea: libidoul partenerului difera semnificativ intre grupurile de doza?
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 11.2 - ANOVA pe covariabila</strong>:
+    dose: df=2, SS=12.769, MS=6.385, F=1.98, p=.16 (nesemnificativ);
+    Residuals: df=27, SS=87.097, MS=3.226.
+    Concluzie: covariabila (partnerLibido) NU difera semnificativ intre grupurile de Viagra, deci poate fi utilizata ca covariabila in ANCOVA.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Constructia modelului ANCOVA</strong>:
+    ANOVA simpla: viagraModel &lt;- aov(libido ~ dose, data=viagraData);
+    ANCOVA: viagraModel &lt;- aov(libido ~ dose + partnerLibido, data=viagraData).
+    Se adauga "+ partnerLibido" la lista de predictori. Dar atentie la ordinea predictorilor!
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Rezultatul ANOVA pe covariabila (p = .16) confirma ca libidoul partenerilor este similar in cele trei grupuri de doza, permitand utilizarea lui ca covariabila. Modelul ANCOVA se construieste adaugand covariabila ca predictor suplimentar in formula aov(). Insa ordinea predictorilor conteaza - aceasta este discutata in detaliu in paginile urmatoare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Verificarea independentei este un pas OBLIGATORIU inainte de ANCOVA. Daca covariabila difera intre grupuri (p < .05), ANCOVA nu va "controla" aceste diferente - va doar confunda interpretarea. ANCOVA este o extensie naturala a ANOVA: aceeasi functie aov(), cu un predictor in plus.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, ANCOVA se ruleaza cu aceeasi functie aov() ca si ANOVA, adaugand covariabila cu "+". Formula generala: aov(VD ~ covariabila + VI, data=date). Ordinea conteaza pentru sumele de patrate de Tip I (default-ul R) dar NU pentru Tip III.</p>
+    </div>
+  </div>
+</div>

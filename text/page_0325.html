@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Examinarea detaliată a cazurilor cu reziduuri mari — Output 7.6</h2>
+  <p>Pagina prezintă Output 7.6 cu valorile variabilelor și reziduurile standardizate pentru cele 12 cazuri cu reziduuri mari, și începe analiza Cook's distance și leverage.</p>
+
+  <div class="highlight-box">
+    <strong>Output 7.6:</strong> Cele 12 cazuri cu reziduuri standardizate peste |2|, cu valorile variabilelor originale. Cazul 169 (reziduu = 3.09) și cazul 164 (reziduu = -2.63) sunt cele mai extreme. Modelul prezice slab aceste cazuri.
+  </div>
+  <div class="highlight-box">
+    <strong>Cod R:</strong> album2[album2$large.residual, c("sales", "airplay", "attract", "adverts", "standardized.residuals")] — selectează doar cazurile și coloanele de interes.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Examinarea detaliată a cazurilor problematice arată de ce modelul le prezice slab. De exemplu, cazul 1 (vânzări = 330.000 cu publicitate de doar 10.256£) sugerează un factor neincluded (poate calitatea muzicii). 6% peste pragul |2| este acceptabil. Doar cazul 169 (peste |3|) necesită investigare suplimentară.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Subsetting-ul R cu [rânduri, coloane] este un instrument puternic de investigare. Puteți examina orice combinație de cazuri și variabile. Reziduurile mari indică cazuri pe care modelul le explică slab — pot sugera predictori lipsă sau relații nelineare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Examinați cazurile extreme individual: ce au în comun? Ce le face diferite? Răspunsurile pot sugeri predictori noi sau subgrupuri în date. Nu eliminați automat — investigați mai întâi motivul erorii de predicție.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+     458                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Notice that the degrees of freedom have changed to reflect how the F-ratio was calculated.
+                                 I’ve also included an effect size measure (have a go at calculating this as we did for the main
+                                 F-ratio and see if you get the same value). Also, we have now reported that the F-value was
+                                 significant at a value less than the criterion value of .01. We can also report our planned
+                                 contrasts or group comparisons:
+
+                                   MM   Planned contrasts revealed that taking any dose of Viagra significantly increased
+                                        libido compared to having a placebo, t(12) = 2.47, p < .05 (one-tailed), and that tak-
+                                        ing a high dose significantly increased libido compared to taking a low dose, t(12) =
+                                        2.03, p < .05 (one-tailed).
+                                   MM   Despite fairly large effect sizes, Bonferroni tests revealed non-significant differences
+                                        between the low-dose group and both the placebo, p = .845, d = −0.77, and high-
+                                        dose, p = .196, d = −1.24, groups. The high-dose group, however, had a mean almost
+                                        2 standard deviations bigger than the placebo group, p = .025, d = −1.93.
+
+
+
+
+                                   What have I discovered about statistics? 1
+                                   This chapter has introduced you to analysis of variance (ANOVA), which is the topic of
+                                   the next few chapters also. One-way independent ANOVA is used in situations when you
+                                   want to compare several means, and you’ve collected your data using different partici-
+                                   pants in each condition. I started off explaining that if we just do lots of t-tests on the
+                                   same data then our Type I error rate becomes inflated. Hence we use ANOVA instead.
+                                   I looked at how ANOVA can be conceptualized as a general linear model (GLM) and
+                                   so is in fact the same as multiple regression. Like multiple regression, there are three
+                                   important measures that we use in ANOVA: the total sum of squares, SST (a measure
+                                   of the variability in our data), the model sum of squares, SSM (a measure of how much
+                                   of that variability can be explained by our experimental manipulation), and SSR (a mea-
+                                   sure of how much variability can’t be explained by our experimental manipulation). We
+                                   discovered that, crudely speaking, the F-ratio is just the ratio of variance that we can
+                                   explain to the variance that we can’t. We also discovered that a significant F-ratio tells
+                                   us only that our groups differ, not how they differ. To find out where the differences lie
+                                   we have two options: specify specific contrasts to test hypotheses (planned contrasts), or
+                                   test every group against every other group (post hoc tests). The former are used when
+                                   we have generated hypotheses before the experiment, whereas the latter are for explor-
+                                   ing data when no hypotheses have been made. Finally, we discovered how to implement
+                                   these procedures in R.
+                                      We also saw that my life was changed by a letter that popped through the letterbox
+                                   one day saying only that I could go to the local grammar school if I wanted to. When
+                                   my parents told me, rather than being in celebratory mood, they were very downbeat;
+                                   they knew how much it meant to me to be with my friends and how I had got used to my
+                                   apparent failure. Sure enough, my initial reaction was to say that I wanted to go to the
+                                   local school. I was unwavering in this view. Unwavering, that is, until my brother con-
+                                   vinced me that being at the same school as him would be really cool. It’s hard to measure
+                                   how much I looked up to him, and still do, but the fact that I willingly subjected myself
+                                   to a lifetime of social dysfunction just to be with him is a measure of sorts. As it turned
+                                   out, being at school with him was not always cool – he was bullied for being a boffin (in
+                                   a school of boffins) and being the younger brother of a boffin made me a target. Luckily,
+                                   unlike my brother, I was not a boffin and played football, which seemed to be good
+                                   enough reasons for them to leave me alone. Most of the time.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 458                                                                                                               29/02/2012 6:17:12 PM
+

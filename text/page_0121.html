@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Organizarea datelor - variabile de grupare si masurari repetate (continuare Sectiunea 3.5.4)</h2>
+  <p>Variabilele de grupare (factori) definesc apartanenta la un grup (ex: barbat/femeie). Masurarile repetate (within-subjects) au cate o coloana pentru fiecare conditie. Exemplu: perceptia durerii la stimuli calzi si reci.</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.8 - Introducerea datelor</strong>: Date de la entitati diferite merg in randuri diferite. Date de la aceeasi entitate merg in coloane diferite. Variabilele between-groups = o coloana. Variabilele within-subjects = coloane separate pentru fiecare conditie.
+  </div>
+
+  <div class="definition-box">
+    <strong>Variabila de grupare (factor)</strong>: O variabila care foloseste numere/etichete pentru a indica apartanenta la un grup (ex: 0 = barbat, 1 = femeie). In R, se creeaza cu factor(). Nu poate fi in doua grupuri simultan (design between-subjects).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tabelul 3.6 prezinta un set de date cu 10 participanti (5 lectori si 5 studenti), incluzand: nume, data nasterii, job, numar de prieteni, consum de alcool, venit si nevrotism. Acest set de date va fi folosit ca exemplu in capitolele urmatoare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distinctia between-subjects vs. within-subjects determina organizarea datelor: between = o coloana cu coduri de grup; within = coloane separate pentru fiecare conditie. Aceasta distinctie este cruciala pentru alegerea testului statistic corect.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, factorii se creeaza cu factor() sau gl(). In tidyverse, multe functii detecteaza automat factorii. Verificati tipul variabilelor cu str(dataframe) dupa import.</p>
+    </div>
+  </div>
+</div>

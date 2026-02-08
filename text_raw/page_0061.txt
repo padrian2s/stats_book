@@ -1,0 +1,67 @@
+       26                                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+    FIGURE 1.8
+    Frequency
+    distribution
+    showing the
+                                                   30
+    number of
+    suicides at
+    Beachy Head in a
+    year by age
+
+
+
+                                       Frequency
+                                                   20
+
+
+
+
+                                                   10
+
+
+
+
+                                                    0
+                                                        0   5   10   15   20   25   30   35   40   45    50 55   60   65   70    75   80    85    90   95   100
+                                                                                                        Age
+
+
+
+
+                                if someone asked you ‘how likely is it that a 30-year-old committed suicide?’ Again, by
+                                looking at the graph, you might say ‘it’s actually quite likely’ because 33 out of the 172
+                                suicides were by people aged around 30 (that’s more than 1 in every 5 people who commit-
+                                ted suicide). So based on the frequencies of different scores it should start to become clear
+                                that we could use this information to estimate the probability that a particular score will
+                                occur. We could ask, based on our data, ‘what’s the probability of a suicide victim being
+                                aged 16–20?’ A probability value can range from 0 (there’s no chance whatsoever of the
+                                event happening) to 1 (the event will definitely happen). So, for example, when I talk to my
+                                publishers I tell them there’s a probability of 1 that I will have completed the revisions to
+                                this book by April 2011. However, when I talk to anyone else, I might, more realistically,
+                                tell them that there’s a .10 probability of me finishing the revisions on time (or put another
+                                way, a 10% chance, or 1 in 10 chance that I’ll complete the book in time). In reality, the
+                                probability of my meeting the deadline is 0 (not a chance in hell) because I never manage
+                                to meet publisher’s deadlines! If probabilities don’t make sense to you then just ignore the
+                                decimal point and think of them as percentages instead (i.e., .10 probability that something
+                                will happen = 10% chance that something will happen).
+                                   I’ve talked in vague terms about how frequency distributions can be used to get a rough
+                                idea of the probability of a score occurring. However, we can be precise. For any distribu-
+                                tion of scores we could, in theory, calculate the probability of obtaining a score of a certain
+                                size – it would be incredibly tedious and complex to do it, but we could. To spare our
+                                sanity, statisticians have identified several common distributions. For each one they have
+                                worked out mathematical formulae that specify idealized versions of these distributions
+                                (they are specified in terms of a curved line). These idealized distributions are known as
+                                probability distributions and from these distributions it is possible to calculate the prob-
+                                ability of getting particular scores based on the frequencies with which a particular score
+                                occurs in a distribution with these common shapes. One of these ‘common’ distributions is
+                                the normal distribution, which I’ve already mentioned in section 1.7.1. Statisticians have
+                                calculated the probability of certain scores occurring in a normal distribution with a mean
+
+
+
+
+01-Field_R-4368-Ch-01.indd 26                                                                                                                                           28/02/2012 3:23:11 PM
+

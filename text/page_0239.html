@@ -1,0 +1,34 @@
+<div class="page-content">
+  <h2>Rezumatul Capitolului 5 — Pachete și Funcții Utilizate</h2>
+  <p>Pagina conține lista pachetelor și funcțiilor R utilizate în Capitolul 5 despre explorarea presupunerilor.</p>
+  <div class="highlight-box">
+    <strong>Pachete R utilizate:</strong> car, ggplot2, pastecs, psych, Rcmdr
+  </div>
+  <div class="highlight-box">
+    <strong>Funcții R cheie:</strong>
+    <ul>
+      <li><code>stat.desc()</code> — Statistici descriptive detaliate (pachetul pastecs)</li>
+      <li><code>describe()</code> — Statistici descriptive concise (pachetul psych)</li>
+      <li><code>shapiro.test()</code> — Test Shapiro-Wilk de normalitate</li>
+      <li><code>leveneTest()</code> — Test Levene de omogenitate (pachetul car)</li>
+      <li><code>by()</code> — Aplicarea unei funcții pe subgrupuri</li>
+      <li><code>log(), sqrt(), 1/x</code> — Transformări ale datelor</li>
+      <li><code>round()</code> — Rotunjirea numerelor</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Capitolul 5 a acoperit verificarea completă a presupunerilor: normalitate (vizual cu histograme/Q-Q, numeric cu asimetrie/curtoză, formal cu Shapiro-Wilk), omogenitate (Levene), și remediile (transformări, bootstrap, metode robuste).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Fluxul complet de verificare: (1) histograme și Q-Q ploturi, (2) asimetrie și curtoză, (3) Shapiro-Wilk, (4) testul Levene, (5) dacă presupunerile sunt încălcate: transformări sau metode robuste. Acest flux trebuie aplicat înainte de orice test parametric.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Creați-vă un script R template care aplică automat aceste verificări pe orice set de date nou. Includeți: histograme per grup, stat.desc() cu norm = TRUE, shapiro.test() pe subgrupuri, și leveneTest(). Aceasta va economisi timp și va asigura consistența.</p>
+    </div>
+  </div>
+</div>

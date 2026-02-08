@@ -1,0 +1,48 @@
+                                  Epilogue: life after
+                                  discovering statistics
+
+
+
+
+                                                            Here’s some questions that the writer sent
+                                                               Can an observer be a participant?
+                                                                     Have I seen too much?
+                                                                Does it count if it doesn’t touch?
+                                                                If the view is all I can ascertain,
+                                                               Pure understanding is out of range
+
+                                                                                 (Fugazi, ‘Ex Spectator’, The Argument, 2001)
+
+                                  When I wrote the SPSS version of this book my main ambition was to write a statistics book
+                                  that I would enjoy reading. Pretty selfish, I know. I thought that if I had a reference book
+                                  that had a few examples that amused me then it would make life a lot easier when I needed
+                                  to look something up. I honestly didn’t think anyone would buy the thing (well, apart
+                                  from my mum and dad) and I anticipated a glut of feedback along the lines of ‘the whole
+                                  of Chapter X is completely wrong and you’re an arrant fool’, or ‘you should be ashamed
+                                  of how many trees have died in the name of this rubbish, you brainless idiot’. In fact, even
+                                  the publishers didn’t think it would sell (they have only revealed this subsequently, I might
+                                  add). There are several other things that I didn’t expect to happen:
+
+                                    1 Nice emails: I didn’t expect to receive hundreds of extremely nice emails from people
+                                      who liked the book. To this day it still absolutely amazes me that anyone reads it, let
+                                      alone takes the time to write me a nice email, and knowing that the book has helped
+                                      people always puts a huge smile on my face. When the nice comments are followed
+                                      by four pages of statistics questions the smile fades a bit …
+                                    2 Everybody thinks that I’m a statistician: I should have seen this one coming really,
+                                      but since writing a statistics textbook everyone assumes that I’m a statistician. I’m
+                                      not, I’m a psychologist. Consequently, I constantly disappoint people by not being
+                                      able to answer their statistics questions. In fact, this book is the sum total of my
+                                      knowledge about statistics; there is nothing else (statistics-wise) in my brain that
+                                      isn’t in this book. Actually, that’s a lie: there is more in this book about statistics than
+                                      in my brain. For example, in the logistic regression chapter there is an example on
+                                      multinomial logistic regression. To write this new section I read a lot about multi-
+                                      nomial logistic regression because I’d never used it. I wrote that section about three
+                                      years ago, and I’ve now forgotten everything that I wrote. Should I ever need to do
+
+      910
+
+
+
+
+20-Field-4368-Epilogue.indd 910                                                                                                29/02/2012 6:01:14 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                                  817
+
+
+                in which i and j are the rows and columns of the contingency table and ln is the natural
+                logarithm (this is the standard mathematical function that we came across in Chapter 8,
+                and you can find it on your calculator, usually labelled as ln or loge). Using the same model
+                and observed values as in the previous section, this would give us:
+
+                                       28                    10                    48                     114  
+                    Lχ 2 = 2 28 × ln            + 10 × ln           + 48 × ln           + 114 × ln         
+                                       14 . 44                 23 . 56                 61 . 56                  100.44  
+                         = 2 [ 28 × 0.662 + 10 × −0.857 + 48 × −0.249 + 114 × 0.127]
+                           = 2 [18.54 − 8.57 − 11.94 + 14.44]
+                           = 24.94
+
+                   As with Pearson’s chi-square, this statistic has a chi-square distribution with the same
+                degrees of freedom (in this case 1). As such, it is tested in the same way: we could look
+                up the critical value of chi-square for the number of degrees of freedom that we have. As
+                before, the value we have here will be significant because it is bigger than the critical values
+                of 3.84 (p = .05) and 6.63 (p = .01). For large samples this statistic will be roughly the same
+                as Pearson’s chi-square, but is preferred when samples are small.
+
+
+
+                  18.4.4.   Yates’s correction 2
+                When you have a 2 × 2 contingency table (i.e., two categorical variables each with two
+                categories) then Pearson’s chi-square tends to produce significance values that are too
+                small (in other words, it tends to make a Type I error). Therefore, Yates suggested a cor-
+                rection to the Pearson formula (usually referred to as Yates’s continuity correction). The
+                basic idea is that when you calculate the deviation from the model (the observedij − mod-
+                elij in equation (18.1)) you subtract 0.5 from the absolute value of this deviation before
+                you square it. In plain English, this means you calculate the deviation, ignore whether it
+                is positive or negative, subtract 0.5 from the value and then square it. Pearson’s equation
+                then becomes:
+
+                                 (|observed ij − modelij| −0.5)2
+                    χ =∑
+                      2
+
+                                            modelij
+
+
+                For the data in our example this just translates into :
+
+                            (13.56 − 0.5)2 (13.56 − 0.5)2 (13.56 − 0.5)2 (13.56 − 0.5)2
+                    χ2 =                   +             +              +
+                                14.44            23.56        61.56         100.44
+                          = 11.81 + 7.24 + 2.77 + 1.70
+                          = 23.52
+
+                   The key thing to note is that it lowers the value of the chi-square statistic and, therefore,
+                makes it less significant. Although this seems like a nice solution to the problem there is a
+                fair bit of evidence that this overcorrects and produces chi-square values that are too small!
+                Howell (2006) provides an excellent discussion of the problem with Yates’s correction for
+                continuity, if you’re interested; all I will say is that, although it’s worth knowing about, it’s
+                probably best ignored.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 817                                                                                                  29/02/2012 6:39:42 PM
+

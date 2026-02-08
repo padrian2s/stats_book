@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Crearea dataframe-urilor (Sectiunea 3.5.2)</h2>
+  <p>Un dataframe este echivalentul unui tabel/spreadsheet in R: fiecare rand reprezinta o entitate, fiecare coloana o variabila. Functia data.frame() combina variabile existente. Accesul la variabile: dataframe$variabila.</p>
+
+  <div class="highlight-box">
+    <strong>Crearea unui dataframe</strong>: metallica &lt;- data.frame(Name = metallicaNames, Age = metallicaAges). Aceasta creeaza un tabel cu coloanele Name si Age. Accesul: metallica$Age returneaza varstele, metallica$Name returneaza numele.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adaugarea variabilelor</strong>: metallica$childAge &lt;- c(12, 12, 4, 6) adauga o noua coloana la dataframe-ul existent. Functia names(metallica) listeaza numele tuturor variabilelor din dataframe.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Dataframe-urile sunt structura de date fundamentala in R pentru analiza statistica. Sunt similare cu foile de calcul din Excel sau cu datele din SPSS. Operatorul $ acceseaza coloanele individuale din dataframe.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Dataframe-urile pot contine variabile de tipuri diferite (text si numere) in acelasi tabel. Aceasta este diferenta fata de matrice (care accepta doar un singur tip). Noile variabile se adauga cu dataframe$numeNou &lt;- valori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, tibble este o versiune moderna a dataframe-ului. Folositi View(dataframe) in RStudio pentru a vizualiza datele intr-un tabel interactiv. head(dataframe) arata primele 6 randuri.</p>
+    </div>
+  </div>
+</div>

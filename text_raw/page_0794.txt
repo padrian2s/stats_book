@@ -1,0 +1,62 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                       759
+
+
+                factor analysis) are advised to read Pedhazur and Schmelkin (1991, Chapter 23) for an
+                introduction.
+                   Assuming we want to explore our data, we then need to consider whether we want to
+                apply our findings to the sample collected (descriptive method) or to generalize our find-
+                ings to a population (inferential methods). When factor analysis was originally developed it
+                was assumed that it would be used to explore data to generate future hypotheses. As such,
+                it was assumed that the technique would be applied to the entire population of interest.
+                Therefore, certain techniques assume that the sample used is the population, and so results
+                cannot be extrapolated beyond that particular sample. Principal components analysis is an
+                example of one of these techniques, as is principal factors analysis (principal axis factoring).
+                Principal components analysis and principal factors analysis are the preferred methods
+                and usually result in similar solutions (see section 17.3.6). When these methods are used,
+                conclusions are restricted to the sample collected and generalization of the results can be
+                achieved only if analysis using different samples reveals the same factor structure.
+                   Another approach has been to assume that participants are randomly selected and that
+                the variables measured constitute the population of variables in which we’re interested. By
+                assuming this, it is possible to develop techniques from which the results can be general-
+                ized from the sample participants to a larger population. However, a constraint is that any
+                findings hold true only for the set of variables measured (because we’ve assumed this set
+                constitutes the entire population of variables). Techniques in this category include the max-
+                imum-likelihood method (see Harman, 1976) and Kaiser’s alpha factoring. The choice of
+                method depends largely on what generalizations, if any, you want to make from your data.3
+
+
+
+
+                    17.3.5.   Communality 2
+                Before continuing, it is important that you understand some basic things about the variance
+                within an R-matrix. It is possible to calculate the variability in scores (the variance) for any
+                given measure (or variable). You should be familiar with the idea of variance by now and
+                comfortable with how it can be calculated (if not, see Chapter 2). The total variance for
+                a particular variable will have two components: some of it will be shared with other vari-
+                ables or measures (common variance) and some of it will be specific to that measure (unique
+                variance). We tend to use the term unique variance to refer to variance that can be reliably
+                attributed to only one measure. However, there is also variance that is specific to one meas-
+                ure but not reliably so; this variance is called error or random variance. The proportion of
+                common variance present in a variable is known as the communality. As such, a variable that
+                has no specific variance (or random variance) would have a communality of 1; a variable
+                that shares none of its variance with any other variable would have a communality of 0.
+                   In factor analysis we are interested in finding common underlying dimensions within
+                the data and so we are primarily interested only in the common variance. Therefore, when
+                we run a factor analysis it is fundamental that we know how much of the variance present
+                in our data is common variance. This presents us with a logical impasse: to do the factor
+                analysis we need to know the proportion of common variance present in the data, yet the
+                only way to find out the extent of the common variance is by carrying out a factor analysis.
+                There are two ways to approach this problem. The first is to assume that all of the variance
+                is common variance. As such, we assume that the communality of every variable is 1. By
+                making this assumption we merely transpose our original data into constituent linear com-
+                ponents (known as principal components analysis). The second approach is to estimate the
+
+                3
+                 It’s worth noting at this point that principal component analysis is not in fact the same as factor analysis. This
+                doesn’t stop idiots like me from discussing them as though they are, but more on that later.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 759                                                                                                        29/02/2012 5:58:53 PM
+

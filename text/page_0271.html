@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Corelația Parțială în R — Funcțiile pcor() și pcor.test()</h2>
+  <p>Pagina arată cum se calculează corelația parțială în R folosind funcțiile pcor() și pcor.test() din pachetul ggm.</p>
+  <div class="highlight-box">
+    <strong>Sintaxa pcor():</strong>
+    <code>pcor(c("var1", "var2", "control1", "control2", ...), var(dataframe))</code>
+    <ul>
+      <li>Primele două variabile = cele pentru care calculăm corelația</li>
+      <li>Variabilele următoare = cele pentru care controlăm</li>
+      <li>Numele variabilelor trebuie să fie între ghilimele</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Exemplu practic:</strong>
+    <ul>
+      <li><code>library(ggm)</code> — încarcă pachetul</li>
+      <li><code>pc &lt;- pcor(c("Exam", "Anxiety", "Revise"), var(examData2))</code> — corelația parțială</li>
+      <li><code>pc</code> — afișează valoarea corelației parțiale</li>
+      <li><code>pc^2</code> — afișează R² (variația explicată unică)</li>
+    </ul>
+  </div>
+  <div class="definition-box">
+    <strong>Ordinul corelației parțiale:</strong> Corelația de ordinul 1 controlează pentru o variabilă, de ordinul 2 pentru două, etc. Cu cât controlăm pentru mai multe variabile, cu atât relația reziduală este mai „pură".
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Pachetul ggm oferă funcții dedicate pentru corelația parțială. Funcția pcor() necesită: lista variabilelor (cele de interes + cele de control) și matricea de covarianță a dataframe-ului (obținută cu var()). Este util să salvăm rezultatul într-un obiect (pc) pentru utilizare ulterioară.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Funcția var() calculează matricea de varianță-covarianță a dataframe-ului, care conține toate informațiile necesare pentru calculul corelației parțiale. Aceasta este o proprietate matematică elegantă: corelația parțială poate fi derivată complet din corelațiile bivariate originale.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Flux de lucru complet: (1) Calculați corelațiile bivariate cu cor(), (2) Identificați potențialele variabile confundate, (3) Calculați corelația parțială cu pcor(), (4) Testați semnificația cu pcor.test(), (5) Comparați r bivariat cu r parțial pentru a evalua impactul variabilei de control.</p></div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+     720                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 outliers), mvnormtest (to test for multivariate normality), pastecs (for descriptive statistics),
+                                 reshape (for reshaping the data) and WRS (for robust tests). The MASS package is automati-
+                                 cally installed, but you can install any of the others that you don’t already have by execut-
+                                 ing the following commands:
+                                 install.packages("car"); install.packages("ggplot2"); install.
+                                 packages("mvoutlier"); install.packages("mvnormtest"); install.
+                                 packages("pastecs"); install.packages("reshape"); install.
+                                 packages("WRS", repos="http://R-Forge.R-project.org")
+
+                                 You then need to load these packages by executing these commands:
+                                 library(car); library(ggplot2); library(MASS); library(mvoutlier);
+                                 library(mvnormtest); library(pastecs); library(reshape); library(WRS)
+
+
+
+
+                                  16.6.2.   General procedure for MANOVA 1
+                                 To conduct factorial MANOVA you should follow this general procedure:
+
+                                    1 Enter data.
+                                    2 Explore your data: begin by graphing the data and computing descriptive statistics.
+                                      You should check multivariate normality and take a look at the variance–covariance
+                                      matrices for each group.
+                                    3 Set contrasts for all predictor variables: you need to decide what contrasts to do and
+                                      to specify them appropriately for all of the independent variables in your analysis.
+                                    4 Compute the MANOVA: you can then run the main multivariate analysis of variance.
+                                      Depending on what you found in the previous step, you might need to run a robust
+                                      version of the test.
+                                    5 Run univariate ANOVAs: having conducted the MANOVA, you can follow it up with
+                                      separate ANOVAs for each dependent variable.
+                                    6 Discriminant function analysis: better than the option above, consider running a
+                                      discriminant function analysis.
+
+                                 We will work through these steps in turn.
+
+
+
+                                  16.6.3.   MANOVA using R Commander 2
+                                 You cannot directly do a MANOVA using R Commander. It’s not all bad news, though,
+                                 because if you’ve reached this point in the book without giving up or hurling yourself
+                                 or the book out of the window, then MANOVA will be easy: the commands are pretty
+                                 straightforward compared to some of the things we’ve covered.
+
+
+
+                                  16.6.4.   Entering the data 2
+                                 The data for the example can be found in the file OCD.dat. You can load this data file by
+                                 setting your working directory and executing:
+                                 ocdData<-read.delim("OCD.dat", header = TRUE)
+
+
+
+
+16-Field_R-4368-Ch-16.indd 720                                                                                                                29/02/2012 6:33:35 PM
+

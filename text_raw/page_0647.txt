@@ -1,0 +1,69 @@
+     612                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 : Average
+                                 : Average
+                                 : Male
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 71.000 71.800    1.397     3.160       19.5111   4.417      0.061
+                                 -----------------------------------------------------------------------
+                                 : Ugly
+                                 : Average
+                                 : Male
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 48.500 48.300    1.700     3.846       28.900    5.376      0.111
+                                 -----------------------------------------------------------------------
+                                 : Attractive
+                                 : Dullard
+                                 : Male
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 86.500 87.300    1.720     3.890       29.567    5.438      0.062
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Dullard
+                                 : Male
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 48.000 47.800    1.323     2.994       17.511    4.185      0.088
+                                 -----------------------------------------------------------------------
+                                 : Ugly
+                                 : Dullard
+                                 : Male
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 45.500 45.800    1.133     2.564       12.844    3.584      0.078
+                                 -----------------------------------------------------------------------
+                                 : Attractive
+                                 : Charismatic
+                                 : Female
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 89.000 89.600    2.099     4.748       44.044    6.637      0.074
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Charismatic
+                                 : Female
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 90.500 88.400    2.634     5.958       69.378    8.329      0.094
+                                 -----------------------------------------------------------------------
+                                 : Ugly
+                                 : Charismatic
+                                 : Female
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 86.000 86.700    1.720     3.890       29.567    5.438      0.063
+                                 -----------------------------------------------------------------------
+                                 : Attractive
+                                 : Average
+                                 : Female
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 86.000 87.100    2.152     4.869       46.322    6.81       0.078
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Average
+                                 : Female
+                                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 68.000 68.900    1.882     4.258       35.433    5.953      0.086
+                                 -----------------------------------------------------------------------
+
+
+
+
+14-Field_R-4368-Ch-14.indd 612                                                                                               28/02/2012 3:44:04 PM
+

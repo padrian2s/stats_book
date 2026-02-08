@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Funcții Utile pentru Calculul Variabilelor — Tabelul 5.2</h2>
+  <p>Pagina prezintă Tabelul 5.2 cu funcții R utile pentru calculul variabilelor noi.</p>
+  <div class="highlight-box">
+    <strong>Tabelul 5.2 — Funcții utile:</strong>
+    <ul>
+      <li><code>rowMeans(cbind(var1, var2, var3), na.rm = TRUE)</code> — Media pe rânduri (medie orizontală)</li>
+      <li><code>rowSums()</code> — Suma pe rânduri</li>
+      <li><code>abs()</code> — Valoare absolută</li>
+      <li><code>log()</code> — Logaritm natural (ln)</li>
+      <li><code>log10()</code> — Logaritm în baza 10</li>
+      <li><code>sqrt()</code> — Rădăcină pătrată</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>rowMeans() și rowSums() sunt deosebit de utile pentru calculul scorurilor compozite (medie sau sumă pe mai multe variabile). Parametrul na.rm = TRUE este esențial pentru a gestiona valorile lipsă — fără el, un singur NA în rând face toată media NA.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența între log() (logaritm natural, baza e ≈ 2.718) și log10() (logaritm zecimal, baza 10) este importantă. Ambele reduc asimetria pozitivă, dar log() comprimă mai mult. cbind() combină coloanele pe orizontală pentru funcțiile row-wise.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>rowMeans() este ideal pentru calculul scorurilor medii ale chestionarelor (medie pe itemii unei subscale). sqrt() este folosit frecvent pentru transformarea datelor de numărare (count data) care tind să aibă asimetrie pozitivă.</p>
+    </div>
+  </div>
+</div>

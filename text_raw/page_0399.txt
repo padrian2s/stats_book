@@ -1,0 +1,64 @@
+     364                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 9.2                                      Independent Design                         Repeated Measures Design
+        Two error bar                              60                                         60
+        graphs of anxiety
+        data in the                                50                                         50
+        presence of a
+                                                   40                                         40
+        real spider or a
+                                         Anxiety                                    Anxiety
+        photograph. The                            30                                         30
+        data on the left are
+                                                   20                                         20
+        treated as though
+        they are different                         10                                         10
+        participants,
+                                                   0                                          0
+        whereas those on
+        the right are treated                           Picture       Real Spider                    Picture      Real Spider
+                                                          Type of Stimulus                             Type of Stimulus
+        as though they
+        are from the same
+        participants
+
+                                  9.3.2.   Step 1: calculate the mean for each participant 2
+                                 To correct the repeated-measures error bars requires several steps, but none of them are
+                                 particularly difficult. To begin with, we need to calculate the average anxiety for each
+                                 participant. We’re using the spiderWide dataframe so participants’ scores are stored in two
+                                 columns, therefore we need to simply add these columns and divide by 2 by executing:
+                                 spiderWide$pMean<-(spiderWide$picture + spiderWide$real)/2
+
+                                 This command creates a variable called pMean in the dataframe spiderWide, by adding the
+                                 scores for picture and real (from the same dataframe) and dividing by 2.
+
+
+
+                                  9.3.3.   Step 2: calculate the grand mean 2
+                                 The grand mean is the mean of all scores (regardless of from which condition the score
+                                 comes) and so for the current data this value will be the mean of all 24 scores. A fairly
+                                 simple way to calculate this value is to use the c() function, with which we’re familiar, to
+                                 combine the picture and real variables into a single variable, and then apply the mean()
+                                 function to this new variable. We can do this is a single command:
+                                 grandMean<-mean(c(spiderWide$picture, spiderWide$real))
+
+                                 Executing this command creates a variable called grandMean, which is the mean of picture
+                                 and real combined into a single variable (c(spiderWide$picture, spiderWide$real)); in other
+                                 words, it’s the mean of all scores.
+
+
+
+                                  9.3.4.   Step 3: calculate the adjustment factor 2
+                                 If you look at the variable labelled pMean, you should notice that the values for each
+                                 participant are different, which tells us that some people had greater anxiety than others
+                                 did across the conditions. The fact that participants’ mean anxiety scores differ represents
+                                 individual differences between different people (so it represents the fact that some of the
+                                 participants are generally more scared of spiders than others). These differences in natural
+                                 anxiety contaminate the error bar graphs, which is why if we don’t adjust the values that
+
+
+
+
+09-Field_R-4368-Ch-09.indd 364                                                                                                                     28/02/2012 6:05:10 PM
+

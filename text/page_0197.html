@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Teme Grafice în ggplot2</h2>
+
+  <p>Pagina introduce conceptul de teme (themes) în ggplot2, care controlează aspectul general al graficelor.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.31</strong>: Comparația între tema implicită theme_grey() (fundal gri cu grile albe) și theme_bw() (fundal alb cu grile gri) — aceeași dată, aspect diferit.
+  </div>
+
+  <div class="definition-box">
+    <strong>Teme în ggplot2:</strong> Setări pre-definite care controlează aspectul non-data al graficelor: fundalul, grilele, fonturile, culorile axelor etc.
+    <ul>
+      <li><strong>theme_grey():</strong> Tema implicită — fundal gri cu linii de grilă albe</li>
+      <li><strong>theme_bw():</strong> Tema alb-negru — fundal alb cu linii de grilă gri</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Temele oferă un mod rapid de a schimba aspectul general al graficelor fără a modifica fiecare element individual. theme_bw() este adesea preferată pentru publicații științifice deoarece se imprimă mai bine decât theme_grey().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Temele afectează doar elementele non-data (fundal, grile, fonturi, axe), nu datele în sine (puncte, bare, linii). Aceasta separă conținutul de prezentare, permițând schimbarea aspectului fără a modifica analiza.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Adăugați o temă la orice grafic cu: <code>+ theme_bw()</code>. În versiunile moderne de ggplot2, temele suplimentare sunt disponibile în pachetul ggthemes: theme_minimal(), theme_classic(), theme_economist() etc. Puteți seta o temă globală cu <code>theme_set(theme_bw())</code>.</p>
+    </div>
+  </div>
+</div>

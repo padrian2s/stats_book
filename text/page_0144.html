@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Structura Datelor în Format Long</h2>
+
+  <p>Pagina detaliază structura datelor în format long, explicând cele două variabile noi care înlocuiesc coloanele multiple din formatul wide: variabila de rezultat (outcome) și variabila index.</p>
+
+  <div class="definition-box">
+    <strong>Variabila de rezultat (outcome):</strong> Conține scorurile pentru fiecare persoană la fiecare moment de timp. În exemplu, aceasta este coloana etichetată „value" care conține toate valorile satisfacției în viață care erau anterior în 4 coloane separate.
+  </div>
+
+  <div class="definition-box">
+    <strong>Variabila index:</strong> Indică din care coloană originală provin datele. Etichetată „variable" în Figura 3.15, ia 4 valori care reprezintă baseline, 6 luni, 12 luni și 18 luni.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 3.15</strong>: Datele despre satisfacția în viață în format long (molten). Fiecare persoană are acum 4 rânduri (câte unul pentru fiecare moment de timp), în loc de un singur rând cu 4 coloane.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Observație importantă</strong>: Variabilele care nu se schimbă în timp (precum Gender) au aceeași valoare pe toate cele 4 rânduri ale fiecărei persoane, în timp ce variabila de rezultat (satisfacția) variază.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>În formatul long, datele fiecărei persoane sunt reprezentate pe mai multe rânduri. Variabilele constante (ca genul) se repetă identic pe fiecare rând al aceleiași persoane. Această structură este necesară pentru multe analize statistice din R, în special pentru modelele cu măsuri repetate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distincția dintre variabilele care variază și cele care nu variază în cadrul unei entități este fundamentală. Gender nu se schimbă pentru o persoană de la un moment la altul, dar satisfacția în viață da. Această distincție va fi importantă când vom folosi funcțiile melt() și cast() pentru restructurarea datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Nota de subsol menționează sortarea datelor: <code>restructuredData.sorted &lt;- restructuredData[order(Person),]</code>. Funcția <code>order()</code> sortează datele după variabila Person, astfel încât toate rândurile unei persoane sunt grupate. Aceasta este o operație utilă pentru verificarea vizuală a restructurării corecte a datelor.</p>
+    </div>
+  </div>
+</div>

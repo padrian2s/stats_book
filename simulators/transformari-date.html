@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="data-transforms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformari de Date — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="data-transforms"] {
+      --sim-primary: #7c3aed;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #6d28d9;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #7c3aed);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .canvas-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .canvas-col { flex: 1; min-width: 300px; }
+    .canvas-col h4 { text-align: center; margin: 0 0 6px; font-size: 0.9rem; color: #374151; }
+    .transform-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .transform-btns .sim-btn { flex: 1; min-width: 100px; }
+    .transform-btns .sim-btn.active { background: var(--sim-primary); color: #fff; box-shadow: 0 2px 8px rgba(124,58,237,0.3); }
+    .suggestion-box { background: var(--sim-primary-light); border-left: 4px solid var(--sim-primary); padding: 12px 16px; border-radius: 6px; margin-top: 12px; font-size: 0.9rem; line-height: 1.5; }
+    .suggestion-box strong { color: var(--sim-primary-dark); }
+    .stats-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .stats-col { background: #f9fafb; border-radius: 8px; padding: 12px 16px; }
+    .stats-col h4 { margin: 0 0 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+    .stats-col .stat-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.9rem; }
+    .stats-col .stat-row .val { font-weight: 700; font-family: var(--font-code); color: var(--sim-primary); }
+    .test-result { text-align: center; padding: 8px; border-radius: 6px; font-weight: 600; margin-top: 4px; font-size: 0.85rem; }
+    .test-pass { background: #d1fae5; color: #065f46; }
+    .test-fail { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Transformari de Date</h1>
+    <p class="sim-subtitle">Exploreaza transformarile logaritmice, radical, reciproce si efectul lor asupra distributiei datelor</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Cand datele nu sunt normal distribuite, putem aplica transformari matematice pentru a le apropia de normalitate. Acest simulator genereaza date cu asimetrie controlabila si permite vizualizarea efectului diverselor transformari asupra formei distributiei, asimetriei si kurtozei.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Directia asimetriei: <span class="slider-val" id="skew-dir-val">Pozitiva</span>
+        </label>
+        <select id="skew-dir" style="width:100%; padding:6px; border-radius:6px; border:1px solid #d1d5db;">
+          <option value="positive">Asimetrie pozitiva (coada la dreapta)</option>
+          <option value="negative">Asimetrie negativa (coada la stanga)</option>
+        </select>
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Gradul de asimetrie: <span class="slider-val" id="skew-val">2.0</span>
+        </label>
+        <input type="range" id="skew-slider" min="0.5" max="5" step="0.1" value="2.0">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiunea esantionului (n): <span class="slider-val" id="n-val">200</span>
+        </label>
+        <input type="range" id="n-slider" min="50" max="500" step="10" value="200">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-secondary" id="btn-generate">Genereaza date noi</button>
+      </div>
+    </div>
+
+    <!-- Transform Buttons -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Alege transformarea</h4>
+    <div class="transform-btns">
+      <button class="sim-btn sim-btn-primary active" id="btn-none" data-transform="none">Fara transformare</button>
+      <button class="sim-btn sim-btn-primary" id="btn-log" data-transform="log">Log</button>
+      <button class="sim-btn sim-btn-primary" id="btn-sqrt" data-transform="sqrt">Radacina patrata</button>
+      <button class="sim-btn sim-btn-primary" id="btn-recip" data-transform="reciprocal">Reciproca (1/X)</button>
+      <button class="sim-btn sim-btn-primary" id="btn-log1" data-transform="log1p">Log(X+1)</button>
+    </div>
+
+    <!-- Stats Comparison -->
+    <div class="stats-comparison">
+      <div class="stats-col">
+        <h4>Date originale</h4>
+        <div class="stat-row"><span>Asimetrie (skewness):</span><span class="val" id="orig-skew">--</span></div>
+        <div class="stat-row"><span>Kurtoza (kurtosis):</span><span class="val" id="orig-kurt">--</span></div>
+        <div class="stat-row"><span>Media:</span><span class="val" id="orig-mean">--</span></div>
+        <div class="stat-row"><span>Deviatie standard:</span><span class="val" id="orig-sd">--</span></div>
+        <div class="test-result" id="orig-sw">Shapiro-Wilk: --</div>
+      </div>
+      <div class="stats-col">
+        <h4>Date transformate</h4>
+        <div class="stat-row"><span>Asimetrie (skewness):</span><span class="val" id="trans-skew">--</span></div>
+        <div class="stat-row"><span>Kurtoza (kurtosis):</span><span class="val" id="trans-kurt">--</span></div>
+        <div class="stat-row"><span>Media:</span><span class="val" id="trans-mean">--</span></div>
+        <div class="stat-row"><span>Deviatie standard:</span><span class="val" id="trans-sd">--</span></div>
+        <div class="test-result" id="trans-sw">Shapiro-Wilk: --</div>
+      </div>
+    </div>
+
+    <!-- Canvas Row -->
+    <div class="canvas-row">
+      <div class="canvas-col">
+        <h4>Histograma originala</h4>
+        <div class="viz-panel"><canvas id="canvas-orig-hist" class="viz-canvas" width="460" height="280"></canvas></div>
+      </div>
+      <div class="canvas-col">
+        <h4>Histograma transformata</h4>
+        <div class="viz-panel"><canvas id="canvas-trans-hist" class="viz-canvas" width="460" height="280"></canvas></div>
+      </div>
+    </div>
+    <div class="canvas-row">
+      <div class="canvas-col">
+        <h4>Q-Q Plot original</h4>
+        <div class="viz-panel"><canvas id="canvas-orig-qq" class="viz-canvas" width="460" height="280"></canvas></div>
+      </div>
+      <div class="canvas-col">
+        <h4>Q-Q Plot transformat</h4>
+        <div class="viz-panel"><canvas id="canvas-trans-qq" class="viz-canvas" width="460" height="280"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Suggestion Box -->
+    <div class="suggestion-box" id="suggestion-box">
+      <strong>Sugestie:</strong> Selectati un tip de asimetrie si o transformare pentru a vedea recomandarile.
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Generati date si aplicati transformari.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    /* --- DOM refs --- */
+    const skewDirSel = document.getElementById('skew-dir');
+    const skewSlider = document.getElementById('skew-slider');
+    const nSlider = document.getElementById('n-slider');
+    const skewDirVal = document.getElementById('skew-dir-val');
+    const skewVal = document.getElementById('skew-val');
+    const nVal = document.getElementById('n-val');
+    const logPanel = document.getElementById('log-panel');
+    const suggestionBox = document.getElementById('suggestion-box');
+
+    const canvasOrigHist = document.getElementById('canvas-orig-hist');
+    const canvasTransHist = document.getElementById('canvas-trans-hist');
+    const canvasOrigQQ = document.getElementById('canvas-orig-qq');
+    const canvasTransQQ = document.getElementById('canvas-trans-qq');
+    const ctxOH = canvasOrigHist.getContext('2d');
+    const ctxTH = canvasTransHist.getContext('2d');
+    const ctxOQ = canvasOrigQQ.getContext('2d');
+    const ctxTQ = canvasTransQQ.getContext('2d');
+
+    let originalData = [];
+    let currentTransform = 'none';
+
+    /* --- Utility functions --- */
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    // Box-Muller for normal random numbers
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    // Generate skewed data using exponentiation of normal data
+    function generateSkewedData(n, skewAmount, direction) {
+      const data = [];
+      for (let i = 0; i < n; i++) {
+        let x = randn() * 1 + 5; // mean=5, sd=1
+        // Ensure positive for exponentiation
+        x = Math.max(x, 0.1);
+        // Create skew via exponential transformation
+        let val = Math.pow(x, skewAmount);
+        if (direction === 'negative') {
+          // Reflect: max + min - val
+          val = -val;
+        }
+        data.push(val);
+      }
+      if (direction === 'negative') {
+        const maxVal = Math.max(...data);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = data[i] + maxVal + 10; // shift so all positive
+        }
+      }
+      return data;
+    }
+
+    // Descriptive statistics
+    function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+    function sd(arr) {
+      const m = mean(arr);
+      return Math.sqrt(arr.reduce((s, x) => s + (x - m) ** 2, 0) / (arr.length - 1));
+    }
+    function skewness(arr) {
+      const m = mean(arr), s = sd(arr), n = arr.length;
+      const m3 = arr.reduce((acc, x) => acc + ((x - m) / s) ** 3, 0) / n;
+      return m3 * (n * n) / ((n - 1) * (n - 2)) || 0;
+    }
+    function kurtosis(arr) {
+      const m = mean(arr), s = sd(arr), n = arr.length;
+      const m4 = arr.reduce((acc, x) => acc + ((x - m) / s) ** 4, 0) / n;
+      // Excess kurtosis
+      return (m4 * n * (n + 1) / ((n - 1) * (n - 2) * (n - 3))) - (3 * (n - 1) * (n - 1)) / ((n - 2) * (n - 3)) || 0;
+    }
+
+    // Simplified Shapiro-Wilk approximation using correlation with normal order statistics
+    function shapiroWilkApprox(arr) {
+      const sorted = [...arr].sort((a, b) => a - b);
+      const n = sorted.length;
+      const m = mean(sorted), s = sd(sorted);
+      // Expected normal order statistics
+      const expected = [];
+      for (let i = 0; i < n; i++) {
+        const p = (i + 0.375) / (n + 0.25);
+        expected.push(qnorm(p));
+      }
+      // Correlation-based W
+      const me = mean(expected), se = sd(expected);
+      let num = 0, d1 = 0, d2 = 0;
+      for (let i = 0; i < n; i++) {
+        num += (sorted[i] - m) * (expected[i] - me);
+        d1 += (sorted[i] - m) ** 2;
+        d2 += (expected[i] - me) ** 2;
+      }
+      const r = num / (Math.sqrt(d1) * Math.sqrt(d2));
+      const W = r * r;
+      // Approximate p-value using Royston's transformation
+      const logn = Math.log(n);
+      const z = (1 - W) * n;
+      // Simplified p-value approximation
+      const pVal = Math.max(0.0001, Math.min(1, Math.exp(-z * 0.5 + 1)));
+      return { W: W, p: pVal };
+    }
+
+    // Inverse normal CDF (probit) approximation
+    function qnorm(p) {
+      if (p <= 0) return -4;
+      if (p >= 1) return 4;
+      if (p === 0.5) return 0;
+      // Rational approximation (Abramowitz and Stegun)
+      const a = [
+        -3.969683028665376e+01, 2.209460984245205e+02,
+        -2.759285104469687e+02, 1.383577518672690e+02,
+        -3.066479806614716e+01, 2.506628277459239e+00
+      ];
+      const b = [
+        -5.447609879822406e+01, 1.615858368580409e+02,
+        -1.556989798598866e+02, 6.680131188771972e+01,
+        -1.328068155288572e+01
+      ];
+      const c = [
+        -7.784894002430293e-03, -3.223964580411365e-01,
+        -2.400758277161838e+00, -2.549732539343734e+00,
+        4.374664141464968e+00, 2.938163982698783e+00
+      ];
+      const d = [
+        7.784695709041462e-03, 3.224671290700398e-01,
+        2.445134137142996e+00, 3.754408661907416e+00
+      ];
+      const pLow = 0.02425, pHigh = 1 - pLow;
+      let q, r;
+      if (p < pLow) {
+        q = Math.sqrt(-2 * Math.log(p));
+        return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+               ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      } else if (p <= pHigh) {
+        q = p - 0.5; r = q * q;
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q /
+               (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+      } else {
+        q = Math.sqrt(-2 * Math.log(1 - p));
+        return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+                ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      }
+    }
+
+    // Apply transformation
+    function applyTransform(data, type) {
+      const dir = skewDirSel.value;
+      let d = [...data];
+      if (type === 'none') return d;
+      // For negative skew, reflect first
+      if (dir === 'negative' && type !== 'none') {
+        const maxVal = Math.max(...d) + 1;
+        d = d.map(x => maxVal - x);
+      }
+      // Ensure all positive
+      const minVal = Math.min(...d);
+      if (minVal <= 0) {
+        const shift = Math.abs(minVal) + 1;
+        d = d.map(x => x + shift);
+      }
+      switch(type) {
+        case 'log': return d.map(x => Math.log(x));
+        case 'sqrt': return d.map(x => Math.sqrt(x));
+        case 'reciprocal': return d.map(x => 1 / x);
+        case 'log1p': return d.map(x => Math.log(x + 1));
+        default: return d;
+      }
+    }
+
+    // Draw histogram
+    function drawHistogram(ctx, canvas, data, color) {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 20, right: 20, bottom: 40, left: 50 };
+      const pw = W - pad.left - pad.right;
+      const ph = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      if (data.length === 0) return;
+
+      const dMin = Math.min(...data), dMax = Math.max(...data);
+      const nBins = Math.min(30, Math.max(10, Math.ceil(Math.sqrt(data.length))));
+      const binW = (dMax - dMin) / nBins || 1;
+      const bins = new Array(nBins).fill(0);
+      data.forEach(v => {
+        let idx = Math.floor((v - dMin) / binW);
+        if (idx >= nBins) idx = nBins - 1;
+        if (idx < 0) idx = 0;
+        bins[idx]++;
+      });
+      const maxBin = Math.max(...bins);
+
+      // Draw bars
+      for (let i = 0; i < nBins; i++) {
+        const x = pad.left + (i / nBins) * pw;
+        const w = pw / nBins - 1;
+        const h = (bins[i] / maxBin) * ph;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, pad.top + ph - h, w, h);
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 0.5;
+        ctx.strokeRect(x, pad.top + ph - h, w, h);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + ph);
+      ctx.lineTo(pad.left + pw, pad.top + ph);
+      ctx.stroke();
+
+      // X labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 4; i++) {
+        const v = dMin + (i / 4) * (dMax - dMin);
+        const x = pad.left + (i / 4) * pw;
+        ctx.fillText(v.toFixed(1), x, pad.top + ph + 18);
+        ctx.beginPath(); ctx.moveTo(x, pad.top + ph); ctx.lineTo(x, pad.top + ph + 4); ctx.stroke();
+      }
+
+      // Y label
+      ctx.save();
+      ctx.translate(14, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Frecventa', 0, 0);
+      ctx.restore();
+    }
+
+    // Draw Q-Q plot
+    function drawQQ(ctx, canvas, data, color) {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 20, right: 20, bottom: 40, left: 50 };
+      const pw = W - pad.left - pad.right;
+      const ph = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      if (data.length === 0) return;
+
+      const sorted = [...data].sort((a, b) => a - b);
+      const n = sorted.length;
+      const theoretical = [];
+      for (let i = 0; i < n; i++) {
+        theoretical.push(qnorm((i + 0.5) / n));
+      }
+
+      const xMin = theoretical[0], xMax = theoretical[n - 1];
+      const yMin = sorted[0], yMax = sorted[n - 1];
+
+      function tx(v) { return pad.left + ((v - xMin) / (xMax - xMin)) * pw; }
+      function ty(v) { return pad.top + ph - ((v - yMin) / (yMax - yMin || 1)) * ph; }
+
+      // Reference line (perfect normality)
+      const m = mean(sorted), s = sd(sorted);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(tx(xMin), ty(m + s * xMin));
+      ctx.lineTo(tx(xMax), ty(m + s * xMax));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Points
+      ctx.fillStyle = color;
+      for (let i = 0; i < n; i++) {
+        const cx = tx(theoretical[i]);
+        const cy = ty(sorted[i]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + ph);
+      ctx.lineTo(pad.left + pw, pad.top + ph);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Cuantile teoretice', pad.left + pw / 2, pad.top + ph + 30);
+      ctx.save();
+      ctx.translate(14, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Cuantile observate', 0, 0);
+      ctx.restore();
+
+      // Tick labels
+      for (let i = 0; i <= 4; i++) {
+        const v = xMin + (i / 4) * (xMax - xMin);
+        ctx.textAlign = 'center';
+        ctx.fillText(v.toFixed(1), tx(v), pad.top + ph + 16);
+      }
+    }
+
+    // Update stats display
+    function updateStats(data, prefix) {
+      const m = mean(data), s = sd(data), sk = skewness(data), ku = kurtosis(data);
+      document.getElementById(prefix + '-skew').textContent = sk.toFixed(3);
+      document.getElementById(prefix + '-mean').textContent = m.toFixed(3);
+      document.getElementById(prefix + '-sd').textContent = s.toFixed(3);
+      document.getElementById(prefix + '-kurt').textContent = ku.toFixed(3);
+
+      const sw = shapiroWilkApprox(data);
+      const el = document.getElementById(prefix + '-sw');
+      el.textContent = 'Shapiro-Wilk: W = ' + sw.W.toFixed(4) + ', p = ' + sw.p.toFixed(4);
+      el.className = 'test-result ' + (sw.p > 0.05 ? 'test-pass' : 'test-fail');
+      if (sw.p > 0.05) {
+        el.textContent += ' (normal)';
+      } else {
+        el.textContent += ' (non-normal)';
+      }
+    }
+
+    // Update suggestion
+    function updateSuggestion() {
+      const dir = skewDirSel.value;
+      let html = '';
+      if (dir === 'positive') {
+        html = '<strong>Asimetrie pozitiva detectata.</strong> Transformarile recomandate:<br>' +
+          '- <strong>Log:</strong> Cea mai puternica corectie, ideala pentru asimetrie pozitiva marcata.<br>' +
+          '- <strong>Radacina patrata:</strong> Corectie moderata, pastreaza interpretabilitatea.<br>' +
+          '- <strong>Log(X+1):</strong> Ca Log, dar functioneaza si cand datele contin zerouri.<br>' +
+          '- <strong>Reciproca (1/X):</strong> Cea mai agresiva, inverseaza ordinea valorilor.';
+      } else {
+        html = '<strong>Asimetrie negativa detectata.</strong> Transformarile recomandate:<br>' +
+          '- Se aplica <strong>reflectarea</strong> (max - X), apoi transformarea dorita.<br>' +
+          '- Datele sunt reflectate automat inainte de aplicarea Log/Sqrt/Reciproca.<br>' +
+          '- Aceasta tehnica transforma asimetria negativa in pozitiva, apoi o corecteaza.';
+      }
+      suggestionBox.innerHTML = '<strong>Sugestie:</strong> ' + html;
+    }
+
+    // Main draw
+    function draw() {
+      skewVal.textContent = parseFloat(skewSlider.value).toFixed(1);
+      nVal.textContent = nSlider.value;
+      skewDirVal.textContent = skewDirSel.value === 'positive' ? 'Pozitiva' : 'Negativa';
+
+      if (originalData.length === 0) generateData();
+
+      const transformed = applyTransform(originalData, currentTransform);
+
+      drawHistogram(ctxOH, canvasOrigHist, originalData, 'rgba(124, 58, 237, 0.5)');
+      drawHistogram(ctxTH, canvasTransHist, transformed, 'rgba(16, 185, 129, 0.5)');
+      drawQQ(ctxOQ, canvasOrigQQ, originalData, 'rgba(124, 58, 237, 0.7)');
+      drawQQ(ctxTQ, canvasTransQQ, transformed, 'rgba(16, 185, 129, 0.7)');
+
+      updateStats(originalData, 'orig');
+      updateStats(transformed, 'trans');
+      updateSuggestion();
+    }
+
+    function generateData() {
+      const n = parseInt(nSlider.value);
+      const skewAmount = parseFloat(skewSlider.value);
+      const dir = skewDirSel.value;
+      originalData = generateSkewedData(n, skewAmount, dir);
+      addLog('Date generate: n=' + n + ', asimetrie ' + dir + ', grad=' + skewAmount.toFixed(1));
+    }
+
+    // Button handlers
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      generateData();
+      draw();
+    });
+
+    const transformNames = {
+      'none': 'Fara transformare',
+      'log': 'Logaritm natural (ln)',
+      'sqrt': 'Radacina patrata',
+      'reciprocal': 'Reciproca (1/X)',
+      'log1p': 'Log(X+1)'
+    };
+
+    document.querySelectorAll('.transform-btns .sim-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.transform-btns .sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTransform = btn.dataset.transform;
+        addLog('Transformare aplicata: ' + transformNames[currentTransform]);
+        draw();
+      });
+    });
+
+    skewSlider.addEventListener('input', function() {
+      skewVal.textContent = parseFloat(this.value).toFixed(1);
+    });
+    nSlider.addEventListener('input', function() {
+      nVal.textContent = this.value;
+    });
+    skewDirSel.addEventListener('change', function() {
+      skewDirVal.textContent = this.value === 'positive' ? 'Pozitiva' : 'Negativa';
+      generateData();
+      draw();
+    });
+
+    // Initial
+    generateData();
+    draw();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Personalizarea Temelor în ggplot2</h2>
+
+  <p>Pagina explică cum se personalizează elemente individuale ale temelor: grile, axe, text folosind funcțiile theme_text(), theme_line(), theme_segment() și theme_rect().</p>
+
+  <div class="highlight-box">
+    <strong>Personalizarea grilelor:</strong>
+    <code>+ opts(panel.grid.major = theme_line(colour = "Blue"))</code>
+    — Grilele majore devin albastre.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Personalizarea axelor:</strong>
+    <ul>
+      <li><code>+ opts(axis.line = theme_segment(colour = "Blue"))</code> — Axe albastre</li>
+      <li><code>+ opts(axis.line = theme_segment(linetype = 2))</code> — Axe cu linie întreruptă</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>Funcții de temă pentru diferite elemente:</strong>
+    <ul>
+      <li><strong>theme_text():</strong> Controlează textul (font, dimensiune, culoare, unghi)</li>
+      <li><strong>theme_line():</strong> Controlează liniile (grilele)</li>
+      <li><strong>theme_segment():</strong> Controlează segmentele (axele)</li>
+      <li><strong>theme_rect():</strong> Controlează dreptunghiurile (fundaluri, margini)</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Personalizarea temelor permite ajustarea fină a fiecărui element al graficului. Elementele sunt organizate ierarhic: panel.grid.major controlează grilele majore, axis.line controlează liniile axelor, etc. Fiecare element acceptă proprietăți estetice specifice tipului său.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Notă: în versiunile moderne de ggplot2, opts() a fost înlocuit cu theme(), iar funcțiile theme_text/line/segment/rect au fost înlocuite cu element_text/line/rect. Principiul rămâne același, dar sintaxa s-a actualizat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pentru publicații, personalizarea frecventă include: mărirea textului axelor pentru vizibilitate, eliminarea grilelor pentru curățenie, și ajustarea fundalului la alb. Creați o temă personalizată pe care o reutilizați în toate graficele unui proiect pentru consistență vizuală.</p>
+    </div>
+  </div>
+</div>

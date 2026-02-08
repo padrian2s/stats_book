@@ -1,0 +1,62 @@
+     322                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   3 Multicollinearity: Although not really an assumption as such, multicollinearity is a
+                                     problem as it was for ordinary regression (see section 7.7.2.1). In essence, predictors
+                                     should not be too highly correlated. As with ordinary regression, this assumption can
+                                     be checked with tolerance and VIF statistics, the eigenvalues of the scaled, uncentred
+                                     cross-products matrix, the condition indices and the variance proportions. We go
+                                     through an example in section 8.8.1.
+
+                                    Logistic regression also has some unique problems of its own (not assumptions, but
+                                 things that can go wrong). R solves logistic regression problems by an iterative procedure
+                                 (R’s Souls’ Tip 8.1). Sometimes, instead of pouncing on the correct solution quickly, you’ll
+                                 notice nothing happening: R begins to move infinitely slowly, or appears to have got fed
+                                 up with you asking it to do stuff and gone on strike. If it can’t find a correct solution, then
+                                 sometimes it actually does give up, quietly offering you (without any apology) a result that
+                                 is completely incorrect. Usually this is revealed by implausibly large standard errors. Two
+                                 situations can provoke this situation, both of which are related to the ratio of cases to vari-
+                                 ables: incomplete information and complete separation.
+
+
+
+
+                            R’s Souls’ Tip 8.1             Error messages about ‘failure to converge’ 3
+
+
+            Many statistical procedures use an iterative process, which means that R attempts to estimate the parameters
+            of the model by finding successive approximations of those parameters. Essentially, it starts by estimating the
+            parameters with a ‘best guess’. It then attempts to approximate them more accurately (known as an iteration). It
+            then tries again, and then again, and so on through many iterations. It stops either when the approximations of
+            parameters converge (i.e., at each new attempt the ‘approximations’ of parameters are the same or very similar
+            to the previous attempt), or it reaches the maximum number of attempts (iterations).
+                Sometimes you will get an error message in the output that says something like
+            Warning messages:
+            1: glm.fit: algorithm did not converge
+
+            What this means is that R has attempted to estimate the parameters the maximum number of times (as specified in
+            the options) but they are not converging (i.e., at each iteration R is getting quite different estimates). This certainly
+            means that you should ignore any output that R has produced, and it might mean that your data are beyond help.
+
+
+
+
+                                  8.4.2.   Incomplete information from the predictors 4
+                                 Imagine you’re trying to predict lung cancer from smoking and whether or not you eat
+                                 tomatoes (which are believed to reduce the risk of cancer). You collect data from people
+                                 who do and don’t smoke, and from people who do and don’t eat tomatoes; however, this
+                                 isn’t sufficient unless you collect data from all combinations of smoking and tomato eating.
+                                 Imagine you ended up with the following data:
+
+
+                                 Do you smoke?                   Do you eat tomatoes?                Do you have cancer?
+                                 Yes                             No                                  Yes
+                                 Yes                             Yes                                 Yes
+                                 No                              No                                  Yes
+                                 No                              Yes                                 ??????
+
+
+
+
+08-Field_R-4368-Ch-08.indd 322                                                                                                                  29/02/2012 6:17:59 PM
+

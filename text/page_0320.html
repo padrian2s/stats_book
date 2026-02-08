@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Compararea modelelor ierarhice — Testul F pentru schimbarea R²</h2>
+  <p>Pagina explică cum se compară modele ierarhice prin testul F pentru schimbarea R². Se prezintă formula pentru F_change și calculul numeric pentru exemplul cu vânzări de albume.</p>
+
+  <div class="highlight-box">
+    <strong>Formula F pentru R²:</strong> F = [(N-k-1) × R²] / [k × (1-R²)]. Model 1: F = (198 × 0.335) / (1 × 0.665) = 99.59.
+  </div>
+  <div class="highlight-box">
+    <strong>Formula F_change:</strong> F_change = [(N-k₂-1) × R²_change] / [k_change × (1-R²₂)] = (196 × 0.330) / (2 × 0.335) = 96.44. Cu df = (2, 196), p < .001.
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare:</strong> Adăugarea airplay și attract produce o îmbunătățire semnificativă: F(2,196) = 96.44, p < .001. Cei doi predictori noi explică semnificativ mai multă variație decât doar publicitatea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>F_change testează dacă adăugarea de predictori noi îmbunătățește semnificativ modelul. Nu este suficient ca R² să crească — trebuie să crească semnificativ. Formula ia în considerare câtă variație nouă se explică (R²_change) relativ la câtă variație rămâne neexplicată (1-R²₂).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>k_change = diferența în numărul de predictori între modele. Gradele de libertate ale numărătorului = k_change; ale numitorului = N - k₂ - 1. Un F_change mare confirmă că modelul extins este semnificativ mai bun. Modelul simplu este „cuibărit" (nested) în cel complex.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>În R Commander: Models → Hypothesis tests → Compare two models. În R direct: funcția anova(model1, model2) compară automat modelele ierarhice. Raportați F_change, df, și p alături de R²_change.</p>
+    </div>
+  </div>
+</div>

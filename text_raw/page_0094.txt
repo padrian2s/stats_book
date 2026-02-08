@@ -1,0 +1,60 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )           59
+
+
+                determined by the experimenter anyway so that value is easy to calculate. Now, there are two
+                useful things we can do knowing that these four variables are related:
+
+                    1 Calculate the power of a test: Given that we’ve conducted our experiment, we will
+                      have already selected a value of α, we can estimate the effect size based on our
+                      sample, and we will know how many participants we used. Therefore, we can use
+                      these values to calculate β, the power of our test. If this value turns out to be .8 or
+                      more we can be confident that we achieved sufficient power to detect any effects that
+                      might have existed, but if the resulting value is less, then we might want to replicate
+                      the experiment using more participants to increase the power.
+                    2 Calculate the sample size necessary to achieve a given level of power: Given that we
+                      know the value of α and β, we can use past research to estimate the size of effect that we
+                      would hope to detect in an experiment. Even if no one had previously done the exact
+                      experiment that we intend to do, we can still estimate the likely effect size based on simi-
+                      lar experiments. We can use this estimated effect size to calculate how many participants
+                      we would need to detect that effect (based on the values of α and β that we’ve chosen).
+
+                The latter use is the more common: to determine how many participants should be used
+                to achieve the desired level of power. The actual computations are very cumbersome, but
+                fortunately there are now computer programs available that will do them for you (one
+                example is G*Power, which is free and can be downloaded from a link on the companion
+                website; another is nQuery Adviser, but this has to be bought!). Also, Cohen (1988) pro-
+                vides extensive tables for calculating the number of participants for a given level of power
+                (and vice versa). Based on Cohen (1992), we can use the following guidelines: if we take
+                the standard α-level of .05 and require the recommended power of .8, then we need 783
+                participants to detect a small effect size (r = .1), 85 participants to detect a medium effect
+                size (r = .3) and 28 participants to detect a large effect size (r = .5).
+
+
+
+
+                What have I discovered about statistics? 1
+                OK, that has been your crash course in statistical theory! Hopefully your brain is still
+                relatively intact. The key point I want you to understand is that when you carry out
+                research you’re trying to see whether some effect genuinely exists in your population
+                (the effect you’re interested in will depend on your research interests and your specific
+                predictions). You won’t be able to collect data from the entire population (unless you
+                want to spend your entire life, and probably several after-lives, collecting data) so you
+                use a sample instead. Using the data from this sample, you fit a statistical model to test
+                your predictions, or, put another way, detect the effect you’re looking for. Statistics boil
+                down to one simple idea: observed data can be predicted from some kind of model and
+                an error associated with that model. You use that model (and usually the error associated
+                with it) to calculate a test statistic. If that model can explain a lot of the variation in the
+                data collected (the probability of obtaining that test statistic is less than .05) then you
+                infer that the effect you’re looking for genuinely exists in the population. If the prob-
+                ability of obtaining that test statistic is more than .05, then you conclude that the effect
+                was too small to be detected. Rather than rely on significance, you can also quantify the
+                effect in your sample in a standard way as an effect size and this can be helpful in gaug-
+                ing the importance of that effect. We also discovered that I managed to get myself into
+                trouble at nursery school. It was soon time to move on to primary school and to new
+                and scary challenges. It was a bit like using R for the first time!
+
+
+
+
+02-Field_R-4368-Ch-02.indd 59                                                                                                         29/02/2012 3:36:32 PM
+

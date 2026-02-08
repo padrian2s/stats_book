@@ -1,0 +1,88 @@
+     140                                                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 4.15
+        A simple                                                                              120
+
+        scatterplot with
+        a regression line                                                                     100
+
+        added
+
+
+
+
+                                                                         Exam Performance %
+                                                                                               80
+
+
+
+                                                                                               60
+
+
+
+                                                                                              40
+
+
+
+                                                                                              20
+
+
+
+
+                                                                                                         20   40        60                80
+                                                                                                              Exam Anxiety
+
+
+
+
+        FIGURE 4.16                              100                                                                                120
+        Manipulating
+        the appearance                                                                                                              100
+        of the                                    80
+
+        confidence
+
+
+
+                            Exam Performance %                                                                 Exam Performance %
+                                                                                                                                    80
+        interval around
+                                                  60
+        the regression
+                                                                                                                                    60
+        line
+                                                  40
+                                                                                                                                    40
+
+
+                                                  20
+                                                                                                                                    20
+
+
+
+
+                                                             20      40        60                   80                                    20          40          60         80
+                                                                    Exam Anxiety                                                                      Exam Anxiety
+                                                                        se = F                                                                 fill = “Blue”, alpha = 0.1
+
+
+
+
+                                                    Note that transparency can take a value from 0 (fully transparent) to 1 (fully opaque)
+                                                  and so we have set a fairly transparent colour by using 0.1 (after all we want to see the data
+                                                  points underneath). The impact of these changes can be seen in Figure 4.16.
+
+
+
+                                                       4.5.3.   Grouped scatterplot 1
+                                                  What if we want to see whether male and female students had different reactions to exam
+                                                  anxiety? To do this, we need to set Gender as an aesthetic. This is fairly straightforward.
+                                                  First, we define gender as a colour aesthetic when we initiate the plot object:
+                                                  scatter <- ggplot(examData, aes(Anxiety, Exam, colour = Gender))
+
+
+
+
+04-Field_R-4368-Ch-04.indd 140                                                                                                                                                          28/02/2012 8:06:17 PM
+

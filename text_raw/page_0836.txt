@@ -1,0 +1,64 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                             801
+
+
+                and if you’ve loaded ggplot2 first, that version will have priority. This was covered in R’s
+                Souls’ Tip 3.4, but to remind you, if you get the wrong alpha() function, you can specify
+                the package, using:
+                psych::alpha()
+
+                   An additional complication that we need to deal with is that pesky item 3, which is
+                negatively scored. We can do one of two things with this item. We can reverse the variable
+                in the data set, or we can tell alpha() that it is negative, using the keys option. This latter
+                option is better because we leave the initial data unchanged (which is useful because we
+                don’t get into awkward situations in which we save the data and then can’t recall at a later
+                date whether or not the data contains the reverse scored or original scores).
+                   To use the keys option we give alpha() a vector of 1s and –1s, which matches the number
+                of variables in the data set, using a 1 for a positively score item and a –1 for a negatively
+                scored item. So for computerFear, which has only positively scored items, we would use:
+                keys = c(1, 1, 1, 1, 1, 1, 1)
+
+                but for statisticsFear, which has item 3 (the negatively scored item) as its second item, we
+                would use:
+                keys = c(1, -1, 1, 1, 1, 1, 1, 1)
+
+                  For three of our four subscales we don’t need to use the keys option because all items are
+                positively scored, but for statisticsFear we need to. To use the alpha() function we simply
+                input the name of the dataframe for each subscale, and, where necessary, include the keys
+                option. Therefore, we could run the reliability analysis for our four subscales by executing:
+                alpha(computerFear)
+                alpha(statisticsFear, keys = c(1, -1, 1, 1, 1, 1, 1, 1))
+                alpha(mathFear)
+                alpha(peerEvaluation)
+
+
+
+
+                  17.8.5. Interpreting the output 2
+                Output 17.13 shows the results of this basic reliability analysis for the fear of computing
+                subscale. First, and perhaps most important, the value of alpha at the very top is Cronbach’s
+                α: the overall reliability of the scale (you should look at the raw alpha, they’re usually very
+                similar though). To reiterate, we’re looking for values in the range of .7 to .8 (or therea-
+                bouts) bearing in mind what we’ve already noted about effects from the number of items.
+                In this case α is slightly above .8, and is certainly in the region indicated by Kline (1999),
+                so this probably indicates good reliability.
+                   Along with alpha, there is a measure labelled G6, short for Guttman’s lambda 6; this can
+                be calculated from the squared multiple correlation (hence it’s labelled smc).12 The average_r
+                is the average inter-item correlation (from which we can calculate standardized alpha).
+                   Also in this top section are some scale characteristics. If we calculated someone’s score
+                by taking the average of all of their items (which is the same as adding up the score and
+                dividing by the number of items), we would have a variable with an overall mean of 3.4
+                and standard deviation of 0.71.13
+
+                12
+                  Fact fiends might be interested to know that Guttman came up with Cronbach’s alpha before Cronbach, and
+                called it lambda 3.
+                13
+                     You can test this by running:
+                describe(apply((raq[c(6, 7, 10, 13, 14, 15, 18)]), 1, mean))
+                which gives you a mean of 3.42 and sd = 0.71.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 801                                                                                              29/02/2012 5:59:11 PM
+

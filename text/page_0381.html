@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Asumptiile t-test-ului</h2>
+  <p>Pagina listeaza asumptiile t-test-ului: normalitatea distributiei de esantionare, date pe scala de interval, independenta scorurilor si homogenitatea variantei.</p>
+
+  <div class="highlight-box">
+    <strong>Asumptii comune:</strong> (1) Distributia de esantionare este normala. Pentru t-test dependent: distributia diferentelor trebuie sa fie normala, nu scorurile brute. (2) Datele sunt pe scala de interval sau ratio.
+  </div>
+  <div class="highlight-box">
+    <strong>Asumptii t-test independent:</strong> (3) Scorurile din conditii diferite sunt independente. (4) Homogenitatea variantei -- dar Welch's t-test corecteaza pentru incalcarea acestei asumptii.
+  </div>
+  <div class="highlight-box">
+    <strong>Jane Superbrain 9.2:</strong> Homogenitatea variantei conteaza doar cu grupuri de dimensiuni inegale. Welch's t-test (implicit in R) corecteaza automat -- nu mai este nevoie sa testati cu Levene's test.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul este un test parametric bazat pe distributia normala. Asumptia de normalitate se refera la distributia de esantionare (nu la datele brute), care este normala in esantioane mari (TLC). Welch's t-test elimina practic nevoia de a testa homogenitatea variantei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Welch's t-test ajusteaza gradele de libertate pe baza raportului variantelor. Cu grupuri egale, ajustarea este neglijabila. Cu grupuri inegale, poate fi importanta. R foloseste Welch's t-test implicit -- un design intelligent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi intotdeauna Welch's t-test (implicit in R). Verificati normalitatea diferentelor (nu a scorurilor) pentru t-test dependent. Cu N > 30 per grup, normalitatea este mai putin critica datorita TLC.</p>
+    </div>
+  </div>
+</div>

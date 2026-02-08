@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Variabile de date - exemplu detaliat (continuare Sectiunea 3.5.4.2)</h2>
+  <p>Exemplu detaliat cu functia as.Date(): crearea variabilei birth_date cu 10 date de nastere in formatul yyyy-mm-dd. Textul este introdus in ghilimele ca sir de caractere, iar as.Date() il converteste in obiecte de data pe care R le poate manipula matematic.</p>
+
+  <div class="highlight-box">
+    <strong>Exemplu as.Date()</strong>: birth_date &lt;- as.Date(c("1977-07-03", "1969-05-24", "1973-06-21", ...)) - creeaza un vector de date calendaristice din siruri de text in format standard.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Formatul implicit al R pentru date este yyyy-mm-dd (an-luna-zi). Daca datele sunt intr-un alt format, trebuie specificat cu argumentul format (ex: as.Date("03/07/1977", format="%d/%m/%Y")). Intern, R stocheaza datele ca numere de zile de la 1 ianuarie 1970.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sectiunea 3.5.4.3 introduce variabilele de codare (factori): variabile numerice care reprezinta grupuri. Codurile sunt arbitrare (0/1 sau 1/2), iar etichetele descriu grupurile. Functia factor() transforma o variabila numerica in factor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Pachetul lubridate din tidyverse ofera functii mai intuitive: ymd("1977-07-03"), dmy("03-Jul-1977"). Functia format() formateaza afisarea datelor: format(date, "%d %B %Y") afiseaza "03 July 1977".</p>
+    </div>
+  </div>
+</div>

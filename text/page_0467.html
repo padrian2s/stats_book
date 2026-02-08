@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Teste post hoc si incalcari ale presupunerilor - Rezumat</h2>
+  <p>Pagina discuta performanta testelor post hoc cand presupunerile sunt incalcate si ofera un rezumat al ghidurilor de alegere (Cramming Sam).</p>
+
+  <div class="highlight-box">
+    <strong>Performanta testelor post hoc</strong>: Majoritatea functioneaza bine cu abateri mici de la normalitate. Toate performeaza slab cu grupuri inegale si variante diferite. Metodele robuste Wilcox (bootstrap, trimmed means) sunt cele mai fiabile in conditii extreme.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cramming Sam - Rezumat teste post hoc</strong>:
+    - Fara ipoteze specifice? Folositi teste post hoc;
+    - Grupuri egale si variante similare? Tukey;
+    - Control garantat al erorii tip I? Bonferroni;
+    - Indoieli privind egalitatea variantelor? Metode robuste (bootstrap sau trimmed means).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Nu exista un test post hoc perfect pentru toate situatiile. Alegerea depinde de context: dimensiunile grupurilor, egalitatea variantelor si importanta controlului erorii de tip I. Metodele robuste din R (pachetul WRS) sunt recomandate cand exista indoieli privind presupunerile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Atentie: Hochberg GT2 (pentru variante inegale) este DIFERIT de metoda Hochberg din p.adjust()! Nu confundati cele doua. In R, optiunea "hochberg" in p.adjust() NU este potrivita pentru variante inegale - este o procedura de ajustare a p-urilor similara cu Holm.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Regula de aur: daca puteti, colectati grupuri de dimensiuni egale. Aceasta simplifica enorm alegerea testului post hoc si face rezultatele mai robuste. Cand nu este posibil, apelati la metode robuste.</p>
+    </div>
+  </div>
+</div>

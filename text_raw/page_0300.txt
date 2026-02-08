@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                              265
+
+
+                a second predictor. The criterion used for selecting this second predictor is that it is the
+                variable that has the largest semi-partial correlation with the outcome. Let me explain this
+                in plain English. Imagine that the first predictor can explain 40% of the variation in the
+                outcome variable; then there is still 60% left unexplained. The computer searches for the
+                predictor that can explain the biggest part of the remaining 60% (so it is not interested in
+                the 40% that is already explained). As such, this semi-partial correlation gives a measure
+                of how much ‘new variance’ in the outcome can be explained by each remaining predictor
+                (see section 6.6). The predictor that accounts for the most new variance is added to the
+                model and, if it makes a contribution to the predictive power of the model, it is retained
+                and another predictor is considered.
+                   R has to decide when to stop adding predictors to the model, and it does this based on
+                the Akaike information criterion which was described above: a lower AIC indicates a better
+                model. A variable is kept in the model only if it improves (i.e., lowers) the AIC, and if no
+                variable can lower the AIC further, the model is stopped.
+                   The backward method is the opposite of the forward method in that the computer begins
+                by placing all predictors in the model and then by looking to see if the AIC goes down
+                when each variable is removed. If a variable is removed, the contribution of the remaining
+                predictors is then reassessed and the process continues until removing any variable causes
+                AIC to increase.
+                   The final direction is called ‘both’ by R (and stepwise by some other programs). This
+                method, as the name implies, goes in both directions. It starts the in same way as the for-
+                ward method, except that each time a predictor is added to the equation, a removal test
+                is made of the least useful predictor. As such the regression equation is constantly being
+                reassessed to see whether any redundant predictors can be removed.
+                   If you do decide to use a stepwise method then the backward direction is preferable to
+                the forward method. This is because of suppressor effects, which occur when a predictor
+                has an effect but only when another variable is held constant. Forward selection is more
+                likely than backward elimination to exclude predictors involved in suppressor effects. As
+                such, the forward method runs a higher risk of making a Type II error (i.e., missing a pre-
+                dictor that does in fact predict the outcome).
+
+
+                7.6.4.4. All-subsets methods 2
+                The problem with stepwise methods is that they assess the fit of a variable based on the
+                other variables that were in the model. Some people use the analogy of getting dressed to
+                describe this problem. If a stepwise regression method was selecting your clothes, it would
+                decide what clothes you should wear, based on the clothes it has already selected. If, for
+                example, it is a cold day, a stepwise selection method might choose a pair of trousers to put
+                on first. But if you are wearing trousers already, it is difficult to get your underwear on:
+                stepwise methods will decide that underwear does not fit, and you will therefore go with-
+                out. A better method is all-subsets regression. As the name implies, all-subsets regression
+                tries every combination of variables, to see which one gives the best fit (fit is determined by
+                a statistic called Mallows’ Cp, which we are not going to worry about). The problem with
+                all-subsets regression is that as the number of predictor variables increases, the number of
+                possible subsets increases exponentially. If you have two predictor variables, A and B, then
+                you have 4 possible subsets: none of them, A alone, B alone, or A and B. If you have three
+                variables (A, B, C), the possible subsets are none, A, B, C, AB, AC, BC, ABC, making 8 sub-
+                sets. If you have 10 variables, there are 1024 possible subsets. In the days when computers
+                were slower and running a regression analysis might take a couple of minutes, running
+                1024 regressions might take a day or so. Thankfully, computers aren’t slow any more, and
+                so this method is feasible – it’s just that other programs have not yet caught up with R, so
+                you tend to come across this method less.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 265                                                                                    29/02/2012 5:55:22 PM
+

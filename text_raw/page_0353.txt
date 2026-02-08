@@ -1,0 +1,62 @@
+     318                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 However, this statistic never reaches its theoretical maximum of 1. Therefore, Nagelkerke
+                                 (1991) suggested the following amendment (Nagelkerke’s RN2 ):
+
+                                                         2
+                                     2                  RCS
+                                    RN =
+                                                    −2 LL ( baseline)                                                                 (8.10)
+                                           1 − exp  −                 
+                                                            n
+
+                                 Although all of these measures differ in their computation (and the answers you get),
+                                 conceptually they are somewhat similar. So, in terms of interpretation they can be seen as
+                                 similar to the R2 in linear regression in that they provide a gauge of the substantive signifi-
+                                 cance of the model.
+
+
+
+                                  8.3.4.   Assessing the model: information criteria 3
+                                 As we saw with linear regression, in section 7.6.3, we can use the Akaike information
+                                 criterion (AIC) and the Bayes information criterion (BIC) to judge model fit. These two
+                                 criteria exist to solve a problem with R2: that every time we add a variable to the model, R2
+                                 increases. We want a measure of fit that we can use to compare two models which penalizes
+                                 a model that contains more predictor variables. You can think of this as the price you pay
+                                 for something: you get a better value of R2, but you pay a higher price, and was that higher
+                                 price worth it? These information criteria help you to decide.
+                                    The AIC is the simpler of the two; it is given by:
+
+                                    AIC = −2 LL + 2k
+
+                                 in which −2LL is the deviance (described above) and k is the number of predictors in the
+                                 model. The BIC is the same as the AIC but adjusts the penalty included in the AIC (i.e., 2k)
+                                 by the number of cases:
+
+                                    BIC = −2 LL + 2k × log(n)
+
+                                 in which n is the number of cases in the model.
+
+
+
+
+                                  8.3.5.   Assessing the contribution of predictors: the z-statistic 2
+                                 As in linear regression, we want to know not only how well the model overall fits the
+                                 data, but also the individual contribution of predictors. In linear regression, we used the
+                                 estimated regression coefficients (b) and their standard errors to compute a t-statistic. In
+                                 logistic regression there is an analogous statistic – the z-statistic – which follows the normal
+                                 distribution. Like the t-test in linear regression, the z-statistic tells us whether the b coeffi-
+                                 cient for that predictor is significantly different from zero. If the coefficient is significantly
+                                 different from zero then we can assume that the predictor is making a significant contribu-
+                                 tion to the prediction of the outcome (Y):
+
+                                          b                                                                                             (8.11)
+                                    z=
+                                         SEb
+
+
+
+
+08-Field_R-4368-Ch-08.indd 318                                                                                                                29/02/2012 6:17:57 PM
+

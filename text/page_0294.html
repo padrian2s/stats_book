@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Interpretarea R², R² ajustat și testului F</h2>
+  <p>Pagina explică în detaliu interpretarea valorilor R² = 0.3346 și F = 99.59 din Output 7.1, inclusiv semnificația practică a acestor valori.</p>
+
+  <div class="highlight-box">
+    <strong>R² = 0.335:</strong> Publicitatea explică 33.5% din variația vânzărilor de albume. Rădăcina pătrată, sqrt(0.3346) = 0.578, dă corelația Pearson r = 0.58.
+  </div>
+  <div class="highlight-box">
+    <strong>F(1, 198) = 99.59, p < .001:</strong> Modelul de regresie prezice vânzările semnificativ mai bine decât media simplă. Probabilitatea de a obține un F atât de mare, dacă nu ar exista nicio relație, este mai mică de 0.1%.
+  </div>
+  <div class="highlight-box">
+    <strong>Notația exponențială R:</strong> 2.2e-16 înseamnă 0.00000000000000022 — un număr extrem de mic, indicând semnificație statistică foarte puternică.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R² de 0.335 înseamnă că publicitatea explică o treime din variația vânzărilor — restul de 67% rămâne neexplicat, sugerând că alți factori sunt importanți. F-ul foarte semnificativ confirmă că modelul de regresie este util — prezice semnificativ mai bine decât ghicirea simplă (media).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R² și r sunt direct legate: r = √R². R² ajustat corectează pentru numărul de predictori — este întotdeauna mai mic decât R² și este mai util când se compară modele cu numere diferite de predictori. Valoarea p a testului F indică dacă modelul este semnificativ statistic, nu dacă este practic util.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Un R² de 33% este modest dar semnificativ. În afaceri, aceasta înseamnă că publicitatea contează, dar nu este singurul factor. Notația exponențială din R (2.2e-16) indică numere foarte mici — în practică, raportați p < .001 în loc de valoarea exactă.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+       14                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                               (the dependent variable depends on the independent variable). Sometimes the causal link
+                               is very obvious, as in the research question ‘Does low self-esteem cause dating anxiety?’.
+                               Sometimes the implication might be subtler – for example, in the question ‘Is dating anxi-
+                               ety all in the mind?’ the implication is that a person’s mental outlook causes them to be
+                               anxious when dating. Even when the cause–effect relationship is not explicitly stated, most
+                               research questions can be broken down into a proposed cause (in this case mental outlook)
+                               and a proposed outcome (dating anxiety). Both the cause and the outcome are variables:
+                               for the cause some people will perceive themselves in a negative way (so it is something
+                               that varies); and for the outcome, some people will get anxious on dates and others won’t
+                               (again, this is something that varies). The key to answering the research question is to
+                               uncover how the proposed cause and j14the proposed outcome relate to each other; is it
+                               the case that the people who have a low opinion of themselves are the same people that
+                               get anxious on dates?
+                                                      David Hume (see Hume, 1739–40, 1748, for more detail),11 an influ-
+                                                   ential philosopher, said that to infer cause and effect: (1) cause and
+                What’s the difference              effect must occur close together in time (contiguity); (2) the cause must
+              between experimental and
+                                                   occur before an effect does; and (3) the effect should never occur with-
+               correlational research?
+                                                   out the presence of the cause. These conditions imply that causality can
+                                                   be inferred through corroborating evidence: cause is equated to high
+                                                   degrees of correlation between contiguous events. In our dating example,
+                                                   to infer that low self-esteem caused dating anxiety, it would be sufficient
+                                                   to find that whenever someone had low self-esteem they would feel anx-
+                                                   ious when on a date, that the low self-esteem emerged before the dating
+                                                   anxiety did, and that the person should never have dating anxiety if they
+                                                   haven’t been suffering from low self-esteem.
+                                  In the previous section on correlational research, we saw that variables are often meas-
+                               ured simultaneously. The first problem with doing this is that it provides no information
+                               about the contiguity between different variables: we might find from a questionnaire study
+                               that people with low self-esteem also have dating anxiety but we wouldn’t know whether
+                               the low self-esteem or the dating anxiety came first!
+                                  Let’s imagine that we find that there are people who have low self-esteem but do not get
+                               dating anxiety. This finding doesn’t violate Hume’s rules: he doesn’t say anything about
+                               the cause happening without the effect. It could be that both low self-esteem and dating
+                               anxiety are caused by a third variable (e.g., poor social skills which might make you feel
+                               generally worthless but also put pressure on you in dating situations). This illustrates a sec-
+                               ond problem with correlational evidence: the tertium quid (‘a third person or thing of inde-
+                               terminate character’). For example, a correlation has been found between having breast
+                               implants and suicide (Koot, Peeters, Granath, Grobbee, & Nyren, 2003). However, it is
+                               unlikely that having breast implants causes you to commit suicide – presumably, there is an
+                               external factor (or factors) that causes both; for example, low self-esteem might lead you
+                               to have breast implants and also attempt suicide. These extraneous factors are sometimes
+                               called confounding variables or confounds for short.
+                                  The shortcomings of Hume’s criteria led John Stuart Mill (1865) to add a further crite-
+                               rion: that all other explanations of the cause–effect relationship be ruled out. Put simply,
+                               Mill proposed that, to rule out confounding variables, an effect should be present when the
+                               cause is present and that when the cause is absent the effect should be absent also. Mill’s
+                               ideas can be summed up by saying that the only way to infer causality is through compari-
+                               son of two controlled situations: one in which the cause is present and one in which the
+                               cause is absent. This is what experimental methods strive to do: to provide a comparison of
+                               situations (usually called treatments or conditions) in which the proposed cause is present
+                               or absent.
+                                11
+                                  Both of these can be read online at http://www.utilitarian.net/hume/ or by doing a Google search
+                                for David Hume.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 14                                                                                                                 28/02/2012 3:23:04 PM
+

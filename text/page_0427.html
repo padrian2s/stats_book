@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Intervalul de incredere si metode robuste pentru medii dependente</h2>
+  <p>Pagina discuta interpretarea intervalului de incredere de 95% pentru diferenta medie in testul t pentru esantioane perechi, apoi introduce metode robuste pentru compararea mediilor dependente folosind functiile din pachetul lui Wilcox.</p>
+
+  <div class="highlight-box">
+    <strong>Intervalul de incredere 95%</strong>: Limita inferioara = 0.77, limita superioara = 13.23. Deoarece intervalul NU contine zero (ambele limite sunt pozitive), putem concluziona ca diferenta medie reala este improbabil sa fie zero.
+  </div>
+
+  <div class="definition-box">
+    <strong>yuend()</strong>: Functie robusta pentru compararea mediilor dependente bazata pe media trunchiata (trimmed mean), echivalenta functiei yuen() dar pentru design-uri intra-subiecti.
+  </div>
+
+  <div class="definition-box">
+    <strong>ydbt()</strong>: Functie robusta care combina media trunchiata cu bootstrap-ul pentru compararea mediilor dependente.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultat yuend()</strong>: T_y(7) = 1.86, p = .106 - diferenta NU este semnificativa statistic. CI: [-1.84, 15.34].
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta pagina explica doua concepte importante. Primul este interpretarea intervalului de incredere: daca intervalul nu contine zero, putem fi increzatori ca cele doua esantioane provin din populatii diferite. Al doilea concept este aplicarea metodelor robuste (media trunchiata si bootstrap) la design-uri cu masuratori repetate, folosind functiile yuend() si ydbt().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Intervalul de incredere ofera mai multa informatie decat simpla valoare p: ne arata si magnitudinea plauzibila a efectului. Metodele robuste sunt importante cand datele nu indeplinesc presupunerile testului t parametric. Interesant este ca metoda robusta cu media trunchiata nu gaseste o diferenta semnificativa (p = .106), spre deosebire de testul t clasic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica, se recomanda raportarea intervalului de incredere alaturi de valoarea p. Cand exista indoieli privind normalitatea datelor sau prezenta outlier-ilor, utilizati functiile robuste yuend() sau ydbt() ca alternative la testul t dependent clasic.</p>
+    </div>
+  </div>
+</div>

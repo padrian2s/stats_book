@@ -1,0 +1,62 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                                       99
+
+
+
+
+                                                 SELF-TEST
+
+                                                 ü Using what you have learnt about how to use the
+                                                   factor() function, see if you can work out how to
+                                                   convert the job variable to a factor.
+
+
+                   Similarly, if you had saved the file as a tab-delimited text file from Excel (Lecturer Data.
+                txt) or SPSS (Lecturer Data.dat), you could use the read.delim() function to import these
+                files. This function takes the same form as the read.csv() function, except that you spec-
+                ify a tab-delimited file. Assuming you had set your working directory correctly, we would
+                execute:
+                lecturerData<-read.delim("Lecturer Data.dat", header = TRUE)
+                lecturerData<-read.delim("Lecturer Data.txt", header = TRUE)
+
+                Typically we provide data files for chapters as .dat files, so you will use the read.delim()
+                function a lot.
+
+
+
+
+                                R ’ s S o u l s ’ T i p 3 . 12      The file.choose() function 1
+
+
+                    Some people really struggle with the idea of specifying file locations in R. This confusion isn’t a reason to be
+                    ashamed; most of us have spent our lives selecting files through dialog boxes rather than typing horribly long
+                    strings of text. Although if you set your working directory and manage your files I think the process of locating files
+                    becomes manageable, if you really can’t get to grips with that way of working the alternative is to use the choose.
+                    file() function. Executing this function opens a standard dialog box allowing you to navigate to the file you want.
+                        You can incorporate this function into read.csv() and read.delim() as follows:
+                    lecturerData<-read.csv(file.choose(), header = TRUE)
+                    lecturerData<-read.delim(file.choose(), header = TRUE)
+
+                    The effect that this has is that when you execute the command, a dialog box will appear and you can select the
+                    file that you want to import.
+
+
+
+
+                  3.7.2.   Importing SPSS data files directly 1
+                You can also import directly from SPSS data files (and other popular packages). To give you
+                some practice, we have provided the data as a .sav file (Lecturer Data.sav). First we need
+                to install and load the package called foreign either using the menus (see section 3.4.5) or
+                by executing these commands:
+                install.packages("foreign")
+                library(foreign)
+
+                The command to read in SPSS data files is read.spss() and it works in a similar way to the
+                other import functions that we have already seen; however, there are a couple of extra
+                things that we need to think about. First, let’s just execute the command to import our
+                SPSS data file:
+
+
+
+
+03-Field_R-4368-Ch-03.indd 99                                                                                                        28/02/2012 3:24:49 PM
+

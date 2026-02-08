@@ -1,0 +1,63 @@
+     270                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 influence over prediction). If no cases exert undue influence over the model then we would
+                                 expect all of the leverage values to be close to the average value ((k + 1)/n). Hoaglin and
+                                 Welsch (1978) recommend investigating cases with values greater than twice the average
+                                 (2(k + 1)/n) and Stevens (2002) recommends using three times the average (3(k + 1)/n) as
+                                 a cut-off point for identifying cases having undue influence. We will see how to use these
+                                 cut-off points later. However, cases with large leverage values will not necessarily have a
+                                 large influence on the regression coefficients because they are measured on the outcome
+                                 variables rather than the predictors.
+                                    It is possible to run the regression analysis with a case included and then rerun the ana­
+                                 lysis with that same case excluded. If we did this, undoubtedly there would be some differ-
+                                 ence between the b coefficients in the two regression equations. This difference would tell
+                                 us how much influence a particular case has on the parameters of the regression model. To
+                                 take a hypothetical example, imagine two variables that had a perfect negative relationship
+                                 except for a single case (case 30). If a regression analysis was done on the 29 cases that were
+                                 perfectly linearly related then we would get a model in which the predictor variable X per-
+                                 fectly predicts the outcome variable Y, and there are no errors. If we then ran the analysis
+                                 but this time include the case that didn’t conform (case 30), then the resulting model would
+                                 have different parameters. Some data are stored in the file dfbeta.dat that illustrate such
+                                 a situation. Try running a simple regression first with all the cases included and then with
+                                 case 30 deleted. The results are summarized in Table 7.1, which shows: (1) the parameters
+                                 for the regression model when the extreme case is included or excluded; (2) the resulting
+                                 regression equations; and (3) the value of Y predicted from participant 30’s score on the X
+                                 variable (which is obtained by replacing the X in the regression equation with participant
+                                 30’s score for X, which was 1).
+
+
+                                 Table 7.1      The difference in the parameters of the regression model when one case is excluded
+
+                                     Parameter (b)                   Case 30 Included             Case 30 Excluded                    Difference
+                                     Constant (intercept)                    29.00                         31.00                           -2.00
+                                     Predictor (gradient)                    -0.90                         -1.00                            0.10
+                                     Model (regression line):           Y = (-0.9)X + 29              Y = (-1)X + 31
+                                     Predicted Y                             28.10                         30.00                           -1.90
+
+
+
+                                    When case 30 is excluded, these data have a perfect negative relationship; hence the
+                                 coefficient for the predictor (b1) is −1 (remember that in simple regression this term is the
+                                 same as Pearson’s correlation coefficient), and the coefficient for the constant (the inter-
+                                 cept, b0) is 31. However, when case 30 is included, both parameters are reduced8 and the
+                                 difference between the parameters is also displayed. The difference between a parameter
+                                 estimated using all cases and estimated when one case is excluded is known as the DFBeta
+                                 in R. DFBeta is calculated for every case and for each of the parameters in the model. So,
+                                 in our hypothetical example, the DFBeta for the constant is −2, and the DFBeta for the
+                                 predictor variable is 0.1. By looking at the values of DFBeta, it is possible to identify cases
+                                 that have a large influence on the parameters of the regression model.
+                                    A related statistic is the DFFit, which is the difference between the predicted value for
+                                 a case when the model is calculated including that case and when the model is calculated
+                                 excluding that case: in this example the value is −1.90 (see Table 7.1). If a case is not
+
+
+                                 8
+                                   The value of b1 is reduced in absolute size because the data no longer have a perfect linear relationship and so
+                                 there is now variance that the model cannot explain.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 270                                                                                                                           29/02/2012 5:55:24 PM
+

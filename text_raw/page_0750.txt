@@ -1,0 +1,63 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                     715
+
+
+                off-diagonal elements (the cross-products) are zero. The diagonal elements of this matrix
+                represent the ratio of the systematic variance to the unsystematic variance (i.e., SSM/SSR)
+                for each of the underlying variates. So, for the data in this example, this means that instead
+                of having four values representing the ratio of systematic to unsystematic variance, we
+                now have only two. This reduction may not seem a lot. However, in general if we have p
+                dependent variables, then ordinarily we would end up with p2 values representing the ratio
+                of systematic to unsystematic variance; by looking at discriminant functions, we reduce
+                this number to p. If there were four dependent variables we would end up with four values
+                rather than 16 (which highlights the benefit of this process).
+                  For the data in our example, the matrix HE−1calculated from the variate scores is:
+
+                      −1         0.335 0.000
+                    HEvariates =
+                                 0.000 0.073
+
+                It is clear from this matrix that we have two values to consider when assessing the sig-
+                nificance of the group differences. It probably seems like a complex procedure to reduce
+                the data down in this way: however, it transpires that the values along the diagonal of the
+                matrix for the variates (namely 0.335 and 0.073) are the eigenvalues of the original HE−1
+                matrix. Therefore, these values can be calculated directly from the data collected without
+                first forming the eigenvectors. If you have lost all sense of rationality and want to see how
+                these eigenvalues are calculated then see Oliver Twisted. These eigenvalues are conceptu-
+                ally equivalent to the F-ratio in ANOVA and so the final step is to assess how large these
+                values are compared to what we would expect by chance alone. There are four ways in
+                which the values are assessed.
+
+
+
+
+                                      OLIVER TWISTED                           ‘You are a bit stupid. I think it would be fun to check your maths so that
+                                                                               we can see exactly how much of a village idiot you are’, mocks Oliver.
+                                      Please Sir, can I have some              Luckily you can. Never one to shy from public humiliation on a mass
+                                      more … maths?                            scale, I have provided the matrix calculations for this example on the
+                                                                               companion website. Find a mistake, go on, you know that you can …
+
+
+
+
+                16.4.4.2. Pillai–Bartlett trace (V ) 4
+                The Pillai–Bartlett trace (also known as Pillai’s trace) is given by
+
+                            s       λi
+                    V=Σ                                                                                                      (16.6)
+                           i =1   1 + λi
+
+                in which λ represents the eigenvalues for each of the discriminant variates and s represents
+                the number of variates. Pillai’s trace is the sum of the proportion of explained variance
+                on the discriminant functions. As such, it is similar to the ratio of SSM/SST, which is known
+                as R2.
+                   For our data, Pillai’s trace turns out to be 0.319, which can be transformed to a value
+                that has an approximate F-distribution:
+                            0.335     0.073
+                    V=             +          = 0.319
+                          1 + 0.335 1 + 0.073
+
+
+
+
+16-Field_R-4368-Ch-16.indd 715                                                                                                                 29/02/2012 6:33:33 PM
+

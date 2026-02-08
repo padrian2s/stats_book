@@ -1,0 +1,60 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                  641
+
+
+                Remember that in section 10.7 we wrote a function to compute this called rcontrast(),
+                which you should be able to use if you have the package associated with this book, DSUR,
+                loaded – see section 3.4.5). We can get the effect sizes simply by executing:
+                rcontrast(t, df)
+
+                in which t is the value of t for the effect that you want to quantify and df is its associated degrees
+                of freedom. We should really only quantify the highest-order interaction because other effects
+                in Output 14.4 are not interesting, given that the three-way interaction is significant.
+                   Therefore, we can get the effect sizes by executing rcontrast() for each of the four con-
+                trasts for the three-way interaction:
+                rcontrast(-1.20802, 108)
+
+                [1] "r =            0.115464310595437"
+                rcontrast(3.85315, 108)
+
+                [1] "r =            0.347643452246021"
+                rcontrast(-7.53968, 108)
+                [1] "r =            0.587236020509728"
+                rcontrast(-0.97891, 108)
+
+                [1] "r =            0.0937805285056477"
+
+                In other words, we get:
+                    MM   rAttractive vs. Average, High vs. Average, Male vs. Female = .12,
+                    MM   rUgly vs. Average, High vs. Average, Male vs. Female = .35,
+                    MM   rAttractive vs. Average, Dull vs. Average, Male vs. Female = .59,
+                    MM   rUgly vs. Average, Dull vs. Average, Male vs. Female = .09.
+
+                The two effects that were significant (attractive vs. average, dullard vs. some, male vs.
+                female and ugly vs. average, high vs. some, male vs. female) yielded fairly substantial effect
+                sizes. The two effects that were not significant yielded fairly small effect sizes.
+
+
+
+                14.8. Reporting the results of mixed ANOVA 2
+                As you’ve probably gathered, when you have more than two independent variables there’s
+                a hell of a lot of information that people tend to report. They report all of the main effects,
+                all of the interactions and any contrasts they may have done. This can take up a lot of space
+                and one good tip is: reserve the detail for the effects that actually matter (e.g., main effects
+                and lower-order interactions should not be interpreted if you’ve got significant higher-
+                order interactions that include those variables). I’m a big fan of giving brief explanations of
+                results in the results section to really get the message across about what a particular effect
+                is telling us, and so I tend to not just report results, but offer some interpretation as well.
+                Having said that, some journal editors are big fans of telling me my results sections are too
+                long. So, you should probably ignore everything I say.
+                   If you’ve taken the ANOVA approach, then, you could report something like this
+                (although not as a list!):
+
+                    ✓ All effects are reported as significant at p < .05. There were significant main effects
+                      of the attractiveness of the date, F(2, 36) = 423.73, and the amount of charisma the
+                      date possessed, F(2, 36) = 328.25 on interest expressed by the participant. However,
+
+
+
+
+14-Field_R-4368-Ch-14.indd 641                                                                                           28/02/2012 3:44:27 PM
+

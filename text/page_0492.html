@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Functia rcontrast() si marimea efectului pentru contraste</h2>
+  <p>Pagina arata cum se creeaza o functie R personalizata pentru calculul marimii efectului r din valoarea t si gradele de libertate ale contrastelor planificate.</p>
+
+  <div class="highlight-box">
+    <strong>Functia rcontrast()</strong>:
+    rcontrast <- function(t, df) {
+      r <- sqrt(t^2/(t^2 + df));
+      print(paste("r = ", r))
+    }.
+    Folosire: rcontrast(2.474, 12) pentru contrastul 1; rcontrast(2.029, 12) pentru contrastul 2.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formula</strong>: r = sqrt(t^2 / (t^2 + df)). Transforma orice statistica t intr-o masura a marimii efectului r.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Crearea de functii personalizate in R este un atu major. Functia rcontrast() ia valoarea t si gradele de libertate (din output-ul contrastelor) si calculeaza r. Aceasta este aceeasi formula folosita in Capitolul 9 pentru testul t.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Marimea efectului r pentru contraste se calculeaza din statistica t a contrastului. r este intotdeauna intre 0 si 1. Praguri: r = .1 (mic), r = .3 (mediu), r = .5 (mare). Aceasta masura este independenta de dimensiunea esantionului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Salvati functia rcontrast() in scriptul dumneavoastra R pentru a o refolosi. Puteti calcula r pentru orice contrast sau test t. Raportati aceasta valoare alaturi de statistica t si valoarea p.</p>
+    </div>
+  </div>
+</div>

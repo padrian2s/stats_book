@@ -1,0 +1,59 @@
+     284                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 straightforward to make R do that, using the confint() function. Again, we simply put the
+                                 name of the regression model into the function and execute it; therefore, to get confidence
+                                 intervals for the parameters in the model albumSales.3, we execute:
+                                 confint(albumSales.3)
+
+                                 The results are shown in Output 7.4. Imagine that we collected 100 samples of data mea-
+                                 suring the same variables as our current model. For each sample we could create a regres-
+                                 sion model to represent the data. If the model is reliable then we hope to find very similar
+                                 parameters in all samples. Therefore, each sample should produce approximately the same
+                                 b-values. The confidence intervals of the unstandardized beta values are boundaries con-
+                                 structed such that in 95% of these samples these boundaries will contain the true value of b
+                                 (see section 2.5.2). Therefore, if we’d collected 100 samples, and calculated the confidence
+                                 intervals for b, we are saying that 95% of these confidence intervals would contain the
+                                 true value of b. Therefore, we can be fairly confident that the confidence interval we have
+                                 constructed for this sample will contain the true value of b in the population. This being
+                                 so, a good model will have a small confidence interval, indicating that the value of b in
+                                 this sample is close to the true value of b in the population. The sign (positive or negative)
+                                 of the b-values tells us about the direction of the relationship between the predictor and
+                                 the outcome. Therefore, we would expect a very bad model to have confidence intervals
+                                 that cross zero, indicating that in some samples the predictor has a negative relationship
+                                 to the outcome whereas in others it has a positive relationship. In this model, the two best
+                                 predictors (advertising and airplay) have very tight confidence intervals, indicating that
+                                 the estimates for the current model are likely to be representative of the true population
+                                 values. The interval for attractiveness is wider (but still does not cross zero), indicating that
+                                 the parameter for this variable is less representative, but nevertheless significant.
+
+                                                    2.5 %      97.5 %
+                                 (Intercept) -60.82960967 7.60369295
+                                 adverts       0.07123166 0.09853799
+                                 airplay       2.81962186 3.91522848
+                                 attract       6.27855218 15.89411823
+                                 Output 7.4
+
+
+
+
+                                 CRAMMING SAM’S TIPS                         Model parameters
+
+                         The individual contribution of variables to the regression model can be found in the Coefficients part of the
+           output from the summary() of the model. If you have done a hierarchical regression then look at the values for the final model. For
+           each predictor variable, you can see if it has made a significant contribution to predicting the outcome by looking at the column
+           labelled Pr(>|t|): values less than .05 are significant. You should also look at the standardized beta values because these tell
+           you the importance of each predictor (bigger absolute value = more important).
+
+
+
+
+                                  7.8.4. Comparing models 2
+                                 We did a hierarchical regression, which means we need to compare the fit of the two
+                                 models, and see if the R2 is significantly higher in the second model than in the first. The
+
+
+
+
+07-Field_R-4368-Ch-07.indd 284                                                                                                                          29/02/2012 5:55:29 PM
+

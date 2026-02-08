@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Instalarea pachetelor prin meniuri (continuare Sectiunea 3.4.5, Figura 3.7)</h2>
+  <p>Figura 3.7 arata instalarea pachetelor prin meniuri: Windows (Packages > Install package(s)) si MacOS (Packages &amp; Data > Package Installer). Problema functiilor cu acelasi nume in pachete diferite se rezolva cu operatorul "::" (pachet::functie).</p>
+
+  <div class="figure-box">
+    <strong>Figura 3.7</strong>: Instalarea si incarcarea pachetelor prin meniurile R - selectarea CRAN, alegerea pachetelor, instalarea si incarcarea.
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.4 - Dezambiguizarea functiilor</strong>: Cand doua pachete au functii cu acelasi nume (ex: recode() in Hmisc si car), specificati pachetul: car::recode() sau Hmisc::recode(). Forma: pachet::functie().
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Conflictele de nume intre pachete sunt o consecinta a naturii open-source a R. Operatorul :: rezolva ambiguitatea specificand din ce pachet provine functia dorita. R incarca functia din ultimul pachet incarcat daca nu specificati.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sectiunea 3.4.6 introduce sistemul de help: help(functie) sau ?functie deschide documentatia. Documentatia este disponibila doar pentru pachetele incarcate cu library().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In RStudio, panoul Help afiseaza documentatia direct. Tastati ?functie in consola. Google si Stack Overflow sunt resurse excelente pentru R. Folositi pachet::functie() ca buna practica in scripturi complexe.</p>
+    </div>
+  </div>
+</div>

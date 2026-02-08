@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="z-scores">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scoruri Z si Probabilitate — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="z-scores"] {
+      --sim-primary: #8b5cf6;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #7c3aed;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #8b5cf6);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.875rem; color: #374151; }
+    .input-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .input-row .input-group { flex: 1; min-width: 100px; }
+    .input-group input[type="number"] { width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #d1d5db; font-family: var(--font-code); font-size: 0.95rem; color: #1f2937; box-sizing: border-box; }
+    .input-group input[type="number"]:focus { outline: none; border-color: var(--sim-primary); box-shadow: 0 0 0 3px var(--sim-primary-light); }
+    .mode-toggle { display: flex; gap: 0; margin-bottom: 16px; }
+    .mode-btn { flex: 1; padding: 10px; border: 2px solid #d1d5db; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.875rem; color: #6b7280; transition: all 0.2s ease; text-align: center; }
+    .mode-btn:first-child { border-radius: 8px 0 0 8px; }
+    .mode-btn:last-child { border-radius: 0 8px 8px 0; }
+    .mode-btn.active { background: var(--sim-primary); color: #fff; border-color: var(--sim-primary); }
+    .formula-display { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 18px; text-align: center; font-size: 1.1rem; font-family: var(--font-code); color: #374151; margin-bottom: 16px; }
+    .formula-display .z-result { font-size: 1.4rem; font-weight: 700; color: var(--sim-primary-dark); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .prob-display { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .prob-card { flex: 1; min-width: 140px; background: #fff; border-radius: 8px; padding: 12px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); text-align: center; }
+    .prob-card .prob-value { font-size: 1.2rem; font-weight: 700; color: var(--sim-primary-dark); font-family: var(--font-code); }
+    .prob-card .prob-label { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+    .z-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 16px; }
+    .z-table th { background: var(--sim-primary); color: #fff; padding: 8px 12px; text-align: center; font-weight: 600; }
+    .z-table td { padding: 6px 12px; border-bottom: 1px solid #e5e7eb; color: #374151; text-align: center; font-family: var(--font-code); }
+    .z-table tr:nth-child(even) td { background: #f9fafb; }
+    .z-table .highlight-row td { background: var(--sim-primary-light); font-weight: 600; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Scoruri Z si Probabilitate</h1>
+    <p class="sim-subtitle">Transforma valori brute in scoruri z, vizualizeaza aria sub curba normala si calculeaza probabilitati</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Scorul z indica cate abateri standard se afla o valoare fata de medie. Formula: z = (X - &#956;) / &#963;. Aria sub curba normala pana la scorul z corespunde probabilitatii P(Z &lt; z). Acest simulator calculeaza si vizualizeaza aceste relatii in timp real.</p>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="mode-xz">X &#8594; Z (Gaseste scorul z)</button>
+        <button class="mode-btn" id="mode-zx">Z &#8594; X (Gaseste valoarea bruta)</button>
+      </div>
+
+      <div class="input-row">
+        <div class="input-group" id="grp-x">
+          <label>Valoare bruta (X):</label>
+          <input type="number" id="input-x" value="65" step="0.1">
+        </div>
+        <div class="input-group">
+          <label>Media (&#956;):</label>
+          <input type="number" id="input-mu" value="50" step="0.1">
+        </div>
+        <div class="input-group">
+          <label>Abaterea standard (&#963;):</label>
+          <input type="number" id="input-sigma" value="10" step="0.1" min="0.1">
+        </div>
+        <div class="input-group" id="grp-z" style="display:none;">
+          <label>Scor z:</label>
+          <input type="number" id="input-z" value="1.5" step="0.01">
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <label class="control-label">
+          <span id="slider-label">Valoare bruta (X):</span> <span class="slider-val" id="slider-display">65.0</span>
+        </label>
+        <input type="range" id="x-slider" min="-50" max="150" step="0.5" value="65">
+      </div>
+    </div>
+
+    <div class="formula-display" id="formula-display">
+      z = (X - &#956;) / &#963; = (65 - 50) / 10 = <span class="z-result">1.50</span>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-x">65.0</div>
+        <div class="stat-label">X</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mu">50.0</div>
+        <div class="stat-label">&#956;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sigma">10.0</div>
+        <div class="stat-label">&#963;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-z" style="color: var(--sim-primary-dark);">1.50</div>
+        <div class="stat-label">z</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-pz">93.32%</div>
+        <div class="stat-label">P(Z &lt; z)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-percentile">93.32</div>
+        <div class="stat-label">Percentila</div>
+      </div>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 16px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="440"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: rgba(139,92,246,0.35);"></div> P(Z &lt; z)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(244,63,94,0.2);"></div> P(Z &gt; z)</div>
+        <div class="legend-item"><div class="legend-color" style="background: #7c3aed;"></div> Curba normala</div>
+      </div>
+    </div>
+
+    <div class="prob-display">
+      <div class="prob-card">
+        <div class="prob-value" id="prob-left">0.9332</div>
+        <div class="prob-label">P(Z &lt; z)</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-value" id="prob-right">0.0668</div>
+        <div class="prob-label">P(Z &gt; z)</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-value" id="prob-between">0.8664</div>
+        <div class="prob-label">P(-|z| &lt; Z &lt; |z|)</div>
+      </div>
+    </div>
+
+    <div class="viz-panel" style="margin-top: 24px;">
+      <h4 style="margin: 0 0 10px; font-size: 1rem; color: #111827;">Tabel de referinta scoruri z</h4>
+      <table class="z-table" id="z-table">
+        <thead>
+          <tr><th>Scor z</th><th>P(Z &lt; z)</th><th>P(Z &gt; z)</th><th>Percentila</th><th>Interpretare</th></tr>
+        </thead>
+        <tbody id="z-table-body"></tbody>
+      </table>
+    </div>
+
+    <h4 style="margin: 24px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Introduceti o valoare bruta X, media si abaterea standard pentru a calcula scorul z.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const inputX = document.getElementById('input-x');
+    const inputMu = document.getElementById('input-mu');
+    const inputSigma = document.getElementById('input-sigma');
+    const inputZ = document.getElementById('input-z');
+    const xSlider = document.getElementById('x-slider');
+
+    let mode = 'xz'; // 'xz' or 'zx'
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function erf(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function standardPDF(z) {
+      return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function standardCDF(z) {
+      return 0.5 * (1 + erf(z / Math.sqrt(2)));
+    }
+
+    function getValues() {
+      const mu = parseFloat(inputMu.value) || 0;
+      const sigma = Math.max(parseFloat(inputSigma.value) || 1, 0.1);
+      let x, z;
+      if (mode === 'xz') {
+        x = parseFloat(inputX.value) || 0;
+        z = (x - mu) / sigma;
+      } else {
+        z = parseFloat(inputZ.value) || 0;
+        x = mu + z * sigma;
+      }
+      return { x, mu, sigma, z };
+    }
+
+    function updateAll() {
+      const { x, mu, sigma, z } = getValues();
+      const pLeft = standardCDF(z);
+      const pRight = 1 - pLeft;
+      const pBetween = standardCDF(Math.abs(z)) - standardCDF(-Math.abs(z));
+
+      // Update formula display
+      const formulaEl = document.getElementById('formula-display');
+      if (mode === 'xz') {
+        formulaEl.innerHTML = 'z = (X - &#956;) / &#963; = (' + x.toFixed(1) + ' - ' + mu.toFixed(1) + ') / ' + sigma.toFixed(1) + ' = <span class="z-result">' + z.toFixed(4) + '</span>';
+      } else {
+        formulaEl.innerHTML = 'X = &#956; + z &middot; &#963; = ' + mu.toFixed(1) + ' + ' + z.toFixed(4) + ' &middot; ' + sigma.toFixed(1) + ' = <span class="z-result">' + x.toFixed(2) + '</span>';
+      }
+
+      // Stats bar
+      document.getElementById('stat-x').textContent = x.toFixed(2);
+      document.getElementById('stat-mu').textContent = mu.toFixed(1);
+      document.getElementById('stat-sigma').textContent = sigma.toFixed(1);
+      document.getElementById('stat-z').textContent = z.toFixed(4);
+      document.getElementById('stat-pz').textContent = (pLeft * 100).toFixed(2) + '%';
+      document.getElementById('stat-percentile').textContent = (pLeft * 100).toFixed(2);
+
+      // Probability cards
+      document.getElementById('prob-left').textContent = pLeft.toFixed(4);
+      document.getElementById('prob-right').textContent = pRight.toFixed(4);
+      document.getElementById('prob-between').textContent = pBetween.toFixed(4);
+
+      // Slider display
+      document.getElementById('slider-display').textContent = mode === 'xz' ? x.toFixed(1) : z.toFixed(2);
+
+      drawCurve(z);
+      buildTable(z);
+    }
+
+    function drawCurve(zVal) {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 55, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const zMin = -4, zMax = 4;
+      const yMax = standardPDF(0) * 1.15;
+
+      function toX(z) { return pad.left + ((z - zMin) / (zMax - zMin)) * plotW; }
+      function toY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      // Fill area left of z (P(Z < z))
+      const clampedZ = Math.max(zMin, Math.min(zMax, zVal));
+      ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
+      ctx.beginPath();
+      ctx.moveTo(toX(zMin), toY(0));
+      for (let z = zMin; z <= clampedZ; z += 0.02) {
+        ctx.lineTo(toX(z), toY(standardPDF(z)));
+      }
+      ctx.lineTo(toX(clampedZ), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Fill area right of z (P(Z > z))
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.15)';
+      ctx.beginPath();
+      ctx.moveTo(toX(clampedZ), toY(0));
+      for (let z = clampedZ; z <= zMax; z += 0.02) {
+        ctx.lineTo(toX(z), toY(standardPDF(z)));
+      }
+      ctx.lineTo(toX(zMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw the normal curve
+      ctx.strokeStyle = '#7c3aed';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const z = zMin + (px / plotW) * (zMax - zMin);
+        const y = standardPDF(z);
+        if (px === 0) ctx.moveTo(toX(z), toY(y));
+        else ctx.lineTo(toX(z), toY(y));
+      }
+      ctx.stroke();
+
+      // Z-score vertical line
+      if (clampedZ >= zMin && clampedZ <= zMax) {
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toX(clampedZ), toY(0));
+        ctx.lineTo(toX(clampedZ), toY(standardPDF(clampedZ)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Label
+        ctx.fillStyle = '#dc2626';
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('z = ' + zVal.toFixed(2), toX(clampedZ), toY(standardPDF(clampedZ)) - 10);
+      }
+
+      // Mean line at z=0
+      ctx.strokeStyle = '#4b5563';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(0));
+      ctx.lineTo(toX(0), toY(standardPDF(0)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Probability labels on the curve
+      const pLeft = standardCDF(zVal);
+      if (clampedZ > zMin + 0.5) {
+        ctx.fillStyle = '#5b21b6';
+        ctx.font = 'bold 13px system-ui';
+        ctx.textAlign = 'center';
+        const labelZ = Math.max(zMin + 0.8, (zMin + clampedZ) / 2);
+        ctx.fillText((pLeft * 100).toFixed(1) + '%', toX(labelZ), toY(standardPDF(labelZ) * 0.3));
+      }
+      if (clampedZ < zMax - 0.5) {
+        ctx.fillStyle = '#be123c';
+        ctx.font = 'bold 13px system-ui';
+        const labelZ2 = Math.min(zMax - 0.8, (zMax + clampedZ) / 2);
+        ctx.fillText(((1 - pLeft) * 100).toFixed(1) + '%', toX(labelZ2), toY(standardPDF(labelZ2) * 0.3));
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      // X-axis labels (z-scores)
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      for (let z = -3; z <= 3; z++) {
+        const x = toX(z);
+        ctx.fillText(z.toFixed(0), x, pad.top + plotH + 18);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top + plotH);
+        ctx.lineTo(x, pad.top + plotH + 5);
+        ctx.stroke();
+      }
+      ctx.fillText('Scor z', pad.left + plotW / 2, pad.top + plotH + 42);
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(14, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('f(z)', 0, 0);
+      ctx.restore();
+    }
+
+    function buildTable(currentZ) {
+      const zValues = [
+        { z: -2.576, interp: 'Interval de incredere 99%' },
+        { z: -1.960, interp: 'Interval de incredere 95%' },
+        { z: -1.645, interp: 'Nivel de semnificatie 5% (unilateral)' },
+        { z: -1.000, interp: '1 abatere standard sub medie' },
+        { z: -0.500, interp: 'Jumatate abatere standard sub medie' },
+        { z: 0.000,  interp: 'Media (percentila 50)' },
+        { z: 0.500,  interp: 'Jumatate abatere standard deasupra mediei' },
+        { z: 1.000,  interp: '1 abatere standard deasupra mediei' },
+        { z: 1.645,  interp: 'Nivel de semnificatie 5% (unilateral)' },
+        { z: 1.960,  interp: 'Interval de incredere 95%' },
+        { z: 2.576,  interp: 'Interval de incredere 99%' }
+      ];
+
+      const tbody = document.getElementById('z-table-body');
+      let html = '';
+      zValues.forEach(item => {
+        const pLeft = standardCDF(item.z);
+        const isClose = Math.abs(item.z - currentZ) < 0.05;
+        html += '<tr' + (isClose ? ' class="highlight-row"' : '') + '>';
+        html += '<td>' + item.z.toFixed(3) + '</td>';
+        html += '<td>' + pLeft.toFixed(4) + '</td>';
+        html += '<td>' + (1 - pLeft).toFixed(4) + '</td>';
+        html += '<td>' + (pLeft * 100).toFixed(2) + '</td>';
+        html += '<td style="text-align:left;font-family:inherit;">' + item.interp + '</td>';
+        html += '</tr>';
+      });
+      tbody.innerHTML = html;
+    }
+
+    // Mode switching
+    document.getElementById('mode-xz').addEventListener('click', function() {
+      mode = 'xz';
+      this.classList.add('active');
+      document.getElementById('mode-zx').classList.remove('active');
+      document.getElementById('grp-x').style.display = '';
+      document.getElementById('grp-z').style.display = 'none';
+      document.getElementById('slider-label').textContent = 'Valoare bruta (X):';
+      const mu = parseFloat(inputMu.value) || 0;
+      const sigma = Math.max(parseFloat(inputSigma.value) || 1, 0.1);
+      xSlider.min = mu - 4 * sigma;
+      xSlider.max = mu + 4 * sigma;
+      xSlider.step = sigma / 20;
+      xSlider.value = inputX.value;
+      addLog('Mod schimbat: X -> Z (gaseste scorul z din valoarea bruta).');
+      updateAll();
+    });
+
+    document.getElementById('mode-zx').addEventListener('click', function() {
+      mode = 'zx';
+      this.classList.add('active');
+      document.getElementById('mode-xz').classList.remove('active');
+      document.getElementById('grp-x').style.display = 'none';
+      document.getElementById('grp-z').style.display = '';
+      document.getElementById('slider-label').textContent = 'Scor z:';
+      xSlider.min = -4;
+      xSlider.max = 4;
+      xSlider.step = 0.01;
+      xSlider.value = inputZ.value;
+      addLog('Mod schimbat: Z -> X (gaseste valoarea bruta din scorul z).');
+      updateAll();
+    });
+
+    // Input listeners
+    inputX.addEventListener('input', function() { xSlider.value = this.value; updateAll(); });
+    inputMu.addEventListener('input', function() { updateAll(); });
+    inputSigma.addEventListener('input', function() { updateAll(); });
+    inputZ.addEventListener('input', function() { xSlider.value = this.value; updateAll(); });
+
+    xSlider.addEventListener('input', function() {
+      if (mode === 'xz') {
+        inputX.value = parseFloat(this.value).toFixed(1);
+      } else {
+        inputZ.value = parseFloat(this.value).toFixed(2);
+      }
+      updateAll();
+    });
+
+    // Initialize slider range
+    (function initSlider() {
+      const mu = parseFloat(inputMu.value) || 0;
+      const sigma = Math.max(parseFloat(inputSigma.value) || 1, 0.1);
+      xSlider.min = mu - 4 * sigma;
+      xSlider.max = mu + 4 * sigma;
+      xSlider.step = sigma / 20;
+    })();
+
+    updateAll();
+  })();
+  </script>
+</body>
+</html>

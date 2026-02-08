@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Two-way ANOVA - Descompunerea variantei si SST</h2>
+  <p>Pagina introduce calculele din spatele ANOVA two-way, incepand cu descompunerea variantei totale si calculul SST.</p>
+
+  <div class="figure-box">
+    <strong>Figura 12.3 - Descompunerea variantei in ANOVA two-way</strong>:
+    SST (varianta totala) se imparte in:
+    SSM (varianta explicata de experiment) + SSR (varianta neexplicata).
+    SSM se imparte mai departe in:
+    SSA (varianta factorului A) + SSB (varianta factorului B) + SSAxB (varianta interactiunii A*B).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul SST</strong>:
+    Formula: SST = varianta_grand * (N - 1).
+    Media generala = 58.33 (media tuturor celor 48 de scoruri);
+    Varianta generala = 190.78;
+    SST = 190.78 * (48-1) = 190.78 * 47 = 8966.66.
+    df_T = N-1 = 47.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Two-way ANOVA urmeaza aceeasi logica ca one-way ANOVA: se calculeaza varianta totala (SST) si se descompune. Diferenta esentiala este ca SSM se imparte in TREI componente: efectele principale ale celor doi factori (SSA, SSB) si interactiunea lor (SSAxB). Fiecare componenta are propria statistica F.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>SST ramane identic indiferent de numarul de factori - este varianta totala ignorand toate grupurile. Descompunerea SSM in trei parti reflecta cele trei intrebari ale ANOVA factoriale: (1) exista un efect al factorului A? (2) exista un efect al factorului B? (3) interactioneaza A si B?</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>SST se calculeaza tratand toate datele ca un singur grup, exact ca in one-way ANOVA. Formula scurta (varianta * (N-1)) este mult mai eficienta decat formula lunga (suma patratelor deviatiilor). In R, aceste calcule sunt automate.</p>
+    </div>
+  </div>
+</div>

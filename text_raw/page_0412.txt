@@ -1,0 +1,46 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                    377
+
+
+                    3 Compute the test: you can then run the t-test. Depending on what you found in the
+                      previous step, you might need to run a robust version of the test.
+                    4 Calculate an effect size: it is useful to quantify your effect with an effect size.
+
+                We will work through these steps in turn.
+
+
+                9.5.2.2. Entering data 1
+                One of the strange things about the t-test using R is that if you use the t.test() function,
+                it actually doesn’t matter how you enter your data: you can enter it in both wide or long
+                format: it does not matter at all because the function contains an option paired = TRUE/
+                FALSE, which tells it whether to treat data as dependent or independent. However, R
+                Commander does care, so we’ll stick to convention and enter the data in a long format,
+                which R Commander expects. You should have already entered the data if you completed
+                the self-help test earlier in the chapter; if not, you can enter the data as:
+                Group<-gl(2, 12, labels = c( "Picture", "Real Spider"))
+                Anxiety<-c(30, 35, 45, 40, 50, 35, 55, 25, 30, 45, 40, 50, 40, 35, 50, 55,
+                65, 55, 50, 35, 30, 50, 60, 39)
+
+                The data are entered in two columns (one called Group which specifies whether a real
+                spider or picture was used and one called Anxiety which indicates the person’s anxiety
+                when faced with the picture/real spider). These commands create a variable called Anxiety
+                with the 24 anxiety scores contained within it, and a variable called Group, which uses the
+                gl() function to create a factor variable with two groups each containing 12 participants.
+                Finally, we can merge these variables into a dataframe called spiderLong by executing:
+                spiderLong<-data.frame(Group, Anxiety)
+
+
+
+                9.5.2.3. The independent t-test using R Commander 1
+                As always, first import the data, using Data⇒Import data⇒from text file, clipboard, or
+                URL… (see section 3.7.3), click        and choose the file spiderLong.dat.
+
+                                                                                                               FIGURE 9.4
+                                                                                                               The independent
+                                                                                                               t-test using R
+                                                                                                               Commander
+
+
+
+
+09-Field_R-4368-Ch-09.indd 377                                                                                        28/02/2012 6:05:20 PM
+

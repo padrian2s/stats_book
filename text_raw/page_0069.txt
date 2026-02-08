@@ -1,0 +1,50 @@
+       34                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                possible. The degree to which a statistical model represents the data collected is known
+                                as the fit of the model.
+                                   Figure 2.2 illustrates the kinds of models that an engineer might build to represent the
+                                real-world bridge that she wants to create. The first model (a) is an excellent representation
+                                of the real-world situation and is said to be a good fit (i.e., there are a few small differ-
+                                ences but the model is basically a very good replica of reality). If this model is used to make
+                                predictions about the real world, then the engineer can be confident that these predictions
+                                will be very accurate, because the model so closely resembles reality. So, if the model col-
+                                lapses in a strong wind, then there is a good chance that the real bridge would collapse also.
+                                The second model (b) has some similarities to the real world: the model includes some of
+                                the basic structural features, but there are some big differences from the real-world bridge
+                                (namely the absence of one of the supporting towers). This is what we might term a moder-
+                                ate fit (i.e., there are some differences between the model and the data but there are also
+                                some great similarities). If the engineer uses this model to make predictions about the real
+                                world then these predictions may be inaccurate and possibly catastrophic (e.g.the model
+                                predicts that the bridge will collapse in a strong wind, causing the real bridge to be closed
+                                down, creating 100-mile tailbacks with everyone stranded in the snow; all of which was
+                                unnecessary because the real bridge was perfectly safe – the model was a bad representa-
+                                tion of reality). We can have some confidence, but not complete confidence, in predictions
+                                from this model. The final model (c) is completely different from the real-world situation;
+                                it bears no structural similarities to the real bridge and is a poor fit (in fact, it might more
+                                accurately be described as an abysmal fit!). As such, any predictions based on this model
+                                are likely to be completely inaccurate. Extending this analogy to science, we can say that
+                                it is important when we fit a statistical model to a set of data that this model fits the data
+                                well. If our model is a poor fit of the observed data then the predictions we make from it
+                                will be equally poor.
+
+
+
+
+        FIGURE 2.2
+        Fitting models
+        to real-world
+        data (see text for
+        details)
+                                                                        The Real World
+
+
+
+
+                                                (a) Good Fit            (b) Moderate Fit              (c) Poor Fit
+
+
+
+
+02-Field_R-4368-Ch-02.indd 34                                                                                                               29/02/2012 3:36:12 PM
+

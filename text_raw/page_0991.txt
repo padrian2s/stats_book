@@ -1,0 +1,73 @@
+      956                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        wide format data, 928                       Wilcoxon rank-sum test cont.              within-group error variance, 463
+        Wilcox, Rand, 193, 202–3, 382–3, 392,        results, 666                             within-subject design see
+             413, 534, 643                           theory, 655–9                                 repeated-measures designs
+        Wilcoxon, Frank, 656                        Wilcoxon signed-rank test, 667–73, 928    World Cup 1998: logistic regression, 342–5
+        Wilcoxon rank-sum test, 655–66,              assumption of normality of               Wright, D.B., 117
+             928                                           differences, 667–8                 writing functions, 228–9
+          calculating p-value, 658–9                 effect size, 673
+          effect size, 664, 665–6                    output, 672–3                            X Factor: ordinal data, 9
+          inputting data, 659–61                     in R, 671–2
+          Monte Carlo method, 659                    in R Commander, 670–1                    Yates’s continuity correction, 817
+          output, 664                                ranking data, 669
+          programming, 665                           results, 673                             z-scores, 174, 175, 928
+          in R, 662–4                                theory, 668–70                           z-statistic, 318–19
+          in R Commander, 661–2                     Wilks’s lambda, 716, 928                  Zabell, S.L., 210
+          ranking data, 654, 656–8, 667             Williams, S., 810                         Zimmerman, D.W., 373
+
+
+
+        Functions in R
+        abs() 196                                   cortest.bartlett() 775                    getwd() 78
+        alpha() 800, 801                            cov() 725                                 ggplot() 121, 127–8, 134, 137, 142,
+        ancboot() 485, 489                          covratio() 288                                  150, 156
+        ancova() 484, 485, 488, 490                 CrossTable() 821, 822, 824, 826, 827,     ggsave() 131, 132, 133
+        anova() 285, 286, 337, 477, 484, 595,            838, 839                             gl() 90, 377, 434, 515, 527, 565, 585,
+             620, 640, 730, 847, 848, 881, 884,                                                     609, 660, 677, 722
+             885, 888, 901, 905                     data.frame() 74, 81–2, 83, 352            glht() 447, 449, 481, 491, 529, 575
+        aov() 438, 440, 441, 443, 445, 446,         describe() 173, 801                       glm() 329, 349, 350, 841
+             450, 454, 473, 474, 478, 482, 520,     det() 777                                 gls() 878, 879, 896
+             530, 562, 573, 574, 728, 876           dfbeta() 288, 289, 339
+        aq.plot() 718, 727                          dffits() 288, 289, 339                    hatvalues() 288
+        as.Date() 74, 87, 88                        dnorm() 170–1                             head() 327, 339, 794
+        as.factor() 348                             drop1() 477                               help() 80
+        as.matrix() 106, 221, 690, 691, 785         durbinWatsonTest() 292                    hist() 294, 296, 786
+        as.numeric() 685                            dwt() 292
+                                                                                              I() 901
+        binomial() 330, 331, 337, 343, 345          effect() 478                              ifelse() 198, 199
+        boot() 151, 226, 298, 299                   exp() 335, 336, 352                       install.packages() 79, 80
+        boot.ci() 227, 299                          ezANOVA() 569, 576, 581, 589, 596,        intervals() 892, 901, 905
+        bootdpci() 393                                   607, 613, 614, 640                   is.factor() 348
+        by() 177, 178, 180, 183, 379, 436, 437,                                               is.na() 196, 199
+             472, 517, 566, 586, 611, 680, 724,     factor() 89–90, 95, 98, 102, 177,
+             725                                          514–15, 527, 678, 721               jonckheere.test() 685
+                                                    factor.model() 783, 784
+        c() 72, 80, 81, 82, 87, 89, 90, 102, 104,   factor.residuals() 783, 787               kmo() 776, 777
+             109, 217, 236, 364, 444, 646, 678,     factor.structure() 792                    kruskalmc() 683
+             735, 800                               file.path() 133                           kruskal.test() 679
+        cast() 108, 111, 112, 535, 645, 734         fitted() 338, 339
+        cat() 228, 334, 787                         friedmanmc() 692                          labs() 143, 145, 158
+        cbind() 83, 173, 180, 305, 445, 729,        friedman.test() 690, 691                  lda() 738, 739
+             794, 819                               function() 80, 228, 229, 288, 334, 367,   length() 228, 229, 334, 665, 778
+        choose.file() 99                                  376, 457                            levels() 90, 102, 678
+        cmanova() 733, 736, 737, 738                                                          leveneTest() 187–8, 438, 518
+        coef() 299                                  geom_bar 123, 124, 127, 128               library() 79, 80, 81
+        confint() 284, 336, 352, 450,               geom_boxplot() 123, 124, 145              lincon() 447, 452, 453
+             451, 481                               geom_density() 123, 124, 148, 149         list() 83, 517, 586, 611, 896
+        contrasts() 304, 426, 477                   geom_errorbar 123, 125                    lm() 256, 257, 279, 296, 299, 306, 329,
+        contr.helmert() 426                         geom_histogram() 123, 124, 128, 143             371, 379, 382, 438, 439, 443, 454,
+        contr.poly() 427, 446                       geom_hline 123, 125                             473, 520, 562, 573, 662, 728, 730,
+        contr.SAS() 426, 444                        geom_line() 123, 124                            840, 841, 876, 877, 878, 879
+        contr.treatment() 304, 426, 444             geom_point() 123, 124, 127, 134, 137,     lm.beta() 283
+        cooks.distance() 288                            138, 141, 144, 162, 296               lme() 562, 573, 576, 607, 861, 882,
+        cor() 215, 216, 218, 220, 224, 226,         geom_smooth() 123, 124, 138, 139, 141           883, 884, 890, 896, 897
+             770, 773, 774, 777                     geom_text 123, 124                        log() 196, 344
+        cor.test() 216, 218, 221                    geom_vline 123, 125                       log10() 196
+
+
+
+
+25-Field-4368-Index.indd 956                                                                                                                 29/02/2012 6:02:08 PM
+

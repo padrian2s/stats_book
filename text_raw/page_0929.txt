@@ -1,0 +1,62 @@
+     894                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                     19.7.2.   An example: the honeymoon period 2
+                                 I once saw a brilliant talk given by Professor Daniel Kahneman, who won the 2002
+                                 Nobel Prize for Economics. In this talk Kahneman brought together an enormous
+                                 amount of research on life satisfaction (he explored questions such as whether peo-
+                                 ple are happier if they are richer). There was one graph in this talk that particularly
+                                 grabbed my attention. It showed that leading up to marriage people reported greater
+                                 life satisfaction, but by about two years after marriage this life satisfaction decreased
+                                 back to its baseline level. This graph perfectly illustrated what people talk about as
+                                 the ‘honeymoon period’: a new relationship/marriage is great at first (no matter how
+                                 ill suited you may be) but after six months or so the cracks start to appear and eve-
+                                 rything turns to elephant dung. Kahneman argued that people adapt to marriage; it
+                                 does not make them happier in the long run (Kahneman & Krueger, 2006).8 This got
+                                 me thinking about relationships not involving marriage (is it marriage that makes you
+                                 happy, or just being in a long-term relationship?). Therefore, in a completely ficti-
+                                 tious parallel world where I don’t research child anxiety, but instead concern myself
+                                 with people’s life satisfaction, I collected some data. I organized a massive speed-
+                                 dating event (see Chapter 14). At the start of the night I measured everyone’s life
+                                 satisfaction (Satisfaction_Baseline) on a 10-point scale (0 = completely dissatisfied,
+                                 10 = completely satisfied) and their gender (Gender). After the speed dating I noted
+                                 all of the people who had found dates. If they ended up in a relationship with the
+                                 person that they met on the speed-dating night then I stalked these people over the
+                                 next 18 months of that relationship. As such, I had measures of their life satisfaction
+                                 at 6 months (Satisfaction_6_Months), 12 months (Satisfaction_12_Months) and 18
+                                 months (Satisfaction_18_Months), after they entered the relationship. None of the
+                                 people measured were in the same relationship (i.e., I measured only life satisfaction
+                                 from one of the people in the couple).9 Also, as is often the case with longitudinal
+                                 data, I didn’t have scores for all people at all time points because not everyone was
+                                 available at the follow-up sessions. One of the benefits of a multilevel approach is
+                                 that these missing data do not pose a particular problem. The data are in the file
+                                 Honeymoon Period.dat.
+                                    Load these data into R by executing the following command:
+                                 satisfactionData = read.delim("Honeymoon Period.dat",                           header = TRUE)
+
+                                    Figure 19.11 shows the data. Each dot is a data point and the line shows the average
+                                 life satisfaction over time. Basically, from baseline, life satisfaction rises slightly at time 2
+                                 (6 months) but then starts to decrease over the next 12 months. There are two things to
+                                 note about the data. First, time 0 is before the people enter into their new relationship, yet
+                                 already there is a lot of variability in their responses (reflecting the fact that people will
+                                 vary in their satisfaction due to other reasons such as finances, personality and so on). This
+                                 suggests that intercepts for life satisfaction differ across people. Second, there is also a lot
+                                 of variability in life satisfaction after the relationship has started (time 1) and at all subse-
+                                 quent time points, which suggests that the slope of the relationship between time and life
+                                 satisfaction might vary across people also. If we think of the time points as a level 1 vari-
+                                 able that is nested with people (a level 2 variable) then we can easily model this variability
+                                 in intercepts and slopes within people. We have a situation similar to Figure 19.4 (except
+
+                                 8
+                                  The romantics among you might be relieved to know that others have used the same data to argue the complete
+                                 opposite: that married people are happier than non-married people in the long term (Easterlin, 2003).
+                                 9
+                                   However, I could have measured both people in the couple because, using a multilevel model I could have
+                                 treated people as being nested within ‘couples’ to take account of the dependency in their data.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 894                                                                                                                       29/02/2012 6:00:42 PM
+

@@ -1,0 +1,63 @@
+     280                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  7.8.3. Interpreting the basic multiple regression 2
+                                 7.8.3.1. The model summary 2
+                                 To see the output of these models we need to use the summary() function (in which we
+                                 simply place the name of the model). To see the output of our models, execute:
+                                 summary(albumSales.2)
+                                 summary(albumSales.3)
+
+                                 The summary of the albumSales.2 model is shown in Output 7.2, whereas the summary of
+                                 albumSales.3 is in Output 7.3.
+
+                                 Call: lm(formula = sales ~ adverts, data = album2)
+
+                                 Residuals:
+                                      Min      1Q            Median           3Q         Max
+                                 -152.949 -43.796            -0.393       37.040     211.866
+
+                                 Coefficients:
+                                              Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept) 1.341e+02 7.537e+00 17.799     <2e-16 ***
+                                 adverts     9.612e-02 9.632e-03    9.979   <2e-16 ***
+                                 ---
+                                 Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‚ ‚ 1
+
+                                 Residual standard error: 65.99 on 198 degrees of freedom
+                                 Multiple R-squared: 0.3346,      Adjusted R-squared: 0.3313
+                                 F-statistic: 99.59 on 1 and 198 DF, p-value: < 2.2e-16
+                                 Output 7.2
+
+                                 Call: lm(formula = sales ~ adverts + airplay + attract, data = album2)
+
+                                 Residuals:
+                                      Min      1Q            Median           3Q         Max
+                                 -121.324 -28.336            -0.451       28.967     144.132
+
+                                 Coefficients:
+                                               Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept) -26.612958 17.350001 -1.534      0.127
+                                 adverts       0.084885   0.006923 12.261 < 2e-16 ***
+                                 airplay       3.367425   0.277771 12.123 < 2e-16 ***
+                                 attract      11.086335   2.437849   4.548 9.49e-06 ***
+                                 ---
+                                 Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ‘ 1
+
+                                 Residual standard error: 47.09 on 196 degrees of freedom
+                                 Multiple R-squared: 0.6647,      Adjusted R-squared: 0.6595
+                                 F-statistic: 129.5 on 3 and 196 DF, p-value: < 2.2e-16
+                                 Output 7.3
+
+                                    Let’s look first at the R2 statistics at the bottom of each summary. This value describes the over-
+                                 all model (so it tells us whether the model is successful in predicting album sales). Remember that
+                                 we ran two models: albumSales.2 refers to the first stage in the hierarchy when only advertising
+                                 budget is used as a predictor, albumSales.3 refers to when all three predictors are used. At the
+                                 beginning of each output, R reminds us of the command that we ran to get each model.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 280                                                                                                                   29/02/2012 5:55:28 PM
+

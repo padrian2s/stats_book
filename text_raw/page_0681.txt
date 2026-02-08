@@ -1,0 +1,63 @@
+     646                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 words, it will be a value telling us whether the score is the first, second, third, etc. score
+                                 within the chunk. At the moment the chunks are stacked on top of each other, so we want
+                                 a variable that is the sequence of numbers 1 to 17 for the first chunk and 1 to 23 for the
+                                 second (because the relationship status groups contain 17 and 23 people, respectively). We
+                                 can add this variable to the dataframe by executing:
+                                 pictureData$row<-c(1:17, 1:23)
+
+                                 This command creates a variable row in the dataframe pictureData, that is, the numbers
+                                 1 to 17 followed by the numbers 1 to 23. The structure of the data will be the same as
+                                 before, it’s just that we have a new variable called row that identifies the scores within each
+                                 relationship status group.
+                                    Next we need to make it molten so that we can cast the data into the wide format. To do
+                                 this we use the melt() function (see section 3.9.4). Remember that in this function we dif-
+                                 ferentiate variables that identify attributes of the scores (in this case, case, relationship_sta-
+                                 tus and row all tell us about a given score, for example, that it was the third score in the
+                                 ‘single’ group) from the scores or measured variables themselves (in this case the columns
+                                 labelled couple and alone both contain scores). Attributes are specified with the id option,
+                                 and scores with the measured option. Therefore, we can create a molten dataframe called
+                                 profileMelt by executing:
+                                 profileMelt<-melt(pictureData, id = c("case", "row", "relationship_status"),
+                                 measured = c("couple", "alone"))
+
+                                   The data now look like this (I have edited out many cases to save space):
+
+                                      case row relationship_status variable value
+                                 1       1   1   In a Relationship   couple     4
+                                 2       2   2   In a Relationship   couple     4
+                                 …       …   …           …             …        …
+                                 18     18   1              Single   couple     6
+                                 19     19   2              Single   couple     3
+                                 …       …   …           …             …        …
+                                 41      1   1   In a Relationship    alone     4
+                                 42      2   2   In a Relationship    alone     6
+                                 …       …   …           …             …        …
+                                 79     39 22               Single    alone    10
+                                 80     40 23               Single    alone     5
+
+                                   The variable that differentiates whether the profile picture was the person alone, or
+                                 the person alongside a man, has been labelled variable and the variable that contains the
+                                 number of friend requests is called value. These labels are not that informative, so let’s
+                                 rename them as profile_picture and friend_requests using the names() function.
+                                 names(profileMelt)<-c("case", "row", "relationship_status", "profile_picture",
+                                 "friend_requests")
+
+                                 Executing this command takes the dataframe profileMelt and assigns the names in c() to
+                                 each column. As such, our variables all now have names that relate to what they represent.
+                                   Finally, we want to cast our data into the wide format using cast(). To do this we use a
+                                 formula in the form: variables specifying the rows ~ variables specifying the columns. In
+                                 this case, row tells us in which row to place a score, and we want the relationship_status
+                                 and profile_picture variables split across different columns, so we’d use the formula: row
+                                 ~ relationship_status + profile_picture. Therefore, we can make a wide dataframe called
+                                 profileData by executing:
+                                 profileData<-cast(profileMelt, row ~ relationship_status + profile_picture,
+                                 value = "friend_requests")
+
+
+
+
+14-Field_R-4368-Ch-14.indd 646                                                                                                                28/02/2012 3:44:32 PM
+

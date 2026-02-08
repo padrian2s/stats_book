@@ -1,0 +1,65 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                   889
+
+
+                Fixed effects: Post_QoL ~ Surgery + Base_QoL + Reason + Reason:Surgery
+                                  Value Std.Error DF    t-value p-value
+                (Intercept)    42.51782 3.875318 262 10.971440 0.0000
+                Surgery        -3.18768 2.185369 262 -1.458645 0.1459
+                Base_QoL        0.30536 0.053125 262 5.747833 0.0000
+                Reason         -3.51515 1.140934 262 -3.080938 0.0023
+                Surgery:Reason 4.22129 1.700269 262 2.482717 0.0137
+
+                Correlation:
+                               (Intr) Surgry Bas_QL Reason
+                Surgery        -0.356
+                Base_QoL       -0.865 -0.078
+                Reason         -0.233 0.306 0.065
+                Surgery:Reason 0.096 -0.505 0.024 -0.661
+
+                Standardized Within-Group Residuals:
+                       Min         Q1        Med        Q3                       Max
+                -2.2331485 -0.6972193 -0.1541074 0.6326387                 3.1641797
+
+                Number of Observations: 276
+                Number of Groups: 10
+                Output 19.14
+
+                Approximate 95% confidence intervals
+
+                  Fixed effects:
+                                     lower      est.      upper
+                (Intercept)    34.9565211 42.5178190 50.0791170
+                Surgery        -7.4516428 -3.1876767 1.0762895
+                Base_QoL        0.2017008 0.3053561 0.4090114
+                Reason         -5.7412731 -3.5151479 -1.2890227
+                Surgery:Reason 0.9038206 4.2212885 7.5387563
+                attr(,"label")
+                [1] "Fixed effects:"
+
+                  Random Effects:
+                   Level: Clinic
+                                              lower       est.      upper
+                sd((Intercept))           3.3138275 5.4823658 9.0699757
+                sd(Surgery)               3.1331192 5.4175011 9.3674439
+                cor((Intercept),Surgery) -0.9937813 -0.9455545 -0.5986153
+
+                 Within-group standard error:
+                   lower     est.    upper
+                5.331222 5.818910 6.351211
+                Output 19.15
+
+                As this is our final model, let’s now give some thought to interpretation. The effect of the
+                reason for surgery is easy to interpret. Given that we coded this predictor as 1 = physical
+                reason and 0 = change appearance, the negative coefficient tells us that as reason increases
+                (i.e., as a person goes from having surgery to change their appearance to having it for a
+                physical reason) quality of life decreases. However, this effect in isolation isn’t that inter-
+                esting because it includes both people who had surgery and the waiting list controls. More
+                interesting is the interaction term, because this takes account of whether or not the person
+                had surgery. To break down this interaction we could rerun the analysis separately for the
+                two ‘reason groups’. Obviously we would remove the interaction term and the main effect
+
+
+
+
+19-Field_R-4368-Ch-19.indd 889                                                                                    29/02/2012 6:00:40 PM
+

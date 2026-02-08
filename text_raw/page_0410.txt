@@ -1,0 +1,64 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                               375
+
+
+                Therefore, equation (9.4) becomes:
+
+                            X1 − X 2
+                    t=
+                            s12   s22                                                                   (9.5)
+                                +
+                            N1 N2
+
+                   Equation (9.5) is true only when the sample sizes are equal. Often in science it is not
+                possible to collect samples of equal size (because, for example, people may not complete
+                an experiment). When we want to compare two groups that contain different numbers of
+                participants then equation (9.5) is not appropriate. Instead the pooled variance estimate
+                t-test is used, which takes account of the difference in sample size by weighting the vari-
+                ance of each sample. We saw in Chapter 1 that large samples are better than small ones
+                because they more closely approximate the population; therefore, we weight the variance
+                by the size of sample on which it’s based (we actually weight by the number of degrees of
+                freedom, which is the sample size minus 1). Therefore, the pooled variance estimate is:
+
+                            (n1 − 1)s12 + (n2 − 1)s22
+                    sp2 =
+                                  n1 + n2 − 2
+
+                This is simply a weighted average in which each variance is multiplied (weighted) by its
+                degrees of freedom, and then we divide by the sum of weights (or sum of the two degrees
+                of freedom). The resulting weighted average variance is then just replaced in the t-test
+                equation:
+
+                            X1 − X 2
+                    t=
+                            sp2       sp2
+                                  +
+                            n1        n2
+
+                   We can compare the obtained value of t against the maximum value we would expect
+                to get by chance alone in a t-distribution with the same degrees of freedom (these val-
+                ues can be found in the Appendix); if the value we obtain exceeds this critical value we
+                can be confident that this reflects an effect of our independent variable. One thing that
+                should be apparent from the equation for t is that to compute it you don’t actually need
+                any raw data. All you need are the means, standard deviations and sample sizes (see R’s
+                Souls’ Tip 9.2).
+                   The derivation of the t-statistic is merely to provide a conceptual grasp of what we are
+                doing when we carry out a t-test using R. Therefore, if you don’t know what on earth I’m
+                babbling on about then don’t worry about it (just spare a thought for my cat: he has to
+                listen to this rubbish all the time) because R knows how to do it and that’s all that matters.
+
+
+
+                  9.5.2.   Doing the independent t-test 1
+                I have probably bored most of you to the point of wanting to eat your own legs by now.
+                Equations are boring and that is why R was invented to help us minimize our contact with
+                them. Using our spider data again (spiderLong.dat), we have 12 arachnophobes who were
+                exposed to a picture of a spider and 12 different spider-phobes who were exposed to a
+                real-life tarantula (the groups are coded using the variable Group). Their anxiety was mea-
+                sured in each condition (Anxiety). I have already described how the data are arranged (see
+                section 9.2), so we can move straight onto doing the test itself.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 375                                                                                   28/02/2012 6:05:18 PM
+

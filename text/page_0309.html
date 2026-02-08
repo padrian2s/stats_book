@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Validarea încrucișată (cross-validation) și formula Stein</h2>
+  <p>Pagina prezintă metodele de validare încrucișată: R² ajustat (formula Stein) și împărțirea datelor (data splitting). Se discută evaluarea generalizabilității modelului.</p>
+
+  <div class="highlight-box">
+    <strong>Formula Stein (7.11):</strong> R² ajustat = 1 - [(n-1)/(n-k-1)] × [(n-2)/(n-k-2)] × [(n+1)/n] × (1-R²). Oferă o estimare a R² pentru un eșantion diferit din aceeași populație. O diferență mică față de R² observat indică bună generalizabilitate.
+  </div>
+  <div class="definition-box">
+    <strong>Împărțirea datelor (data splitting):</strong> Se împarte aleatoriu setul de date (ex: 80%/20%), se construiește modelul pe 80%, se testează pe 20%. Dacă R² și coeficienții sunt similari, modelul se generalizează bine.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Validarea încrucișată testează dacă modelul funcționează și pe alte date, nu doar pe cele pe care a fost construit. R² ajustat Wherry (furnizat de R) estimează potrivirea pe populație, dar formula Stein estimează potrivirea pe un eșantion nou — o estimare mai conservatoare și mai utilă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Shrinkage (contracția) este diferența dintre R² și R² ajustat — arată cât de mult s-ar reduce puterea predictivă într-un nou eșantion. Un shrinkage mare (>5-10%) indică un model care nu se generalizează bine, posibil supra-ajustat pe eșantionul curent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Calculați întotdeauna R² ajustat și comparați cu R². Pentru cercetări importante, folosiți data splitting sau k-fold cross-validation. În R modern, pachetul caret facilitează cross-validation automată.</p>
+    </div>
+  </div>
+</div>

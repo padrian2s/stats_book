@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ajustarea Loftus-Masson -- Pasi 1-3</h2>
+  <p>Pagina prezinta primii trei pasi ai ajustarii Loftus-Masson pentru error bar-uri in designuri cu masuri repetate.</p>
+
+  <div class="highlight-box">
+    <strong>Pas 1 -- Media per participant:</strong> spiderWide$pMean &lt;- (spiderWide$picture + spiderWide$real)/2. Calculeaza media anxietatii fiecarui participant pe cele doua conditii.
+  </div>
+  <div class="highlight-box">
+    <strong>Pas 2 -- Media generala:</strong> grandMean &lt;- mean(c(spiderWide$picture, spiderWide$real)). Media tuturor celor 24 scoruri = 43.5.
+  </div>
+  <div class="highlight-box">
+    <strong>Pas 3 -- Factorul de ajustare:</strong> spiderWide$adj &lt;- grandMean - spiderWide$pMean. Diferenta intre media generala si media fiecarui participant. Valori pozitive = participant mai putin anxios decat media; negative = mai anxios.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Ajustarea Loftus-Masson elimina diferentele individuale prin egalizarea mediilor inter-participanti. Fiecare participant primeste un factor de ajustare care il „aliniaza" la media generala, pastrand diferentele intre conditii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Logica: daca toti participantii ar avea aceeasi anxietate medie, singura variatie ramasa ar fi cea datorata conditiei experimentale. Ajustarea face exact acest lucru: elimina componenta inter-individuala, pastrand componenta intra-individuala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Aplicati aceasta ajustare de fiecare data cand creati error bar-uri pentru masuri repetate. Pasii sunt simpli si pot fi automatizati intr-o functie R. Verificati ca mediile ajustate per participant sunt identice (= grandMean).</p>
+    </div>
+  </div>
+</div>

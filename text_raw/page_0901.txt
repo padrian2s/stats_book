@@ -1,0 +1,60 @@
+     866                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The js in the equation reflect levels of the variable over which the intercept varies (in
+                                 this case the clinic) – the level 2 variable. Another way that we could write this is to take
+                                 out the error terms so that it looks like an ordinary regression equation except that the
+                                 intercept has changed from a fixed, b0, to a random one, b0j, which is defined in a separate
+                                 equation:
+
+                                   Yij = b0 j + b1 X ij + εij
+                                   b0 j = b0 + u0 j                                                                                     (19.3)
+
+                                 Therefore, if we want to know the estimated intercept for clinic 7, we simply replace the j
+                                 with ‘clinic 7’ in the second equation:
+
+                                   b0Clinic 7 = b0 + u0Clinic 7
+
+                                 If we want to include random slopes for the effect of surgery on quality of life, then all we
+                                 do is add a component to the slope of the overall model that measures the variability in
+                                 slopes, u1j. Therefore, the gradient changes from b1 to become ( b1 + u1 j ). This term estimates
+                                 the slope of the overall model fitted to the data, b1, and the variability of slopes in different
+                                 contexts around that overall model, u1j. The overall model becomes (compare to the random
+                                 intercept model above):
+
+                                   Yij = b0 + (b1 + u1 j ) X ij + εij                                                                   (19.4)
+
+                                 Again we can take the error terms out into a separate equation to make the link to a famil-
+                                 iar linear model even clearer. It now looks like an ordinary regression equation except that
+                                 the slope has changed from a fixed, b1, to a random one, b1j, which is defined in a separate
+                                 equation:
+
+                                   Yij = b0i + b1 j X ij + εij
+                                                                                                                                        (19.5)
+                                   b1 j = b1 + u1 j
+
+                                    If we want to model a situation with random slopes and intercepts, then we combine the
+                                 two models above. We still estimate the intercept and slope of the overall model (b0 and b1)
+                                 but we also include the two terms that estimate the variability in intercepts, u0j, and slopes,
+                                 u1j. The overall model becomes (compare to the two models above):
+
+                                   Yij = (b0 + u0 j ) + (b1 + u1 j ) X ij + εij                                                         (19.6)
+
+                                 We can link this more directly to a simple linear model if we take some of these extra terms
+                                 out into separate equations. We could write this model as a basic linear model, except
+                                 we’ve replaced our fixed intercept and slope (b0 and b1 ) with their random counterparts
+                                 (b0 j and b1 j ) :
+
+
+                                    Yij = b0 j + b1 j X ij + εij
+                                   b0 j = b0 + u0 j                                                                                     (19.7)
+                                   b1 j = b1 + u1 j
+
+                                 The take-home point is that we’re not doing anything terribly different from the rest of the
+                                 book: it’s basically just a posh regression.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 866                                                                                                                29/02/2012 6:00:28 PM
+

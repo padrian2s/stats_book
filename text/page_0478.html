@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Contraste planificate in R - summary.lm() si setarea contrastelor</h2>
+  <p>Pagina arata cum se implementeaza contrastele planificate in R, incepand cu output-ul codarii dummy implicite si procedura generala de setare a contrastelor.</p>
+
+  <div class="highlight-box">
+    <strong>Output 10.8 (codare dummy implicita)</strong>:
+    summary.lm(viagraModel) produce:
+    (Intercept) = 2.200 (media placebo), p = .004**;
+    doseLow Dose = 1.000 (low - placebo), t = 1.127, p = .282;
+    doseHigh Dose = 2.800 (high - placebo), t = 3.157, p = .008**.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Procedura generala pentru contraste</strong>:
+    contrasts(predictor) <- contrast_instructions;
+    contrast_instructions poate fi: ponderi personalizate, contr.helmert(n), contr.poly(n), contr.treatment(n, base=x), contr.SAS(n).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu setare Helmert</strong>: contrasts(viagraData$dose) <- contr.helmert(3). "3" = numarul de grupuri in variabila predictor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>summary.lm() reveleaza parametrii modelului de regresie din spatele ANOVA. Codarea implicita (treatment) compara fiecare grup cu primul grup (placebo). Pentru contraste personalizate, folosim contrasts() pentru a seta ponderile dorite si apoi re-cream modelul cu aov().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>summary() si summary.lm() ofera informatii diferite din acelasi model: summary() da tabelul ANOVA (F, p global), summary.lm() da coeficientii de regresie (b, t, p per coeficient). Contrastele se seteaza INAINTE de a crea modelul - daca schimbati contrastele, trebuie sa re-rulati aov().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Functiile de contraste predefinite (contr.helmert, contr.poly, contr.treatment, contr.SAS) acopera cele mai comune scenarii. Pentru ipoteze specifice, definiti ponderi personalizate. Verificati cu contrasts(factor) ca setarile sunt corecte.</p>
+    </div>
+  </div>
+</div>

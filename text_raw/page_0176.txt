@@ -1,0 +1,73 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                               141
+
+
+                Note that this command is exactly the same as the previous example, except that we have
+                added ‘colour = Gender’ so that any geoms we define will be coloured differently for men
+                and women. Therefore, if we then execute:
+                scatter + geom_point + geom_smooth(method = "lm")
+
+                we would have a scatterplot with different coloured dots and regression lines for men and
+                women. It’s as simple as that. However, our lines would have confidence intervals and both
+                intervals would be shaded grey, so we could be a little more sophisticated and add some
+                instructions into geom_smooth() that tells it to also colour the confidence intervals accord-
+                ing to the Gender variable:
+                scatter + geom_point() + geom_smooth(method = "lm", aes(fill = Gender), alpha
+                = 0.1)
+
+                Note that we have used fill to specify that the confidence intervals are coloured according
+                to Gender (note that because we are specifying a variable rather than a single colour we
+                have to place this option within aes()). As before, we have also manually set the transpar-
+                ency of the confidence intervals to be 0.1.
+                  As ever, let’s add some labels to the graph:
+                + labs(x = "Exam Anxiety", y = "Exam Performance %", colour = "Gender")
+
+                Note that by specifying a label for ‘colour’ I am setting the label that will be used on the
+                legend of the graph. The finished command to be executed will be:
+                scatter + geom_point() + geom_smooth(method = "lm", aes(fill = Gender), alpha
+                = 0.1) + labs(x = "Exam Anxiety", y = "Exam Performance %", colour = "Gender")
+
+                   Figure 4.17 shows the resulting scatterplot. The regression lines tell us that the relation-
+                ship between exam anxiety and exam performance was slightly stronger in males (the line
+                is steeper) indicating that men’s exam performance was more adversely affected by anxiety
+                than women’s exam anxiety. (Whether this difference is significant is another issue – see
+                section 6.7.1.)
+
+
+
+                                                                                                                  FIGURE 4.17
+                                                                                                                  Scatterplot of
+                                                          120                                                     exam anxiety
+                                                                                                                  and exam
+                                                                                                                  performance
+                                                          100
+                                                                                                                  split by gender
+
+
+
+
+                                     Exam Performance %
+                                                           80
+                                                                                         Gender
+                                                                                            Female
+                                                                                            Male
+                                                           60
+
+
+
+                                                           40
+
+
+
+                                                           20
+
+
+
+
+                                                                20   40        60   80
+                                                                     Exam Anxiety
+
+
+
+
+04-Field_R-4368-Ch-04.indd 141                                                                                            28/02/2012 8:06:18 PM
+

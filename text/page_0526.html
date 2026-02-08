@@ -1,0 +1,43 @@
+<div class="page-content">
+  <h2>Calculul eta patrat partial si marimea efectului r pentru contraste</h2>
+  <p>Pagina demonstreaza calculul detaliat al eta patrat partial si r pentru contrastele planificate din ANCOVA.</p>
+
+  <div class="highlight-box">
+    <strong>Calculul partial eta^2 - Exemplu Viagra</strong>:
+    partial eta^2_dose = SS_dose/(SS_dose+SS_R) = 25.19/(25.19+79.05) = 25.19/104.24 = .24;
+    partial eta^2_partnerLibido = SS_partner/(SS_partner+SS_R) = 15.08/(15.08+79.05) = 15.08/94.13 = .16.
+    Doza explica mai multa varianta (24%) decat covariabila (16%).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Marimea efectului r pentru contraste</strong>:
+    Formula: r = sqrt(t^2/(t^2+df)), unde df=N-p-1=30-3-1=26.
+    Covariabila: t=2.227, r=.400 (mediu-mare);
+    Contrast 1 (placebo vs. doze): t=2.785, r=.479 (mediu-mare);
+    Contrast 2 (low vs. high): t=0.541, r=.106 (mic).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cod R pentru r</strong>:
+    t &lt;- c(2.227, 2.785, 0.541);
+    df &lt;- 26;
+    rcontrast(t, df).
+    Functia rcontrast() este disponibila in pachetul DSUR.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Marimile efectului confirma semnificatia practica a rezultatelor: efectul covariabilei (.400) si diferenta placebo vs. doze (.479) sunt efecte medii-mari. Diferenta intre doza mica si doza mare (.106) este un efect mic, confirmand nesemnificatia statistica. Omega patrat nu se poate calcula cu grupuri inegale (9, 8, 13).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>In ANCOVA, raportati atat partial eta^2 (pentru efectul global) cat si r (pentru contraste individuale). Benchmarkuri Cohen: r=.10 mic, r=.30 mediu, r=.50 mare. Efectele din exemplul nostru (.400 si .479) sunt intre mediu si mare, indicand o relevanta practica importanta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Alternative la rcontrast(): calculul manual r=sqrt(t^2/(t^2+df)). Cu grupuri inegale, Rosnow, Rosenthal si Rubin (2000) recomanda o procedura mai elaborata. In practica, rcontrast() ofera o aproximare suficienta pentru majoritatea situatiilor.</p>
+    </div>
+  </div>
+</div>

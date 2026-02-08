@@ -1,0 +1,71 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                             781
+
+
+                It should be clear that the first few factors explain relatively large amounts of variance
+                (especially factor 1) whereas subsequent factors explain only small amounts of variance.
+                   The eigenvalues show us that four components (or factors) have eigenvalues greater than
+                1, suggesting that we extract four components if we use Kaiser’s criterion. By Jolliffe’s
+                criterion (retain factors with eigenvalues greater than 0.7) we should retain 10 factors, but
+                there is little to recommend this criterion over Kaiser’s. We should also consider the scree
+                plot. As mentioned above, the eigenvalues are stored in a variable called pc1$values, and
+                we can draw a quick scree plot using the plot() function, by executing:
+                plot(pc1$values, type = "b")
+
+                This command simply plots the eigenvalues (y) against the factor number (x). By default,
+                the plot() function will plot points (type= “p”). We want to see a line so that we can look at
+                the trend (we could ask for this by specifying type=“l”), but ideally we want to look at both
+                a line and points on the same graph, which is why we specify type=“b”.
+
+
+                                                                                                                    FIGURE 17.7
+                             7                                                         7
+                                                                                                                    Scree plot
+                             6                                                         6                            from principal
+                                                                                                                    components
+                             5                                                         5                            analysis of RAQ
+
+
+                pc1$values                                                pc1$values
+                             4                                                         4                            data. The second
+                                                                                                    Point of
+                                                                                                   Inflexion
+                                                                                                                    plot shows the
+                             3                                                         3                            point of inflexion
+                                                                                                                    at the fourth
+                             2                                                         2
+                                                                                                                    component.
+                             1                                                         1
+
+
+                                 5         10      15          20                          5   10      15      20
+                                             Index                                               Index
+
+
+
+
+                   Figure 17.7 shows the scree plot; I show it once as R produces it and then again with
+                lines showing a plateau and (what I consider to be) the point of inflexion. This curve is dif-
+                ficult to interpret because it begins to tail off after three factors, but there is another drop
+                after four factors before a stable plateau is reached. Therefore, we could probably justify
+                retaining either two or four factors. Given the large sample, it is probably safe to assume
+                Kaiser’s criterion. The evidence from the scree plot and from the eigenvalues suggests a
+                four-component solution may be the best.
+                   Now that we know how many components we want to extract, we can rerun the ana­
+                lysis, specifying that number. To do this, we use an identical command to the previous
+                model but we change nfactors = 23 to be nfactors = 4 because we now want only four fac-
+                tors. (We should also change the name of the resulting model so that we don’t overwrite
+                the previous one):
+                pc2 <- principal(raqData, nfactors = 4, rotate = "none")
+                pc2 <- principal(raqMatrix, nfactors = 4, rotate = "none")
+
+                Again, the first command is to run the analysis from the raw data and the second is if you’re
+                using the correlation matrix. In both cases the commands create a model called pc2 that is
+                the same as before except that we’ve extracted only 4 factors (not 23). We can look at this
+                model by executing its name:
+                pc2
+
+
+
+
+17-Field_R-4368-Ch-17.indd 781                                                                                              29/02/2012 5:59:01 PM
+

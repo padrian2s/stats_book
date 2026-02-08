@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Teste post hoc Bonferroni si BH in R - pairwise.t.test()</h2>
+  <p>Pagina demonstreaza functia pairwise.t.test() pentru testele post hoc Bonferroni si Benjamini-Hochberg pe datele Viagra.</p>
+
+  <div class="highlight-box">
+    <strong>Formatul pairwise.t.test()</strong>: pairwise.t.test(outcome, predictor, paired = FALSE, p.adjust.method = "method"). Metode: "bonferroni", "holm", "hochberg", "hommel", "BH", "BY", "fdr", "none".
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 10.11 - Bonferroni</strong>:
+    Low Dose vs. Placebo: p = .845 (nesemnificativ);
+    High Dose vs. Placebo: p = .025* (semnificativ);
+    High Dose vs. Low Dose: p = .196 (nesemnificativ).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 10.11 - BH</strong>:
+    Low Dose vs. Placebo: p = .282 (nesemnificativ);
+    High Dose vs. Placebo: p = .025* (semnificativ);
+    High Dose vs. Low Dose: p = .098 (nesemnificativ).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testele post hoc (atat Bonferroni cat si BH) confirma doar diferenta dintre doza mare si placebo. Interesant: contrastele planificate au gasit ca "orice doza" creste libidoul, dar post hoc-ul arata ca doar doza mare difera semnificativ. Aceasta discrepanta se datoreaza faptului ca contrastul planificat compara media COMBINATA a grupurilor experimentale cu placebo.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Contrastele planificate si testele post hoc pot da rezultate aparent contradictorii deoarece testeaza intrebari diferite. Contrastul 1 compara 4.1 (media exp.) vs. 2.2 (placebo) = diferenta 1.9. Post hoc compara 3.2 (low) vs. 2.2 (placebo) = diferenta doar 1.0. Diferentele mai mici sunt mai greu de detectat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand interpretati contrastele planificate, fiti atenti la ce compara exact. Un contrast semnificativ intre "grupuri experimentale" si "control" NU inseamna ca fiecare grup experimental difera de control. Testele post hoc ofera comparatii directe intre fiecare pereche.</p>
+    </div>
+  </div>
+</div>

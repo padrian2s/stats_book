@@ -1,0 +1,52 @@
+     716                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+                                 16.4.4.3. Hotelling’s T2 4
+                                 The Hotelling–Lawley trace (also known as Hotelling’s T2; Figure 16.2) is simply the sum of
+                                 the eigenvalues for each variate:
+                                             s
+                                   T=   Σ λi
+                                         i =1
+                                                                                                                                       (16.7)
+
+
+                                 So for these data its value is 0.408 (0.335 + 0.073). This test statistic is the sum of SSM/SSR
+                                 for each of the variates and so it compares directly to the F-ratio in ANOVA.
+
+
+
+       FIGURE 16.2
+       Harold Hotelling
+       enjoying my
+       favourite activity of
+       drinking tea
+
+
+
+
+                                 16.4.4.4. Wilks’s lambda (Λ) 4
+                                 Wilks’s lambda is the product of the unexplained variance on each of the variates:
+
+                                         s         1
+                                   = ∏                                                                                                (16.8)
+                                        i =1     1 + λi
+
+                                 The ∏ symbol is similar to the summation symbol (∑) that we have encountered already
+                                 except that it means multiply rather than add up. So, Wilks’s lambda represents the ratio
+                                 of error variance to total variance (SSR/SST) for each variate.
+                                   For the data in this example the value is
+
+                                           1            1     
+                                   =                             = 0.698
+                                       1 + 0.335  1 + 0.073
+
+                                 and it should be clear that large eigenvalues (which in themselves represent a large experi-
+                                 mental effect) lead to small values of Wilks’s lambda – hence statistical significance is found
+                                 when Wilks’s lambda is small.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 716                                                                                                               29/02/2012 6:33:34 PM
+

@@ -1,0 +1,64 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                           521
+
+
+
+
+                                  R ’ s S o u l s ’ T i p 1 2.1     Specifying more complex designs 2
+
+
+                    It follows that if you have three independent variables then you can simply add the third variable into the model in
+                    the same way. For example, if we had also measured whether the lighting at the club was dim or bright (which
+                    would affect how well you could see your date), then we could specify the model as:
+                    gogglesModel<-aov(attractiveness ~ gender*alcohol*lighting, data = gogglesData)
+
+                       Note that we have used ‘gender*alcohol*lighting’ as the predictors, which will add in the three main effects
+                    but also all of the interactions between these variables.
+
+
+
+                of the independent variables. The first thing to notice is that there is a significant main
+                effect of alcohol (because the significance value is less than .05). The F-ratio is highly
+                significant, indicating that the amount of alcohol consumed significantly affected whom
+                the participant would try to chat up. This means that overall, when we ignore whether the
+                participant was male or female, the amount of alcohol influenced their mate selection. The
+                best way to see what this means is to look at a bar chart of the average attractiveness at each
+                level of alcohol (ignore gender completely). This graph displays the means in Output 12.2
+                that we calculated in section 12.4.2.2.
+                Anova Table (Type III tests)
+
+                Response: attractiveness
+                               Sum Sq Df  F value    Pr(>F)
+                (Intercept)    163333 1 1967.0251 < 2.2e-16 ***
+                gender            169 1    2.0323    0.1614
+                alcohol          3332 2   20.0654 7.649e-07 ***
+                gender:alcohol   1978 2   11.9113 7.987e-05 ***
+                Residuals        3488 42
+                Output 12.4
+
+
+
+                                                SELF-TEST
+
+                                                ü Plot error bar graphs of the main effects of alcohol
+                                                  and gender.
+
+
+
+                   Figure 12.6 clearly shows that when you ignore gender the overall attractiveness of the
+                selected mate is very similar when no alcohol has been drunk and when 2 pints have been
+                drunk (the means of these groups are approximately equal). Hence, this significant main
+                effect is likely to reflect the drop in the attractiveness of the selected mates when 4 pints
+                have been drunk. This finding seems to indicate that a person is willing to accept a less
+                attractive mate after 4 pints.
+                   Output 12.4 also tells us about the main effect of gender. This time the F-ratio is not sig-
+                nificant (p = .161, which is larger than .05). This effect means that overall, when we ignore
+                how much alcohol had been drunk, the gender of the participant did not influence the
+                attractiveness of the partner that the participant selected. In other words, other things being
+                equal, males and females selected equally attractive mates. The bar chart (that you have
+                hopefully produced from the self-test) of the average attractiveness of mates for men and
+
+
+
+
+12-Field_R-4368-Ch-12.indd 521                                                                                                    29/02/2012 6:31:34 PM
+

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Rezumatul Capitolului 10 - Pachete R si functii</h2>
+  <p>Pagina prezinta lista pachetelor R si functiilor utilizate in Capitolul 10 pentru ANOVA one-way.</p>
+
+  <div class="highlight-box">
+    <strong>Pachete R din Capitolul 10</strong>: car (Levene), compute.es (marimea efectului), ggplot2 (grafice), multcomp (Tukey/Dunnett), pastecs (descriptive), Rcmdr (interfata grafica), WRS (metode robuste).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functii R cheie</strong>: aov() (ANOVA), lm() (model liniar), summary()/summary.lm() (rezultate), oneway.test() (Welch F), leveneTest() (homogenitate variante), glht() (post hoc Tukey/Dunnett), pairwise.t.test() (Bonferroni/Holm/BH), contrasts() (setare contraste), contr.poly/helmert/treatment/SAS() (contraste predefinite), t1way/med1way/t1waybt() (ANOVA robusta), lincon/mcppb20() (post hoc robust), mes() (marimea efectului).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Capitolul 10 introduce un set extins de instrumente R pentru ANOVA. Functiile cheie sunt aov()/summary() pentru ANOVA de baza, contrasts() pentru comparatii planificate, glht() si pairwise.t.test() pentru teste post hoc, si functiile Wilcox pentru metode robuste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Aceasta lista serveste ca referinta rapida. Retineti ca aov() este un wrapper in jurul lm() - ambele fac acelasi lucru. Testele post hoc si contrastele sunt complementare, nu alternative - alegeti in functie de ipotezele voastre.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Salvati aceasta lista ca "cheat sheet" pentru analizele ANOVA. Cele mai folosite functii sunt: aov(), summary(), summary.lm(), pairwise.t.test() si leveneTest().</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+       90                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                as c(1:4), where the colon simply means ‘all the values between’; so, c(1:4) is the same
+                                as c(1,2,3,4) and c(0:6) is the same as c(0,1,2,3,4,5,6). In our case, we used 1 and 2 to
+                                denote the two groups, so we could specify this as c(1:2) or c(1,2). The final step is to
+                                assign labels to these levels using labels = c(“label”, …). Again, we use c() to list the labels
+                                that we wish to assign. You must list these labels in the same order as your numeric levels,
+                                and you need to make sure you have provided a label for each level. In our case, 1 cor-
+                                responds to lecturers and 2 to students, so we would want to specify labels of “Lecturer”
+                                and “Student”. As such, we could write levels = c(“Lecturers”, “Students”). If we put all
+                                of this together we get this command, which we can execute to transform job into a cod-
+                                ing variable:
+                                job<-factor(job, levels = c(1:2), labels = c("Lecturer", "Student"))
+
+                                Having converted job to a factor, R will treat it as a nominal variable. A final way to gener-
+                                ate factors is to use the gl() function – the ‘gl’ stands for general (factor) levels. This func-
+                                tion takes the general form:
+                                newFactor<-gl(number of levels, cases in each level, total cases, labels =
+                                c("label1", "label2"…))
+
+                                which creates a factor variable called newFactor; you specify the number of levels or groups
+                                of the factor, how many cases are in each level/group, optionally the total number of cases
+                                (the default is to multiply the number of groups by the number of cases per group), and
+                                you can also use the labels option to list names for each level/group. We could generate the
+                                variable job as follows:
+                                job<-gl(2, 5, labels = c("Lecturer", "Student"))
+
+                                The end result is a fully-fledged coding variable (or factor):
+                                [1] Lecturer Lecturer Lecturer Lecturer Lecturer Student Student Student
+                                Student Student
+
+                                  With any factor variable you can see the factor levels and their order by using the levels()
+                                function, in which you enter the name of the factor. So, to see the levels of our variable job
+                                we could execute:
+                                levels(job)
+
+                                which will produce this output:
+                                [1] “Lecturer” “Student”
+
+                                In other words, we know that the variable job has two levels and they are (in this order)
+                                Lecturer and Student. We can also use this function to set the levels of a variable. For example,
+                                imagine we wanted these levels to be called Medical Lecturer and Medical Student, we
+                                could execute:
+                                levels(job)<-c("Medical Lecturer", "Medical Student")
+
+                                This command will rename the levels associated with the variable job (note, the new names
+                                are entered as text with speech marks, and are wrapped up in the c() function). You can also
+                                use this function to reorder the levels of a factor – see R’s Souls’ Tip 3.13.
+                                  This example should clarify why in experimental research grouping variables are used
+                                for variables that have been measured between participants: because by using a coding
+                                variable it is impossible for a participant to belong to more than one group. This situation
+                                should occur in a between-group design (i.e., a participant should not be tested in both
+                                the experimental and the control group). However, in repeated-measures designs (within
+                                subjects) each participant is tested in every condition and so we would not use this sort of
+                                coding variable (because each participant does take part in every experimental condition)
+
+
+
+
+03-Field_R-4368-Ch-03.indd 90                                                                                                                 28/02/2012 3:24:38 PM
+

@@ -1,0 +1,58 @@
+                CHAPTER 7 R E G R E SS I O N                                                                               309
+
+
+
+
+                (hierarchical, forced entry, stepwise). Then we looked at factors that can affect the accu-
+                racy of a model (outliers and influential cases) and ways to identify these factors. We
+                then moved on to look at the assumptions necessary to generalize our model beyond the
+                sample of data we’ve collected before discovering how to do the analysis using R, and
+                how to interpret the output, create our multiple regression model and test its reliability
+                and generalizability. I finished the chapter by looking at how we can use categorical
+                predictors in regression. In general, multiple regression is a long process and should be
+                done with care and attention to detail. There are a lot of important things to consider
+                and you should approach the analysis in a systematic fashion. I hope this chapter helps
+                you to do that!
+                  So, I was starting to get a taste for the rock-idol lifestyle: I had friends, a fortune (well,
+                two gold-plated winner’s medals), fast cars (a bike) and dodgy-looking 8-year-olds were
+                giving me suitcases full of lemon sherbet to lick off mirrors. However, my parents and
+                teachers were about to impress reality upon my young mind …
+
+
+
+
+                    R packages used in this chapter
+                      boot                                    QuantPsyc
+                      car
+
+
+
+                    R functions used in this chapter
+                    anova()                                   lm()
+                    confint()                                 lm.beta()
+                    contrasts()                               mean()
+                    contr.treatment()                         plot()
+                    cooks.distance()                          resid()
+                    covratio()                                return()
+                    coef()                                    rstandard()
+                    dfbeta()                                  rstudent()
+                    dffits()                                  sqrt()
+                    durbinWatsonTest()                        sum()
+                    dwt()                                     summary()
+                    hatvalues()                               update()
+                    hist()                                    vif()
+
+
+
+
+                    Key terms that I’ve discovered
+                     Adjusted predicted value                 bi
+                     Adjusted R2                              βi
+                     Akaike information criterion (AIC)       Cook’s distance
+                     Autocorrelation                          Covariance ratio
+
+
+
+
+07-Field_R-4368-Ch-07.indd 309                                                                                     29/02/2012 5:55:39 PM
+

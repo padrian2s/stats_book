@@ -1,0 +1,55 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                  163
+
+
+                determine the appearance of text (theme_text), lines (theme_line), axes (theme_segment)
+                and rectangles (theme_rect). Each of these themes has properties that can be adjusted; so
+                for all of them you can adjust size and colour, for text you can also adjust things like the
+                font family and angle, for rectangles you can change the fill colour and so on. Different
+                elements of a plot can be changed by adjusting the particular theme attached to that ele-
+                ment. So, for example, if we wanted to change the colour of the major grid lines to blue, we
+                would have to do this by setting the colour aesthetic of the panel.grid.major element using
+                theme_line(). Aesthetic properties are set in the same way as described in section 4.4.3.
+                Therefore, we would do this as follows:
+                + opts(panel.grid.major = theme_line(colour = "Blue"))
+
+                Similarly, we could make the axes have blue lines with:
+                + opts(axis.line = theme_segment(colour = "Blue"))
+
+                or dashed lines by using:
+                + opts(axis.line = theme_segment(linetype = 2))
+
+                The possibilities are endless, and I can’t explain them all without killing several more
+                rainforests, but I hope that you get the general idea.
+
+
+
+
+                What have I discovered about statistics? 1
+                This chapter has looked at how to inspect your data using graphs. We’ve covered a lot
+                of different graphs. We began by covering some general advice on how to draw graphs
+                and we can sum that up as minimal is best: no pink, no 3-D effects, no pictures of Errol
+                your pet ferret superimposed on the graph – oh, and did I mention no pink? We have
+                looked at graphs that tell you about the distribution of your data (histograms, boxplots
+                and density plots), that show summary statistics about your data (bar charts, error bar
+                charts, line charts, drop-line charts) and that show relationships between variables (scat-
+                terplots). Throughout the chapter we looked at how we can edit graphs to make them
+                look minimal (and of course to colour them pink, but we know better than to do that,
+                don’t we?).
+                   We also discovered that I liked to explore as a child. I was constantly dragging my dad
+                (or was it the other way around?) over piles of rocks along any beach we happened to
+                be on. However, at this time I also started to explore great literature, although unlike
+                my cleverer older brother who was reading Albert Einstein’s papers (well, Isaac Asimov)
+                as an embryo, my literary preferences were more in keeping with my intellect, as we
+                will see.
+
+
+
+
+                    R packages used in this chapter
+                     ggplot2
+
+
+
+
+04-Field_R-4368-Ch-04.indd 163                                                                                 28/02/2012 8:06:39 PM
+

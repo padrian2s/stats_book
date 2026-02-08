@@ -1,0 +1,70 @@
+                SYMBOLS U S E D I N T H I S B O O K                                                                                   xxxiii
+
+
+
+                English symbols
+                   bi             The regression coefficient (unstandardized)
+
+                   df             Degrees of freedom
+
+                   ei             The error associated with the ith person
+
+                   F              F-ratio (test statistic used in ANOVA)
+
+                   H              Kruskal–Wallis test statistic
+
+                   k              The number of levels of a variable (i.e. the number of treatment conditions), or the
+                                  number of predictors in a regression model
+
+                   ln             Natural logarithm
+
+                   MS             The mean squared error. The average variability in the data
+
+                   N, n, ni       The sample size. N usually denotes the total sample size, whereas n usually
+                                  denotes the size of a particular group
+
+                   P              Probability (the probability value, p-value or significance of a test are usually
+                                  denoted by p)
+
+                   r              Pearson’s correlation coefficient
+
+                   rs             Spearman’s rank correlation coefficient
+
+                   rb, rpb        Biserial correlation coefficient and point–biserial correlation coefficient respectively
+
+                   R              The multiple correlation coefficient
+
+                   R2             The coefficient of determination (i.e. the proportion of data explained by the model)
+
+                   s2             The variance of a sample of data
+
+                   s              The standard deviation of a sample of data
+
+                   SS             The sum of squares, or sum of squared errors to give it its full title
+
+                   SSA            The sum of squares for variable A
+
+                   SSM            The model sum of squares (i.e. the variability explained by the model fitted to the data)
+
+                   SSR            The residual sum of squares (i.e. the variability that the model can’t explain – the
+                                  error in the model)
+
+                   SST            The total sum of squares (i.e. the total variability within the data)
+
+                   t              Test statistic for Student’s t-test
+
+                   T              Test statistic for Wilcoxon’s matched-pairs signed-rank test
+
+                   U              Test statistic for the Mann–Whitney test
+
+                   Ws             Test statistic for the Shapiro–Wilk test and the Wilcoxon’s rank-sum test
+                   –
+                   X or x–        The mean of a sample of scores
+
+                   z              A data point expressed in standard deviation units
+
+
+
+
+00-Field_R-4368-Prelims.indd 33                                                                                               29/02/2012 5:52:59 PM
+

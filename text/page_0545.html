@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>F-ratios pentru ANOVA two-way si introducere practica in R</h2>
+  <p>Pagina calculeaza cele trei F-ratios pentru ANOVA two-way si introduce pachetele R necesare.</p>
+
+  <div class="highlight-box">
+    <strong>Mean Squares (MS)</strong>:
+    MS_A = SS_A/df_A = 168.75/1 = 168.75;
+    MS_B = SS_B/df_B = 3332.29/2 = 1666.15;
+    MS_AxB = SS_AxB/df_AxB = 1978.13/2 = 989.06;
+    MS_R = SS_R/df_R = 3487.52/42 = 83.04.
+  </div>
+
+  <div class="highlight-box">
+    <strong>F-ratios</strong>:
+    F_gender = MS_A/MS_R = 168.75/83.04 = 2.03 (df=1,42);
+    F_alcohol = MS_B/MS_R = 1666.15/83.04 = 20.07 (df=2,42);
+    F_interaction = MS_AxB/MS_R = 989.06/83.04 = 11.91 (df=2,42).
+    Alcoolul si interactiunea au F-uri mari (semnificative); genul nu.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pachete R necesare</strong>: car (Levene, Tip III SS), compute.es (marimi efect), ggplot2 (grafice), multcomp (post hoc), pastecs (descriptive), WRS (teste robuste).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Fiecare efect are propriul F-ratio, calculat in acelasi mod: MS_efect/MS_R. Alcoolul (F=20.07) si interactiunea (F=11.91) sunt mari si probabil semnificative. Genul (F=2.03) este mic si probabil nesemnificativ. Aceste F-uri confirma interpretarea vizuala: alcoolul are un efect puternic, iar efectul depinde de gen (interactiune).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>In two-way ANOVA, toate cele trei F-ratios folosesc acelasi numitor (MS_R), dar numaratorii si df diferiti. Acesta este motivul pentru care valorile F pot fi comparate informal: un F mai mare indica un efect mai puternic relativ la varianta de eroare. MS_R reflecta variabilitatea individuala medie in cadrul celulelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, aceste calcule sunt automate. Pachetele sunt aceleasi ca pentru ANOVA si ANCOVA, cu exceptia ca nu avem nevoie de pachetul effects (necesar doar cand avem covariabile). ANOVA factoriala se ruleaza cu aceeasi functie aov() si formula extinsa.</p>
+    </div>
+  </div>
+</div>

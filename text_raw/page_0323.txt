@@ -1,0 +1,61 @@
+     288                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                           want type III sums of squares (see Jane Superbrain Box 11.1).12 The second option
+                                           (Compare two models…) allows you to do hierarchical regression by comparing the
+                                           fit of two models. Finally the third option (Linear hypothesis…) is involved in ana­
+                                           lyses that go beyond the material in this chapter.
+                                      MM   Numerical diagnostics: This gives a number of other diagnostic tests, of which we
+                                           have covered the Variance inflation factors (VIF) and Durbin–Watson test.
+                                      MM   Graphs: Several diagnostic graphs are available. It might surprise you, given its length
+                                           and how long it has taken you to read, that there is anything not covered in this chapter,
+                                           but we do not cover these graphs.
+
+
+
+                                  7.9.2. Outliers and influential cases 2
+                                 The diagnostics that we have examined so far all relate to either the overall model,
+                                 or to a specific variable. The other type of diagnostic we can look at relates to cases:
+                                 each case (making up a row in the data set) has a value, hence these are called casewise
+                                 diagnostics. These diagnostics were described in section 7.7.1. There are various func-
+                                 tions that we can use to obtain different casewise diagnostics and in general they take
+                                 the form of:
+                                 function(regressionModel)
+
+                                 In other words, all we need to do is place the name of our regression model (in this case
+                                 albumSales.3) into the function and execute it. As we did earlier, we can distinguish these
+                                 measures by whether they help us to identify outliers or influential cases:
+                                      MM   Outliers: Residuals can be obtained with the resid() function, standardized residuals
+                                           with the rstandard() function and studentized residuals with the rstudent() function.
+                                      MM   Influential cases: Cook’s distances can be obtained with the cooks.distance() func-
+                                           tion, DFBeta with the dfbeta() function, DFFit with the dffits() function, hat values
+                                           (leverage) with the hatvalues() function, and the covariance ratio with the covratio()
+                                           function.
+
+                                   If we merely execute these functions, R will print a long list of values to the console for
+                                 us, which isn’t very useful. Instead, we can store the values in the dataframe, which will
+                                 enable us to look at them more easily. We can store them in the dataframe by simply creat-
+                                 ing a new variable within the dataframe and setting the value of this variable to be one of
+                                 the functions we’ve just discussed. Remember from section 3.5.2, that to add a variable to
+                                 a dataframe we execute a command with this general format:
+                                 dataFrameName$newVariableName<-newVariableData
+
+                                 In other words, we create the variable by specifying a name for it and appending this to
+                                 the name of the dataframe to which we want to add it, then on the right-hand side of the
+                                 command we specify what the variable contains (with some arithmetic or a function, etc.).
+                                 Therefore, to create a variable in our album2 dataframe that contains the residuals for each
+                                 case, we would execute:
+                                 album2$residuals<-resid(albumSales.3)
+
+
+
+                                 12
+                                    Statisticians can get quite hot under the collar about the different types of sums of squares. However, if you
+                                 ask for type III sums of squares, you’ll get the same p-values that you get in the model summary. That’s why we
+                                 like them here.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 288                                                                                                                          29/02/2012 5:55:31 PM
+

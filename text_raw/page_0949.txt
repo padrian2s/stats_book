@@ -1,0 +1,72 @@
+     914                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+            shows the value of the mean for              coefficient is used when one variable         characteristics of a set of
+            each category. Different-coloured            is a continuous dichotomy (e.g., has          observations. At the centre of
+            bars may be used to represent levels         an underlying continuum between               the plot is the median, which is
+            of a second categorical variable.            the categories).                              surrounded by a box, the top and
+         Bartlett’s test of sphericity:               Bivariate correlation: a correlation             bottom of which are the limits
+            unsurprisingly this is a test of the         between two variables.                        within which the middle 50% of
+            assumption of sphericity. This test       Bonferroni correction: a correction              observations fall (the interquartile
+            examines whether a variance–                 applied to the α-level to control the         range). Sticking out of the top and
+            covariance matrix is proportional            overall Type I error rate when multiple       bottom of the box are two whiskers,
+            to an identity matrix. Therefore,            significance tests are carried out.           which extend to the most and least
+            it effectively tests whether the             Each test conducted should use a              extreme scores respectively.
+            diagonal elements of the variance–           criterion of significance of the α-level   Box–whisker plot: see boxplot.
+            covariance matrix are equal (i.e.,           (normally .05) divided by the number       Categorical variable: any variable
+            group variances are the same),               of tests conducted. This is a simple          made up of categories of
+            and that the off-diagonal elements           but effective correction, but tends to        objects/entities. The UK degree
+            are approximately zero (i.e., the            be too strict when lots of tests are          classifications are a good example
+            dependent variables are not                  performed.                                    because degrees are classified as
+            correlated). Jeremy Miles, who does       Bootstrap: a technique from which the            1, 2:1, 2:2, 3, pass or fail. Therefore,
+            a lot of multivariate stuff, claims          sampling distribution of a statistic          graduates form a categorical
+            he’s never ever seen a matrix that           is estimated by taking repeated               variable because they will fall
+            reached non-significance using this          values (with replacement) from the            into only one of these categories
+            test and, come to think of it, I’ve          data set (so in effect, treating the          (hopefully the category of students
+            never seen one either (although I do         data as a population from which               receiving a first!).
+            less multivariate stuff) so you’ve got       smaller samples are taken). The            Central limit theorem: this theorem
+            to wonder about its practical utility.       statistic of interest (e.g., the mean         states that when samples are large
+         Beer-goggles effect: the phenomenon             or the b coefficient) is calculated           (above about 30) the sampling
+            that people of the opposite gender           for each sample, from which the               distribution will take the shape of
+            (or the same, depending on your              sampling distribution of the statistic        a normal distribution regardless of
+            sexual orientation) appear much              is estimated. The standard error of           the shape of the population from
+            more attractive after a few alcoholic        the statistic is estimated as                 which the sample was drawn. For
+            drinks.                                      the standard deviation of the                 small samples the t-distribution
+         Between-group design: another name              sampling distribution created                 better approximates the shape of the
+            for independent design.                      from the bootstrap samples. From              sampling distribution. We also know
+         Between-subject design: another                 this, confidence intervals and                from this theorem that the standard
+            name for independent design.                 significance tests can be computed.           deviation of the sampling distribution
+         BIC (Schwarz’s Bayesian criterion):          Boredom effect: refers to the                    (i.e., the standard error of the sample
+            a goodness-of-fit statistic                  possibility that performance in tasks         mean) will be equal to the standard
+            comparable to the AIC, although              may be influenced (the assumption             deviation of the sample (s) divided
+            it is slightly more conservative (it         is a negative influence) by boredom           by the square root of the sample
+            corrects more harshly for the number         or lack of concentration if there are         size (N).
+            of parameters being estimated).              many tasks or if the task goes on for      Central tendency: a generic term
+            It should be used when sample                a long period of time. In short, what         describing the centre of a frequency
+            sizes are large and the number               you are experiencing reading this             distribution of observations as
+            of parameters is small. It is not            glossary is a boredom effect.                 measured by the mean, mode and
+            intrinsically interpretable, but can be   Box’s test: a test of the assumption of          median.
+            compared in different models to see          homogeneity of covariance matrices.        Centring: the process of transforming
+            how changing the model affects the           This test should be non-significant if        a variable into deviations around a
+            fit. A small value represents a better       the matrices are roughly the same.            fixed point. This fixed point can be
+            fit of the data.                             Box’s test is very susceptible to             any value that is chosen, but typically
+         Bimodal: a description of a distribution        deviations from multivariate normality        a mean is used. To centre a variable
+            of observations that has two modes.          and so can be non-significant, not            the mean is subtracted from each
+         Binary logistic regression: logistic            because the variance–covariance               score. See grand mean centring,
+            regression in which the outcome              matrices are similar across groups,           group mean centring.
+            variable has exactly two categories.         but because the assumption of              Chartjunk: superfluous material
+         Binary variable: a categorical variable         multivariate normality is not tenable.        that distracts from the data being
+            that has only two mutually exclusive         Hence, it is vital to have some               displayed on a graph.
+            categories (e.g., being dead or              idea of whether the data meet the          Chi-square distribution: a probability
+            alive).                                      multivariate normality assumption             distribution of the sum of squares
+         Biserial correlation: a standardized            (which is extremely difficult) before         of several normally distributed
+            measure of the strength of                   interpreting the result of Box’s test.        variables. It tends to be used to 1)
+            relationship between two variables        Boxplot (a.k.a. box–whisker                      test hypotheses about categorical
+            when one of the two variables is             diagram): a graphical                         data, and 2) test the fit of models to
+            dichotomous. The biserial correlation        representation of some important              the observed data.
+
+
+
+
+22-Field-4368-Glossary.indd 914                                                                                                                    28/02/2012 3:53:25 PM
+

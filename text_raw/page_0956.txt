@@ -1,0 +1,72 @@
+                 GLOSSARY                                                                                                                       921
+
+
+                    value. Hoaglin and Welsch (1978)            number of cases expected in a given        comparing the variance–covariance
+                    recommend investigating cases               category). In this respect it is much      matrix of the data to an identity
+                    with values greater than twice the          the same as analysis of variance but       matrix; if the variance–covariance
+                    average (2(k + 1)/n) and Stevens            for entirely categorical data.             matrix is a scalar multiple of an
+                    (2002) recommends using three            Long format data (a.k.a. ‘molten’             identity matrix then sphericity is met.
+                    times the average (3(k + 1)/n) as           data): data that are arranged            Maximum-likelihood estimation:
+                    a cut-off point for identifying cases       such that levels of independent or         a way of estimating statistical
+                    having undue influence.                     predictor variables are differentiated     parameters by choosing the
+                 Likelihood: the probability of obtaining       by different rows in a dataframe. As       parameters that make the data
+                    a set of observations given the             such, outcome variable scores are          most likely to have happened.
+                    parameters of a model fitted to those       contained in a single column of data       Imagine for a set of parameters that
+                    observations.                               with rows containing information           we calculated the probability (or
+                 Linear model: a model that is based            about the attributes of those scores.      likelihood) of getting the observed
+                    upon a straight line.                    Lower bound: the name given to                data; if this probability was high then
+                 Line chart: a graph in which a summary         the lowest possible value of the           these particular parameters yield a
+                    statistic (usually the mean) is             Greenhouse–Geisser estimate of             good fit of the data, but conversely
+                    plotted on the y-axis against a             sphericity. Its value is 1/(k-1), in       if the probability was low, these
+                    categorical variable on the x-axis          which k is the number of treatment         parameters are a bad fit of our data.
+                    (this categorical variable could            conditions.                                Maximum-likelihood estimation
+                    represent, for example, groups of        Lower quartile: the value that cuts off       chooses the parameters that
+                    people, different times or different        the lowest 25% of the data. If the         maximize the probability.
+                    experimental conditions). The value         data are ordered and then divided        McNemar’s test: This tests differences
+                    of the mean for each category is            into two halves at the median, then        between two related groups (see
+                    shown by a symbol, and means                the lower quartile is the median of        Wilcoxon signed-rank test and
+                    across categories are connected             the lower half of the scores.              sign test), when nominal data
+                    by a line. Different-coloured lines      M-estimator: a robust measure of              have been used. It’s typically used
+                    may be used to represent levels of a        location. One example is the median.       when we’re looking for changes in
+                    second categorical variable.                In some cases it is a measure of           people’s scores and it compares the
+                 Logistic regression: a version of              location computed after outliers have      proportion of people who changed
+                    multiple regression in which the            been removed: unlike the trimmed           their response in one direction (i.e.,
+                    outcome is a categorical variable. If       mean, the amount of trimming used          scores increased) to those who
+                    the categorical variable has exactly        to remove outliers is determined           changed in the opposite direction
+                    two categories the analysis is called       empirically.                               (scores decreased). So, this test
+                    binary logistic regression, and when     Main effect: the unique effect of a           needs to be used when we’ve got
+                    the outcome has more than two               predictor variable (or independent         two related dichotomous variables.
+                    categories it is called multinomial         variable) on an outcome variable. The    Mean: a simple statistical model of the
+                    logistic regression.                        term is usually used in the context of     centre of a distribution of scores. A
+                 Log-likelihood: a measure of error, or         ANOVA.                                     hypothetical estimate of the ‘typical’
+                    unexplained variation, in categorical    Mann–Whitney test: a non-parametric           score.
+                    models. It is based on summing              test that looks for differences          Mean squares: a measure of average
+                    the probabilities associated with the       between two independent samples.           variability. For every sum of squares
+                    predicted and actual outcomes and           That is, it tests whether the              (which measure the total variability)
+                    is analogous to the residual sum            populations from which two samples         it is possible to create mean squares
+                    of squares in multiple regression in        are drawn have the same location.          by dividing by the number of things
+                    that it is an indicator of how much         It is functionally the same as             used to calculate the sum of squares
+                    unexplained information there is after      Wilcoxon’s rank-sum test, and both         (or some function of it).
+                    the model has been fitted. Large            tests are non-parametric equivalents     Measurement error: the discrepancy
+                    values of the log-likelihood statistic      of the independent t-test.                 between the numbers used to
+                    indicate poorly fitting statistical      MANOVA: acronym for multivariate              represent the thing that we’re
+                    models, because the larger the              analysis of variance.                      measuring and the actual value
+                    value of the log-likelihood, the more    Matrix: a collection of items (usually        of the thing we’re measuring (i.e.,
+                    unexplained observations there are.         numbers) arranged in columns and           the value we would get if we could
+                    The log-likelihood is the logarithm of      rows. The values within a matrix are       measure it directly).
+                    the likelihood.                             typically referred to as components      Median: the middle score of a set of
+                 Loglinear analysis: a procedure used           or elements.                               ordered observations. When there
+                    as an extension of the chi-square        Mauchly’s test: a test of the                 is an even number of observations
+                    test to analyse situations in which         assumption of sphericity. If this test     the median is the average of the two
+                    we have more than two categorical           is significant then the assumption         scores that fall either side of what
+                    variables and we want to test               of sphericity has not been met             would be the middle value.
+                    for relationships between these             and an appropriate correction            Meta-analysis: this is a statistical
+                    variables. Essentially, a linear model      must be applied to the degrees of          procedure for assimilating research
+                    is fitted to the data that predicts         freedom of the F-ratio in repeated-        findings. It is based on the simple
+                    expected frequencies (i.e., the             measures ANOVA. The test works by          idea that we can take effect sizes
+
+
+
+
+22-Field-4368-Glossary.indd 921                                                                                                         28/02/2012 3:53:26 PM
+

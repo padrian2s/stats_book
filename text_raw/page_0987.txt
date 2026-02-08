@@ -1,0 +1,72 @@
+      952                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        leverage, 269–70                            M-estimator, 201, 921                        mixed designs (speed dating/social
+        Levine, D.W. and Dunlap, W.P., 193          MacCallum, R.C. et al, 361, 769                   network friends) cont.
+        life satisfaction: growth curves, 894–904   Mann-Whitney test, 655, 921                       data, 644
+        likelihood ratio, 816–17, 921               Marzillier, S.L. and Davey, G.C.L.,               graph of results, 649
+        line graphs, 155–61, 921                         744, 748                                     restructured data, 645
+           of one independent variable, 155–8       matrices, 700–2, 921                              wide-format data, 646–7
+           for several independent variables,         inverse of, 710–11                         mobile phones and brain tumours:
+                 159–61                               square, 701                                     one-way ANOVA, 460
+        linear trend, 427                             sum of squares and cross-products          mode, 22
+        linear/non-linear models, 35, 272, 921              (SSCP) matrices, 702                 model sum of squares, 409
+        Lo, S.F. et al, 358                         Matthews, R.C. et al, 674, 695               Monte Carlo method, 659
+        local circularity, 551–2                    Mauchly’s test, 552, 570, 921                mosaic plot, 841–3
+        Loftus, G.R. and Masson, M.E., 365          Maxwell, S.E., 553                           multicollinearity, 274–6
+        log transformation: log(), 192, 196,        Maxwell, S.E. and Delaney, H.D., 554         multilevel linear models
+              197, 200                              McNemar’s test, 822, 921                       assessing the fit, 867–8
+        log10(), 196                                mean, 23–4, 36, 921                            assumptions, 870
+        logistic regression, 312–58, 921              assessing fit of, 37–40                      autoregressive models, 898
+           assessing the model                        as a model, 40–1                             centring variables, 871–2
+              deviance statistic, 316               mean squares, 411                              cosmetic surgery example, 861–2
+              information criteria, 318             measurement error, 11–12, 921                  covariance structures, 868–9
+              log-likelihood statistic,             median, 22–3, 921                              fixed and random coefficients,
+                   315, 921                         ‘median split’, 361                                  862–7
+              R and R2 statistic, 316–18            men like dogs: Wilcoxon rank-sum               growth curves, 892–904
+           assumptions                                   test, 694                                    adding higher order polynomials,
+              independence of errors, 321           Menard, S., 276                                        901–4
+              linearity, 321, 344–5                 Mendoza, J.L. et al, 555                          addng time as fixed effect, 897
+              multicollinearity, 322, 343–4         menstrual cycle and attractiveness, 905           comparing models, 899–901
+              testing for, 342–5                    meta-analyis, 58, 921                             covariance structure, 897–8
+           binary, 325–41, 914                      Miles, J.M. and Shevlin, M., 274                  example: life satisfaction over
+              basic logistic regression in R,       Mill, John Stuart, 14                                  time, 894–5
+                   329–30                           Miller, G. et al, 905–6, 909                      lm(), 896
+              basic logistic regression in R        Miller, G.A. and Chapman, J., 465                 random slopes, 897
+                   Commander, 327–9                 missing data, 196, 199, 217, 860                  restructuring data, 895
+              effect size, 341                      Mitzel, H.C. and Games, P.A., 553                 setting up model, 895–6
+              interpreting residuals, 340–1         mixed designs (speed dating/social             in R, 873–92
+              model 1: intervention only, 330–6          network friends), 605–52                     adding fixed effects, 881–3
+              model 2: intervention and duration,     conclusions, 639–40                             adding and interaction term,
+                   336–8                              contrasts, 614, 617–18, 634                          886–92
+              obtaining residuals, 338–9              effect sizes, 640–1                             ANCOVA, 876–8
+              predicted probabilities, 339            effects of gender, 622                          ANOVA, 874, 876
+              preparing data, 326–7                   effects of looks, 622–4                         assessing the need, 878–91
+           complete separation, 323–5                 effects of personality, 624–5                   data layout, 874
+           incomplete information, 322–3              entering data, 608–10                           entering data, 873–4
+           methods, 320–1                             exploring the data, 610–13                      missing data, 883
+           multinomial, 346–55                        interaction of gender and looks, 625–7          output, 888–92
+              interpreting output, 350–5                 graph, 627                                   packages, 873
+              in R, 347–50                            interaction of gender and personality,          parameters in analysis, 879
+              reporting, 55                                 628–30                                    picturing data, 874, 875
+           odds ratio, 319–20                            graph, 629                                   predicted values, 886
+           packages and functions, 325, 356           interaction of looks and personality,           random slopes, 884–6
+           reporting, 341–2                                 630–5                                     update function, 887
+           z-statistic, 318–19                           graphs, 631, 632, 633, 635                random intercept model, 863
+        loglinear analysis, 835–52, 921               interaction, three-way (looks,               random intercept and slope
+           alternative method, 850–1                        personality, gender), 635–9                  model, 864
+           assumptions, 837–8                            graphs, 636, 637, 638, 639                random slope model, 864
+           effect size, 851                           model, 619–22                                reporting, 906–7
+           in R, 838–50                               multilevel models, 640                       representation of, 864–7
+              analyis, 845–50                         packages, 606–7, 650                            data sets, 865
+              as chi-square test, 840–5               procedure, 608                               sample size and power, 870–1
+                 output, 843–5                        relationships and jealousy research, 643     theory, 860–4
+              mosaic plot, 841–3                      reporting, 641–2                             uses, 859–60
+           reporting, 851–2                           robust methods (Facebook friends),         multimodal distribution, 22
+        Lunney, G.H., 413                                   643–9                                multinomial logistic regression, 346–55
+
+
+
+
+25-Field-4368-Index.indd 952                                                                                                                    29/02/2012 6:02:08 PM
+

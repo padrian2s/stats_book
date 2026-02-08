@@ -1,0 +1,71 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                    895
+
+
+                                                         12                                                            FIGURE 19.11
+                                                                                                                       Life satisfaction
+                                                                                                                       over time
+                                                         10
+
+
+
+                                                          8
+
+
+
+
+                                     Life Satisfaction
+                                                          6
+
+
+
+                                                          4
+
+
+
+                                                          2
+
+
+
+                                                          0        0               1                 2            3
+
+                                                                        Time (Six-month Intervals)
+
+
+                with two levels instead of three, although we could add in the location of the speed dating
+                event as a level three variable if we had that information).
+
+
+
+                  19.7.3.   Restructuring the data 3
+                The first problem with having data measured over time is that to do a multilevel model the
+                data need to be in a different format than what we are used to. For a repeated-measures
+                design we normally set up the data with each row representing a person: in this case, the
+                repeated-measures variable of time will be represented by four different columns (see sec-
+                tion 3.9.4). We saw in Chapter 3 that this is called the ‘wide’ format. If we were going to
+                run an ordinary repeated-measures ANOVA, this data layout would be fine; however, for a
+                multilevel model we need the variable Time to be represented by a single column. We refer
+                to this format as the ‘long’ format. As such we need to restructure the data.
+
+
+                                                              SELF-TEST
+
+                                                              ü Thinking back to Chapter 3, use the melt() function
+                                                                to restructure the data into long format. If you get
+                                                                stuck, section 3.9.4 shows you how. Call your new
+                                                                dataframe restructuredData.
+
+
+
+
+                  19.7.4.   Setting up the basic model 4
+                Now that we have our data set up, we can run the analysis. Essentially, we can set up this
+                analysis in a very similar way to the previous example. There is only one important dif-
+                ference: because we are working with time series data we have to model the covariance
+                structure (see section 19.4.2). The most common way to do this is to assume a first-order
+                autoregressive covariance structure; to remind you, this means that data points close in
+
+
+
+
+19-Field_R-4368-Ch-19.indd 895                                                                                                 29/02/2012 6:00:44 PM
+

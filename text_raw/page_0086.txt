@@ -1,0 +1,64 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                    51
+
+
+
+
+                                                                                            before the tournament, but I can’t then change my mind
+                                                                                            half way through, or after the final game!
+                                                                                                The situation in research is similar: we can choose any
+                                                                                            hypothesis (rugby team) we like before the data are col-
+                                                                                            lected, but we can’t change our minds halfway through
+                                                                                            data collection (or after data collection). Likewise we
+                                                                                            have to decide on our probability level (or betting odds)
+                                                                                            before we collect data. If we do this, the process works.
+                                JANE SUPERBRAIN 2.4
+                                                                                            However, researchers sometimes cheat. They don’t write
+                                   Cheating in research 1                                   down their hypotheses before they conduct their experi-
+                                                                                            ments, sometimes they change them when the data are
+                The process I describe in this chapter works only if you                    collected (like me changing my team after the World Cup
+                generate your hypotheses and decide on your criteria for                    is over), or, worse still, decide on them after the data are
+                whether an effect is significant before collecting the data.                collected! With the exception of some complicated pro-
+                Imagine I wanted to place a bet on who would win the                        cedures called post hoc tests, this is cheating. Similarly,
+                Rugby World Cup. Being an Englishman, I might want                          researchers can be guilty of choosing which significance
+                to bet on England to win the tournament. To do this I’d:                    level to use after the data are collected and analysed, like
+                (1) place my bet, choosing my team (England) and odds                       a betting shop changing the odds after the tournament.
+                available at the betting shop (e.g., 6/4); (2) see which                        Every time that you change your hypothesis or the
+                team wins the tournament; (3) collect my winnings (if                       details of your analysis you appear to increase the chance
+                England do the decent thing and actually win).                              of finding a significant result, but in fact you are making
+                    To keep everyone happy, this process needs to be                        it more and more likely that you will publish results that
+                equitable: the betting shops set their odds such that                       other researchers can’t reproduce (which is very embar-
+                they’re not paying out too much money (which keeps                          rassing!). If, however, you follow the rules carefully and
+                them happy), but so that they do pay out sometimes                          do your significance testing at the 5% level you at least
+                (to keep the customers happy). The betting shop can                         know that in the long run at most only 1 result out of every
+                offer any odds before the tournament has ended, but it                      20 will risk this public humiliation.
+                can’t change them once the tournament is over (or the                           (With thanks to David Hitchin for this box, and with
+                last game has started). Similarly, I can choose any team                    apologies to him for turning it into a rugby example!)
+
+
+
+
+                However, what about if we complicated things by having six cups? There are 20 orders
+                in which these cups can be arranged and the woman would guess the correct order only
+                1 time in 20 (or 5% of the time). If she got the correct order we would be much more
+                confident that she could genuinely tell the difference (and bow down in awe of her finely
+                tuned palette). If you’d like to know more about Fisher and his tea-tasting antics see David
+                Salsburg’s excellent book The Lady Tasting Tea (Salsburg, 2002). For our purposes the
+                take-home point is that only when there was a very small probability that the woman could
+                complete the tea-task by luck alone would we conclude that she had genuine skill in detect-
+                ing whether milk was poured into a cup before or after the tea.
+                   It’s no coincidence that I chose the example of six cups above (where the tea-taster had
+                a 5% chance of getting the task right by guessing), because Fisher suggested that 95% is a
+                useful threshold for confidence: only when we are 95% certain that a result is genuine (i.e.,
+                not a chance finding) should we accept it as being true.9 The opposite way to look at this
+                is to say that if there is only a 5% chance (a probability of .05) of something occurring by
+                chance then we can accept that it is a genuine effect: we say it is a statistically significant
+                finding (see Jane Superbrain Box 2.5 to find out how the criterion of .05 became popular!).
+
+                9
+                    Of course, in reality, it might not be true – we’re just prepared to believe that it is!
+
+
+
+
+02-Field_R-4368-Ch-02.indd 51                                                                                                                  29/02/2012 3:36:26 PM
+

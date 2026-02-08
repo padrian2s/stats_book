@@ -1,0 +1,60 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                               473
+
+
+
+                  11.4.6.  Are the predictor variable and covariate
+                            independent? 2
+                In section 11.3.1, I mentioned that before including a covariate in an analysis we should
+                check that it is independent of the experimental manipulation. In this case, the proposed
+                covariate is partner’s libido, and we need to check that this variable was roughly equal
+                across levels of our independent variable. In other words, is the mean level of partner’s
+                libido roughly equal across our three Viagra groups? We can test this by running an ANOVA
+                with partnerLibido as the outcome and dose as the predictor.
+
+
+
+
+                                                   SELF-TEST
+
+                                                   ü Conduct an ANOVA to test whether partner’s libido
+                                                     (our covariate) is independent of the dose of Viagra
+                                                     (our independent variable).
+
+
+
+
+                   Output 11.2 shows the results of such an ANOVA. The main effect of dose is not signifi-
+                cant, F(2, 27) = 1.98, p = .16, which shows that the average level of partner’s libido was
+                roughly the same in the three Viagra groups. In other words, the means for partner’s libido
+                in Table 11.2 are not significantly different in the placebo, low- and high-dose groups. This
+                result means that it is appropriate to use partner’s libido as a covariate in the analysis.
+                                    Df Sum Sq Mean Sq F value Pr(>F)
+                dose                 2 12.769 6.3847 1.9793 0.1577
+                Residuals           27 87.097 3.2258
+                Output 11.2
+
+
+
+
+                  11.4.7.   Fitting an ANCOVA model 2
+                To create an ANCOVA model we can use the aov() function that we discovered in the
+                previous chapter (see section 10.6.6.1). Remember that the aov() function is just the lm()
+                function in disguise, so we can use what we learnt in Chapter 7 to add new variables into
+                our ANOVA model. Remember that to add a predictor, we simply write ‘+ variableName’
+                into the model. So, in Chapter 10 our ANOVA model was:
+                viagraModel<-aov(libido ~ dose, data = viagraData)
+
+                To add the predictor partnerLibido, we could simply change the model to this:
+                viagraModel<-aov(libido ~ dose + partnerLibido, data = viagraData)
+
+                Note that we have simply added ‘+ partnerLibido’ to the list of predictors. In essence, this
+                is all there is to it. We could simply execute this command, sit back, crack open a cool drink
+                and admire our handiwork. However, just as we were starting to enjoy a wave of smugness
+                at having conducted an ANCOVA, the sinister shadow of humility would slap us on the
+                face and point out that we need to think about the order of our predictors. If we use
+
+
+
+
+11-Field_R-4368-Ch-11.indd 473                                                                                   28/02/2012 3:36:59 PM
+

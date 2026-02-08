@@ -1,0 +1,72 @@
+      918                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+         F-ratio: a test statistic with a known            a test as a way of computing the               beyond the set of observations that
+            probability distribution (the                  exact probability of a statistic. It was       spawned it. If a model generalizes
+            F-distribution). It is the ratio of the        designed originally to overcome the            it is assumed that predictions from
+            average variability in the data that           problem that with small samples                that model can be applied not just to
+            a given model can explain to the               the sampling distribution of the chi-          the sample on which it is based, but
+            average variability unexplained                square statistic deviates substantially        to a wider population from which the
+            by that same model. It is used to              from a chi-square distribution. It             sample came.
+            test the overall fit of the model in           should be used with small samples.          Glossary: a collection of grossly
+            simple regression and multiple             Fit: how sexually attractive you find a            inaccurate definitions (written late
+            regression, and to test for overall            statistical test. Alternatively, it’s the      at night when you really ought to be
+            differences between group means in             degree to which a statistical model is         asleep) of things that you thought
+            experiments.                                   an accurate representation of some             you understood until some evil book
+         Factor: another name for an                       observed data. (Incidentally, it’s just        publisher forced you to try to define
+            independent variable or predictor              plain wrong to find statistical tests          them.
+            that’s typically used when describing          sexually attractive.)                       Goodness of fit: an index of how well a
+            experimental designs. However, to          Fixed coefficient: a coefficient or                model fits the data from which it was
+            add to the confusion, it is also used          model parameter that is fixed; that            generated. It’s usually based on how
+            synonymously with latent variable in           is, it cannot vary over situations or          well the data predicted by the model
+            factor analysis.                               contexts (cf. random coefficient).             correspond to the data that were
+         Factor analysis: a multivariate               Fixed effect: An effect in an experiment           actually collected.
+            technique for identifying whether              is said to be a fixed effect if all         Grand mean: the mean of an entire set
+            the correlations between a set of              possible treatment conditions that             of observations.
+            observed variables stem from their             a researcher is interested in are           Grand mean centring: grand mean
+            relationship to one or more latent             present in the experiment. Fixed               centring means the transformation of
+            variables in the data, each of which           effects can be generalized only to             a variable by taking each score and
+            takes the form of a linear model.              the situations in the experiment.              subtracting the mean of all scores
+         Factor matrix: general term for the               For example, the effect is fixed if            (for that variable) from it (cf. group
+            structure matrix in factor analysis.           we say that we are interested only             mean centring).
+         Factor loading: the regression                    in the conditions that we had in            Grand variance: the variance within an
+            coefficient of a variable for the linear       our experiment (e.g., placebo, low             entire set of observations.
+            model that describes a latent variable         dose and high dose) and we can              Graphics window: the window in which
+            or factor in factor analysis.                  generalize our findings only to the            graphics or graphs appear (this
+         Factor scores: a single score from                situation of a placebo, low dose and           window is labelled Quartz in MacOS).
+            an individual entity representing              high dose.                                  Greenhouse–Geisser correction:
+            their performance on some latent           Fixed intercept: A term used in                    an estimate of the departure from
+            variable. The score can be crudely             multilevel modelling to denote when            sphericity. The maximum value is
+            conceptualized as follows: take                the intercept in the model is fixed.           1 (the data completely meet the
+            an entity’s score on each of the               That is, it is not free to vary across         assumption of sphericity) and
+            variables that make up the factor              different groups or contexts (cf.              the minimum is the lower bound.
+            and multiply it by the corresponding           random intercept).                             Values below 1 indicate departures
+            factor loading for the variable, then      Fixed slope: A term used in multilevel             from sphericity and are used to
+            add these values up (or average                modelling to denote when the slope             correct the degrees of freedom
+            them).                                         of the model is fixed. That is, it is not      associated with the corresponding
+         Factor transformation matrix, Λ:                  free to vary across different groups           F-ratios by multiplying them by
+            a matrix used in factor analysis. It           or contexts (cf. random slope).                the value of the estimate. Some
+            can be thought of as containing the        Fixed variable: A fixed variable is one            say the Greenhouse–Geisser
+            angles through which factors are               that is not supposed to change over            correction is too conservative (strict)
+            rotated in factor rotation.                    time (e.g., for most people their              and recommend the Huynh–Feld
+         Factorial ANOVA: an analysis of                   gender is a fixed variable – it never          correction instead.
+            variance involving two or more                 changes).                                   Group mean centring: group mean
+            independent variables or predictors.       Frequency distribution: a graph                    centring is to transform a variable by
+         Falsification: the act of disproving a            plotting values of observations                taking each score and subtracting
+            hypothesis or theory.                          on the horizontal axis, and the                from it the mean of the scores (for
+         Familywise error rate: the probability            frequency with which each value                that variable) for the group to which
+            of making a Type I error in any family         occurs in the data set on the vertical         that score belongs (cf. grand mean
+            of tests when the null hypothesis              axis (a.k.a. histogram).                       centring).
+            is true in each case. The ‘family of       Friedman’s ANOVA: a non-parametric              Growth curve: a curve that summarizes
+            tests’ can be loosely defined as a             test of whether more than two related          the change in some outcome over
+            set of tests conducted on the same             groups differ. It is the non-parametric        time. See polynomial.
+            data set and addressing the same               version of one-way repeated-                Harmonic mean: a weighted version
+            empirical question.                            measures ANOVA.                                of the mean that takes account of
+         Fisher’s exact test: Fisher’s exact           Generalization: the ability of a                   the relationship between variance
+            test (Fisher, 1922) is not so much             statistical model to say something             and sample size. It is calculated
+
+
+
+
+22-Field-4368-Glossary.indd 918                                                                                                                       28/02/2012 3:53:25 PM
+

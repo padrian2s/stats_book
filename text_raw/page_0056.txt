@@ -1,0 +1,84 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                           21
+
+
+                   Distributions also vary in their kurtosis. Kurtosis, despite sounding like some kind of
+                exotic disease, refers to the degree to which scores cluster at the ends of the distribution
+                (known as the tails) and how pointy a distribution is (but there are other factors that can
+                affect how pointy the distribution looks – see Jane Superbrain Box 2.3). A distribution with
+                positive kurtosis has many scores in the tails (a so-called heavy-tailed distribution) and is
+                pointy. This is known as a leptokurtic distribution. In contrast, a distribution with negative
+                kurtosisis is relatively thin in the tails (has light tails) and tends to be flatter than normal.
+                This distribution is called platykurtic. Ideally, we want our data to be normally distributed
+                (i.e., not too skewed, and not too many or too few scores at the extremes!). For everything
+                there is to know about kurtosis read DeCarlo (1997).
+                   In a normal distribution the values of skew and kurtosis are 0 (i.e., the tails of the dis-
+                tribution are as they should be). If a distribution has values of skew or kurtosis above or
+                below 0 then this indicates a deviation from normal: Figure 1.5 shows distributions with
+                kurtosis values of +4 (left panel) and −1 (right panel).
+
+
+
+                             2100                                                                    2100
+
+                             2000                                                                    2000
+
+                             1900                                                                    1900
+
+                             1800                                                                    1800
+
+                             1700                                                                    1700
+
+                             1600                                                                    1600
+
+                             1500                                                                    1500
+
+                             1400                                                                    1400
+
+                             1300                                                                    1300
+
+                             1200                                                                    1200
+
+
+
+                 Frequency                                                               Frequency
+                             1100                                                                    1100
+
+                             1000                                                                    1000
+
+                              900                                                                     900
+
+                              800                                                                     800
+
+                              700                                                                     700
+
+                              600                                                                     600
+
+                              500                                                                     500
+
+                              400                                                                     400
+
+                              300                                                                     300
+
+                              200                                                                     200
+
+                              100                                                                     100
+
+                                0                                                                       0
+                                                        Score                                                             Score
+
+
+                FIGURE 1.5   Distributions with positive kurtosis (leptokurtic, left) and negative kurtosis (platykurtic, right)
+
+
+
+
+                     1.7.2.   The centre of a distribution 1
+                We can also calculate where the centre of a frequency distribution lies (known as the
+                central tendency). There are three measures commonly used: the mean, the mode and the
+                median.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 21                                                                                                      28/02/2012 3:23:07 PM
+

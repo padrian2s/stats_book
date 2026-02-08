@@ -1,0 +1,58 @@
+     512                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 hoc tests), pastecs (for descriptive statistics), reshape (for reshaping the data) and WRS (for
+                                 robust tests). If you do not have these packages installed (some should be installed from
+                                 previous chapters), you can install them by executing the following commands:
+                                 install.packages("car"); install.packages("compute.es"); install.packages
+                                 ("ggplot2"); install.packages("multcomp"); install.packages("pastecs"); install.
+                                 packages("reshape"); install.packages("WRS", repos="http://R-Forge.R-project.
+                                 org")
+
+                                 You then need to load these packages by executing these commands:
+                                 library(car); library(compute.es); library(ggplot2); library(multcomp);
+                                 library(pastecs); library(reshape); library(WRS)
+
+
+
+
+                                  12.5.2.   General procedure for factorial ANOVA 1
+                                 To conduct factorial ANOVA you should follow this general procedure:
+
+                                   1 Enter data: you’ve probably gathered this much by now.
+                                   2 Explore your data: as always, we’ll begin by graphing the data and computing descrip-
+                                     tive statistics. You should check distributional assumptions and use Levene’s test to
+                                     check for homogeneity of variance (see Chapter 5).
+                                   3 Construct or choose contrasts: you need to decide what contrasts to do and to specify
+                                     them appropriately for all of the independent variables in your analysis. If you want
+                                     to use Type III sums of squares, these contrasts must be orthogonal.
+                                   4 Compute the ANOVA: you can then run the main analysis of variance. Depending on
+                                     what you found in the previous step, you might need to run a robust version of the
+                                     test.
+                                   5 Compute contrasts or post hoc tests: having conducted the main ANOVA, you can
+                                     follow it up with post hoc tests or look at the results of your contrasts. Again, the
+                                     exact methods you choose will depend upon what you unearth in step 2.
+
+                                 We will work through these steps in turn.
+
+
+
+                                  12.5.3.   Factorial ANOVA using R Commander 2
+                                 Running factorial ANOVA using commands gives you much more versatility than R
+                                 Commander. However, you can do a basic factorial ANOVA using R Commander. First
+                                 load the data from the file goggles.csv by using the Data⇒Import data⇒from text file,
+                                 clipboard, or URL… menu (see section 3.7.3). Note that this file is a comma-separated
+                                 (not a tab-delimited) file. This data set has three variables: gender, which is entered as text
+                                 (‘Male’ and ‘Female’), alcohol, which is also entered as text (‘None’, ‘2 Pints’ and ‘4 Pints’),
+                                 and attractiveness, which is the outcome variable. I have called the dataframe gogglesData.
+                                 Note that because gender and alcohol contained text strings, rather than numbers, R has
+                                 assumed that these variables are factors.
+                                    We can explore the data by getting some descriptive statistics and testing the assump-
+                                 tions. This is explained in Chapter 5. Levene’s test looks at whether variances across con-
+                                 ditions are equal. Use the Statistics⇒Variances⇒Levene’s test… menu to run the analysis
+
+
+
+
+12-Field_R-4368-Ch-12.indd 512                                                                                                               29/02/2012 6:31:26 PM
+

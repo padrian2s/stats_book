@@ -1,0 +1,64 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                               331
+
+
+                than the constant – in other words, –2LL(baseline).5 The residual deviance is the deviance
+                for the model – in other words, –2LL(new).
+                Call:
+                glm(formula = Cured ~ Intervention, family = binomial(), data = eelData)
+
+                Deviance Residuals:
+                    Min       1Q    Median                         3Q          Max
+                -1.5940 -1.0579     0.8118                     0.8118       1.3018
+
+                Coefficients:
+                                         Estimate Std. Error z value Pr(>|z|)
+                (Intercept)               -0.2877     0.2700 -1.065 0.28671
+                InterventionIntervention   1.2287     0.3998   3.074 0.00212 **
+                ---
+                Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+                (Dispersion parameter for binomial family taken to be 1)
+
+                    Null deviance: 154.08                     on 112     degrees of freedom
+                Residual deviance: 144.16                     on 111     degrees of freedom
+                AIC: 148.16
+
+                Number of Fisher Scoring iterations: 4
+                Output 8.1
+
+                   At this stage of the analysis the value of the deviance for the model should be less than
+                the value for the null model (when only the constant was included in the model) because
+                lower values of −2LL indicate that the model is predicting the outcome variable more
+                accurately. For the null model, −2LL = 154.08, but when Intervention has been included
+                this value has been reduced to 144.16. This reduction tells us that the model is better at
+                predicting whether someone was cured than it was before Intervention was added.
+                   The question of how much better the model predicts the outcome variable can be
+                assessed using the model chi-square statistic, which measures the difference between the
+                model as it currently stands and the model when only the constant was included. We saw
+                in section 8.3.1 that we could assess the significance of the change in a model by taking the
+                log-likelihood of the new model and subtracting the log-likelihood of the baseline model
+                from it. The value of the model chi-square statistic works on this principle and is, there-
+                fore, equal to −2LL with Intervention included minus the value of −2LL when only the
+                constant was in the model (154.08 − 144.16 = 9.92). This value has a chi-square distri-
+                bution and so its statistical significance can be calculated easily. In this example, the value
+                is significant at a .05 level and so we can say that overall the model is predicting whether
+                a patient is cured or not significantly better than it was with only the constant included.
+                The model chi-square is an analogue of the F-test for the linear regression (see Chapter 7).
+                In an ideal world we would like to see a non-significant overall −2LL (indicating that the
+                amount of unexplained data is minimal) and a highly significant model chi-square statistic
+                (indicating that the model including the predictors is significantly better than without those
+                predictors). However, in reality it is possible for both statistics to be highly significant.
+                   We can use R to automatically calculate the model chi-square and its significance. We
+                can do this by treating the output model as data. The object eelModel.1 has a number of
+
+                5
+                    You can try this by running a model with only an intercept. Use:
+
+                eelModel.0 <- glm(Cured ~ 1, data = eelData, family = binomial())
+                summary(eelModel.0)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 331                                                                                    29/02/2012 6:18:04 PM
+

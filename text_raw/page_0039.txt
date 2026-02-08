@@ -1,0 +1,60 @@
+        4                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                               1.3. Initial observation: finding something that
+                               needs explaining 1
+                               The first step in Figure 1.2 was to come up with a question that needs an answer. I spend
+                               rather more time than I should watching reality TV. Every year I swear that I won’t get
+                               hooked on Big Brother, and yet every year I find myself glued to the TV screen waiting
+                               for the next contestant’s meltdown (I am a psychologist, so really this is just research –
+                               honestly). One question I am constantly perplexed by is why every year there are so many
+                               contestants with really unpleasant personalities (my money is on narcissistic personality
+                               disorder4) on the show. A lot of scientific endeavour starts this way: not by watching Big
+                               Brother, but by observing something in the world and wondering why it happens.
+                                  Having made a casual observation about the world (Big Brother contestants on the whole
+                               have profound personality defects), I need to collect some data to see whether this obser-
+                               vation is true (and not just a biased observation). To do this, I need to define one or more
+                               variables that I would like to measure. There’s one variable in this example: the personal-
+                               ity of the contestant. I could measure this variable by giving them one of the many well-
+                               established questionnaires that measure personality characteristics. Let’s say that I did this
+                               and I found that 75% of contestants did have narcissistic personality disorder. These data
+                               support my observation: a lot of Big Brother contestants have extreme personalities.
+
+
+
+                               1.4. Generating theories and testing them 1
+                               The next logical thing to do is to explain these data (Figure 1.2). One explanation could be
+                               that people with narcissistic personality disorder are more likely to audition for Big Brother
+                               than those without. This is a theory. Another possibility is that the producers of Big Brother
+                               are more likely to select people who have narcissistic personality disorder to be contestants
+                               than those with less extreme personalities. This is another theory. We verified our original
+                               observation by collecting data, and we can collect more data to test our theories. We can
+                               make two predictions from these two theories. The first is that the number of people turn-
+                               ing up for an audition that have narcissistic personality disorder will be higher than the
+                               general level in the population (which is about 1%). A prediction from a theory, like this
+                               one, is known as a hypothesis (see Jane Superbrain Box 1.1). We could test this hypothesis
+                               by getting a team of clinical psychologists to interview each person at the Big Brother audi-
+                               tion and diagnose them as having narcissistic personality disorder or not. The prediction
+                               from our second theory is that if the Big Brother selection panel are more likely to choose
+                               people with narcissistic personality disorder then the rate of this disorder in the final con-
+                               testants will be even higher than the rate in the group of people going for auditions. This is
+                               another hypothesis. Imagine we collected these data; they are in Table 1.1.
+                                  In total, 7662 people turned up for the audition. Our first hypothesis is that the percent-
+                               age of people with narcissistic personality disorder will be higher at the audition than the
+                               general level in the population. We can see in the table that of the 7662 people at the audi-
+                               tion, 854 were diagnosed with the disorder; this is about 11% (854/7662 × 100), which is
+                               much higher than the 1% we’d expect. Therefore, hypothesis 1 is supported by the data.
+                               The second hypothesis was that the Big Brother selection panel have a bias to chose people
+                               with narcissistic personality disorder. If we look at the 12 contestants that they selected, 9
+                               of them had the disorder (a massive 75%). If the producers did not have a bias we would
+                               4
+                                This disorder is characterized by (among other things) a grandiose sense of self-importance, arrogance, lack of
+                               empathy for others, envy of others and belief that others envy them, excessive fantasies of brilliance or beauty, the
+                               need for excessive admiration and exploitation of others.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 4                                                                                                                             28/02/2012 3:22:59 PM
+

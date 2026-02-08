@@ -1,0 +1,63 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                   511
+
+
+                The degrees of freedom for each group will be one less than the number of scores per group (i.e.,
+                7). Therefore, if we add the degrees of freedom for each group, we get a total of 6 × 7 = 42.
+
+
+
+                  12.4.4.   The F-ratios 2
+                Each effect in a two-way ANOVA (the two main effects and the interaction) has its own
+                F-ratio. To calculate these we have to first calculate the mean squares for each effect by
+                taking the sum of squares and dividing by the respective degrees of freedom (think back to
+                section 10.2.8). We also need the mean squares for the residual term. So, for this example
+                we’d have four mean squares calculated as follows:
+
+                                 SS A 168.75
+                    MS A =            =      = 168.75
+                                 df A   1
+                                 SSB 3332.292
+                    MSB =            =        = 1666.146
+                                 dfB    2
+                                  SS A × B 1978.125
+                    MS A × B =             =        = 989.062
+                                  df A × B    2
+                                 SSR 3487.52
+                    MSR =            =       = 83.036
+                                 dfR   42
+
+                  The F-ratios for the two independent variables and their interactions are then calculated
+                by dividing their mean squares by the residual mean squares. Again, if you think back to
+                one-way ANOVA this is exactly the same process.
+
+                            MS A 168.75
+                    FA =        =       = 2.032
+                            MSR 83.036
+                           MSB 1666.146
+                    FB =       =        = 20.065
+                           MSR   83.036
+                                 MS A × B 989.062
+                    FA × B =             =        = 11.911
+                                 MSR       83.036
+
+                Each of these F-ratios can be compared against critical values (based on their degrees of free-
+                dom, which can be different for each effect) to tell us whether these effects are likely to reflect
+                data that have arisen by chance, or reflect an effect of our experimental manipulations (these
+                critical values can be found in the Appendix). If an observed F exceeds the corresponding criti-
+                cal values then it is significant. R will calculate each of these F-ratios and their exact significance,
+                but what I hope to have shown you in this section is that two-way ANOVA is basically the same
+                as one-way ANOVA except that the model sum of squares is partitioned into three parts: the
+                effect of each of the independent variables and the effect of how these variables interact.
+
+
+
+                12.5.   Factorial ANOVA using R 2
+                  12.5.1. Packages for factorial ANOVA in R 1
+                If you’re using commands (which we recommend), then you will need the packages car
+                (for Levene’s test), compute.es (for effect sizes), ggplot2 (for graphs), multcomp (for post
+
+
+
+
+12-Field_R-4368-Ch-12.indd 511                                                                                             29/02/2012 6:31:25 PM
+

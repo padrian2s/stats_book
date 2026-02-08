@@ -1,0 +1,66 @@
+     236                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 correlation and its significance we will use the pcor() and pcor.test() functions respectively.
+                                 These are part of the ggm package, so first load this:
+                                 library(ggm)
+
+                                 The general form of pcor() is:
+                                 pcor(c("var1", "var2", "control1", "control2" etc.), var(dataframe))
+
+                                 Basically, you enter a list of variables as strings (note the variable names have to be in quotes)
+                                 using the c() function. The first two variables should be those for which you want the partial
+                                 correlation; any others listed should be variables for which you’d like to ‘control’. You can
+                                 ‘control’ for the effects of a single variable, in which case the resulting coefficient is known
+                                 as a first-order partial correlation; it is also possible to control for the effects of two (a
+                                 second-order partial correlation), three (a third-order partial correlation), or more variables
+                                 at the same time. The second part of the function simply asks for the name of the dataframe
+                                 (in this case examData2). For the current example, we want the correlation between exam
+                                 anxiety and exam performance (so we list these variables first) controlling for exam revision
+                                 (so we list this variable afterwards). As such, we can execute the following command:
+                                 pcor(c("Exam", "Anxiety", "Revise"), var(examData2))
+
+                                 Executing this command will print the partial correlation to the console. However, I find it
+                                 useful to create an object containing the partial correlation value so that we can use it in other
+                                 commands. As such, I suggest that you execute this command to create an object called pc:
+                                 pc<-pcor(c("Exam", "Anxiety", "Revise"), var(examData2))
+
+                                 We can then see the partial correlation and the value of R2 in the console by executing:
+                                 pc
+                                 pc^2
+
+                                   The general form of pcor.test() is:
+                                 pcor(pcor object, number of control variables, sample size)
+
+                                 Basically, you enter an object that you have created with pcor() (or you can put the pcor() com-
+                                 mand directly into the function). We created a partial correlation object called pc, had only
+                                 one control variable (Revise) and there was a sample size of 103; therefore we can execute:
+                                 pcor.test(pc, 1, 103)
+
+                                 to see the significance of the partial correlation.
+                                 > pc
+
+                                 [1] -0.2466658
+                                 > pc^2
+
+                                 [1] 0.06084403
+                                 > pcor.test(pc, 1, 103)
+                                 $tval
+
+                                 [1] -2.545307
+
+
+                                 $df
+
+                                 [1] 100
+
+                                 $pvalue
+
+                                 [1] 0.01244581
+                                 Output 6.9
+
+
+
+
+06-Field_R-4368-Ch-06.indd 236                                                                                                                28/02/2012 6:03:27 PM
+

@@ -1,0 +1,59 @@
+     370                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The top half of the equation is the ‘model’ – our model being that the difference between
+                                 means (which we expect to be non-zero) is bigger than the expected difference (which
+                                 in most cases will be zero). The bottom half is the ‘error’. So, just as I said in Chapter 2,
+                                 we’re basically getting the test statistic by dividing the model (or effect) by the error in the
+                                 model. The exact form that this equation takes depends on whether the same or different
+                                 participants were used in each experimental condition.
+
+
+
+                                  9.4.2.   The t-test as a general linear model 2
+                                 A lot of you might think it’s odd that a t-test can be used to test whether a correlation
+                                 coefficient (or b in regression) is different from 0 and yet now I’m telling you that it can
+                                 be used to test differences between two means. You might well be thinking ‘but correla-
+                                 tions and bs show relationships, not differences between means – what is this fool going on
+                                 about?’. You may be starting not to trust me, or stuffing the book in a box to post it back
+                                 for a refund.
+                                    I used to think this too until I read a fantastic paper by Cohen (1968), which made
+                                 me realize what I’d been missing; the complex, thorny, weed-infested and Andy-eating-
+                                 tarantula-inhabited world of statistics suddenly turned into a beautiful meadow filled with
+                                 tulips and little bleating lambs all jumping for joy at the wonder of life. Actually, I’m still a
+                                 bumbling fool trying desperately to avoid having the blood sucked from my flaccid corpse
+                                 by the tarantulas of statistics, but it was a good paper. Recall from section 2.4.3 that all
+                                 statistical procedures are basically the same, they’re just more or less elaborate versions of
+                                 this simple model:
+
+                                   outcomei = (model) + errori
+
+                                    In Chapter 7 we saw that the t-test was used to test whether the regression coefficient
+                                 of a predictor was equal to zero. The experimental design for which the independent t-test
+                                 is used can be conceptualized as a regression equation (after all, there is one independent
+                                 variable (predictor) and one dependent variable (outcome)). If we want to predict our out-
+                                 come, then we can use the general equation that I’ve repeated above.
+                                    If we want to use a linear model, then we saw that this general equation becomes equa-
+                                 tion (7.2) in which the model is defined by the slope and intercept of a straight line.
+                                 Equation (9.2) shows a very similar equation in which Ai is the dependent variable (out-
+                                 come), b0 is the intercept, b1 is the weighting of the predictor and Gi is the independent
+                                 variable (predictor). Now, I’ve also included the same equation but with some of the letters
+                                 replaced with what they represent in the spider experiment (so A = anxiety, G = group).
+                                 When we run an experiment with two conditions, the independent variable has only two
+                                 values (group 1 or group 2). There are several ways in which these groups can be coded (in
+                                 the spider example we coded group 1 with the value 0 and group 2 with the value 1). This
+                                 coding variable is known as a dummy variable and values of this variable represent groups
+                                 of entities. We have come across this coding in section 7.12:
+
+                                          Ai = (b0 + b1Gi ) + ε i
+                                   anxiety i = (b0 + b1groupi ) + ε i
+                                                                                                                                          (9.2)
+
+                                   Using the spider example, we know that the mean anxiety of the picture group was 40,
+                                 and that the group variable is equal to 0 for this condition. Look at what happens when the
+
+
+
+
+09-Field_R-4368-Ch-09.indd 370                                                                                                                28/02/2012 6:05:12 PM
+

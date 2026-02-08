@@ -1,0 +1,59 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                        907
+
+
+                        quality of life was lower after surgery compared to the control group. However, for
+                        those who had surgery to solve a physical problem, surgery did not significantly pre-
+                        dict quality of life, b = 1.20, t(166) = 0.57, p = .57. The interaction effect, therefore,
+                        reflects the difference in slopes for surgery as a predictor of quality of life in those who
+                        had surgery for physical problems (slight positive slope) and those who had surgery
+                        purely for vanity (a negative slope).
+
+                   Alternatively we could present parameter information in a table:
+
+                                                                   b           SE b                 95% CI
+                 Baseline QoL                                    0.31          0.05                0.20, 0.41
+                 Surgery                                       -3.19           2.19               -7.45, 1.08
+                 Reason                                        -3.52           1.14               -5.74, -1.29
+                 Surgery × Reason                                4.22          1.70                0.90, 7.54
+
+
+
+
+                What have I discovered about statistics? 2
+                Writing this chapter was quite a steep learning curve for me. I’ve been meaning to learn
+                about multilevel modelling for ages, and now I finally feel like I know something. This is
+                pretty amazing considering that the bulk of the reading and writing was done between
+                11pm and 3am over many nights. However, despite now feeling as though I understand
+                them, I don’t, and if you feel like you now understand them then you’re wrong. This
+                sounds harsh, but sadly multilevel modelling is very complicated and we have scratched
+                only the surface of what there is to know. Multilevel models often fail to converge, with no
+                apology or explanation, and trying to fathom out what’s happening can feel like hammer-
+                ing nails into your head.
+                   Needless to say, I didn’t mention any of this at the start of the chapter because I wanted
+                you to read it. Instead, I lulled you into a false sense of security by looking gently at how
+                data can be hierarchical and how this hierarchical structure can be important. Most of
+                the tests in this book simply ignore the hierarchy. We also saw that hierarchical models
+                are just basically a fancy regression in which you can estimate the variability in the slopes
+                and intercepts within entities. We saw that you should start with a model that ignores the
+                hierarchy and then add in random intercepts and slopes to see if they improve the fit of
+                the model. Having submerged ourselves in the warm bath of standard multilevel mod-
+                els, we moved on to the icy lake of growth curves. We saw that there are ways to model
+                trends in the data over time (and that these trends can also have variable intercepts and
+                slopes). We also discovered that these trends have long confusing names like fourth-order
+                polynomial. We asked ourselves why they couldn’t have a sensible name, like Kate. In
+                fact, we decided to ourselves that we’d secretly call a linear trend Kate, a quadratic trend
+                Benjamin, a cubic trend Zoë, and a fourth-order trend Doug. ‘That will show the statisti-
+                cians’ we thought to ourselves, and felt a little bit self-satisfied too.
+                   We also saw that after years of denial, my love of making a racket got the better of me.
+                This brings my life story up to date. Admittedly I left out some of the more colourful bits,
+                but only because I couldn’t find an extremely tenuous way to link them to statistics. We
+                saw that over my life I managed to completely fail to achieve any of my childhood dreams.
+                It’s OK, I have other ambitions now (a bit smaller scale than ‘rock star’) and I’m looking
+                forward to failing to achieve them too. The question that remains is whether there is life
+                after Discovering Statistics. What effect does writing a statistics book have on your life?
+
+
+
+
+19-Field_R-4368-Ch-19.indd 907                                                                                         29/02/2012 6:00:52 PM
+

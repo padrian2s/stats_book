@@ -1,0 +1,59 @@
+     310                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  Cross-validation                           Perfect collinearity
+                                  Deleted residual                           Regression coefficient
+                                  DFBeta                                     Regression model
+                                  DFFit                                      Residual
+                                  Dummy variables                            Residual sum of squares
+                                  Durbin–Watson test                         Shrinkage
+                                  F-ratio                                    Simple regression
+                                  Generalization                             Standardized DFBeta
+                                  Goodness of fit                            Standardized DFFit
+                                  Hat values                                 Standardized residuals
+                                  Heteroscedasticity                         Stepwise regression
+                                  Hierarchical regression                    Studentized deleted residuals
+                                  Homoscedasticity                           Studentized residuals
+                                  Independent errors                         Suppressor effects
+                                  Leverage                                   t-statistic
+                                  Mean squares                               Tolerance
+                                  Model sum of squares                       Total sum of squares
+                                  Multicollinearity                          Unstandardized residuals
+                                  Multiple R2                                Variance inflation factor
+                                  Multiple regression
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: Run a simple regression for the pubs.dat data in Jane Superbrain Box 7.1,
+                                       predicting mortality from number of pubs. Try repeating the analysis but bootstrap-
+                                       ping the regression parameters. 2
+                                  MM   Task 2: A fashion student was interested in factors that predicted the salaries of cat-
+                                       walk models. She collected data from 231 models. For each model she asked them
+                                       their salary per day on days when they were working (salary), their age (age), how
+                                       many years they had worked as a model (years), and then got a panel of experts
+                                       from modelling agencies to rate the attractiveness of each model as a percentage,
+                                       with 100% being perfectly attractive (beauty). The data are in the file Supermodel.
+                                       dat. Unfortunately, this fashion student bought some substandard statistics text and
+                                       so doesn’t know how to analyse her data. Can you help her out by conducting a
+                                       multiple regression to see which variables predict a model’s salary? How valid is the
+                                       regression model? 2
+                                  MM   Task 3: Using the Glastonbury data from this chapter, which you should’ve already
+                                       analysed, comment on whether you think the model is reliable and generalizable. 3
+                                  MM   Task 4: A study was carried out to explore the relationship between Aggression and
+                                       several potential predicting factors in 666 children who had an older sibling. Variables
+                                       measured were Parenting_Style (high score = bad parenting practices), Computer_
+                                       Games (high score = more time spent playing computer games), Television (high score
+                                       = more time spent watching television), Diet (high score = the child has a good diet
+                                       low in additives), and Sibling_Aggression (high score = more aggression seen in their
+                                       older sibling). Past research indicated that parenting style and sibling aggression were
+                                       good predictors of the level of aggression in the younger child. All other variables
+
+
+
+
+07-Field_R-4368-Ch-07.indd 310                                                                                                              29/02/2012 5:55:39 PM
+

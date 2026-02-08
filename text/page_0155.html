@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Minciuna cu Grafice și Sfaturile lui Cramming Sam</h2>
+
+  <p>Pagina tratează manipularea graficelor prin scalarea axelor și oferă sfaturi concise (Cramming Sam's Tips) pentru crearea graficelor corecte.</p>
+
+  <div class="highlight-box">
+    <strong>Manipularea prin scalare:</strong> Același set de date poate arăta efecte dramatice sau neglijabile, în funcție de cum este scalată axa Y. Extinzând axa Y mult deasupra valorilor reale, diferențele par să dispară vizual.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.4</strong>: Două grafice cu aceleași date despre coșmaruri și brânză. Graficul din stânga (scalat corect) arată o diferență clară. Graficul din dreapta (cu axa Y extinsă la 50) face diferența să pară neglijabilă.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sfaturile lui Cramming Sam pentru grafice:</strong>
+    <ul>
+      <li><strong>Axa verticală</strong> = axa Y; <strong>Axa orizontală</strong> = axa X</li>
+      <li>Nu creați impresii false prin scalarea anormală a axei Y</li>
+      <li>Eliminați chartjunk-ul: texturi, efecte 3D, umbre, imagini inutile</li>
+      <li>Evitați cerneala în exces: includerea doar a elementelor necesare</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Scalarea axelor este o metodă subtilă dar puternică de manipulare vizuală. Prin alegerea intervalului axei Y, aceleași date pot comunica mesaje opuse. Cercetătorii etici trebuie să aleagă scalarea care reflectă corect magnitudinea efectelor, nu cea care servește ipotezei lor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Exemplul cu brânza și coșmarurile ilustrează perfect cum scalarea axei Y modifică percepția. Regula generală: axa Y ar trebui să reflecte intervalul realist al variabilei măsurate. O axă Y care începe de la 0 și se termină aproape de valoarea maximă observată oferă de obicei cea mai onestă reprezentare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>În R/ggplot2, scalarea axelor se controlează cu funcțiile <code>scale_y_continuous()</code> și <code>coord_cartesian()</code>. Este important să fiți conștienți de scala implicită pe care o alege R și să o ajustați dacă este înșelătoare. Când recenzați grafice ale altora, verificați întotdeauna scalarea axelor.</p>
+    </div>
+  </div>
+</div>

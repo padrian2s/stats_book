@@ -1,0 +1,34 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                                          435
+
+
+                                                                                                                                     FIGURE 10.10
+                                                                                                                                     Levene’s
+                                                                                                                                     test using R
+                                                                                                                                     Commander
+
+
+
+
+                                                                                                                                     FIGURE 10.11
+                                                                                                                                     One-way
+                                                                                                                                     ANOVA using R
+                                                                                                                                     Commander
+
+
+
+
+                  To do the ANOVA, use the Statistics⇒Means⇒One-way ANOVA… menu.7 The result-
+                ing dialog box is fairly self-explanatory (Figure 10.11). You need to enter a name for the
+                model that you’re going to create (I have chosen viagraModel) in the box labelled Enter
+                name for model:, select a factor from the list labelled Groups (in this case we have only
+                one factor, dose) and select the outcome variable (in this case libido) from the list labelled
+
+                7
+                 If this menu isn’t active it could be because you haven’t converted dose into a factor. You need to have at least
+                one factor in the dataframe for this menu to be active.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 435                                                                                                              29/02/2012 6:17:00 PM
+

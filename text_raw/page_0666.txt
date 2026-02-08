@@ -1,0 +1,72 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                              631
+
+
+                : Attractive
+                : Average
+                median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                86.5000   87.8000 1.3795    2.8874      38.0632   6.1695     0.0703
+                -----------------------------------------------------------------------
+                : Average
+                : Average
+                median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                71.0000   70.3500 1.1883    2.4871      28.2395   5.3141     0.0755
+                -----------------------------------------------------------------------
+                : Ugly
+                : Average
+                median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                49.50     49.75   1.22      2.56        29.99     5.48       0.11
+                -----------------------------------------------------------------------
+                : Attractive
+                : Dullard
+                median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                68.000    69.550 4.191      8.772      351.313   18.743      0.269
+                -----------------------------------------------------------------------
+                : Average
+                : Dullard
+                median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                48.000    47.400 0.869      1.818       15.095    3.885      0.082
+                -----------------------------------------------------------------------
+                : Ugly
+                : Dullard
+                median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                46.0000   45.9500 0.7272    1.5220      10.5763   3.2521     0.0708
+                Output 14.10
+
+
+                                                                                                              FIGURE 14.8
+                                              100
+                                                                                                              Graph of the
+                                                                                                              interaction
+                                                                                                              between looks and
+                                                                                                              personality
+                                                       80
+
+
+
+
+                                 Mean Rating of Date
+                                                       60
+                                                                                           Charisma
+                                                                                           Charismatic
+                                                                                           Average Charisma
+                                                                                           Dullard
+                                                       40
+
+
+
+
+                                                       20
+
+
+
+
+                                                        0
+
+                                                            Attractive   Average    Ugly
+                                                                         Charisma
+
+
+
+
+14-Field_R-4368-Ch-14.indd 631                                                                                       28/02/2012 3:44:21 PM
+

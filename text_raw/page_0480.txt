@@ -1,0 +1,65 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                                    445
+
+
+                This variable indicates that the first group has a weight of −2, and the second and third groups
+                a weight of 1. The order of the numbers is important because it corresponds to the order of
+                groups in your predictor variable. In the Viagra data, remember that the order of groups was:
+                placebo (because it was coded with the lowest value, 1), low dose (because it was coded using
+                the next lowest number, 2), and high dose (because it was coded with the highest number, 3).
+                As such, contrast1 has the weights for placebo, low dose and high dose, in that order.
+                  We can do the same for the second contrast. We know from section 10.4.2 that the
+                weights for contrast 2 were: 0 (placebo group), −1 (low-dose group) and +1 (high-dose
+                group). Remembering that the first weight we enter will be for the placebo group, we must
+                enter the value 0 as the first weight, then −1 for the low-dose group and finally 1 for the
+                high-dose group. It is imperative that you remember to input zero weights for any groups
+                that are not in the contrast. We can specify this contrast by executing:
+                contrast2<-c(0,-1,1)
+
+                which creates a variable called contrast2 that contains the weights for the second contrast.
+                   Having created these variables we now need to bind them together using cbind(), which
+                literally binds two columns of data together, and set them as the contrast attached to our
+                predictor variable, dose. We can do this by executing:
+                contrasts(viagraData$dose)<-cbind(contrast1, contrast2)
+
+                This command sets the contrast property of dose to contain the weights for the two con-
+                trasts that we want to conduct.9 If you have a look at the dose variable by executing:
+                viagraData$dose
+
+                You’ll see this:
+                [1] Placebo   Placebo    Placebo   Placebo Placebo Low Dose Low
+                Dose Low Dose Low Dose Low Dose High Dose High Dose High Dose
+                [14] High Dose High Dose
+                attr(,"contrasts")
+                          contrast1 contrast2
+                Placebo          -2          0
+                Low Dose           1        -1
+                High Dose          1         1
+                Levels: Placebo Low Dose High Dose
+
+                Note that the variable now has a contrast attribute that contains the weights that we just
+                specified. This is very useful to look at to check that you have entered the weights cor-
+                rectly. Remember that when we do planned comparisons we arrange the weights such that
+                we compare any group with a positive weight against any group with a negative weight.
+                Therefore, the table of weights shows that contrast 1 compares the placebo group against
+                the two experimental groups, and contrast 2 compares the low-dose group to the high-
+                dose group. These are the contrasts we wanted. Happy days.
+                  Once we have set the contrast attribute we create a new model using aov(), in exactly the
+                same way as we did before, by executing:
+                viagraPlanned<-aov(libido ~ dose, data = viagraData)
+
+                If you use the summary() command you’ll see that the model is the same as the viagraModel
+                that we created earlier. However, to access the contrasts we need the model parameters,
+                which are obtained by executing:
+                summary.lm(viagraPlanned)
+
+
+                9
+                  I think that creating the contrast1 and contrast2 variables makes what we’re doing a bit easier to understand, but
+                in reality I would normally create these contrasts by executing this single command:
+                contrasts(viagraData$dose)<-cbind(c(-2,1,1), c(0,-1,1))
+
+
+
+
+10-Field_R-4368-Ch-10.indd 445                                                                                                         29/02/2012 6:17:04 PM
+

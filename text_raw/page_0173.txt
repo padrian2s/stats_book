@@ -1,0 +1,68 @@
+     138                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 4.13                                     100
+        Scatterplot of
+        exam anxiety
+        and exam
+                                                             80
+        performance
+
+
+                                                             60
+
+                                                      Exam
+                                                             40
+
+
+
+                                                             20
+
+
+
+
+                                                                     20       40       60      80
+                                                                               Anxiety
+
+
+                                 If you execute this command you’ll see the graph in Figure 4.13. The scatterplot tells us
+                                 that the majority of students suffered from high levels of anxiety (there are very few cases
+                                 that had anxiety levels below 60). Also, there are no obvious outliers in that most points
+                                 seem to fall within the vicinity of other points. There also seems to be some general trend
+                                 in the data, such that low levels of anxiety are almost always associated with high examina-
+                                 tion marks (and high anxiety is associated with a lot of variability in exam marks). Another
+                                 noticeable trend in these data is that there were no cases having low anxiety and low exam
+                                 performance – in fact, most of the data are clustered in the upper region of the anxiety scale.
+
+
+
+                                  4.5.2.   Adding a funky line 1
+                                You often see scatterplots that have a line superimposed over the top that summarizes the
+                                relationship between variables (this is called a regression line and we will discover more
+                                about it in Chapter 7). The scatterplot you have just produced won’t have a funky line on
+                                it yet, but don’t get too depressed because I’m going to show you how to add this line now.
+                                                  In ggplot2 terminology a regression line is known as a ‘smoother’ because it
+                                               smooths out the lumps and bumps of the raw data into a line that summarizes
+                  How do I fit a               the relationship. The geom_smooth() function provides the functionality to
+                regression line to
+                                               add lines (curved or straight) to summarize the pattern within your data.
+                  a scatterplot?
+                                                  To add a smoother to our existing scatterplot, we would simply add the
+                                               geom_smooth() function and execute it:
+                                               scatter + geom_point() + geom_smooth() + labs(x = "Exam Anxiety",
+                                               y = "Exam Performance %")
+
+                                                Note that the command is exactly the same as before except that we have
+                                                added a smoother in a new layer by typing + geom_smooth(). The resulting
+                                                graph is shown in Figure 4.14. Note that the scatterplot now has a curved
+                                                line (a ‘smoother’) summarizing the relationship between exam anxiety and
+                                 exam performance. The shaded area around the line is the 95% confidence interval around
+                                 the line. We’ll see in due course how to remove this shaded error or to recolour it.
+                                   The smoothed line in Figure 4.14 is very pretty, but often we want to fit a straight line
+                                 (or linear model) instead of a curved one. To do this, we need to change the ‘method’
+
+
+
+
+04-Field_R-4368-Ch-04.indd 138                                                                                                              28/02/2012 8:06:16 PM
+

@@ -1,0 +1,62 @@
+     644                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                      MM   sppbb(): This computes the main effect of factor B of a two-way mixed design using
+                                           an M-estimator and bootstrap .
+                                      MM   sppbi(): This computes the A × B interaction of a two-way mixed design using an
+                                           M-estimator and bootstrap.
+
+                                 There is not a function for analysing a three-way mixed design like the main example in the
+                                 chapter, so we’ll use a different example.
+                                    My wife has a theory that she has received fewer friend requests from random men on
+                                 Facebook since she changed her profile picture to a photo of us both. Like the geeky bof-
+                                 fin couple we are, we decided to think about ways you could test her theory scientifically.
+                                 We could systemmatically manipulate how people present themselves on social networking
+                                 sites, and measure how many friend request they get from people they don’t know. In our
+                                 fertile imaginations, we took 40 women who had profiles on a social networking website;
+                                 17 of them had a relationship status of ‘single’ and the remaining 23 had their status as ‘in
+                                 a relationship’. We asked them not to change this status and this acted as a between-group
+                                 variable (relationship_status). We believed that people would get fewer requests from
+                                 strangers if they were in a relationship. Over a 6-week period we asked these women to set
+                                 their profile picture to a photo of them on their own (alone) and to count how many friend
+                                 requests they got from men they didn’t know, then to switch it to a photo of them with a
+                                 man (couple) and again record their friend requests from random men. Each profile picture
+                                 was up for 3 weeks, and the order in which women displayed the two types of picture was
+                                 randomized. This is a mixed design with relationship status as the between-group variable,
+                                 type of profile picture as the repeated-measures variable, and the number of friend requests
+                                 from strange men the outcome.
+                                    The data are in the file ProfilePicture.dat. Set your working directory to the location of
+                                 this file and load the data into a dataframe by executing:
+
+                                 pictureData<-read.delim("ProfilePicture.dat", header = TRUE)
+
+                                 The data are currently in this format (I’ve edited out some cases):
+
+                                       case relationship_status couple alone
+                                 1        1   In a Relationship      4     4
+                                 2        2   In a Relationship      4     6
+                                 3        3   In a Relationship      4     7
+                                 4        4   In a Relationship      3     5
+                                 …        …        …                 …     …
+                                 36      36              Single      5    10
+                                 37      37              Single      4     8
+                                 38      38              Single      6     9
+                                 39      39              Single      7    10
+                                 40      40              Single      3     5
+
+                                 The variables in each column are described above.
+
+
+
+
+                                                                SELF-TEST
+
+                                                                ü Using ggplot2 and stat.desc, plot a line graph and
+                                                                  get the means for the relationship_status × profile
+                                                                  picture interaction.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 644                                                                                                                28/02/2012 3:44:31 PM
+

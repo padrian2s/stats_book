@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Statistici de test (Sectiunea 2.6.1)</h2>
+  <p>Statisticile de test compara variatia sistematica (explicata de model) cu variatia nesistematica (eroarea). Formula generala: statistica de test = varianta explicata de model / varianta neexplicata = efect / eroare. Exemple: t, F, chi-patrat.</p>
+
+  <div class="definition-box">
+    <strong>Statistica de test</strong>: Un raport intre varianta explicata de modelul statistic si varianta neexplicata (eroarea). Cu cat modelul explica mai multa varianta relativ la eroare, cu atat statistica de test este mai mare si rezultatul este mai probabil semnificativ.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formula fundamentala</strong>: Statistica de test = varianta explicata de model / varianta neexplicata de model = efect / eroare. Aceasta formula de baza se regaseste in toate testele statistice (t, F, chi-patrat), doar forma exacta difera.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Statistica de test este o valoare cu proprietati cunoscute - stim cat de frecvent apar diferite valori ale acesteia. Putem calcula probabilitatea de a obtine o valoare la fel de mare ca cea observata. Pe masura ce statistica de test creste, probabilitatea asociata (p) scade. Cand p &lt; .05, rezultatul este semnificativ statistic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Analogia varstei mortii: stim distributia varstei la care mor oamenii, deci putem calcula cat de probabil este ca cineva sa traiasca pana la 110 ani (foarte putin probabil). Similar, putem calcula cat de probabil este sa obtinem o anumita statistica de test daca nu exista efect.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, fiecare test statistic returneaza o valoare a statisticii de test si valoarea p asociata. De exemplu, t.test() returneaza valoarea t si p-value. summary(lm()) returneaza valorile F si t pentru modele de regresie.</p>
+    </div>
+  </div>
+</div>

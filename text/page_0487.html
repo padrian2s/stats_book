@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Teste post hoc robuste - lincon() si mcppb20()</h2>
+  <p>Pagina introduce testele post hoc robuste implementate de Wilcox: lincon() bazat pe medii trunchiate si mcppb20() cu bootstrap percentil.</p>
+
+  <div class="definition-box">
+    <strong>lincon()</strong>: Comparatii post hoc robuste bazate pe medii trunchiate. Format: lincon(dataframe, tr = .2, grp = c(x,y,...,z)). Similar cu t1way() dar face comparatii perechi.
+  </div>
+
+  <div class="definition-box">
+    <strong>mcppb20()</strong>: Comparatii post hoc cu bootstrap percentil si medii trunchiate. Format: mcppb20(dataframe, tr = .2, nboot = 2000, grp = c(x,y,...,z)). Controleaza bine rata de eroare de tip I.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Functiile robuste ale lui Wilcox ofera alternative la Tukey si Bonferroni cand presupunerile ANOVA sunt incalcate. lincon() este mai rapida, mcppb20() este mai robusta (prin bootstrap). Ambele necesita date in format larg (viagraWide).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>mcppb20() corecteaza atat intervalele de incredere cat si valorile p pentru numarul de teste. Bootstrap-ul percentil este deosebit de bun la controlul ratei de eroare de tip I. Functiile accept aceleasi optiuni ca t1way() (trunchiere, grupuri specifice).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi mcppb20() cand presupunerile ANOVA sunt incalcate si aveti nevoie de comparatii post hoc. nboot = 2000 este o valoare rezonabila pentru bootstrap. Aceste metode sunt recomandate de Wilcox ca superioare testelor clasice in conditii de non-normalitate.</p>
+    </div>
+  </div>
+</div>

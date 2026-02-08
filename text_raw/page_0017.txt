@@ -1,0 +1,59 @@
+       xvi                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                      15.5.   Comparing two related conditions: the Wilcoxon signed-rank test 1                         667
+                                              15.5.1. Theory of the Wilcoxon signed-rank test 2                                         668
+                                              15.5.2. Running the analysis with R Commander 1                                           670
+                                              15.5.3. Running the analysis using R 1                                                    671
+                                              15.5.4. Wilcoxon signed-rank test output 1                                                672
+                                              15.5.5. Calculating an effect size 2                                                      673
+                                              15.5.6. Writing the results 1                                                             673
+                                      15.6.   Differences between several independent groups:
+                                              the Kruskal–Wallis test 1                                                                 674
+                                              15.6.1. Theory of the Kruskal–Wallis test 2                                               675
+                                              15.6.2. Inputting data and provisional analysis 1                                         677
+                                              15.6.3. Doing the Kruskal–Wallis test using R Commander 1                                 679
+                                              15.6.4. Doing the Kruskal–Wallis test using R 1                                           679
+                                              15.6.5. Output from the Kruskal–Wallis test 1                                             680
+                                              15.6.6. Post hoc tests for the Kruskal–Wallis test 2                                      681
+                                              15.6.7. Testing for trends: the Jonckheere–Terpstra test 2                                684
+                                              15.6.8. Calculating an effect size 2                                                      685
+                                              15.6.9. Writing and interpreting the results 1                                            686
+                                      15.7.   Differences between several related groups: Friedman’s ANOVA 1                            686
+                                              15.7.1. Theory of Friedman’s ANOVA 2                                                      688
+                                              15.7.2. Inputting data and provisional analysis 1                                         689
+                                              15.7.3. Doing Friedman’s ANOVA in R Commander 1                                           690
+                                              15.7.4. Friedman’s ANOVA using R 1                                                        690
+                                              15.7.5. Output from Friedman’s ANOVA 1                                                    691
+                                              15.7.6. Post hoc tests for Friedman’s ANOVA 2                                             691
+                                              15.7.7. Calculating an effect size 2                                                      692
+                                              15.7.8. Writing and interpreting the results 1                                            692
+                                              What have I discovered about statistics? 1                                                693
+                                              R packages used in this chapter                                                           693
+                                              R functions used in this chapter                                                          693
+                                              Key terms that I’ve discovered                                                            694
+                                              Smart Alex’s tasks                                                                        694
+                                              Further reading                                                                           695
+                                              Interesting real research                                                                 695
+
+
+                                  16 Multivariate analysis of variance (MANOVA)                                                       696
+                                      16.1.   What will this chapter tell me? 2                                                         696
+                                      16.2.   When to use MANOVA 2                                                                      697
+                                      16.3.   Introduction: similarities to and differences from ANOVA 2                                697
+                                              16.3.1. Words of warning 2                                                                699
+                                              16.3.2. The example for this chapter 2                                                    699
+                                      16.4.   Theory of MANOVA 3                                                                        700
+                                              16.4.1. Introduction to matrices 3                                                        700
+                                              16.4.2. Some important matrices and their functions 3                                     702
+                                              16.4.3. Calculating MANOVA by hand: a worked example 3                                    703
+                                              16.4.4. Principle of the MANOVA test statistic 4                                          710
+                                      16.5.   Practical issues when conducting MANOVA 3                                                 717
+                                              16.5.1. Assumptions and how to check them 3                                               717
+
+
+
+
+00-Field_R-4368-Prelims.indd 16                                                                                                           29/02/2012 5:52:46 PM
+

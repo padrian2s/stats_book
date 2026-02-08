@@ -1,0 +1,63 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                125
+
+
+                Table 4.1 (Continued)
+                                        Required                                                Optional
+                 geom_errorbar()        x: the variable to plot                                 colour
+                                        ymin, ymax: lower and upper value of error bar          size
+                                                                                                linetype
+                                                                                                width
+                                                                                                alpha
+                 geom_hline(),          yintercept = value                                      colour
+                 geom_vline()           xintercept = value                                      size
+                                        (where value is the position on the x- or y-axis        linetype
+                                        where you want the vertical/horizontal line)            alpha
+
+
+
+                of line to use (solid, dashed, etc.), the shape of the data point (triangle, square, etc.), the
+                size of the geom, and the transparency of the geom (known as alpha). Table 4.1 lists some
+                common geoms and their required and optional aesthetic properties. Note that many of
+                these aesthetics are common across geoms: for example, alpha, colour, linetype and fill can
+                be specified for most of geoms listed in the table.
+
+
+
+                  4.4.3.   Aesthetics 1
+                We have already seen that aesthetics control the appearance of elements within a geom or
+                layer. As already mentioned, you can specify aesthetics for the plot as a whole (such as the
+                variables to be plotted, the colour, shape, etc.) and these instructions will filter down to
+                any geoms in the plot. However, you can also specify aesthetics for individual geoms/layers
+                and these instructions will override those of the plot as a whole. It is efficient, therefore, to
+                specify things like the data to be plotted when you create the plot (because most of the time
+                you won’t want to plot different data for different geoms) but to specify idiosyncratic fea-
+                tures of the geom’s appearance within the geom itself. Hopefully, this process will become
+                clear in the next section.
+                   For now, we will simply look at how to specify aesthetics in a general sense. Figure 4.7
+                shows the ways in which aesthetics are specified. First, aesthetics can be set to a specific value
+                (e.g., a colour such as red) or can be set to vary as a function of a variable (e.g., displaying
+                data for different experimental groups in different colours). If you want to set an aesthetic to
+                a specific value then you don’t specify it within the aes() function, but if you want an aesthetic
+
+
+                                                                                                                     FIGURE 4.7
+                                                 Specific                 Don’t use aes()                            Specifying
+                                                   e.g.,                        e.g.,               Layer/Geom       aesthetics in
+                          Aesthetic               “Red”                    colour = “Red”
+                                                     2
+                                                                                                                     ggplot2
+                            Data                                            linetype = 2
+                           Colour
+                            Size
+                                                 Variable
+                           Shape                                             Use aes()
+                            etc.                   e.g.,
+                                                 gender,                        e.g.,                      Plot
+                                               experimental             aes(colour = gender),
+                                                  group                  aes(shape = group)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 125                                                                                               28/02/2012 8:06:12 PM
+

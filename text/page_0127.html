@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Valori lipsa si R Commander (Sectiunea 3.5.5, 3.6)</h2>
+  <p>Valorile lipsa se codifica cu NA (Not Available). Multe functii R au argumentul na.rm = TRUE pentru a ignora valorile lipsa. R Commander (Rcmdr) ofera o interfata grafica pentru editarea datelor si analize de baza.</p>
+
+  <div class="definition-box">
+    <strong>Valori lipsa (NA)</strong>: Cod special in R pentru date lipsa. Exemplu: neurotic &lt;- c(10,17,NA,13,21,7,13,9,14,NA). Functiile trebuie informate sa ignore NA: mean(x, na.rm = TRUE).
+  </div>
+
+  <div class="highlight-box">
+    <strong>R Commander</strong>: Pachetul Rcmdr ofera o interfata grafica (GUI) pentru R. Instalare: install.packages("Rcmdr", dependencies = TRUE). Incarcare: library(Rcmdr). Util pentru incepatori sau modificari rapide ale datelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Valorile lipsa sunt comune in cercetare (participanti care sar intrebari, defectiuni tehnice). R le trateaza explicit cu NA, spre deosebire de alte programe care pot folosi spatii goale. R's Souls' Tip 3.10 arata cum na.rm = TRUE permite calculul mediei ignorand valorile lipsa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>dependencies = TRUE in install.packages() instaleaza si toate pachetele de care depinde Rcmdr. R Commander ofera meniuri pentru import date, editare, analize de baza si grafice - dar comenzile text sunt mai flexibile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati valorile lipsa cu is.na(variabila) sau sum(is.na(variabila)). In tidyverse, na.rm = TRUE este necesar in summarise(). complete.cases(dataframe) identifica randurile fara valori lipsa.</p>
+    </div>
+  </div>
+</div>

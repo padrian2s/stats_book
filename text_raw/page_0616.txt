@@ -1,0 +1,60 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                   581
+
+
+                I know what you’re thinking, and it’s something along the lines of ‘are you having a
+                laugh?’. Well, no, I’m not, but really the equation isn’t too bad if you break it down.
+                First, there are some mean squares that we’ve come across before (and calculated before).
+                There’s the mean square for the model (MSM) and the residual mean square (MSR) both
+                of which we calculated earlier in the chapter. There’s also k, the number of conditions in
+                the experiment, which for these data would be 4 (there were four animals), and there’s
+                n, the number of people who took part (in this case, the number of celebrities, 8). The
+                main problem is that we have all of these values from calculating everything by hand, but
+                why would you ever calculate an ANOVA by hand except if you were writing a competing
+                textbook?
+                  A practical solution is to use generalized eta-squared (Bakeman, 2005) because it is pro-
+                duced by ezANOVA() in the column labelled ges. We can see from Output 13.2 that the
+                value for Animal is .3274.
+                  I’ve mentioned at various other points that it’s actually more useful to have effect size
+                measures for focused comparisons anyway (rather than the main ANOVA), and so a slightly
+                easier approach to calculating effect sizes is to calculate them for the contrasts we did (see
+                Output 13.5). We can use the equation that we’ve seen before to convert the t-values to r:
+
+                                 t2
+                    r=
+                           t 2 + df
+
+                Remember in section 10.7 we wrote a function to compute this called rcontrast(), which you
+                should be able to use if you have the package associated with this book, DSUR, loaded – see
+                section 3.4.5). We can use this function to calculate r for the contrasts we did by executing
+                these commands (the values of t and df come from Output 13.5):
+                rcontrast(3.149752, 21)
+                rcontrast(-0.101237, 21)
+                rcontrast(-1.923500, 21)
+
+                The resulting values of r are
+                [1] "r =              0.566434937677424"
+                [1] "r =              0.0220863356562026"
+                [1] "r =              0.387030341310243"
+
+                which show that the difference between body parts and whole animals was a large effect
+                (r = .57), between the stick insect and witchetty grub a medium effect (r = .39), but between
+                the testicle and eyeball a very small effect (r = .02).
+
+
+
+                13.6. Reporting one-way
+                repeated-measures designs 2
+                What we report when we conduct repeated-measures ANOVA depends on how we do it. If
+                you have used a traditional ANOVA approach (e.g., using ezANOVA) then you report the
+                same details as with an independent ANOVA. The only additional thing we should concern
+                ourselves with is reporting the corrected degrees of freedom if sphericity was violated.
+                Personally, I’m also keen on reporting the results of sphericity tests as well. As with the
+                independent ANOVA, the degrees of freedom used to assess the F-ratio are the degrees of
+                freedom for the effect of the model (dfM = 1.60) and the degrees of freedom for the residu-
+                als of the model (dfR = 11.19). Remember that in this example we corrected both using the
+
+
+
+
+13-Field_R-4368-Ch-13.indd 581                                                                                   29/02/2012 5:51:01 PM
+

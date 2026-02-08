@@ -1,0 +1,65 @@
+     824                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 met. If you found an expected count lower than 5 the best remedy is to collect more data
+                                 to try to boost the proportion of cases falling into each category.
+                                 Statistics for All Table Factors
+
+                                 Pearson’s Chi-squared test
+                                 ------------------------------------------------------------
+                                 Chi^2 = 25.35569      d.f. = 1      p = 4.767434e-07
+
+                                 Pearson’s Chi-squared test with Yates’ continuity correction
+                                 ------------------------------------------------------------
+                                 Chi^2 = 23.52028      d.f. = 1      p = 1.236041e-06
+
+                                 Fisher’s Exact Test for Count Data
+                                 ------------------------------------------------------------
+                                 Sample estimate odds ratio: 6.579265
+
+                                 Alternative hypothesis: true odds ratio is not equal to 1
+                                 p = 1.311709e-06
+                                 95% confidence interval: 2.837773 16.42969
+
+                                 Alternative hypothesis: true odds ratio is less than 1
+                                 p = 0.9999999
+                                 95% confidence interval: 0 14.25436
+
+                                 Alternative hypothesis: true odds ratio is greater than 1
+                                 p = 7.7122e-07
+                                 95% confidence interval: 3.193221 Inf
+
+
+                                         Minimum expected frequency: 14.44
+                                 Output 18.3
+
+                                   As we saw earlier, Pearson’s chi-square test examines whether there is an association
+                                between two categorical variables (in this case the type of training and whether the animal
+                                danced or not). The next part of the output produced by the CrossTable() function is the
+                                chi-square statistic and its significance value (Output 18.3). The Pearson chi-square statistic
+                                tests whether the two variables are independent. If the p-value is small enough (conven-
+                                tionally less than .05) then we reject the null hypothesis that the variables are independent
+                                and gain confidence in the hypothesis that they are in some way related. The value of the
+                                chi-square statistic is given in the output (and the degrees of freedom) as is the significance
+                                value. The value of the chi-square statistic is 25.356, which is within rounding error of
+                                what we calculated in section 18.4.1. This value is highly significant (p < .001), indicating
+                                              that the type of training used had a significant effect on whether an animal
+                                              would dance. The table included the chi-square contribution for each cell. If
+                  How do I interpret
+                                              we were to add these up, we would find that they would sum to the total for
+                    chi-square?               chi-square, so: 1.831 + 2.987 + 7.804 + 12.734 = 25.356.
+                                                 A series of other statistics are also included in the output. The next part is
+                                              the chi-square with Yates’s correction (see section 18.4.4) and its value is the
+                                              same as the value we calculated earlier (23.52). As I mentioned earlier, this test
+                                              is probably best ignored anyway, but it does confirm the result from the main
+                                              chi-square test.
+                                                 The final test is the Fisher’s exact test. You only need to look at the first ver-
+                                              sion of this, labelled Alternative hypothesis: true odds ratio is not equal to 1,
+                                              where it gets a p-value of .0000013, which is less than < .001, and therefore
+                                              the Fisher’s exact test also shows that we should reject the null hypothesis.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 824                                                                                                               29/02/2012 6:39:45 PM
+

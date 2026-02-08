@@ -1,0 +1,65 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                  783
+
+
+                Q18 0.70 0.03 0.30 0.13 0.60 0.40
+                Q19 -0.43 0.39 0.10 -0.01 0.34 0.66
+                Q20 0.44 -0.21 -0.40 0.30 0.48 0.52
+                Q21 0.66 -0.06 -0.19 0.28 0.55 0.45
+                Q22 -0.30 0.47 -0.12 0.38 0.46 0.54
+                Q23 -0.14 0.37 -0.02 0.51 0.41 0.59
+
+                                PC1 PC2 PC3 PC4
+                SS loadings    7.29 1.74 1.32 1.23
+                Proportion Var 0.32 0.08 0.06 0.05
+                Cumulative Var 0.32 0.39 0.45 0.50
+
+                Test of the hypothesis that 4 factors are sufficient.
+
+                The degrees of freedom for the null model are 253 and the objective
+                function was 7.55
+                The degrees of freedom for the model are 167 and the objective
+                function was 1.03
+                The number of observations was 2571 with Chi Square = 2634.37 with prob
+                < 0
+
+                Fit based upon off diagonal values = 0.96
+                Output 17.5
+
+                  There’s another thing that we can look at to see if we’ve extracted the correct number
+                of factors: this is the reproduced correlation matrix and the difference between the repro-
+                duced correlation matrix and the correlation matrix in the data.
+                  The reproduced correlations are obtained with the factor.model() function. The factor.
+                model() function, needs to know the factor loading matrix. The factor loading matrix is
+                labelled as an object called loadings in the principal components model; therefore we can
+                access it by specifying pc2$loadings (which translates as ‘the loadings object associated with
+                the pc2 model). Therefore, we can get the reproduced correlations by executing:
+                factor.model(pc2$loadings)
+
+                The difference between the reproduced and actual correlation matrices is referred to as
+                the residuals, and these are obtained with the factor.residuals() function. You again need
+                to provide the factor loading matrix but also the correlation matrix to which you want
+                to compare it (in this case the original correlation matrix, raqMatrix). We can, therefore,
+                obtain the residuals by executing:
+
+                factor.residuals(raqMatrix, pc2$loadings)
+                       Q01    Q02    Q03    Q04    Q05    Q06  Q07    Q08   Q09
+                Q01 0.435 -0.112 -0.372 0.447 0.376 0.218 0.366 0.412 -0.042
+                Q02 -0.112 0.414 0.380 -0.134 -0.122 -0.033 -0.148 0.002 0.430
+                Q03 -0.372 0.380 0.530 -0.399 -0.345 -0.200 -0.373 -0.270 0.352
+                Q04 0.447 -0.134 -0.399 0.469 0.399 0.278 0.419 0.390 -0.073
+                Q05 0.376 -0.122 -0.345 0.399 0.343 0.273 0.380 0.312 -0.080
+                Q06 0.218 -0.033 -0.200 0.278 0.273 0.654 0.528 0.183 -0.108
+                Q07 0.366 -0.148 -0.373 0.419 0.380 0.528 0.545 0.267 -0.161
+                Q08 0.412 0.002 -0.270 0.390 0.312 0.183 0.267 0.739 0.055
+                Q09 -0.042 0.430 0.352 -0.073 -0.080 -0.108 -0.161 0.055 0.484
+                Q10 0.172 -0.061 -0.181 0.212 0.205 0.461 0.382 0.180 -0.116
+                Q11 0.423 -0.097 -0.357 0.419 0.348 0.290 0.363 0.691 -0.071
+                Q12 0.402 -0.219 -0.440 0.448 0.397 0.388 0.495 0.228 -0.195
+                Q13 0.347 -0.122 -0.342 0.395 0.360 0.545 0.533 0.313 -0.147
+                Q14 0.362 -0.155 -0.373 0.411 0.370 0.477 0.514 0.249 -0.159
+
+
+
+
+17-Field_R-4368-Ch-17.indd 783                                                                                   29/02/2012 5:59:01 PM
+

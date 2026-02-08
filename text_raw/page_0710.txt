@@ -1,0 +1,42 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                                        675
+
+
+                                                                                                                                    FIGURE 15.7
+                                                                                                                                    William Kruskal
+
+
+
+
+                males. In fact, when you read the actual study, it had been conducted on rats, it found no
+                link to lowered sperm counts, but there was evidence of abnormal sexual development
+                in male rats (probably because this chemical acts like oestrogen). The journalist naturally
+                interpreted this as a clear link to apparently declining sperm counts in Western males
+                (never trust what you read in the newspapers). Anyway, as a vegetarian who eats lots of
+                soya products and probably would like to have kids one day, I might want to test this idea
+                in humans rather than rats. I took 80 males and split them into four groups that varied in
+                the number of soya meals they ate per week over a year-long period. The first group was
+                a control group and had no soya meals at all per week (i.e., none in the whole year); the
+                second group had one soya meal per week (that’s 52 over the year); the third group had
+                four soya meals per week (that’s 208 over the year); and the final group had seven soya
+                meals a week (that’s 364 over the year). At the end of the year, all of the participants were
+                sent away to produce some sperm that I could count (when I say ‘I’, I mean someone else
+                in a laboratory as far away from me as humanly possible).10
+
+
+
+                  15.6.1.   Theory of the Kruskal–Wallis test 2
+                The theory for the Kruskal–Wallis test is very similar to that of the Mann–Whitney (and
+                Wilcoxon rank-sum) test, so before reading on look back at section 15.4.1. Like the
+                Wilcoxon rank-sum test, the Kruskal–Wallis test is based on ranked data. So, to begin with,
+                you simply order the scores from lowest to highest, ignoring the group to which the score
+                belongs, and then assign the lowest score a rank of 1, the next highest a rank of 2 and so
+
+                10
+                  In case any medics are reading this chapter, these data are made up and, because I have absolutely no idea what
+                a typical sperm count is, they’re probably ridiculous. I apologize and you can laugh at my ignorance.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 675                                                                                                             29/02/2012 6:32:41 PM
+

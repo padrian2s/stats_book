@@ -1,0 +1,49 @@
+     110                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 3.16
+        The satisfaction
+        data after
+        running
+        the stack()
+        command.
+
+
+
+
+                                   To change between wide and long data formats we can use the melt() and cast() com-
+                                 mands from the reshape package, or for simple data sets we can use stack() and unstack().
+                                 Let’s look at stack() and unstack() first. These functions pretty much do what they say on
+                                 the tin: one of them stacks columns and the other unstacks them. We can use the stack
+                                 function in the following general form:
+
+                                 newDataFrame<-stack(oldDataFrame, select = c(variable list))
+
+                                 In short, we create a new dataframe based on an existing one. The select = c() is optional,
+                                 but is a way to select a subset of variables that you want to stack. So, for the current data,
+                                 we want to stack only the life satisfaction scores (we do not want to stack Gender as well).
+                                 Therefore, we could execute:
+                                 satisfactionStacked<-stack(satisfactionData, select  =   c("Satisfaction_
+                                 Base", "Satisfaction_6_Months", "Satisfaction_12_Months", "Satisfaction_
+                                 18_Months"))
+
+                                 This command will create a dataframe called satisfactionStacked, which is the variables
+                                 Satisfaction_Base, Satisfaction_6_Months, Satisfaction_12_Months, and Satisfaction_18_
+                                 Months from the dataframe satisfactionData stacked up on top of each other. You can see
+                                 the result in Figure 3.16 or by executing:
+                                 satisfactionStacked
+
+                                 Notice in Figure 3.16 that the scores for life satisfaction are now stored in a single column
+                                 (called values), and an index variable (called ind) has been created that tells us from which
+                                 column the data originate. If we want to undo our handywork, we can use the unstack()
+                                 function in much the same way:
+                                 satisfactionUnstacked<-unstack(satisfactionStacked)
+
+                                 Executing this command creates a new dataframe called satisfactionUnstacked that is based
+                                 on unstacking the satisfactionStacked dataframe. In this case, R could make an intelligent
+
+
+
+
+03-Field_R-4368-Ch-03.indd 110                                                                                                              28/02/2012 3:26:05 PM
+

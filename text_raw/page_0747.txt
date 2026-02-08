@@ -1,0 +1,62 @@
+     712                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 of this ratio. Remember that this ratio is an analogue of what the F-ratio represents
+                                 in univariate ANOVA, and so in effect we obtain the maximum possible value of the
+                                 F-ratio when we look at the first discriminant function. This variate can be described in
+                                 terms of a linear regression equation (because it is a linear combination of the depend-
+                                 ent variables):
+
+
+                                    yi = b0 + b1X1i + b2 X 2i
+                                   V1i = b0 + b1DV1i + b2 DV2i
+                                       = b0 + b1 Actions i + b2 Thoughts i                                                            (16.4)
+
+
+                                    Equation (16.4) shows the multiple regression equation for two predictors and then
+                                 extends this to show how a comparable form of this equation can describe discriminant
+                                 functions. The b-values in the equation are weights (just as in regression) that tell us some-
+                                 thing about the contribution of each dependent variable to the variate in question. In
+                                 regression, the values of b are obtained by the method of least squares; in discriminant
+                                 function analysis the values of b are obtained from the eigenvectors (see Jane Superbrain
+                                 Box 16.2) of the matrix HE−1. We can actually ignore b0 because this serves only to locate
+                                 the variate in geometric space, which isn’t necessary when we’re using it to discriminate
+                                 groups.
+                                    In a situation in which there are only two dependent variables and two groups for the
+                                 independent variable, there will be only one variate. This makes the scenario very simple:
+                                 by looking at the discriminant function of the dependent variables, rather than looking at
+                                 the dependent variables themselves, we can obtain a single value of SSM/SSR for the discri-
+                                 minant function, and then assess this value for significance. However, in more complex
+                                 cases where there are more than two dependent variables or more than three levels of the
+                                 independent variable (as is the case in our example), there will be more than one variate.
+                                 The number of variates obtained will be the smaller of p (the number of dependent vari-
+                                 ables) and k−1 (where k is the number of levels of the independent variable). In our example,
+                                 both p and k−1 are 2, so we should be able to find two variates. I mentioned earlier that
+                                 the b-values that describe the variates are obtained by calculating the eigenvectors of the
+                                 matrix HE−1, and in fact there will be two eigenvectors derived from this matrix: one
+                                 with the b-values for the first variate, and one with the b-values of the second variate.
+                                 Conceptually speaking, eigenvectors are the vectors associated with a given matrix that are
+                                 unchanged by transformation of that matrix to a diagonal matrix (look at Jane Superbrain
+                                 Box 16.2 for a visual explanation of eigenvectors and eigenvalues). A diagonal matrix is
+                                 simply a matrix in which the off-diagonal elements are zero and by changing HE−1to a
+                                 diagonal matrix we eliminate all of the off-diagonal elements (thus reducing the number of
+                                 values that we must consider for significance testing). Therefore, by calculating the eigen-
+                                 vectors and eigenvalues, we still end up with values that represent the ratio of systematic
+                                 to unsystematic variance (because they are unchanged by the transformation), but there are
+                                 considerably less of them. The calculation of eigenvectors is extremely complex (insane
+                                 students can consider reading Namboodiri, 1984), so you can trust me that for the matrix
+                                 HE−1 the eigenvectors obtained are:
+
+
+                                                   0.603
+                                   eigenvector1 = 
+                                                   −0.335
+                                                   0.425
+                                   eigenvector2 = 
+                                                   0.339
+
+
+
+
+16-Field_R-4368-Ch-16.indd 712                                                                                                              29/02/2012 6:33:30 PM
+

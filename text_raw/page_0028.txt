@@ -1,0 +1,65 @@
+                HOW TO U S E T H I S B O O K                                                                                   xxvii
+
+
+
+
+                Oliver Twisted: With apologies to Charles Dickens, Oliver, like the more famous fictional
+                London urchin, is always asking ‘Please Sir, can I have some more?’ Unlike Master Twist
+                though, our young Master Twisted always wants more statistics information. Of course he
+                does, who wouldn’t? Let us not be the ones to disappoint a young, dirty, slightly smelly
+                boy who dines on gruel, so when Oliver appears you can be certain of one thing: there is
+                additional information to be found on the companion website. (Don’t be shy; download it
+                and bathe in the warm asp’s milk of knowledge.)
+
+
+
+                R’s Souls: People who love statistics are damned to hell for all eternity, people who like R even
+                more so. However, R and statistics are secretly so much fun that Satan is inundated with new
+                lost souls, converted to the evil of statistical methods. Satan needs a helper to collect up all the
+                souls of those who have been converted to the joy of R. While collecting the souls of the statis-
+                tical undead, they often cry out useful tips to him. He’s collected these nuggets of information
+                and spread them through the book like a demonic plague of beetles. When Satan’s busy spank-
+                ing a goat, his helper pops up in a box to tell you some of R’s Souls’ Tips.
+
+
+
+                Smart Alex: Alex is a very important character because he appears when things get par-
+                ticularly difficult. He’s basically a bit of a smart alec and so whenever you see his face you
+                know that something scary is about to be explained. When the hard stuff is over he reap-
+                pears to let you know that it’s safe to continue. Now, this is not to say that all of the rest
+                of the material in the book is easy, he just lets you know the bits of the book that you can
+                skip if you’ve got better things to do with your life than read all 1000 pages! So, if you
+                see Smart Alex then you can skip the section entirely and still understand what’s going on.
+                You’ll also find that Alex pops up at the end of each chapter to give you some tasks to do
+                to see whether you’re as smart as he is.
+
+
+
+
+                What is on the companion website?
+                In this age of downloading, CD-ROMs are for losers (at least that’s what the ‘kids’ tell me)
+                so I’ve put my cornucopia of additional funk on that worldwide interweb thing. This has
+                two benefits: 1) the book is slightly lighter than it would have been, and 2) rather than
+                being restricted to the size of a CD-ROM, there is no limit to the amount of fascinating
+                extra material that I can give you (although Sage have had to purchase a new server to fit
+                it all on). To enter my world of delights, go to www.sagepub.co.uk/dsur.
+                    How will you know when there are extra goodies on this website? Easy-peasy, Oliver
+                Twisted appears in the book to indicate that there’s something you need (or something
+                extra) on the website. The website contains resources for students and lecturers alike:
+                     MM Data files: You need data files to work through the examples in the book and they
+                        are all on the companion website. We did this so that you’re forced to go there and
+                        once you’re there Sage will flash up subliminal messages that make you buy more of
+                        their books.
+                     MM R script files: if you put all of the R commands in this book next to each other and printed
+
+                        them out you’d have a piece of paper that stretched from here to the Tarantula Nebula
+                        (which actually exists and sounds like a very scary place). If you type all of these com-
+                        mands into R you will wear away your fingers to small stumps. I would never forgive
+                        myself if you all got stumpy fingers so the website has script files containing every single
+                        R command in the book (including within chapter questions and activities).
+
+
+
+
+00-Field_R-4368-Prelims.indd 27                                                                                        29/02/2012 5:52:57 PM
+

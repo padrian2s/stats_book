@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Restructurarea datelor - Format lung si format larg</h2>
+  <p>Figura 12.15 ilustreaza transformarea datelor din format lung (o coloana pentru fiecare variabila) in format larg (coloane separate pentru fiecare combinatie de gen si alcool). Se folosesc functiile melt() si cast() din pachetul reshape.</p>
+
+  <div class="figure-box">
+    <strong>Figura 12.15</strong>: Arata structura datelor in format lung (stanga) cu 48 de randuri si 3 coloane, si formatul larg (dreapta) cu 8 randuri si 6 coloane, reprezentand cele 6 combinatii de gen x alcool.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comanda cast()</strong>: gogglesWide &lt;- cast(gogglesMelt, row ~ gender + alcohol) transforma datele topite inapoi in format larg, cu formula specificand ce variabile definesc randurile si coloanele.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procesul de restructurare implica: (1) adaugarea unei variabile 'row', (2) topirea datelor cu melt(), si (3) turnarea in format larg cu cast(). Dupa restructurare, variabila 'row' se elimina cu gogglesWide$row <- NULL.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>In functia melt(), variabilele de identificare (id) descriu atributele scorurilor, iar variabilele masurate (measured) contin scorurile propriu-zise. Formula din cast() specifica ce variabile definesc randurile (~) si coloanele.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Restructurarea datelor este o abilitate esentiala in R. In versiunile moderne ale R, pachetele tidyr (pivot_wider, pivot_longer) inlocuiesc reshape, dar logica ramane aceeasi.</p>
+    </div>
+  </div>
+</div>

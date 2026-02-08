@@ -1,0 +1,53 @@
+     232                                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 when the normal curve is split with .467 as the smaller portion and .533 as the larger portion.
+                                 The figure shows which columns represent p and q and we look for our values in these columns
+                                 (the exact values of 0.533 and 0.467 are not in the table so instead we use the nearest values
+                                 that we can find, which are .5319 and .4681, respectively). The ordinate value is in the column
+                                 y and is .3977.
+
+
+        FIGURE 6.7
+        Getting the
+        ‘ordinate’ of                                                                                     Smaller
+
+                                                                   Frequency
+                                                                               Larger
+                                                                                                          Portion
+        the normal                                                             Portion
+
+        distribution
+
+
+                                                                                                    z
+                                                                                         Test Stalistic
+
+
+
+
+                                    If we replace these values in equation (6.9) we get .475 (see below), which is quite a lot
+                                 higher than the value of the point-biserial correlation (0.378). This finding just shows you
+                                 that whether you assume an underlying continuum or not can make a big difference to the
+                                 size of effect that you get:
+
+                                           rpb pq       .378 .533 × .467
+                                    rb =            =                    = .475
+                                             y               .3977
+
+                                    If this process freaks you out, then luckily you can get R to do it for you by installing the
+                                 polycor package and using the polyserial() function. You can simply specify the two vari-
+                                 ables of interest within this function just as you have been doing for every other correlation
+                                 in this chapter. Execute this command:
+                                 polyserial(catData$time, catData$gender)
+
+                                 and the resulting output:
+                                 [1] 0.4749256
+
+                                 confirms out earlier calculation.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 232                                                                                                                                   28/02/2012 6:03:25 PM
+

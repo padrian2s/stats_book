@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="normal-distribution">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributia Normala — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="normal-distribution"] {
+      --sim-primary: #2563eb;
+      --sim-primary-light: #dbeafe;
+      --sim-primary-dark: #1d4ed8;
+      --sim-gradient: linear-gradient(135deg, #1e3a5f, #2563eb);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .area-result { font-size: 1.1rem; font-weight: 700; color: var(--sim-primary); text-align: center; margin: 10px 0; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Distributia Normala</h1>
+    <p class="sim-subtitle">Exploreaza curba in forma de clopot, ajusteaza media si deviatia standard, si calculeaza arii sub curba</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Distributia normala (gaussiana) este fundamentul multor teste statistice. Aceasta vizualizare interactiva permite ajustarea mediei (&#956;) si a deviatiei standard (&#963;), vizualizarea regulii 68-95-99.7, si calculul ariei sub curba intre doua limite ajustabile.</p>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Media (&#956;): <span class="slider-val" id="mean-val">0.0</span>
+        </label>
+        <input type="range" id="mean-slider" min="-5" max="5" step="0.1" value="0">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Deviatia standard (&#963;): <span class="slider-val" id="sd-val">1.0</span>
+        </label>
+        <input type="range" id="sd-slider" min="0.5" max="3" step="0.1" value="1">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Limita inferioara: <span class="slider-val" id="lower-val">-1.0</span>
+        </label>
+        <input type="range" id="lower-slider" min="-5" max="5" step="0.1" value="-1">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Limita superioara: <span class="slider-val" id="upper-val">1.0</span>
+        </label>
+        <input type="range" id="upper-slider" min="-5" max="5" step="0.1" value="1">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-68">Regula 68%</button>
+        <button class="sim-btn sim-btn-primary" id="btn-95">Regula 95%</button>
+        <button class="sim-btn sim-btn-primary" id="btn-997">Regula 99.7%</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mean">0.00</div>
+        <div class="stat-label">Media (&#956;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sd">1.00</div>
+        <div class="stat-label">Deviatie Standard (&#963;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-area">68.27%</div>
+        <div class="stat-label">Aria sub curba</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="500"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: rgba(37,99,235,0.3);"></div> Aria selectata</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(16,185,129,0.15);"></div> 68% (&#177;1&#963;)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(245,158,11,0.12);"></div> 95% (&#177;2&#963;)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(244,63,94,0.08);"></div> 99.7% (&#177;3&#963;)</div>
+      </div>
+    </div>
+
+    <div class="area-result" id="area-result">P(-1.00 &le; X &le; 1.00) = 0.6827</div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati media si deviatia standard pentru a explora distributia normala.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const meanSlider = document.getElementById('mean-slider');
+    const sdSlider = document.getElementById('sd-slider');
+    const lowerSlider = document.getElementById('lower-slider');
+    const upperSlider = document.getElementById('upper-slider');
+    const meanVal = document.getElementById('mean-val');
+    const sdVal = document.getElementById('sd-val');
+    const lowerVal = document.getElementById('lower-val');
+    const upperVal = document.getElementById('upper-val');
+    const statMean = document.getElementById('stat-mean');
+    const statSd = document.getElementById('stat-sd');
+    const statArea = document.getElementById('stat-area');
+    const areaResult = document.getElementById('area-result');
+    const logPanel = document.getElementById('log-panel');
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    // Approximation of the normal CDF using error function
+    function erf(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function draw() {
+      const mu = parseFloat(meanSlider.value);
+      const sigma = parseFloat(sdSlider.value);
+      let lower = parseFloat(lowerSlider.value);
+      let upper = parseFloat(upperSlider.value);
+      if (lower > upper) { const tmp = lower; lower = upper; upper = tmp; }
+
+      // Update displays
+      meanVal.textContent = mu.toFixed(1);
+      sdVal.textContent = sigma.toFixed(1);
+      lowerVal.textContent = lower.toFixed(1);
+      upperVal.textContent = upper.toFixed(1);
+      statMean.textContent = mu.toFixed(2);
+      statSd.textContent = sigma.toFixed(2);
+
+      const area = normalCDF(upper, mu, sigma) - normalCDF(lower, mu, sigma);
+      statArea.textContent = (area * 100).toFixed(2) + '%';
+      areaResult.textContent = 'P(' + lower.toFixed(2) + ' \u2264 X \u2264 ' + upper.toFixed(2) + ') = ' + area.toFixed(4);
+
+      // Canvas setup
+      const W = canvas.width;
+      const H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 50, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Determine x range
+      const xMin = mu - 4 * sigma;
+      const xMax = mu + 4 * sigma;
+      const yMax = normalPDF(mu, mu, sigma) * 1.15;
+
+      function toCanvasX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toCanvasY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      // Draw 99.7% region (3 sigma)
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.08)';
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(mu - 3 * sigma), toCanvasY(0));
+      for (let x = mu - 3 * sigma; x <= mu + 3 * sigma; x += 0.05) {
+        ctx.lineTo(toCanvasX(x), toCanvasY(normalPDF(x, mu, sigma)));
+      }
+      ctx.lineTo(toCanvasX(mu + 3 * sigma), toCanvasY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw 95% region (2 sigma)
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(mu - 2 * sigma), toCanvasY(0));
+      for (let x = mu - 2 * sigma; x <= mu + 2 * sigma; x += 0.05) {
+        ctx.lineTo(toCanvasX(x), toCanvasY(normalPDF(x, mu, sigma)));
+      }
+      ctx.lineTo(toCanvasX(mu + 2 * sigma), toCanvasY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw 68% region (1 sigma)
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(mu - sigma), toCanvasY(0));
+      for (let x = mu - sigma; x <= mu + sigma; x += 0.05) {
+        ctx.lineTo(toCanvasX(x), toCanvasY(normalPDF(x, mu, sigma)));
+      }
+      ctx.lineTo(toCanvasX(mu + sigma), toCanvasY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw selected area
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.3)';
+      ctx.beginPath();
+      const drawLower = Math.max(lower, xMin);
+      const drawUpper = Math.min(upper, xMax);
+      ctx.moveTo(toCanvasX(drawLower), toCanvasY(0));
+      for (let x = drawLower; x <= drawUpper; x += 0.05) {
+        ctx.lineTo(toCanvasX(x), toCanvasY(normalPDF(x, mu, sigma)));
+      }
+      ctx.lineTo(toCanvasX(drawUpper), toCanvasY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw curve
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = normalPDF(x, mu, sigma);
+        if (px === 0) ctx.moveTo(toCanvasX(x), toCanvasY(y));
+        else ctx.lineTo(toCanvasX(x), toCanvasY(y));
+      }
+      ctx.stroke();
+
+      // Draw axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // X-axis labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      for (let i = -3; i <= 3; i++) {
+        const xVal = mu + i * sigma;
+        const xPos = toCanvasX(xVal);
+        ctx.fillText(xVal.toFixed(1), xPos, pad.top + plotH + 20);
+        // Tick mark
+        ctx.beginPath();
+        ctx.moveTo(xPos, pad.top + plotH);
+        ctx.lineTo(xPos, pad.top + plotH + 5);
+        ctx.stroke();
+      }
+      ctx.fillText('x', pad.left + plotW / 2, pad.top + plotH + 40);
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(15, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('f(x)', 0, 0);
+      ctx.restore();
+
+      // Sigma labels on curve
+      ctx.font = '11px system-ui';
+      ctx.fillStyle = '#059669';
+      ctx.textAlign = 'center';
+      const y1 = normalPDF(mu + sigma, mu, sigma);
+      ctx.fillText('68.27%', toCanvasX(mu), toCanvasY(y1 * 0.5));
+
+      ctx.fillStyle = '#d97706';
+      ctx.fillText('95.45%', toCanvasX(mu), toCanvasY(normalPDF(mu + 1.5 * sigma, mu, sigma) * 0.5));
+
+      // Bound lines
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(lower), toCanvasY(0));
+      ctx.lineTo(toCanvasX(lower), toCanvasY(normalPDF(lower, mu, sigma)));
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(upper), toCanvasY(0));
+      ctx.lineTo(toCanvasX(upper), toCanvasY(normalPDF(upper, mu, sigma)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Mean line
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(mu), toCanvasY(0));
+      ctx.lineTo(toCanvasX(mu), toCanvasY(normalPDF(mu, mu, sigma)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#1d4ed8';
+      ctx.font = 'bold 12px system-ui';
+      ctx.fillText('\u03BC=' + mu.toFixed(1), toCanvasX(mu), toCanvasY(normalPDF(mu, mu, sigma)) - 8);
+    }
+
+    meanSlider.addEventListener('input', draw);
+    sdSlider.addEventListener('input', draw);
+    lowerSlider.addEventListener('input', draw);
+    upperSlider.addEventListener('input', draw);
+
+    document.getElementById('btn-68').addEventListener('click', function() {
+      const mu = parseFloat(meanSlider.value);
+      const sigma = parseFloat(sdSlider.value);
+      lowerSlider.value = (mu - sigma).toFixed(1);
+      upperSlider.value = (mu + sigma).toFixed(1);
+      draw();
+      addLog('Regula 68%: aria intre \u03BC\u00B1\u03C3 = ' + (mu - sigma).toFixed(2) + ' si ' + (mu + sigma).toFixed(2));
+    });
+
+    document.getElementById('btn-95').addEventListener('click', function() {
+      const mu = parseFloat(meanSlider.value);
+      const sigma = parseFloat(sdSlider.value);
+      lowerSlider.value = Math.max(-5, mu - 2 * sigma).toFixed(1);
+      upperSlider.value = Math.min(5, mu + 2 * sigma).toFixed(1);
+      draw();
+      addLog('Regula 95%: aria intre \u03BC\u00B12\u03C3');
+    });
+
+    document.getElementById('btn-997').addEventListener('click', function() {
+      const mu = parseFloat(meanSlider.value);
+      const sigma = parseFloat(sdSlider.value);
+      lowerSlider.value = Math.max(-5, mu - 3 * sigma).toFixed(1);
+      upperSlider.value = Math.min(5, mu + 3 * sigma).toFixed(1);
+      draw();
+      addLog('Regula 99.7%: aria intre \u03BC\u00B13\u03C3');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      meanSlider.value = 0;
+      sdSlider.value = 1;
+      lowerSlider.value = -1;
+      upperSlider.value = 1;
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

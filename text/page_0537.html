@@ -1,0 +1,44 @@
+<div class="page-content">
+  <h2>Interpretarea coeficientilor b in ANOVA factoriala</h2>
+  <p>Pagina demonstreaza cum se interpreteaza coeficientii b0, b1 si b2 din modelul ANOVA factoriala prin substitutie in ecuatie.</p>
+
+  <div class="highlight-box">
+    <strong>b0 = media grupului de baza</strong>:
+    Barbati, fara alcool: gender=0, alcohol=0, interaction=0.
+    X_Men,None = b0 + b1*0 + b2*0 + b3*0 = b0.
+    b0 = X_Men,None = 66.875.
+    b0 este media grupului unde TOATE variabilele dummy sunt 0.
+  </div>
+
+  <div class="highlight-box">
+    <strong>b1 = efectul genului in categoria de baza a alcoolului</strong>:
+    Femei, fara alcool: gender=1, alcohol=0, interaction=0.
+    X_Women,None = b0 + b1*1 = X_Men,None + b1.
+    b1 = X_Women,None - X_Men,None = 60.625 - 66.875 = -6.25.
+    b1 este diferenta intre femei si barbati CAND alcoolul este 0 (fara alcool).
+  </div>
+
+  <div class="highlight-box">
+    <strong>b2 = efectul alcoolului in categoria de baza a genului</strong>:
+    Barbati, 4 pints: gender=0, alcohol=1, interaction=0.
+    X_Men,4Pints = b0 + b2*1 = X_Men,None + b2.
+    b2 = X_Men,4Pints - X_Men,None = 35.625 - 66.875 = -31.25.
+    b2 este efectul alcoolului DOAR la barbati.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Coeficientii se interpreteaza prin substitutie in ecuatia de regresie. b0 este mereu media grupului de referinta (toate dummy-urile=0). b1 si b2 sunt "efecte simple" (simple effects): efectul unui factor la un singur nivel al celuilalt factor. NU sunt efecte principale (care ar fi mediate pe toate nivelurile celuilalt factor).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distinctie critica: b1=-6.25 este efectul genului DOAR fara alcool, nu efectul general al genului. b2=-31.25 este efectul alcoolului DOAR la barbati, nu efectul general al alcoolului. Efectele principale (general) necesita medierea pe toate nivelurile celuilalt factor. Aceasta distinctie este legata de conceptul de interactiune.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, summary.lm(model) va afisa acesti coeficienti. Atentie la interpretare: b-urile din ANOVA factoriala sunt "efecte simple" (la un nivel specific al celuilalt factor), nu efecte principale. Efectele principale sunt testate in tabelul ANOVA (summary() sau Anova()).</p>
+    </div>
+  </div>
+</div>

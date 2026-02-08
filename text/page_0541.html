@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Calculul SSM si SST - ANOVA two-way</h2>
+  <p>Pagina demonstreaza calculul SSM (suma de patrate a modelului) si prezinta toate cele 48 de scoruri cu media generala.</p>
+
+  <div class="highlight-box">
+    <strong>Calculul SSM</strong>:
+    Formula: SSM = suma(n_k * (media_k - media_grand)^2) pentru toate cele 6 celule.
+    SSM = 8*(60.625-58.33)^2 + 8*(66.875-58.33)^2 + 8*(62.5-58.33)^2 + 8*(66.875-58.33)^2 + 8*(57.5-58.33)^2 + 8*(35.625-58.33)^2 = 5479.167.
+    df_M = k-1 = 6-1 = 5.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Verificare</strong>: SSM = 5479.167 din SST = 8966.66, deci modelul explica ~61% din varianta totala. Restul (3487.52) este varianta neexplicata (SSR). Pasul urmator: descompunerea SSM in cele trei componente (SSA, SSB, SSAxB).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>SSM se calculeaza exact ca in one-way ANOVA dar cu 6 grupuri (celule) in loc de 3. Cele 6 celule rezulta din combinarea 3 niveluri alcool x 2 niveluri gen. SSM mare (5479 din 8967) indica ca manipularile experimentale explica o proportie mare din varianta totala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>La acest stadiu, SSM nu ne spune CARE factor este responsabil pentru varianta explicata. Trebuie descompus in SSA (gender), SSB (alcohol) si SSAxB (interactiune). Aceasta descompunere este specifica ANOVA two-way si nu este necesara in one-way ANOVA.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cu 8 participanti per celula (design echilibrat), calculul este simplu: n=8 pentru fiecare celula. Cu grupuri inegale, calculul este similar dar n difera intre celule, complicand interpretarea si necesitand sume de patrate Tip III.</p>
+    </div>
+  </div>
+</div>

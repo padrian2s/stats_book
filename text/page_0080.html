@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 2: Calculul intervalelor de incredere (continuare Sectiunea 2.5.2)</h2>
+  <p>Calculul CI de 95%: se bazeaza pe faptul ca 95% din scorurile z sunt intre -1.96 si +1.96. Pentru a gasi limitele in unitati originale, rearanjam formula z-score. Limitele CI = media +/- (1.96 x SE).</p>
+
+  <div class="highlight-box">
+    <strong>Formula intervalului de incredere 95%</strong>: Limita inferioara = X-bara - (1.96 x SE); Limita superioara = X-bara + (1.96 x SE). Unde SE = s / radacina(N).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Calculul CI combina doua elemente: valoarea critica z (1.96 pentru 95%) si eroarea standard. Cu cat SE este mai mica (esantion mai mare sau variabilitate mai mica), cu atat intervalul este mai ingust (estimare mai precisa).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pentru CI de 99%, se foloseste z = 2.58 in loc de 1.96. Pentru esantioane mici, se foloseste valoarea t critica in loc de z (deoarece distributia de esantionare urmeaza o distributie t, nu normala).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, intervalele de incredere se calculeaza automat cu t.test(x) sau confint() pentru modele de regresie. Formula manuala: mean(x) + c(-1, 1) * qt(0.975, df=length(x)-1) * sd(x)/sqrt(length(x)).</p>
+    </div>
+  </div>
+</div>

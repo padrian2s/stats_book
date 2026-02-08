@@ -1,0 +1,60 @@
+     562                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                        naturally from the way I have taught ANOVA thus far, so I decided not to cover this
+                                        method. If you’re curious though then a search engine is your friend.
+                                   MM   lm() or aov(): These functions follow most naturally from how we have done ANOVAs in
+                                        the previous chapters. However, they don’t produce sphericity test. Also, if you’re going
+                                        to take this linear model approach you’re better off doing it using lme(). So, I will men-
+                                        tion this method for continuity but mainly I use it as a stepping stone to describe lme().
+                                   MM   lme(): This function enables you to do a regression in which observations can be corre-
+                                        lated (which happens in repeated-measures designs). This form of regression is known as
+                                        a multilevel model and is covered in more detail in Chapter 19. Therefore, this method
+                                        naturally develops what we have already learnt about the lm() function. Using lme() has
+                                        the benefit that we can forget about sphericity, and it’s also how ‘proper’ statisticians
+                                        would deal with repeated-measures data. The downside is that this approach is a little
+                                        different from what you might be used to if you have ever analysed repeated-measures
+                                        designs (i.e., you are not using ANOVA) with other packages such as SPSS or SAS.
+                                   MM   ezANOVA(): In case lme() freaks you out we’ll also look at a function called ezANOVA,
+                                        which as the name suggests enables you to do ANOVA easily (and in a way that
+                                        closely matches other statistics packages that you might have used).
+
+                                 If you’re using commands (which actually you have to), then you will need the packages ez
+                                 (if you’re going to use ANOVA), ggplot2 (for graphs), multcomp (for post hoc tests), nlme
+                                 (if you decide to use a multilevel model), pastecs (for descriptive statistics), reshape (for
+                                 reshaping the data) and WRS (for robust tests). If you do not have these packages installed
+                                 (some should be installed from previous chapters), you can install them by executing the
+                                 following commands:
+                                 install.packages("ez");    install.packages("ggplot2");   install.packages
+                                 ("multcomp");    install.packages("nlme");    install.packages("pastecs");
+                                 install.packages("reshape"); install.packages("WRS", repos="http://R-Forge.
+                                 R-project.org")
+
+                                 You then need to load these packages by executing these commands:
+                                 library(ez); library(ggplot2);                  library(multcomp);                 library(nlme);
+                                 library(pastecs); library(reshape);             library(WRS)
+
+
+
+
+                                  13.4.2.   General procedure for repeated-measures designs 1
+                                 To conduct repeated-measures analysis you should follow this general procedure:
+
+                                   1 Enter data: which turns out not to be as straightforward as you might think.
+                                   2 Explore your data: you know the routine by now – graphs, descriptive statistics and
+                                     maybe even a bit of sphericity checking if you’re not going to use lme().
+                                   3 Construct or choose contrasts: you need to decide what contrasts to do and to specify
+                                     them appropriately for all of the independent variables in your analysis.
+                                   4 Compute the ANOVA/multilevel model: you can then run the main analysis. Depending
+                                     on what you found in the previous step, you might need to run a robust test.
+                                   5 Compute contrasts or post hoc tests: having conducted the main analysis you can fol-
+                                     low it up with post hoc tests or look at the results of your contrasts. Again, the exact
+                                     methods you choose will depend upon what you unearth in step 2.
+
+                                 We will work through these steps in turn.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 562                                                                                                                29/02/2012 5:50:54 PM
+

@@ -1,0 +1,74 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                593
+
+
+
+                13.7.4.3. The interaction effect (drink × imagery) 2
+                Output 13.11 indicated that imagery interacted in some way with the type of drink used
+                as a stimulus. From the output we should report that there was a significant interaction
+                between the type of drink used and imagery associated with it, F(4, 76) = 17.16, p < .001.
+                This effect tells us that the type of imagery used had a different effect depending on which
+                type of drink it was presented alongside. We can use the means in Output 13.10 to deter-
+                mine the nature of this interaction.
+
+
+
+                                                         SELF-TEST
+
+                                                         ü Using ggplot2, plot a line graph with error bars of the
+                                                           means for the drink × imagery interaction.
+
+
+
+
+                                                                                                                      FIGURE 13.9
+                                                                                                                      Interaction graph
+                                             40
+                                                                                                                      for the attitude
+                                                                                                                      data. The three
+                                                                                                                      lines represent the
+                                             30
+                                                                                                                      type of imagery:
+                                                                                                                      positive imagery
+                                                                                                                      (light blue),
+                                             20                                                                       negative imagery
+                                                                                                                      (black) and neutral
+
+
+                             Mean Attitude
+                                                                                                    Type of Imagery   imagery (dark
+                                             10                                                        Positive
+                                                                                                                      blue)
+                                                                                                       Negative
+                                                                                                       Neutral
+
+                                              0
+
+
+
+                                    −10
+
+
+
+                                    −20
+
+
+                                                  Beer               Wine                Water
+                                                                 Type of Drink
+
+
+
+                   Figure 13.9 shows the interaction graph, and we are looking for non-parallel lines.
+                The graph shows that the pattern of responding across drinks was similar when positive
+                and neutral imagery were used. That is, ratings were positive for beer, they were slightly
+                higher for wine and then they went down slightly for water. The fact that the line repre-
+                senting positive imagery is higher than the neutral line indicates that positive imagery gave
+                rise to higher ratings than neutral imagery across all drinks. The bottom line (representing
+                negative imagery) shows a different effect: ratings were lower for wine and water but not
+                for beer. Therefore, negative imagery had the desired effect on attitudes towards wine and
+                water, but for some reason attitudes towards beer remained fairly neutral. Therefore, the
+
+
+
+
+13-Field_R-4368-Ch-13.indd 593                                                                                                29/02/2012 5:51:12 PM
+

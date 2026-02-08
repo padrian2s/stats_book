@@ -1,0 +1,23 @@
+<div class="page-content">
+  <h2>Corelația Spearman — Calculul în R cu Datele „The Biggest Liar"</h2>
+  <p>Pagina introduce corelația Spearman rho și arată cum se calculează în R folosind datele despre competiția „World's Biggest Liar".</p>
+  <div class="definition-box">
+    <strong>Corelația Spearman (rho):</strong> O corelație non-parametrică bazată pe ranguri. Se folosește când datele sunt ordinale, non-normale sau relația nu este liniară. Se specifică cu method = "spearman" în cor() și cor.test(), sau type = "spearman" în rcorr().
+  </div>
+  <div class="highlight-box">
+    <strong>Încărcarea datelor în R:</strong>
+    <ul>
+      <li><code>liarData = read.delim("The Biggest Liar.dat", header = TRUE)</code></li>
+      <li>Sau cu dialog: <code>liarData = read.delim(file.choose(), header = TRUE)</code></li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Self-test:</strong> Calculați corelația Spearman între Position și Creativity folosind cunoștințele de până acum.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Corelația Spearman este alternativa non-parametrică la Pearson. Funcționează prin convertirea datelor în ranguri și apoi calcularea corelației Pearson pe ranguri. Aceasta o face robustă la: date ordinale, distribuții non-normale, outlieri și relații monotone non-liniare.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Exemplul cu „The Biggest Liar" este ideal pentru Spearman deoarece variabila Position (clasamentul în competiție) este ordinală — locul 1 nu este „de două ori mai bun" decât locul 2. Creativitatea poate fi, de asemenea, non-normală. Spearman este alegerea corectă pentru aceste date.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Regula practică: dacă aveți dubii privind normalitatea sau scala de măsurare, Spearman este o alegere sigură. Pierderea de putere statistică față de Pearson este minimă pentru eșantioane moderate-mari, dar câștigul în robustețe poate fi substanțial.</p></div>
+  </div>
+</div>

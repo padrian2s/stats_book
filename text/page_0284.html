@@ -1,0 +1,16 @@
+<div class="page-content">
+  <h2>Reziduurile — Diferența dintre Valorile Observate și Cele Prezise</h2>
+  <p>Pagina explică conceptul de reziduuri (erori) folosind un scatterplot cu dreapta de regresie și linii verticale reprezentând distanțele dintre date și model.</p>
+  <div class="figure-box">
+    <strong>Figura 7.3</strong>: Scatterplot cu dreapta de regresie și liniile verticale (punctate) care arată reziduurile — diferențele dintre valorile observate și cele prezise de model. Semnele + și - indică dacă punctul este deasupra (reziduu pozitiv) sau sub (reziduu negativ) dreaptei.
+  </div>
+  <div class="definition-box">
+    <strong>Reziduul (ei):</strong> Diferența dintre valoarea observată (Yi) și valoarea prezisă de model (Y-hat). Reziduuri pozitive = modelul subprezice; reziduuri negative = modelul supraprezice. Metoda celor mai mici pătrate minimizează suma pătratelor tuturor reziduurilor.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Reziduurile sunt esența regresiei: ele reprezintă ce NU poate explica modelul. Metoda celor mai mici pătrate nu minimizează reziduurile direct (deoarece cele pozitive și negative s-ar anula), ci pătratele lor — de unde și numele. Cu cât reziduurile sunt mai mici, cu atât modelul „se potrivește" mai bine datelor.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>De ce pătrate și nu valori absolute? Pătratele penalizează mai mult erorile mari și au proprietăți matematice convenabile (funcția este diferențiabilă, permite soluții analitice). Reziduurile vor fi esențiale pentru verificarea presupunerilor regresiei: trebuie să fie normal distribuite, cu varianță constantă (homoscedasticitate).</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Examinarea reziduurilor este un pas obligatoriu după orice regresie. Plotați reziduurile contra valorilor prezise: un pattern aleator confirmă un model bun; un pattern sistematic (curbiliniar, con, etc.) indică probleme. În R: plot(model) produce automat graficele diagnostice ale reziduurilor.</p></div>
+  </div>
+</div>

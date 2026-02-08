@@ -1,0 +1,64 @@
+       70                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                Table 3.2   Overview of the icons in R for Windows
+
+                                 Icon        Description                                             Console          Editor         Graphics
+                                             This icon gives you the option to open a
+                                             previously saved file.                                                      
+
+                                             Clicking this button opens a dialog box that
+                                             enables you to load a workspace file (see                   
+                                             section 3.4).
+                                             This icon enables you to save files. It will save
+                                             the file you are currently working on (be it the
+                                             console screen or a script file). If the file hasn’t                        
+                                             already been saved the Save Data As dialog box
+                                             will appear.
+                                             Clicking this button copies anything selected in
+                                             the console window to the clipboard.                        
+
+                                             Clicking this button pastes the contents of the
+                                             Windows clipboard to the console window.                    
+
+                                             Clicking this button copies anything selected
+                                             in the console window to the clipboard and
+                                                                                                         
+                                             automatically pastes it into the command line
+                                             (useful for rerunning earlier commands).
+                                             Clicking this button stops the R processor from
+                                             whatever it is doing (if you have started R on a
+                                             task, gone and made the dinner and returned
+                                                                                                         
+                                             to find it still chugging away trying to finish, then
+                                             you might need to click this button and have a
+                                             rethink).
+                                             This icon activates a dialog box for printing
+                                             whatever you are currently working on (what is                                              
+                                             printed depends on which window is active).
+                                             In the editor window clicking this button will run
+                                             a line of code or a block of selected code. It’s
+                                                                                                                          
+                                             quicker to use the keyboard though (see section
+                                             3.4).
+                                             Clicking this button returns the focus to the
+                                             console widow.                                                                               
+
+                                             Clicking this button copies the contents of the
+                                             graphics window to the clipboard as a Windows                                                 
+                                             metafile.
+
+
+
+
+                                too much at this stage about what specific menu options do. As well as the menus there is
+                                a set of icons at the top of both the editor and console windows, which provide shortcuts
+                                to specific facilities. All of these facilities can be accessed via the menu system or by typing
+                                commands, but using the icons can save you time. Table 3.4 overviews of these icons and
+                                their functions.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 70                                                                                                                      28/02/2012 3:24:30 PM
+

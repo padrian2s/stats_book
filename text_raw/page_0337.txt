@@ -1,0 +1,59 @@
+     302                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                                                     W hy do you like your
+                            L a b c o a t L e n i ’ s R e a l Research 7.1           lecturers? 1
+
+
+            Chamorro-Premuzic, T., et al. (2008). Personality and Individual Differences, 44, 965–976.
+
+            In the previous chapter we encountered a study by Chamorro-Premuzic et al. in which they measured students’
+            personality characteristics and asked them to rate how much they wanted these same characteristics in their
+            lecturers (see Labcoat Leni’s Real Research 6.1 for a full description). In that chapter we correlated these scores;
+            however, we could go a step further and see whether students’ personality characteristics predict the character-
+            istics that they would like to see in their lecturers.
+                The data from this study are in the file Chamorro-Premuzic.dat. Labcoat Leni wants you to carry out five
+            multiple regression analyses: the outcome variable in each of the five analyses is how much students want to see
+                       neuroticism, extroversion, openness to experience, agreeableness and conscientiousness. For each
+                       of these outcomes, force Age and Gender into the analysis in the first step of the hierarchy, then in the
+                       second block force in the five student personality traits (Neuroticism, Extroversion, Openness to experi-
+                       ence, Agreeableness and Conscientiousness). For each analysis create a table of the results.
+                Answers are in the additional material on the companion website (or look at Table 4 in the original article).
+
+
+
+
+                                 7.12. Categorical predictors and multiple
+                                 regression 3
+                                 Often in regression analysis you’ll collect data about groups of people (e.g., ethnic group,
+                                 gender, socio-economic status, diagnostic category). You might want to include these
+                                 groups as predictors in the regression model; however, we saw from our assumptions that
+                                 variables need to be continuous or categorical with only two categories. We saw in sec-
+                                 tion 6.5.7 that a point-biserial correlation is Pearson’s r between two variables when one
+                                 is continuous and the other has two categories coded as 0 and 1. We’ve also learnt that
+                                 simple regression is based on Pearson’s r, so it shouldn’t take a great deal of imagination
+                                 to see that, like the point-biserial correlation, we could construct a regression model with
+                                 a predictor that has two categories (e.g., gender). Likewise, it shouldn’t be too inconceiv-
+                                 able that we could then extend this model to incorporate several predictors that had two
+                                 categories. All that is important is that we code the two categories with the values of 0
+                                 and 1. Why is it important that there are only two categories and that they’re coded 0 and
+                                 1? Actually, I don’t want to get into this here because this chapter is already too long, the
+                                 publishers are going to break my legs if it gets any longer, and I explain it anyway later in
+                                 the book (sections 9.4.2 and 10.2.3), so, for the time being, just trust me!
+
+
+
+                                  7.12.1. Dummy coding 3
+                                 The obvious problem with wanting to use categorical variables as predictors is that often
+                                 you’ll have more than two categories. For example, if you’d measured religious affiliation
+                                 you might have categories of Muslim, Jewish, Hindu, Catholic, Buddhist, Protestant, Jedi
+                                 (for those of you not in the UK, we had a census here in 2001 in which a significant portion
+                                 of people put down Jedi as their religion). Clearly these groups cannot be distinguished
+
+
+
+
+07-Field_R-4368-Ch-07.indd 302                                                                                                               29/02/2012 5:55:35 PM
+

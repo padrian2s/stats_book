@@ -1,0 +1,57 @@
+     276                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                        notion of partial correlation that was explained in Chapter 6. If, however, the two
+                                        predictors are completely uncorrelated, then the second predictor is likely to account
+                                        for different variance in the outcome to that accounted for by the first predictor. So,
+                                        although in itself the second predictor might account for only a little of the variance
+                                        in the outcome, the variance it does account for is different than that of the other
+                                        predictor (and so when both predictors are included, R is substantially larger, say
+                                        .95). Therefore, having uncorrelated predictors is beneficial.
+                                   MM   Importance of predictors: Multicollinearity between predictors makes it difficult to
+                                        assess the individual importance of a predictor. If the predictors are highly correlated,
+                                        and each accounts for similar variance in the outcome, then how can we know which
+                                        of the two variables is important? Quite simply, we can’t tell which variable is impor-
+                                        tant – the model could include either one, interchangeably.
+
+                                    One way of identifying multicollinearity is to scan a correlation matrix of all of the
+                                 predictor variables and see if any correlate very highly (by ‘very highly’ I mean correla-
+                                 tions of above .80 or .90). This is a good ‘ball park’ method but misses more subtle forms
+                                 of multicollinearity. Luckily, R can produce various collinearity diagnostics, one of which
+                                 is the variance inflation factor (VIF). The VIF indicates whether a predictor has a strong
+                                 linear relationship with the other predictor(s). Although there are no hard and fast rules
+                                 about what value of the VIF should cause concern, Myers (1990) suggests that a value of 10
+                                 is a good value at which to worry. What’s more, if the average VIF is greater than 1, then
+                                 multicollinearity may be biasing the regression model (Bowerman & O’Connell, 1990).
+                                 Related to the VIF is the tolerance statistic, which is its reciprocal (1/VIF). As such, values
+                                 below 0.1 indicate serious problems, although Menard (1995) suggests that values below
+                                 0.2 are worthy of concern.
+                                    If none of this has made any sense then have a look at Hutcheson and Sofroniou (1999,
+                                 pp. 78–85) who give a really clear explanation of multicollinearity.
+
+
+
+                                 7.8. How to do multiple regression using R
+                                 Commander and R 2
+                                  7.8.1. Some things to think about before the analysis 2
+                                 A good strategy to adopt with regression is to measure predictor variables for which there
+                                 are sound theoretical reasons for expecting them to predict the outcome. Run a regression
+                                 analysis in which all predictors are entered into the model and examine the output to see
+                                 which predictors contribute substantially to the model’s ability to predict the outcome.
+                                 Once you have established which variables are important, rerun the analysis including only
+                                 the important predictors and use the resulting parameter estimates to define your regres-
+                                 sion model. If the initial analysis reveals that there are two or more significant predictors,
+                                 then you could consider running a forward stepwise analysis (rather than forced entry) to
+                                 find out the individual contribution of each predictor.
+                                    I have spent a lot of time explaining the theory behind regression and some of the
+                                 diagnostic tools necessary to gauge the accuracy of a regression model. It is important
+                                 to remember that R may appear to be very clever, but in fact it is not. Admittedly, it can
+                                 do lots of complex calculations in a matter of seconds, but what it can’t do is control the
+                                 quality of the model that is generated – to do this requires a human brain (and preferably a
+                                 trained one). R will happily generate output based on any garbage you decide to feed into
+
+
+
+
+07-Field_R-4368-Ch-07.indd 276                                                                                                               29/02/2012 5:55:26 PM
+

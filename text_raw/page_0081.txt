@@ -1,0 +1,91 @@
+       46                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 2.8                              51
+                                                50
+        The confidence                          49
+        intervals of the                        48
+                                                47
+        sperm counts of                         46
+        Japanese quail                          45
+                                                44
+        (horizontal axis)                       43
+                                                42
+        for 50 different                        41
+        samples (vertical                       40
+                                                39
+        axis)                                   38
+                                                37
+                                                36                                                                                 These intervals
+                                                35
+                                                34                                                                                  don’t contain
+                                                33                                                                                 the ‘true’ value
+                                                32                                                                                   of the mean
+                                                31
+                                                30
+                                                29
+
+
+
+
+                                Sample Number
+                                                28
+                                                27
+                                                26
+                                                25
+                                                24
+                                                23
+                                                22
+                                                21
+                                                20
+                                                19
+                                                18
+                                                17
+                                                16
+                                                15
+                                                14
+                                                13
+                                                12
+                                                11
+                                                10
+                                                 9
+                                                 8
+                                                 7
+                                                 6
+                                                 5
+                                                 4
+                                                 3
+                                                 2
+                                                 1
+                                                 0
+                                                     0        5        10       15         20      25         30              35
+                                                                               Sperm (Millions)
+
+
+
+                                   Therefore, the confidence interval can easily be calculated once the standard deviation (s
+                                                                     –
+                                in the equation above) and mean (X in the equation) are known. However, in fact we use
+                                the standard error and not the standard deviation because we’re interested in the variability
+                                of sample means, not the variability in observations within the sample. The lower bound-
+                                ary of the confidence interval is, therefore, the mean minus 1.96 times the standard error,
+                                and the upper boundary is the mean plus 1.96 standard errors:
+                                                                                                 –
+                                                         lower boundary of confidence interval = X - (1.96 × SE)
+                                                                                                 –
+                                                         upper boundary of confidence interval = X + (1.96 × SE)
+
+                                  As such, the mean is always in the centre of the confidence interval. If the mean rep-
+                                resents the true mean well, then the confidence interval of that mean should be small.
+                                We know that 95% of confidence intervals contain the true mean, so we can assume this
+                                confidence interval contains the true mean; therefore, if the interval is small, the sample
+                                mean must be very close to the true mean. Conversely, if the confidence interval is very
+                                wide then the sample mean could be very different from the true mean, indicating that it is
+                                a bad representation of the population. You’ll find that confidence intervals will come up
+                                time and time again throughout this book.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 46                                                                                                                        29/02/2012 3:36:22 PM
+

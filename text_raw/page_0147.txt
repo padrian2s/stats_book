@@ -1,0 +1,61 @@
+     112                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 If you execute this command, you should find that your data has been restructured to look
+                                 like Figure 3.15.
+                                    To get data from a molten state into the wide format we use the cast() function, which
+                                 takes the general form:
+                                 newData<-cast(moltenData, variables coded within a single column ~
+                                 variables coded across many columns, value = "outcome variable")
+
+                                 This can be quite confusing. Essentially you write a formula that specifies on the left any
+                                 variables that do not vary within an entity. These are the variables that we specified in the id
+                                 option when we made the data molten. In other words, they are things that do not change
+                                 (such as name, gender) and that you would enter as a coding variable in the wide format. On
+                                 the right-hand side of the formula you specify any variable that represents something that
+                                 changes within the entities in your data set. These are the variables that we specified in the
+                                 measured option when we made the data molten. So these could be measures of the same vari-
+                                 able taken at different time points (such as in a repeated-measures or longitudinal design). In
+                                 other words, this is the variable that you would like to be split across multiple columns in the
+                                 wide format. The final option, value, enables you to specify a variable in the molten data that
+                                 contains the actual scores. In our current example we have only one outcome variable so we
+                                 don’t need to include this option (R will work out which column contains the scores), but it
+                                 is useful to know about if you have more complicated data sets that you want to restructure.
+                                    If we look at the data that we have just melted (restructuredData), we have four variables
+                                 (Figure 3.15):
+
+                                   MM   Person: This variable tells us to which person the data belong. Therefore, this variable
+                                        does not change within an entity (it identifies them).
+                                   MM   Gender: This variable tells us the gender of a person. This variable does not change
+                                        within an entity (for a given person its value does not change).
+                                   MM   variable: This variable identifies different time points at which life satisfaction was
+                                        measured. As such it does vary within each person (note that each person has four
+                                        different time points within the column labelled ‘variable’).
+                                   MM   value: This variable contains the life satisfaction scores.
+
+                                 Given that we put variables that don’t vary on the left of the formula and those that do on the
+                                 right, we need to put Gender and Person on the left, and variable on the right; our formula
+                                 will, therefore, be ‘Person + Gender ~ variable’. The variable called value contains the scores
+                                 that we want to restructure, so we can specify this by including the option value = “value”
+                                 (although note that because we have only one outcome variable we actually don’t need this
+                                 option, I’m including it just so you understand what it does). Our final command will be:
+                                 wideData<-cast(restructuredData, Person + Gender ~ variable, value = "value")
+
+                                 Executing this command creates a new dataframe (wideData) that should, hopefully, look
+                                 a bit like Figure 3.14.
+
+
+
+
+                            OLIVER TWISTED                      ‘Why don’t you teach us about reshape()?’ taunts Oliver. ‘Is
+                                                                it because your brain is the size of a grape?’ No, Oliver, it’s
+                            Please, Sir, can I                  because I think cast() and melt() are simpler. ‘Grape brain, grape
+                            have some more … data               brain, grape brain…’ sings Oliver as I reach for my earplugs.
+                            restructuring?                      It is true that there is a reshape() function that can be used to
+                                                                restructure data; there is a tutorial on the companion website.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 112                                                                                                                28/02/2012 3:26:05 PM
+

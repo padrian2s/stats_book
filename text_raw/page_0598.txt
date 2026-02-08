@@ -1,0 +1,51 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                             563
+
+
+
+                  13.4.3.   Repeated-measures ANOVA using R Commander 2
+                Figure 13.3 shows how to do repeated-measures ANOVA using R Commander: you can’t,
+                sad faces all round.
+
+                                                                                                                   FIGURE 13.3
+                                                                                                                   Repeated-
+                                                                                                                   measures
+                                                                                                                   ANOVA using R
+                                                                                                                   Commander
+
+
+
+
+                  13.4.4.   Entering the data 2
+                The data for the example can be found in the file Bushtucker.dat. You can load this data file
+                by setting your working directory to the appropriate location and executing:
+                bushData<-read.delim("Bushtucker.dat", header = TRUE)
+
+                I have structured the data in the format that you’d be most likely to use if you had entered
+                the data in another software package and followed the usual conventions. The data have
+                been entered in ‘wide’ format; that is, levels of the repeated-measures variable are spread
+                across different columns.
+                participant stick_insect kangaroo_testicle fish_eye witchetty_grub
+                P1            8                 7        1              6
+                P2            9                 5        2              5
+                P3            6                 2        3              8
+                P4            5                 3        1              9
+                P5            8                 4        5              8
+                P6            7                 5        6              7
+                P7           10                 2        7              2
+                P8           12                 6        8              1
+
+                These data were originally entered in Excel, and, as you can see, I created a column in
+                which I entered text that identifies each participant (P1, P2 etc.). The remaining four
+                columns represent each participant’s time to retch after consuming each of the four food
+                types. For example, participant 7 took 10 seconds to retch after the stick insect, 2 after the
+                kangaroo testicle and witchetty grub and 7 after the fish eye.
+                  Although the format of the data follows typical conventions, to run the analysis in R we need
+                the data to be in the long format. We can do this using the melt() function, which we’ve used
+                many times before (e.g., Chapter 3). Remember that in this function we specify columns in the
+                data that identify characteristics of the scores (such as from whom they originate) using the id
+
+
+
+
+13-Field_R-4368-Ch-13.indd 563                                                                                           29/02/2012 5:50:56 PM
+

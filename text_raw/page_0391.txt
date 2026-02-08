@@ -1,0 +1,61 @@
+      356                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                    We began the chapter by looking at why we can’t use linear regression when we have
+                                 a categorical outcome, but instead have to use binary logistic regression (two outcome
+                                 categories) or multinomial logistic regression (several outcome categories). We then
+                                 looked into some of the theory of logistic regression by looking at the regression equa-
+                                 tion and what it means. Then we moved onto assessing the model and talked about the
+                                 log-likelihood statistic and the associated chi-square test. I talked about different meth-
+                                 ods of obtaining equivalents to R2 in regression (Hosmer– Lemeshow, Cox–Snell and
+                                 Nagelkerke). We also discovered the z-statistic and odds ratio. The rest of the chapter
+                                 looked at three examples using R to carry out various logistic regressions. So, hopefully,
+                                 you should have a pretty good idea of how to conduct and interpret a logistic regression
+                                 by now.
+                                    Having decided that I was going to be a rock star I put on my little denim jacket with
+                                 Iron Maiden patches sewn onto it and headed off down the rocky road of stardom. The
+                                 first stop was … my school.
+
+
+
+
+                                 R packages used in this chapter
+                                  car                                     mlogit
+
+
+                                 R functions used in this chapter
+                                  anova()                                 hatvalues()
+                                  as.factor()                             head()
+                                  binomial()                              is.factor()
+                                  confint()                               log()
+                                  dfbeta()                                mlogit()
+                                  dffits()                                mlogit.data()
+                                  exp()                                   pchisq()
+                                  factor()                                relevel()
+                                  fitted()                                rstandard()
+                                  function()                              rstudent()
+                                  glm()                                   summary()
+                                                                          vif()
+
+
+                                 Key terms that I’ve discovered
+                                  −2LL                                    Main effect
+                                  Binary logistic regression              Maximum-likelihood estimation
+                                  Chi-square distribution                 Multinomial logistic regression
+                                  Complete separation                     Nagelkerke’s RN2
+                                  Cox and Snell’s RCS2
+                                                                          Normal distribution
+                                  Deviance                                Odds
+                                  Hosmer and Lemeshow’s RL2               Odds ratio
+                                  Interaction effect                      Polychotomous logistic regression
+                                  Likelihood                              Suppressor effects
+                                  Logistic regression                     Wald statistic
+                                  Log-likelihood                          z-statistic
+
+
+
+
+08-Field_R-4368-Ch-08.indd 356                                                                                                          29/02/2012 6:18:20 PM
+

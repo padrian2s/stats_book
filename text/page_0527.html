@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Marimea efectului d si r cu mes() pentru comparatii intre grupuri</h2>
+  <p>Pagina demonstreaza calculul d Cohen si r folosind functia mes() cu medii ajustate si deviatii standard estimate din erorile standard.</p>
+
+  <div class="highlight-box">
+    <strong>Estimarea deviatiilor standard din SE</strong>:
+    Formula: s = SE * sqrt(N). Din Output 11.4: SE = 0.596, 0.621, 0.503.
+    n &lt;- c(9, 8, 13);
+    SD estimate: adjustedMeans$se * sqrt(n) = 1.789, 1.756, 1.812.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functia mes() pentru comparatii intre grupuri</strong>:
+    Low vs. Placebo: mes(5.988, 4.152, 1.756, 1.789, 8, 9) -> d=1.04, r=.46;
+    High vs. Placebo: mes(6.184, 4.152, 1.812, 1.789, 13, 9) -> d=1.13, r=.48;
+    High vs. Low: mes(6.184, 5.988, 1.812, 1.756, 13, 8) -> d=0.11, r=.05.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare marimi efect</strong>:
+    Low vs. Placebo: d=1.04 (efect mare - ~1 deviatie standard diferenta);
+    High vs. Placebo: d=1.13 (efect mare - peste 1 deviatie standard);
+    High vs. Low: d=0.11 (efect foarte mic - ~0.1 deviatii standard).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Marimile efectului d arata ca atat doza mica cat si doza mare produc efecte mari comparativ cu placebo (d>1.0). Interesant, desi doza mica vs. placebo nu a atins semnificatia statistica la testul post hoc (p=.11), efectul este totusi mare (d=1.04). Aceasta ilustreaza ca semnificatia statistica si importanta practica sunt concepte diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Deviatiile standard ale mediilor ajustate nu sunt disponibile direct - trebuie estimate din erorile standard: SD = SE * sqrt(n). Aceasta estimare este aproximativa, mai ales cu n mic (sub 30). Cu medii ajustate si SD estimate, mes() calculeaza d Cohen si alte marimi de efect standardizate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Mereu raportati marimea efectului pe langa semnificatia statistica. Un efect nesemnificativ dar mare (ca Low vs. Placebo: p=.11, d=1.04) sugereaza ca lipsa semnificatiei se datoreaza puterii statistice insuficiente (esantion prea mic), nu absentei unui efect real.</p>
+    </div>
+  </div>
+</div>

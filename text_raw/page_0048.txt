@@ -1,0 +1,57 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?           13
+
+
+
+
+                                                   SELF-TEST
+
+                                                   ü What is the difference between reliability and validity?
+
+
+
+
+                1.6. Data collection 2: how to measure 1
+                  1.6.1. Correlational research methods 1
+                So far we’ve learnt that scientists want to answer questions, and that to do this they have
+                to generate data (be they numbers or words), and to generate good data they need to use
+                accurate measures. We move on now to look briefly at how the data are collected. If we
+                simplify things quite a lot then there are two ways to test a hypothesis: either by observing
+                what naturally happens, or by manipulating some aspect of the environment and observing
+                the effect it has on the variable that interests us.
+                   The main distinction between what we could call correlational or cross-sectional research
+                (where we observe what naturally goes on in the world without directly interfering with it)
+                and experimental research (where we manipulate one variable to see its effect on another)
+                is that experimentation involves the direct manipulation of variables. In correlational
+                research we do things like observe natural events or we take a snapshot of many vari-
+                ables at a single point in time. As some examples, we might measure pollution levels in a
+                stream and the numbers of certain types of fish living there; lifestyle variables (smoking,
+                exercise, food intake) and disease (cancer, diabetes); workers’ job satisfaction under differ-
+                ent managers; or children’s school performance across regions with different demograph-
+                ics. Correlational research provides a very natural view of the question we’re researching
+                because we are not influencing what happens and the measures of the variables should not
+                be biased by the researcher being there (this is an important aspect of ecological validity).
+                   At the risk of sounding like I’m absolutely obsessed with using Coke as a contraceptive
+                (I’m not, but my discovery that people in the 1950s and 1960s actually tried this has, I
+                admit, intrigued me), let’s return to that example. If we wanted to answer the question ‘Is
+                Coke an effective contraceptive?’ we could administer questionnaires about sexual prac-
+                tices (quantity of sexual activity, use of contraceptives, use of fizzy drinks as contracep-
+                tives, pregnancy, etc.). By looking at these variables we could see which variables predict
+                pregnancy, and in particular whether those reliant on Coca-Cola as a form of contraceptive
+                were more likely to end up pregnant than those using other contraceptives, and less likely
+                than those using no contraceptives at all. This is the only way to answer a question like this
+                because we cannot manipulate any of these variables particularly easily. Even if we could,
+                it would be totally unethical to insist on some people using Coke as a contraceptive (or
+                indeed to do anything that would make a person likely to produce a child that they didn’t
+                intend to produce). However, there is a price to pay, which relates to causality.
+
+
+
+                  1.6.2.   Experimental research methods 1
+                Most scientific questions imply a causal link between variables; we have seen already that
+                dependent and independent variables are named such that a causal connection is implied
+
+
+
+
+01-Field_R-4368-Ch-01.indd 13                                                                                      28/02/2012 3:23:03 PM
+

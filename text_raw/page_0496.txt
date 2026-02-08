@@ -1,0 +1,48 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                      461
+
+
+                        with one-way ANOVA. Read Labcoat Leni’s Real Research 15.2 to get the full story,
+                        then carry out two one-way ANOVAs and Bonferroni post hoc tests on the aforemen-
+                        tioned outcome variables. 2
+
+                Answers can be found on the companion website.
+
+
+
+                Further reading
+                Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                   might prefer his Fundamental statistics for the behavioral sciences, also in its 6th edition, 2007.
+                   Both are excellent texts that provide very detailed coverage of the standard variance approach to
+                   ANOVA but also the GLM approach that I have discussed.)
+                Iversen, G. R., & Norpoth, H. (1987). ANOVA (2nd ed.). Sage University Paper Series on Quantitative
+                   Applications in the Social Sciences, 07-001. Newbury Park, CA: Sage. (Quite high level, but a
+                   good read for those with a mathematical brain.)
+                Klockars, A. J., & Sax, G. (1986). Multiple comparisons. Sage University Paper Series on Quantitative
+                   Applications in the Social Sciences, 07-061. Newbury Park, CA: Sage. (High-level but thorough
+                   coverage of multiple comparisons – in my opinion this book is better than Toothaker for planned
+                   comparisons.)
+                Rosenthal, R., Rosnow, R. L., & Rubin, D. B. (2000). Contrasts and effect sizes in behavioural
+                   research: A correlational approach. Cambridge: Cambridge University Press. (Fantastic book on
+                   planned comparisons by three of the great writers on statistics.)
+                Rosnow, R. L., & Rosenthal, R. (2005). Beginning behavioral research: A conceptual primer (5th ed.).
+                   Upper Saddle River, NJ: Pearson/Prentice Hall. (Look, they wrote another great book!)
+                Toothaker, L. E. (1993). Multiple comparison procedures. Sage University Paper Series on Quantitative
+                   Applications in the Social Sciences, 07-089. Newbury Park, CA: Sage. (Also high level, but gives
+                   an excellent précis of post hoc procedures.)
+                Wright, D. B.,& London, K. (2009). First steps in statistics (2nd ed.). London: Sage. (If this chapter
+                   is too complex then Wright and London’s book is a very readable basic introduction to ANOVA.)
+
+
+
+
+                Interesting real research
+                Davies, P., Surridge, J., Hole, L., & Munro-Davies, L. (2007). Superhero-related injuries in paediat-
+                  rics: A case series. Archives of Disease in Childhood, 92(3), 242–243.
+                Gallup, G. G. J., Burch, R. L., Zappieri, M. L., Parvez, R., Stockwell, M., & Davis, J. A. (2003).
+                  The human penis as a semen displacement device. Evolution and Human Behavior, 24, 277–289.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 461                                                                                           29/02/2012 6:17:14 PM
+

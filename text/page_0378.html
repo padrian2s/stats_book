@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ajustarea Loftus-Masson -- Pas 4 si functia rmMeanAdjust()</h2>
+  <p>Pagina completeaza ajustarea cu pasul 4 (crearea valorilor ajustate) si prezinta functia rmMeanAdjust() pentru automatizare.</p>
+
+  <div class="highlight-box">
+    <strong>Pas 4 -- Valori ajustate:</strong> spiderWide$picture_adj &lt;- spiderWide$picture + spiderWide$adj; spiderWide$real_adj &lt;- spiderWide$real + spiderWide$adj. Mediile conditiilor raman neschimbate, dar error bar-urile se micsoreaza.
+  </div>
+  <div class="figure-box">
+    <strong>Figura 9.3:</strong> Error bar-urile ajustate nu se mai suprapun (spre deosebire de Fig. 9.2), reflectand sensibilitatea reala a designului cu masuri repetate.
+  </div>
+  <div class="highlight-box">
+    <strong>Functia rmMeanAdjust():</strong> Automatizeaza toti pasii. Primeste un dataframe cu doua coloane, returneaza valorile ajustate. Cod complet in R's Souls' Tip 9.1.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Dupa ajustare, mediile raman identice dar error bar-urile reflecta doar variabilitatea intra-subiect. Graficul ajustat arata clar separarea intre conditii pe care designul cu masuri repetate o capteaza. Functia rmMeanAdjust() poate fi reutilizata pentru orice pereche de variabile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Demonstratie vizuala puternica: aceleasi medii, aceleasi date, dar error bar-urile ajustate arata ce vede t-test-ul dependent -- ca diferenta intre conditii este mai mare decat variabilitatea intra-subiect.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Salvati functia rmMeanAdjust() in scripturile voastre. Folositi-o inainte de orice grafic error bar cu masuri repetate. Mentionati in legendele graficelor ca error bar-urile sunt ajustate Loftus-Masson.</p>
+    </div>
+  </div>
+</div>

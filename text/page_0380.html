@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Testul t ca model liniar general -- demonstratie cu regresia</h2>
+  <p>Pagina demonstreaza matematic ca t-test-ul este echivalent cu regresia liniara cu un predictor dicotomic (dummy variable).</p>
+
+  <div class="highlight-box">
+    <strong>Ecuatia (9.2):</strong> Anxiety_i = b0 + b1*Group_i + e_i. Cu grupul Picture codat 0 si Real Spider codat 1: b0 = media Picture (40), b1 = diferenta mediilor (47-40 = 7). t-test-ul verifica daca b1 = 0.
+  </div>
+  <div class="highlight-box">
+    <strong>Output 9.1 -- Regresie:</strong> lm(Anxiety ~ Group, data = spiderLong). Intercept = 40.000 (media Picture). GroupReal Spider = 7.000 (diferenta). t = 1.681, p = .107.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Demonstratie eleganta: regresia cu un predictor dummy produce exact acelasi rezultat ca t-test-ul. b0 = media grupului de referinta, b1 = diferenta intre medii, t-test-ul pe b1 = testul t. Toate procedurile statistice sunt variante ale aceluiasi model liniar general.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cohen (1968) a demonstrat unificarea statistica: t-test, ANOVA si regresia sunt toate cazuri ale modelului liniar general. Dummy coding (0/1) transforma o variabila categorica in predictor numeric. Interceptul = media grupului codat 0.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Puteti rula un t-test ca lm(outcome ~ group). Rezultatele sunt identice. Aceasta perspectiva va va ajuta sa intelegeti ANOVA (Capitolele 10-14) care este aceeasi logica cu mai multi predictori.</p>
+    </div>
+  </div>
+</div>

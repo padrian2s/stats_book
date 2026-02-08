@@ -1,0 +1,69 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                           893
+
+
+                                                                                                                 FIGURE 19.10
+                                 8000                                                              x3            Illustration of a
+                                                                                                                 first-order (linear,
+                                 6000                                                                            blue), second-
+                                                                                                                 order (quadratic,
+                                                                                                                 light blue) and
+                                 4000
+                                                                                                                 third-order (cubic,
+                                                                                                                 black) polynomial
+
+
+                                 2000
+
+
+
+                                 1000
+
+                                  700
+
+                                  400                                                              x2
+
+
+                                  200
+
+                                  100
+                                   50
+
+                                   20                                                              x
+
+
+
+                                        1         2       3      4        5   10     15       20
+
+
+
+                the graph to fit all three curves on the same diagram). This observation highlights the fact
+                that any growth curve higher than a quadratic (or possibly cubic) trend is very unrealistic
+                in real data. By fitting a growth model to the data we can see which trend best describes
+                the growth of an outcome variable over time (though no one will believe that a significant
+                fifth-order polynomial is telling us anything meaningful about the real world!).
+                   The growth curves that we have described might seem familiar to you: they
+                are the same as the trends that we described for ordered means in section 10.4.5.                  What is a
+                What we are discussing now is really no different. There are just two important                  growth curve?
+                things to remember when fitting growth curves: (1) you can fit polynomials up
+                to one less than the number of time points that you have; and (2) a polynomial
+                is defined by a simple power function. On the first point, this means that with
+                three time points you can fit a linear and quadratic growth curve (or a first- and
+                second-order polynomial), but you cannot fit any higher-order growth curves.
+                Similarly, if you have six time points you can fit up to a fifth-order polynomial.
+                This is the same basic idea as having one less contrast than the number of groups
+                in ANOVA (see section 10.4).
+                   On the second point, we have to define growth curves manually in multilevel models in
+                R: there is not a convenient option that we can select to do it for us. However, this is quite
+                easy to do. If time is our predictor variable, then a linear trend is tested by including this
+                variable alone. A quadratic or second-order polynomial is tested by including a predictor
+                that is time2, a cubic or third-order polynomial is tested by including a predictor that is
+                time3 and so on. So any polynomial is tested by including a variable that is the predictor to
+                the power of the order of polynomial that you want to test: for a fifth-order polynomial we
+                need a predictor of time5 and for an n-order polynomial we would have to include timen as
+                a predictor. Hopefully you get the general idea.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 893                                                                                           29/02/2012 6:00:41 PM
+

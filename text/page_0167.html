@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Salvarea Graficelor și Tutorialul Practic ggplot2</h2>
+
+  <p>Pagina continuă cu detalii despre ggsave() (dimensiuni, locații de salvare) și începe un tutorial practic pas cu pas cu datele despre narcisism și Facebook.</p>
+
+  <div class="highlight-box">
+    <strong>Salvarea cu dimensiuni specifice:</strong>
+    <code>ggsave("grafic.tiff", width = 2, height = 2)</code> — Exportă o imagine de 2x2 inci.
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 4.1 — Definirea unui director pentru imagini:</strong>
+    <code>imageDirectory &lt;- file.path(Sys.getenv("HOME"), "Documents", "Academic", "Books", "Discovering Statistics", "DSUR I Images")</code>
+    — Creează o cale inteligentă care funcționează pe Mac și Windows.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Încărcarea datelor Facebook:</strong>
+    <code>facebookData &lt;- read.delim("FacebookNarcissism.dat", header = TRUE)</code>
+    — Dataframe cu 4 variabile: id, NPQC_R_Total (narcisism), Rating_Type (tip de evaluare), Rating (scor 1-5).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcțiile file.path() și Sys.getenv() permit crearea de căi de fișiere portabile între sisteme de operare diferite. Tutorialul folosește un studiu real despre relația dintre narcisism și evaluările fotografiilor de profil pe Facebook.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sys.getenv("HOME") returnează directorul home al utilizatorului curent, iar file.path() conectează directoarele cu separatorul corect (/ pe Mac/Linux, \\ pe Windows). Aceasta este o practică bună pentru scripts reproductibile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Crearea unui director dedicat imaginilor este o practică excelentă de organizare. Stocarea căii într-un obiect (imageDirectory) permite reutilizarea sa în tot scriptul. Acest pattern evită scrierea repetată a căilor complete și face scriptul mai ușor de modificat.</p>
+    </div>
+  </div>
+</div>

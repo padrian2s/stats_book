@@ -1,0 +1,63 @@
+     640                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 with a lot of charisma, regardless of how they look (and are unenthusiastic about dating
+                                 people without charisma regardless of how attractive they look). The only consistency
+                                 between men and women is when there is some charisma (but not lots), in which case
+                                 for both genders the attractiveness influences how enthusiastic they are about dating the
+                                 person.
+                                    What should be even clearer from this chapter is that when more than two independent
+                                 variables are used in a model, it yields complex interaction effects that require a great deal
+                                 of concentration to interpret (imagine interpreting a four-way interaction). Therefore, it
+                                 is essential to take a systematic approach to interpretation, and plotting graphs is a par-
+                                 ticularly useful way to proceed. It is also advisable to think carefully about the appropriate
+                                 contrasts to use to answer the questions you have about your data. It is these contrasts that
+                                 will help you to interpret interactions, so make sure you select sensible ones.
+
+
+
+
+                                 CRAMMING SAM’S TIPS                           Multilevel models
+
+
+
+           • The multilevel model approach is a more flexible approach to analysing mixed designs. You can also forget about sphericity.
+           • It makes it easy to include contrasts to break apart interaction effects. Set appropriate contrasts for all predictors before you
+             begin.
+           • Build the model up one predictor at a time so that you can test the overall effect of each predictor.
+           • If you build models up hierarchically, you can compare them using the anova() function. If each model contains only one
+             additional predictor then by comparing models you can see the effect of each predictor as it is added to the model.
+           • When you have a model with all predictors and interactions included, you can look at the model parameters to see the con-
+             trasts that you have set. These will help you to break down any interaction effects. If a contrast has a value of p less than .05
+             we consider it significant.
+           • Begin by interpreting the highest-order effect (i.e., the significant interaction that contains the most predictors). You should
+             not interpret any lower order effects contained within that interaction. For example, if the a × b interaction is significant then
+             don’t interpret the main effects of a or b; similarly if the a × b × c interaction is significant then don’t interpret the a × b, a ×
+             c, or b × c interactions or the main effects of a, b or c.
+
+
+
+
+                                 14.7. Calculating effect sizes 3
+                                 I keep emphasizing the fact that effect sizes are really more useful when they summarize a
+                                 focused effect. This also gives me a useful excuse to circumvent the complexities of omega
+                                 squared in mixed designs (it’s the road to madness, I assure you). Therefore, just calculate
+                                 effect sizes for your contrasts when you’ve got a factorial design (and any main effects
+                                 that compare only two groups).4 Output 14.4 shows the values for several contrasts, all
+                                 of which have a t-value and associated degrees of freedom. We can compute approximate
+                                 effect sizes in the same way that we did for repeated-measures designs, using:
+
+                                             t2
+                                     r=
+                                           t 2 + df
+
+                                 4
+                                  Of course if you have used ezANOVA() then you could report generalized eta squared for your effects (ges in
+                                 Output 14.2); however, I question how useful this kind of effect size is for effects with more than two groups,
+                                 and for interaction terms.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 640                                                                                                                             28/02/2012 3:44:27 PM
+

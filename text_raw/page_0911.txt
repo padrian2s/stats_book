@@ -1,0 +1,60 @@
+     876                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Surgery). Therefore, we could fit the same model but using the lm() function that we first
+                                 encountered in Chapter 7.
+                                 surgeryLinearModel<-lm(Post_QoL ~ Surgery, data = surgeryData)
+                                 summary(surgeryLinearModel)
+
+                                    We have used the function lm (linear model) to create an object called surgeryLinear­
+                                 Model. The commands in brackets tell lm() what model we want to fit; as we have seen
+                                 elsewhere in this book, the ‘~’ means ‘predicted from’. So, we have specified that we
+                                 want Post_QoL predicted from Surgery. In other words, we have simply written out the
+                                 linear model in equation (19.1) but without the bs. The rest of the options simply tell
+                                 lm() to fit the model on the dataframe that we just created (data = surgeryData). Finally
+                                 summary(surgeryLinearModel) prints the model parameters to the R console.
+                                    Output 19.2 shows the main table for the model. Compare this table with Output 19.1
+                                 and you’ll see that there is basically no difference: we get a non-significant effect of surgery
+                                 with an F of 0.33, and a p of .56. The point I want you to absorb here is that if we ignore
+                                 the hierarchical structure of the data then what we are left with is something very familiar:
+                                 an ANOVA/regression. The numbers are more or less exactly the same; all that has changed
+                                 is that we have used different commands to get to the same end point.
+                                 Coefficients:
+                                                         Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)              59.2710     0.8134 72.869    <2e-16 ***
+                                 Surgery[T.Waiting List]   0.6449     1.1222   0.575    0.566
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Residual standard error: 9.31 on 274 degrees of freedom
+                                 Multiple R-squared: 0.001204,    Adjusted R-squared: -0.002442
+                                 F-statistic: 0.3302 on 1 and 274 DF, p-value: 0.566
+                                 Output 19.2
+
+
+
+
+                                  19.6.5.   Ignoring the data structure: ANCOVA 2
+                                 We have seen that there is no effect of cosmetic surgery on quality of life, but we did not
+                                 take into account the quality of life before surgery. Let’s, therefore, extend the example
+                                 a little to look at the effect of the surgery on quality of life while taking into account the
+                                 quality of life scores before surgery. Our model is now described by equation (19.8). You
+                                 could do this analysis with an ANCOVA, using the aov() function or as a linear model using
+                                 the lm() function. As in the previous section we’ll run the analysis both ways, just to illus-
+                                 trate that we’re doing the same thing when we run a hierarchical model.
+
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Using what you know about ANCOVA, conduct a
+                                                              one-way ANCOVA using Surgery as the predictor,
+                                                              Post_QoL as the outcome and Base_QoL as the
+                                                              covariate.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 876                                                                                                               29/02/2012 6:00:37 PM
+

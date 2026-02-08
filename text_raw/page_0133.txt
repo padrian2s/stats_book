@@ -1,0 +1,66 @@
+       98                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                           R’s Souls’ Tip 3.11             CSV and tab-delimited file formats 1
+
+
+            Comma-separated values (CSV) and tab-delimited file formats are really common ways to save data. Most soft-
+            ware that deals with numbers will recognize these formats, and when exporting and importing data it is wise to
+            chose one of them. The beauty of these formats is that they store the data as plain text, without any additional
+            nonsense that might confuse a particular piece of software. The formats differ only in which character is used to
+            separate different values (CSV uses a comma, tab-delimited uses a tab space). If we think back to our Metallica
+            data, this would be stored in a tab-delimited file as:
+            Name Age childAge fatherhoodAge
+            Lars 47 12 35
+            James 47 12 35
+            Kirk 48 4 44
+            Rob   46 6 40
+
+                Notice that each piece of data is separated by a tab space. In a CSV file, the data would look like this:
+            Name,Age,childAge,fatherhoodAge
+            Lars,47,12,35
+            James,47,12,35
+            Kirk,48,4,44
+            Rob,46,6,40
+
+            The information is exactly the same as the tab-delimited file, except that a comma instead of a tab separates
+            each value. When a piece of software (R, Excel, SPSS, etc.) reads the file like this into a spreadsheet, it knows
+            (although sometimes you have to tell it) that when it ‘sees’ a comma or a tab it simply places the next value in a
+            different column than the previous one.
+
+
+
+                                Setwd("C:/Users/Andy F/Documents/Data/R Book Examples")
+
+                                then we could access the file by executing this less cumbersome command:
+                                lecturerData<-read.csv("Lecturer Data.csv", header = TRUE)
+
+                                The header = TRUE in the command tells R that the data file has variable names in the
+                                first row of the file (if you have saved the file without variable names then you should use
+                                header = FALSE). If you’re really struggling with the concept of file paths, which would be
+                                perfectly understandable, then see R’s Souls’ Tip 3.12.
+                                   Let’s look at the data:
+                                > lecturerData
+                                     name birth_date          job friends alcohol income                  neurotic
+                                1 Ben      03-Jul-77           1       5      10 20000                       10
+                                2 Martin 24-May-69             1       2      15 40000                       17
+                                3 Andy     21-Jun-73           1       0      20 35000                       14
+                                4 Paul     16-Jul-70           1       4       5 22000                       13
+                                5 Graham 10-Oct-49             1       1      30 50000                       21
+                                6 Carina 05-Nov-83             2      10      25   5000                       7
+                                7 Karina 08-Oct-87             2      12      20    100                      13
+                                8 Doug     23-Jan-89           2      15      16   3000                       9
+                                9 Mark     20-May-73           2      12      17 10000                       14
+                                10 Zoe     12-Nov-84           2      17      18     10                      13
+
+                                  Note that the dates have been imported as strings, and the job variable contains num-
+                                bers. So that R knows that this variable is a factor we would have to convert it using the
+                                factor() function.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 98                                                                                                              28/02/2012 3:24:48 PM
+

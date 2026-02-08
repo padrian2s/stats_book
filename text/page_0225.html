@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Cramming Sam — Rezumat Omogenitatea Varianțelor</h2>
+  <p>Pagina oferă sfaturile rezumate ale lui Cramming Sam despre presupunerea de omogenitate a varianțelor.</p>
+  <div class="highlight-box">
+    <strong>Cramming Sam's Tips — Omogenitatea varianțelor:</strong>
+    <ul>
+      <li>Omogenitatea varianțelor = presupunerea că dispersia scorurilor este similară în toate grupurile</li>
+      <li>Testată cu testul Levene: <code>leveneTest()</code> din pachetul car</li>
+      <li>p > .05 → varianțe omogene (presupunerea respectată)</li>
+      <li>p < .05 → varianțe heterogene (presupunerea încălcată)</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Omogenitatea varianțelor este o presupunere esențială pentru ANOVA și t-test. Testul Levene este instrumentul standard de verificare. Când este încălcată, sunt disponibile corecții (Welch) sau alternative non-parametrice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Omogenitatea varianțelor este mai importantă când grupurile au dimensiuni diferite. Când grupurile sunt egale ca dimensiune, testele parametrice sunt mai robuste la eterogenitatea varianțelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați omogenitatea ÎNTOTDEAUNA înainte de ANOVA. Dacă testul Levene este semnificativ, folosiți versiunea Welch a ANOVA-ului (<code>oneway.test()</code> în R) sau teste post-hoc robuste (Games-Howell).</p>
+    </div>
+  </div>
+</div>

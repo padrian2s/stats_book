@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Datele spider si formatul de date pentru t-test</h2>
+  <p>Pagina prezinta datele experimentului cu paianjeni (Tabelul 9.1) in format lung si introduce formatul wide pentru masuri repetate (Tabelul 9.2).</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 9.1 (format lung):</strong> 24 participanti: 12 in grupul Picture (scoruri: 30-55) si 12 in grupul Real Spider (scoruri: 30-65). Fiecare rand = un participant diferit. Coloane: Participant, Group, Anxiety.
+  </div>
+  <div class="highlight-box">
+    <strong>Tabelul 9.2 (format wide):</strong> Aceleasi scoruri, dar aranjate ca si cum ar fi de la aceiasi 12 participanti. Coloane: Participant, Picture (scor anxietate), Real (scor anxietate). Fiecare rand = un participant cu ambele masuratori.
+  </div>
+  <div class="highlight-box">
+    <strong>Distinctia cheie:</strong> Datele sunt identice numeric; doar interpretarea difera. In formatul lung -- participanti diferiti in fiecare conditie. In formatul wide -- aceiasi participanti in ambele conditii.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exemplul spider este folosit pe tot parcursul capitolului pentru a ilustra ambele tipuri de t-test. Aceleasi date numerice sunt tratate ca fiind independente (participanti diferiti) sau dependente (aceiasi participanti), demonstrand cum designul afecteaza analiza statistica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formatul lung: o coloana pentru grup, una pentru scor -- necesar pentru t-test independent. Formatul wide: o coloana per conditie -- necesar pentru t-test dependent in R Commander. Functia t.test() din R accepta ambele formate pentru ambele teste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi spiderLong.dat pentru analize independente si spiderWide.dat pentru analize dependente. Verificati ca datele sunt corect introduse cu str() si head() inainte de a rula analizele.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Importul din SPSS - detalii (continuare Sectiunea 3.7.2)</h2>
+  <p>Detalii despre importul din SPSS: datele de tip data apar ca numere ciudate (zile de la o data de referinta). Conversia: lecturerData$birth_date &lt;- as.Date(as.POSIXct(lecturerData$birth_date, origin="1582-10-14")).</p>
+
+  <div class="highlight-box">
+    <strong>Problema datelor din SPSS</strong>: R stocheaza datele ca zile relative la 1 ianuarie 1970. SPSS foloseste o alta referinta. Rezultatul: datele apar ca numere mari. Solutia: convertiti cu as.Date(as.POSIXct(..., origin="1582-10-14")).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Importul din SPSS are avantajul ca factorii sunt importati automat cu etichete (use.value.labels = TRUE), evitand conversia manuala. Dezavantajul: datele calendaristice necesita conversie suplimentara.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sectiunea 3.7.3 arata importul prin R Commander: Data > Import data ofera optiuni pentru text, SPSS, Minitab, Stata si Excel. Interfata GUI simplifica procesul de import pentru incepatori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>haven::read_sav() din tidyverse gestioneaza automat datele si factorii din SPSS, evitand problemele de conversie. Recomandam haven in loc de foreign pentru importul din SPSS.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+     874                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+       FIGURE 19.7
+       Data layout
+       for multilevel
+       modelling with no
+       repeated measure
+
+
+
+
+                                  19.6.3.   Picturing the data 2
+                                 Before we begin the analysis it’s a good idea to have a look at the data. Our main example looks
+                                 at Surgery and baseline quality of life (Base_QoL) as a predictors of quality of life after surgery
+                                 (Post_QoL). Remember that the surgery was conducted at one of 10 clinics. Therefore, to begin
+                                 with we could simply look at the relationship between baseline quality of life and post-surgery
+                                 quality of life separately for the two surgery conditions (cosmetic surgery vs. waiting list). We
+                                 might also want to graph this separately for the 10 clinics. We can use what we learnt about
+                                 ggplot2 in Chapter 4 to produce this plot; the resulting graph is shown in Figure 19.8.
+
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Using what you know about ggplot2, produce
+                                                               the graph described above. Display the levels of
+                                                               Surgery_Text in colours, and use Clinic to produce
+                                                               different graphs within a grid.
+
+
+
+
+                                  19.6.4.   Ignoring the data structure: ANOVA 2
+                                 First of all, let’s ground the example in something very familiar to us: ANOVA. Let’s say for
+                                 the time being that we were interested only in the effect that surgery has on post-operative
+                                 quality of life. We could analyse this with a simple one-way independent ANOVA (or
+                                 indeed a t-test), and the model is described by equation (19.1).
+
+
+
+
+19-Field_R-4368-Ch-19.indd 874                                                                                                                 29/02/2012 6:00:34 PM
+

@@ -1,0 +1,71 @@
+     420                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                                                     Chunk 1                       Chunk 2
+                                                                       vs.                                         Contrast 1
+                                               Low Dose + High Dose                Placebo
+
+
+
+
+                                 Therefore, the first chunk of variation contains the two experimental groups, and the
+                                 second chunk contains only the placebo group. Rule 2 states that we should assign one
+                                 chunk positive weights, and the other negative. It doesn’t matter which way round we
+                                 do this, but for convenience let’s assign chunk 1 positive weights, and chunk 2 negative
+                                 weights:
+
+
+
+                                                     Chunk 1                      Chunk 2
+                                                                      vs.                                       Contrast 1
+                                               Low Dose + High Dose               Placebo
+
+
+
+                                                     Positive                     Negative                   Sign of Weight
+
+
+
+                                   Using rule 5, the weight we assign to the groups in chunk 1 should be equivalent to the
+                                 number of groups in chunk 2. There is only one group in chunk 2 and so we assign each
+                                 group in chunk 1 a weight of 1. Likewise, we assign a weight to the group in chunk 2 that is
+                                 equal to the number of groups in chunk 1. There are two groups in chunk 1 so we give the
+                                 placebo group a weight of 2. Then we combine the sign of the weights with the magnitude
+                                 to give us weights of −2 (placebo), 1 (low dose) and 1 (high dose):
+
+
+
+
+                                                     Chunk 1                      Chunk 2
+                                                                      vs.                                       Contrast 1
+                                               Low Dose + High Dose               Placebo
+
+
+
+                                                     Positive                     Negative                   Sign of Weight
+
+
+                                                        1                            2                          Magnitude
+
+
+                                                       +1                            −2                           Weight
+
+
+
+                                 Rule 3 states that for a given contrast, the weights should add up to zero, and by following
+                                 rules 2 and 5 this rule will always be followed (if you haven’t followed these rules prop-
+                                 erly then this will become clear when you add the weights). So, let’s check by adding the
+                                 weights: sum of weights = 1 + 1 − 2 = 0.
+                                    The second contrast was to compare the two experimental groups and so we want to
+                                 ignore the placebo group. Rule 4 tells us that we should automatically assign this group a
+                                 weight of 0 (because this will eliminate this group from any calculations). We are left with
+                                 two chunks of variation: chunk 1 contains the low-dose group and chunk 2 contains the
+                                 high-dose group. By following rules 2 and 5 it should be obvious that one group is assigned
+
+
+
+
+10-Field_R-4368-Ch-10.indd 420                                                                                                                29/02/2012 6:16:41 PM
+

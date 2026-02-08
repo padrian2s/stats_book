@@ -1,0 +1,63 @@
+     142                                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                                                     SELF-TEST
+
+                                                                     ü Go back to the Facebook narcissism data from the
+                                                                       earlier tutorial. Plot a graph that shows the pattern in
+                                                                       the data using only a line.
+                                                                     ü Plot different coloured lines for the different types of
+                                                                       rating (cool, fashionable, attractive, glamorous).
+                                                                     ü Add a layer displaying the raw data as points.
+                                                                     ü Add labels to the axes.
+
+
+
+
+                                 4.6. Histograms: a good way to spot obvious
+                                 problems 1
+                                 In this section we’ll look at how we can use frequency distributions to screen our data.8
+                                 We’ll use an example to illustrate what to do. A biologist was worried about the poten-
+                                 tial health effects of music festivals. So, one year she went to the Download Music
+                                 Festival9 (for those of you outside the UK, you can pretend it is Roskilde Festival, Ozzfest,
+                                 Lollopalooza, Wacken or something) and measured the hygiene of 810 concert-goers over
+                                 the three days of the festival. In theory each person was measured on each day but because
+                                 it was difficult to track people down, there were some missing data on days 2 and 3.
+                                 Hygiene was measured using a standardized technique (don’t worry, it wasn’t licking the
+                                 person’s armpit) that results in a score ranging between 0 (you smell like a corpse that’s
+                                 been left to rot up a skunk’s arse) and 4 (you smell of sweet roses on a fresh spring day).
+                                 Now I know from bitter experience that sanitation is not always great at these places (the
+                                 Reading Festival seems particularly bad) and so this researcher predicted that personal
+                                 hygiene would go down dramatically over the three days of the festival. The data file,
+                                 DownloadFestival.dat, can be found on the companion website. We encountered histo-
+                                 grams (frequency distributions) in Chapter 1; we will now learn how to create one in R
+                                 using these data.
+
+
+                                                                       SELF-TEST
+
+                                                                       ü What does a histogram show?
+
+
+
+
+                                   Load the data into a dataframe (which I’ve called festivalData); if you need to refresh
+                                 your memory on data files and dataframes see section 3.5. Assuming you have set the
+                                 working directory to be where the data file is stored, you can create the dataframe by
+                                 executing this command:
+                                 festivalData <- read.delim("DownloadFestival.dat", header = TRUE)
+
+                                 Now we need to create the plot object and define any aesthetics that apply to the plot as
+                                 a whole. I have called the object festivalHistogram, and have created it using the ggplot()
+
+                                 8
+                                     An alternative way to graph the distribution is a density plot, which we’ll discuss later.
+                                 9
+                                     http://www.downloadfestival.co.uk
+
+
+
+
+04-Field_R-4368-Ch-04.indd 142                                                                                                                                28/02/2012 8:06:21 PM
+

@@ -1,0 +1,60 @@
+         x                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                              7.9.3.     Assessing the assumption of independence 2                                         291
+                                              7.9.4.     Assessing the assumption of no multicollinearity 2                                 292
+                                              7.9.5.     Checking assumptions about the residuals 2                                         294
+                                              7.9.6.     What if I violate an assumption? 2                                                 298
+                                      7.10.   Robust regression: bootstrapping 3                                                            298
+                                      7.11.   How to report multiple regression 2                                                           301
+                                      7.12.   Categorical predictors and multiple regression 3                                              302
+                                              7.12.1. Dummy coding 3                                                                        302
+                                              7.12.2. Regression with dummy variables 3                                                     305
+                                              What have I discovered about statistics? 1                                                    308
+                                              R packages used in this chapter                                                               309
+                                              R functions used in this chapter                                                              309
+                                              Key terms that I’ve discovered                                                                309
+                                              Smart Alex’s tasks                                                                            310
+                                              Further reading                                                                               311
+                                              Interesting real research                                                                     311
+
+
+                                  8		 Logistic regression                                                                                 312
+                                      8.1.    What will this chapter tell me? 1                                                             312
+                                      8.2.    Background to logistic regression 1                                                           313
+                                      8.3.    What are the principles behind logistic regression? 3                                         313
+                                              8.3.1.     Assessing the model: the log-likelihood statistic 3                                315
+                                              8.3.2.     Assessing the model: the deviance statistic 3                                      316
+                                              8.3.3.     Assessing the model: R and R2 3                                                    316
+                                              8.3.4.     Assessing the model: information criteria 3                                        318
+                                              8.3.5.     Assessing the contribution of predictors: the z-statistic 2                        318
+                                              8.3.6.     The odds ratio 3                                                                   319
+                                              8.3.7.     Methods of logistic regression 2                                                   320
+                                      8.4.    Assumptions and things that can go wrong 4                                                    321
+                                              8.4.1.     Assumptions 2                                                                      321
+                                              8.4.2.     Incomplete information from the predictors 4                                       322
+                                              8.4.3.     Complete separation 4                                                              323
+                                      8.5.    Packages used in this chapter 1                                                               325
+                                      8.6.    Binary logistic regression: an example that will make you feel eel 2                          325
+                                              8.6.1.     Preparing the data                                                                 326
+                                              8.6.2.     The main logistic regression analysis 2                                            327
+                                              8.6.3.     Basic logistic regression analysis using R 2                                       329
+                                              8.6.4.     Interpreting a basic logistic regression 2                                         330
+                                              8.6.5.     Model 1: Intervention only 2                                                       330
+                                              8.6.6.     Model 2: Intervention and Duration as predictors 2                                 336
+                                              8.6.7.     Casewise diagnostics in logistic regression 2                                      338
+                                              8.6.8.     Calculating the effect size 2                                                      341
+                                      8.7.    How to report logistic regression 2                                                           341
+                                      8.8.    Testing assumptions: another example 2                                                        342
+                                              8.8.1.     Testing for multicollinearity 3                                                    343
+                                              8.8.2.     Testing for linearity of the logit 3                                               344
+                                      8.9.    Predicting several categories: multinomial logistic regression 3                              346
+                                              8.9.1.     Running multinomial logistic regression in R 3                                     347
+                                              8.9.2.     Interpreting the multinomial logistic regression output 3                          350
+
+
+
+
+00-Field_R-4368-Prelims.indd 10                                                                                                               29/02/2012 5:52:40 PM
+

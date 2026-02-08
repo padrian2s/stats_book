@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Ce faci când asumpțiile sunt violate? Introducere în bootstrapping</h2>
+  <p>Pagina discută opțiunile când asumpțiile regresiei sunt violate: transformări, regresie logistică, regresie robustă (bootstrapping). Se introduce metoda bootstrap pentru regresie.</p>
+
+  <div class="highlight-box">
+    <strong>Opțiuni pentru asumpții violate:</strong> (1) Heteroscedasticitate/non-normalitate → transformări ale datelor; (2) Non-liniaritate → regresie logistică (capitolul următor); (3) General → regresie robustă prin bootstrapping.
+  </div>
+  <div class="highlight-box">
+    <strong>Bootstrapping pentru regresie:</strong> Funcția boot() cu forma: object &lt;- boot(data, function, replications). Aceeași procedură ca pentru corelații (Cap. 6), dar se bootstrap coeficienții de regresie (intercept + b-uri).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Chiar dacă modelul se potrivește bine datelor, asumpțiile violate împiedică generalizarea. Bootstrapping rezolvă problema asumpțiilor distribuționale: re-eșantionează datele de mii de ori pentru a estima intervalele de încredere empiric, fără a presupune normalitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Bootstrapping nu rezolvă toate problemele (non-liniaritate necesită alt model, nu doar altă metodă de estimare). Dar elimină dependența de asumptia normalității erorilor. 2000 de replici bootstrap este un compromis bun între precizie și timp de calcul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Când asumpțiile sunt violate: (1) Încercați transformări (log, rădăcină pătrată); (2) Verificați dacă modelul alternativ (logistic, nelinear) este mai adecvat; (3) Folosiți bootstrapping ca metodă robustă. Raportați rezultatele bootstrap alături de cele clasice.</p>
+    </div>
+  </div>
+</div>

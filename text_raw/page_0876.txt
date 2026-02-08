@@ -1,0 +1,63 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                                   841
+
+
+                This command will create an object called catTable, which takes the justCats dataframe
+                and classifies cases based on levels of the variables Training and Dance. If you look at
+                catTable by executing its name, you’ll see that it is a very simple table of counts:
+                                     Dance
+                Training               No Yes
+                  Affection as Reward 114 48
+                  Food as Reward       10 28
+
+                   We input this object into loglm(). We are going to run two loglinear analyses. First, we’ll
+                run the saturated model. As explained earlier in this chapter, this model will be able to
+                reproduce the proportions exactly and hence the chi-square test will be zero, with a p-value
+                equal to 1. In the second model, we will remove the interaction effect leaving only the
+                effects of Dance and Training.
+                   When creating loglinear models, we use a formula, in the same way that we have
+                throughout this book when using functions like lm() and glm(). We have seen that usually
+                we write models as ‘outcome ~ predictor(s)’; however, in loglinear analysis there is no
+                outcome (dependent) variable because we’re predicting the frequency of cases in different
+                combinations of the predictors. Therefore, we don’t include anything on the left of the
+                tilde. In general, we’d write something like ‘~ a + b’ in which a and b are predictor vari-
+                ables; because we want all of the effects in the saturated model, our model will be ~Dance
+                + Training + Training:Dance. We can, therefore create this model by executing:4
+                catSaturated<-loglm(~ Training + Dance + Training:Dance, data = catTable,
+                fit = TRUE)
+
+                   In the second model, we remove the interaction effect and have only Training and Dance
+                as predictors. In doing so we should be able to predict the proportion of individuals in each
+                category by knowing the proportion of cats who were trained each way, and the propor-
+                tion of cats who danced. So if 19% of the cats were trained with food, and 38% of the cats
+                danced, we would expect to know how many cats had food as training and danced, how
+                many had food as training and did not dance, how many had affection and danced, and
+                how many had affection and did not dance. In fact, we’d expect 38% of the cats that had
+                food as training to have danced, and 38% of the cats that had affection as training to have
+                danced. We can obtain these expected values by adding fit = TRUE to the loglm() function,
+                which tells the command to also calculate the fitted (expected) values. We’ll compare these
+                values with the proportions that we have, and we’ll do a significance test to see if they
+                differ. (That’s exactly what we do in the chi-square test.) We create this new model in the
+                same way as the saturated model, except that we change the name of the model, and we
+                omit the interaction term:
+                catNoInteraction<-loglm(~ Training + Dance, data = catTable, fit = TRUE)
+
+                   Finally, we can create a mosaic plot. A mosaic plot is a graphical representation of fre-
+                quency data. Essentially, a square is divided up into portions, where the size of each portion
+                represents the number of cases (or expected frequencies) relative to the total. Figure 18.3
+                shows some examples of mosaic plots. In the top left the big square has been divided up
+                into four shaded squares of equal size: the fact the squares are equal size tells us that there
+                are an equal number of cats who danced and didn’t dance and were trained with food and
+                affection. In the top right, the two squares under ‘affection’ are wider than those under
+                ‘food’, but the height of the squares on the dance/no dance dimension are equal. This tells
+                us that there were more cats trained with affection than food (because on this dimension
+
+                4
+                 Given what you have already learnt about specifying models it should be clear that you could specify the full
+                model as follows (because Training*Dance will include the main effects automatically):
+                catSaturated<-loglm(~Training*Dance, data = catTable, fit = TRUE)
+
+
+
+
+18-Field_R-4368-Ch-18.indd 841                                                                                                   29/02/2012 6:39:57 PM
+

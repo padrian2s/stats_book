@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Deviance si compararea modelelor in regresia logistica</h2>
+  <p>Pagina introduce statistica deviance (-2LL) si explica cum se compara modele prin diferenta de deviance, care are distributie chi-patrat.</p>
+
+  <div class="definition-box">
+    <strong>Deviance (-2LL):</strong> deviance = -2 x log-likelihood. Are distributie chi-patrat, facilitand calculul semnificatiei.
+  </div>
+  <div class="highlight-box">
+    <strong>Compararea modelelor (ecuatia 8.6):</strong> chi-patrat = (-2LL(baseline)) - (-2LL(nou)). df = k_nou - k_baseline. Modelul baseline contine doar constanta. Diferenta semnificativa = modelul cu predictori este mai bun.
+  </div>
+  <div class="highlight-box">
+    <strong>R si R-patrat in regresia logistica:</strong> R-statistic = corelatia partiala intre rezultat si predictori. Hosmer-Lemeshow R²L = (-2LL(model)) / (-2LL(baseline)). Masoara reducerea proportionala a log-likelihood-ului.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Deviance (-2LL) este masura centrala de evaluare in regresia logistica. Compararea deviance-ului intre modelul baseline (doar constanta) si modelul cu predictori arata daca predictorii imbunatatesc prezicerea. Diferenta are distributie chi-patrat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Modelul baseline in regresia logistica prezice categoria cea mai frecventa (spre deosebire de regresia liniara care foloseste media). Raportul de verosimilitate (likelihood ratio) este diferenta deviance-urilor. „Ratio" se numeste asa deoarece scaderea logaritmilor = impartirea numerelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati chi-patrat-ul modelului, gradele de libertate si p-ul. Verificati ca deviance-ul rezidual este mai mic decat cel null. Folositi AIC/BIC pentru comparatii intre modele nenested.</p>
+    </div>
+  </div>
+</div>

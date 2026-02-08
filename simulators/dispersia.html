@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="dispersion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispersia Datelor — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="dispersion"] {
+      --sim-primary: #f59e0b;
+      --sim-primary-light: #fef3c7;
+      --sim-primary-dark: #d97706;
+      --sim-gradient: linear-gradient(135deg, #78350f, #f59e0b);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary-dark); font-family: var(--font-code); }
+    .toggle-group { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+    .toggle-label { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; color: #374151; cursor: pointer; }
+    .toggle-label input[type="checkbox"] { accent-color: var(--sim-primary); width: 16px; height: 16px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .step-breakdown { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; margin-top: 16px; }
+    .step-breakdown h4 { margin: 0 0 12px; font-size: 1rem; color: #111827; }
+    .step-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.88rem; }
+    .step-row:last-child { border-bottom: none; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--sim-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+    .step-formula { font-family: var(--font-code); color: #4b5563; }
+    .step-result { font-weight: 700; color: var(--sim-primary-dark); margin-left: auto; font-family: var(--font-code); }
+    .step-inactive { opacity: 0.3; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Dispersia Datelor</h1>
+    <p class="sim-subtitle">Vizualizeaza deviatiile, patratele deviatiilor si calculeaza varianta si abaterea standard pas cu pas</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Dispersia masoara cat de imprastiate sunt datele in jurul mediei. Varianta este media patratelor deviatiilor de la medie, iar abaterea standard este radacina patrata a variantei. Acest simulator vizualizeaza fiecare etapa a calculului.</p>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Media (&#956;): <span class="slider-val" id="mean-val">50</span>
+        </label>
+        <input type="range" id="mean-slider" min="0" max="100" step="1" value="50">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Abaterea standard (&#963;): <span class="slider-val" id="sd-val">15</span>
+        </label>
+        <input type="range" id="sd-slider" min="1" max="30" step="1" value="15">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Numar de puncte (n): <span class="slider-val" id="n-val">20</span>
+        </label>
+        <input type="range" id="n-slider" min="5" max="50" step="1" value="20">
+      </div>
+      <div class="toggle-group">
+        <label class="toggle-label"><input type="checkbox" id="toggle-deviations" checked> Deviatii</label>
+        <label class="toggle-label"><input type="checkbox" id="toggle-squares"> Patrate deviatii</label>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date noi</button>
+        <button class="sim-btn sim-btn-primary" id="btn-step">Pas cu pas</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mean">-</div>
+        <div class="stat-label">Media</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-variance">-</div>
+        <div class="stat-label">Varianta (s&sup2;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sd">-</div>
+        <div class="stat-label">Abaterea standard (s)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-range">-</div>
+        <div class="stat-label">Intervalul</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-iqr">-</div>
+        <div class="stat-label">IQR</div>
+      </div>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="500"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> Punct de date</div>
+        <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> Media</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(239,68,68,0.5);"></div> Deviatii</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(139,92,246,0.15);"></div> Patrate deviatii</div>
+      </div>
+    </div>
+
+    <div class="step-breakdown" id="step-breakdown">
+      <h4>Calculul pas cu pas</h4>
+      <p style="color: #9ca3af; font-size: 0.9rem;">Apasati "Genereaza date noi" si apoi "Pas cu pas" pentru a vedea calculul detaliat.</p>
+    </div>
+
+    <h4 style="margin: 24px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati parametrii si apasati "Genereaza date noi".</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const meanSlider = document.getElementById('mean-slider');
+    const sdSlider = document.getElementById('sd-slider');
+    const nSlider = document.getElementById('n-slider');
+    const toggleDev = document.getElementById('toggle-deviations');
+    const toggleSq = document.getElementById('toggle-squares');
+
+    let data = [];
+    let currentStep = -1;
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randNormal(mu, sigma) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mu + sigma * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function calcStats(arr) {
+      const n = arr.length;
+      const mean = arr.reduce((s, v) => s + v, 0) / n;
+      const deviations = arr.map(v => v - mean);
+      const sqDeviations = deviations.map(d => d * d);
+      const sumSqDev = sqDeviations.reduce((s, v) => s + v, 0);
+      const variance = sumSqDev / (n - 1);
+      const sd = Math.sqrt(variance);
+      const sorted = [...arr].sort((a, b) => a - b);
+      const range = sorted[n - 1] - sorted[0];
+      const q1 = sorted[Math.floor(n * 0.25)];
+      const q3 = sorted[Math.floor(n * 0.75)];
+      const iqr = q3 - q1;
+      return { mean, deviations, sqDeviations, sumSqDev, variance, sd, range, iqr, sorted };
+    }
+
+    function generateData() {
+      const n = parseInt(nSlider.value);
+      const mu = parseFloat(meanSlider.value);
+      const sigma = parseFloat(sdSlider.value);
+      data = [];
+      for (let i = 0; i < n; i++) {
+        data.push(randNormal(mu, sigma));
+      }
+      currentStep = -1;
+      addLog('Generate ' + n + ' puncte (media=' + mu + ', SD=' + sigma + ').');
+      draw();
+    }
+
+    function draw() {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 40, right: 40, bottom: 50, left: 60 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (data.length === 0) {
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '16px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Apasati "Genereaza date noi" pentru a incepe', W / 2, H / 2);
+        updateStatsDisplay();
+        return;
+      }
+
+      const stats = calcStats(data);
+      const sorted = stats.sorted;
+      const dataMin = sorted[0];
+      const dataMax = sorted[sorted.length - 1];
+      const margin = Math.max((dataMax - dataMin) * 0.1, 2);
+      const xMin = dataMin - margin;
+      const xMax = dataMax + margin;
+
+      function toX(val) { return pad.left + ((val - xMin) / (xMax - xMin)) * plotW; }
+
+      const dotY = pad.top + plotH * 0.5;
+      const meanLineTop = pad.top + 10;
+      const meanLineBottom = pad.top + plotH - 10;
+
+      // Grid
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 10; i++) {
+        const x = pad.left + (plotW / 10) * i;
+        ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + plotH); ctx.stroke();
+      }
+
+      // Mean line
+      const meanX = toX(stats.mean);
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(meanX, meanLineTop);
+      ctx.lineTo(meanX, meanLineBottom);
+      ctx.stroke();
+      ctx.fillStyle = '#2563eb';
+      ctx.font = 'bold 12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Media = ' + stats.mean.toFixed(2), meanX, meanLineTop - 4);
+
+      // Squared deviations (drawn as semi-transparent squares)
+      if (toggleSq.checked) {
+        const maxSqDev = Math.max(...stats.sqDeviations);
+        const maxSquareSize = plotH * 0.3;
+        data.forEach((val, i) => {
+          const dev = stats.deviations[i];
+          const sqDev = stats.sqDeviations[i];
+          const ptX = toX(val);
+          const side = Math.sqrt(sqDev / (maxSqDev || 1)) * maxSquareSize;
+          ctx.fillStyle = dev >= 0 ? 'rgba(139, 92, 246, 0.12)' : 'rgba(244, 63, 94, 0.12)';
+          ctx.strokeStyle = dev >= 0 ? 'rgba(139, 92, 246, 0.4)' : 'rgba(244, 63, 94, 0.4)';
+          ctx.lineWidth = 1;
+          const sx = Math.min(ptX, meanX);
+          const sy = dotY - side / 2;
+          ctx.fillRect(sx, sy, Math.abs(ptX - meanX), side);
+          ctx.strokeRect(sx, sy, Math.abs(ptX - meanX), side);
+        });
+      }
+
+      // Deviation lines
+      if (toggleDev.checked) {
+        data.forEach((val, i) => {
+          const ptX = toX(val);
+          const dev = stats.deviations[i];
+          ctx.strokeStyle = dev >= 0 ? 'rgba(239, 68, 68, 0.6)' : 'rgba(59, 130, 246, 0.6)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(ptX, dotY);
+          ctx.lineTo(meanX, dotY);
+          ctx.stroke();
+        });
+      }
+
+      // Data points
+      data.forEach((val, i) => {
+        const ptX = toX(val);
+        // Jitter y for overlapping
+        const jitter = (i % 5 - 2) * 8;
+        ctx.fillStyle = '#f59e0b';
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(ptX, dotY + jitter, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // SD range indicator
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      const sdLeftX = toX(stats.mean - stats.sd);
+      const sdRightX = toX(stats.mean + stats.sd);
+      const sdY = pad.top + plotH - 20;
+      ctx.beginPath();
+      ctx.moveTo(sdLeftX, sdY); ctx.lineTo(sdRightX, sdY);
+      ctx.stroke();
+      // Arrows
+      ctx.beginPath(); ctx.moveTo(sdLeftX, sdY - 5); ctx.lineTo(sdLeftX, sdY + 5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sdRightX, sdY - 5); ctx.lineTo(sdRightX, sdY + 5); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#10b981';
+      ctx.font = '11px system-ui';
+      ctx.fillText('s = ' + stats.sd.toFixed(2), (sdLeftX + sdRightX) / 2, sdY - 6);
+
+      // X axis
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      // X labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      const step = (xMax - xMin) / 8;
+      for (let i = 0; i <= 8; i++) {
+        const val = xMin + i * step;
+        const x = toX(val);
+        ctx.fillText(val.toFixed(1), x, pad.top + plotH + 18);
+        ctx.beginPath(); ctx.moveTo(x, pad.top + plotH); ctx.lineTo(x, pad.top + plotH + 5); ctx.stroke();
+      }
+
+      updateStatsDisplay();
+      updateStepBreakdown(stats);
+    }
+
+    function updateStatsDisplay() {
+      if (data.length === 0) {
+        document.getElementById('stat-mean').textContent = '-';
+        document.getElementById('stat-variance').textContent = '-';
+        document.getElementById('stat-sd').textContent = '-';
+        document.getElementById('stat-range').textContent = '-';
+        document.getElementById('stat-iqr').textContent = '-';
+        return;
+      }
+      const stats = calcStats(data);
+      document.getElementById('stat-mean').textContent = stats.mean.toFixed(2);
+      document.getElementById('stat-variance').textContent = stats.variance.toFixed(2);
+      document.getElementById('stat-sd').textContent = stats.sd.toFixed(2);
+      document.getElementById('stat-range').textContent = stats.range.toFixed(2);
+      document.getElementById('stat-iqr').textContent = stats.iqr.toFixed(2);
+    }
+
+    function updateStepBreakdown(stats) {
+      const container = document.getElementById('step-breakdown');
+      if (!stats) {
+        container.innerHTML = '<h4>Calculul pas cu pas</h4><p style="color:#9ca3af;font-size:0.9rem;">Nicio data disponibila.</p>';
+        return;
+      }
+
+      const steps = [
+        { label: 'Calculeaza media', formula: 'x&#772; = &Sigma;x / n', result: stats.mean.toFixed(4) },
+        { label: 'Calculeaza deviatiile (x&#7522; - x&#772;)', formula: 'Suma deviatiilor = ' + stats.deviations.reduce((s, d) => s + d, 0).toFixed(4) + ' (verificare: ~0)', result: '&Sigma;d = 0' },
+        { label: 'Ridica la patrat deviatiile', formula: '(x&#7522; - x&#772;)&sup2;', result: '&Sigma;d&sup2; = ' + stats.sumSqDev.toFixed(4) },
+        { label: 'Imparte la (n - 1)', formula: '&Sigma;d&sup2; / (n-1) = ' + stats.sumSqDev.toFixed(2) + ' / ' + (data.length - 1), result: 's&sup2; = ' + stats.variance.toFixed(4) },
+        { label: 'Extrage radacina patrata', formula: '&radic;s&sup2; = &radic;' + stats.variance.toFixed(4), result: 's = ' + stats.sd.toFixed(4) }
+      ];
+
+      let html = '<h4>Calculul pas cu pas</h4>';
+      steps.forEach((s, i) => {
+        const active = currentStep === -1 || i <= currentStep;
+        html += '<div class="step-row' + (active ? '' : ' step-inactive') + '">';
+        html += '<div class="step-num">' + (i + 1) + '</div>';
+        html += '<div><strong>' + s.label + '</strong><br><span class="step-formula">' + s.formula + '</span></div>';
+        html += '<div class="step-result">' + s.result + '</div>';
+        html += '</div>';
+      });
+      container.innerHTML = html;
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', generateData);
+
+    document.getElementById('btn-step').addEventListener('click', function() {
+      if (data.length === 0) { addLog('Nu exista date. Generati mai intai un set de date.'); return; }
+      currentStep++;
+      if (currentStep > 4) currentStep = 0;
+      const stepNames = ['Calculam media', 'Calculam deviatiile', 'Ridicam la patrat', 'Impartim la (n-1)', 'Extragem radacina patrata'];
+      addLog('Pas ' + (currentStep + 1) + '/5: ' + stepNames[currentStep]);
+
+      // Toggle display based on step
+      if (currentStep >= 1) toggleDev.checked = true;
+      if (currentStep >= 2) toggleSq.checked = true;
+
+      draw();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      data = [];
+      currentStep = -1;
+      meanSlider.value = 50; sdSlider.value = 15; nSlider.value = 20;
+      document.getElementById('mean-val').textContent = '50';
+      document.getElementById('sd-val').textContent = '15';
+      document.getElementById('n-val').textContent = '20';
+      toggleDev.checked = true;
+      toggleSq.checked = false;
+      document.getElementById('step-breakdown').innerHTML = '<h4>Calculul pas cu pas</h4><p style="color:#9ca3af;font-size:0.9rem;">Apasati "Genereaza date noi" si apoi "Pas cu pas".</p>';
+      addLog('Simulatorul a fost resetat.');
+      draw();
+    });
+
+    meanSlider.addEventListener('input', function() { document.getElementById('mean-val').textContent = this.value; });
+    sdSlider.addEventListener('input', function() { document.getElementById('sd-val').textContent = this.value; });
+    nSlider.addEventListener('input', function() { document.getElementById('n-val').textContent = this.value; });
+    toggleDev.addEventListener('change', function() { if (data.length > 0) draw(); });
+    toggleSq.addEventListener('change', function() { if (data.length > 0) draw(); });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

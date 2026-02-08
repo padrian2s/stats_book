@@ -1,0 +1,74 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                161
+
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Use what you have learnt to repeat the text message
+                                                              data plot but to also have different symbols for text
+                                                              messagers and controls and different types of lines.
+
+
+
+                   Figure 4.30 shows the resulting chart. It shows that at baseline (before the intervention)
+                the grammar scores were comparable in our two groups; however, after the intervention,
+                the grammar scores were lower in the text messagers than in the controls. Also, if you look
+                at the dark blue line you can see that text messagers’ grammar scores have fallen over the
+                6 months; compare this to the controls (the red line on your screen, or black in the figure)
+                whose grammar scores are fairly similar over time. We could, therefore, conclude that text
+                messaging has a detrimental effect on children’s understanding of English grammar and
+                civilization will crumble, with Abaddon rising cackling from his bottomless pit to claim our
+                wretched souls. Maybe.
+
+
+
+                                                                                                                      FIGURE 4.30
+                                                                                                                      Error bar graph
+                                                      80                                                              of the mean
+                                                                                                                      grammar score
+                                                                                                                      over 6 months
+                                                                                                                      in children who
+
+
+
+
+                                 Mean Grammar Score
+                                                      60                                                              were allowed to
+                                                                                                                      text-message
+                                                                                                Group
+                                                                                                                      versus those
+                                                                                                   Controls
+                                                                                                                      who were
+                                                                                                    Text Messagers
+                                                                                                                      forbidden
+                                                      40
+
+
+
+
+                                                      20
+
+
+                                                      0
+
+                                                           Baseline           6 Months
+                                                                      Time
+
+
+
+
+                4.10. Themes and options 1
+                I mentioned earlier that ggplot2 produces Tufte-friendly graphs. In fact, it has two built-in
+                themes. The default is called theme_grey(), which follows Tufte’s advice in that it uses grid
+                lines to ease interpretation but makes them have low visual impact so that they do not dis-
+                tract the eye from the data. The second theme is a more traditional black and white theme
+                called theme_bw(). The two themes are shown in Figure 4.31.
+                   As well as these global themes, the opts() function allows you to control the look of
+                specific parts of the plot. For example, you can define a title, set the properties of that title
+
+
+
+
+04-Field_R-4368-Ch-04.indd 161                                                                                               28/02/2012 8:06:38 PM
+

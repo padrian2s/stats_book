@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Functia rmMeanAdjust() si ajustarea automata</h2>
+  <p>Pagina prezinta R's Souls' Tip 9.1 cu functia rmMeanAdjust() care automatizeaza procesul de ajustare Loftus-Masson.</p>
+
+  <div class="highlight-box">
+    <strong>Functia rmMeanAdjust():</strong> Primeste un dataframe cu doua coloane (cele doua conditii) si returneaza un dataframe cu scorurile ajustate. Combina toti cei 4 pasi intr-o singura functie.
+  </div>
+  <div class="highlight-box">
+    <strong>Componentele functiei:</strong> varNames &lt;- names(dataframe); pMean calculeaza media per participant; grandmean calculeaza media generala; adj = grandmean - pMean; varA_adj si varB_adj adauga ajustarea; output combina si redenumeste coloanele.
+  </div>
+  <div class="highlight-box">
+    <strong>Utilizare:</strong> rmMeanAdjust(spiderWide) -- returneaza picture_Adj si real_Adj cu valorile ajustate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Functia rmMeanAdjust() encapsuleaza intregul proces de ajustare intr-un singur apel. Este un exemplu excelent de cum R permite automatizarea procedurilor repetitive prin functii personalizate. Rezultatele sunt identice cu calculul manual.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Functia presupune ca dataframe-ul contine exact doua coloane cu scorurile celor doua conditii. Redenumirea automata (picture_Adj, real_Adj) faciliteaza identificarea variabilelor. paste() cu sep = "_" concateneaza numele original cu „Adj".</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Salvati functia intr-un script R si incarcati-o la inceputul fiecarei sesiuni. Poate fi extinsa pentru mai mult de doua conditii (necesita modificari). Verificati intotdeauna rezultatele cu mean() per participant.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+     366                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    Now, the variables real_adj and picture_adj represent the anxiety experienced in each
+                                 condition, adjusted so as to eliminate any between-subject differences. If you don’t believe
+                                 me, then use the mean() function to create a variable pMean2 that is the average of real_adj
+                                 and picture_adj (just like we did in section 9.3.2). You should find that the value in this
+                                 column is the same for every participant, thus proving that the between-subject variability
+                                 in means is gone: the value will be 43.50 – the grand mean. We can also wrap all of these
+                                 steps together in a function for use with other dataframes (R’s Souls’ Tip 9.1).
+
+
+
+                                                                 SELF-TEST
+
+                                                                 ü Create an error bar chart of the mean of the adjusted
+                                                                   values that you have just made (real_adj and
+                                                                   picture_adj).
+
+
+
+        FIGURE 9.3                                          60
+        Error bar graph
+        of the adjusted
+        values of the                                       50
+        spiderWide
+        dataframe
+                                                            40
+
+
+
+                                                  Anxiety
+                                                            30
+
+
+
+                                                            20
+
+
+
+                                                            10
+
+
+
+                                                            0
+
+                                                                     Spider Picture             Real Spider
+                                                                                 Type of Stimulus
+
+
+
+                                    The resulting error bar graph is shown in Figure 9.3. Compare this graph to the graphs
+                                 in Figure 9.2 – what differences do you see? The first thing to notice is that the means in
+                                 the two conditions have not changed. However, the error bars have changed: they have
+                                 got smaller. Also, whereas in Figure 9.2 the error bars overlap, in this new graph they do
+                                 not. In Chapter 2 we discovered that when error bars do not overlap we can be fairly con-
+                                 fident that our samples have not come from the same population (and so our experimental
+                                 manipulation has been successful). Therefore, when we plot the proper error bars for the
+                                 repeated-measures data it shows the extra sensitivity that this design has: the differences
+                                 between conditions appear to be significant, whereas when different participants are used,
+                                 there does not appear to be a significant difference. (Remember that the means in both
+                                 situations are identical, but the sampling error is smaller in the repeated-measures design.)
+                                 I expand upon this point in section 9.7.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 366                                                                                                                    28/02/2012 6:05:11 PM
+

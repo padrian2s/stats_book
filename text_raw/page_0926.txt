@@ -1,0 +1,65 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                  891
+
+
+                Fixed effects: Post_QoL ~ Surgery + Base_QoL
+                                Value Std.Error DF t-value p-value
+                (Intercept) 38.02079 4.705980 166 8.079250 0.0000
+                Surgery       1.19655 2.099769 166 0.569848 0.5696
+                Base_QoL      0.31771 0.069471 166 4.573271 0.0000
+                 Correlation:
+                         (Intr) Surgry
+                Surgery -0.306
+                Base_QoL -0.908 -0.078
+
+                Standardized Within-Group Residuals:
+                       Min         Q1        Med        Q3                       Max
+                -2.2447342 -0.6505340 -0.1264188 0.6111506                 2.9472101
+
+                Number of Observations: 178
+                Number of Groups: 10
+                Output 19.16
+
+                Linear mixed-effects model fit by maximum likelihood
+                 Data: surgeryData
+                  Subset: cosmeticSubset
+                       AIC      BIC    logLik
+                  650.9469 669.0417 -318.4734
+
+                Random effects:
+                 Formula: ~Surgery | Clinic
+                 Structure: General positive-definite, Log-Cholesky parametrization
+                            StdDev   Corr
+                (Intercept) 5.006026 (Intr)
+                Surgery     5.292027 -0.969
+                Residual    5.738551
+
+                Fixed effects: Post_QoL ~ Surgery + Base_QoL
+                                Value Std.Error DF   t-value p-value
+                (Intercept) 41.78605 5.573849 87 7.496802 0.0000
+                Surgery     -4.30702 2.275002 87 -1.893193 0.0617
+                Base_QoL      0.33849 0.080274 87 4.216720 0.0001
+                 Correlation:
+                         (Intr) Surgry
+                Surgery -0.252
+                Base_QoL -0.937 -0.058
+                Standardized Within-Group Residuals:
+                       Min          Q1        Med         Q3        Max
+                -1.8945645 -0.6616222 -0.1461451 0.6460834 2.6741347
+                Number of Observations: 98
+                Number of Groups: 9
+                Output 19.17
+
+                   The model for those who had surgery for a physical reason is shown in Output 19.16,
+                whereas the model for those who had cosmetic surgery is in Output 19.17. It shows that
+                for those operated on only to change their appearance, surgery almost significantly pre-
+                dicted quality of life after surgery, b = −4.31, t(87) = −1.89, p = .06. The negative gradient
+                shows that for these people quality of life after surgery was lower compared to the control
+                group. However, for those who had surgery to solve a physical problem surgery did not
+                significantly predict quality of life, b = 1.20, t(166) = 0.57, p = .57. However, the slope
+                was positive, indicating that people who had surgery scored higher on quality of life than
+
+
+
+
+19-Field_R-4368-Ch-19.indd 891                                                                                   29/02/2012 6:00:40 PM
+

@@ -1,0 +1,62 @@
+     168                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 this book you will become aware of my obsession with assumptions and checking them.
+                                 Most parametric tests based on the normal distribution have four basic assumptions that
+                                 must be met for the test to be accurate. Many students find checking assumptions a pretty
+                                 tedious affair, and often get confused about how to tell whether or not an assumption has
+                                 been met. Therefore, this chapter is designed to take you on a step-by-step tour of the
+                                 world of parametric assumptions. Now, you may think that assumptions are not very excit-
+                                 ing, but they can have great benefits: for one thing, you can impress your supervisor/
+                                 lecturer by spotting all of the test assumptions that they have violated throughout their
+                                 careers. You can then rubbish, on statistical grounds, the theories they have spent their
+                                 lifetime developing – and they can’t argue with you,2 but they can poke your eyes out. The
+                                 assumptions of parametric tests are:
+
+                                     1 Normally distributed data: This is a tricky and misunderstood assumption because it
+                                       means different things in different contexts. For this reason I will spend most of the
+                                       chapter discussing this assumption. In short, the rationale behind hypothesis test-
+                                       ing relies on having something that is normally distributed (in some cases it’s the
+                                       sampling distribution, in others the errors in the model), and so if this assumption
+                                       is not met then the logic behind hypothesis testing is flawed (we came across these
+                                       principles in Chapters 1 and 2).
+                                     2 Homogeneity of variance: This assumption means that the variances should be the
+                                       same throughout the data. In designs in which you test several groups of participants
+                                       this assumption means that each of these samples comes from populations with the
+                                       same variance. In correlational designs, this assumption means that the variance of
+                                       one variable should be stable at all levels of the other variable (see section 5.7).
+                                     3 Interval data: Data should be measured at least at the interval level. This assumption
+                                       is tested by common sense and so won’t be discussed further (but do read section
+                                       1.5.1.2 again to remind yourself of what we mean by interval data).
+                                     4 Independence: This assumption, like that of normality, is different depending on the
+                                       test you’re using. In some cases it means that data from different participants are inde-
+                                       pendent, which means that the behaviour of one participant does not influence the
+                                       behaviour of another. In repeated-measures designs (in which participants are mea-
+                                       sured in more than one experimental condition), we expect scores in the experimental
+                                       conditions to be non-independent for a given participant, but behaviour between dif-
+                                       ferent participants should be independent. As an example, imagine two people, Paul
+                                       and Julie, were participants in an experiment where they had to indicate whether they
+                                       remembered having seen particular photos earlier on in the experiment. If Paul and
+                                       Julie were to confer about whether they’d seen certain pictures then their answers
+                                       would not be independent: Julie’s response to a given question would depend on Paul’s
+                                       answer, and this would violate the assumption of independence. If Paul and Julie were
+                                       unable to confer (if they were locked in different rooms) then their responses should be
+                                       independent (unless they’re telepathic): Julie’s should not influence Paul’s responses.
+                                       In regression, however, this assumption also relates to the errors in the regression
+                                       model being uncorrelated, but we’ll discuss that more in Chapter 7.
+
+                                 We will, therefore, focus in this chapter on the assumptions of normality and homogeneity
+                                 of variance.
+
+                                 2
+                                  When I was doing my Ph.D., we were set a task by our statistics lecturer in which we had to find some published
+                                 papers and criticize the statistical methods in them. I chose one of my supervisor’s papers and proceeded to slag
+                                 off every aspect of the data analysis (and I was being very pedantic about it all). Imagine my horror when my
+                                 supervisor came bounding down the corridor with a big grin on his face and declared that, unbeknownst to me,
+                                 he was the second marker of my essay. Luckily, he had a sense of humour and I got a good mark.J
+
+
+
+
+05-Field_R-4368-Ch-05.indd 168                                                                                                                          29/02/2012 5:53:56 PM
+

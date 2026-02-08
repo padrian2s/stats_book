@@ -1,0 +1,72 @@
+      920                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+         Independent t-test: a test using                of a set of objects. The calculation          250 and the average communality is
+             the t-statistic that establishes            of these correlations depends on              greater than or equal to .6.
+             whether two means collected                 whether a measure of consistency           Kendall’s tau: a non-parametric
+             from independent samples differ             (in which the order of scores from            correlation coefficient similar to
+             significantly.                              a source is considered, but not               Spearman’s correlation coefficient,
+         Independent variable: another name              the actual value around which the             but which should be used in
+             for a predictor variable. This name is      scores are anchored) or absolute              preference for a small data set with a
+             usually associated with experimental        agreement (in which both the order            large number of tied ranks.
+             methodology (which is the only time         of scores and the relative values are      Kruskal–Wallis test: non-parametric
+             it makes sense) and is so called            considered) is required, and whether          test of whether more than two
+             because it is the variable that is          the scores represent averages of              independent groups differ. It is the
+             manipulated by the experimenter             many measures or just a single                non-parametric version of one-way
+             and so its value does not depend            measure. This measure is also                 independent ANOVA.
+             on any other variables (just on             used in multilevel linear models to        Kurtosis: this measures the degree to
+             the experimenter). I just use the           measure the dependency in data                which scores cluster in the tails of a
+             term predictor variable all the time        within the same context.                      frequency distribution. A distribution
+             because the meaning of the term          Jonckheere–Terpstra test: this                   with positive kurtosis (leptokurtic,
+             is not constrained to a particular          statistic tests for an ordered pattern        kurtosis > 0) has too many scores in
+             methodology.                                of medians across independent                 the tails and is too peaked, whereas
+         Interaction effect: the combined effect         groups. Essentially it does the same          a distribution with negative kurtosis
+             of two or more predictor variables on       thing as the Kruskal–Wallis test              (platykurtic, kurtosis < 0) has too few
+             an outcome variable.                        (i.e., test for a difference between          scores in the tails and is quite flat.
+         Interaction graph: a graph showing the          the medians of the groups), but            Latent variable: a variable that
+             means of two or more independent            it incorporates information about             cannot be directly measured, but
+             variables in which means of one             whether the order of the groups is            is assumed to be related to several
+             variable are shown at different levels      meaningful. As such, you should               variables that can be measured.
+             of the other variable. Unusually the        use this test when you expect              Leptokurtic: see kurtosis.
+             means are connected with lines,             the groups you’re comparing to             Levels of measurement: the
+             or are displayed as bars. These             produce a meaningful order of                 relationship between what is being
+             graphs are used to help understand          medians.                                      measured and the numbers obtained
+             interaction effects.                     Kaiser–Meyer–Olkin (KMO) measure                 on a scale.
+         Interquartile range: the limits within          of sampling adequacy: the KMO              Levene’s test: tests the hypothesis that
+             which the middle 50% of an ordered          can be calculated for individual and          the variances in different groups are
+             set of observations falls. It is the        multiple variables and represents             equal (i.e., the difference between
+             difference between the value of the         the ratio of the squared correlation          the variances is zero). It basically
+             upper quartile and lower quartile.          between variables to the squared              does a one-way ANOVA on the
+         Interval data: data measured on a               partial correlation between variables.        deviations (i.e., the absolute value
+             scale along the whole of which              It varies between 0 and 1: a value            of the difference between each
+             intervals are equal. For example,           of 0 indicates that the sum of partial        score and the mean of its group). A
+             people’s ratings of this book on            correlations is large relative to the         significant result indicates that the
+             Amazon.com can range from 1 to              sum of correlations, indicating               variances are significantly different
+             5; for these data to be interval it         diffusion in the pattern of correlations      – therefore, the assumption of
+             should be true that the increase            (hence, factor analysis is likely to be       homogeneity of variances has been
+             in appreciation for this book               inappropriate); a value close to 1            violated. When samples sizes are
+             represented by a change from 3              indicates that patterns of correlations       large, small differences in group
+             to 4 along the scale should be the          are relatively compact and so factor          variances can produce a significant
+             same as the change in appreciation          analysis should yield distinct and            Levene’s test and so the variance
+             represented by a change from 1 to           reliable factors. Values between .5           ratio is a useful double-check.
+             2, or 4 to 5.                               and .7 are mediocre, values between        Leverage: leverage statistics (or hat
+         Interval variable: a variable consisting        .7 and .8 are good, values between            values) gauge the influence of the
+             of interval data.                           .8 and .9 are great and values above          observed value of the outcome
+         Intraclass correlation (ICC): a                 .9 are superb (see Hutcheson &                variable over the predicted values.
+             correlation coefficient that assesses       Sofroniou, 1999).                             The average leverage value is
+             the consistency between measures         Kaiser’s criterion: a method of                  (k+1)/n in which k is the number of
+             of the same class (i.e., measures           extraction in factor analysis based           predictors in the model and n is the
+             of the same thing). (Cf. Pearson’s          on the idea of retaining factors with         number of participants. Leverage
+             correlation coefficient, which              associated eigenvalues greater                values can lie between 0 (the case
+             measures the relationship between           than 1. This method appears to                has no influence whatsoever) and
+             variables of a different class.) Two        be accurate when the number of                1 (the case has complete influence
+             common uses are in comparing                variables in the analysis is less than        over prediction). If no cases exert
+             paired data (such as twins) on the          30 and the resulting communalities            undue influence over the model then
+             same measure, and assessing the             (after extraction) are all greater than       we would expect all of the leverage
+             consistency between judges’ ratings         .7, or when the sample size exceeds           value to be close to the average
+
+
+
+
+22-Field-4368-Glossary.indd 920                                                                                                                    28/02/2012 3:53:26 PM
+

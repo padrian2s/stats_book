@@ -1,0 +1,59 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                       117
+
+
+                was supposed to be watching me, got a bit of flak for that but he was probably working out
+                equations to bend time and space at the time. He did that a lot when he was 7. The careless
+                explorer in me hasn’t really gone away: in new cities I tend to just wander off and hope for
+                the best, and usually get lost and fortunately usually don’t die (although I tested my luck
+                once by wandering through part of New Orleans where apparently tourists get mugged a
+                lot – it seemed fine to me). When exploring data you can’t afford not to have a map; to
+                explore data in the way that the 6-year-old me used to explore the world is to spin around
+                8000 times while drunk and then run along the edge of a cliff. Wright (2003) quotes
+                Rosenthal who said that researchers should ‘make friends with their data’. This wasn’t
+                meant to imply that people who use statistics may as well befriend their data because the
+                data are the only friend they’ll have; instead Rosenthal meant that researchers often rush
+                their analysis. Wright makes the analogy of a fine wine: you should savour the bouquet and
+                delicate flavours to truly enjoy the experience. That’s perhaps overstating the joys of data
+                analysis, but rushing your analysis is, I suppose, a bit like gulping down a bottle of wine:
+                the outcome is messy and incoherent! To negotiate your way around your data you need a
+                map. Maps of data are called graphs, and it is into this tranquil and tropical ocean that we
+                now dive (with a compass and ample supply of oxygen, obviously).
+
+
+
+                4.2. The art of presenting data 1
+                    4.2.1.   Why do we need graphs 1
+                Graphs are a really useful way to look at your data before you get to
+                the nitty-gritty of actually analysing them. You might wonder why you
+                should bother drawing graphs – after all, you are probably drooling                         Why should I
+                                                                                                         bother with graphs?
+                like a rabid dog to get into the statistics and to discover the answer
+                to your really interesting research question. Graphs are just a waste
+                of your precious time, right? Data analysis is a bit like Internet dating
+                (actually it’s not, but bear with me): you can scan through the vital
+                statistics and find a perfect match (good IQ, tall, physically fit, likes
+                arty French films, etc.) and you’ll think you have found the perfect
+                answer to your question. However, if you haven’t looked at a picture,
+                then you don’t really know how to interpret this information – your
+                perfect match might turn out to be Rimibald the Poisonous, King of the
+                Colorado River Toads, who has genetically combined himself with a
+                human to further his plan to start up a lucrative rodent farm (they like
+                to eat small rodents).1 Data analysis is much the same: inspect your data with a picture, see
+                how it looks and only then think about interpreting the more vital statistics.
+
+
+
+                    4.2.2.   What makes a good graph? 1
+                Before we get down to the nitty-gritty of how to draw graphs in R, I want to begin by
+                talking about some general issues when presenting data. R (and other packages) make
+                it very easy to produce very snazzy-looking graphs, and you may find yourself losing
+
+                1
+                 On the plus side, he would have a long sticky tongue and if you smoke his venom (which, incidentally, can kill
+                a dog) you’ll hallucinate (if you’re lucky, you’d hallucinate that he wasn’t a Colorado river toad–human hybrid).
+
+
+
+
+04-Field_R-4368-Ch-04.indd 117                                                                                                      28/02/2012 8:06:07 PM
+

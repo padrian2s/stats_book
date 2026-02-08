@@ -1,0 +1,63 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                                605
+
+
+                who looked somewhat like me, slitting his wrists. That pretty much sums it up. Still, you
+                can’t lock yourself in your bedroom with your Iron Maiden albums for ever, and soon
+                enough I tried to integrate with society. Between the ages of 16 and 18 this pretty much
+                involved getting drunk. I quickly discovered that getting drunk made it much easier to speak
+                to people, and getting really drunk made you unconscious and then the problem of speaking
+                to people went away entirely. This situation was exacerbated by the sudden presence of girls
+                in my social circle. I hadn’t seen a girl since Clair Sparks; they were particularly problematic
+                because not only had you to talk to them, but what you said had to be really impressive
+                because then they might become your girlfriend. Also, in 1990, girls didn’t like to talk about
+                Iron Maiden – they probably still don’t. Speed dating1 didn’t exist back then, but if it had it
+                would have been a sick and twisted manifestation of hell on earth for me. The idea of having
+                a highly pressured social situation where you have to think of something witty and amusing
+                to say or be thrown to the baying vultures of eternal loneliness would have had me inject-
+                ing pure alcohol into my eyeballs; at least that way I could be in a coma and unable to see
+                the disappointment on the faces of those forced to spend 3 minutes in my company. That’s
+                what this chapter is all about: speed dating, oh, and mixed ANOVA too, but if I mention
+                that you’ll move swiftly onto the next chapter when the bell rings.
+
+
+
+                14.2. Mixed designs 2
+                If you thought that the previous chapter was bad, well, I’m about to throw
+                an added complication into the mix. We can combine repeated-measures and                   What is a mixed
+                independent designs, and this chapter looks at this situation. As if this wasn’t               design?
+                bad enough, I’m also going to use it as an excuse to show you a design with
+                three independent variables (at this point you should imagine me leaning
+                back in my chair, cross-eyed, dribbling and laughing maniacally). A mixture
+                of between-group and repeated-measures variables is called a mixed design. It
+                should be obvious that you need at least two independent variables for this
+                type of design to be possible, but you can have more complex scenarios too
+                (e.g., two between-group and one repeated-measures, one between-group and
+                two repeated-measures, or even two of each). R allows you to test almost any
+                design you might want to, and of virtually any degree of complexity. However,
+                interaction terms are difficult enough to interpret with only two variables, so
+                imagine how difficult they are if you include four. The best advice I can offer is to stick to
+                three or fewer independent variables if you want to be able to interpret your interaction
+                terms,2 and certainly don’t exceed four unless you want to give yourself a migraine.
+                   This chapter will go through an example of a mixed ANOVA. There won’t be any theory
+                because really and truly you’ve probably had enough ANOVA theory by now to have
+                a good idea of what’s going on (you can read this as ‘it’s too complex for me and I’m
+                going to cover up my own incompetence by pretending you don’t need to know about
+                it’). Essentially though, as we have seen, any ANOVA is a linear model, so when we have
+                three independent variables or predictors we simply add this third predictor into the
+
+                1
+                  In case speed dating goes out of fashion and no one knows what I’m going on about, the basic idea is that lots
+                of men and women turn up to a venue (or just men or just women if it’s a gay night), one-half of the group sit
+                individually at small tables and the remainder choose a table, get 3 minutes to impress the other person at the
+                table with their tales of heteroscedastic data, then a bell rings and they get up and move to the next table. Having
+                worked around all of the tables, the end of the evening is spent either stalking the person whom you fancied or
+                avoiding the hideous mutant who was going on about hetero… something or other.
+                2
+                 Fans of irony will enjoy the four-way ANOVAs that I conducted in Field and Davey (1999) and Field and Moore
+                (2005), to name but two examples.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 605                                                                                                         28/02/2012 3:43:59 PM
+

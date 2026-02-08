@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Restructurarea datelor - continuare (continuare Sectiunea 3.9.4)</h2>
+  <p>Continuarea exemplului de restructurare: detalii despre functiile stack(), unstack(), melt() si cast() pentru conversia intre formatele wide si long. Aceste transformari sunt esentiale pentru pregatirea datelor inainte de analiza.</p>
+
+  <div class="highlight-box">
+    <strong>Functii de restructurare</strong>: stack(dataframe) - converteste de la wide la long (R de baza). melt(dataframe, id.vars) - din pachetul reshape2, mai flexibil. cast()/dcast() - inverseaza procesul, de la long la wide.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Restructurarea datelor este una dintre operatiile cele mai comune si mai importante in pregatirea datelor. Formatul long este necesar pentru grafice cu ggplot2 si pentru modele cu masurari repetate in R. Formatul wide este mai intuitiv pentru vizualizare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>id.vars in melt() specifica variabilele care identifica observatiile (nu se restructureaza). Restul variabilelor sunt "topite" (melted) intr-o singura coloana. dcast() necesita o formula: id_var ~ variable.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse modern, pivot_longer() si pivot_wider() sunt mai intuitive si mai puternice decat melt()/cast(). Exemplu pivot_wider: data %>% pivot_wider(names_from = variable, values_from = score). Restul Capitolului 3 va continua cu mai multe detalii despre manipularea datelor in R.</p>
+    </div>
+  </div>
+</div>

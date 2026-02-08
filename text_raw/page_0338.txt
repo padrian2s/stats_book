@@ -1,0 +1,60 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                 303
+
+
+                using a single variable coded with zeros and ones. In these cases we can use what we call
+                dummy variables. Dummy coding is a way of representing groups of people using only zeros
+                and ones. To do it, we have to create several variables; in fact, the number of variables we
+                need is one less than the number of groups we’re recoding. There are eight basic steps:
+
+                      1 Count the number of groups you want to recode and subtract 1.
+                      2 Create as many new variables as the value you calculated in step 1. These are your
+                        dummy variables.
+                      3 Choose one of your groups as a baseline (i.e., a group against which all other groups
+                        should be compared). This should usually be a control group, or, if you don’t have
+                        a specific hypothesis, it should be the group that represents the majority of people
+                        (because it might be interesting to compare other groups against the majority).
+                      4 Having chosen a baseline group, assign that group values of 0 for all of your dummy
+                        variables.
+                      5 For your first dummy variable, assign the value 1 to the first group that you want to
+                        compare against the baseline group. Assign all other groups 0 for this variable.
+                      6 For the second dummy variable assign the value 1 to the second group that you want
+                        to compare against the baseline group. Assign all other groups 0 for this variable.
+                      7 Repeat this until you run out of dummy variables.
+                      8 Place all of your dummy variables into the regression analysis!
+
+                   Let’s try this out using an example. In Chapter 4 we came across an example in which
+                a biologist was worried about the potential health effects of music festivals. She collected
+                some data at the Download Festival, which is a music festival specializing in heavy metal.
+                The biologist was worried that the findings that she had were a function of the fact that she
+                had tested only one type of person: metal fans. Perhaps it’s not the festival that makes peo-
+                ple smelly, maybe it’s only metal fans at festivals that get smellier (as a metal fan, I would at
+                this point sacrifice the biologist to Satan for being so prejudiced). Anyway, to answer this
+                question she went to another festival that had a more eclectic clientele. The Glastonbury
+                Music Festival attracts all sorts of people because many styles of music are performed there.
+                Again, she measured the hygiene of concert-goers over the three days of the festival using
+                a technique that results in a score ranging between 0 (you smell like you’ve bathed in sew-
+                age) and 4 (you smell of freshly baked bread). Now, in Chapters 4 and 5, we just looked at
+                the distribution of scores for the three days of the festival, but now the biologist wanted to
+                look at whether the type of music you like (your cultural group) predicts whether hygiene
+                decreases over the festival. The data are in the file called GlastonburyFestivalRegression.
+                dat. This file contains the hygiene scores for each of three days of the festival, but it also
+                contains a variable called change, which is the change in hygiene over the three days of the
+                festival (so it’s the change from day 1 to day 3).15 Finally, the biologist categorized people
+                according to their musical affiliation: if they mainly liked alternative music she called them
+                ‘indie kid’, if they mainly liked heavy metal she called them a ‘metaller’, and if they mainly
+                liked hippy/folky/ambient type music then she labelled them a ‘crusty’. Anyone not falling
+                into these categories was labelled ‘no musical affiliation’.
+                   The first thing we should do is calculate the number of dummy variables. We have four
+                groups, so there will be three dummy variables (one less than the number of groups). Next
+                we need to choose a baseline group. We’re interested in comparing those who have differ-
+                ent musical affiliations against those who don’t, so our baseline category will be ‘no musi-
+                cal affiliation’. We give this group a code of 0 for all of our dummy variables. For our first
+
+                15
+                     Not everyone could be measured on day 3, so there is a change score only for a subset of the original sample.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 303                                                                                                       29/02/2012 5:55:36 PM
+

@@ -1,0 +1,57 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                        743
+
+
+
+
+                                        CRAMMING SAM’S TIPS                                 Discriminant function analysis
+
+
+
+                    • Discriminant function analysis can be used after MANOVA to see how the dependent variables discriminate the
+                      groups.
+                    • DFA identifies variates (combinations of the dependent variables) that discriminate groups of cases.
+                    • Look at the Coefficients of linear discriminants to find out how the dependent variables contribute to the variates. High
+                      scores indicate that a dependent variable is important for a variate, and variables with positive and negative coefficients are
+                      contributing to the variate in opposite ways.
+                    • Finally, to find out which groups are discriminated by a variate, look at the plot of discriminant scores. Split the vertical and
+                      horizontal axes at the midpoint and look at which groups tend to fall on either side of the line. The variate plotted on a given
+                      axis is discriminating between groups that fall on different sides of the line (i.e., the midpoint).
+
+
+
+
+                16.10. Reporting results from
+                discriminant analysis 2
+                The guiding principle in presenting data is to give the readers enough information to be
+                able to judge for themselves what your data mean. Personally, I would suggest reporting
+                the percentage of variance explained (which gives the reader the same information as the
+                eigenvalue but in a more palatable form) and the coefficients of linear discriminants. All of
+                these values can be found in Output 16.10. Finally, although I won’t reproduce it below,
+                you could consider including a copy of the discriminant scores plot (Figure 16.8), which
+                will help readers to determine how the variates contribute to distinguishing your groups.
+                We could, therefore, write something like this:
+
+                     The MANOVA was followed up with discriminant analysis, which revealed two dis-
+                      criminant functions. The first explained 82.2% of the variance, whereas the second
+                      explained only 17.8%. The coefficients of the discriminant functions revealed that
+                      function 1 differentiated obsessive behaviours (b = 0.603) and thoughts (b = −0.335).
+                      The second variate produced similar coefficients for actions (−0.425) and thoughts
+                      (−0.339). The discriminant function plot showed that the first function discriminated
+                      the BT group from the CBT group, and the second function differentiated the no-
+                      treatment group from the two interventions.
+
+
+
+                16.11. Some final remarks 4
+                  16.11.1.   The final interpretation 4
+                So far we have gathered an awful lot of information about our data, but how can we bring
+                all of it together to answer our research question: can therapy improve OCD and, if so,
+                which therapy is best? Well, the MANOVA tells us that therapy can have a significant
+                effect on OCD symptoms, but the non-significant univariate ANOVAs suggested that this
+                improvement is not simply in terms of either thoughts or behaviours. The discriminant
+
+
+
+
+16-Field_R-4368-Ch-16.indd 743                                                                                                                  29/02/2012 6:33:48 PM
+

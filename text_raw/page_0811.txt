@@ -1,0 +1,61 @@
+     776                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 R was not square, finding R from data
+                                 $chisq
+                                 [1] 19334.49
+
+                                 $p.value
+                                 [1] 0
+
+                                 $df
+                                 [1] 253
+                                 Output 17.2
+
+                                   Next we’d also like the KMO. None of the packages in R currently have a straight-
+                                 forward way to calculate the KMO. However, one of the nice things about R is that
+                                 people can write programs to do anything that R doesn’t currently do, and G. Jay
+                                 Kerns, from Youngstown State University (see http://tolstoy.newcastle.edu.au/R/e2/
+                                 help/07/08/22816.html) has written one called kmo(), which calculates the KMO and a
+                                 variety of other things. The function itself is easy to use manually (see Oliver Twisted),
+                                 but because it is not part of a package we have included it in our DSUR package so that
+                                 you can use it directly (assuming you have loaded the DSUR package). You can use the
+                                 function by simply entering the name of your dataframe into it and executing.
+                                 kmo(raqData)
+
+                                    The results of the KMO test are shown in Output 17.3. We came across the KMO
+                                 statistic in section 17.4.1 and saw that Kaiser (1974) recommends a bare minimum of .5
+                                 and that values between .5 and .7 are mediocre, values between .7 and .8 are good, val-
+                                 ues between .8 and .9 are great and values above .9 are superb (Hutcheson & Sofroniou,
+                                 1999). For these data the overall value is .93, which falls into the range of being superb (or
+                                 ‘marvellous’ as the report puts it), so we should be confident that the sample size and the
+                                 data are adequate for factor analysis.
+
+
+
+
+                            OLIVER TWISTED                     ‘Stop spanking my monkey!’, cries an hysterical Oliver, ‘it’s never done
+                                                               you any harm, and it’s orange.’ I was talking about the Kaiser–Meyer–
+                            Please Sir, can I have             Olkin test, Oliver. ‘Oh, sorry’, he says with a sigh of relief, ‘I thought
+                            some more … kmo?                   KMO stood for Kill My Orang-utan’. Erm, OK, Oliver has finally lost
+                                                               the plot, which I’m fairly sure is what you’ll do if you inspect the kmo()
+                                                               function on the companion website. Although we have included it in
+                                                               our DSUR package, you can also copy it and execute it manually.
+
+
+
+
+                                   KMO can be calculated for multiple and individual variables. The value of KMO should
+                                 be above the bare minimum of .5 for all variables (and preferably higher) as well as overall.
+                                 The KMO values for individual variables are produced by the kmo() function too. For these
+                                 data all values are well above .5, which is good news. If you find any variables with values
+                                 below .5 then you should consider excluding them from the analysis (or run the analysis
+                                 with and without that variable and note the difference). Removal of a variable affects the
+                                 KMO statistics, so if you do remove a variable be sure to rerun the kmo() function on the
+                                 new data.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 776                                                                                                                   29/02/2012 5:59:00 PM
+

@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Statistici Descriptive pe Grupuri cu describe() și stat.desc()</h2>
+
+  <p>Pagina prezintă output-ul funcției stat.desc() cu statisticile descriptive detaliate pentru datele de examen R, inclusiv asimetria și curtoza.</p>
+
+  <div class="highlight-box">
+    <strong>Output stat.desc() pentru datele de examen:</strong>
+    <ul>
+      <li>exam: medie = 58.1, SD = 21.32, asimetrie = -0.10, curtoză = -1.15</li>
+      <li>computer: medie = 50.71, SD = 8.26, asimetrie = -0.17, curtoză = 0.22</li>
+      <li>lectures: medie = 59.77, SD = 21.69, asimetrie = -0.41, curtoză = -0.29</li>
+      <li>numeracy: medie = 4.85, SD = 2.71, asimetrie = 0.93, curtoză = 0.76</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare:</strong> Variabila exam are curtoză negativă mare (platikurtotică = distribuție plată), confirmând bimodalitatea observată vizual. Numeracy are asimetrie pozitivă, confirmând concentrarea la scoruri mici.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output-ul stat.desc() oferă un tablou complet: mediană, medie, eroarea standard, intervalul de încredere, variabilitatea, asimetria și curtoza. Valorile skew.2SE și kurt.2SE sunt scorurile z calculate automat (asimetrie sau curtoză împărțită la 2 ori eroarea standard).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Curtoza negativă pentru exam (-1.15) indică o distribuție mai plată decât normalul, ceea ce este consistent cu bimodalitatea. Asimetria pozitivă pentru numeracy (0.93) indică o concentrare la scoruri mici cu o coadă spre dreapta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Coeficientul de variație (coef.var) permite compararea variabilității între variabile cu scale diferite. O valoare mare (ca 0.558 pentru numeracy) indică variabilitate relativă mare. CI.mean.0.95 oferă lățimea intervalului de încredere 95% al mediei.</p>
+    </div>
+  </div>
+</div>

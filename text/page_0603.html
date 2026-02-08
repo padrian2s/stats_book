@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Rezultatele ezANOVA() - Output 13.2</h2>
+  <p>Output 13.2 prezinta: testul Mauchly (W = 0.14, p = .047 - sfericitatea este incalcata), corectia Greenhouse-Geisser (epsilon = .533, p = .063) si corectia Huynh-Feldt (epsilon = .666, p = .048). F(3,21) = 3.79, p = .026.</p>
+
+  <div class="highlight-box">
+    <strong>Testul Mauchly</strong>: W = 0.14, p = .047 - sfericitatea este incalcata (p < .05). Aceasta inseamna ca variantele diferentelor intre conditii nu sunt egale.
+  </div>
+  <div class="highlight-box">
+    <strong>Corectii de sfericitate</strong>: GG epsilon = .533 (p = .063, nesemnificativ); HF epsilon = .666 (p = .048, semnificativ). Cele doua corectii duc la concluzii opuse!
+  </div>
+
+  <div class="definition-box">
+    <strong>R's Souls' Tip 13.1</strong>: Daca testul Mauchly lipseste din output, nu este o eroare - inseamna ca variabila repetata are doar 2 niveluri, iar sfericitatea este automat satisfacuta.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta pagina ilustreaza o situatie dificila: ANOVA necorectata este semnificativa (p = .026), dar corectia GG face rezultatul nesemnificativ (p = .063), in timp ce corectia HF il pastreaza semnificativ (p = .048). Epsilon GG = .533 este mai aproape de limita inferioara (.33) decat de 1, indicand o abatere substantiala de la sfericitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cand cele doua corectii dau rezultate diferite, se recomanda media estimarilor epsilon si luarea unei decizii prudente. Cu epsilon = .533 (sub .75), regula Girden recomanda corectia GG, deci rezultatul ar trebui considerat nesemnificativ.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Aceasta situatie demonstreaza de ce pragul fix de .05 este problematic. Diferenta dintre p = .048 si p = .063 este minima, dar duce la concluzii opuse. Focalizati-va pe marimea efectului, nu doar pe semnificanta.</p>
+    </div>
+  </div>
+</div>

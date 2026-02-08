@@ -1,0 +1,60 @@
+     292                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                         Influential cases
+
+                           You need to look for cases that might be influencing the regression model:
+
+               • Look at standardized residuals and check that no more than 5% of cases have absolute values above 2, and that no more
+                 than about 1% have absolute values above 2.5. Any case with a value above about 3 could be an outlier.
+               • Look at the values of Cook’s distance: any value above 1 indicates a case that might be influencing the model.
+               • Calculate the average leverage (the number of predictors plus 1, divided by the sample size) and then look for values
+                 greater than twice or three times this average value.
+               • Calculate the upper and lower limit of acceptable values for the covariance ratio, CVR. The upper limit is 1 plus three times
+                 the average leverage, whereas the lower limit is 1 minus three times the average leverage. Cases that have a CVR falling
+                 outside these limits may be problematic.
+
+
+
+                                  7.9.3. Assessing the assumption of independence 2
+                                 In section 7.7.2.1 we discovered that we can test the assumption of independent errors
+                                 using the Durbin–Watson test. We can obtain this statistic along with a measure of autocor-
+                                 relation and a p-value in R using the durbinWatsonTest() (careful, that’s a lower case d at
+                                 the start, and upper case W and T) or, equivalently, dwt() function. All you need to do is to
+                                 name your regression model within the function and execute it. So, for example, to see the
+                                 Durbin–Watson test for our albumSales.3 model, we would execute:
+                                 durbinWatsonTest(albumSales.3)
+
+                                 or
+                                 dwt(albumSales.3)
+
+                                 both of which do the same thing. As a conservative rule I suggested that values less than 1
+                                 or greater than 3 should definitely raise alarm bells. The closer to 2 that the value is, the
+                                 better, and for these data (Output 7.8) the value is 1.950, which is so close to 2 that the
+                                 assumption has almost certainly been met. The p-value of .7 confirms this conclusion (it is
+                                 very much bigger than .05 and, therefore, not remotely significant). (The p-value is a little
+                                 strange, because it is bootstrapped, and so, for complex reasons that we don’t want to go
+                                 into here, it is not always the same every time you run the command.)
+
+                                 lag Autocorrelation D-W Statistic p-value
+                                    1       0.0026951      1.949819     0.7
+                                  Alternative hypothesis: rho != 0
+                                 Output 7.8
+
+
+
+
+                                  7.9.4. Assessing the assumption of no multicollinearity 2
+                                 The VIF and tolerance statistics (with tolerance being 1 divided by the VIF) are useful sta-
+                                 tistics to assess collinearity. We can obtain the VIF using the vif() function. All we need to do
+                                 is to specify the model name within the function; so, for example, to get the VIF statistics
+                                 for the albumSales.3 model, we execute:
+                                 vif(albumSales.3)
+
+
+
+
+07-Field_R-4368-Ch-07.indd 292                                                                                                                          29/02/2012 5:55:31 PM
+

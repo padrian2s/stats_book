@@ -1,0 +1,62 @@
+     884                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                  Correlation:
+                                          (Intr) Surgry
+                                 Surgery   0.102
+                                 Base_QoL -0.947 -0.222
+
+                                 Standardized Within-Group Residuals:
+                                        Min         Q1        Med        Q3                         Max
+                                 -1.8872666 -0.7537675 -0.0954987 0.5657241                   3.0020852
+
+                                 Number of Observations: 276
+                                 Number of Groups: 10
+                                 Output 19.9
+
+                                   Output 19.9 shows the summary of the final model. Note that the BIC and AIC have
+                                 both decreased since the previous model (Output 19.8); for example, the BIC has reduced
+                                 from 1924.62 to 1865.59. This implies a better fitting model. We can have a look at how
+                                 the fit of the models has improved using the anova() function that we used before; the fol-
+                                 lowing will compare all three models that we have so far fitted):
+                                 anova(randomInterceptOnly, randomInterceptSurgery,
+                                 randomInterceptSurgeryQoL)
+
+                                   Output 19.10 shows the resulting analysis. We start with just varying intercepts (model
+                                 1), and we can see that by including surgery as a fixed effect (model 2) we got no significant
+                                 improvement (p > .05). In fact the change in the −2LL is only 3.34, which has a signifi-
+                                 cance of p = .068 (note that this is the same significance as for the t that tests the regression
+                                 parameter of the fixed effect of surgery in Output 19.8). In model 3, we added the effect
+                                 of baseline quality of life, and this had a dramatic impact. The −2LL changed by 64.65 and
+                                 this change was highly significant, χ2(1) = 64.65, p < .0001. As we have already noted the
+                                 AIC and BIC also decrease from model 2 to model 3 showing that the fit is improving.
+
+                                 Model df     AIC      BIC    logLik   Test L.Ratio p-value
+                                 1 3 1911.473 1922.334 -952.7364
+                                 2 4 1910.137 1924.619 -951.0686 1 vs 2 3.33564 0.0678
+                                 3 5 1847.490 1865.592 -918.7450 2 vs 3 64.64721 <.0001
+                                 Output 19.10
+
+                                    Given that including baseline quality of life has improved the fit of our model so much,
+                                 let’s briefly take stock of the model (shown in Output 19.9). The regression parameter for
+                                 the effect of Surgery is −0.31, which is not significant, t(264) = −0.37, p > .05. However,
+                                 baseline quality of life has a regression parameter of 0.48, which is highly significant t(264)
+                                 = 9.07, p < .001. The standard deviation of the intercepts is 3.04 (we can square this value
+                                 to get the variance of intercepts across clinics, which in this case is 9.24).
+
+
+
+                                  19.6.8.   Introducing random slopes 4
+                                 We have seen that including a random intercept is important for this model (it changes the
+                                 log-likelihood significantly). Figure 19.9 suggests that different clinics have different slopes;
+                                 therefore, we could now look at whether adding a random slope will benefit the model. The
+                                 model is now described by equation (19.9), which we saw earlier on; it can be specified in R
+                                 with only minor modifications to the lme() function. All we are doing is adding another ran-
+                                 dom term to the model, so, whereas before we specified random part of the model as ran­
+                                 dom = ~1|Clinic, we now need to change this to random = ~Surgery|Clinic. This change
+
+
+
+
+19-Field_R-4368-Ch-19.indd 884                                                                                                                29/02/2012 6:00:39 PM
+

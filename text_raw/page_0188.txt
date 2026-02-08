@@ -1,0 +1,71 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                 153
+
+
+                   Finally, let’s add some nice labels to the graph using lab():
+                + labs(x = "Film", y = "Mean Arousal", fill = "Gender")
+
+                Notice that as well as specifying titles for each axis, I have specified a title for fill. This will
+                give a title to the legend on the graph (if we omit this option the legend will be given the
+                variable name as a title, which might be OK for you if you are less anally retentive than I am).
+                   To sum up, if we put all of these commands together we can create the graph by execut-
+                ing the following command:
+                bar + stat_summary(fun.y = mean, geom = "bar", position="dodge") + stat_
+                summary(fun.data = mean_cl_normal, geom = "errorbar", position = position_
+                dodge(width = 0.90), width = 0.2) + labs(x = "Film", y = "Mean Arousal", fill
+                = "Gender")
+
+
+
+                                                                                                                       FIGURE 4.24
+                                                  35                                                                   Bar chart of the
+                                                                                                                       mean arousal for
+                                                  30
+                                                                                                                       each of the two
+                                                                                                                       films
+
+                                                  25
+
+
+
+
+                                   Mean Arousal
+                                                  20                                      Gender
+                                                                                             Female
+                                                                                             Male
+                                                  15
+
+
+                                                  10
+
+
+                                                  5
+
+
+                                                  0
+
+                                                       Bridget Jones’s          Memento
+                                                            Diary
+                                                                         Film
+
+                  Figure 4.24 shows the resulting bar chart. It looks pretty good, I think. It is possible to
+                customise the colours that are used to fill the bars also (see R’s Souls’ Tip 4.3). Like the
+                simple bar chart, this graph tells us that arousal was overall higher for Memento than for
+                Bridget Jones’s Diary, but it also splits this information by gender. The mean arousal for
+                Bridget Jones’s Diary shows that males were actually more aroused during this film than
+                females. This indicates they enjoyed the film more than the women did. Contrast this with
+                Memento, for which arousal levels are comparable in males and females. On the face of it,
+                this contradicts the idea of a ‘chick flick’: it actually seems that men enjoy chick flicks more
+                than the so-called ‘chicks’ do (probably because it’s the only help we get to understand the
+                complex workings of the female mind).
+                  The second way to express gender would be to use this variable as a facet so that we
+                display different plots for males and females:
+                bar <- ggplot(chickFlick, aes(film, arousal, fill = film))
+
+                Executing the above command sets up the graph in the same way as before. Note, however,
+                that we do not need to use ‘fill = gender’ because we do not want to vary the colour by
+
+
+
+
+04-Field_R-4368-Ch-04.indd 153                                                                                                28/02/2012 8:06:31 PM
+

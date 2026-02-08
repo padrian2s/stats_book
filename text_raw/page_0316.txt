@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                           281
+
+
+                   When only advertising budget is used as a predictor, the R2 statistic is the square of
+                simple correlation between advertising and album sales (0.5782). In fact all of the statistics
+                for albumSales.2 are the same as the simple regression model earlier (see albumSales.1 in
+                section 7.5). The value of R2, we already know, is a measure of how much of the variability
+                in the outcome is accounted for by the predictors. For the first model its value is .335,
+                which means that advertising budget accounts for 33.5% of the variation in album sales.
+                However, when the other two predictors are included as well (albumSales.3 in Output
+                7.3), this value increases to .665, or 66.5% of the variance in album sales. Therefore, if
+                advertising accounts for 33.5%, we can tell that attractiveness and radio play account for
+                an additional 33.0%.10 So the inclusion of the two new predictors has explained quite a
+                large amount of the variation in album sales.
+                   The adjusted R2 gives us some idea of how well our model generalizes, and ideally we would
+                like its value to be the same, or very close to, the value of R2. In this example the difference for
+                the final model (Output 7.3) is small (in fact the difference between the values is .665 −.660 =
+                .005 (about 0.5%)). This shrinkage means that if the model were derived from the population
+                rather than a sample it would account for approximately 0.5% less variance in the outcome.
+                Advanced students might like to apply Stein’s formula to the R2 to get some idea of its likely
+                value in different samples. Stein’s formula was given in equation (7.11) and can be applied by
+                replacing n with the sample size (200) and k with the number of predictors (3):
+
+                                          200 − 1      200 − 2      200 + 1
+                      adjusted R 2 = 1 −             ×
+                                          200 − 3 − 1 200 − 3 − 2
+                                                                   ×         (1 − 0.665)
+                                                                      200 
+                                     = 1 − (1.015 × 1.015 × 1.005) × 0.335
+                                     = 1 − 0.347
+                                     = 0.653
+
+                This value is very similar to the observed value of R2 (.665), indicating that the cross-
+                validity of this model is very good.
+
+
+
+
+                                       CRAMMING SAM’S TIPS                           Model fit
+
+                                   The fit of the regression model can be assessed with the model fit. Look for the R2 to tell you the proportion of
+                     variance explained by the model. Multiply this value by 100 to give the percentage of variance explained by the model.
+
+
+
+
+                7.8.3.2. Model parameters 2
+                So far we have looked at the overall fit of the model. The next part of the output to consider
+                is the parameters of the model. Now, the first step in our hierarchy was to include advertis-
+                ing budget (as we did for the simple regression earlier in this chapter) and so the parameters
+                for the first model are identical to the parameters obtained in Output 7.1. Therefore, we
+
+
+                10
+                     That is, 33% = 66.5% − 33.5% (this value is known as the R2 change).
+
+
+
+
+07-Field_R-4368-Ch-07.indd 281                                                                                                                29/02/2012 5:55:28 PM
+

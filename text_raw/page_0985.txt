@@ -1,0 +1,72 @@
+      950                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        data: importance of, 4–5                       ‘e’ in numbers, 174                         factor analysis cont.
+        data analysis, 19–29                           Eastenders: Friedman’s ANOVA, 694–5           factors: definition, 751–2
+          centre of a distribution, 21–4               ecological validity, 13, 917                  graphical representation, 752–3
+          dispersion in a distribution, 24–5           eel up anus: binary logistic regression,      Kaiser-Meyer-Olkin (KMO) measure
+          fitting statistical models to the                  325–41                                        of sampling adequacy, 769
+                data, 28–9                             effect, 54                                       in R, 776–7
+          frequency distributions, 19–27               effect sizes, 52, 57–8, 917                   mathematical representation, 753–5
+          using a frequency distribution, 25–7         eigenvalues and scree plots, 762–4            methods, 758–9
+        data collection, 7–19                          eigenvectors and eigenvalues, 712,               Kaiser’s alpha factoring, 759
+          correlational research, 13                         713–14                                     maximum-likelihood method, 759,
+          experimental research, 13–17                 elephant football: ANCOVA, 497                         921
+          measurement error, 11–12                     elimination of confounds, 464                 non-positive definite matrices, 773
+          randomization, 17–19                         Enders, C.K. and Tofighi, D., 872             packages, 772, 807
+          validity and reliability, 12–13              error bar charts, 151, 917                    preparation and analysis, 772–7
+          variables, 7–11                              eta squared, 454, 917                         and principal components analysis,
+        data splitting, 273                            exam anxiety                                        760
+        data transformation, 190, 191–201                 correlation, 214–23                        in R Commander, 772
+          in R, 194–201                                   partial correlation, 234–7                 reliability, 798–806
+             arithmetic functions, 194–5                  scatterplots, 136–41                          Cronbach’s alpha, 798–800
+             effect, 199–201                           Excel, 95–7, 96                                  output, 801–6
+        data views, 916                                excluded cases: pairwise or listwise, 217        in R, 800–1
+        dataframes, 916                                experimental research, 13–17                     in R Commander, 800
+        dating anxiety: experimental research,         experimentwise error rate, 399, 917              reporting, 806–7
+             13–14                                     external variables, 271–2                        split-half, 798–9, 926
+        Davey, G.C.L. et al, 545, 548                  extraction, 917                               reporting, 795–7
+        Davidson, M.L., 555                            Eysenck, 751                                  residual.stats() function, 787
+        Davies, P. et al, 461                                                                        and sample size, 769–70
+        decimal places display, 176                    F-distribution, critical values of, 936–9     squared multiple correlation
+        degrees of freedom, 38, 408, 916               F-statistic/ratio, 400, 401, 405–7, 411             (SMC), 760
+        density plots, 148–9, 916                      F-test, 193                                   structure and pattern matrices, 755
+        dependent variables, 7, 8, 916                 Facebook                                    factor matrices, 755
+        determinant of a matrix, 771                     frequency distributions, 22–5             factorial ANOVA, 498–548, 918
+        deviation, 248, 249                              graphs with ggplot2, 130–1, 133–6           breaking down variance, 506
+        DFBeta, 270                                      loglinear analysis, 854                     contrasts, 518–20
+        DFFit, 269, 270–1, 916–17                        mixed designs, 643–9                           output, 524–5
+        Di Falco, A. et al, 497                        factor analysis, 750–810, 918                    schematic representation, 526
+        diagonal covariance structure, 869, 917          alpha factoring, 760, 913                   effect sizes, 542–4
+        discrete variables, 10, 917                      communality, 759–60                         entering data, 513–15
+        discriminant function analysis (DFA),            confirmatory factor analysis                exploring data, 516–18
+             697, 738–43, 917                                  (hypothesis testing), 758–9           F-ratio, 511
+          discriminant scores, 741                       correlations between variables, 770–2       factorial designs, 499–500
+          prior probabilities, 739                       determinant of the correlation                 independent, 499
+          reporting, 743                                       matrix, 777                              mixed, 500
+        discriminant function variates, 711, 917         determinant of a matrix, 771                   repeated measures, 500
+        dispersion in a distribution, 24–5               distribution of data, 772                   fitting a model, 520
+        Domjan, M. et al, 43, 61                         eigenvalues and scree plots, 762–4             with third variable, 521
+        Download Music Festival                          factor extraction, 762–4                    interaction graphs, 516, 530–4
+          assumption of normality, 169–73                   in R, 687, 778–86                        interpretation, 520–3
+          boxplots, 144–8                                factor loadings, 753, 767, 918                 contrasts, 524–5
+          density plots, 148–9                           factor matrix, 755                             graphs, 522, 523, 532, 533
+          histograms, 142–4                              factor rotation, 765–7                      model sum of squares, 507–10
+          transforming data, 191–201                        choosing a method, 766–7                 names of ANOVAs, 500
+        drinking and mortality in London:                   factor transformation matrix, 766        packages, 511–12, 546
+             residuals and influence statistics, 267        in R, 788–93                             plots, 530
+        drugs and levels of depression                         interpretation, 794                   post hoc analysis, 528–30
+          Wilcoxon rank-sum test, 655–66                       oblique, 790–3                        in R, 511–12
+          Wilcoxon signed-rank test, 668–73                    orthogonal (varimax), 788–90          in R Commander, 512–13
+        dummy variables, 303, 917                           types of, 765                            as regression, 501–5
+        Dunnett test, 451                                factor scores, 755–8, 918                   reporting, 544–5
+        Dunteman, G.E., 760                                 in R, 793–4                              residual sum of squares, 510–11
+        Durbin-Watson test, 272, 917                        regression method, 756–7                 robust factorial ANOVA, 534–41
+        Dutch and English cyclists: categorical             uses, 758                                simple effects analysis, 525, 527–8
+             data, 853                                      weighted average, 756                    total sum of squares (SST), 506–7
+
+
+
+
+25-Field-4368-Index.indd 950                                                                                                                      29/02/2012 6:02:08 PM
+

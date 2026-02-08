@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>SSB si metode de analiza in R pentru masuri repetate</h2>
+  <p>Se completeaza calculul SSB = 17.39 si se prezinta cele patru metode de analiza a masurilor repetate in R: Anova() (cu teste de sfericitate), lm()/aov() (abordarea liniara), lme() (modele multinivel) si ezANOVA() (metoda simplificata).</p>
+
+  <div class="highlight-box">
+    <strong>Patru metode in R</strong>: (1) Anova() - produce teste de sfericitate dar procesul este nefamiliar; (2) lm()/aov() - natural dar fara teste de sfericitate; (3) lme() - recomandata, modeleaza explicit dependenta; (4) ezANOVA() - cea mai simpla, cu output familiar.
+  </div>
+
+  <div class="definition-box">
+    <strong>lme()</strong>: Functia pentru modele liniare cu efecte mixte. Permite modelarea explicita a corelatiei intre observatiile de la acelasi participant, eliminand problema sfericatii.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Autorul recomanda doua abordari principale: ezANOVA() pentru rezultate traditionale (cu teste de sfericitate si corectii) si lme() pentru abordarea moderna (modele multinivel care elimina problema sfericatii complet).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Modelele multinivel (lme) sunt preferate de statisticieni deoarece sunt mai flexibile si nu necesita presupunerea de sfericitate. Cu toate acestea, ezANOVA() este utila pentru a obtine output similar cu alte programe (SPSS, SAS).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Pachetele necesare: ez, ggplot2, multcomp, nlme, pastecs, reshape, WRS. Instalati-le si incarcati-le inainte de analiza.</p>
+    </div>
+  </div>
+</div>

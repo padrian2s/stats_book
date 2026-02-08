@@ -1,0 +1,23 @@
+<div class="page-content">
+  <h2>Interpretarea Corelației Punct-Biseriale — Semnul și R²</h2>
+  <p>Pagina explică de ce semnul corelației punct-biseriale depinde de codificarea categoriilor și arată outputul cor.test() pentru datele cu pisicile.</p>
+  <div class="highlight-box">
+    <strong>Efectul codificării asupra semnului:</strong>
+    <ul>
+      <li>Cu gender (mascul = 0, femelă = 1): r = +.378</li>
+      <li>Cu recode (femelă = 0, mascul = 1): r = -.378</li>
+      <li>Semnul depinde complet de care categorie primește 0 și care 1</li>
+      <li>R² = .378² = .143 — genul explică 14.3% din variația timpului</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Output 6.8 — Corelația punct-biserială:</strong>
+    rpb = .378, t(58) = 3.11, p = .003, IC 95% [.138, .577]
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Rezultatele arată că genul pisicii este semnificativ corelat cu timpul petrecut departe de casă (rpb = .378, p = .003). Genul explică 14.3% din variația timpului. Important: semnul corelației depinde de codificarea arbitrară (0/1), deci nu îl interpretăm ca direcție — doar magnitudinea și R² contează.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Aceasta este o lecție importantă despre codificarea variabilelor: pentru variabile dichotome, semnul corelației este un artefact al codificării. Dacă schimbăm ce categorie este 0 și ce este 1, semnul se schimbă. De aceea, pentru corelația punct-biserială, R² este măsura mai informativă.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Când raportați o corelație punct-biserială, specificați întotdeauna codificarea: „Genul pisicii (codat 0 = mascul, 1 = femelă) a fost semnificativ corelat cu timpul petrecut departe de casă, rpb = .38, p < .01, genul explicând 14.3% din variație."</p></div>
+  </div>
+</div>

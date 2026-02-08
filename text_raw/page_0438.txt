@@ -1,0 +1,60 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                    403
+
+
+                is to use a similar technique to that of the t-test. The base category is always coded 0. If a
+                participant was given a high dose of Viagra then they are coded 1 for the high dummy vari-
+                able and 0 for all other variables. If a participant was given a low dose of Viagra then they
+                are coded 1 for the low dummy variable and 0 for all other variables (this is the same type
+                of scheme we used in section 7.12). Using this coding scheme we can express each group
+                by combining the codes of the two dummy variables (see Table 10.2).
+
+
+                Table 10.2       Dummy coding for the three-group experimental design
+
+                 Group                                  Dummy Variable 1 (high)               Dummy Variable 2 (low)
+                 Placebo                                                  0                             0
+                 Low Dose Viagra                                          0                             1
+                 High Dose Viagra                                         1                             0
+
+
+                Placebo group: Let’s examine the model for the placebo group. In the placebo group both
+                the high and low dummy variables are coded 0. Therefore, if we ignore the error term (εi),
+                the regression equation becomes:
+
+                    libidoi = b0 + (b1 × 0) + (b2 × 0) = b0
+                    X placebo = b0
+
+                This is a situation in which the high- and low-dose groups have both been excluded (because
+                they are coded with 0). We are looking at predicting the level of libido when both doses of
+                Viagra are ignored, and so the predicted value will be the mean of the placebo group (because
+                this group is the only one included in the model). Hence, the intercept of the regression
+                model, b0, is always the mean of the base category (in this case the mean of the placebo group).
+
+                High-dose group: If we examine the high-dose group, the dummy variable high will be
+                coded 1 and the dummy variable low will be coded 0. If we replace the values of these
+                codes into equation (10.2) the model becomes:
+
+                    libidoi = b0 + (b1 × 0) + (b2 × 1) = b0 + b2
+
+                We know already that b0 is the mean of the placebo group. If we are interested in only the
+                high-dose group then the model should predict that the value of libido for a given partici-
+                pant equals the mean of the high-dose group. Given this information, the equation becomes:
+
+                    libidoi = b0 + b2
+                       X high = X placebo + b2
+                          b2 = X high − X placebo
+
+                Hence, b2 represents the difference between the means of the high-dose group and the
+                placebo group.
+
+                Low-dose group: Finally, if we look at the model when a low dose of Viagra has been
+                taken, the dummy variable low is coded 1 (and hence high is coded as 0). Therefore, the
+                regression equation becomes:
+
+                    libidoi = b0 + (b1 × 1) + (b2 × 0) = b0 + b1
+
+
+
+
+10-Field_R-4368-Ch-10.indd 403                                                                                         29/02/2012 6:16:30 PM
+

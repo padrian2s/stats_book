@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Diagnostice pe cazuri — Funcțiile R pentru reziduuri și influență</h2>
+  <p>Pagina prezintă funcțiile R pentru obținerea diagnosticelor pe cazuri: resid(), rstandard(), rstudent(), cooks.distance(), dfbeta(), dffits(), hatvalues(), covratio(). Se arată cum se stochează aceste valori în dataframe.</p>
+
+  <div class="highlight-box">
+    <strong>Funcții pentru outlieri:</strong> resid(model) — reziduuri brute; rstandard(model) — reziduuri standardizate; rstudent(model) — reziduuri studentizate.
+  </div>
+  <div class="highlight-box">
+    <strong>Funcții pentru influență:</strong> cooks.distance(model), dfbeta(model), dffits(model), hatvalues(model), covratio(model).
+  </div>
+  <div class="highlight-box">
+    <strong>Stocarea în dataframe:</strong> album2$residuals &lt;- resid(albumSales.3). Creează o nouă coloană în dataframe cu valorile calculate, facilitând examinarea ulterioară.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R oferă funcții dedicate pentru fiecare tip de diagnostic. Toate iau ca argument numele modelului de regresie. Rezultatele pot fi stocate ca variabile noi în dataframe-ul original, ceea ce permite examinarea detaliată, filtrarea și salvarea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența dintre reziduuri standardizate (rstandard) și studentizate (rstudent): reziduurile studentizate exclud cazul respectiv din calculul deviației standard, făcându-le mai sensibile la outlieri. Ambele sunt utile dar în moduri ușor diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Salvați toate diagnosticele în dataframe și exportați-le cu write.table(). Aceasta creează un fișier complet de audit al modelului. Stocarea permite filtrarea și investigarea cazurilor problematice.</p>
+    </div>
+  </div>
+</div>

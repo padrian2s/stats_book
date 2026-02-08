@@ -1,0 +1,63 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                 595
+
+
+                Compare this model with the one that we used for the one-way repeated-measures design
+                earlier in the chapter. We have specified the model as the outcome predicted only from the
+                intercept (attitude ~ 1), specified the relevant dataframe (data = longAttitude), and asked
+                to use maximum likelihood to estimate the model (method = “ML”). The main thing that
+                has changed is the random part of the model, which is slightly more complex than before
+                to reflect the fact that there are now two predictors. The random part of model (random
+                = ~1/participant/drink/imagery) simply tells R that the variables drink and imagery are
+                nested within the variable participant (in other words, scores for levels of these variables
+                can be found within each participant). Execute the above command to create the baseline
+                model.
+                   If we want to see the overall effect of each predictor then we need to add them one at
+                a time. To add drink to the model we could just change the model from attitude ~ 1 to
+                attitude ~ drink. In other words, execute:
+                baseline<-lme(attitude ~ drink, random = ~1|participant/drink/imagery, data
+                = longAttitude, method = "ML")
+
+                However, it is quicker to use the update() function (see R’s Souls’ Tip 7.2):
+                drinkModel<-update(baseline, .~. + drink)
+
+                This command takes the model called baseline (which we have already created), and the
+                .~. means keep the outcome and predictors the same as the baseline model (the dots mean
+                ‘keep the same’, so the fact that we put dots on both sides of the ~ means that we want
+                to keep both the outcome and predictors the same as in the baseline model). The ‘+ drink’
+                means ‘add drink as a predictor’. Therefore, ‘.~. + drink’ can be interpreted as ‘keep
+                the same outcomes and predictors as the baseline model but add drink as a predictor’.
+                Executing this command creates a model called drinkModel that includes only drink as a
+                predictor.
+                  In a similar way we can add imagery to the model as a predictor.
+                imageryModel<-update(drinkModel, .~. + imagery)
+
+                This command takes the model called drinkModel (which we have just created), as before,
+                the .~. means keep the outcome and predictors the same as in drinkModel and the ‘+
+                imagery’ adds imagery as a predictor. Therefore, ‘.~. + imagery’ can be interpreted as
+                ‘keep the same outcomes and predictors as drinkModel but add imagery as a predictor’.
+                Executing this command creates a model called imageryModel that includes both drink and
+                imagery as predictor.
+                  Finally, we can add the interaction term by executing:
+                attitudeModel<-update(imageryModel, .~. + drink:imagery)
+
+                This command takes the model called imageryModel (which we have just created), as
+                before, the .~. means keep the outcome and predictors the same as in imageryModel, and
+                the ‘+ drink:imagery’ adds the drink × imagery interaction as a predictor. Executing this
+                command, therefore, creates a model called attitudeModel that includes the main effects of
+                drink and imagery as well as their interaction as predictors.
+                   To compare these models we can list them in the order in which we want them compared
+                in the anova() function (see 7.8.4.2):
+                anova(baseline, drinkModel, imageryModel, attitudeModel)
+
+                Executing the above command produces Output 13.15, which first compares the effect
+                of drink to the baseline (i.e., no predictors). By adding drink as a predictor we increase
+                the degrees of freedom by 2 (the two contrasts that we used to code this variable) and
+                significantly improve the model. In other words, the type of drink had a significant effect
+                on attitudes, χ2(2) = 9.1, p = .010. Next, we see the effect of adding the main effect of
+                imagery into the model (compared to the previous model that contained only the effect of
+
+
+
+
+13-Field_R-4368-Ch-13.indd 595                                                                                 29/02/2012 5:51:12 PM
+

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Modelul 2 si compararea modelelor cu anova()</h2>
+  <p>Pagina prezinta Output 8.3 (modelul cu Intervention + Duration) si compararea cu modelul 1 prin anova().</p>
+
+  <div class="highlight-box">
+    <strong>Output 8.3:</strong> Duration b = -0.008, z = -0.045, p = .964 -- nesemnificativ. Deviance rezidual = 144.16 (identic cu modelul 1). AIC = 150.16 (mai mare decat 148.16 al modelului 1).
+  </div>
+  <div class="highlight-box">
+    <strong>Comparare manuala:</strong> modelChi = 144.16 - 144.16 = 0.002, df = 1, p = .964. Modelul 2 NU este o imbunatatire semnificativa fata de modelul 1.
+  </div>
+  <div class="highlight-box">
+    <strong>Comparare cu anova():</strong> anova(eelModel.1, eelModel.2). Output 8.4 confirma: diferenta = 0.002, df = 1. AIC mai mare in modelul 2 = modelul 1 este superior.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Adaugarea Duration nu imbunatateste modelul: deviance-ul nu scade, AIC creste (de la 148 la 150), si coeficientul este nesemnificativ. Concluzia: interventia este singurul predictor semnificativ al vindecarii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>anova() compara modele nested si calculeaza diferenta de deviance si gradele de libertate. AIC-ul mai mare al modelului 2 penalizeaza complexitatea adaugata fara imbunatatire. Principiul parcimonia: preferati modelul mai simplu cand cel complex nu aduce plus de valoare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi anova(model1, model2) pentru comparatii ierarhice. Verificati atat p-ul cat si AIC. Raportati: „Adaugarea Duration nu a imbunatatit semnificativ modelul, chi²(1) = 0.002, p = .964".</p>
+    </div>
+  </div>
+</div>

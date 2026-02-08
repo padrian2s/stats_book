@@ -1,0 +1,58 @@
+     600                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 alcohol vs. water with positive vs. neutral imagery
+                                 > rcontrast(0.93, 114)
+                                 [1] "r = 0.0867739323982253"
+
+                                 and beer vs. wine with positive vs. neutral imagery
+                                 > rcontrast(-0.80, 114)
+                                 [1] "r = 0.0747174253416562"
+
+                                 As such, the effect in the interaction that was significant (beer vs. wine, negative vs. other
+                                 imagery) yields a fairly large effect size. The remaining effects in the interaction, which
+                                 were not significant, yield fairly small effect sizes (all under .1).
+
+
+
+                                 13.9. Reporting the results from factorial
+                                 repeated-measures designs 2
+                                 As we saw before, how you report repeated-measures ANOVA depends on how you do it.
+                                 If you have used a traditional ANOVA approach (e.g., using ezANOVA) then report it as
+                                 you would any factorial ANOVA: remember that you’ve got three effects to report, and
+                                 these effects might have different degrees of freedom. For the main effects of drink and
+                                 imagery, the assumption of sphericity was violated so we’d have to report the Greenhouse–
+                                 Geisser corrected degrees of freedom. We can, therefore, begin by reporting the violation
+                                 of sphericity:
+
+                                   ✓ Mauchly’s test indicated that the assumption of sphericity had been violated for the
+                                     main effects of drink, W = 0.267, p < .001, ε = .58, and imagery, W = 0.662, p < .05,
+                                     ε = .75. Therefore degrees of freedom were corrected using Greenhouse–Geisser
+                                     estimates of sphericity.
+
+                                 We can then report the three effects from this analysis as follows:
+
+                                   ✓ All effects are reported as significant at p < .05. There was a significant main effect of
+                                     the type of drink on ratings of the drink, F(1.15, 21.93) = 5.11.
+                                   ✓ There was also a significant main effect of the type of imagery on ratings of the
+                                     drinks, F(1.50, 28.40) = 122.57.
+                                   ✓ There was a significant interaction effect between the type of drink and the type of
+                                     imagery used, F(4, 76) = 17.16. This indicates that imagery had different effects on
+                                     people’s ratings, depending on which type of drink was used. Bonferroni post hoc
+                                     tests revealed that for beer there were significant differences between positive ima­
+                                     gery and both negative (p = .002) and neutral (p = .020), but not between negative
+                                     and neutral (p = 1.00); for wine, there were significant differences between positive
+                                     imagery and both negative (p < .001) and neutral (p < .001), and between negative and
+                                     neutral (p < .001); and for water, there were significant differences between positive
+                                     imagery and both negative (p < .001) and neutral (p < .001), and between negative
+                                     and neutral (p < .001). These findings suggest that beer is unusual in that negative
+                                     imagery does appear to reduce attitudes compared to neutral imagery.
+
+                                   If you have done a multilevel model then you would write your results differently (you
+                                 could also put the results in a Table as in section 19.8):
+
+
+
+
+13-Field_R-4368-Ch-13.indd 600                                                                                                              29/02/2012 5:51:13 PM
+

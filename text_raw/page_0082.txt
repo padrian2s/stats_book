@@ -1,0 +1,65 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )           47
+
+
+
+                2.5.2.2. Calculating other confidence intervals 2
+                The example above shows how to compute a 95% confidence interval (the most common
+                type). However, we sometimes want to calculate other types of confidence interval such as
+                a 99% or 90% interval. The −1.96 and 1.96 in the equations above are the limits within
+                which 95% of z-scores occur. Therefore, if we wanted a 99% confidence interval we could
+                use the values within which 99% of z-scores occur (−2.58 and 2.58). In general, then, we
+                could say that confidence intervals are calculated as:
+
+                                                                            
+                    lower boundary of confidence interval = X −  z 1− p × SE
+                                                                 2          
+
+                                                                            
+                    upper boundary of confidence interval = X +  z 1− p × SE
+                                                                 2          
+
+                in which p is the probability value for the confidence interval. So, if you want a 95% con-
+                fidence interval, then you want the value of z for (1−0.95)/2 = 0.025. Look this up in the
+                ‘smaller portion’ column of the table of the standard normal distribution (see the Appendix)
+                and you’ll find that z is 1.96. For a 99% confidence interval we want z for (1−0.99)/2 =
+                0.005, which from the table is 2.58. For a 90% confidence interval we want z for (1−0.90)/2
+                = 0.05, which from the table is 1.64. These values of z are multiplied by the standard error
+                (as above) to calculate the confidence interval. Using these general principles, we could
+                work out a confidence interval for any level of probability that takes our fancy.
+
+
+                2.5.2.3. Calculating confidence intervals in small samples 2
+                The procedure that I have just described is fine when samples are large, but for small
+                samples, as I have mentioned before, the sampling distribution is not normal, it has a
+                t-distribution. The t-distribution is a family of probability distributions that change shape
+                as the sample size gets bigger (when the sample is very big, it has the shape of a normal dis-
+                tribution). To construct a confidence interval in a small sample we use the same principle
+                as before but instead of using the value for z we use the value for t:
+
+
+                    lower boundary of confidence interval = X − (tn −1 × SE)
+
+
+                    upper boundary of confidence interval = X + (tn −1 × SE)
+
+
+                The n − 1 in the equations is the degrees of freedom (see Jane Superbrain Box 2.2) and tells
+                us which of the t-distributions to use. For a 95% confidence interval we find the value of t
+                for a two-tailed test with probability of .05, for the appropriate degrees of freedom.
+
+
+                                                   SELF-TEST
+
+                                                   ü In section 1.7.2.2 we came across some data
+                                                     about the number of friends that 11 people had on
+                                                     Facebook. We calculated the mean for these data as
+                                                     96.64 and standard deviation as 61.27. Calculate a
+                                                     95% confidence interval for this mean.
+                                                   ü Recalculate the confidence interval assuming that
+                                                     the sample size was 56.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 47                                                                                                         29/02/2012 3:36:23 PM
+

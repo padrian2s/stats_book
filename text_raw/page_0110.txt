@@ -1,0 +1,64 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                   75
+
+
+                was probably a lot less hassle than his actual ousting from the band. If only Lars and James
+                had come to me for advice. If we have a look at our ‘metallica’ object now we’ll see that
+                it contains only three names. We can do this by simply typing ‘metallica’ and hitting the
+                return key. Below shows the command and the output:
+
+                metallica
+
+                [1] "Lars" "James" "Kirk"
+
+                  Now let’s add Rob Trujillo to the band. To do this we can again create an object called
+                ‘metallica’ (which will overwrite our previous object), and we can use the concatenate com-
+                mand to take the old ‘metallica’ object and add “Rob” to it. The command looks like this:
+                metallica<-c(metallica, "Rob")
+
+                If we execute this command (by pressing return) and again look at the contents of ‘metal-
+                lica’ we will see that Rob has been added to the band:
+                metallica
+
+                [1] "Lars" "James" "Kirk" "Rob"
+
+
+
+
+                                                SELF-TEST
+
+                                                ü Create an object that represents your favourite band
+                                                  (unless it’s Metallica, in which case use your second
+                                                  favourite band) and that contains the names of each
+                                                  band member. If you don’t have a favourite band,
+                                                  then create an object called friends that contains the
+                                                  names of your five best friends.
+
+
+
+
+                  3.4.2.   Using scripts 1
+                Although you can execute commands from the console, I think it is better to write com-
+                mands in the R editor and execute them from there. A document of commands written in
+                the R editor is known as a script. There are several advantages to this way of working. First,
+                at the end of your session you can save the script file, which can be reloaded in the future
+                if you need to re-create your analysis. Rerunning analyses, therefore, becomes a matter of
+                loading a file and hitting a few buttons – it will take less than 10 seconds. Often in life you
+                need to run analyses that are quite similar to ones that you have run before; if you have a
+                repository of scripts then it becomes fairly quick to create new ones by editing an existing
+                one or cutting and pasting commands from existing scripts and then editing the variable
+                names. Personally I find that using old scripts to create new ones speeds things up a lot, but
+                this could be because I’m pretty hopeless at remembering how to do things in R. Finally,
+                I often mess things up and run commands that throw error messages back in my face; if
+                these commands are written directly into the console then you have to rewrite the whole
+                command (or cut and paste the wrong command and edit it), whereas if you ran the com-
+                mand from the editor window then you can edit the command directly without having to
+                cut and paste it (or rewrite it), and execute it. Again, it’s a small saving in time, but these
+                savings add up until eventually the savings outweigh the actual time you’re spending doing
+                the task and then time starts to run backwards. I was 56 when I started writing this book,
+                but thanks to using the editor window in R I am now 37.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 75                                                                                     28/02/2012 3:24:33 PM
+

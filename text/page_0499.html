@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>ANCOVA - Eliminarea confundurilor si ecuatia modelului</h2>
+  <p>Pagina continua discutia despre ANCOVA ca instrument de eliminare a confundurilor si introduce ecuatia modelului cu covariabila pentru exemplul Viagra.</p>
+
+  <div class="highlight-box">
+    <strong>Eliminarea confundurilor</strong>: In orice experiment, variabile nemasurate pot confunda rezultatele. Daca o variabila este cunoscuta ca influenteaza VD, ANCOVA o poate elimina prin includerea ei ca covariabila in analiza.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ecuatia ANCOVA (11.1)</strong>:
+    libido_i = b0 + b3*covariabila_i + b2*high_i + b1*low_i + epsilon_i.
+    In exemplul Viagra: libido_i = b0 + b3*partnerLibido_i + b2*high_i + b1*low_i + epsilon_i.
+    Este o extensie a ecuatiei ANOVA (10.2) cu un predictor continuu suplimentar.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Presupuneri ANCOVA</strong>: Aceleasi ca ANOVA plus doua suplimentare: (1) independenta covariabilei de efectul tratamentului; (2) omogenitatea pantelor de regresie.
+  </div>
+
+  <div class="definition-box">
+    <strong>Independenta covariabilei si tratamentului</strong>: Covariabila trebuie sa fie independenta de manipularea experimentala. Aceasta inseamna ca varianta covariabilei trebuie sa se suprapuna doar cu varianta neexplicata, NU cu varianta explicata de tratament.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>ANCOVA extinde ecuatia ANOVA prin adaugarea unui predictor continuu (covariabila). In exemplul Viagra, libidoul partenerului este adaugat ca covariabila pentru a controla influenta acestuia asupra libidoului participantului. Doua presupuneri suplimentare fata de ANOVA sunt critice: covariabila trebuie sa fie independenta de variabila independenta si pantele de regresie trebuie sa fie omogene in toate grupurile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ecuatia ANCOVA este practic o regresie multipla cu predictori categoriali (dummy) si continui. Independenta covariabilei de tratament este esentiala: daca covariabila se suprapune cu efectul experimental, ANCOVA va reduce artificial efectul tratamentului. Figura 11.2 (pagina urmatoare) ilustreaza cele trei scenarii posibile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In studiul Viagra repetat, libidoul partenerului este masurat ca frecventa cu care partenerul initiaza contactul sexual. Aceasta variabila este inclusa ca covariabila deoarece afecteaza libidoul participantului dar nu este parte a manipularii experimentale (doza de Viagra).</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Graficul dimensiunii eșantionului și multicolinearitatea</h2>
+  <p>Pagina prezintă Figura 7.10 cu dimensiunile de eșantion necesare și introduce multicolinearitatea — corelația puternică între predictori.</p>
+
+  <div class="figure-box">
+    <strong>Figura 7.10 — Dimensiunea eșantionului necesară:</strong> Grafic cu numărul de predictori pe axa x și dimensiunea eșantionului pe axa y, pentru trei mărimi de efect. Efect mare: 40-80 cazuri; efect mediu: 100-200; efect mic: 400-800+.
+  </div>
+  <div class="definition-box">
+    <strong>Multicolinearitatea:</strong> Corelație puternică între doi sau mai mulți predictori. Colinearitate perfectă = corelație de 1 între predictori, face imposibilă estimarea unică a coeficienților. Problema 1: Coeficienții b devin instabili (erori standard mari). Problema 2: R nu crește semnificativ. Problema 3: Nu se poate evalua importanța predictorilor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Multicolinearitatea apare când predictorii „se suprapun" — explică aceeași variație din rezultat. Dacă doi predictori corelează la 0.9, este aproape imposibil de determinat care dintre ei este „responsabil" pentru efect. Coeficienții devin nesiguri și modelul este instabil între eșantioane.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Predictorii necorelați sunt ideali: fiecare explică o parte „unică" a variației. Cu multicolinearitate, b-urile sunt interschimbabile, erorile standard cresc, și semnificația statistică scade artificial. R nu detectează automat multicolinearitatea — trebuie verificată explicit.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați matricea de corelații între predictori înainte de regresie. Corelații peste 0.8-0.9 sunt semnal de alarmă. Soluții: eliminați unul dintre predictorii corelați, combinați-i într-un index compus, sau folosiți analiza factorială pentru a extrage factori ortogonali.</p>
+    </div>
+  </div>
+</div>

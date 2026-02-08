@@ -1,0 +1,58 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                           897
+
+
+
+                  19.7.5.   Adding in time as a fixed effect 3
+                In a growth curve analysis, we are primarily interested in one fixed effect: time. This vari-
+                able in our data set is the index variable (Time), which specifies whether the life satisfaction
+                score was recorded at baseline (0), 6 months (1), 12 months (2) or 18 months (3). In the
+                previous example we built up our models individually using the lme() function; however,
+                for this example our models have a lot of options (method = “ML”, na.action = na.exclude,
+                control = list(opt=“optim”)), which we must specify in each new model. This typing would
+                be tedious, so we will use the update() function to retain everything from a previous model
+                (including options such as the method, how to deal with missing cases, and the optimiza-
+                tion method) but add things to it (R’s Souls’ Tip 19.3). We can quickly update the previous
+                model (randomIntercept) to include Time as a predictor by executing:
+                timeRI<-update(randomIntercept, .~. + Time)
+
+                This command creates a new object in R called timeRI. The first part of the parenthesis tells
+                R which model to update (in this case we have updated randomIntercept). The remainder
+                tells R how to update this model: .~. simply means ‘keep the previous outcome and all of
+                the previous predictors’ and + Time means ‘add Time as a predictor’. If you want to have
+                a look at the new model you can use summary(timeRI).
+
+
+                  19.7.6.   Introducing random slopes 4
+                We can add a random slope to the model very simply using the update() function and
+                respecifying the random part of the model. At the moment, the random part of the model
+                is specified as random = ~1|Person, which means that intercepts (~1) vary across people
+                (Person). If we want slopes to vary across people as well, then we’re saying that the effect
+                of Time is different in different people. This is a standard growth model scenario: the rate
+                of development or growth over time differs within entities (in this case people, but it could
+                be companies, mice, states, hospitals, schools, geographical areas, etc.). As such, we want
+                to update the random part of the model to be random = ~Time|Person, which means that
+                intercepts and the effect of time (~Time) vary across people (Person). We use the update()
+                function to create a new model (called timeRS) which is identical to the previous model
+                (timeRI) but updates the random part of the model to be random = ~Time|Person:
+                timeRS<-update(timeRI, random = ~Time|Person)
+
+
+
+                  19.7.7.   Modelling the covariance structure 4
+                Now we have a basic random effects model, we can introduce a term that models the cov-
+                ariance structure or errors (see section 19.4.2). We do this by using the option correlation =
+                x, in which x is one of several pre-defined covariance structures. The most likely covariance
+                structures that’ll you’ll use will be (for a full list execute ?corClasses):
+                    MM   corAR1(): This is a first-order autoregressive covariance structure (see Jane Superbrain
+                         Box 19.1). It should be used when time points are equally spaced (as is the case in the
+                         current example).
+                    MM   corCAR1(): This is similar to the above but for use with a continuous time covariate.
+                         Basically you should use this covariance structure if your time points are not equally spaced.
+                    MM   corARMA(): Another autoregressive error structure, but this one allows the correlation
+                         structure to involve a moving average of error variance (see Jane Superbrain Box 19.1).
+
+
+
+
+19-Field_R-4368-Ch-19.indd 897                                                                                            29/02/2012 6:00:44 PM
+

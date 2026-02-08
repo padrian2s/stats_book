@@ -1,0 +1,63 @@
+     394                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 9.6.3.9. Reporting the dependent t-test 1
+                                 The rules that I made up – erm, I mean, reported – for the independent t-test pretty much
+                                 apply for the dependent t-test. In this example the R output tells us that the value of t was
+                                 2.47, that this was based on 11 degrees of freedom, and that it was significant at p = .031.
+                                 We can also see the means for each group. We could write this as:
+
+                                   ✓ On average, participants experienced significantly greater anxiety from real spiders
+                                     (M = 47.00, SE = 3.18) than from pictures of spiders (M = 40.00, SE = 2.68), t(11) =
+                                     2.47, p < .05, r = .60.
+
+                                 Note how we’ve reported the means in each group (and standard errors) in the standard
+                                 format. For the test statistic, note that we’ve used an italic t to denote the fact that we’ve
+                                 calculated a t-statistic, then in brackets we’ve put the degrees of freedom and then stated
+                                 the value of the test statistic. The probability can be expressed in several ways: often people
+                                 report things to a standard level of significance (such as .05) as I have done here, but some-
+                                 times people will report the exact significance. Finally, note that I’ve reported the effect
+                                 size at the end – you won’t always see this in published papers but that’s no excuse for you
+                                 not to report it!
+                                    Try to avoid writing vague, unsubstantiated things like this:
+
+                                   ✘ People were more scared of real spiders (t = 2.47).
+
+                                 More scared than what? Where are the degrees of freedom? Was the result statistically
+                                 significant? Was the effect important (what was the effect size)?
+
+
+
+
+                                 CRAMMING SAM’S TIPS                     The dependent t -test
+
+
+
+           • The dependent t-test compares two means, when those means have come from the same entities; for example, if you have
+             used the same participants in each of two experimental conditions.
+           • Look at the p-value. If the value is less than .05 then the means of the two conditions are significantly different.
+           • Look at the values of the means to tell you how the conditions differ.
+           • Report the t-statistic, the degrees of freedom and the significance value. Also report the means and their corresponding
+             standard errors.
+           • If you’re feeling brave, calculate and report the effect size too.
+
+
+
+
+                                 9.7. Between groups or repeated measures? 1
+                                 The two examples in this chapter are interesting (honestly!) because they illustrate the dif-
+                                 ference between data collected using the same participants and data collected using different
+                                 participants. The examples use the same scores in each condition. When analysed as though
+                                 the data came from the same participants the result was a significant difference between
+                                 means, but when analysed as though the data came from different participants there was no
+                                 significant difference between group means. This may seem like a puzzling finding – after
+                                 all the numbers were identical in both examples. What this illustrates is the relative power
+                                 of repeated-measures designs. When the same participants are used across conditions the
+                                 unsystematic variance (often called the error variance) is reduced dramatically, making it
+
+
+
+
+09-Field_R-4368-Ch-09.indd 394                                                                                                                   28/02/2012 6:05:26 PM
+

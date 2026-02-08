@@ -1,0 +1,62 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                              223
+
+
+                  We can get R to compute the coefficient of determination by remembering that “^2”
+                means ‘squared’ in R-speak. Therefore, for our examData2 dataframe (see earlier) if we
+                execute:
+                cor(examData2)^2
+
+                instead of:
+                cor(examData2)
+
+                then you will see be a matrix containing r2 instead of r (Output 6.4).
+                             Exam   Anxiety    Revise
+                Exam    1.0000000 0.1944752 0.1573873
+                Anxiety 0.1944752 1.0000000 0.5030345
+                Revise 0.1573873 0.5030345 1.0000000
+                Output 6.4
+
+                Note that for exam performance and anxiety the value is 0.194, which is what we calcu-
+                lated above. If you want these values expressed as a percentage then simply multiply by
+                100, so the command would become:
+                cor(examData2)^2 * 100
+
+
+
+
+                  6.5.5.   Spearman’s correlation coefficient 1
+                Spearman’s correlation coefficient (Spearman, 1910), rs, is a non-parametric statis-
+                tic and so can be used when the data have violated parametric assumptions such                What if my data are
+                                                                                                                not parametric?
+                as non-normally distributed data (see Chapter 5). You’ll sometimes hear the test
+                referred to as Spearman’s rho (pronounced ‘row’, as in ‘row your boat gently
+                down the stream’). Spearman’s test works by first ranking the data (see section
+                15.4.1), and then applying Pearson’s equation (equation (6.3)) to those ranks.
+                   I was born in England, which has some bizarre traditions. One such oddity is
+                the World’s Biggest Liar competition held annually at the Santon Bridge Inn in
+                Wasdale (in the Lake District). The contest honours a local publican, ‘Auld Will
+                Ritson’, who in the nineteenth century was famous in the area for his far-fetched
+                stories (one such tale being that Wasdale turnips were big enough to be hollowed out and
+                used as garden sheds). Each year locals are encouraged to attempt to tell the biggest lie in the
+                world (lawyers and politicians are apparently banned from the competition). Over the years
+                there have been tales of mermaid farms, giant moles, and farting sheep blowing holes in the
+                ozone layer. (I am thinking of entering next year and reading out some sections of this book.)
+                   Imagine I wanted to test a theory that more creative people will be able to create taller
+                tales. I gathered together 68 past contestants from this competition and asked them where
+                they were placed in the competition (first, second, third, etc.) and also gave them a creativity
+                questionnaire (maximum score 60). The position in the competition is an ordinal variable
+                (see section 1.5.1.2) because the places are categories but have a meaningful order (first place
+                is better than second place and so on). Therefore, Spearman’s correlation coefficient should
+                be used (Pearson’s r requires interval or ratio data). The data for this study are in the file
+                The Biggest Liar.dat. The data are in two columns: one labelled Creativity and one labelled
+                Position (there’s actually a third variable in there but we will ignore it for the time being). For
+                the Position variable, each of the categories described above has been coded with a numerical
+                value. First place has been coded with the value 1, with positions being labelled 2, 3 and so on.
+                   The procedure for doing a Spearman correlation is the same as for a Pearson correlation
+                except that we need to specify that we want a Spearman correlation instead of Pearson,
+
+
+
+
+06-Field_R-4368-Ch-06.indd 223                                                                                                      28/02/2012 6:03:15 PM
+

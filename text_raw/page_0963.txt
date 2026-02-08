@@ -1,0 +1,57 @@
+      928                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+            whereas the off-diagonals represent            weights give the variable a lot of       Within-subject design: another name
+            the covariances between pairs of               influence.                                  for a repeated-measures design.
+            variables.                                  Welch’s F: a version of the F-ratio         Workspace: the collection of objects,
+         Variance inflation factor (VIF): a                designed to be accurate when                models, dataframes and other things
+            measure of multicollinearity. The              the assumption of homogeneity of            that you have created during an R
+            VIF indicates whether a predictor              variance has been violated. Not to          session.
+            has a strong linear relationship with          be confused with the squelch test        Working directory: a directory that R
+            the other predictor(s). Myers (1990)           which is where you shake your head          uses as the default location to open,
+            suggests that a value of 10 is a good          around after writing statistics books       save and ‘look for’ files. You should
+            value at which to worry. Bowerman              to see if you still have a brain.           set the working directory to be the
+            and O’Connell (1990) suggest that           Welch’s t-test: a modification of the          folder in which you have stored your
+            if the average VIF is greater than 1,          independent t-test that does not            data files, any scripts associated
+            then multicollinearity may be biasing          assume equal population variances.          with the analysis or your workspace.
+            the regression model.                          Therefore, it can be used as an             Basically, anything to do with a
+         Variance ratio: see Hartley’s Fmax.               adjustment to correct for violation of      session.
+         Variance sum law: states that the                 the assumption of homogeneity of         Writer’s block: something I suffered
+            variance of a difference between two           variance.                                   from a lot while writing this
+            independent variables is equal to the       Wide format data: data that are                edition. It’s when you can’t think
+            sum of their variances.                        arranged such that levels of                of any decent examples and so
+         Varimax: a method of orthogonal                   independent or predictor variables          end up talking about sperm the
+            rotation. It attempts to maximize the          are differentiated by different             whole time. Seriously, look at this
+            dispersion of factor loadings within           columns in a dataframe. As such,            book, it’s all sperm this, sperm
+            factors. Therefore, it tries to load a         outcome variable scores are                 that, quail sperm, human sperm.
+            smaller number of variables highly             contained in multiple columns of            Frankly, I’m amazed donkey sperm
+            on each factor, resulting in more              data each column representing a             didn’t get in there somewhere. Oh,
+            interpretable clusters of factors.             level of an independent variable.           it just did.
+         VIF: see variance inflation factor.            Wilcoxon’s rank-sum test: a                 Yates’s continuity correction: an
+         Wald statistic: a test statistic with a           non-parametric test that looks              adjustment made to the chi-square
+            known probability distribution (a              for differences between two                 test when the contingency table
+            chi-square distribution) that is used          independent samples. That is, it            is 2 rows by 2 columns (i.e., there
+            to test whether the b coefficient for          tests whether the populations from          are two categorical variables,
+            a predictor in a logistic regression           which two samples are drawn have            both of which consist of only two
+            model is significantly different from          the same location. It is functionally       categories). In large samples the
+            zero. It is analogous to the t-statistic       the same as the Mann–Whitney test,          adjustment makes little difference
+            in a regression model in that it is            and both tests are non-parametric           and is slightly dubious anyway (see
+            simply the b coefficient divided by            equivalents of the independent t-test.      Howell, 2006).
+            its standard error. The Wald statistic      Wilcoxon signed-rank test: a                z-score: the value of an observation
+            is inaccurate when the regression              non-parametric test that looks for          expressed in standard deviation
+            coefficient (b) is large, because the          differences between two related             units. It is calculated by taking the
+            standard error tends to become                 samples. It is the non-parametric           observation, subtracting from it
+            inflated, resulting in the Wald statistic      equivalent of the related t-test.           the mean of all observations, and
+            being underestimated.                       Wilks’s lambda (λ): a test statistic in        dividing the result by the standard
+         Weights: a number by which something              MANOVA. It is the product of the            deviation of all observations.
+            (usually a variable in statistics) is          unexplained variance on each of the         By converting a distribution of
+            multiplied. The weight assigned                discriminant function variates, so it       observations into z-scores a new
+            to a variable determines the                   represents the ratio of error variance      distribution is created that has a
+            influence that variable has within             to total variance (SSR/SST) for each        mean of 0 and a standard deviation
+            a mathematical equation: large                 variate.                                    of 1.
+
+
+
+
+22-Field-4368-Glossary.indd 928                                                                                                                    28/02/2012 3:53:28 PM
+

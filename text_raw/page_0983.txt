@@ -1,0 +1,57 @@
+        Index
+
+
+
+
+        -2LL, 316, 913                             analysis of covariance (ANCOVA) cont.       analysis of variance (ANOVA) cont.
+                                                        procedure, 468                              main analysis, 438–43
+        α-level, 56, 913                             in R Commander, 471                               aov() function format, 438–9
+        abs(), 196                                   reporting, 494–5                                  output, 339–40
+        adjusted predicted value, 269, 913           robust procedures, 484–90                         robust ANOVA, 441–3
+        adjusted R², 273, 913                        sums of squares, 475–7                            with unequal variances across
+        age of death: test statistics, 53          analysis of variance (ANOVA), 35,                        groups, 440–5
+        Akaike information criterion (AIC), 263,        398–461, 463, 913                              Welch’s F-ratio, 441
+              868, 913                               assumptions, 412–14                            packages, 433
+        album sales                                     homogeneity of variance, 412, 413           planned contrasts, 443–7
+           multiple regression, 261–2, 277–301          independence, 413–14                        post hoc tests, 447–53
+           simple regression, 254–60                    normal distributions, 413                   procedure, 433
+        alcohol and imagery                          base category, 402                             robust post hoc tests, 452–3
+           factorial repeated-measures designs,      and degrees of freedom, 408                    trend analysis, 446–7
+                583–601                              dummy variables, 402                        in R Commander, 434–6
+           mixed designs, 651                        effect size, 454–7                          as regression, 400–5
+        all-subsets regression, 265                  equation, 407                               regression coefficients, 404
+        alpha factoring, 760, 913                    F-ratio, 411–12, 413                        reporting, 457–8
+        alternative (experimental) hypotheses,       logic of F-ratio, 405–7                     residual sum of squares, 410
+              28                                     and MANOVA, 555, 697–8, 699                 robustness, 412–13
+        American Psychological Association, 301      mean squares, 411                           total sum of squares, 407–8
+        analysis of covariance (ANCOVA),             model sum of squares, 409                      graphs, 408
+              463–97                                 packages, 459                               trend analysis, 427–8
+           adjusted means, 478, 913                  partitioning variance, 415–16                  cubic trend, 427
+           contrasts, 479–80                         planned contrasts, 414–28                      linear trend, 427
+           effect size, 491–4                           defining with weights, 419–24               quadratic trend, 427
+           entering data, 468–71                        non-orthogonal, 425–6                       quartic trend, 427
+           exploring data, 472                          orthogonal, 421                             in R, 446–7
+           heterogeneity of regression, 467             polynomial, 427–8                        types of ANOVAs, 500
+           homogeneity of regression slopes,            in R, 443–7                            Andikin’s diet: Friedman’s ANOVA,
+                466–7, 483–4, 919                       standard, 426                               687–92
+           independence of covariate and             post hoc procedures, 428–32               anxiety and disgust: MANOVA, 744
+                treatment effect, 464–6                 Benjamini-Hochberg, 447–9              AR(1), 869, 898, 913
+           independence of variable and                 Bonferroni correction, 428–30, 447–9   arachnophobia: comparing two means,
+                covariate, 473                          Dunnett, 451                                361–95
+           interpreting the covariate, 480              false discovery rate (FDR), 430–1      Arrindell, W.A. and van der Ende, J., 769
+           model: fitting, 473–4                        Tukey, 449–51                          assumptions, 166–204
+           model: interpreting, 477–9                   and Type I and Type II errors, 431       of homogeneity of variance, 168, 185–90
+           order of entering predictors, 474–5          and violations of test assumptions,      of independence, 168, 860
+           packages, 467–8, 495–6                            431–2                               of interval data, 168
+           plots, 482                                in R, 432–53                                of normality, 168, 169–84
+           post hoc tests, 481–2                        entering data, 433–4                     packages for, 169, 204
+           in R, 467–71                                 exploring data, 436–8                  autocorrelation, 272, 913
+
+
+     948
+
+
+
+
+25-Field-4368-Index.indd 948                                                                                                         29/02/2012 6:02:08 PM
+

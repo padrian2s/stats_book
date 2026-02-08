@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discovering Statistics Using R &mdash; Ghid Interactiv de Studiu</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1 class="hero__title">Discovering Statistics Using R</h1>
+    <p class="hero__subtitle">Ghid Interactiv de Studiu</p>
+    <p class="hero__author">Andy Field, Jeremy Miles, Zo&euml; Field</p>
+    <p class="hero__meta">SAGE Publications, 2012 &middot; 993 pagini</p>
+    <nav class="hero__actions">
+      <a href="reader.html" class="btn btn--primary">Cite&#x219;te Documentul</a>
+      <a href="#simulators" class="btn btn--secondary">Exploreaz&#x103; Simulatoarele</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Table of Contents -->
+    <section class="section">
+      <h2 class="section__heading">Cuprins</h2>
+      <p class="section__description">19 capitole care te ghideaz&#x103; de la bazele statisticii p&acirc;n&#x103; la modele avansate &icirc;n R.</p>
+
+      <div class="grid">
+
+        <a href="reader.html?page=35" class="chapter-card chapter-card--1">
+          <span class="chapter-card__number">Capitolul 1</span>
+          <h3 class="chapter-card__title">De ce m&#x103; oblig&#x103; profesorul meu malefic s&#x103; &icirc;nv&#x103;&#x21B; statistic&#x103;?</h3>
+          <p class="chapter-card__desc">Introducere &icirc;n lumea statisticii &#x219;i de ce conteaz&#x103;.</p>
+          <span class="chapter-card__pages">Paginile 1 &ndash; 31</span>
+        </a>
+
+        <a href="reader.html?page=66" class="chapter-card chapter-card--2">
+          <span class="chapter-card__number">Capitolul 2</span>
+          <h3 class="chapter-card__title">Tot ce ai vrut vreodat&#x103; s&#x103; &#x219;tii despre statistic&#x103;</h3>
+          <p class="chapter-card__desc">Concepte fundamentale: variabile, date &#x219;i m&#x103;surare.</p>
+          <span class="chapter-card__pages">Paginile 32 &ndash; 61</span>
+        </a>
+
+        <a href="reader.html?page=96" class="chapter-card chapter-card--3">
+          <span class="chapter-card__number">Capitolul 3</span>
+          <h3 class="chapter-card__title">Mediul R</h3>
+          <p class="chapter-card__desc">Instalarea &#x219;i utilizarea R pentru analiza statistic&#x103;.</p>
+          <span class="chapter-card__pages">Paginile 62 &ndash; 115</span>
+        </a>
+
+        <a href="reader.html?page=150" class="chapter-card chapter-card--4">
+          <span class="chapter-card__number">Capitolul 4</span>
+          <h3 class="chapter-card__title">Explorarea datelor cu grafice</h3>
+          <p class="chapter-card__desc">Vizualizarea datelor cu ggplot2 &#x219;i alte instrumente grafice.</p>
+          <span class="chapter-card__pages">Paginile 116 &ndash; 165</span>
+        </a>
+
+        <a href="reader.html?page=200" class="chapter-card chapter-card--5">
+          <span class="chapter-card__number">Capitolul 5</span>
+          <h3 class="chapter-card__title">Explorarea ipotezelor</h3>
+          <p class="chapter-card__desc">Presupunerile modelelor statistice &#x219;i verificarea lor.</p>
+          <span class="chapter-card__pages">Paginile 166 &ndash; 204</span>
+        </a>
+
+        <a href="reader.html?page=239" class="chapter-card chapter-card--6">
+          <span class="chapter-card__number">Capitolul 6</span>
+          <h3 class="chapter-card__title">Corela&#x21B;ia</h3>
+          <p class="chapter-card__desc">M&#x103;surarea rela&#x21B;iei dintre dou&#x103; variabile.</p>
+          <span class="chapter-card__pages">Paginile 205 &ndash; 244</span>
+        </a>
+
+        <a href="reader.html?page=279" class="chapter-card chapter-card--7">
+          <span class="chapter-card__number">Capitolul 7</span>
+          <h3 class="chapter-card__title">Regresia</h3>
+          <p class="chapter-card__desc">Modelarea rela&#x21B;iei liniare &icirc;ntre variabile predictoare &#x219;i rezultat.</p>
+          <span class="chapter-card__pages">Paginile 245 &ndash; 311</span>
+        </a>
+
+        <a href="reader.html?page=346" class="chapter-card chapter-card--8">
+          <span class="chapter-card__number">Capitolul 8</span>
+          <h3 class="chapter-card__title">Regresia logistic&#x103;</h3>
+          <p class="chapter-card__desc">Predicția rezultatelor categoriale cu regresie logistic&#x103;.</p>
+          <span class="chapter-card__pages">Paginile 312 &ndash; 358</span>
+        </a>
+
+        <a href="reader.html?page=393" class="chapter-card chapter-card--9">
+          <span class="chapter-card__number">Capitolul 9</span>
+          <h3 class="chapter-card__title">Compararea a dou&#x103; medii</h3>
+          <p class="chapter-card__desc">Testul t pentru e&#x219;antioane independente &#x219;i perechi.</p>
+          <span class="chapter-card__pages">Paginile 359 &ndash; 397</span>
+        </a>
+
+        <a href="reader.html?page=432" class="chapter-card chapter-card--10">
+          <span class="chapter-card__number">Capitolul 10</span>
+          <h3 class="chapter-card__title">ANOVA (GLM 1)</h3>
+          <p class="chapter-card__desc">Analiza varian&#x21B;ei cu un singur factor.</p>
+          <span class="chapter-card__pages">Paginile 398 &ndash; 461</span>
+        </a>
+
+        <a href="reader.html?page=496" class="chapter-card chapter-card--11">
+          <span class="chapter-card__number">Capitolul 11</span>
+          <h3 class="chapter-card__title">ANCOVA (GLM 2)</h3>
+          <p class="chapter-card__desc">Analiza covarian&#x21B;ei &#x219;i controlul variabilelor suplimentare.</p>
+          <span class="chapter-card__pages">Paginile 462 &ndash; 497</span>
+        </a>
+
+        <a href="reader.html?page=532" class="chapter-card chapter-card--12">
+          <span class="chapter-card__number">Capitolul 12</span>
+          <h3 class="chapter-card__title">ANOVA factorial&#x103; (GLM 3)</h3>
+          <p class="chapter-card__desc">Efectele principale &#x219;i interac&#x21B;iunile &icirc;ntre mai mul&#x21B;i factori.</p>
+          <span class="chapter-card__pages">Paginile 498 &ndash; 548</span>
+        </a>
+
+        <a href="reader.html?page=583" class="chapter-card chapter-card--13">
+          <span class="chapter-card__number">Capitolul 13</span>
+          <h3 class="chapter-card__title">Modele cu m&#x103;suri repetate (GLM 4)</h3>
+          <p class="chapter-card__desc">ANOVA cu m&#x103;suri repetate &#x219;i asump&#x21B;ia de sfericitate.</p>
+          <span class="chapter-card__pages">Paginile 549 &ndash; 603</span>
+        </a>
+
+        <a href="reader.html?page=638" class="chapter-card chapter-card--14">
+          <span class="chapter-card__number">Capitolul 14</span>
+          <h3 class="chapter-card__title">Modele mixte (GLM 5)</h3>
+          <p class="chapter-card__desc">Combina&#x21B;ia factorilor intra- &#x219;i inter-subiec&#x21B;i.</p>
+          <span class="chapter-card__pages">Paginile 604 &ndash; 652</span>
+        </a>
+
+        <a href="reader.html?page=687" class="chapter-card chapter-card--15">
+          <span class="chapter-card__number">Capitolul 15</span>
+          <h3 class="chapter-card__title">Teste non-parametrice</h3>
+          <p class="chapter-card__desc">Alternative statistice c&acirc;nd datele nu respect&#x103; normalitatea.</p>
+          <span class="chapter-card__pages">Paginile 653 &ndash; 695</span>
+        </a>
+
+        <a href="reader.html?page=730" class="chapter-card chapter-card--16">
+          <span class="chapter-card__number">Capitolul 16</span>
+          <h3 class="chapter-card__title">MANOVA</h3>
+          <p class="chapter-card__desc">Analiza varian&#x21B;ei multivariat&#x103; cu variabile dependente multiple.</p>
+          <span class="chapter-card__pages">Paginile 696 &ndash; 748</span>
+        </a>
+
+        <a href="reader.html?page=783" class="chapter-card chapter-card--17">
+          <span class="chapter-card__number">Capitolul 17</span>
+          <h3 class="chapter-card__title">Analiza factorial&#x103; exploratorie</h3>
+          <p class="chapter-card__desc">Descoperirea structurii latente &icirc;n seturi mari de variabile.</p>
+          <span class="chapter-card__pages">Paginile 749 &ndash; 811</span>
+        </a>
+
+        <a href="reader.html?page=846" class="chapter-card chapter-card--18">
+          <span class="chapter-card__number">Capitolul 18</span>
+          <h3 class="chapter-card__title">Date categoriale</h3>
+          <p class="chapter-card__desc">Testul chi-p&#x103;trat &#x219;i regresia logliniar&#x103;.</p>
+          <span class="chapter-card__pages">Paginile 812 &ndash; 854</span>
+        </a>
+
+        <a href="reader.html?page=889" class="chapter-card chapter-card--19">
+          <span class="chapter-card__number">Capitolul 19</span>
+          <h3 class="chapter-card__title">Modele liniare multinivel</h3>
+          <p class="chapter-card__desc">Modelarea datelor ierarhice cu efecte fixe &#x219;i aleatorii.</p>
+          <span class="chapter-card__pages">Paginile 855 &ndash; 930</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Simulators -->
+    <section id="simulators" class="section">
+      <h2 class="section__heading">Simulatoare Interactive</h2>
+      <p class="section__description">31 de simulatoare care acoper&#x103; toate capitolele &mdash; de la bazele statisticii p&acirc;n&#x103; la modele avansate.</p>
+
+      <style>
+        .simulator-card--teal    { border-top-color: #0d9488; }
+        .simulator-card--orange  { border-top-color: #f97316; }
+        .simulator-card--cyan    { border-top-color: #06b6d4; }
+        .simulator-card--emerald { border-top-color: #10b981; }
+        .simulator-card--pink    { border-top-color: #ec4899; }
+        .simulators-subsection {
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 1.35rem;
+          font-weight: 700;
+          color: #1e293b;
+          margin: 48px 0 20px;
+          padding-bottom: 10px;
+          border-bottom: 2px solid #e2e8f0;
+        }
+        .simulators-subsection:first-of-type {
+          margin-top: 0;
+        }
+        .simulators-subsection span {
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: #94a3b8;
+          margin-left: 8px;
+        }
+      </style>
+
+      <!-- ===== Bazele Statisticii (Capitolele 1-2) ===== -->
+      <h3 class="simulators-subsection">Bazele Statisticii <span>Capitolele 1&ndash;2</span></h3>
+      <div class="grid">
+
+        <a href="simulators/distributia-normala.html" class="simulator-card simulator-card--blue">
+          <span class="simulator-card__icon">&#x1F514;</span>
+          <h3 class="simulator-card__title">Distribu&#x21B;ia Normal&#x103;</h3>
+          <p class="simulator-card__desc">Curba Gauss cu parametri interactivi.</p>
+        </a>
+
+        <a href="simulators/distributii-frecventa.html" class="simulator-card simulator-card--amber">
+          <span class="simulator-card__icon">&#x1F4CA;</span>
+          <h3 class="simulator-card__title">Distribu&#x21B;ii de Frecven&#x21B;&#x103;</h3>
+          <p class="simulator-card__desc">Histograme interactive.</p>
+        </a>
+
+        <a href="simulators/tendinta-centrala.html" class="simulator-card simulator-card--purple">
+          <span class="simulator-card__icon">&#x1F4CD;</span>
+          <h3 class="simulator-card__title">Tendin&#x21B;a Central&#x103;</h3>
+          <p class="simulator-card__desc">Media, mediana, modul comparate.</p>
+        </a>
+
+        <a href="simulators/dispersia.html" class="simulator-card simulator-card--green">
+          <span class="simulator-card__icon">&#x2194;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Dispersia Datelor</h3>
+          <p class="simulator-card__desc">Varian&#x21B;a &#x219;i abaterea standard vizualizate.</p>
+        </a>
+
+        <a href="simulators/scoruri-z.html" class="simulator-card simulator-card--rose">
+          <span class="simulator-card__icon">&#x1F4D0;</span>
+          <h3 class="simulator-card__title">Scoruri Z</h3>
+          <p class="simulator-card__desc">Transformarea Z &#x219;i arii sub curb&#x103;.</p>
+        </a>
+
+        <a href="simulators/eroarea-standard.html" class="simulator-card simulator-card--indigo">
+          <span class="simulator-card__icon">&#x1F4CF;</span>
+          <h3 class="simulator-card__title">Eroarea Standard &#x219;i IC</h3>
+          <p class="simulator-card__desc">Intervale de &icirc;ncredere &icirc;n ac&#x21B;iune.</p>
+        </a>
+
+        <a href="simulators/marimea-efectului.html" class="simulator-card simulator-card--teal">
+          <span class="simulator-card__icon">&#x1F4C8;</span>
+          <h3 class="simulator-card__title">M&#x103;rimea Efectului</h3>
+          <p class="simulator-card__desc">Cohen&rsquo;s d, r, &#x3B7;&sup2; vizualizate.</p>
+        </a>
+
+        <a href="simulators/teorema-limitei-centrale.html" class="simulator-card simulator-card--orange">
+          <span class="simulator-card__icon">&#x1F3AF;</span>
+          <h3 class="simulator-card__title">Teorema Limitei Centrale</h3>
+          <p class="simulator-card__desc">Convergen&#x21B;a la distribu&#x21B;ia normal&#x103;.</p>
+        </a>
+
+      </div>
+
+      <!-- ===== Explorare si Ipoteze (Capitolele 4-5) ===== -->
+      <h3 class="simulators-subsection">Explorare &#x219;i Ipoteze <span>Capitolele 4&ndash;5</span></h3>
+      <div class="grid">
+
+        <a href="simulators/boxplot-explorer.html" class="simulator-card simulator-card--purple">
+          <span class="simulator-card__icon">&#x1F4E6;</span>
+          <h3 class="simulator-card__title">Exploratorul Boxplot</h3>
+          <p class="simulator-card__desc">Boxploturi cu detec&#x21B;ia outlierilor.</p>
+        </a>
+
+        <a href="simulators/qq-plot.html" class="simulator-card simulator-card--green">
+          <span class="simulator-card__icon">&#x1F4C9;</span>
+          <h3 class="simulator-card__title">Q-Q Plot</h3>
+          <p class="simulator-card__desc">Evaluarea normalit&#x103;&#x21B;ii datelor.</p>
+        </a>
+
+        <a href="simulators/transformari-date.html" class="simulator-card simulator-card--amber">
+          <span class="simulator-card__icon">&#x1F504;</span>
+          <h3 class="simulator-card__title">Transform&#x103;ri de Date</h3>
+          <p class="simulator-card__desc">Log, sqrt, reciprocal.</p>
+        </a>
+
+        <a href="simulators/homogeneitate-varianta.html" class="simulator-card simulator-card--blue">
+          <span class="simulator-card__icon">&#x2696;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Homogeneitatea Varian&#x21B;ei</h3>
+          <p class="simulator-card__desc">Testul Levene vizualizat.</p>
+        </a>
+
+        <a href="simulators/testarea-ipotezelor.html" class="simulator-card simulator-card--rose">
+          <span class="simulator-card__icon">&#x1F9EA;</span>
+          <h3 class="simulator-card__title">Testarea Ipotezelor</h3>
+          <p class="simulator-card__desc">Erori Tip I/II &#x219;i putere statistic&#x103;.</p>
+        </a>
+
+      </div>
+
+      <!-- ===== Correlatie si Regresie (Capitolele 6-8) ===== -->
+      <h3 class="simulators-subsection">Corela&#x21B;ie &#x219;i Regresie <span>Capitolele 6&ndash;8</span></h3>
+      <div class="grid">
+
+        <a href="simulators/corelatia.html" class="simulator-card simulator-card--indigo">
+          <span class="simulator-card__icon">&#x1F517;</span>
+          <h3 class="simulator-card__title">Corela&#x21B;ia</h3>
+          <p class="simulator-card__desc">Diagram&#x103; de dispersie cu Pearson r.</p>
+        </a>
+
+        <a href="simulators/corelatia-partiala.html" class="simulator-card simulator-card--teal">
+          <span class="simulator-card__icon">&#x2B55;</span>
+          <h3 class="simulator-card__title">Corela&#x21B;ia Par&#x21B;ial&#x103;</h3>
+          <p class="simulator-card__desc">Diagrame Venn ale varian&#x21B;ei comune.</p>
+        </a>
+
+        <a href="simulators/regresia-liniara.html" class="simulator-card simulator-card--amber">
+          <span class="simulator-card__icon">&#x1F4CF;</span>
+          <h3 class="simulator-card__title">Regresia Liniar&#x103;</h3>
+          <p class="simulator-card__desc">Dreapta celor mai mici p&#x103;trate.</p>
+        </a>
+
+        <a href="simulators/regresia-multipla.html" class="simulator-card simulator-card--purple">
+          <span class="simulator-card__icon">&#x1F500;</span>
+          <h3 class="simulator-card__title">Regresia Multipl&#x103;</h3>
+          <p class="simulator-card__desc">Predic&#x21B;ii cu variabile multiple.</p>
+        </a>
+
+        <a href="simulators/diagnostic-regresie.html" class="simulator-card simulator-card--green">
+          <span class="simulator-card__icon">&#x1F50D;</span>
+          <h3 class="simulator-card__title">Diagnosticul Regresiei</h3>
+          <p class="simulator-card__desc">Reziduuri &#x219;i puncte influente.</p>
+        </a>
+
+        <a href="simulators/regresia-logistica.html" class="simulator-card simulator-card--rose">
+          <span class="simulator-card__icon">&#x1F4CA;</span>
+          <h3 class="simulator-card__title">Regresia Logistic&#x103;</h3>
+          <p class="simulator-card__desc">Curba sigmoid&#x103; &#x219;i odds ratio.</p>
+        </a>
+
+      </div>
+
+      <!-- ===== Compararea Mediilor (Capitolele 9-12) ===== -->
+      <h3 class="simulators-subsection">Compararea Mediilor <span>Capitolele 9&ndash;12</span></h3>
+      <div class="grid">
+
+        <a href="simulators/testul-t.html" class="simulator-card simulator-card--blue">
+          <span class="simulator-card__icon">&#x26A1;</span>
+          <h3 class="simulator-card__title">Testul t</h3>
+          <p class="simulator-card__desc">Independent &#x219;i pereche.</p>
+        </a>
+
+        <a href="simulators/anova.html" class="simulator-card simulator-card--amber">
+          <span class="simulator-card__icon">&#x1F4CA;</span>
+          <h3 class="simulator-card__title">ANOVA</h3>
+          <p class="simulator-card__desc">Descompunerea varian&#x21B;ei &icirc;ntre grupuri.</p>
+        </a>
+
+        <a href="simulators/contrasturi-posthoc.html" class="simulator-card simulator-card--indigo">
+          <span class="simulator-card__icon">&#x1F3AF;</span>
+          <h3 class="simulator-card__title">Contrasturi &#x219;i Post-Hoc</h3>
+          <p class="simulator-card__desc">Compara&#x21B;ii planificate.</p>
+        </a>
+
+        <a href="simulators/ancova.html" class="simulator-card simulator-card--green">
+          <span class="simulator-card__icon">&#x1F4D0;</span>
+          <h3 class="simulator-card__title">ANCOVA</h3>
+          <p class="simulator-card__desc">Analiza covarian&#x21B;ei.</p>
+        </a>
+
+        <a href="simulators/interactiuni-factoriale.html" class="simulator-card simulator-card--rose">
+          <span class="simulator-card__icon">&#x2716;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Interac&#x21B;iuni Factoriale</h3>
+          <p class="simulator-card__desc">Efecte principale &#x219;i de interac&#x21B;iune.</p>
+        </a>
+
+      </div>
+
+      <!-- ===== Modele Avansate (Capitolele 13-16) ===== -->
+      <h3 class="simulators-subsection">Modele Avansate <span>Capitolele 13&ndash;16</span></h3>
+      <div class="grid">
+
+        <a href="simulators/masuri-repetate.html" class="simulator-card simulator-card--purple">
+          <span class="simulator-card__icon">&#x1F501;</span>
+          <h3 class="simulator-card__title">M&#x103;suri Repetate</h3>
+          <p class="simulator-card__desc">Design within-subjects &#x219;i sfericitate.</p>
+        </a>
+
+        <a href="simulators/modele-mixte-design.html" class="simulator-card simulator-card--teal">
+          <span class="simulator-card__icon">&#x1F500;</span>
+          <h3 class="simulator-card__title">Design Mixt</h3>
+          <p class="simulator-card__desc">Factori between + within combina&#x21B;i.</p>
+        </a>
+
+        <a href="simulators/teste-nonparametrice.html" class="simulator-card simulator-card--amber">
+          <span class="simulator-card__icon">&#x1F3F7;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Teste Non-Parametrice</h3>
+          <p class="simulator-card__desc">Mann-Whitney, Wilcoxon, Kruskal-Wallis.</p>
+        </a>
+
+        <a href="simulators/manova-vizualizator.html" class="simulator-card simulator-card--blue">
+          <span class="simulator-card__icon">&#x1F3AF;</span>
+          <h3 class="simulator-card__title">MANOVA</h3>
+          <p class="simulator-card__desc">Analiza multivariat&#x103; a varian&#x21B;ei.</p>
+        </a>
+
+      </div>
+
+      <!-- ===== Analiza Multivariata (Capitolele 17-19) ===== -->
+      <h3 class="simulators-subsection">Analiza Multivariat&#x103; <span>Capitolele 17&ndash;19</span></h3>
+      <div class="grid">
+
+        <a href="simulators/analiza-factoriala.html" class="simulator-card simulator-card--indigo">
+          <span class="simulator-card__icon">&#x1F9E9;</span>
+          <h3 class="simulator-card__title">Analiza Factorial&#x103;</h3>
+          <p class="simulator-card__desc">PCA, scree plot, rota&#x21B;ia factorilor.</p>
+        </a>
+
+        <a href="simulators/chi-patrat.html" class="simulator-card simulator-card--rose">
+          <span class="simulator-card__icon">&#x1F532;</span>
+          <h3 class="simulator-card__title">Chi-P&#x103;trat</h3>
+          <p class="simulator-card__desc">Tabele de contingen&#x21B;&#x103; &#x219;i asociere.</p>
+        </a>
+
+        <a href="simulators/modele-multinivel.html" class="simulator-card simulator-card--green">
+          <span class="simulator-card__icon">&#x1F3D7;&#xFE0F;</span>
+          <h3 class="simulator-card__title">Modele Multinivel</h3>
+          <p class="simulator-card__desc">ICC &#x219;i pante aleatoare.</p>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Ghid interactiv de studiu pentru <em>Discovering Statistics Using R</em> de Andy Field, Jeremy Miles &#x219;i Zo&euml; Field.</p>
+  </footer>
+
+</body>
+</html>

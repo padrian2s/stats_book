@@ -1,0 +1,71 @@
+     766                                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 17.5                                                    Orthogonal                                                       Oblique
+                                            1.00
+        Schematic
+        representations of                  0.75
+        factor rotation. The
+        left graph displays                 0.50
+        orthogonal
+                                                                             θ                                                              θ
+        rotation whereas                    0.25
+
+        the right graph
+                                 Factor 2
+                                                                                                                                                     θ
+                                            0.00
+        displays oblique                                                            θ
+        rotation (see text
+                                       −0.25
+        for more details).
+        θ is the angle                 −0.50
+        through which the
+        axes are rotated               −0.75
+
+
+                                       −1.00
+                                           −1.00   −0.75   −0.50   −0.25   0.00     0.25   0.50   0.75    −1.00 −0.75   −0.50   −0.25    0.00     0.25   0.50   0.75
+                                                                                                         Factor 1
+
+
+
+
+                                 any case, an oblique rotation should be used only if there are good reasons to suppose that
+                                 the underlying factors could be related in theoretical terms.
+                                    The mathematics behind factor rotation is complex (especially oblique rota-
+                                 tion). However, in oblique rotation, because each factor can be rotated by different
+                                 amounts, a factor transformation matrix, Λ is needed. The factor transformation matrix
+                                 is a square matrix and its size depends on how many factors were extracted from the
+                                 data. If two factors are extracted then it will be a 2 × 2 matrix, but if four factors
+                                 are extracted then it becomes a 4 × 4 matrix. The values in the factor transformation
+                                 matrix consist of sines and cosines of the angle of axis rotation (θ). This matrix is
+                                 multiplied by the matrix of unrotated factor loadings, A, to obtain a matrix of rotated
+                                 factor loadings.
+                                    For the case of two factors the factor transformation matrix would be:
+
+
+                                                cos θ − sin θ 
+                                            = 
+                                                sin θ cos θ 
+
+                                 Therefore, you should think of this matrix as representing the angle through which the
+                                 axes have been rotated, or the degree to which factors have been rotated. The angle of
+                                 rotation necessary to optimize the factor solution is found in an iterative way (see R’s Souls’
+                                 Tip 8.1) and different methods can be used.
+
+
+
+                                 17.3.9.1. Choosing a method of factor rotation 3
+                                 The R function that we will use has four methods of orthogonal rotation (varimax, quarti-
+                                 max, BentlerT and geominT) and five methods of oblique rotation (oblimin, promax, sim-
+                                 plimax, BentlerQ and geominQ). These methods differ in how they rotate the factors and,
+                                 therefore, the resulting output depends on which method you select.
+                                    The most important orthogonal rotations are quartimax and varimax. Quartimax rota-
+                                 tion attempts to maximize the spread of factor loadings for a variable across all factors.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 766                                                                                                                                           29/02/2012 5:58:56 PM
+

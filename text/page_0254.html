@@ -1,0 +1,21 @@
+<div class="page-content">
+  <h2>Corelația Pearson — Presupuneri și Condiții de Validitate</h2>
+  <p>Pagina detaliază presupunerile corelației Pearson: date de tip interval, normalitatea distribuției de eșantionare, și excepțiile permise.</p>
+  <div class="definition-box">
+    <strong>Presupunerile corelației Pearson:</strong>
+    <ul>
+      <li><strong>Date de interval:</strong> Variabilele trebuie măsurate pe o scală de interval sau raport pentru ca r să fie o măsură exactă a relației liniare</li>
+      <li><strong>Normalitate:</strong> Pentru testul de semnificație, distribuția de eșantionare trebuie să fie normală — asumată dacă datele sunt normale sau eșantionul este mare</li>
+      <li><strong>Excepție:</strong> Una dintre variabile poate fi categorială (dichotomă cu doar 2 categorii) — aceasta echivalează cu un t-test</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Când să NU folosiți Pearson:</strong> Dacă datele sunt non-normale (verificat în Capitolul 5), nu sunt de interval, sau relația nu este liniară, folosiți corelația Spearman, Kendall, sau bootstrapping.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Corelația Pearson are presupuneri diferite în funcție de scop. Ca măsură descriptivă (cât de puternică este relația?), necesită doar date de interval. Ca test inferențial (este relația semnificativă?), necesită și normalitatea distribuției de eșantionare. Distincția între r ca descriptor și r ca test statistic este crucială.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Legătura cu t-testul este subtilă dar importantă: corelația punct-biserială (secțiunea 6.5.8) este identică matematic cu un t-test independent. Aceasta arată unitatea fundamentală a statisticii: teste aparent diferite pot fi cazuri speciale ale aceluiași model general.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Verificați presupunerile ÎNAINTE de a rula corelația: (1) Scatterplot pentru linearitate, (2) Histograme/Q-Q plots pentru normalitate, (3) Verificați scala de măsurare. Dacă presupunerile nu sunt îndeplinite, aveți alternative: Spearman, Kendall sau bootstrap.</p></div>
+  </div>
+</div>

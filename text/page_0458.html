@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Demonstrarea matematica a contrastului 2</h2>
+  <p>Pagina continua demonstratia matematica pentru b2 (Contrast 2) si verifica cu valorile numerice din datele Viagra.</p>
+
+  <div class="highlight-box">
+    <strong>Verificarea numerica a b1</strong>:
+    3*b1 = (X_high + X_low)/2 - X_placebo = (5 + 3.2)/2 - 2.2 = 4.1 - 2.2 = 1.9;
+    b1 = 1.9/3 = 0.633.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Derivarea b2</strong>:
+    Pornind de la ecuatia pentru grupul cu doza mare (contrast1=1, contrast2=1):
+    Dupa rearanjare si simplificare:
+    6*b2 = 3*X_high - 3*X_low;
+    b2 = (1/2) * (X_high - X_low).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Verificarea numerica a b2</strong>:
+    X_high - X_low = 5 - 3.2 = 1.8;
+    b2 = 1.8/2 = 0.9.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>b2 = 0.9 este jumatate din diferenta reala (1.8) intre grupul cu doza mare si cel cu doza mica. La fel ca b1, valoarea este impartita la numarul de grupuri in contrast (2) pentru controlul erorii. Demonstratia algebraica confirma ca contrastele testeaza exact diferentele planificate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pattern-ul general: b = diferenta_reala / numarul_de_grupuri_in_contrast. Pentru Contrast 1: b1 = 1.9/3 = 0.633. Pentru Contrast 2: b2 = 1.8/2 = 0.9. Testele t pe acesti coeficienti ne spun daca diferentele sunt semnificative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Aceste valori vor aparea exact in output-ul R cand rulam regresia cu contrastele ortogonale. Verificarea manuala a valorilor cu formulele de mai sus este un mod bun de a confirma ca contrastele au fost specificate corect.</p>
+    </div>
+  </div>
+</div>

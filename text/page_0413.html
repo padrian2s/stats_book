@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Executarea t-test-ului independent cu datele spider</h2>
+  <p>Pagina arata cum se executa t-test-ul independent cu ambele formate de date si prezinta datele in format lung si wide.</p>
+
+  <div class="highlight-box">
+    <strong>Format lung:</strong> ind.t.test &lt;- t.test(Anxiety ~ Group, data = spiderLong); ind.t.test. Creaza modelul si il afiseaza.
+  </div>
+  <div class="highlight-box">
+    <strong>Format wide:</strong> ind.t.test &lt;- t.test(spiderWide$real, spiderWide$picture); ind.t.test. Acelasi rezultat, sintaxa diferita.
+  </div>
+  <div class="highlight-box">
+    <strong>Datele:</strong> spiderLong: 24 randuri cu Group si Anxiety. spiderWide: 12 randuri cu picture si real. Ambele contin aceleasi scoruri, organizate diferit.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Ambele formate produc rezultate identice pentru t-test-ul independent. Diferenta este doar in modul de specificare a datelor: formula (outcome ~ predictor) sau doua variabile separate. Alegerea depinde de cum sunt stocate datele si de preferinta personala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Obiectul creat (ind.t.test) stocheaza nu doar p-value-ul, ci si t, df, intervalul de incredere si mediile grupurilor. Accesati componentele cu $: ind.t.test$statistic, ind.t.test$p.value, ind.t.test$conf.int.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Executati numele modelului pe o linie separata pentru a vedea output-ul complet. Salvati modelul intr-un obiect (nu executati doar t.test()) pentru a putea extrage componentele ulterior (necesar pentru effect size).</p>
+    </div>
+  </div>
+</div>

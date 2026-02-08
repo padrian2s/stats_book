@@ -1,0 +1,17 @@
+<div class="page-content">
+  <h2>Corelația Biserială — Calculul Manual și Ordinata Distribuției Normale</h2>
+  <p>Pagina explică cum se calculează corelația biserială manual, folosind proporțiile categoriilor (p și q) și ordinata distribuției normale.</p>
+  <div class="figure-box">
+    <strong>Figura 6.7</strong>: Diagrama distribuției normale arătând: porțiunea mai mare (Larger Portion = p = .533), porțiunea mai mică (Smaller Portion = q = .467) și ordinata (y = .3977) la punctul de tăiere.
+  </div>
+  <div class="highlight-box">
+    <strong>Calculul corelației biseriale:</strong>
+    Folosind ecuația (6.9) cu valorile p = .533, q = .467 și y = .3977, se obține rb = .475 — semnificativ mai mare decât corelația punct-biserială (rpb = .378).
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Corelația biserială (.475) este mai mare decât punct-biserială (.378) deoarece corectează pentru pierderea de informație cauzată de dichotomizare. Dacă variabila este de fapt continuă dar a fost tăiată în două categorii, biserială oferă o estimare mai bună a relației „adevărate" subiacente.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Ordinata distribuției normale (y) este înălțimea curbei normale la punctul unde se face tăierea. Proporțiile p și q reprezintă câte observații cad în fiecare categorie. Aceste valori se găsesc în tabelul distribuției normale din Anexă.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Deși calculul manual este laborios, funcția polyserial() din pachetul polycor face totul automat. Înțelegerea calculului manual vă ajută să înțelegeți de ce biserială este mai mare decât punct-biserială și când este adecvată fiecare.</p></div>
+  </div>
+</div>

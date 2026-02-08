@@ -1,0 +1,119 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                                                                   727
+
+
+
+                 20                             26                                                      1.0                                                                   26      FIGURE 16.6
+                                                                                                                                                        16
+                                                                                                                                              13                                      AQ plot of the OCD
+                                                               16                                                                            14
+                                                                                                                                       30                                             data
+                                                                                                                                       18
+                 18                                    30
+                                                       18                                               0.8                            7
+                                                                                                                                  27
+                                                                                                                                  2
+
+
+
+
+                                                                                Cumuative probability
+                                                       20                                                                        10
+                                                                                                                               19
+                                                                                                                              20
+                                                                                                        0.6               9
+                 16                             28
+                                                3              9                                                      5
+                                                                                                                     25
+                                                                                                                    8
+                                                15
+                                                12     22      8                                                   28
+                                                                                                                   3
+                                                                                                        0.4       29
+                 14   14         19      6      11
+                                                24     1
+                                                       23      29                                                  6
+
+
+
+                                                                                                                                                             97.5% Quantile
+                                                                                                                17
+                                                                                                                21
+                      13                        21
+                                                4      17      25      27                                       4
+                                                                                                               15
+                                                                                                        2.0    12
+                 12                                                                                            22
+                                                       5               7                                      23
+                                                                                                              1
+                                                                                                              24
+                                                10     2                                                      11
+                                                                                                        0.0
+                       1         2       3      4      5       6       7                                      0         2          4         6                                8
+                                                                                                                     Ordered squared robust distance
+
+
+
+                                 Outliers based on 97.5% quantile                                                   Outliers based on adjusted quantile
+                 20                             26                                                      20                          26
+
+                                                               16                                                                                            16
+
+                 18                                    30
+                                                       18                                               18                                         30
+                                                                                                                                                   18
+
+                                                       20                                                                                          20
+
+                 16                             28
+                                                3              9                                        16                                  28
+                                                                                                                                            3                9
+
+                                                15
+                                                12     22      8                                                                            15
+                                                                                                                                            12     22        8
+
+                 14   14         19      6      24
+                                                11     23
+                                                       1       29                                       14    14      19           6        11
+                                                                                                                                            24     23
+                                                                                                                                                   1         29
+
+                      13                        21
+                                                4      17      25      27                                     13                            21
+                                                                                                                                            4      17        25               27
+
+                 12                                    5               7                                12                                         5                              7
+
+                                                10     2                                                                                    10     2
+
+                       1         2       3      4      5       6       7                                      1       2            3        4      5         6                    7
+
+
+
+                  We can also look for multivariate outliers using the aq.plot() function from the mvoutlier
+                package. All we need to do is enter the columns of the dataframe containing the outcome
+                measures into the function. For example, executing:
+                aq.plot(ocdData[, 2:3])
+                will produce the plot for the current data; remember that ocdData[, 2:3] means ‘select all of the
+                rows (because there is nothing before the comma) but only columns 2 to 3 (because we have
+                specified 2:3 after the comma)’. In other words, we’re selecting only the variables Actions (col-
+                umn 2) and Thoughts (column 3). The resulting plot is shown in Figure 16.6. These plots show
+                the case numbers (i.e., the row number in the dataframe) and you need to look for values in red
+                (or, because this book isn’t in colour, blue in Figure 16.6) in all but the top right graph. You can
+                see that row 26 might be an outlier. In the top right plot, you are looking for any cases that fall
+                to the right of the vertical line labelled 97.5% Quantile. Again, row 26 of the dataframe has been
+                identified. These plots, therefore, suggest that row 26 might be an outlier. You could consider
+                deleting this case to see if it makes the data multivariate normal, or leave the case in and conduct
+                a robust MANOVA to combat the effects of the outlier.
+
+
+                                                     SELF-TEST
+
+                                                     ü Delete case 26 from the dataframe and redo the
+                                                       Shapiro test of multivariate normality.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 727                                                                                                                                                               29/02/2012 6:33:43 PM
+

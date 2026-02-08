@@ -1,0 +1,63 @@
+         8                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                      CRAMMING SAM’S TIPS                       Some important terms
+
+                               When doing research there are some important generic terms for variables that you will encounter:
+
+             · Independent variable: A variable thought to be the cause of some effect. This term is usually used in experimental research
+               to denote a variable that the experimenter has manipulated.
+             · Dependent variable: A variable thought to be affected by changes in an independent variable. You can think of this variable
+               as an outcome.
+             · Predictor variable: A variable thought to predict an outcome variable. This is basically another term for independent vari-
+               able (although some people won’t like me saying that; I think life would be easier if we talked only about predictors and
+               outcomes).
+             · Outcome variable: A variable thought to change as a function of changes in a predictor variable. This term could be synony-
+               mous with ‘dependent variable’ for the sake of an easy life.
+
+
+
+
+                                  1.5.1.2. Levels of measurement 1
+                                  As we have seen in the examples so far, variables can take on many different forms and levels
+                                  of sophistication. The relationship between what is being measured and the numbers that
+                                  represent what is being measured is known as the level of measurement. Broadly speaking,
+                                  variables can be categorical or continuous, and can have different levels of measurement.
+                                     A categorical variable is made up of categories. A categorical variable that you should be
+                                  familiar with already is your species (e.g., human, domestic cat, fruit bat, etc.). You are a
+                                  human or a cat or a fruit bat: you cannot be a bit of a cat and a bit of a bat, and neither a
+                                  batman nor (despite many fantasies to the contrary) a catwoman (not even one in a nice
+                                  PVC suit) exist. A categorical variable is one that names distinct entities. In its simplest
+                                  form it names just two distinct types of things, for example male or female. This is known
+                                  as a binary variable. Other examples of binary variables are being alive or dead, pregnant
+                                  or not, and responding ‘yes’ or ‘no’ to a question. In all cases there are just two categories
+                                  and an entity can be placed into only one of the two categories.
+                                     When two things that are equivalent in some sense are given the same name (or number),
+                                  but there are more than two possibilities, the variable is said to be a nominal variable. It
+                                  should be obvious that if the variable is made up of names it is pointless to do arithmetic
+                                  on them (if you multiply a human by a cat, you do not get a hat). However, sometimes
+                                  numbers are used to denote categories. For example, the numbers worn by players in a
+                                  rugby team. In rugby, the numbers of shirts denote specific field positions, so the number
+                                  10 is always worn by the fly-half (e.g., England’s Jonny Wilkinson),9 and the number 2 is
+                                  always the hooker (the ugly-looking player at the front of the scrum). These numbers do
+                                  not tell us anything other than what position the player plays. We could equally have shirts
+                                  with FH and H instead of 10 and 1. A number 10 player is not necessarily better than a
+                                  number 1 (most managers would not want their fly-half stuck in the front of the scrum!).
+                                  It is equally as daft to try to do arithmetic with nominal scales where the categories are
+                                  denoted by numbers: the number 10 takes penalty kicks, and if the England coach found
+                                  that Jonny Wilkinson (his number 10) was injured he would not get his number 4 to give
+                                  number 6 a piggy-back and then take the kick. The only way that nominal data can be used
+                                  is to consider frequencies. For example, we could look at how frequently number 10s score
+                                  tries compared to number 4s.
+
+
+                                  9
+                                      Unlike, for example, NFL American football where a quarterback could wear any number from 1 to 19.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 8                                                                                                                            28/02/2012 3:23:01 PM
+

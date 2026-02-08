@@ -1,0 +1,58 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                               719
+
+
+                   In terms of robustness, all four test statistics are relatively robust to violations of multi-
+                variate normality (although Roy’s root is affected by platykurtic distributions – see Olson,
+                1976). Roy’s root is also not robust when the homogeneity of covariance matrix assumption
+                is untenable (Stevens, 1979). The work of Olson and Stevens led Bray and Maxwell (1985)
+                to conclude that when sample sizes are equal the Pillai–Bartlett trace is the most robust to
+                violations of assumptions. However, when sample sizes are unequal this statistic is affected
+                by violations of the assumption of equal covariance matrices. As a rule, with unequal group
+                sizes, check the homogeneity of covariance matrices; if they seem homogeneous and if the
+                assumption of multivariate normality is tenable, then assume that Pillai’s trace is accurate.
+
+
+
+                  16.5.3.   Follow-up analysis 3
+                There is some controversy over how best to follow up the main MANOVA. The traditional
+                approach is to follow a significant MANOVA with separate ANOVAs on each of the depen-
+                dent variables. If this approach is taken, you might well wonder why we bother with the
+                MANOVA in the first place (earlier on I said that multiple ANOVAs were a bad thing to do).
+                Well, the ANOVAs that follow a significant MANOVA are said to be ‘protected’ by the initial
+                MANOVA (Bock, 1975). The idea is that the overall multivariate test protects against inflated
+                Type I error rates because if that initial test is non-significant (i.e., the null hypothesis is true)
+                then any subsequent tests are ignored (any significance must be a Type I error because the null
+                hypothesis is true). However, the notion of protection is somewhat fallacious because a sig-
+                nificant MANOVA, more often than not, reflects a significant difference for one, but not all,
+                of the dependent variables. Subsequent ANOVAs are then carried out on all of the dependent
+                variables, but the MANOVA protects only the dependent variable for which group differ-
+                ences genuinely exist (see Bray and Maxwell, 1985, pp. 40–41). Therefore, you might want
+                to consider applying a Bonferroni correction to the subsequent ANOVAs (Harris, 1975).
+                   By following up a MANOVA with ANOVAs you assume that the significant MANOVA is
+                not due to the dependent variables representing a set of underlying dimensions that differ-
+                entiate the groups. Therefore, some researchers advocate the use of discriminant analysis,
+                which finds the linear combination(s) of the dependent variables that best separates (or
+                discriminates) the groups. This procedure is more in keeping with the ethos of MANOVA
+                because it embraces the relationships that exist between dependent variables and it is cer-
+                tainly useful for illuminating the relationship between the dependent variables and group
+                membership. The major advantage of this approach over multiple ANOVAs is that it
+                reduces and explains the dependent variables in terms of a set of underlying dimensions
+                thought to reflect substantive theoretical dimensions. We will consider both approaches.
+
+
+
+                16.6. MANOVA using R 2
+                In the remainder of this chapter we will use the OCD data to illustrate how MANOVA is
+                done (those of you who skipped the theory section should refer to Table 16.1).
+
+
+
+                  16.6.1.   Packages for factorial ANOVA in R 1
+                You will need the packages car (for looking at Type III sums of squares), ggplot2 (for graphs),
+                MASS (for discriminant function analysis), mvoutlier (for plots to look for multivariate
+
+
+
+
+16-Field_R-4368-Ch-16.indd 719                                                                                           29/02/2012 6:33:35 PM
+

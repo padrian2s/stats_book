@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Corelația Kendall Tau — Rezultate și Bootstrapping</h2>
+  <p>Pagina prezintă rezultatele corelației Kendall tau și introduce bootstrapping-ul ca metodă alternativă pentru corelații.</p>
+  <div class="highlight-box">
+    <strong>Kendall tau vs. Spearman rho:</strong>
+    <ul>
+      <li>Kendall tau = -.300 (mai mic decât Spearman rho = -.373)</li>
+      <li>Kendall este mai aproape de zero, dar rămâne semnificativ (p = .001)</li>
+      <li>Kendall oferă o estimare mai bună a corelației populației</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Bootstrapping corelații în R:</strong>
+    <code>object &lt;- boot(data, function, replications)</code>
+    <ul>
+      <li>data = dataframe-ul de utilizat</li>
+      <li>function = funcția personalizată care calculează corelația</li>
+      <li>replications = numărul de eșantioane bootstrap (recomandat: 2000)</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Definirea funcției bootstrap pentru Kendall:</strong>
+    <code>bootTau &lt;- function(liarData, i) cor(liarData$Position[i], liarData$Creativity[i], use = "complete.obs", method = "kendall")</code>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Kendall tau produce de regulă valori mai mici decât Spearman rho, dar este un estimator mai precis al corelației populației. Bootstrapping-ul oferă o abordare complementară: în loc de presupuneri distribuționale, folosește resampling-ul pentru a estima incertitudinea. Funcția boot() necesită o funcție personalizată — un concept puternic dar care necesită cunoștințe de bază în programarea R.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Funcția personalizată pentru boot() primește două argumente: dataframe-ul și indexul bootstrap (i). Indexul [i] selectează subsetul de observații pentru fiecare eșantion bootstrap. Aceeași structură funcționează pentru orice tip de corelație — se schimbă doar method = "pearson"/"spearman"/"kendall".</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Bootstrapping-ul este recomandat când: (1) presupunerile distribuționale nu sunt îndeplinite, (2) eșantionul este mic, (3) doriți intervale de încredere robuste. Setați R = 2000 sau mai mare pentru rezultate stabile. Funcția boot() poate fi aplicată pentru orice statistic, nu doar corelații.</p></div>
+  </div>
+</div>

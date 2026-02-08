@@ -1,0 +1,62 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                            609
+
+
+                data to be in the long format. We can again use the melt() function. We specify columns in
+                the data that identify characteristics of the scores (such as from whom they originate and
+                characteristics of that person) using the id option, and columns that identify the scores
+                themselves using the measured option. In this case our scores are split over nine columns
+                (att_high, av_high, ug_high, att_some, av_some, ug_some, att_none, av_none, ug_none), so
+                these are our measured variables. We have two variables that remain constant for each of
+                the nine scores: the participant from which the score comes and their gender. These are our
+                id variables. We can create a new dataframe (called speedData) by executing:
+                speedData<-melt(dateData, id = c("participant","gender"), measured = c("att_
+                high", "av_high", "ug_high", "att_some", "av_some", "ug_some", "att_none",
+                "av_none", "ug_none"))
+
+                  This dataframe contains four columns: the first identifies the participant, the second
+                identifies their gender, the third identifies the name of the column from which the data
+                originate, and the fourth contains the rating of the date. By default, these columns will be
+                named participant, gender, variable, and value. The latter two labels are not helpful, so
+                we’ll rename these columns so that we know what they represent by executing:
+                names(speedData)<-c("participant", "gender", "groups", "dateRating")
+
+                  The variable groups is a mixture of our two predictor variables (looks and personality).
+                Note, for example, that the first 60 rows are scores for the high-charisma dates and, within
+                these 60 rows, the first 20 are the scores for the attractive stooges, the next 20 are the
+                scores for the average looking stooges, and the final 20 are the scores for the ugly stooges.
+                We therefore, need to create two variables that dissociate the attractiveness of the stooge
+                from their charisma level; these two variables will be the two predictors in our model.
+                  First, let’s create a variable called personality, which specifies whether the date being
+                rated had high, average or low charisma. We can do this using the gl() function that we
+                have used in previous chapters. Execute this command:
+                speedData$personality<-gl(3,                  60,   labels   =   c("Charismatic",   "Average",
+                "Dullard"))
+
+                This creates a variable personality in the dataframe speedData. The numbers in the func-
+                tion tell R that we want to create three sets of 60 scores, the labels option then speci-
+                fies the names to attach to these three sets, which correspond to the levels of charisma.
+                Essentially, this will create 60 rows with the label Charismatic then 60 labelled Average
+                then 60 labelled Dullard.
+                   We also need a variable (called looks) that tells us how attractive the date was. To do this
+                we want three groups that each contain 20 scores. This will create 60 cases (3 × 20 = 60),
+                or, put another way, it will create the codes for the first level (Charismatic) of the personal-
+                ity variable. We want this pattern to be repeated for the remaining two levels of personality
+                (i.e., Average and Dullard). We can do this by adding a third value to the function that is the
+                total number of cases (i.e., 180). By specifying the total number of cases, the gl() function
+                will repeat the pattern of codes until it reaches this total number of cases
+                speedData$looks<-gl(3, 20, 180, labels = c("Attractive", "Average", "Ugly"))
+
+                The data now look like this (edited and ordered by participant):
+                       participant gender   groups dateRating personality      looks
+                1              P01   Male att_high         86 Charismatic Attractive
+                21             P01   Male av_high          84 Charismatic    Average
+                41             P01   Male ug_high          67 Charismatic       Ugly
+                61             P01   Male att_some         88     Average Attractive
+                81             P01   Male av_some          69     Average    Average
+                101            P01   Male ug_some          50     Average       Ugly
+
+
+
+
+14-Field_R-4368-Ch-14.indd 609                                                                                     28/02/2012 3:44:00 PM
+

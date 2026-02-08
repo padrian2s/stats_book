@@ -1,0 +1,55 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                         155
+
+
+
+
+                                 R ’ s S o u l s ’ T i p 4 .3           Custom colours 2
+
+
+                    If you want to override the default fill colours, you can do this using the scale_fill_manual() function. For our chick
+                    flick data, for example, if we wanted blue bars for females and green for males then we can add the following
+                    command:
+                    + scale_fill_manual("Gender", c("Female" = "Blue", "Male" = "Green"))
+
+                    Alternatively, you can use very specific colours by specifying colours using the RRGGBB system. For example,
+                    the following produces very specifically coloured blue and green bars:
+                    + scale_fill_manual("Gender", c("Female" = "#3366FF", "Male" = "#336633"))
+
+                    Try adding these commands to the end of the command we used to generate Figure 4.24 and see the effect it
+                    has on the bar colours. Then experiment with other colours.
+
+
+
+
+                  4.9.2. Line graphs 2
+                4.9.2.1. Line graphs of a single independent variable 2
+                Hiccups can be a serious problem: Charles Osborne apparently got a case of
+                hiccups while slaughtering a hog (well, who wouldn’t?) that lasted 67 years.           How do I plot
+                People have many methods for stopping hiccups (a surprise, holding your                a line graph?
+                breath), but actually medical science has put its collective mind to the task too.
+                The official treatment methods include tongue-pulling manoeuvres, massage
+                of the carotid artery, and, believe it or not, digital rectal massage (Fesmire,
+                1988). I don’t know the details of what the digital rectal massage involved,
+                but I can probably imagine. Let’s say we wanted to put digital rectal massage
+                to the test (as a cure for hiccups, I mean). We took 15 hiccup sufferers, and
+                during a bout of hiccups administered each of the three procedures (in ran-
+                dom order and at intervals of 5 minutes) after taking a baseline of how many
+                hiccups they had per minute. We counted the number of hiccups in the minute after
+                each procedure. Load the file Hiccups.dat from the companion website into a dataframe
+                called hiccupsData by executing (again assuming you have set your working directory to
+                be where the file is located):
+
+                hiccupsData <- read.delim("Hiccups.dat",                    header = TRUE)
+
+                Figure 4.26 shows the data. Note there are four variables:
+
+                    MM   Baseline: specifies the number of hiccups at baseline.
+                    MM   Tongue: specifies the number of hiccups after tongue pulling.
+                    MM   Carotid: specifies the number of hiccups after carotid artery massage.
+                    MM   Rectum: specifies the number of hiccups after digital rectal massage.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 155                                                                                                       28/02/2012 8:06:32 PM
+

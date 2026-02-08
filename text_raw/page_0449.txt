@@ -1,0 +1,57 @@
+     414                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 are working with the accepted .05 error rate (i.e., you’ll incorrectly find a significant result
+                                 only 5% of the time) when in fact your error rate is closer to .75 (i.e., you’ll find a signifi-
+                                 cant result on 75% of occasions when, in reality, there is no effect in the population).
+                                   There are various things that can be done to combat the litany of woe that you have just
+                                 read. To find out more see Jane Superbrain Box 10.2.
+
+
+
+
+                                                                             If you have distributional problems, then there are
+                                                                          robust (see section 5.8.4) variants of ANOVA that have
+                                                                          been implemented in R by Wilcox (2005). These meth-
+                                                                          ods are based on bootstrapping or trimmed means
+                                                                          and M-estimators (both of which can also include a
+                                                                          bootstrap). We’ll cover these methods later in the
+                                                                          chapter.
+                     JANE SUPERBRAIN 10.2                                    On balance, if you have the stomach for it, Wilcox’s
+                                                                          robust methods are probably the best approach to deal-
+         What do I do in ANOVA when assumptions are                       ing with violations of assumptions. If you don’t have the
+                          broken? 3                                       stomach for it, there are a group of tests (often called
+                                                                          assumption-free, distribution-free or non-parametric
+        As we saw in Chapter 5, one common way to rectify prob-           tests, none of which are particularly accurate names)
+        lems with assumptions is to transform all of the data and         that you can use instead. The one-way independent
+        then reanalyse these transformed values (see Chapter 5).          ANOVA has a non-parametric counterpart called the
+        When homogeneity of variance is the problem there are ver-        Kruskal–Wallis test. If you have non-normally distributed
+        sions of the F-ratio that have been derived to be robust when     data, or have violated some other assumption, then this
+        homogeneity of variance has been violated. One that can be        test can be a useful way around the problem. This test is
+        implemented in R is Welch’s F (1951) – see Oliver Twisted.        described in Chapter 15.
+
+
+
+
+                            OLIVER TWISTED                     ‘You don’t understand Welch’s F,’ taunts Oliver, ‘Andy, Andy, brains
+                                                               all sandy ….’ Whatever, Oliver. Welch’s F adjusts F and the residual
+                            Please Sir, can I have some        degrees of freedom to combat problems arising from violations of
+                            more … Welch’s F?                  the homogeneity of variance assumption. There is a lengthy expla-
+                                                               nation about Welch’s F in the additional material available on the
+                                                               companion website. Oh, and Oliver, microchips are made of sand.
+
+
+
+
+                                 10.4. Planned contrasts 2
+                                 The F-ratio tells us only whether the model fitted to the data accounts for more varia-
+                                 tion than extraneous factors, but it doesn’t tell us where the differences between groups
+                                 lie. So, if the F-ratio is large enough to be statistically significant, then we know only that
+                                 one or more of the differences between means are statistically significant (e.g., either b2
+                                 or b1 is statistically significant). It is, therefore, necessary after conducting an ANOVA to
+
+
+
+
+10-Field_R-4368-Ch-10.indd 414                                                                                                                29/02/2012 6:16:38 PM
+

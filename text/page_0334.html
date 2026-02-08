@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Funcția bootstrap pentru regresie — bootReg()</h2>
+  <p>Pagina prezintă codul complet pentru funcția bootReg() utilizată pentru bootstrapping-ul coeficienților de regresie, și modul de execuție cu boot().</p>
+
+  <div class="highlight-box">
+    <strong>Funcția bootReg():</strong> bootReg &lt;- function(formula, data, indices) { d &lt;- data[i,]; fit &lt;- lm(formula, data = d); return(coef(fit)) }. Creează un sub-eșantion bootstrap, rulează regresia pe el și returnează coeficienții.
+  </div>
+  <div class="highlight-box">
+    <strong>Execuția bootstrap:</strong> bootResults &lt;- boot(statistic = bootReg, formula = sales ~ adverts + airplay + attract, data = album2, R = 2000). R = 2000 specifică numărul de replici bootstrap.
+  </div>
+  <div class="highlight-box">
+    <strong>Componentele funcției:</strong> d &lt;- data[i,] = sub-eșantion bootstrap; fit &lt;- lm(formula, data = d) = model pe sub-eșantion; return(coef(fit)) = returnează coeficienții estimați.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcția bootReg() este o funcție personalizată care R o va executa de 2000 de ori, de fiecare dată pe un sub-eșantion bootstrap diferit. La fiecare iterație se obțin coeficienți ușor diferiți. Distribuția acestor 2000 de seturi de coeficienți oferă intervalele de încredere empirice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Variabila indices (sau i) este crucială: boot() o generează automat la fiecare iterație, selectând cu înlocuire rânduri din setul de date original. Astfel, fiecare „eșantion bootstrap" este o versiune re-eșantionată a datelor originale. coef(fit) extrage coeficienții din modelul lm().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Funcția bootReg() poate fi refolosită pentru orice model de regresie — doar schimbați formula și datele. Numărul de replici (R) poate fi ajustat: 1000 pentru analiză rapidă, 5000+ pentru rezultate foarte precise. Executați mai întâi funcția bootReg, apoi boot().</p>
+    </div>
+  </div>
+</div>

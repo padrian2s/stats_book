@@ -1,0 +1,46 @@
+<div class="page-content">
+  <h2>Teste post hoc pentru ANOVA factoriala - Bonferroni si Tukey</h2>
+  <p>Pagina prezinta testele post hoc Bonferroni si Tukey pentru efectul principal al alcoolului, cu avertizarea ca nu ar trebui interpretate din cauza interactiunii semnificative.</p>
+
+  <div class="highlight-box">
+    <strong>Comenzile R pentru teste post hoc</strong>:
+    Bonferroni: pairwise.t.test(gogglesData$attractiveness, gogglesData$alcohol, p.adjust.method = "bonferroni");
+    Tukey: postHocs &lt;- glht(gogglesModel, linfct = mcp(alcohol = "Tukey")); summary(postHocs); confint(postHocs).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 12.6 - Teste Bonferroni</strong>:
+    None vs. 2 Pints: p = 1.000 (NS - complet neprobabil sa fie diferit);
+    None vs. 4 Pints: p = .00024 (***);
+    2 Pints vs. 4 Pints: p = .00011 (***).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 12.7 - Teste Tukey</strong>:
+    2 Pints - None: Estimate = 0.9375, t = 0.291, p = .954 (NS);
+    4 Pints - None: Estimate = -17.1875, t = -5.335, p = .0000101 (***);
+    4 Pints - 2 Pints: Estimate = -18.1250, t = -5.626, p &lt; .00001 (***).
+    Ambele teste arata acelasi pattern de rezultate.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>:
+    Dupa 0 alcool sau 2 pints, participantii selecteaza parteneri la fel de atractivi (fara diferenta semnificativa). Dupa 4 pints, atractivitatea scade semnificativ fata de ambele conditii (0 alcool si 2 pints). Media atractivitatii la 0 si 2 pints este atat de similara incat probabilitatea diferentei este 1.0 (complet probabila sa apara prin sansa).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testele Bonferroni si Tukey converg spre aceeasi concluzie: pragul de 4 pints este critic. Pana la 2 pints, judecata nu este afectata semnificativ. La 4 pints, atractivitatea partenerilor selectati scade cu aproximativ 17-18 puncte. Aceste teste sunt prezentate doar ilustrativ - interactiunea semnificativa face interpretarea efectului principal a alcoolului inadecvata.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testele post hoc pe efectul principal "colaps" datele peste gen, ignorand interactiunea. De aceea, concluziile pot fi inselatoare: scaderea de 17 puncte la 4 pints este de fapt condusa predominant de barbati (scadere de ~31 puncte), in timp ce femeile arata o scadere mai mica. Interpretarea corecta necesita efectele simple, nu testele post hoc pe efectul principal.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>pairwise.t.test() realizeaza comparatii directe intre perechi, cu corectie Bonferroni. glht() cu mcp(alcohol = "Tukey") realizeaza testele Tukey. confint(postHocs) furnizeaza intervalele de incredere. In practica, cand interactiunea este semnificativa, se raporteaza efectele simple, nu testele post hoc pe efectele principale.</p>
+    </div>
+  </div>
+</div>

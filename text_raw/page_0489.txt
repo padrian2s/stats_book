@@ -1,0 +1,64 @@
+     454                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 10.1               Scraping the barrel? 1
+
+
+            Gallup, G. G. J., et al. (2003). Evolution and Human Behavior, 24, 277–289.
+
+            Evolution has endowed us with many beautiful things (cats, dolphins, the Great Barrier Reef, etc.), all selected
+            to fit their ecological niche. Given evolution’s seemingly limitless capacity to produce beauty, it’s something of a
+            wonder how it managed to produce such a monstrosity as the human penis. One theory is that the penis evolved
+            into the shape that it is because of sperm competition. Specifically, the human penis has an unusually large
+            glans (the ‘bell end’, as it’s affectionately known) compared to other primates, and this may have evolved so that
+            the penis can displace seminal fluid from other males by ‘scooping it out’ during intercourse. To put this idea to
+            the test, Gordon Gallup and his colleagues came up with an ingenious study (Gallup et al., 2003). Armed with
+            various female masturbatory devices from Hollywood Exotic Novelties, an artificial vagina from California Exotic
+            Novelties, and some water and cornstarch to make fake sperm, they loaded the artificial vagina with 2.6 ml of fake
+            sperm and inserted one of three female sex toys into it before withdrawing it. Over several trials, three different
+            female sex toys were used: a control phallus that had no coronal ridge (i.e., no bell end), a phallus with a minimal
+            coronal ridge (small bell end) and a phallus with a coronal ridge.
+                They measured sperm displacement as a percentage using the following equation (included here because it
+            is more interesting than all of the other equations in this book):
+
+                          weight of vagina withsemen − weight of vagina following insertion and removal of phallus
+                                                                                                                        × 100
+                                            weight of vagina withsemen − weight of empty vagina
+
+
+                As such, 100% means that all of the sperm was displaced by the phallus, and 0% means that none of the
+            sperm was displaced. If the human penis evolved as a sperm displacement device, then Gallup et al. predicted:
+            (1) that having a bell end would displace more sperm than not; and (2) the phallus with the larger coronal ridge
+            would displace more sperm than the phallus with the minimal coronal ridge. The conditions are ordered (no ridge,
+            minimal ridge, normal ridge) so we might also predict a linear trend. The data can be found in the file Gallup
+                     et al.csv. Draw an error bar graph of the means of the three conditions. Conduct a one-way ANOVA with
+                     planned comparisons to test the two hypotheses above. What did Gallup et al. find?
+                        Answers are in the additional material on the companion website (or look at pages 280–281 in the
+                     original article).
+
+
+
+
+                                 10.7. Calculating the effect size 2
+                                 One thing you will notice is that R doesn’t routinely provide an effect size for one-way
+                                 independent ANOVA. However, we saw in equation (7.4) that:
+
+                                           SSM
+                                    R2 =
+                                           SST
+
+                                 We can actually get this value from the main ANOVA by using summary.lm() on the object
+                                 you create with aov(). For example, for the viagraModel this function gives us Output
+                                 10.8, at the bottom of which we see that r2 = .46. For some bizarre reason, in the context
+                                 of ANOVA, r2 is usually called eta squared, η2. It is then a simple matter to take the square
+                                 root of this value to give us the effect size, r (√.46 = .68). Using the benchmarks for effect
+                                 sizes this represents a large effect (it is above the .5 threshold for a large effect). Therefore,
+                                 the effect of Viagra on libido is a substantive finding.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 454                                                                                                                  29/02/2012 6:17:10 PM
+

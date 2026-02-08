@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Funcția cor() în R — Sintaxă și Utilizare Detaliată</h2>
+  <p>Pagina detaliază parametrii funcției cor() și arată exemple concrete de utilizare cu datele despre anxietatea la examen.</p>
+  <div class="highlight-box">
+    <strong>Parametrul method:</strong>
+    Permite specificarea tipului de corelație: "pearson", "spearman" sau "kendall" (toate scrise cu litere mici). Se pot specifica mai multe tipuri simultan cu c("pearson", "spearman").
+  </div>
+  <div class="highlight-box">
+    <strong>Exemple de cod R:</strong>
+    <ul>
+      <li><code>cor(examData, use = "complete.obs", method = "pearson")</code> — matrice de corelații Pearson pentru tot dataframe-ul</li>
+      <li><code>cor(examData$Exam, examData$Anxiety, use = "complete.obs", method = "pearson")</code> — o singură corelație între două variabile</li>
+      <li><code>cor(examData$Exam, examData$Anxiety, use = "complete.obs", method = "kendall")</code> — schimbarea tipului de corelație</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Funcția cor() este versatilă: poate calcula o singură corelație sau o matrice completă, poate folosi diferite metode, și gestionează valorile lipsă prin parametrul use. Parametrul use = "complete.obs" exclude toate rândurile cu valori lipsă, pe când "pairwise.complete.obs" folosește toate datele disponibile pentru fiecare pereche.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Diferența dintre use = "complete.obs" și use = "pairwise.complete.obs" este importantă: prima folosește doar cazurile complete pe toate variabilele (listwise deletion), a doua folosește toate cazurile disponibile pentru fiecare pereche (pairwise deletion). Alegerea afectează dimensiunea eșantionului și poate afecta rezultatele.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Când lucrați cu un dataframe, cor() este cea mai rapidă cale de a obține o matrice de corelații. Dar atenție: nu oferă p-values! Pentru semnificație, trebuie să folosiți cor.test() sau rcorr().</p></div>
+  </div>
+</div>

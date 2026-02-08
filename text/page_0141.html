@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Restructurarea datelor - wide vs. long (Sectiunea 3.9.4)</h2>
+  <p>Sectiunea 3.9.4 introduce restructurarea datelor intre formatul wide (lat) si long (lung/molten). In formatul wide, fiecare variabila are propria coloana. In formatul long, toate scorurile sunt intr-o singura coloana cu o coloana index care indica variabila.</p>
+
+  <div class="figure-box">
+    <strong>Figura 3.13</strong>: Comparatia formatelor wide si long. Wide: 4 randuri x 3 coloane (Var1, Var2, Var3). Long: 12 randuri x 2 coloane (Variable, Score). Conversie: stack()/melt() (wide -> long), unstack()/cast() (long -> wide).
+  </div>
+
+  <div class="definition-box">
+    <strong>Format wide vs. long</strong>: Wide: fiecare variabila in propria coloana (compact, intuitiv). Long/molten: toate valorile intr-o coloana, cu o coloana separata pentru numele variabilei (necesar pentru anumite functii R si ggplot2).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Conversia intre formate este esentiala deoarece diferite functii R cer formate diferite. Formatul wide este mai natural pentru introducerea datelor, dar formatul long este necesar pentru ggplot2 si multe functii din tidyverse.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>stack() converteste de la wide la long (R de baza). melt() din pachetul reshape2 face acelasi lucru cu mai multe optiuni. Functiile inverse: unstack() si cast()/dcast(). Alegerea formatului depinde de analiza planificata.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse modern: pivot_longer() (wide -> long) si pivot_wider() (long -> wide) inlocuiesc melt()/cast(). Exemplu: data %>% pivot_longer(cols = c(Var1, Var2, Var3), names_to = "variable", values_to = "score").</p>
+    </div>
+  </div>
+</div>

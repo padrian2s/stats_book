@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Intervalele de încredere bootstrap — boot.ci()</h2>
+  <p>Pagina prezintă obținerea intervalelor de încredere bootstrap cu boot.ci() pentru fiecare coeficient, folosind index-ul pentru a identifica fiecare parametru.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R:</strong> boot.ci(bootResults, type = "bca", index = 1) pentru intercept; index = 2 pentru adverts; index = 3 pentru airplay; index = 4 pentru attract. type = "bca" specifică intervalul bias-corected and accelerated.
+  </div>
+  <div class="highlight-box">
+    <strong>Rezultate Output 7.10:</strong> Intercept: [-58.49, 5.17]; adverts: [0.072, 0.099]; airplay: [2.74, 3.98]; attract: [6.52, 15.32]. Foarte similare cu intervalele plug-in din Output 7.4.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Intervalele bootstrap sunt foarte apropiate de cele clasice (plug-in), confirmând că asumptia de normalitate nu era problematică în acest caz. Diferențe mici apar datorită naturii aleatorii a bootstrapping-ului — rezultatele vor varia ușor la fiecare execuție.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>BCa (bias-corrected and accelerated) este tipul preferat de interval bootstrap — corectează pentru bias și asimetrie. index-ul identifică parametrii în ordinea în care apar în model: 1 = intercept, 2-N = predictori în ordinea formulei. Dacă intervalele bootstrap diferă mult de cele clasice, distribuția reziduurilor este probabil problematică.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Comparați intervalele bootstrap cu cele clasice. Dacă sunt similare: asumpțiile sunt OK. Dacă diferă semnificativ: raportați intervalele bootstrap (sunt mai robuste). Întotdeauna specificați type = "bca" pentru cele mai fiabile intervale.</p>
+    </div>
+  </div>
+</div>

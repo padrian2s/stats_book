@@ -1,0 +1,71 @@
+     162                                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 4.31
+                                          5                                                          5
+        Default graph
+        styles in ggplot2:
+        the left panel
+                                          4                                                          4
+        shows theme_
+        grey(), the right
+        panel shows
+                                 Rating                                                     Rating
+        theme_bw()                        3                                                          3
+
+
+
+                                          2                                                          2
+
+
+
+                                          1                                                          1
+
+                                              15   20   25 30 35 40       45   50                        15   20       25 30 35 40                  45      50
+                                                          NPQC_R_Total                                                   NPQC_R_Total
+
+
+                                  (size, font, colour, etc.). You can also change the look of axes, grid lines, background panels
+                                  and text. You apply theme and formatting instructions by adding a layer to the plot:
+                                  myGraph + geom_point() + opts()
+
+                                    Table 4.5 shows these themes, their aesthetic properties and the elements of the plot
+                                  associated with them. The table makes clear that there are four types of theme that
+
+                                  Table 4.5        Summary of theme elements and their properties
+
+                                    Theme                    Properties        Elements                            Element Description
+                                    theme_text()             family            axis.text.x                         x-axis label
+                                                             face              axis.text.y                         y-axis label
+                                                             colour
+                                                                               axis.title.x                        Horizontal tick labels
+                                                             size
+                                                             hjust             axis.title.y                        Vertical tick labels
+                                                             vjust             legend.text                         Legend labels
+                                                             angle             legend.title                        Legend name
+                                                             lineheight
+                                                                               plot.title                          Plot title
+                                                                               strip.text.x                        Horizontal facet label text
+                                                                               strip.text.y                        Vertical facet label text
+                                    theme_line()             colour            panel.grid.major                    Major grid lines
+                                                             size              panel.grid.minor                    Minor grid lines
+                                                             linetype
+
+                                    theme_segment()          colour            axis.line                           Line along an axis
+                                                             size              axis.ticks                          Axis tick marks
+                                                             linetype
+
+                                    theme_rect()             colour            legend.background                   Background of legend
+                                                             size              legend.key                          Background under legend key
+                                                             linetype
+                                                                               panel.background                    Background of panel
+                                                             fill
+                                                                               panel.background                    Border of panel
+                                                                               plot.background                     Background of the entire plot
+                                                                               strip.background                    Background of facet labels
+
+
+
+
+04-Field_R-4368-Ch-04.indd 162                                                                                                                                   28/02/2012 8:06:39 PM
+

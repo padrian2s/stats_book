@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Efectul principal al genului (SSA) - Calculul</h2>
+  <p>Pagina demonstreaza calculul efectului principal al genului (SSA) prin gruparea scorurilor ignorand nivelul de alcool.</p>
+
+  <div class="highlight-box">
+    <strong>Regruparea datelor</strong>:
+    Toate femeile (3 conditii de alcool combinate): n=24, media=60.21;
+    Toti barbatii (3 conditii de alcool combinate): n=24, media=56.46.
+    Scorurile sunt grupate DOAR dupa gen, ignorand alcoolul.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul SSA (gender)</strong>:
+    SSgender = 24*(60.21-58.33)^2 + 24*(56.46-58.33)^2 = 24*(1.88)^2 + 24*(-1.87)^2 = 84.83 + 83.93 = 168.75.
+    df_A = k-1 = 2-1 = 1.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: Efectul principal al genului compara media TUTUROR barbatilor (56.46) cu media TUTUROR femeilor (60.21), INDIFERENT de cantitatea de alcool consumata. SSgender = 168.75 din SSM = 5479.17 (doar ~3% din varianta modelului).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Efectul principal al genului colectaaza toate scorurile femeilor si toti scorurile barbatilor, ignorand complet factorul alcool. Diferenta intre medii (60.21 vs. 56.46 = 3.75 puncte) pare mica. SSgender = 168.75 este relativ mic comparativ cu SSM total de 5479, sugerand un efect principal slab al genului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Efectul principal "colaps" datele peste celelalte niveluri ale celuilalt factor. Aceasta poate fi inselatoare cand exista o interactiune: media barbatilor (56.46) este trasa in jos de grupa 4 pints (35.63), dar in celelalte conditii barbatii aleg parteneri la fel de sau mai atractivi decat femeile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Formula pentru SSA este aceeasi ca SSM din one-way ANOVA, dar cu nivelurile unui singur factor. n este numarul total de scoruri per nivel (24 = 8 persoane * 3 conditii de alcool), nu numarul de participanti per celula (8).</p>
+    </div>
+  </div>
+</div>

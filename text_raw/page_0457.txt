@@ -1,0 +1,61 @@
+     422                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                                  for interpretation that contrasts are orthogonal. When we used dummy vari-
+                    What are orthogonal           able coding and ran a regression on the Viagra data, I commented that we
+                        contrasts?                couldn’t look at the individual t-tests done on the regression coefficients
+                                                  because the familywise error rate is inflated (see section 10.4). However, if the
+                                                  contrasts are independent then the t-tests done on the b coefficients are also
+                                                  independent and so the resulting p-values are uncorrelated. You might think
+                                                  that it is very difficult to ensure that the weights you choose for your contrasts
+                                                  conform to the requirements for independence but, provided you follow the
+                                                  rules I have laid out, you should always derive a set of orthogonal compari-
+                                                  sons. You should double-check by looking at the sum of the multiplied weights
+                                 and if this total is not zero then go back to the rules and see where you have gone wrong (see
+                                 the final column of Table 10.4).
+                                   Earlier on, I mentioned that when you used contrast codings in dummy variables in
+                                 a regression model the b-values represented the differences between the means that the
+                                 contrasts were designed to test. Although it is reasonable for you to trust me on this issue,
+                                 for the more advanced students I’d like to take the trouble to show you how the regression
+                                 model works (this next part is not for the faint-hearted and so those with an equation pho-
+                                 bia should move onto the next section!). When we do planned contrasts, the intercept b0 is
+                                 equal to the grand mean (i.e., the value predicted by the model when group membership is
+                                 not known), which when group sizes are equal is:
+
+                                                              X high + X low + X placebo
+                                    b0 = grand mean =
+                                                                          3
+
+                                 Placebo group: If we use the contrast codings for the placebo group (see Table 10.4), the
+                                 predicted value of libido equals the mean of the placebo group. The regression equation
+                                 can, therefore, be expressed as:
+
+                                    libidoi = b0 + b1contrast1 + b2 contrast2
+                                                 X high + X low + X placebo 
+                                    X placebo =                              + ( −2b1 ) + (b2 × 0)
+                                                             3              
+
+                                 Now, if we rearrange this equation and then multiply everything by 3 (to get rid of the
+                                 fraction) we get:
+
+                                           X high + X low + X placebo 
+                                    2b1 =                              − X placebo
+                                                       3              
+                                   6b1 = X high + X low + X placebo − 3X placebo
+                                   6b1 = X high + X low − 2X placebo
+
+
+                                 We can then divide everything by 2 to reduce the equation to its simplest form:
+
+                                           X high + X low 
+                                    3b1 =                  − X placebo
+                                                  2       
+                                           1  X high + X low              
+                                    b1 =                      − X placebo 
+                                           3        2                    
+
+
+
+
+10-Field_R-4368-Ch-10.indd 422                                                                                                                          29/02/2012 6:16:42 PM
+

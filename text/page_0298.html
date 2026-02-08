@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Vizualizarea regresiei multiple — Planul de regresie 3D</h2>
+  <p>Pagina prezintă un exemplu de regresie multiplă cu doi predictori (publicitate și difuzare radio) și vizualizarea modelului ca un plan tridimensional.</p>
+
+  <div class="figure-box">
+    <strong>Figura 7.8 — Diagrama 3D:</strong> Planul de regresie (trapezul colorat) arată relația dintre vânzări (axa verticală), publicitate și difuzare radio (axele orizontale). Coeficientul b pentru publicitate descrie panta stânga-dreapta, iar b pentru airplay descrie panta sus-jos a planului. Punctele care nu se află exact pe plan reprezintă erorile.
+  </div>
+  <div class="highlight-box">
+    <strong>Ecuația extinsă (7.10):</strong> Vânzări = b₀ + b₁ × buget_publicitar + b₂ × airplay + eroare. Cu doi predictori, modelul devine un plan în loc de o linie.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Cu doi predictori, modelul de regresie nu mai este o linie, ci un plan în spațiul tridimensional. Fiecare coeficient b controlează panta planului într-o direcție. Cu trei sau mai mulți predictori, modelul devine un hiperplan care nu mai poate fi vizualizat, dar principiile rămân identice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interceptul b₀ localizează planul în spațiu (valoarea prezisă când toți predictorii sunt 0). Fiecare b descrie cum se modifică rezultatul când un predictor crește cu o unitate, ținând ceilalți predictori constanți (controlând pentru ei). Aceasta este noțiunea de „efect parțial".</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Deși nu putem vizualiza modele cu mai mult de doi predictori, interpretarea rămâne aceeași: fiecare b indică efectul unui predictor controlând pentru ceilalți. Vizualizarea 3D este utilă didactic, dar în practică se lucrează cu tabelele de coeficienți.</p>
+    </div>
+  </div>
+</div>

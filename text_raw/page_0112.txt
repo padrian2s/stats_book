@@ -1,0 +1,61 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                   77
+
+
+                console window and any objects that have been created. The file is known as an R image
+                and is saved in a file with .RData at the end. You can save the workspace at any time using
+                the File⇒Save Workspace … menu in Windows or in MacOS make sure you are in the
+                console window and select File⇒Save As ….
+
+
+
+
+                  3.4.4.   Setting a working directory 2
+                By default, when you try to do anything (e.g., open a file) from R it will go to the directory
+                in which the program is stored on your computer. This is fine if you happen to store all of
+                your data and output in that folder, but it is highly unlikely that you do. If you don’t then
+                every time you want to load or save a file you will find yourself wasting time using the
+                menus to navigate around your computer to try to find files, and you will probably lose
+                track of things you save because they have been dumped in R’s home folder. You will also
+                end up having to specify the exact file path for every file you save/access. For example,
+                assuming that you’re using Windows, your user name is ‘Andy F’ (because you’ve stolen my
+                identity), you have a folder in your main documents folder called ‘Data’ and within that
+                you have another folder called ‘R Book Examples’, then if you want to access this folder
+                (to save or load a file) you’d have to use this file path:
+                C:/Users/Andy F/Documents/Data/R Book Examples
+
+                So, to load a file called data.dat from this location you would need to execute the follow-
+                ing command:
+                myData = read.delim("C:/Users/Andy F/Documents/Data/R Book Examples/data.
+                dat")
+
+                Don’t worry about what this command means (we’ll get to that in due course), I just
+                want you to notice that it is going to get pretty tedious to keep typing ‘C:/Users/Andy F/
+                Documents/Data/R Book Examples’ every time you want to load or save something.
+                   If you use R as much as I do then all this time typing locations has two consequences: (1)
+                all those seconds have added up and I have probably spent weeks typing file paths when I
+                could have been doing something useful like playing my drum kit; (2) I have increased my
+                chances of getting RSI in my wrists, and if I’m going to get RSI in my wrists I can think
+                of more enjoyable ways to achieve it than typing file paths (drumming again, obviously).
+                   The best piece of advice I can give you is to establish a working directory at the beginning
+                of your R session. This is a directory in which you want to store your data files, any scripts
+                associated with the analysis or your workspace. Basically, anything to do with a session.
+                To begin with, create this folder (in the usual way in Windows or MacOS) and place the
+                data files you’ll be using in that folder. Then, when you start your session in R change the
+                working directory to be the folder that you have just created. Let’s assume again that you’re
+                me (Andy F), that you have a folder in ‘My Documents’ called ‘Data’ and within that you
+                have created a folder called ‘R Book Examples’ in which you have placed some data files
+                that you want to analyse. To set the working directory to be this folder, we use the setwd()
+                command to specify this newly created folder as the working directory:
+
+                setwd("C:/Users/Andy F/Documents/Data/R Book Examples")
+
+                By executing this command, we can now access files in that folder directly without having
+                to reference the full file path. For example, if we wanted to load our data.dat file again, we
+                can now execute this command:
+                myData = read.delim("data.dat")
+
+
+
+
+03-Field_R-4368-Ch-03.indd 77                                                                                     28/02/2012 3:24:34 PM
+

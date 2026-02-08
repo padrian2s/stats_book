@@ -1,0 +1,72 @@
+     526                                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            OLIVER TWISTED                   ‘I want to impress my friends by doing a simple effects analysis by hand’,
+                                                             boasts Oliver. You don’t really need to know how simple effects analyses
+                            Please Sir, can I have           are calculated to run them, Oliver, but seeing as you asked, it is explained
+                            some more … simple               in the additional material available from the companion website.
+                            effects?
+
+
+
+        FIGURE 12.10                     None (0 Pints)                                 Alcohol (2 or 4 Pints)
+        Schematic
+        representation of                0M          0F         vs.              2F            2M          4F         4M
+                                                                                                                                                     Contrast 1
+        the contrasts and
+        codes for simple
+        effects analysis on
+        the goggles data
+                                                                                2 Pints                           4 Pints
+
+                                                                                                    vs.                                              Contrast 2
+                                                                           2M             2F                     4F         4M
+
+
+
+
+                                   0 Pints            0 Pints
+
+                                               vs.                                                                                                   Contrast 3
+                                    0M                    0M
+
+
+
+
+                                                                 2 Pints                     2 Pints
+
+                                                                                  vs.
+                                                                      2F                       2M
+                                                                                                                                                     Contrast 4
+
+
+
+
+                                                                                                       4 Pints                4 Pints
+
+                                                                                                                      vs.                            Contrast 5
+                                                                                                           4F                     4M
+
+
+
+
+                                                                       0M               0F          2F           2M          4F          4M
+
+
+                                                Contrast 1             −2               −2             1          1           1           1
+
+                                                Contrast 2             0                0           −1           −1           1           1
+
+                                                Contrast 3             −1               1              0          0           0           0
+                                   Simple
+                                   effect of    Contrast 4             0                0              1         −1           0           0
+                                   Gender
+                                                Contrast 5             0                0              0          0          −1           1
+
+
+
+
+12-Field_R-4368-Ch-12.indd 526                                                                                                                                 29/02/2012 6:31:38 PM
+

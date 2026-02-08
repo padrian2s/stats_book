@@ -1,0 +1,63 @@
+     424                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   We planned contrast 2 to look at the difference between the experimental groups:
+
+
+                                    X high − X low = 5 − 3.2 = 1.8
+
+
+                                 It should now be clear how b2 represents this difference. Again, rather than being the
+                                 absolute value of the difference between the experimental groups, b2 is actually half of this
+                                 difference (1.8/2 = 0.9). The familywise error is again controlled, by making the regression
+                                 coefficient equal to the actual difference divided by the number of groups in the contrast
+                                 (in this case 2).
+
+
+
+
+                                                              SELF-TEST
+
+                                                              ü To illustrate these principles, I have created a file
+                                                                called Contrast.dat in which the Viagra data are
+                                                                coded using the contrast coding scheme used in
+                                                                this section. Run multiple regression analyses on
+                                                                these data using libido as the outcome and using
+                                                                dummy1 and dummy2 as the predictor variables
+                                                                (leave all default options).
+
+
+
+
+                                    Output 10.2 shows the result of this regression. The F-statistic for the model is the same
+                                 as when dummy coding was used (compare it to Output 10.1), showing that the model
+                                 fit is the same (it should be because the model represents the group means and these have
+                                 not changed); however, the regression coefficients have now changed. The first thing to
+                                 notice is that the intercept is the grand mean, 3.467 (see, I wasn’t telling lies). Second, the
+                                 regression coefficient for contrast 1 is one-third of the difference between the average of
+                                 the experimental conditions and the control condition (see above). Finally, the regression
+                                 coefficient for contrast 2 is half of the difference between the experimental groups (see
+                                 above). So, when a planned comparison is done in ANOVA a t-test is conducted compar-
+                                 ing the mean of one chunk of variation with the mean of a different chunk. From the
+                                 significance values of the t-tests we can see that our experimental groups were significantly
+                                 different from the control (p < .05) but that the experimental groups were not significantly
+                                 different (p > .05).
+
+                                 Coefficients:
+                                             Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)   3.4667     0.3621   9.574 5.72e-07 ***
+                                 dummy1        0.6333     0.2560   2.474   0.0293 *
+                                 dummy2        0.9000     0.4435   2.029   0.0652 .
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Residual standard error: 1.402 on 12 degrees of freedom
+                                 Multiple R-squared: 0.4604,      Adjusted R-squared: 0.3704
+                                 F-statistic: 5.119 on 2 and 12 DF, p-value: 0.02469
+                                 Output 10.2
+
+
+
+
+10-Field_R-4368-Ch-10.indd 424                                                                                                                   29/02/2012 6:16:46 PM
+

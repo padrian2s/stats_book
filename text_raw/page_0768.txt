@@ -1,0 +1,63 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                          733
+
+
+                Coefficients:
+                                          Estimate Std. Error t value Pr(>|t|)
+                (Intercept)                15.0000     0.6722 22.315    <2e-16 ***
+                GroupCBT_vs_NT             -1.6000     0.9506 -1.683     0.104
+                GroupBT_vs_NT               0.2000     0.9506   0.210    0.835
+                ---
+                Signif. codes:              0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                Output 16.8
+
+
+
+
+                                        CRAMMING SAM’S TIPS                                 MANOVA
+
+
+
+                     • MANOVA is used to test the difference between groups across several dependent variables simultaneously.
+                     • The test assumed multivariate normality and homogeneity of covariance matrices. This latter assumption can be ignored
+                       when sample sizes are equal because some MANOVA test statistics are robust to violations of this assumption. Multivariate
+                       normality can be tested with a multivariate version of the Shapiro–Wilk test: if it is significant (p < .05) then the assumption
+                       is violated.
+                     • There are four test statistics that can be used in MANOVA (Pillai’s trace, Wilks’s lambda, Hotelling’s trace and Roy’s
+                       largest root). I recommend using Pillai’s trace. If the p-value of this statistic is less than .05 then the groups differ signifi-
+                       cantly with respect to the dependent variables.
+                     • ANOVAs can be used to follow up the MANOVA (a different ANOVA for each dependent variable). These ANOVAs can in turn
+                       be followed up using contrasts (see Chapters 10–14). Personally I don’t recommend this approach and suggest conducting
+                       a discriminant function analysis.
+
+
+
+
+                16.7. Robust MANOVA 3
+                Wilcox provides functions for two robust methods for MANOVA (Wilcox, 2005), both of
+                which are based on ranking the data (see Chapter 15). To access these tests we need to load
+                the WRS package (see section 5.8.4.). There are two functions that we will look at:
+
+                     MM   mulrank(): This performs a MANOVA on the ranked data using Munzel and Brunner’s
+                          method (Munzel & Brunner, 2000).
+                     MM   cmanova(): This performs Choi and Marden’s (1997) robust test based on the ranked
+                          data. It is an extension of the Kruskal–Wallis test that was described in the Chapter 15.
+
+                Both of these functions can be used only when you have one predictor (i.e., one independ-
+                ent variable). For more complex designs you should accept defeat. Remember that our data
+                are currently in this format (I’ve edited out some cases):
+                      Group Actions Thoughts
+                1       CBT       5       14
+                …        …        …       …
+                10      CBT       4       11
+                11       BT       4       14
+                …        …        …       …
+                20       BT       5       17
+                21       NT       4       13
+                …        …        …       …
+                30       NT       5       18
+
+
+
+
+16-Field_R-4368-Ch-16.indd 733                                                                                                                    29/02/2012 6:33:46 PM
+

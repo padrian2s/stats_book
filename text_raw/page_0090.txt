@@ -1,0 +1,67 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                  55
+
+
+                to be significant (see Jane Superbrain Box 2.6 for a discussion of what statistically significant
+                actually means). Given that the statistical model that we fit to the data reflects the hypothesis
+                that we set out to test, then a significant test statistic tells us that the model would be unlikely
+                to fit this well if the there was no effect in the population (i.e., the null hypothesis was true).
+                Therefore, we can reject our null hypothesis and gain confidence that the alternative hypothesis
+                is true (but, remember, we don’t accept it – see section 1.7.5).
+
+
+
+                  2.6.2.   One- and two-tailed tests 1
+                We saw in section 1.7.5 that hypotheses can be directional (e.g., ‘the more someone reads
+                this book, the more they want to kill its author’) or non-directional (i.e., ‘reading more
+                of this book could increase or decrease the reader’s desire to kill its author’). A statistical
+                model that tests a directional hypothesis is called a one-tailed test, whereas one testing a
+                non-directional hypothesis is known as a two-tailed test.
+
+
+                                                                                                                                      FIGURE 2.10
+                                                                                                                                      Diagram to show
+                                             Mean of group 1 was                         Mean of group 1 was
+                                            smaller than the mean                        bigger than the mean                         the difference
+                                            of group 2, or there is                      of group 2, or there is                      between one- and
+                                            a negative relationship                      a positive relationship                      two-tailed tests
+
+
+
+
+                                Frequency
+                                                                                                    Probability
+                                                                                                      = .05
+
+
+                                             Probability
+                                               = .025
+
+
+
+
+                                                 −4             −2            0              2             4
+                                                                       Test Statistic
+
+
+
+                   Imagine we wanted to discover whether reading this book increased or decreased the
+                desire to kill me. We could do this either (experimentally) by taking two groups, one who
+                had read this book and one who hadn’t, or (correlationally) by measuring the amount of
+                this book that had been read and the corresponding desire to kill me. If we have no direc-
+                tional hypothesis then there are three possibilities. (1) People who read this book want to
+                kill me more than those who don’t so the difference (the mean for those reading the book
+                minus the mean for non-readers) is positive. Correlationally, the more of the book you
+                read, the more you want to kill me – a positive relationship. (2) People who read this book
+                want to kill me less than those who don’t so the difference (the mean for those reading the
+                book minus the mean for non-readers) is negative. Correlationally, the more of the book
+                you read, the less you want to kill me – a negative relationship. (3) There is no difference
+                between readers and non-readers in their desire to kill me – the mean for readers minus
+                the mean for non-readers is exactly zero. Correlationally, there is no relationship between
+                reading this book and wanting to kill me. This final option is the null hypothesis. The
+                direction of the test statistic (i.e., whether it is positive or negative) depends on whether
+
+
+
+
+02-Field_R-4368-Ch-02.indd 55                                                                                                                29/02/2012 3:36:30 PM
+

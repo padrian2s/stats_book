@@ -1,0 +1,58 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                            459
+
+
+
+
+                    R packages used in this chapter
+                     car                                                 pastecs
+                     compute.es                                          Rcmdr
+                     ggplot2                                             WRS
+                     multcomp
+
+
+
+
+                    R functions used in this chapter
+                     aov()                                               mcppb20()
+                     by()                                                med1way()
+                     cbind()                                             mes()
+                     contrasts()                                         oneway.test()
+                     contr.helmert()                                     pairwise.t.test()
+                     contr.poly()                                        read.csv()
+                     contr.SAS()                                         read.delim()
+                     contr.treatment()                                   stat.desc()
+                     gl()                                                summary()
+                     glht()                                              summary.lm()
+                     levene.test()                                       t1way()
+                     lincon()                                            t1waybt()
+                     lm()                                                unstack()
+
+
+
+
+                    Key terms that I’ve discovered
+                     Analysis of variance (ANOVA)                        Orthogonal
+                     Bonferroni correction                               Pairwise comparisons
+                     Cubic trend                                         Planned contrasts
+                     Eta squared, η2                                     Polynomial contrast
+                     Experimentwise error rate                           Post hoc tests
+                     Familywise error rate                               Quadratic trend
+                     Grand variance                                      Quartic trend
+                     Harmonic mean                                       Treatment contrast
+                     Helmert contrast                                    Weights
+                     Independent ANOVA                                   Welch’s F
+                     Omega squared (ω2)
+
+
+
+
+                Smart Alex’s tasks
+                    MM   Task 1: Imagine that I was interested in how different teaching methods affected
+                         students’ knowledge. I noticed that some lecturers were aloof and arrogant in their
+                         teaching style and humiliated anyone who asked them a question, while others
+
+
+
+
+10-Field_R-4368-Ch-10.indd 459                                                                                 29/02/2012 6:17:13 PM
+

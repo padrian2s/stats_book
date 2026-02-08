@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Sumele pătratelor, R² multiplu și măsuri de parsimonie (AIC)</h2>
+  <p>Pagina explică R² multiplu în regresia cu mai mulți predictori și introduce criteriul informațional Akaike (AIC) ca măsură de potrivire ajustată pentru parsimonie.</p>
+
+  <div class="definition-box">
+    <strong>R² multiplu:</strong> Pătratul corelației dintre valorile observate ale lui Y și valorile prezise de modelul de regresie multiplă. Valori mari indică o corelație mare între predicții și realitate. R² = 1 înseamnă predicție perfectă.
+  </div>
+  <div class="highlight-box">
+    <strong>AIC (Criteriul informațional Akaike):</strong> AIC = n × ln(SSE/n) + 2k, unde k = numărul de predictori. Penalizează modelele cu prea mulți predictori. AIC mai mic = model mai bun. Se compară doar între modele cu aceeași variabilă rezultat.
+  </div>
+  <div class="definition-box">
+    <strong>BIC (Criteriul informațional Bayesian):</strong> O alternativă la AIC care penalizează mai sever modelele complexe. Menționat dar nedetaliat în carte.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R² crește întotdeauna când se adaugă predictori, chiar dacă aceștia nu sunt utili. AIC corectează această problemă prin penalizarea complexității modelului (termenul 2k). AIC nu are semnificație absolută — doar comparativă: modelul cu AIC mai mic este preferat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Parsimonia este un principiu fundamental: modelul cel mai simplu care explică bine datele este preferat. R² nu respectă acest principiu (crește mereu cu mai mulți predictori). AIC și R² ajustat corectează pentru aceasta. Nu comparați niciodată AIC între modele cu variabile rezultat diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți AIC sau R² ajustat (nu R²) pentru a compara modele cu numere diferite de predictori. Un model cu mai mulți predictori și R² mai mare nu este neapărat mai bun — verificați dacă AIC scade. În R, funcția AIC() calculează această valoare.</p>
+    </div>
+  </div>
+</div>

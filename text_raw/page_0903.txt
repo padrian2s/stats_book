@@ -1,0 +1,59 @@
+     868                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   MM   Akaike’s information criterion (AIC): This is basically a goodness-of-fit measure that is
+                                        corrected for model complexity. That just means that it takes into account how many
+                                        parameters have been estimated.
+                                   MM   Schwarz’s Bayesian criterion (BIC): This statistic is comparable to the AIC, although it
+                                        is slightly more conservative (it corrects more harshly for the number of parameters
+                                        being estimated). It should be used when sample sizes are large and the number of
+                                        parameters is small.
+
+                                 Neither the AIC or BIC are intrinsically interpretable (it’s not meaningful to talk about
+                                 their values being large or small per se); however, they are useful as a way of comparing
+                                 models. The value of AIC and BIC can be compared to their equivalent values in other
+                                 models. In all cases smaller values mean better-fitting models.
+                                   Many writers recommend building up multilevel models starting with a ‘basic’ model in
+                                 which all parameters are fixed and then adding in random coefficients as appropriate and
+                                 exploring confounding variables (Raudenbush & Bryk, 2002; Twisk, 2006). One advan-
+                                 tage of doing this is that you can compare the fit of the model as you make parameters ran-
+                                 dom, or as you add in variables. To compare models we simply subtract the log-likelihood
+                                 of the new model from the value for the old:
+
+                                    2
+                                   χChange = ( −2Log-LikelihoodOld ) − ( −2Log-Likelihood New )
+                                   dfChange = Number of ParametersOld − Number of Parameters New                                     (19.10)
+
+
+                                 This equation is the same as equations (18.5) and (8.6). There are two caveats to this equation:
+                                 (1) it works only if full maximum-likelihood estimation is used (and not restricted maximal
+                                 likelihood – see R’s Souls’ Tip 19.1); and (2) the new model must contain all of the effects
+                                 of the older model.
+
+
+
+                                  19.4.2.   Types of covariance structures 4
+                                 If you have any random effects or repeated measures in your multilevel model then you
+                                 have to decide upon the covariance structure of your data. If you have random effects
+                                 and repeated measures then you can specify different covariance structures for each.
+                                 The covariance structure simply specifies the form of the variance–covariance matrix
+                                 (a matrix in which the diagonal elements are variances and the off-diagonal elements
+                                 are covariances). There are various forms that this matrix could take and we have to
+                                 tell R what form we think it does take. Of course we might not know what form it
+                                 takes (most of the time we’ll be taking an educated guess), so it is sometimes useful to
+                                 run the model with different covariance structures defined and use the goodness-of-fit
+                                 indices (the AIC and BIC) to see whether changing the covariance structure improves
+                                 the fit of the model (remember that a smaller value of these statistics means a better-
+                                 fitting model).
+                                    The covariance structure is important because R uses it as a starting point to estimate the
+                                 model parameters. As such, you will get different results depending on which covariance
+                                 structure you choose. If you specify a covariance structure that is too simple then you are
+                                 more likely to make a Type I error (finding a parameter is significant when in reality it is
+                                 not), but if you specify one that is too complex then you run the risk of a Type II error
+                                 (finding parameters to be non-significant when in reality they are). R can implement many
+
+
+
+
+19-Field_R-4368-Ch-19.indd 868                                                                                                               29/02/2012 6:00:29 PM
+

@@ -1,0 +1,64 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                 345
+
+
+                This command creates a new variable called logPSWQInt in the penaltyData dataframe
+                that is the variable PSWQ (penaltyData$PSWQ) multiplied by the log of that variable
+                (log(penaltyData$PSWQ)).
+
+
+                                                   SELF-TEST
+
+                                                   ü Try creating two new variables that are the natural
+                                                     logs of Anxious and Previous. (Remember that
+                                                     0 has no log, so if any of the variables have a zero,
+                                                     you’ll need to add a constant – see section 5.8.3.2.)
+
+
+
+                   The dataframe will now look like this:
+                PSWQ Anxious Previous    Scored    logPSWQInt logAnxInt logPrevInt
+                18      21       56 Scored Penalty   52.02669 63.93497 226.41087
+                17      32       35 Scored Penalty   48.16463 110.90355 125.42316
+                16      34       35 Scored Penalty   44.36142 119.89626 125.42316
+                14      40       15 Scored Penalty   36.94680 147.55518   41.58883
+                 5      24       47 Scored Penalty    8.04719 76.27329 181.94645
+                 1      15       67 Scored Penalty    0.00000 40.62075 282.70702
+                etc.
+
+                Note that there are three new variables that reflect the interaction between each predictor
+                and the log of that predictor.
+                  To test the assumption we need to redo the analysis exactly the same as before, except
+                that we should put all variables in a single block (i.e., we don’t need to do it hierarchically),
+                and we also need to put in the three new interaction terms of each predictor and its log.
+                We create the model by executing:
+                penaltyTest.1 <- glm(Scored ~ PSWQ + Anxious + Previous + logPSWQInt +
+                logAnxInt + logPrevInt, data=penaltyData, family=binomial())
+                summary(penaltyTest.1)
+
+                This command creates a model (penaltyTest.1) in which the variable Scored is predicted
+                from PSWQ, Anxious, Previous and the variables we created to be the interaction of these
+                variables with their logs (logPSWQInt, logAnxInt, and logPrevInt). We then use the sum-
+                mary() function to display the model.
+                Coefficients:
+                            Estimate Std. Error z value Pr(>|z|)
+                (Intercept) -3.57212   15.00782 -0.238     0.812
+                PSWQ        -0.42218    1.10255 -0.383     0.702
+                Anxious     -2.64804    2.79283 -0.948     0.343
+                Previous      1.66905   1.48005   1.128    0.259
+                logPSWQInt    0.04388   0.29672   0.148    0.882
+                logAnxInt     0.68151   0.65177   1.046    0.296
+                logPrevInt -0.31918     0.31687 -1.007     0.314
+                Output 8.7
+
+                   Output 8.7 shows the part of the output that tests the assumption. We’re interested
+                only in whether the interaction terms are significant. Any interaction that is significant
+                indicates that the main effect has violated the assumption of linearity of the logit. All three
+                interactions have significance values (the values in the column Pr(>|z|)) greater than .05,
+                indicating that the assumption of linearity of the logit has been met for PSWQ, Anxious
+                and Previous.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 345                                                                                      29/02/2012 6:18:12 PM
+

@@ -1,0 +1,41 @@
+     328                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 8.5
+        Reordering
+        a factor in R
+        Commander
+
+
+
+
+                                 (because they contain text) but we might not like the baseline category that it sets by default.
+                                 Therefore, the first thing that we need to do is to set the baseline category to one that we
+                                 want. We can do this by selecting Data⇒Manage variables in active data set⇒Reorder fac-
+                                 tor levels… as shown in Figure 8.5. In the first dialog box there is a list of factors (labelled
+                                 Factor (pick one)); select the factor that you want to reorder (I have selected Cured). By
+                                 default the function will simply overwrite the existing factor, which is why the Name for
+                                 factor box contains <same as original>; however, if you want to create a new variable then
+                                 replace the text in this box with a new name. Having selected a factor and named it, click
+                                 on        . The next dialog box displays the categories contained within the selected factor
+                                 and their order. Note that we have two categories – Cured and Not Cured – and the 1 and
+                                 2 reflects their order (Cured is first, and Not Cured second). We want to reverse this order,
+                                 so we need to change the numbers so that Cured is 2 and Not Cured is 1 (which will make
+                                 it the baseline category). Once you have edited the numbers to reflect the order you want
+                                 click on        to make the change. You can repeat the process for the Intervention variable.
+                                    We will carry out a hierarchical regression: in model 1, we’ll include only Intervention
+                                 as a predictor, and then in model 2 we’ll add Duration. Let’s create the first model. To run
+                                 binary logistic regression, choose Statistics⇒Fit models⇒Generalized linear model… to
+                                 access the dialog box in Figure 8.6. In the box labelled Enter name for model: we enter a
+
+        FIGURE 8.6
+        Dialog box for
+        generalized linear
+        models in R
+        Commander
+
+
+
+
+08-Field_R-4368-Ch-08.indd 328                                                                                                               29/02/2012 6:18:04 PM
+

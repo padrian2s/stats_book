@@ -1,0 +1,60 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                              423
+
+
+                This equation shows that b1 represents the difference between the average of the two
+                experimental groups and the control group:
+
+                           X high + X low 
+                    3b1 =                  − X placebo
+                                  2       
+                           5 + 3 .2
+                         =          − 2 .2
+                               2
+                         = 1 .9
+
+                  We planned contrast 1 to look at the difference between the average of the experimental
+                groups and the control, and so it should now be clear how b1 represents this difference.
+                The observant among you will notice that rather than being the true value of the difference
+                between experimental and control groups, b1 is actually a third of this difference (b1 = 1.9/3
+                = 0.633). The reason for this division is that the familywise error is controlled by making
+                the regression coefficient equal to the actual difference divided by the number of groups in
+                the contrast (in this case 3).
+                  High-dose group: For the situation in which the codings for the high-dose group (see
+                Table 10.4) are used, the predicted value of libido is the mean for the high-dose group, and
+                so the regression equation becomes:
+
+                    libidoi = b0 + b1contrast1 + b2 contrast2
+                    X high = b0 + (b1 × 1) + (b2 × 1)
+                    b2 = X high − b1 − b0
+
+
+                We know already what b1 and b0 represent, so we place these values into the equation and
+                then multiply by 3 to get rid of some of the fractions:
+
+                    b2 = X high − b1 − b0
+                                   1  X high + X low                    X high + X low + X placebo 
+                    b2 = X high −                        − X placebo   −                             
+                                    3        2                                    3              
+                                        X high + X low               
+                    3b2 = 3X high −                      − X placebo  − (X high + X low + X placebo )
+                                              2                     
+
+                If we multiply everything by 2 to get rid of the other fraction, expand all of the brackets
+                and then simplify the equation we get:
+
+
+                    6b2 = 6 X high − ( X high + X low − 2 X placebo ) − 2( X high + X low + X placebo )
+                         = 6 X high − X high − X low + 2 X placebo − 2 X high − 2 X low − 2 X placebo
+                         = 3 X high − 3 X low
+
+                Finally, we can divide the equation by 6 to find out what b2 represents (remember that
+                3/6 = 1/2):
+                             1
+                    b2 =       ( X high − X low )
+                             2
+
+
+
+
+10-Field_R-4368-Ch-10.indd 423                                                                                   29/02/2012 6:16:43 PM
+

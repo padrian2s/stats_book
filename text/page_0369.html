@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Functia mlogit() si interpretarea regresiei multinomiale</h2>
+  <p>Pagina prezinta functia mlogit(), formatul datelor si Output 8.10 cu coeficientii regresiei multinomiale pentru exemplul chat-up lines.</p>
+
+  <div class="highlight-box">
+    <strong>Crearea modelului:</strong> chatModel &lt;- mlogit(Success ~ 1 | Good_Mate + Funny + Gender + Sex + Gender:Sex + Funny:Gender, data = mlChat, reflevel = 3). reflevel = 3 seteaza „No response" ca referinta.
+  </div>
+  <div class="highlight-box">
+    <strong>Output 8.10:</strong> Log-Likelihood = -868.74, McFadden R² = .138, Likelihood ratio chi² = 278.52, p < .001. Model semnificativ global. Coeficienti separati pentru „Get Phone Number" si „Go Home with Person" vs. referinta.
+  </div>
+  <div class="highlight-box">
+    <strong>Odds ratio:</strong> exp(chatModel$coefficients) sau data.frame(exp(chatModel$coefficients)). exp(confint(chatModel)) pentru intervalele de incredere (Output 8.12).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Modelul multinomial prezice semnificativ succesul liniilor de agatat. Fiecare predictor are doua seturi de coeficienti (cate unul pentru fiecare comparatie cu referinta). Interactiunile Gender x Sex si Gender x Funny sunt semnificative, confirmand ca barbatii si femeile reactioneaza diferit.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sintaxa mlogit: „Success ~ 1 |" indica ca predictorii variaza intre alternative. Interpretarea se face separat pentru fiecare comparatie pereche. McFadden R² = .138 indica un efect moderat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Interpretati coeficientii separat pentru fiecare comparatie. Exponentiali pentru odds ratio. Verificati ca intervalele de incredere nu includ 1 pentru a confirma semnificatia.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Implementarea completa a contrastelor in R si cbind()</h2>
+  <p>Pagina continua demonstratia practica a contrastelor planificate, aratand cum se verifica si se utilizeaza contrastele setate.</p>
+
+  <div class="highlight-box">
+    <strong>Verificarea contrastelor</strong>:
+    Dupa contrasts(viagraData$dose) <- cbind(contrast1, contrast2):
+    attr(,"contrasts"):
+    Placebo: contrast1=-2, contrast2=0;
+    Low Dose: contrast1=1, contrast2=-1;
+    High Dose: contrast1=1, contrast2=1.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul final</strong>:
+    viagraPlanned <- aov(libido ~ dose, data = viagraData);
+    summary(viagraPlanned) - acelasi tabel ANOVA ca inainte;
+    summary.lm(viagraPlanned) - coeficientii reflecta contrastele noi.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Verificarea vizuala a atributului contrasts confirma ca ponderile sunt corect atribuite: Contrast 1 compara Placebo (-2) cu grupurile experimentale (+1, +1), iar Contrast 2 compara Low Dose (-1) cu High Dose (+1), ignorand Placebo (0). Modelul ANOVA general ramane identic - doar interpretarea coeficientilor se schimba.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>summary() produce acelasi tabel ANOVA indiferent de contraste (F si p nu se schimba). summary.lm() produce coeficienti diferiti in functie de contrastele setate. Aceasta confirma ca contrastele schimba modul de descompunere a efectului, nu efectul in sine.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Este o buna practica sa verificati contrastele prin afisarea factorului (viagraData$dose) inainte de a rula modelul. Daca ponderile nu arata corect, corectati-le si re-rulati modelul.</p>
+    </div>
+  </div>
+</div>

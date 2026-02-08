@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Comparatie ANOVA vs. ANCOVA si testarea omogeneitatii pantelor de regresie</h2>
+  <p>Pagina compara rezultatele ANOVA fara covariabila cu ANCOVA si introduce testarea formala a presupunerii de omogenitate a pantelor de regresie.</p>
+
+  <div class="highlight-box">
+    <strong>Output 11.8 - ANOVA fara covariabila</strong>:
+    dose: df=2, SS=16.844, MS=8.422, F=2.42, p=.108 (nesemnificativ);
+    Residuals: df=27, SS=94.123, MS=3.486.
+    Concluzie: Fara covariabila, Viagra NU are efect semnificativ pe libido!
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comparatie critica</strong>:
+    ANOVA simpla: F(2,27)=2.42, p=.108, SS_R=94.123 (nesemnificativ);
+    ANCOVA: F(2,26)=4.14, p=.027, SS_R=79.047 (semnificativ).
+    Covariabila a absorbit 94.123-79.047=15.076 din varianta de eroare, crescand F si revelind efectul.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Testarea omogeneitatii pantelor de regresie</strong>:
+    Se adauga interactiunea covariabila*VI in model:
+    Metoda 1: hoRS &lt;- aov(libido ~ partnerLibido + dose + dose:partnerLibido, data=viagraData);
+    Metoda 2: hoRS &lt;- aov(libido ~ partnerLibido*dose, data=viagraData);
+    Ambele sunt echivalente. Operatorul "*" include automat efectele principale SI interactiunea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta pagina demonstreaza puterea ANCOVA: un efect invizibil in ANOVA simpla (p=.108) devine semnificativ in ANCOVA (p=.027) datorita reducerii variantei de eroare. Testarea omogeneitatii pantelor se face adaugand interactiunea covariabila*tratament in model - daca interactiunea este semnificativa, pantele sunt heterogene.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Mecanismul: covariabila absoarbe 15.076 din SS_R (94.123->79.047), reducand varianta de eroare cu ~16%. Cu aceeasi SS_M dar SS_R mai mic, F creste suficient pentru semnificatie. In R, operatorul ":" specifica doar interactiunea, operatorul "*" specifica efecte principale + interactiune (A*B = A + B + A:B).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Metoda 3 de testare a omogeneitatii: se poate actualiza modelul existent cu update(): hoRS &lt;- update(viagraModel, .~. + dose:partnerLibido). Aceasta adauga interactiunea la modelul existent fara a rescrie toata formula. Daca interactiunea este semnificativa, ANCOVA traditionala nu este adecvata.</p>
+    </div>
+  </div>
+</div>

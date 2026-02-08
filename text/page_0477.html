@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>ANOVA robusta cu bootstrap - t1waybt()</h2>
+  <p>Pagina prezinta functia t1waybt() care combina media trunchiata cu bootstrap-ul si rezuma rezultatele tuturor metodelor robuste.</p>
+
+  <div class="definition-box">
+    <strong>t1waybt()</strong>: ANOVA robusta cu media trunchiata si bootstrap. Format: t1waybt(dataFrame, tr = .2, alpha = .05, grp = c(x,y,...,z), nboot = 599). nboot = numarul de esantioane bootstrap (implicit 599, recomandat pana la 2000).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultate robuste complete (Output 10.7)</strong>:
+    t1way: F_t(2, 7.94) = 4.32, p = .054;
+    med1way: F_m = 4.78, p = .07;
+    t1waybt: F_t = 3, p = .089.
+    Toate trei: NESEMNIFICATIVE.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Concluzie</strong>: Toate cele trei metode robuste sugereaza ca doza de Viagra NU are un impact semnificativ asupra libidoului, contrastant cu ANOVA standard (p = .025).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Bootstrap-ul adauga un strat suplimentar de robustete: genereaza multiple re-esantioane din datele existente pentru a estima distributia statistica. Cu doar 15 observatii, rezultatele pot fi instabile. Toate metodele robuste dau rezultate nesemnificative, sugerand ca efectul Viagra din ANOVA standard ar putea fi un fals pozitiv.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Discrepanta intre ANOVA standard (semnificativa) si metodele robuste (nesemnificative) este informativa: sugereaza ca rezultatul semnificativ al ANOVA ar putea fi influentat de outlier-i sau de incalcarea normalitatii. Cu esantioane mici (n=5 per grup), aceasta discrepanta este frecventa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand metodele robuste contrazic ANOVA standard, este intelept sa fiti conservatori si sa nu trageti concluzii ferme. Cresteti dimensiunea esantionului pentru a obtine rezultate mai clare. Raportati ambele seturi de rezultate in lucrare.</p>
+    </div>
+  </div>
+</div>

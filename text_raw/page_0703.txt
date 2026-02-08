@@ -1,0 +1,62 @@
+     668                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Output 15.5 shows the results of a descriptive analysis. For the alcohol group we have a
+                                 non-normal distribution, W = 0.83, p < .05, in the change scores, but for the ecstasy group
+                                 the difference scores are approximately normal, W = 0.91, p = .273. Therefore, we need
+                                 to use a non-parametric test for the alcohol group (although we’ll do one for the ecstasy
+                                 group too, just to get some practice).
+                                 drugData$drug: Alcohol
+                                 median   mean   SE.mean CI.mean var   std.dev coef.var
+                                 -7.500 -6.300    2.098   4.746 44.011   6.634 -1.053
+
+                                 skewness skew.2SE kurtosis kurt.2SE      normtest.W normtest.p
+                                    1.239      0.902     0.987    0.370      0.828       0.032
+                                 -------------------------------------------------------------------
+                                 drugData$drug: Ecstasy
+                                 median   mean    SE.mean CI.mean var   std.dev coef.var
+                                 14.000   12.400 2.531     5.724 64.044   8.002    0.645
+
+                                 skewness     skew.2SE     kurtosis     kurt.2SE       normtest.W          normtest.p
+                                 -0.414         -0.301      -1.369        -0.513          0.909              0.273
+                                 Output 15.5
+
+
+
+
+                                  15.5.1.   Theory of the Wilcoxon signed-rank test 2
+                                 The Wilcoxon signed-rank test works in a fairly similar way to the dependent t-test
+                                 (Chapter 9) in that it is based on the differences between scores in the two conditions
+                                 you’re comparing. Once these differences have been calculated they are ranked (just like in
+                                 section 15.4.1) but the sign of the difference (positive or negative) is assigned to the rank.
+                                 If we use the same data as before, we can compare depression scores on Sunday to those
+                                 on Wednesday for the two drugs separately.
+                                    Table 15.2 shows the ranking for these data. Remember that we’re ranking the two
+                                 drugs separately. First, we calculate the difference between Sunday and Wednesday (that’s
+                                 just Sunday’s score subtracted from Wednesday’s). If the difference is zero (i.e., the scores
+                                 are the same on Sunday and Wednesday) then we exclude these data from the ranking.
+                                 We make a note of the sign of the difference (positive or negative) and then rank the dif-
+                                 ferences (starting with the smallest) ignoring whether they are positive or negative. The
+                                 ranking is the same as in section 15.4.1, and we deal with tied scores in exactly the same
+                                 way. Finally, we collect together the ranks that came from a positive difference between
+                                 the conditions, and add them up to get the sum of positive ranks (T+). We also add up the
+                                 ranks that came from negative differences between the conditions to get the sum of nega-
+                                 tive ranks (T−). So, for ecstasy, T+ = 36 and T− = 0 (in fact there were no negative ranks),
+                                 and for alcohol, T+ = 8 and T− = 47. The test statistic, T, is the smaller of the two values,
+                                 and so is 0 for ecstasy and 8 for alcohol.
+                                    To calculate the significance of the test statistic (T), we again look at the mean (T ) and
+                                 standard error (SET ) , which, like the rank-sum test in the previous section, are functions
+                                 of the sample size, n (because we used the same participants, there is only one sample size):
+
+                                             n(n + 1)
+                                         T=
+                                                4
+                                            n(n + 1)(2n + 1)
+                                   SET =
+                                                   24
+
+
+
+
+15-Field_R-4368-Ch-15.indd 668                                                                                                              29/02/2012 6:32:35 PM
+

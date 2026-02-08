@@ -1,0 +1,60 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                                              325
+
+
+                  This problem often arises when too many variables are fitted to too few cases. Often the
+                only satisfactory solution is to collect more data, but sometimes a neat answer is found by
+                using a simpler model.
+
+
+
+
+                                       CRAMMING SAM’S TIPS                            Issues in logistic regression
+
+
+                    · In logistic regression, like ordinary regression, we assume linearity, no multicollinearity and independence of errors.
+                    · The linearity assumption is that each predictor has a linear relationship with the log of the outcome variable.
+                    · If we created a table that combined all possible values of all variables then we should ideally have some data in every cell of
+                       this table. If we don’t then we should watch out for big standard errors.
+                    · If the outcome variable can be predicted perfectly from one predictor variable (or a combination of predictor variables) then
+                       we have complete separation. This problem creates large standard errors too.
+
+
+
+
+                8.5. Packages used in this chapter 1
+                There are several packages we will use in this chapter. Some, but not all, can be accessed
+                through R Commander. You will need the packages car (to recode variables and test multi-
+                collinearity) and mlogit (for multinomial logistic regression). If you don’t have these pack-
+                ages installed you’ll need to install them and load them.
+                install.packages("car"); install.packages("mlogit")
+
+                Then you need to load the packages by executing these commands:
+                library(car); library(mlogit)
+
+
+
+
+                8.6. Binary logistic regression: an example that
+                will make you feel eel 2
+                It’s amazing what you find in academic journals sometimes. It’s a bit of a hobby of mine trying
+                to unearth bizarre academic papers (really, if you find any, email them to me). I believe that sci-
+                ence should be fun, and so I like finding research that makes me laugh. A research paper by Lo
+                and colleagues is the one that (so far) has made me laugh the most (Lo, Wong, Leung, Law, &
+                Yip, 2004). Lo et al. report the case of a 50-year-old man who presented himself at the Accident
+                and Emergency Department (ED for the Americans) with abdominal pain. A physical examina-
+                tion revealed peritonitis so they took an X-ray of the man’s abdomen. Although it somehow
+                slipped the patient’s mind to mention this to the receptionist upon arrival at the hospital, the
+                X-ray revealed the shadow of an eel. The authors don’t directly quote the man’s response to
+                this news, but I like to imagine it was something to the effect of ‘Oh, that! Erm, yes, well I didn’t
+                think it was terribly relevant to my abdominal pain so I didn’t mention it, but I did insert an eel
+                into my anus this morning. Do you think that’s the problem?’ Whatever he did say, the authors
+                report that he admitted to inserting an eel into his anus to ‘relieve constipation’.
+                   I can have a lively imagination at times, and when I read this article I couldn’t help think-
+                ing about the poor eel. There it was, minding its own business swimming about in a river
+                (or fish tank possibly), thinking to itself ‘Well, today seems like a nice day, there are no
+
+
+
+
+08-Field_R-4368-Ch-08.indd 325                                                                                                                 29/02/2012 6:18:01 PM
+

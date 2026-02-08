@@ -1,0 +1,62 @@
+       72                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                Table 3.4   Overview of the icons in R for MacOS
+
+                                 Icon       Description                                                             Console             Editor
+                                            Clicking this button stops the R processor from whatever it is
+                                            doing.                                                                         
+
+                                            Clicking this button opens a dialog box that enables you to
+                                            select a previously saved script or data file.                                 
+
+                                            Clicking this button opens a new graphics (quartz) window.
+                                                                                                                           
+
+                                            Clicking this button opens the X11 window; X11 is a device
+                                            that some R packages use.                                                      
+
+                                            Clicking this button opens a dialog box into which you can
+                                            enter your system password. This will enable R to run system
+                                            commands. Frankly, I have never touched this button and I                      
+                                            suspect it is to be used only by people who actually know
+                                            what they’re doing.
+                                            Clicking this button activates a sidebar on the console
+                                            window that lists all of your recently executed commands.                      
+
+                                            Clicking this button opens the Preferences dialog box, from
+                                            which you can change the console colours (amongst other                        
+                                            things).
+                                            Clicking this button opens a dialog box from which you can
+                                            select and open a previously saved script file. This file will                 
+                                            open in the editor window.
+                                            Clicking this button opens a new editor window in which you
+                                            can create a new script file.                                                  
+
+                                            This icon activates a dialog box for printing whatever you
+                                            are currently working on (what is printed depends on which                                     
+                                            window is active).
+                                            Clicking this button saves the script file that you’re working
+                                            on. If you have not already saved the file, clicking this button                                
+                                            activates a Save As … dialog box.
+                                            Clicking this button quits R.
+                                                                                                                           
+
+
+
+
+                                   Figure 3.5 shows a very simple example in which we have created an object called ‘metal-
+                                lica’, which is made up of the four band members’ (pre 2001) names. The function used
+                                is the concatenate function or c(), which groups things together. As such, we have written
+                                each band member’s name (in speech marks and separated by commas), and by enclosing
+                                them in c() we bind them into a single entity or object, which we have called ‘metallica’. If
+                                we type this command into the console then when we hit the return key on the keyboard
+                                the object that we have called ‘metallica’ is created. This object is stored in memory so
+                                we can refer back to it in future commands. Throughout this book, we denote commands
+                                entered into the command line in this way:
+
+
+
+
+03-Field_R-4368-Ch-03.indd 72                                                                                                                     28/02/2012 3:24:31 PM
+

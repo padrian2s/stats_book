@@ -1,0 +1,77 @@
+                 CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                                  611
+
+
+                                                         Female                                     Male                        FIGURE 14.2
+                                      100
+                                                                                                                                Boxplots of the
+                                                                                                                                attitude data
+                                      90
+
+
+
+
+                Mean Rating of Date
+                                      80
+                                                                                                                    Charisma
+                                      70                                                                              Charismatic
+                                                                                                                      Average
+
+                                      60                                                                              Dullard
+
+
+                                      50
+
+
+                                      40
+
+
+                                            Attractive   Average   Ugly               Attractive   Average   Ugly
+                                                                          Attactiveness
+
+
+
+
+                    We have previously used the by() function and the stat.desc() function in the pastecs
+                 package to get descriptive statistics for separate groups (see Chapter 5 for more detail). We
+                 also saw in the previous chapter that if we want to create descriptives for a combination
+                 of variables we can simply list all of the variables in the list() function; therefore, to get
+                 descriptive statistics for the combined levels of gender, looks and personality we execute:
+                 by(speedData$dateRating, list(speedData$looks, speedData$personality,
+                 speedData$gender), stat.desc, basic = FALSE)
+
+                 The resulting (edited) output is in Output 14.1. The output contains descriptive statistics
+                 (means, standard deviations, etc.) for each of the nine conditions split according to whether
+                 participants were male or female. These descriptive statistics are interesting because they
+                 show us the pattern of means across all experimental conditions (so we use these means to
+                 produce the graphs of the three-way interaction).
+
+                 : Attractive
+                 : Charismatic
+                 : Male
+                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                 89.000 88.300    1.802     4.075      32.456     5.697      0.065
+                 -----------------------------------------------------------------------
+                 : Average
+                 : Charismatic
+                 : Male
+                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                 84.000 82.800    2.215    5.011       49.0667    7.005      0.085
+                 -----------------------------------------------------------------------
+                 : Ugly
+                 : Charismatic
+                 : Male
+                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                 56.500 56.800    1.812     4.100       32.844    5.731      0.101
+                 -----------------------------------------------------------------------
+                 : Attractive
+                 : Average
+                 : Male
+                 median    mean  SE.mean CI.mean.0.95    var    std.dev   coef.var
+                 87.500 88.500    1.815     4.106       32.944    5.740      0.065
+                 -----------------------------------------------------------------------
+
+
+
+
+14-Field_R-4368-Ch-14.indd 611                                                                                                         28/02/2012 3:44:04 PM
+

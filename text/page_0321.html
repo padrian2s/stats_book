@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Compararea modelelor cu anova() în R</h2>
+  <p>Pagina prezintă funcția anova() pentru compararea modelelor ierarhice și Output 7.5 cu rezultatele comparației.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R:</strong> anova(albumSales.2, albumSales.3) — compară cele două modele ierarhice. Condiție: modelul 2 trebuie să conțină tot ce conține modelul 1, plus ceva nou.
+  </div>
+  <div class="highlight-box">
+    <strong>Output 7.5:</strong> F(2, 196) = 96.44, p < .001. Modelul cu trei predictori se potrivește semnificativ mai bine decât cel cu un singur predictor. Suma pătratelor reziduurilor scade de la 862.264 la 434.575.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcția anova() este instrumentul R pentru compararea modelelor ierarhice. Confirma calculul manual: F = 96.44. Modelele trebuie să fie „cuibărite" (nested) — fiecare model succesiv conține totul din modelul precedent plus variabile noi. Rezultatul confirmă că airplay și attract adaugă valoare semnificativă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>anova() compară RSS (Residual Sum of Squares) între modele. Diferența RSS = îmbunătățirea adusă de noii predictori. Gradele de libertate reflectă câți predictori noi au fost adăugați (2) și câte observații rămân după estimarea parametrilor (196).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți anova() pentru a justifica adăugarea de variabile noi în model. Un F_change semnificativ confirmă că complexitatea suplimentară este justificată. Raportați: „Adăugarea airplay și attract a îmbunătățit semnificativ modelul, F(2, 196) = 96.44, p < .001."</p>
+    </div>
+  </div>
+</div>

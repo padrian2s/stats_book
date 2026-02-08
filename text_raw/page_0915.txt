@@ -1,0 +1,63 @@
+     880                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 only difference is that we need to specify the random part of the model using the option
+                                 random = x|y, in which x is an equation specifying the random parts of the model and y is
+                                 the contextual variable or variables across which we want to model variance. In the current
+                                 example, we are trying to model intercepts that vary across clinics; therefore, we could add
+                                 the instruction random = ~1|Clinic. Remember that we use ‘1’ to denote the intercept,
+                                 and that Clinic is the variable that contains information about the clinic that a given person
+                                 attended. The resulting command is:
+                                 randomInterceptOnly <-lme(Post_QoL ~ 1, data = surgeryData, random =
+                                 ~1|Clinic, method = "ML")
+                                 summary(randomInterceptOnly)
+
+                                 As before, executing this command creates a model (this time I’ve called it random­
+                                 InterceptOnly), that predicts post-surgery quality of life from only the intercept (Post_
+                                 QoL~1), but also allows intercepts to vary across clinics (random = ~1|Clinic). We
+                                 have again asked for maximum-likelihood estimation (method = “ML”). You can use
+                                 summary(randomInterceptOnly) to view the model summary (Output 19.6).
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: surgeryData
+                                        AIC      BIC    logLik
+                                   1911.473 1922.334 -952.7364
+
+                                 Random effects:
+                                  Formula: ~1 | Clinic
+                                         (Intercept) Residual
+                                 StdDev:    5.909691 7.238677
+
+                                 Fixed effects: Post_QoL ~ 1
+                                                Value Std.Error DF t-value p-value
+                                 (Intercept) 60.08377 1.923283 266 31.24022      0
+
+                                 Standardized Within-Group Residuals:
+                                        Min         Q1        Med        Q3                        Max
+                                 -1.8828507 -0.7606631 -0.1378732 0.7075242                  2.8607949
+
+                                 Number of Observations: 276
+                                 Number of Groups: 10
+                                 Output 19.6
+
+                                    To see whether allowing the intercepts to vary improves the model we can do several
+                                 things. First, we can compare the fit of the model using indices such as AIC and BIC. If you
+                                 compare Output 19.5 with Output 19.6 you’ll see that the BIC when only the intercept
+                                 was included is 2024.37 but decreases to 1922.33 when intercepts are allowed to vary.
+                                 Remember that smaller values of BIC indicate a better fit of the data, so this gives us an indi-
+                                 cation that by allowing intercepts to vary the model fit has improved (BIC has decreased).
+                                 This is all very well, but it does not give us an objective answer to whether the improvement
+                                 in fit is ‘significant’ or big enough for us to continue down the multilevel path.
+                                    The second thing we can do is test the change in the −2LL (equation (19.10)). We saw
+                                 earlier that to be able to do this (1) full maximum-likelihood estimation must be used (and
+                                 we have used this method); and (2) the new model contains all of the effects of the older
+                                 model (this is true also, the models are identical except that we added a parameter reflect-
+                                 ing the variability in intercepts across clinics). The log-liklihood is given in the outputs for
+                                 each model and we could simply multiply these values by −2 to get the −2LL. We can
+                                 also get R to do this for us for each model, and this has an advantage in that it will also tell
+                                 us the degrees of freedom on which each log-liklihood is based. We can use the function
+
+
+
+
+19-Field_R-4368-Ch-19.indd 880                                                                                                               29/02/2012 6:00:38 PM
+

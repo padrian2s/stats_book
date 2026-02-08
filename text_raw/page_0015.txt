@@ -1,0 +1,58 @@
+       xiv                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                             R packages used in this chapter                                                             546
+                                             R functions used in this chapter                                                            546
+                                             Key terms that I’ve discovered                                                              547
+                                             Smart Alex’s tasks                                                                          547
+                                             Further reading                                                                             548
+                                             Interesting real research                                                                   548
+
+
+                                  13 Repeated-measures designs (GLM 4)                                                                 549
+                                     13.1.   What will this chapter tell me? 2                                                           549
+                                     13.2.   Introduction to repeated-measures designs 2                                                 550
+                                             13.2.1. The assumption of sphericity 2                                                      551
+                                             13.2.2. How is sphericity measured? 2                                                       551
+                                             13.2.3.	Assessing the severity of departures from sphericity 2                             552
+                                             13.2.4.	What is the effect of violating the assumption of sphericity? 3                    552
+                                             13.2.5. What do you do if you violate sphericity? 2                                         554
+                                     13.3.   Theory of one-way repeated-measures ANOVA 2                                                 554
+                                             13.3.1. The total sum of squares (SST) 2                                                    557
+                                             13.3.2. The within-participant sum of squares (SSW) 2                                       558
+                                             13.3.3. The model sum of squares (SSM) 2                                                    559
+                                             13.3.4. The residual sum of squares (SSR) 2                                                 560
+                                             13.3.5. The mean squares 2                                                                  560
+                                             13.3.6. The F-ratio 2                                                                       560
+                                             13.3.7. The between-participant sum of squares 2                                            561
+                                     13.4.   One-way repeated-measures designs using R 2                                                 561
+                                             13.4.1. Packages for repeated measures designs in R 1                                       561
+                                             13.4.2. General procedure for repeated-measures designs 1                                   562
+                                             13.4.3. Repeated-measures ANOVA using R Commander 2                                         563
+                                             13.4.4. Entering the data 2                                                                 563
+                                             13.4.5. Exploring the data 2                                                                565
+                                             13.4.6. Choosing contrasts 2                                                                568
+                                             13.4.7.	Analysing repeated measures: two ways to skin a .dat 2                             569
+                                             13.4.8. Robust one-way repeated-measures ANOVA 3                                            576
+                                     13.5.   Effect sizes for repeated-measures designs 3                                                580
+                                     13.6.   Reporting one-way repeated-measures designs 2                                               581
+                                     13.7.   Factorial repeated-measures designs 2                                                       583
+                                             13.7.1. Entering the data 2                                                                 584
+                                             13.7.2. Exploring the data 2                                                                586
+                                             13.7.3. Setting contrasts 2                                                                 588
+                                             13.7.4. Factorial repeated-measures ANOVA 2                                                 589
+                                             13.7.5. Factorial repeated-measures designs as a GLM 3                                      594
+                                             13.7.6. Robust factorial repeated-measures ANOVA 3                                          599
+                                     13.8.   Effect sizes for factorial repeated-measures designs 3                                      599
+                                     13.9.   Reporting the results from factorial repeated-measures designs 2                            600
+                                             What have I discovered about statistics? 2                                                  601
+                                             R packages used in this chapter                                                             602
+                                             R functions used in this chapter                                                            602
+                                             Key terms that I’ve discovered                                                              602
+                                             Smart Alex’s tasks                                                                          602
+
+
+
+
+00-Field_R-4368-Prelims.indd 14                                                                                                            29/02/2012 5:52:44 PM
+

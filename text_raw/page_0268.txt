@@ -1,0 +1,60 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                              233
+
+
+                   You might wonder, given that you can get R to calculate the biserial correlation in one
+                line of code, why I got you to calculate it by hand. It’s entirely plausible that I’m just a nasty
+                person who enjoys other people’s pain. An alternative explanation is that the values of p
+                and q are about to come in handy so it was helpful to show you how to calculate them. I’ll
+                leave you to decide which explanation is most likely.
+                   To get the significance of the biserial correlation we need to first work out its standard
+                error. If we assume the null hypothesis (that the biserial correlation in the population is
+                zero) then the standard error is given by (Terrell, 1982):
+
+                                  pq
+                     SErb =                                                                                                   (6.10)
+                                 y N
+
+                This equation is fairly straightforward because it uses the values of p, q and y that we
+                already used to calculate the biserial r. The only additional value is the sample size (N),
+                which in this example was 60. So our standard error is:
+
+                                  .533 × .467
+                     SErb =                     = .162
+                                 .3977 × 60
+
+                   The standard error helps us because we can create a z-score (see section 1.7.4). To get a
+                z-score we take the biserial correlation, subtract the mean in the population and divide by
+                the standard error. We have assumed that the mean in the population is 0 (the null hypoth-
+                esis), so we can simply divide the biserial correlation by its standard error:
+                           r −r  r −0    r   .475
+                     zrb = b b = b     = b =      = 2.93
+                            SErb  SErb  SErb .162
+
+                We can look up this value of z (2.93) in the table for the normal distribution in the Appendix
+                and get the one-tailed probability from the column labelled ‘Smaller Portion’. In this case
+                the value is .00169. To get the two-tailed probability we simply multiply the one-tailed
+                probability value by 2, which gives us .00338. As such the correlation is significant, p < .01.
+
+
+
+
+                                       CRAMMING SAM’S TIPS                             Correlaion coefficients
+
+
+
+                    · We can measure the relationship between two variables using correlation coefficients.
+                    · These coefficients lie between −1 and +1.
+                    · Pearson’s correlation coefficient, r, is a parametric statistic and requires interval data for both variables. To test its signifi-
+                      cance we assume normality too.
+                    · Spearman’s correlation coefficient, rs, is a non-parametric statistic and requires only ordinal data for both variables.
+                    · Kendall’s correlation coefficient, τ, is like Spearman’s rs but probably better for small samples.
+                    · The point-biserial correlation coefficient, rpb, quantifies the relationship between a continuous variable and a variable that is
+                      a discrete dichotomy (e.g., there is no continuum underlying the two categories, such as dead or alive).
+                    · The biserial correlation coefficient, rb, quantifies the relationship between a continuous variable and a variable that is a con-
+                      tinuous dichotomy (e.g., there is a continuum underlying the two categories, such as passing or failing an exam).
+
+
+
+
+06-Field_R-4368-Ch-06.indd 233                                                                                                                    28/02/2012 6:03:25 PM
+

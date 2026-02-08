@@ -1,0 +1,72 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                               139
+
+
+                                                                                                                                     FIGURE 4.14
+                                                                                                                                     Scatterplot of
+                                                      120                                                                            exam anxiety
+                                                                                                                                     against exam
+                                                      100                                                                            performance
+                                                                                                                                     with a smoother
+
+
+
+
+                                       Exam performance %
+                                                                                                                                     added
+                                                            80
+
+
+                                                            60
+
+
+                                                            40
+
+
+                                                            20
+
+
+
+
+                                                                 20     40        60         80
+                                                                        Exam Anxiety
+
+
+                associated with the smooth geom. In Table 4.3 we saw several methods that could be used
+                for the smooth geom: lm fits a linear model (i.e., a straight line) and you could use rlm for
+                a robust linear model (i.e., less affected by outliers).6 So, to add a straight line (rather than
+                curved) we change geom_smooth() to include this instruction:
+                + geom_smooth(method = "lm")
+
+                We can also change the appearance of the line: by default it is blue, but if we wanted a red
+                line then we can simply define this aesthetic within the geom:
+                + geom_smooth(method = "lm", colour = "Red")
+
+                Putting this together with the code for the simple scatterplot, we would execute:
+                scatter <- ggplot(examData, aes(Anxiety, Exam))
+                scatter + geom_point() + geom_smooth(method = "lm", colour = "Red")+ labs(x
+                = "Exam Anxiety", y = "Exam Performance %")
+
+                   The resulting scatterplot is shown in Figure 4.15. Note that it looks the same as Figure
+                4.13 and Figure 4.14 except that a red (because we specified the colour as red) regression
+                line has been added.7 As with our curved line, the regression line is surrounded by the 95%
+                confidence interval (the grey area). We can switch this off by simply adding se = F (which
+                is short for ‘standard error = False’) to the geom_smooth() function:
+                + geom_smooth(method = "lm", se = F)
+
+                We can also change the colour and transparency of the confidence interval using the fill and
+                alpha aesthetics, respectively. For example, if we want the confidence interval to be blue
+                like the line itself, and we want it fairly transparent we could specify:
+                geom_smooth(method = "lm", alpha = 0.1, fill = "Blue")
+
+                6
+                    You must have the MASS package loaded to use this method.
+                7
+                  You’ll notice that the figure doesn’t have a red line but what you see on your screen does, that’s because this
+                book isn’t printed in colour which makes it tricky for us to show you the colourful delights of R. In general, use
+                the figures in the book as a guide only and read the text with reference to what you actually see on your screen.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 139                                                                                                              28/02/2012 8:06:16 PM
+

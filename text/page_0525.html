@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Cramming Sam - Rezumatul ANCOVA si marimea efectului</h2>
+  <p>Pagina prezinta rezumatul Cramming Sam pentru ANCOVA si introduce calculul marimii efectului cu eta patrat partial.</p>
+
+  <div class="highlight-box">
+    <strong>Cramming Sam - Rezumat ANCOVA</strong>:
+    1. ANCOVA compara medii ajustate pentru efectul covariatelor;
+    2. Verificati independenta covariabilei de VI (cu ANOVA/t-test);
+    3. Alegeti Tip I sau Tip III sume de patrate (Tip III necesita contraste ortogonale);
+    4. Cu ipoteze specifice: contraste planificate; fara ipoteze: post hoc cu glht();
+    5. Verificati p-values pentru covariabila SI variabila independenta;
+    6. Testati omogenitatea pantelor de regresie prin interactiunea VI*covariabila.
+  </div>
+
+  <div class="definition-box">
+    <strong>Eta patrat partial (partial eta^2)</strong>: Proportia de varianta a unui efect din varianta care NU este explicata de alte variabile. Formula: partial eta^2 = SS_Effect / (SS_Effect + SS_Residual). Difera de eta^2 simplu care foloseste SS_Total la numitor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formule comparate</strong>:
+    eta^2 = SS_Effect / SS_Total (proportie din varianta totala);
+    partial eta^2 = SS_Effect / (SS_Effect + SS_Residual) (proportie din varianta neexplicata de alte variabile).
+    Partial eta^2 este mereu >= eta^2 simplu.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Eta patrat partial este masura de efect preferata in ANCOVA si ANOVA factoriala deoarece izoleaza efectul unei variabile de influenta celorlalte variabile din model. In ANOVA simpla (un singur efect), partial eta^2 = eta^2, dar in modele cu mai multi predictori, partial eta^2 va fi mereu mai mare decat eta^2 simplu.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Partial eta^2 raspunde la intrebarea: "Ce proportie din varianta neexplicata de alte variabile este explicata de acest efect?" Aceasta este mai informativa decat eta^2 simplu in modele cu covariabile, deoarece nu "penalizeaza" un efect pentru varianta explicata de alte variabile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Calculul manual: folositi SS din output-ul Anova(). Pentru exemplul Viagra: partial eta^2_dose = 25.19/(25.19+79.05) = .24; partial eta^2_partnerLibido = 15.08/(15.08+79.05) = .16. Doza de Viagra explica 24% din varianta neexplicata de covariabila.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+     362                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                                   Table 9.1    Data from spiderLong.dat
+
+                                                    Participant             Group                   Anxiety
+                                                    1                       Picture                      30
+                                                    2                       Picture                      35
+                                                    3                       Picture                      45
+                                                    4                       Picture                      40
+                                                    5                       Picture                      50
+                                                    6                       Picture                      35
+                                                    7                       Picture                      55
+                                                    8                       Picture                      25
+                                                    9                       Picture                      30
+                                                    10                      Picture                      45
+                                                    11                      Picture                      40
+                                                    12                      Picture                      50
+                                                    13                      Real Spider                  40
+                                                    14                      Real Spider                  35
+                                                    15                      Real Spider                  50
+                                                    16                      Real Spider                  55
+                                                    17                      Real Spider                  65
+                                                    18                      Real Spider                  55
+                                                    19                      Real Spider                  50
+                                                    20                      Real Spider                  35
+                                                    21                      Real Spider                  30
+                                                    22                      Real Spider                  50
+                                                    23                      Real Spider                  60
+                                                    24                      Real Spider                  39
+
+
+
+
+                                 Twenty-four arachnophobes were used in all. Twelve were asked to play with a big hairy
+                                 tarantula spider with big fangs and an evil look in its eight eyes. Their subsequent anxiety
+                                 was measured. The remaining 12 were shown only pictures of the same big hairy tarantula
+                                 and again their anxiety was measured. The data are in Table 9.1 (and spiderLong.dat if
+                                 you’re having difficulty entering them into R yourself). Remember that each row in the
+                                 data represents a different participant’s data. Therefore, you need a column representing
+                                 the group to which they belonged and a second column representing their anxiety.
+
+
+
+
+                                                               SELF-TEST
+
+                                                               ü Enter these data into a dataframe called spiderLong.
+                                                                 Using what you learnt in Chapter 4, plot an error bar
+                                                                 graph of the spider data.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 362                                                                                                                 28/02/2012 6:05:06 PM
+

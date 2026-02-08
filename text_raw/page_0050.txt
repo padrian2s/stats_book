@@ -1,0 +1,60 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                                      15
+
+
+                   As a simple case, we might want to see what effect motivators have on learning about
+                statistics. I might, therefore, randomly split some students into three different groups in
+                which I change my style of teaching in the seminars on the course:
+                    MM   Group 1 (positive reinforcement): During seminars I congratulate all students in this
+                         group on their hard work and success. Even when they get things wrong, I am sup-
+                         portive and say things like ‘that was very nearly the right answer, you’re coming
+                         along really well’ and then give them a nice piece of chocolate.
+                    MM   Group 2 (punishment): This group receives seminars in which I give relentless verbal
+                         abuse to all of the students even when they give the correct answer. I demean their
+                         contributions and am patronizing and dismissive of everything they say. I tell students
+                         that they are stupid, worthless and shouldn’t be doing the course at all.
+                    MM   Group 3 (no motivator): This group receives normal university style seminars (some
+                         might argue that this is the same as group 2!). Students are not praised or punished
+                         and instead I give them no feedback at all.
+
+                    The thing that I have manipulated is the teaching method (positive reinforcement, pun-
+                ishment or no motivator). As we have seen earlier in this chapter, this variable is known
+                as the independent variable and in this situation it is said to have three levels, because it
+                has been manipulated in three ways (i.e., motivator has been split into three types: positive
+                reinforcement, punishment and none). Once I have carried out this manipulation I must
+                have some kind of outcome that I am interested in measuring. In this case it is statistical
+                ability, and I could measure this variable using a statistics exam after the last seminar. We
+                have also already discovered that this outcome variable is known as the dependent vari-
+                able because we assume that these scores will depend upon the type of teaching method
+                used (the independent variable). The critical thing here is the inclusion of the no-motivator
+                group because this is a group in which our proposed cause (motivator) is absent, and we
+                can compare the outcome in this group against the two situations where the proposed
+                cause is present. If the statistics scores are different in each of the motivation groups (cause
+                is present) compared to the group for which no motivator was given (cause is absent) then
+                this difference can be attributed to the type of motivator used. In other words, the motiva-
+                tor used caused a difference in statistics scores (Jane Superbrain Box 1.4).
+
+
+
+
+                                                                                           effect on an outcome (the effect). In correlational research
+                                                                                           we observe the co-occurrence of variables; we do not
+                                                                                           manipulate the causal variable first and then measure the
+                                                                                           effect, therefore we cannot compare the effect when the
+                                                                                           causal variable is present against when it is absent. In
+                                                                                           short, we cannot say which variable causes a change in
+                                                                                           the other; we can merely say that the variables co-occur
+                                                                                           in a certain way. The reason why some people think that
+                                JANE SUPERBRAIN 1.4
+                                                                                           certain statistical tests allow causal inferences is because
+                                Causality and statistics 1                                 historically certain tests (e.g., ANOVA, t-tests) have been
+                                                                                           used to analyse experimental research, whereas others
+                People sometimes get confused and think that certain                       (e.g., regression, correlation) have been used to ana-
+                statistical procedures allow causal inferences and others                  lyse correlational research (Cronbach, 1957). As you’ll
+                don’t. This isn’t true, it’s the fact that in experiments we               discover, these statistical procedures are, in fact, math-
+                manipulate the causal variable systematically to see its                   ematically identical.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 15                                                                                                                 28/02/2012 3:23:04 PM
+

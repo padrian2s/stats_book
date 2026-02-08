@@ -1,0 +1,41 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                     187
+
+
+                is non-significant (i.e., p > .05) then the variances are roughly equal and the assumption
+                is tenable.
+
+
+
+                5.7.1.1. Levene’s test with R Commander 1
+                First we’ll load the data into R Commander. Choose Data ⇒ Import data ⇒ from text file,
+                clipboard, or URL… and then select the file RExam.dat (see section 3.7.3). Before we can
+                conduct Levene’s test we need to convert uni to a factor because at the moment it is simply
+                0s and 1s so R doesn’t know that it’s a factor – see section 3.6.2 to remind yourself how to do
+                that. Once you have done this you should be able to select Statistics⇒Variances⇒Levene’s
+                test (you won’t be able to select it unless R can ‘see’ a factor in the dataframe). Choosing
+                this option in the menu opens the dialog box shown in Figure 5.7. You need to select a
+                grouping variable. R Commander has realized that you only have one variable that could
+                be the grouping variable – because it is the only factor – and that’s uni. Therefore, it has
+                already selected this variable.
+                   Choose the variable on the right that you want to test for equality of variances across
+                the groups defined by uni. You can choose median or mean for the centring – the median
+                tends to be more accurate and is the default; I use this default throughout the book. Run
+                the analysis for both exam and numeracy. Output 5.8 shows the results.
+
+                                                                                                                  FIGURE 5.7
+                                                                                                                  Levene’s test in
+                                                                                                                  R Commander
+
+
+
+
+                5.7.1.2. Levene’s test with R 1
+                To use Levene’s test, we use the leveneTest() function from the car package. This function
+                takes the general form:
+                leveneTest(outcome variable, group, center = median/mean)
+
+
+
+
+05-Field_R-4368-Ch-05.indd 187                                                                                           29/02/2012 5:54:08 PM
+

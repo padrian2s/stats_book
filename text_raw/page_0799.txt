@@ -1,0 +1,53 @@
+     764                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 generalized least-squares factor analysis and maximum-likelihood factor analysis you can
+                                 get a statistical measure of the goodness of fit of the factor solution (see the next chapter
+                                 for more on goodness-of-fit tests). This basically measures the proportion of variance that
+                                 the factor solution explains (so can be thought of as comparing communalities before and
+                                 after extraction).
+                                    As a final word of advice, your decision on how many factors to extract will depend
+                                 also on why you’re doing the analysis; for example, if you’re trying to overcome multicol-
+                                 linearity problems in regression, then it might be better to extract too many factors than
+                                 too few.
+
+
+
+
+                                                                        explains as much variance as a variable, which rather
+                                                                        defeats the original intention of the analysis to reduce
+                                                                        variables down to ‘more substantive’ underlying factors
+                                                                        (Nunnally & Bernstein, 1994). Consequently, Kaiser’s cri-
+                                                                        terion often overestimates the number of factors. On this
+                                                                        basis Jolliffe’s criterion is even worse (a factor explains
+                                                                        less variance than a variable!).
+                     JANE SUPERBRAIN 17.2                                   There are other ways to determine how many fac-
+                                                                        tors to retain, but they are more complex (which is why
+                   How many factors do I retain? 3                      I’m discussing them outside of the main text). The best is
+                                                                        probably parallel analysis (Horn, 1965). Essentially each
+                                                                        eigenvalue (which represents the size of the factor) is com-
+        The discussion of factor extraction in the text is somewhat     pared against an eigenvalue for the corresponding factor
+        simplified. In fact, there are fundamental problems with        in many randomly generated data sets that have the same
+        Kaiser’s criterion (Nunnally & Bernstein, 1994; Preacher        characteristics as the data being analysed. In doing so,
+        & MacCallum, 2003). For one thing an eigenvalue of 1            each eigenvalue is being compared to an eigenvalue from
+        means different things in different analyses: with 100 vari-    a data set that has no underlying factors. This is a bit like
+        ables it means that a factor explains 1% of the variance,       asking whether our observed factor is bigger than a non-
+        but with 10 variables it means that a factor explains 10%       existing factor. Factors that are bigger than their ‘random’
+        of the variance. Clearly, these two situations are very dif-    counterparts are retained. Of parallel analysis, the scree
+        ferent and a single rule that covers both is inappropri-        plot and Kaiser’s criterion, Kaiser’s criterion is, in general,
+        ate. An eigenvalue of 1 also means only that the factor         worst and parallel analysis best (Zwick & Velicer, 1986).
+
+
+
+
+                                  17.3.9.   Improving interpretation: factor rotation 3
+                                 Once factors have been extracted, it is possible to calculate to what degree variables load
+                                 on these factors (i.e., calculate the loading of the variable on each factor). Generally, you
+                                 will find that most variables have high loadings on the most important factor and small
+                                 loadings on all other factors. This characteristic makes interpretation difficult, and so a
+
+
+
+
+17-Field_R-4368-Ch-17.indd 764                                                                                                                29/02/2012 5:58:55 PM
+

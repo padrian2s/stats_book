@@ -1,0 +1,60 @@
+     316                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                     8.3.2.   Assessing the model: the deviance statistic 3
+                                 The deviance is very closely related to the log-likelihood: it’s given by
+
+                                      deviance = −2 × log-likelihood
+
+                                 The deviance is often referred to as −2LL because of the way it is calculated. It’s actu-
+                                 ally rather convenient to (almost) always use the deviance rather than the log-likelihood
+                                 because it has a chi-square distribution (see Chapter 18 and the Appendix), which makes it
+                                 easy to calculate the significance of the value.
+                                    Now, it’s possible to calculate a log-likelihood or deviance for different models and to
+                                 compare these models by looking at the difference between their deviances. One use of this
+                                 is to compare the state of a logistic regression model against some kind of baseline state.
+                                 The baseline state that’s usually used is the model when only the constant is included. In
+                                 multiple regression, the baseline model we use is the mean of all scores (this is our best
+                                 guess of the outcome when we have no other information). In logistic regression, if we
+                                 want to predict the outcome, what would our best guess be? Well, we can’t use the mean
+                                 score because our outcome is made of zeros and ones and so the mean is meaningless.
+                                 However, if we know the frequency of zeros and ones, then the best guess will be the cat-
+                                 egory with the largest number of cases. So, if the outcome occurs 107 times, and doesn’t
+                                 occur only 72 times, then our best guess of the outcome will be that it occurs (because it
+                                 occurs more often than it doesn’t). As such, like multiple regression, our baseline model is
+                                 the model that gives us the best prediction when we know nothing other than the values
+                                 of the outcome: in logistic regression this will be to predict the outcome that occurs most
+                                 often – that is, the logistic regression model when only the constant is included. If we then
+                                 add one or more predictors to the model, we can compute the improvement of the model
+                                 as follows:
+
+                                      χ 2 = ( −2 LL ( baseline)) − ( −2 LL ( new ))
+                                         = 2 LL ( new ) − 2 LL ( baseline)
+                                                                                                                                                    (8.6)
+                                      df = k new −k baseline
+
+                                 So, we merely take the new model deviance and subtract from it the deviance for the baseline
+                                 model (the model when only the constant is included). This difference is known as a likeli-
+                                 hood ratio,1 and has a chi-square distribution with degrees of freedom equal to the number of
+                                 parameters, k, in the new model minus the number of parameters in the baseline model. The
+                                 number of parameters in the baseline model will always be 1 (the constant is the only parameter
+                                 to be estimated); any subsequent model will have degrees of freedom equal to the number of
+                                 predictors plus 1 (i.e., the number of predictors plus one parameter representing the constant).
+
+
+
+                                     8.3.3.   Assessing the model: R and R2 3
+                                 When we talked about linear regression, we saw that the multiple correlation coefficient R
+                                 and the corresponding R2 were useful measures of how well the model fits the data. We’ve
+
+                                 1
+                                  You might wonder why it is called a ‘ratio’ when a ‘ratio’ usually means something is divided by something else,
+                                 and we’re not dividing anything here: we’re subtracting. The reason is that if you subtract logs of numbers, it’s
+                                 the same as dividing the numbers. For example, 10/5 = 2 and (try it on your calculator) log(10) – log(5) = log(2)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 316                                                                                                                          29/02/2012 6:17:55 PM
+

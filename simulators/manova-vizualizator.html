@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="manova-viz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANOVA — Analiza Multivariata — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="manova-viz"] {
+      --sim-primary: #0d9488;
+      --sim-primary-light: #ccfbf1;
+      --sim-primary-dark: #0f766e;
+      --sim-gradient: linear-gradient(135deg, #134e4a, #0d9488);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .view-toggle { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .view-btn { padding: 8px 16px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #374151; transition: all 0.2s; font-family: inherit; }
+    .view-btn:hover { border-color: var(--sim-primary); }
+    .view-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .test-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .test-stat-card { background: #f9fafb; border-radius: 8px; padding: 12px 16px; border-left: 3px solid var(--sim-primary); }
+    .test-stat-card h5 { margin: 0 0 4px; font-size: 0.82rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+    .test-stat-card .val { font-size: 1.1rem; font-weight: 700; color: var(--sim-primary-dark); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 50%; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">MANOVA &mdash; Analiza Multivariata</h1>
+    <p class="sim-subtitle">Vizualizeaza cum MANOVA testeaza diferentele de centroizi intre grupuri pe mai multe variabile dependente simultan</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>MANOVA (Multivariate Analysis of Variance) extinde ANOVA la mai multe variabile dependente simultan. In loc sa testeze mediile pe o singura variabila, MANOVA compara centroizii (vectorii de medii) ai grupurilor. Acest simulator demonstreaza cum MANOVA poate detecta diferente pe care testele univariate le rateaza.</p>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Separare grupuri pe DV1: <span class="slider-val" id="sep1-val">2.0</span>
+        </label>
+        <input type="range" id="sep1-slider" min="0" max="5" step="0.1" value="2">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Separare grupuri pe DV2: <span class="slider-val" id="sep2-val">2.0</span>
+        </label>
+        <input type="range" id="sep2-slider" min="0" max="5" step="0.1" value="2">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Corelatie intre DV1 si DV2: <span class="slider-val" id="corr-val">0.3</span>
+        </label>
+        <input type="range" id="corr-slider" min="-0.9" max="0.9" step="0.1" value="0.3">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Numar de observatii per grup: <span class="slider-val" id="n-val">30</span>
+        </label>
+        <input type="range" id="n-slider" min="10" max="60" step="5" value="30">
+      </div>
+
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="both">Ambele DV-uri (MANOVA)</button>
+        <button class="view-btn" data-view="dv1">Doar DV1</button>
+        <button class="view-btn" data-view="dv2">Doar DV2</button>
+      </div>
+
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-regen">Regenereaza datele</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-demo">Demo: MANOVA detecteaza, ANOVA nu</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-value" id="stat-pillai">--</div><div class="stat-label">Pillai's Trace</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-wilks">--</div><div class="stat-label">Wilks' &#923;</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-f">--</div><div class="stat-label">F aprox.</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-p">--</div><div class="stat-label">p-value</div></div>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="560"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #3b82f6;"></div> Grup A</div>
+        <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Grup B</div>
+        <div class="legend-item"><div class="legend-color" style="background: #10b981;"></div> Grup C</div>
+        <div class="legend-item"><div class="legend-color" style="background: none; border: 2px dashed #6b7280; width: 12px; height: 12px;"></div> Elipsa de incredere</div>
+      </div>
+    </div>
+
+    <div class="test-stats" id="test-stats">
+      <div class="test-stat-card"><h5>Pillai's Trace</h5><div class="val" id="ts-pillai">--</div></div>
+      <div class="test-stat-card"><h5>Wilks' Lambda (&#923;)</h5><div class="val" id="ts-wilks">--</div></div>
+      <div class="test-stat-card"><h5>Hotelling's T&#178;</h5><div class="val" id="ts-hotel">--</div></div>
+      <div class="test-stat-card"><h5>Roy's Largest Root</h5><div class="val" id="ts-roy">--</div></div>
+    </div>
+
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati separarea grupurilor si corelatia pentru a explora MANOVA.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    let currentView = 'both';
+    let groupData = [];
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0,8);
+      const e = document.createElement('div');
+      e.className = 'log-entry';
+      e.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(e);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randNorm(mu, sd) {
+      let u = 0, v = 0;
+      while(!u) u = Math.random();
+      while(!v) v = Math.random();
+      return mu + sd * Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+    }
+
+    function generateData() {
+      const sep1 = parseFloat(document.getElementById('sep1-slider').value);
+      const sep2 = parseFloat(document.getElementById('sep2-slider').value);
+      const corr = parseFloat(document.getElementById('corr-slider').value);
+      const n = parseInt(document.getElementById('n-slider').value);
+
+      const centroids = [
+        [0, 0],
+        [sep1, sep2],
+        [sep1 * 0.5, -sep2 * 0.7]
+      ];
+
+      groupData = centroids.map(c => {
+        const pts = [];
+        for(let i = 0; i < n; i++) {
+          const x1 = randNorm(0, 1);
+          const x2 = corr * x1 + Math.sqrt(1 - corr*corr) * randNorm(0, 1);
+          pts.push([c[0] + x1, c[1] + x2]);
+        }
+        return pts;
+      });
+    }
+
+    function mean(arr) { return arr.reduce((s,v)=>s+v,0)/arr.length; }
+
+    function computeStats() {
+      const all = groupData.flat();
+      const k = groupData.length;
+      const p = 2; // 2 DVs
+      const N = all.length;
+
+      const grandMean = [mean(all.map(pt=>pt[0])), mean(all.map(pt=>pt[1]))];
+      const groupMeans = groupData.map(g => [mean(g.map(pt=>pt[0])), mean(g.map(pt=>pt[1]))]);
+
+      // Between-group SSCP matrix (B) - 2x2
+      const B = [[0,0],[0,0]];
+      groupData.forEach((g, gi) => {
+        const ni = g.length;
+        for(let r = 0; r < 2; r++) {
+          for(let c = 0; c < 2; c++) {
+            B[r][c] += ni * (groupMeans[gi][r] - grandMean[r]) * (groupMeans[gi][c] - grandMean[c]);
+          }
+        }
+      });
+
+      // Within-group SSCP matrix (W) - 2x2
+      const W = [[0,0],[0,0]];
+      groupData.forEach((g, gi) => {
+        g.forEach(pt => {
+          for(let r = 0; r < 2; r++) {
+            for(let c = 0; c < 2; c++) {
+              W[r][c] += (pt[r] - groupMeans[gi][r]) * (pt[c] - groupMeans[gi][c]);
+            }
+          }
+        });
+      });
+
+      // Total SSCP = B + W
+      const T = [[B[0][0]+W[0][0], B[0][1]+W[0][1]], [B[1][0]+W[1][0], B[1][1]+W[1][1]]];
+
+      // Determinants for 2x2 matrices
+      function det2(m) { return m[0][0]*m[1][1] - m[0][1]*m[1][0]; }
+
+      // Inverse of 2x2
+      function inv2(m) {
+        const d = det2(m);
+        if(Math.abs(d) < 1e-12) return [[1,0],[0,1]];
+        return [[m[1][1]/d, -m[0][1]/d], [-m[1][0]/d, m[0][0]/d]];
+      }
+
+      // Multiply 2x2 matrices
+      function mul2(a, b) {
+        return [
+          [a[0][0]*b[0][0]+a[0][1]*b[1][0], a[0][0]*b[0][1]+a[0][1]*b[1][1]],
+          [a[1][0]*b[0][0]+a[1][1]*b[1][0], a[1][0]*b[0][1]+a[1][1]*b[1][1]]
+        ];
+      }
+
+      // Eigenvalues of 2x2 matrix
+      function eigenvalues2(m) {
+        const tr = m[0][0] + m[1][1];
+        const d = det2(m);
+        const disc = tr*tr - 4*d;
+        if(disc < 0) return [tr/2, tr/2];
+        const sq = Math.sqrt(disc);
+        return [(tr+sq)/2, (tr-sq)/2];
+      }
+
+      // W^{-1} * B
+      const WinvB = mul2(inv2(W), B);
+      const eigenvals = eigenvalues2(WinvB).map(v => Math.max(0, v));
+
+      // Pillai's Trace
+      const pillai = eigenvals.reduce((s, lam) => s + lam/(1+lam), 0);
+
+      // Wilks' Lambda
+      const wilks = eigenvals.reduce((prod, lam) => prod * 1/(1+lam), 1);
+
+      // Hotelling's T²
+      const hotelling = eigenvals.reduce((s, lam) => s + lam, 0);
+
+      // Roy's Largest Root
+      const roy = Math.max(...eigenvals);
+
+      // Approximate F for Wilks' Lambda
+      const dfH = p * (k-1);
+      const dfE = N - k;
+      const s = Math.min(p, k-1);
+      const approxF = ((1 - Math.pow(wilks, 1/s)) / Math.pow(wilks, 1/s)) * ((dfE - (p - (k-1) + 1) / 2) / dfH) || 0;
+
+      // Simple p-value approximation using chi-square of -ln(Lambda)
+      const chi2 = -(N - 1 - (p + k)/2) * Math.log(Math.max(wilks, 1e-12));
+      const chiDf = p * (k - 1);
+
+      function chiSqCDF(x, k2) {
+        if(x <= 0) return 0;
+        const hk = k2/2;
+        function lG(s, x2) { let sum=0, t=1/s; for(let n2=1;n2<200;n2++){t*=x2/(s+n2);sum+=t;} return Math.pow(x2,s)*Math.exp(-x2)*(1/s+sum); }
+        function gm(s2) { if(s2===1) return 1; if(s2===0.5) return Math.sqrt(Math.PI); return (s2-1)*gm(s2-1); }
+        return lG(hk, x/2) / gm(hk);
+      }
+
+      const pVal = Math.max(0, 1 - chiSqCDF(chi2, chiDf));
+
+      return { pillai, wilks, hotelling, roy, approxF, pVal, groupMeans, grandMean, W, B };
+    }
+
+    function computeGroupCovariance(group) {
+      const n = group.length;
+      const mx = mean(group.map(p=>p[0]));
+      const my = mean(group.map(p=>p[1]));
+      let sxx=0, syy=0, sxy=0;
+      group.forEach(pt => {
+        sxx += (pt[0]-mx)**2;
+        syy += (pt[1]-my)**2;
+        sxy += (pt[0]-mx)*(pt[1]-my);
+      });
+      return { sxx: sxx/(n-1), syy: syy/(n-1), sxy: sxy/(n-1), mx, my };
+    }
+
+    function draw() {
+      const sep1 = parseFloat(document.getElementById('sep1-slider').value);
+      const sep2 = parseFloat(document.getElementById('sep2-slider').value);
+      const corr = parseFloat(document.getElementById('corr-slider').value);
+      const nVal = parseInt(document.getElementById('n-slider').value);
+
+      document.getElementById('sep1-val').textContent = sep1.toFixed(1);
+      document.getElementById('sep2-val').textContent = sep2.toFixed(1);
+      document.getElementById('corr-val').textContent = corr.toFixed(1);
+      document.getElementById('n-val').textContent = nVal;
+
+      if(groupData.length === 0) generateData();
+
+      const stats = computeStats();
+
+      // Update stat displays
+      document.getElementById('stat-pillai').textContent = stats.pillai.toFixed(3);
+      document.getElementById('stat-wilks').textContent = stats.wilks.toFixed(3);
+      document.getElementById('stat-f').textContent = stats.approxF.toFixed(2);
+      document.getElementById('stat-p').textContent = stats.pVal.toFixed(4);
+
+      document.getElementById('ts-pillai').textContent = stats.pillai.toFixed(4);
+      document.getElementById('ts-wilks').textContent = stats.wilks.toFixed(4);
+      document.getElementById('ts-hotel').textContent = stats.hotelling.toFixed(4);
+      document.getElementById('ts-roy').textContent = stats.roy.toFixed(4);
+
+      const W = canvas.width, H = canvas.height;
+      const pad = {top:40, right:40, bottom:50, left:60};
+      const pW = W - pad.left - pad.right;
+      const pH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const all = groupData.flat();
+      const colors = ['rgba(59,130,246,0.6)', 'rgba(239,68,68,0.6)', 'rgba(16,185,129,0.6)'];
+      const solidColors = ['#3b82f6', '#ef4444', '#10b981'];
+      const centroidColors = ['#1d4ed8', '#b91c1c', '#047857'];
+
+      if(currentView === 'both') {
+        // 2D scatterplot
+        let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+        all.forEach(pt => {
+          if(pt[0]<xMin) xMin=pt[0]; if(pt[0]>xMax) xMax=pt[0];
+          if(pt[1]<yMin) yMin=pt[1]; if(pt[1]>yMax) yMax=pt[1];
+        });
+        const xPad = (xMax-xMin)*0.15 || 1;
+        const yPad = (yMax-yMin)*0.15 || 1;
+        xMin -= xPad; xMax += xPad; yMin -= yPad; yMax += yPad;
+
+        function toX(v) { return pad.left + (v-xMin)/(xMax-xMin)*pW; }
+        function toY(v) { return pad.top + pH - (v-yMin)/(yMax-yMin)*pH; }
+
+        // Axes
+        ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.left, pad.top+pH); ctx.lineTo(pad.left+pW, pad.top+pH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top+pH); ctx.stroke();
+
+        // Axis labels
+        ctx.fillStyle = '#6b7280'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('DV1 (Variabila Dependenta 1)', pad.left+pW/2, pad.top+pH+35);
+        ctx.save(); ctx.translate(18, pad.top+pH/2); ctx.rotate(-Math.PI/2);
+        ctx.fillText('DV2 (Variabila Dependenta 2)', 0, 0); ctx.restore();
+
+        // Confidence ellipses
+        groupData.forEach((grp, gi) => {
+          const cov = computeGroupCovariance(grp);
+          ctx.strokeStyle = solidColors[gi];
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6,4]);
+          ctx.beginPath();
+          const scale = 2.45; // ~95% confidence
+          for(let a = 0; a <= 2*Math.PI; a += 0.05) {
+            const cos = Math.cos(a), sin = Math.sin(a);
+            const ex = scale * (Math.sqrt(cov.sxx)*cos);
+            const ey = scale * (cov.sxy/Math.sqrt(cov.sxx)*cos + Math.sqrt(cov.syy - cov.sxy*cov.sxy/cov.sxx)*sin);
+            const px = toX(cov.mx + ex);
+            const py = toY(cov.my + ey);
+            if(a === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        // Data points
+        groupData.forEach((grp, gi) => {
+          grp.forEach(pt => {
+            ctx.fillStyle = colors[gi];
+            ctx.beginPath();
+            ctx.arc(toX(pt[0]), toY(pt[1]), 4, 0, 2*Math.PI);
+            ctx.fill();
+          });
+        });
+
+        // Centroids
+        groupData.forEach((grp, gi) => {
+          const mx = mean(grp.map(p=>p[0]));
+          const my = mean(grp.map(p=>p[1]));
+          ctx.fillStyle = centroidColors[gi];
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2;
+          const cx = toX(mx), cy = toY(my);
+          // Diamond shape
+          ctx.beginPath();
+          ctx.moveTo(cx, cy-10); ctx.lineTo(cx+10, cy); ctx.lineTo(cx, cy+10); ctx.lineTo(cx-10, cy); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = centroidColors[gi];
+          ctx.font = 'bold 11px system-ui';
+          ctx.textAlign = 'left';
+          ctx.fillText(['A','B','C'][gi] + ' (' + mx.toFixed(1) + ', ' + my.toFixed(1) + ')', cx+14, cy+4);
+        });
+
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('MANOVA: Compararea centroizilor pe ambele DV-uri', W/2, 24);
+
+      } else {
+        // 1D collapse
+        const dvIdx = currentView === 'dv1' ? 0 : 1;
+        const dvLabel = currentView === 'dv1' ? 'DV1' : 'DV2';
+
+        let vMin = Infinity, vMax = -Infinity;
+        all.forEach(pt => { if(pt[dvIdx]<vMin) vMin=pt[dvIdx]; if(pt[dvIdx]>vMax) vMax=pt[dvIdx]; });
+        const vPad = (vMax-vMin)*0.15 || 1;
+        vMin -= vPad; vMax += vPad;
+
+        function toXv(v) { return pad.left + (v-vMin)/(vMax-vMin)*pW; }
+
+        // Axis
+        ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.left, pad.top+pH*0.6); ctx.lineTo(pad.left+pW, pad.top+pH*0.6); ctx.stroke();
+
+        ctx.fillStyle = '#6b7280'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(dvLabel, pad.left+pW/2, pad.top+pH*0.6+30);
+
+        // Jittered strip plot
+        groupData.forEach((grp, gi) => {
+          const yBase = pad.top + pH * 0.15 + gi * (pH * 0.15);
+          grp.forEach(pt => {
+            const jitter = (Math.random()-0.5) * 20;
+            ctx.fillStyle = colors[gi];
+            ctx.beginPath();
+            ctx.arc(toXv(pt[dvIdx]), yBase + jitter, 4, 0, 2*Math.PI);
+            ctx.fill();
+          });
+
+          // Group mean line
+          const gm = mean(grp.map(p => p[dvIdx]));
+          ctx.strokeStyle = centroidColors[gi];
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(toXv(gm), yBase - 25);
+          ctx.lineTo(toXv(gm), yBase + 25);
+          ctx.stroke();
+
+          ctx.fillStyle = centroidColors[gi];
+          ctx.font = 'bold 11px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText('Grup ' + ['A','B','C'][gi] + ' (M=' + gm.toFixed(2) + ')', toXv(gm), yBase - 30);
+        });
+
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Proiectie univariata: ' + dvLabel + ' — ce vede ANOVA', W/2, 24);
+
+        // Show univariate ANOVA info
+        const vals = groupData.map(g => g.map(pt => pt[dvIdx]));
+        const ns = vals.map(v => v.length);
+        const N = ns.reduce((s,v)=>s+v,0);
+        const gm = mean(all.map(pt=>pt[dvIdx]));
+        const gms = vals.map(v => mean(v));
+        const SSB = vals.reduce((s,v,i) => s + ns[i]*(gms[i]-gm)**2, 0);
+        const SSW = vals.reduce((s,v,i) => s + v.reduce((ss,x)=>ss+(x-gms[i])**2,0), 0);
+        const dfB = groupData.length-1, dfW = N-groupData.length;
+        const F = (SSB/dfB)/(SSW/dfW);
+
+        ctx.fillStyle = '#4b5563'; ctx.font = '13px system-ui';
+        ctx.fillText('ANOVA univariata pe ' + dvLabel + ': F(' + dfB + ',' + dfW + ') = ' + F.toFixed(2), W/2, pad.top+pH-20);
+      }
+    }
+
+    // Event handlers
+    ['sep1-slider','sep2-slider','corr-slider','n-slider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        generateData();
+        draw();
+      });
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentView = this.dataset.view;
+        draw();
+        addLog('Vizualizare schimbata: ' + this.textContent);
+      });
+    });
+
+    document.getElementById('btn-regen').addEventListener('click', function() {
+      generateData();
+      draw();
+      addLog('Date regenerate cu parametrii actuali.');
+    });
+
+    document.getElementById('btn-demo').addEventListener('click', function() {
+      // Set parameters where groups differ diagonally but not on individual DVs
+      document.getElementById('sep1-slider').value = 0.3;
+      document.getElementById('sep2-slider').value = 0.3;
+      document.getElementById('corr-slider').value = 0.8;
+      document.getElementById('n-slider').value = 40;
+      generateData();
+
+      // Manually shift group B diagonally
+      const shift = 1.8;
+      groupData[1] = groupData[1].map(pt => [pt[0] + shift*0.7, pt[1] + shift*0.7]);
+      groupData[2] = groupData[2].map(pt => [pt[0] - shift*0.5, pt[1] + shift*0.4]);
+
+      draw();
+      addLog('Demo incarcat: Grupurile difera diagonal. MANOVA detecteaza, ANOVA univariata poate rata.');
+    });
+
+    generateData();
+    draw();
+  })();
+  </script>
+</body>
+</html>

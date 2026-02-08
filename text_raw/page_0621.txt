@@ -1,0 +1,73 @@
+     586                                                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                                                      SELF-TEST
+
+                                                                                      ü Using what you learnt earlier in the chapter and the
+                                                                                        commands that we have just used to create drink
+                                                                                        and imagery, can you work out how to enter the
+                                                                                        data into R directly?
+
+
+
+
+                                  13.7.2.   Exploring the data 2
+                                 As ever, we’ll look at some graphs first. To save space we’ll look just at the boxplots at this
+                                 stage.
+
+
+
+                                                                                      SELF-TEST
+
+                                                                                      ü Use ggplot2 to plot boxplots of the attitude scores
+                                                                                        for each type of drink (x-axis) after adverts using
+                                                                                        different imagery (different plots).
+
+
+
+
+                                 The resulting plot (Figure 13.6) shows that the median scores are highest (in general) after
+                                 positive imagery, and lowest after negative. Scores are most spread out for beer (the box
+                                 and whiskers are longest).
+
+
+       FIGURE 13.6                                                                     Positive                 Negative                Neutral
+       Boxplots of the                                                   40
+
+
+
+
+                                                 Mean Preference Score
+       attitude data                                                     30
+                                                                         20
+                                                                         10
+                                                                          0
+                                                                         −10
+                                                                         −20
+
+                                                                               Beer     Wine      Water   Beer   Wine    Water   Beer    Wine     Water
+                                                                                                             Type of Drink
+
+
+
+
+                                    We have previously used the by() function and the stat.desc() function in the pastecs
+                                 package to get descriptive statistics for separate groups (see Chapter 5 for more detail). We
+                                 also saw in the previous chapter that if we want to create descriptives for a combination
+                                 of variables we can simply list all of the variables in the list() function; therefore, to get
+                                 descriptive statistics for the combined levels of drink and imagery we execute:
+                                 by(longAttitude$attitude,                                        list(longAttitude$drink,              longAttitude$imagery),
+                                 stat.desc, basic = FALSE)
+
+                                   The resulting (edited) output is in Output 13.10. From this table we can see that the vari-
+                                 ability among scores was greatest when beer was used as a product (compare the standard
+                                 deviations of the beer variables against the others). Also, when a corpse image was used
+                                 (negative imagery), the ratings given to the products were negative (as expected) for wine
+
+
+
+
+13-Field_R-4368-Ch-13.indd 586                                                                                                                                                 29/02/2012 5:51:06 PM
+

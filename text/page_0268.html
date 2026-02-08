@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Semnificația Corelației Biseriale — Eroarea Standard și Scorul z</h2>
+  <p>Pagina arată cum se testează semnificația corelației biseriale calculând eroarea standard și scorul z.</p>
+  <div class="highlight-box">
+    <strong>Eroarea standard a corelației biseriale — ecuația (6.10):</strong>
+    SE(rb) = sqrt(p * q) / (y * sqrt(N)) = sqrt(.533 x .467) / (.3977 x sqrt(60)) = .162
+  </div>
+  <div class="highlight-box">
+    <strong>Scorul z pentru semnificație:</strong>
+    z = rb / SE(rb) = .475 / .162 = 2.93. Aceasta corespunde unui p bilateral < .01, deci corelația biserială este semnificativă.
+  </div>
+  <div class="highlight-box">
+    <strong>Funcția polyserial() în R:</strong>
+    Din pachetul polycor, calculează automat corelația biserială: o singură linie de cod în loc de calcul manual.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Testarea semnificației corelației biseriale se bazează pe ipoteza nulă că rb = 0 în populație. Eroarea standard folosește valorile p, q și y calculate anterior, plus dimensiunea eșantionului. Scorul z de 2.93 depășește pragul critic de 1.96 (pentru alfa = .05), confirmând semnificația.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Logica este aceeași ca pentru orice test de semnificație: se calculează o statistică (rb), se determină eroarea standard sub ipoteza nulă, și se calculează raportul (scorul z). Dacă z depășește valoarea critică, respingem H0.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>În practică, folosiți polyserial() din pachetul polycor pentru calculul automat. Calculul manual este util doar pentru înțelegerea conceptuală. Dacă aveți R instalat și pachetul polycor, o singură linie de cod face tot ce am calculat pe o pagină și jumătate.</p></div>
+  </div>
+</div>

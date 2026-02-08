@@ -1,0 +1,61 @@
+     400                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 number of t-tests that would need to done increases to 10.2 The familywise error rate can
+                                 be calculated using the following general equation:
+
+                                      familywise error =1 − (0.95)n                                                                                    (10.1)
+
+                                 in which n is the number of tests carried out on the data. With 10 tests carried out, the
+                                 familywise error rate is 1 − .9510 = .40, which means that there is a 40% chance of having
+                                 made at least one Type I error. For this reason we use ANOVA rather than conducting lots
+                                 of t-tests.
+
+
+
+                                     10.2.2.   Interpreting F 2
+                   What does an            When we perform a t-test, we test the hypothesis that the two samples have the same
+                  ANOVA tell me?           mean. Similarly, ANOVA tells us whether three or more means are the same, so it
+                                           tests the null hypothesis that all group means are equal. An ANOVA produces an
+                                           F-statistic or F-ratio, which is similar to the t-statistic in that it compares the amount
+                                           of systematic variance in the data to the amount of unsystematic variance. In other
+                                           words, F is the ratio of the model to its error.
+                                              ANOVA is an omnibus test, which means that it tests for an overall effect:
+                                           so, it does not provide specific information about which groups were
+                                           affected. Suppose an experiment was conducted with three different groups,
+                                 and the F-ratio tells us that the means of these three samples are not equal (i.e., that
+                                  X 1 = X 2 = X 3 is not true). There are several ways in which the means can differ. The
+                                 first possibility is that all three sample means are significantly different ( X 1 ≠ X 2 ≠ X 3 ).
+                                 A second possibility is that the means of groups 1 and 2 are the same but group 3
+                                 has a significantly different mean from both of the other groups ( X 1 = X 2 ≠ X 3 ).
+                                 Another possibility is that groups 2 and 3 have similar means but group 1 has a signifi-
+                                 cantly different mean ( X 1 ≠ X 2 = X 3 ). Finally, groups 1 and 3 could have similar means
+                                 but group 2 has a significantly different mean from both ( X 1 = X 3 ≠ X 2 ). So, in an experi-
+                                 ment, the F-ratio tells us only that the experimental manipulation has had some effect, but
+                                 it doesn’t tell us specifically what the effect was.
+
+
+
+                                     10.2.3.   ANOVA as regression 2
+                                 I’ve hinted several times that all statistical tests boil down to variants on regression. In fact,
+                                 ANOVA is just a special case of regression. This surprises many scientists because ANOVA
+                                 and regression are usually used in different situations. The reason is largely historical in that
+
+                                 2
+                                  These comparisons are group 1 vs. 2, 1 vs. 3, 1 vs. 4, 1 vs. 5, 2 vs. 3, 2 vs. 4, 2 vs. 5, 3 vs. 4, 3 vs. 5 and 4 vs. 5.
+                                 The number of tests required – let’s call it C – is calculated using this equation:
+                                              k!
+                                      C=
+                                           2(k − 2)!
+                                 in which k is the number of experimental conditions. The ! symbol stands for factorial, which means that you
+                                 multiply the value preceding the symbol by all of the whole numbers between zero and that value (so 5! = 5 × 4
+                                 × 3 × 2 × 1 = 120). Thus, with five conditions we find that:
+                                              5!      120
+                                      C=            =      = 10
+                                           2(5 − 2)! 2 × 6
+
+
+
+
+10-Field_R-4368-Ch-10.indd 400                                                                                                                               29/02/2012 6:16:28 PM
+

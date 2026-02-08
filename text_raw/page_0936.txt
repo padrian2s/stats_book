@@ -1,0 +1,59 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                               901
+
+
+                 Within-group standard error:
+                   lower     est.    upper
+                1.542913 1.748125 1.980630
+                Output 19.20
+
+
+
+
+                  19.7.9.   Adding higher-order polynomials 3
+                We have seen that the main effect of time is significant. This main effect is the lin-
+                ear trend of time. However, Figure 19.11, seems to show a more curvilinear change
+                over time (satisfaction first increases from baseline to 6 months before declining after 6
+                months). To capture this trend we would need to add a quadratic or perhaps even cubic
+                trend (refer back to Figure 19.10). There are several ways in R to look for trends. One
+                way to add quadratic trends is to do it manually. We saw in Figure 19.10 that a quadratic
+                trend equates to time2 and that a cubic trend is simply time3. We could, therefore, simply
+                create new predictor variables in our dataframe that are time multiplied by itself (time2)
+                or time multiplied by itself twice (time3). We could then enter these new variables as
+                predictors into the model.
+                   Fortunately, rather than computing new variables, R can create these new predictors
+                ‘on the fly’. To create the quadratic term we simply specify I(Time^2) as a new predictor.
+                ‘Time^2’ is R’s way of writing ‘time2’ (the ^ means ‘to the power of ’); because arith-
+                metic operators such as +, *, − and ^ can be used to define the form of a model (e.g.,
+                satisfaction~gender + age + age*gender) we need to enclose ‘Time^2’ within the I() func-
+                tion so that R knows to treat it as an arithmetic operator rather than part of the model
+                specification. The last model we looked at was called ARModel, and included the main
+                effect of Time as a predctor. We can use update() to create a new model (timeQuadratic)
+                that adds the quadratic term to this model:
+                timeQuadratic<-update(ARModel, .~. + I(Time^2))
+
+                   We can create a model (timeCubic) that adds a cubic term in exactly the same way as
+                for the quadratic trend. This time, we update the quadratic model (timeQuadratic) so that
+                it includes time3, which is done the same as for the quadratic trend except that we specify
+                time cubed rather than squared, ‘I(Time^3)’. We can compare these two new models with
+                the model that included only the linear trend of time (ARModel) using the anova() function
+                and ask for a summary of the final model using the summary() and intervals() functions.
+                timeCubic <-update(timeQuadratic, .~. + I(Time^3))
+                anova(ARModel, timeQuadratic, timeCubic)
+                summary(timeCubic)
+                intervals(timeCubic)
+
+                  Output 19.21 shows the model comparison. It is clear from this that adding the
+                quadratic term to the model significantly improves the fit, χ2(1) = 57.35, p < .0001; how-
+                ever, adding in the cubic trend does not, χ2(1) = 3.38, p = .066.
+
+                           Model df AIC      BIC    logLik   Test L.Ratio p-value
+                ARModel       1 7 1872.89 1901.466 -929.445
+                timeQuadratic 2 8 1817.54 1850.202 -900.772 1 vs 2 57.347 <.0001
+                timeCubic     3 9 1816.16 1852.901 -899.081 2 vs 3 3.382 0.0659
+                Output 19.21
+
+
+
+
+19-Field_R-4368-Ch-19.indd 901                                                                                29/02/2012 6:00:46 PM
+

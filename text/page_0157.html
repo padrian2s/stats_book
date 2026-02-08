@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Anatomia unui Grafic — Straturi, Geom-uri și Estetici</h2>
+
+  <p>Pagina explică conceptul fundamental al ggplot2: un grafic este construit din straturi (layers), fiecare conținând obiecte geometrice (geoms) cu proprietăți estetice (aesthetics).</p>
+
+  <div class="definition-box">
+    <strong>Straturi (Layers):</strong> Un grafic este compus din straturi suprapuse, ca niște folii transparente. Fiecare strat conține un tip de element vizual — de exemplu, un strat cu axele, unul cu barele, unul cu barele de eroare.
+  </div>
+
+  <div class="definition-box">
+    <strong>Geom-uri (Geometric Objects):</strong> Elementele vizuale din fiecare strat — bare, puncte, linii, text etc. Fiecare strat conține un tip de geom.
+  </div>
+
+  <div class="definition-box">
+    <strong>Estetici (Aesthetics / aes()):</strong> Proprietățile care controlează aspectul și poziția geom-urilor — culoare, dimensiune, formă, locație. Pot fi definite global (pentru tot graficul) sau local (pentru un strat specific).
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.5</strong>: Ilustrează procesul de construcție a unui grafic din straturi: stratul cu axele + stratul cu barele + stratul cu barele de eroare = graficul final.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Conceptul de straturi este piatra de temelie a ggplot2. Gândiți-vă la un grafic ca la un set de folii transparente puse una peste alta. Fiecare folie adaugă un element nou — mai întâi axele, apoi datele, apoi adnotările. Această abordare oferă flexibilitate maximă în personalizarea graficelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cele trei concepte fundamentale — straturi, geom-uri și estetici — formează vocabularul de bază al ggplot2. Esteticile pot fi moștenite (de la grafic la straturie) sau specificate individual per strat. Aceasta permite atât consistența (aceleași date în toate straturile), cât și variabilitatea (culori diferite per strat).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>În practică, un grafic ggplot2 se construiește adăugând straturi cu operatorul +. De exemplu: <code>ggplot(data, aes(x, y)) + geom_point() + geom_smooth()</code> creează un strat cu puncte și un strat cu o linie de ajustare. Fiecare geom adaugă un nou strat la grafic.</p>
+    </div>
+  </div>
+</div>

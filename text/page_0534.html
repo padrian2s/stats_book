@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Design-uri factoriale - Tipuri si ANOVA factoriala ca regresie</h2>
+  <p>Pagina introduce tipurile de design-uri factoriale (independent, masuri repetate, mixt) si incepe teoria ANOVA factoriale.</p>
+
+  <div class="definition-box">
+    <strong>Design factorial independent</strong>: Mai multi factori, fiecare masurat cu participanti diferiti (between-groups). Discutat in Capitolul 12.
+  </div>
+
+  <div class="definition-box">
+    <strong>Design factorial cu masuri repetate</strong>: Mai multi factori, toti masurati cu aceiasi participanti (within-subjects). Discutat in Capitolul 13.
+  </div>
+
+  <div class="definition-box">
+    <strong>Design mixt</strong>: Mai multi factori, unii between-groups si altii within-subjects. Discutat in Capitolul 14.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Nomenclatura ANOVA</strong>: (numar de factori)-way (modul de masurare) ANOVA. Exemple: "two-way independent ANOVA" = 2 factori, participanti diferiti; "three-way repeated-measures ANOVA" = 3 factori, aceiasi participanti; "two-way mixed ANOVA" = 2 factori, unul between si unul within.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Nomenclatura ANOVA pare complicata dar urmeaza o logica simpla: numarul de factori (one-way, two-way, three-way) si modul de masurare (independent, repeated-measures, mixed). Capitolul 12 trateaza cazul cel mai simplu: doi factori between-groups (two-way independent ANOVA).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Jane Superbrain Box 12.1 explica nomenclatura: "two-way" = 2 factori, "independent" = participanti diferiti in fiecare conditie, "mixed" = combinatie between si within. Toate ANOVA-urile sunt extensii ale aceluiasi model liniar general (GLM) - difera doar in structura datelor si presupuneri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Inainte de a alege tipul de ANOVA, identificati: (1) cati factori aveti, (2) fiecare factor este between sau within? Raspunsurile determina tipul corect de ANOVA. In R, aceeasi functie aov() poate gestiona toate aceste design-uri cu ajustari minore in formula.</p>
+    </div>
+  </div>
+</div>

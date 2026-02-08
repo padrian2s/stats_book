@@ -1,0 +1,73 @@
+     178                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 5.3                   0.025
+        Histograms
+                                                                                             0.10
+        of the R exam
+        data                         0.020
+                                                                                             0.08
+
+                                     0.015
+
+                           Density                                                 Density
+                                                                                             0.06
+
+                                     0.010
+                                                                                             0.04
+
+                                     0.005                                                   0.02
+
+
+                                     0.000                                                    0.0
+                                              20      40      60    80     100                      30        40   50      60                  70
+                                                   First Year Exam Score                                     Computer Literacy
+
+
+                                     0.025
+
+
+                                     0.020                                                    0.3
+
+
+                                     0.015
+
+                           Density                                                 Density
+                                                                                              0.2
+
+                                     0.010
+
+                                                                                              0.1
+                                     0.005
+
+
+                                     0.000                                                    0.0
+                                                20    40     60     80    100                       2        4     6   8   10             12        14
+                                             Percentage of Lectures Attended                                       Numeracy
+
+
+
+
+                                     compared to that of the percentage of lectures attended and exam scores. The other
+                                     important measures are the skew and the kurtosis, and their associated tests of sig-
+                                     nificance. We came across these measures earlier on and found that we can interpret
+                                     absolute values of kurt.2SE and skew.2SE greater than 1, 1.29, and 1.65 as significant
+                                     p < .05, p < .01, and p < .001, respectively. We can see that for skew, numeracy scores
+                                     are significantly positively skewed (p < .001) indicating a pile-up of scores on the left
+                                     of the distribution (so most students got low scores). For kurtosis, prior exam scores
+                                     are significant (p < .05).
+                                        The histograms show us several things. The exam scores are very interesting because this
+                                     distribution is quite clearly not normal; in fact, it looks suspiciously bimodal (there are two
+                                     peaks, indicative of two modes). This observation corresponds with the earlier informa-
+                                     tion from the table of descriptive statistics. It looks as though computer literacy is fairly
+                                     normally distributed (a few people are very good with computers and a few are very bad,
+                                     but the majority of people have a similar degree of knowledge), as is the lecture attendance.
+                                     Finally, the numeracy test has produced very positively skewed data (i.e., the majority of
+                                     people did very badly on this test and only a few did well). This corresponds to what the
+                                     skew statistic indicated.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 178                                                                                                                           29/02/2012 5:54:03 PM
+

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Calcularea effect size-ului r in R si raportarea t-test-ului independent</h2>
+  <p>Pagina arata cum se calculeaza r in R din obiectul t.test si cum se raporteaza t-test-ul conform standardelor APA.</p>
+
+  <div class="highlight-box">
+    <strong>Calcul R:</strong> t &lt;- ind.t.test$statistic[[1]]; df &lt;- ind.t.test$parameter[[1]]; r &lt;- sqrt(t^2/(t^2+df)); round(r, 3) = .342.
+  </div>
+  <div class="highlight-box">
+    <strong>Raportare APA:</strong> „Participantii au raportat mai multa anxietate fata de paianjeni reali (M = 47.00, SE = 3.18) decat fata de fotografii (M = 40.00, SE = 2.68). Diferenta nu a fost semnificativa, t(21.39) = -1.68, p > .05; totusi, a reprezentat un efect de marime medie, r = .34."
+  </div>
+  <div class="highlight-box">
+    <strong>Elementele raportarii:</strong> Medii si erori standard per grup, t cu df in paranteze, p-value, directia efectului, effect size r.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R permite extragerea componentelor modelului prin $statistic[[1]] si $parameter[[1]]. Effect size-ul r = .34 indica un efect mediu nesemnificativ. Raportarea APA include: medii cu SE, valoarea t cu df, p-value si effect size.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>[[1]] extrage prima valoare din vectorul statistic/parameter (util deoarece aceste obiecte pot contine mai multe valori). r = .342 rotunjit din t si df Welch. Un efect mediu nesemnificativ = lipsa de putere, nu lipsa de efect.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati p > .05 (nu „p = NS"). Includeti effect size-ul chiar si cand testul nu este semnificativ. Comentati discrepanta intre semnificatia statistica si effect size: „efect mediu care ar putea deveni semnificativ cu un esantion mai mare".</p>
+    </div>
+  </div>
+</div>

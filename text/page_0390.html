@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>t-test dependent in R -- procedura si introducerea datelor</h2>
+  <p>Pagina arata procedura t-test-ului dependent, introducerea datelor si R Commander pentru paired t-test.</p>
+
+  <div class="highlight-box">
+    <strong>Procedura:</strong> Aceiasi 4 pasi ca t-test-ul independent: (1) date, (2) explorare/asumptii, (3) test, (4) effect size.
+  </div>
+  <div class="highlight-box">
+    <strong>Date in format wide:</strong> picture &lt;- c(30, 35, ...); real &lt;- c(40, 35, ...); spiderWide &lt;- data.frame(picture, real). R Commander asteapta format wide pentru paired t-test.
+  </div>
+  <div class="highlight-box">
+    <strong>R Commander:</strong> Statistics - Means - Paired t-test. Selectati First variable (picture) si Second variable (real). Two-sided, 95% CI.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procedura este identica cu t-test-ul independent, dar datele sunt in format wide (o coloana per conditie). Verificarea normalitatii se face pe diferentele intre conditii, nu pe scorurile brute. R Commander impune format wide, dar t.test() accepta ambele formate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distinctia cheie: paired = TRUE in t.test(). Cu format lung: t.test(Anxiety ~ Group, data = spiderLong, paired = TRUE). Cu format wide: t.test(spiderWide$real, spiderWide$picture, paired = TRUE). Ambele produc acelasi rezultat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Asigurati-va ca perechile sunt corect aliniate in date (linia 1 din conditia A corespunde liniei 1 din conditia B). Erori de aliniere pot produce rezultate complet eronate.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+     308                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 changes from having no affiliation to being an indie kid. Bear in mind that a decrease in
+                                 hygiene scores represents more change (you’re becoming smellier) so what this actually
+                                 means is that hygiene decreased significantly more in indie kids compared to those with no
+                                 musical affiliation.
+                                    Moving on to our final dummy variable (metal_v_NMA), this compares metallers to
+                                 those that have no musical affiliation. The beta value again represents the shift in the
+                                 change in hygiene scores if a person has no musical affiliation, compared to someone who
+                                 is a metaller. If we calculate the difference in the group means for the no affiliation group
+                                 and the metaller group, we get metaller − no affiliation = (−0.526) − (−0.554) = 0.028.
+                                 This value is again the same as the unstandardized beta value in Output 7.11. For this last
+                                 dummy variable, the t-test is not significant, so we could say that the change in hygiene
+                                 scores is the same if a person changes from having no affiliation to being a metaller. In
+                                 other words, the change in hygiene scores is not predicted by whether someone is a met-
+                                 aller compared to if they have no musical affiliation.
+                                    So, overall this analysis has shown that, compared to having no musical affiliation, crust-
+                                 ies and indie kids get significantly smellier across the three days of the festival, but met-
+                                 allers don’t.
+                                    This section has introduced some really complex ideas that I expand upon in Chapters 9
+                                 and 10. It might all be a bit much to take in, and so if you’re confused or want to know more
+                                 about why dummy coding works in this way, I suggest reading sections 9.4.2 and 10.2.3
+                                 and then coming back here. Alternatively, read Hardy’s (1993) excellent monograph!
+
+
+
+
+                                    What have I discovered about statistics? 1
+                                    This chapter is possibly the longest book chapter ever written, and if you feel like you
+                                    aged several years while reading it then, well, you probably have (look around, there are
+                                    cobwebs in the room, you have a long beard, and when you go outside you’ll discover
+                                    a second ice age has been and gone, leaving only you and a few woolly mammoths to
+                                    populate the planet). However, on the plus side, you now know more or less everything
+                                    you ever need to know about statistics. Really, it’s true; you’ll discover in the coming
+                                    chapters that everything else we discuss is basically a variation on the theme of regres-
+                                    sion. So, although you may be near death having spent your life reading this chapter
+                                    (and I’m certainly near death having written it) you are a stats genius – it’s official!
+                                       We started the chapter by discovering that at 8 years old I could have really done
+                                    with regression analysis to tell me which variables are important in predicting talent
+                                    competition success. Unfortunately I didn’t have regression, but fortunately I had my
+                                    dad instead (and he’s better than regression). We then looked at how we could use sta-
+                                    tistical models to make similar predictions by looking at the case of when you have one
+                                    predictor and one outcome. This allowed us to look at some basic principles such as the
+                                    equation of a straight line, the method of least squares, and how to assess how well our
+                                    model fits the data using some important quantities that you’ll come across in future
+                                    chapters: the model sum of squares, SSM, the residual sum of squares, SSR, and the total
+                                    sum of squares, SST. We used these values to calculate several important statistics such
+                                    as R2 and the F-ratio. We also learnt how to do a regression using R, and how we can
+                                    plug the resulting beta values into the equation of a straight line to make predictions
+                                    about our outcome.
+                                       Next, we saw that the question of a straight line can be extended to include several
+                                    predictors and looked at different methods of placing these predictors in the model
+
+
+
+
+07-Field_R-4368-Ch-07.indd 308                                                                                                              29/02/2012 5:55:39 PM
+

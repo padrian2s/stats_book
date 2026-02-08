@@ -1,0 +1,58 @@
+     728                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+                                  16.6.6.   Setting contrasts 2
+                                 One way to follow up a MANOVA is to look at individual univariate ANOVAs for each
+                                 dependent variable. For these tests, you can specify contrasts just as we have in several
+                                 other chapters (see, for example, section 10.6.7). For this example it makes sense to com-
+                                 pare each of the treatment groups to the no-treatment control group. This is the treatment
+                                 contrast described in Table 10.6. The no-treatment control group was coded as the last
+                                 category, so we could set this contrast by executing:
+                                 contrasts(ocdData$Group)<-contr.treatment(3, base = 3)
+
+                                 The contrasts(ocdData$Group) just tells R that we want to set the contrast for the Group
+                                 variable, then contr.treatment sets the contrast to be a treatment contrast. The 3 indicates
+                                 that Group has three levels, and base = 3 sets level 3 (i.e., NT) as the baseline category.
+                                    I like to set the contrasts manually so that I can give them names that will help me to
+                                 interpret the output, so alternatively, we could set the contrasts by executing:
+                                 CBT_vs_NT<-c(1, 0, 0)
+                                 BT_vs_NT <-c(0, 1, 0)
+                                 contrasts(ocdData$Group)<-cbind(CBT_vs_NT, BT_vs_NT)
+
+                                 One important point here is that we’re using a non-orthogonal contrast, which means that
+                                 we can’t look at Type III sums of squares because their computation requires orthogonal
+                                 contrasts. However, we have only one predictor (Group) so this doesn’t matter, because
+                                 the Type I sums of squares produced by R will be the same as the Type III when there is
+                                 only one variable in the model (refer back to Jane Superbrain Box 11.1 for an explanation
+                                 of why).
+
+
+
+                                  16.6.7.   The MANOVA model 2
+                                 To create a MANOVA model we use the manova() function, which is just the lm() function
+                                 in disguise. Therefore, we can use what we learnt in Chapter 7 to understand how the func-
+                                 tion works. The function takes exactly the same form as aov(), which we used in Chapter
+                                 10. It has the general form:
+                                 newModel<-manova(outcome ~ predictor(s), data = dataFrame, na.action = an
+                                 action))
+
+                                 in which:
+
+                                   MM   newModel is an object created that contains information about the model. We can
+                                        get summary statistics for this model by executing summary(newModel) for the main
+                                        MANOVA summary.
+                                   MM   outcome is a single object containing the variables that you’re trying to predict (i.e.,
+                                        the dependent variables). In this example it will be Actions and Thoughts.
+                                   MM   predictor(s) lists the variable or variables from which you’re trying to predict the
+                                        outcome variables (i.e., the independent variable(s)). In this example it will be the
+                                        variable Group. In more complex designs we can specify several predictors or inde-
+                                        pendent variables, just as we have in previous chapters.
+                                   MM   dataFrame is the name of the dataframe from which your outcome and predictor
+                                        variables come.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 728                                                                                                               29/02/2012 6:33:44 PM
+

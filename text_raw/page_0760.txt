@@ -1,0 +1,63 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                       725
+
+
+                compare the values within them. To get the variance–covariance matrices for each group
+                we can again use the by() function but in combination with the cov() function, which can
+                be used to print the covariance matrix to the console.
+                by(ocdData[, 2:3], ocdData$Group, cov)
+
+                The above command takes columns 2 and 3 of the ocdData dataframe (ocdData[, 2:3]),
+                which means that we’re selecting the columns that contain the variables Actions and
+                Thoughts. The command then applies the function cov() to these columns, but splits the
+                output by the variable Group (ocdData$Group).
+                   Output 16.3 shows the variance–covariances matrices for each group. The diagonal
+                elements represent the variances for each outcome measure and the off-diagonals are
+                the covariances (i.e., the relationship between thoughts and actions). The variances for
+                actions are a little different across groups (1.43, 3.12 and 1.11), with the largest variance
+                being nearly three times as big as the smallest. The variances for thoughts are really quite
+                similar (3.60, 4.40, and 5.56), with a variance ratio (the largest variance relative to small-
+                est) of about 1.5, which is below the threshold of 2. Looking at the covariances, these
+                are also reasonably different (0.04, 2.51, and −1.11) reflecting the different relationships
+                between thoughts and actions across the groups that we saw in Figure 16.3. On balance,
+                there is evidence to suggest that the matrices are different across groups; however, given
+                the group sizes are equal we probably don’t need to worry too much about these dif-
+                ferences. However, if we had different group sizes then remember that: (1) if the larger
+                samples produce greater variances and covariances then the probability values will be
+                conservative (and so significant findings can be trusted); and (2) if it is the smaller sam-
+                ples that produce the larger variances and covariances then the probability values will be
+                liberal and so significant differences in the MANOVA should be treated with caution. In
+                any case, for the current data it would be sensible to carry out a robust analysis as well
+                as the normal one.
+
+                ocdData$Group: CBT
+                            Actions   Thoughts
+                Actions 1.43333333 0.04444444
+                Thoughts 0.04444444 3.60000000
+                -------------------------------------------------------------------
+                ocdData$Group: BT
+                          Actions Thoughts
+                Actions 3.122222 2.511111
+                Thoughts 2.511111 4.400000
+                -------------------------------------------------------------------
+                ocdData$Group: NT
+                           Actions Thoughts
+                Actions   1.111111 -1.111111
+                Thoughts -1.111111 5.555556
+                Output 16.3
+
+                  The final assumption that we need to test is multivariate normality. We can do this using
+                the mshapiro.test() function in the mvnormtest package. We need to apply this test to the
+                groups individually, so the first thing to do is to extract the data for each group. We learnt
+                how to do this in section 3.9.1. For example, to get the CBT group data we could execute:
+                cbt<-ocdData[1:10, 2:3]
+
+                This command creates a variable called cbt that is a subset of the ocdData dataframe. The
+                square brackets indicate that we want a selection of the data, the 1:10 indicates the rows
+                that we want to select (i.e., rows 1 to 10 inclusive), and 2:3 indicates the columns that we
+                want to select (i.e., columns 2 and 3). This gives us the following data:
+
+
+
+
+16-Field_R-4368-Ch-16.indd 725                                                                                   29/02/2012 6:33:42 PM
+

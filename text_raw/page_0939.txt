@@ -1,0 +1,64 @@
+     904                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                  Parameter estimate(s):
+                                       Phi
+                                 0.1326346
+                                 Fixed effects: Life_Satisfaction ~ poly(Time, 3)
+                                                     Value Std.Error DF    t-value p-value
+                                 (Intercept)      5.938943 0.182953 320 32.46157 0.0000
+                                 poly(Time, 3)1 -20.615766 1.759420 320 -11.71736 0.0000
+                                 poly(Time, 3)2 -11.682913 1.418904 320 -8.23376 0.0000
+                                 poly(Time, 3)3   2.439191 1.324833 320    1.84113 0.0665
+                                  Correlation:
+                                                (Intr) p(T,3)1 p(T,3)2
+                                 poly(Time, 3)1 -0.009
+                                 poly(Time, 3)2 -0.016 0.027
+                                 poly(Time, 3)3 0.004 -0.035    0.014
+
+                                 Standardized Within-Group Residuals:
+                                         Min          Q1         Med         Q3                           Max
+                                 -2.58597365 -0.54411056 -0.04373592 0.50525444                    2.78413461
+
+                                 Number of Observations: 438
+                                 Number of Groups: 115
+                                 Output 19.24
+
+                                    The advantage of this method of creating polynomials is that the resulting predictors are
+                                 orthogonal (i.e., independent). By using Time, Time2 and Time3 we create predictors that
+                                 are highly correlated, but by using poly() we create predictors that are completely uncor-
+                                 related. This means that we can evaluate one trend without it being affected by another.
+                                 If we wanted to add our trends using this method we can again use the update() function
+                                 to respecify the model with AR(1) covariance structure (ARModel). Remember that this
+                                 model already has time as a predictor, and we need to get rid of this predictor and replace
+                                 it with our polynomials. To do this we just respecify the outcome and predictors within the
+                                 update function and this will overwrite the previous predictors:
+                                 polyModel<-update(ARModel, .~ poly(Time, 3))
+
+                                 Remember that ‘~’ means ‘predicted from’; the ‘.’ means ‘use the same thing as in the
+                                 existing model’. As such, .~ poly(Time, 3) translates as ‘use the same outcome as in the
+                                 existing model but predict it from poly(Time, 3)’. In other words, the previous predictor
+                                 of Time that was specified for the ARModel will be replaced by the linear, quadratic and
+                                 cubic polynomials for Time that are created by the poly() function. All other parts of the
+                                 ARModel (i.e., the random effects and covariance structure) remain unchanged.
+                                    Output 19.24 shows the model summary (summary(polymodel)) for the model includ-
+                                 ing the polynomials. We won’t dwell on this output other than to say that if you compare
+                                 it to Output 19.22 it shows the same profile of results: the linear (poly(Time, 3)1) and qua-
+                                 dratic (poly(Time, 3)2) trends are significant, whereas the cubic (poly(Time, 3)3) was just
+                                 non-significant (p = .067). The regression coefficients are different (because these contrasts
+                                 are orthogonal), but basically the same pattern or results emerges.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü We have used the update() function in this second
+                                                              example. To get some practice at specifying
+                                                              multilevel models, try building each of the models in
+                                                              this example but specifying each one in full.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 904                                                                                                               29/02/2012 6:00:47 PM
+

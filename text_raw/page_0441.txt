@@ -1,0 +1,64 @@
+     406                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+        FIGURE 10.2                                         7
+        The Viagra data
+        in graphical form.
+        The shaded blue                                     6
+        horizontal lines
+        represent the
+                                                            5
+        mean libido of
+        each group. The                                                                                  dose
+                                                   Libido
+        shapes represent                                    4                                              Placebo
+                                                                                                           Low Dose
+        the libido of                                                                      b1
+                                                                                                           High Dose
+        individual
+        participants                                        3
+                                                                              b1
+        (different shapes
+        indicate different                                  2
+        experimental
+        groups). The
+        black horizontal                                    1
+        line is the                                             0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+        average libido of                                                    Participant
+        all participants
+
+
+                                   The logic of ANOVA follows from what we understand about regression:
+
+                                   MM   The simplest model we can fit to a set of data is the grand mean (the mean of the out-
+                                        come variable). This basic model represents ‘no effect’ or ‘no relationship between
+                                        the predictor variable and the outcome’.
+                                   MM   We can fit a different model to the data collected that represents our hypotheses.
+                                        If this model fits the data well then it must be better than using the grand mean.
+                                        Sometimes we fit a linear model (the line of best fit), but in experimental research we
+                                        often fit a model based on the means of different conditions.
+                                   MM   The intercept and one or more regression coefficients can describe the chosen model.
+                                   MM   The regression coefficients determine the shape of the model that we have fitted;
+                                        therefore, the bigger the coefficients, the greater the deviation between the line and
+                                        the grand mean.
+                                   MM   In correlational research, the regression coefficients represent the slope of the line,
+                                        but in experimental research they represent the differences between group means.
+                                   MM   The bigger the differences between group means, the greater the difference between
+                                        the model and the grand mean.
+                                   MM   If the differences between group means are large enough, then the resulting model
+                                        will be a better fit of the data than the grand mean.
+                                   MM   If this is the case we can infer that our model (i.e., predicting scores from the group
+                                        means) is better than not using a model (i.e., predicting scores from the grand mean).
+                                        Put another way, our group means are significantly different.
+
+                                    Just like when we used ANOVA to test a regression model, we can compare the improve-
+                                 ment in fit due to using the model (rather than the grand mean) to the error that still
+                                 remains. Another way of saying this is that when the grand mean is used as a model, there
+                                 will be a certain amount of variation between the data and the grand mean. When a model
+                                 is fitted it will explain some of this variation, but some will be left unexplained. The F-ratio
+
+
+
+
+10-Field_R-4368-Ch-10.indd 406                                                                                                                   29/02/2012 6:16:32 PM
+

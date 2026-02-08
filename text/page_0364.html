@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Diagnosticele casewise si probabilitatile prezise in regresia logistica</h2>
+  <p>Pagina arata cum se obtin reziduurile si probabilitatile prezise in regresia logistica, folosind aceleasi functii ca in regresia liniara.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R pentru diagnostice:</strong> eelData$predicted.probabilities &lt;- fitted(eelModel.1); eelData$standardized.residuals &lt;- rstandard(eelModel.1); eelData$studentized.residuals &lt;- rstudent(eelModel.1); eelData$dfbeta &lt;- dfbeta(eelModel.1); eelData$leverage &lt;- hatvalues(eelModel.1).
+  </div>
+  <div class="highlight-box">
+    <strong>Output 8.5 -- Probabilitati prezise:</strong> P(Cured|No Treatment) = .4286 (43%). P(Cured|Intervention) = .7193 (72%). Interventia creste substantial probabilitatea de vindecare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Probabilitatile prezise ofera o interpretare intuitiva: 43% vindecare fara tratament vs. 72% cu interventie. Functiile de diagnostic sunt identice cu cele din regresia liniara (rstandard, rstudent, dfbeta, hatvalues), demonstrand unitatea framework-ului GLM.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>fitted() returneaza probabilitatile prezise (nu valori continue ca in regresia liniara). Aceste probabilitati sunt derivate direct din ecuatia logistica. Reziduurile in regresia logistica evalueaza cat de bine modelul prezice apartenenta la categorii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Calculati si inspectati probabilitatile prezise -- sunt un instrument excelent de comunicare a rezultatelor. Salvati diagnosticele cu write.table() pentru analiza ulterioara. Verificati reziduurile standardizate pentru outlieri.</p>
+    </div>
+  </div>
+</div>

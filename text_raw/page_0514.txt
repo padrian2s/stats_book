@@ -1,0 +1,63 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                         479
+
+
+                dose effect
+                dose
+                  Placebo Low Dose High Dose
+                 2.926370 4.712050 5.151251
+
+                 Lower 95 Percent Confidence Limits
+                dose
+                  Placebo Low Dose High Dose
+                 1.700854 3.435984 4.118076
+
+                 Upper 95 Percent Confidence Limits
+                dose
+                  Placebo Low Dose High Dose
+                 4.151886 5.988117 6.184427
+                > adjustedMeans$se
+
+                       31        32        33
+                0.5962045 0.6207971 0.5026323
+                Output 11.4
+
+
+
+
+                  11.4.9.   Planned contrasts in ANCOVA 2
+                The overall ANCOVA does not tell us which means differ, so to break down the overall
+                effect of dose we need to look at the contrasts that we specified before we created the
+                ANCOVA model. To see these contrasts we can use the summary.lm() function on the
+                ANCOVA model (viagraModel):
+                summary.lm(viagraModel)
+
+                   Output 11.5 shows the model parameters, which correspond to the contrasts that we
+                specified for the variable dose. The first dummy variable (dose1) compares the placebo
+                group with the low- and high-dose groups. As such, it compares the adjusted mean of the
+                placebo group (2.93) with the average of the adjusted means for the low- and high-dose
+                groups ((4.71+5.15)/2 = 4.93). The b-value for the first dummy variable should therefore
+                be the difference between these values: 4.93−2.93 = 2. However, we also discovered in a
+                rather complex and boring bit of section 10.4.2 that this value gets divided by the number
+                of groups within the contrast (i.e., 3) and so will be 2/3 = .67 (as it is in the output). The
+                associated t-statistic is significant, indicating that the placebo group was significantly dif-
+                ferent from the combined mean of the Viagra groups.
+                   The second dummy variable (dose2) compares the low- and high-dose groups, and so the
+                b-value should be the difference between the adjusted means of these groups: 5.15−4.71 =
+                0.44. We again discovered in section 10.4.2 that this value also gets divided by the number of
+                groups within the contrast (i.e., 2) and so will be 0.44/2 = 0.22 (as in the output). The associ-
+                ated t-statistic is not significant (its significance is .59 which is greater than .05), indicating that
+                the high-dose group did not produce a significantly higher libido than the low-dose group.
+                   The final thing to notice is the value of b for the covariate (0.416). This value tells us
+                that, other things being equal, if a partner’s libido increases by one unit, then the person’s
+                libido should increase by just under half a unit (although there is nothing to suggest a causal
+                link between the two). The sign of this coefficient tells us the direction of the relationship
+                between the covariate and the outcome. So, in this example, because the coefficient is posi-
+                tive it means that partner’s libido has a positive relationship with the participant’s libido:
+                as one increases so does the other. A negative coefficient would mean the opposite: as one
+                increases, the other decreases.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 479                                                                                             28/02/2012 3:37:01 PM
+

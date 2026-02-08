@@ -1,0 +1,75 @@
+     636                                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                      How do I interpret a
+                                                           The nature of this interaction is revealed in Figure 14.13, which shows the
+                     three-way interaction?                looks × personality interaction for men and women separately (the means
+                                                           on which this graph is based appear in Output 14.1). The male graph shows
+                                                           that when dates are attractive, men will express a high interest regardless of
+                                                           charisma levels (the different coloured data points overlap). At the opposite
+                                                           end of the attractiveness scale, when a date is ugly, men will express very
+                                                           little interest (ratings are all low), regardless of the date’s charisma. The
+                                                           only time charisma makes any difference to a man is if the date is average-
+                                                           looking, in which case high charisma boosts interest, being a dullard reduces
+                                          interest, and having a bit of charisma leaves things somewhere in between. The take-home
+                                          message is that men are superficial cretins who are more interested in physical attributes.
+                                             The picture for women is very different. If someone has high levels of charisma then it
+                                          doesn’t really matter what they look like, women will express an interest in them (the black
+                                          line is relatively flat). At the other extreme, if the date is a dullard, then they will express no
+                                          interest in them, regardless of how attractive they are (the dark blue line is relatively flat).
+                                          The only time attractiveness makes a difference is when someone has an average amount of
+                                          charisma, in which case being attractive boosts interest, and being ugly reduces it. Put another
+                                          way, women prioritize charisma over physical appearance. Again, we can look at some con-
+                                          trasts to further break this interaction down (Output 14.4). These contrasts are similar to
+                                          those for the looks × personality interaction, but they now also take into account the effect of
+                                          gender as well.
+
+        FIGURE 14.13                                                      Female                                     Male
+        Graphs showing
+                                                       100
+        the looks by
+        charisma
+        interaction for                                 80
+        men and women.
+        Lines represent
+
+
+
+                                 Mean Rating of Date
+                                                                                                                                                            Charisma
+        high charisma                                   60
+                                                                                                                                                          Charismatic
+        (black), some                                                                                                                                     Average Charisma
+        charisma (light                                                                                                                                   Dullard
+                                                        40
+        blue) and no
+        charisma
+        (dark blue)                                     20
+
+
+
+
+                                                         0
+
+                                                             Attractive   Average   Ugly               Attractive   Average             Ugly
+                                                                                           Attractiveness
+
+
+
+
+                                          14.6.9.1. Looks × personality × gender interaction 1:
+                                          attractive vs. average, high charisma vs.
+                                          some charisma, male vs. female 3
+                                          The first contrast for this interaction term compares ratings for attractive dates to average-
+                                          looking dates, when high charisma is compared to average charisma in males compared to
+                                          females, b = 5.8, t(108) = 1.21, p = .230. The interaction graph in Figure 14.14 shows that
+                                          interest (as indicated by high ratings) in attractive dates was the same regardless of whether
+                                          they had high or average charisma. However, for average-looking dates, there was more
+                                          interest when that person had high charisma rather than some charisma. Most important,
+
+
+
+
+14-Field_R-4368-Ch-14.indd 636                                                                                                                                           28/02/2012 3:44:25 PM
+

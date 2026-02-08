@@ -1,0 +1,53 @@
+                ACKNOWLEDGEMENTS
+
+
+                This book (in all its SPSS, SAS and R versions) wouldn’t have happened if it hadn’t been
+                for Dan Wright, who not only had an unwarranted faith in a then-postgraduate to write the
+                first SPSS edition, but also read and commented on draft chapters in all three SPSS editions.
+                Numerous other people have contributed to the SPSS versions of this book, on which this R
+                edition is based. I won’t list them all here, but particular thanks go to David Hitchin, Laura
+                Murray, Gareth Williams, Lynne Slocombe and Kate Lester, who have given me significant
+                amounts of feedback in various incarnations of this text. Hadley Wickham very kindly gave
+                feedback on my graphing chapter in this R version, which led to significant improvements,
+                and Rand Wilcox was incredibly helpful when I couldn’t get one of his R functions to work.
+                Thanks to them both for generously giving me help.
+                    I have incorporated data sets from real research papers. All of these research papers are
+                studies that I find fascinating and it’s an honour for me to have these researchers’ data in
+                my book: Hakan Çetinkaya, Tomas Chamorro-Premuzic, Graham Davey, Mike Domjan,
+                Gordon Gallup, Eric Lacourse, Sarah Marzillier, Geoffrey Miller, Peter Muris, Laura
+                Nichols and Achim Schüetzwohl.
+                    Not all contributions are as tangible as those above. With the possible exception of them
+                not understanding why sometimes I don’t answer my phone, I could not have asked for
+                more loving and proud parents – a fact that I often take for granted. Also, very early in my
+                career Graham Hole made me realize that teaching research methods didn’t have to be dull.
+                My whole approach to teaching has been to steal all of his good ideas and I’m pleased that
+                he has had the good grace not to ask for them back! He is also a rarity in being brilliant,
+                funny and nice.
+                    The people at Sage very generously co-funded my wife to help with this book. My editor
+                Mike takes his fair share of crap from me (but what does he expect, he supports Tottenham),
+                he is unfaltering in his efforts to support me and make things happen. Ziyad and Karen at
+                Sage have also been incredibly supportive over many years, and Ian and numerous other
+                people at Sage do magical things. Alex Lee did a fantastic job of turning the characters in my
+                head into characters on the page.
+                    I always write listening to music. For this R edition I predominantly enjoyed the fol-
+                lowing: 1349, Anathema, Behemoth, Blut Aus Nord, Daft Punk, Deathspell Omega, Dio,
+                Enslaved, Genesis, Immortal, I, Iron Maiden, Jethro Tull, Liturgy, Manowar, Marillion,
+                Mastodon, Metallica, Megadeth, Negură Bunget, Opeth, Rush, Sylosis, Týr, W.A.S.P.
+                    Extra big fluffy thanks go to Jeremy Miles for his help with this book. As if this wasn’t
+                enough, he also stopped me making a complete and utter fool of myself (in the book – sadly
+                his powers don’t extend to everyday life) by pointing out some glaring errors; he’s also been
+                a very nice person to know over the past few years (apart from when he’s saying that draft
+                sections of my books are, and I quote, ‘bollocks’). I particularly enjoyed sharing ranty emails
+                with him about R.
+                    All this book-writing nonsense requires many lonely hours (mainly late at night) of typ-
+                ing. Without some wonderful friends to drag me out of my dimly lit room from time to time
+                I’d be even more of a gibbering cabbage than I already am. My eternal gratitude goes to
+                Graham Davey, Ben Dyson, Martin Watts, Sam Cartwright-Hatton, Mark Franklin and their
+
+                                                                                                                          xxix
+
+
+
+
+00-Field_R-4368-Prelims.indd 29                                                                                   29/02/2012 5:52:58 PM
+

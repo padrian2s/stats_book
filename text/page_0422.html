@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>R Commander pentru t-test dependent si explorarea datelor</h2>
+  <p>Pagina prezinta Figura 9.6 cu dialogul R Commander pentru paired t-test si discuta verificarea normalitatii diferentelor.</p>
+
+  <div class="figure-box">
+    <strong>Figura 9.6:</strong> Dialogul R Commander pentru paired t-test -- selectarea First variable si Second variable, ipoteza bilaterala, interval de incredere 95%.
+  </div>
+  <div class="highlight-box">
+    <strong>Statistici descriptive:</strong> stat.desc(spiderWide, basic = FALSE, norm = TRUE). Aceleasi statistici ca in sectiunea anterioara, dar acum pentru format wide.
+  </div>
+  <div class="highlight-box">
+    <strong>Normalitatea diferentelor:</strong> La t-test dependent, verificati normalitatea DIFERENTELOR, nu a scorurilor brute. Doua masuri ne-normale pot produce diferente perfect normale. Calculati diferentele si testati-le separat.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Punctul crucial al paginii: asumptia de normalitate la t-test-ul dependent se aplica distributiei de esantionare a diferentelor. In esantioane mici, verificam normalitatea diferentelor (nu a scorurilor individuale) ca proxy pentru normalitatea distributiei de esantionare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distinctie importanta: doua masuri pot fi fiecare foarte ne-normale (bimodale, asimetrice), dar diferentele lor pot fi perfect normale. De aceea, verificarea normalitatii scorurilor individuale nu este relevanta pentru t-test-ul dependent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Creati variabila de diferente: diff &lt;- spiderWide$real - spiderWide$picture. Testati: shapiro.test(diff). Daca p > .05, normalitatea este acceptabila. In esantioane N > 30-50, TLC garanteaza normalitatea distributiei de esantionare indiferent de distributia diferentelor.</p>
+    </div>
+  </div>
+</div>

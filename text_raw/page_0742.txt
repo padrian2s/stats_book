@@ -1,0 +1,65 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                               707
+
+
+                Table 16.3           Calculating the model cross-product
+
+                                 X group       X group - X grand        X group        X group - X grand
+                            Actions                  (D1)            Thoughts                 (D2)            D1 × D2    N(D1 × D)2
+                 CBT                    4.9        0.37                 13.4              -1.13               -0.418       −4.18
+                 BT                     3.7      -0.83                  15.2                0.67              -0.556       −5.56
+                 NT                     5.0        0.47                 15.0                0.47               0.221         2.21
+                                        4.53                            14.53                        CPM = ∑ N ( D1 × D2 ) = −7.53
+                  Xgrand
+
+
+
+
+                Finally, we also need to know how the relationship between the two dependent vari-
+                ables is influenced by individual differences in participants’ performances. The residual
+                cross-product (CPR) tells us about how the relationship between the dependent vari-
+                ables is affected by individual differences, or error in the model. CPR is calculated in
+                a similar way to the total cross-product, except that the group means are used rather
+                than the grand mean (see equation (16.3)). So, to calculate each of the difference
+                scores, we take each score and subtract from it the mean of the group to which it
+                belongs (see Table 16.4):
+
+
+                                 Σ ( xi( Actions) − xgroup (Actions) ) ( xi(Thoughts) − xgroup (Thoughts) )
+                                 n
+                    CPR =                                                                                                       (16.3)
+                                 i =1
+
+
+
+                   The observant among you may notice that the residual cross-product can also be calcu-
+                lated by subtracting the model cross-product from the total cross-product:
+
+                    CPR = CPT − CPM
+                           = 5.47 − ( −7.53) = 13
+
+
+                However, it is useful to calculate the residual cross-product manually in case of mistakes
+                in the calculation of the other two cross-products. The fact that the residual and model
+                cross-products should sum to the value of the total cross-product can be used as a useful
+                double-check.
+                   Each of the different cross-products tells us something important about the relationship
+                between the two dependent variables. Although I have used a simple scenario to keep the
+                maths relatively simple, these principles can be easily extended to more complex scenar-
+                ios. For example, if we had measured three dependent variables then the cross-products
+                between pairs of dependent variables are calculated (as they were in this example) and
+                entered into the appropriate SSCP matrix (see next section). As the complexity of the situ-
+                ation increases, so does the amount of calculation that needs to be done. At times such as
+                these the benefit of software like R becomes ever more apparent.
+
+
+                16.4.3.4. The total SSCP matrix (T) 3
+                In this example we have only two dependent variables, and so all of the SSCP matrices will
+                be 2 × 2 matrices. If there had been three dependent variables then the resulting matrices
+                would all be 3 × 3 matrices. The total SSCP matrix, T, contains the total sums of squares for
+                each dependent variable and the total cross-product between the two dependent variables.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 707                                                                                                           29/02/2012 6:33:28 PM
+

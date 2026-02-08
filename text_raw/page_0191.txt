@@ -1,0 +1,54 @@
+     156                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 4.26
+        The Hiccups.dat
+        data
+
+
+
+
+                                 Each row in the data file represents a different person, so these data are laid out as a
+                                 repeated-measures design, with each column representing a different treatment condition
+                                 and every person undergoing each treatment.
+                                   These data are in the wrong format for ggplot2 to use. We need all of the scores stacked
+                                 up in a single column and then another variable that specifies the type of intervention.
+
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Thinking back to Chapter 3, use the stack() function to
+                                                              restructure the data into long format.
+
+
+
+
+                                 We can rearrange the data as follows (see section 3.9.4):
+                                 hiccups<-stack(hiccupsData)
+                                 names(hiccups)<-c("Hiccups","Intervention")
+
+                                 Executing these commands creates a new dataframe called hiccups, which has the number
+                                 of hiccups in one column alongside a new variable containing the original variable name
+                                 associated with each score (i.e., the column headings) in the other column (Figure 4.27).
+                                 The names() function just assigns names to these new variables in the order that they
+                                 appear in the dataframe. To plot a categorical variable in ggplot() it needs to be recog-
+                                 nized as a factor, so we also need to create new variable in the hiccups dataframe called
+                                 Intervention_Factor, which is just the Intervention variable converted into a factor:
+                                 hiccups$Intervention_Factor <- factor(hiccups$Intervention, levels =
+                                 hiccups$Intervention)
+
+                                   We are now ready to plot the graph. As always we first create the plot object and define
+                                 the variables that we want to plot as aesthetics:
+                                 line <- ggplot(hiccups, aes(Intervention_Factor, Hiccups))
+
+                                 I have called the object line, and have created it using the ggplot() function. The function
+                                 specifies the dataframe to be used (hiccups) and has set Intervention_Factor to be plotted
+                                 on the x-axis, and Hiccups to be plotted on the y-axis.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 156                                                                                                               28/02/2012 8:06:34 PM
+

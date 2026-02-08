@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Testul Shapiro-Wilk pentru Normalitate</h2>
+
+  <p>Pagina introduce testul Shapiro-Wilk, un test formal de normalitate care calculează o statistică W și un p-value.</p>
+
+  <div class="definition-box">
+    <strong>Testul Shapiro-Wilk:</strong> Test statistic care verifică ipoteza nulă conform căreia datele provin dintr-o populație normală. Un p-value < .05 indică o deviere semnificativă de la normalitate.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sintaxa în R:</strong>
+    <code>shapiro.test(rexam$exam)</code>
+    <code>shapiro.test(rexam$numeracy)</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultate:</strong>
+    <ul>
+      <li>Exam: W = 0.96, p = .005 → distribuție semnificativ non-normală</li>
+      <li>Numeracy: W = 0.92, p < .001 → distribuție semnificativ non-normală</li>
+    </ul>
+    Ambele distribuții deviază semnificativ de la normalitate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul Shapiro-Wilk este considerat cel mai puternic test de normalitate. Statistica W variază de la 0 la 1, valori aproape de 1 indicând normalitate. Un p-value semnificativ (< .05) indică non-normalitate. Rezultatele confirmă observațiile vizuale: ambele variabile nu sunt distribuite normal.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Non-normalitatea pentru exam reflectă probabil bimodalitatea (două universități cu medii diferite), iar pentru numeracy reflectă asimetria pozitivă. Aceste cauze diferite ale non-normalității necesită abordări diferite: bimodalitatea se rezolvă prin analiza pe subgrupuri, asimetria prin transformări.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>shapiro.test() este simplu de utilizat: necesită doar un vector numeric. Limitări: funcționează pentru eșantioane de la 3 la 5000 de observații. Pentru eșantioane mari, testul devine prea sensibil și detectează deviații triviale. Combinați-l cu inspecția vizuală.</p>
+    </div>
+  </div>
+</div>

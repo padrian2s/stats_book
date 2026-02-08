@@ -1,0 +1,62 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                            813
+
+
+                of this book and the fact it has equations in it is an added bonus because it makes me look
+                cleverer than I actually am. However, there is a price to pay, which is immeasurable mental
+                anguish. In England we don’t talk about our emotions, because we fear that if they get out
+                into the open, civilization as we know it will collapse, so I definitely will not mention that
+                the writing process for the second edition of my SPSS book was so stressful that I came
+                within one of Fuzzy’s whiskers of a total meltdown. It took me two years to recover, just in
+                time to start thinking about the third edition and an adaptation for R. Still, it was worth it
+                because the feedback suggests that some people find the books vaguely useful. Of course,
+                the publishers don’t care about helping people, they care only about raking in as much
+                cash as possible to feed their cocaine habits and champagne addictions. Therefore, they
+                are obsessed with sales figures and comparisons with other books. They have databases
+                that have sales figures of this book and its competitors in different ‘markets’ (you are not
+                a person, you are a ‘consumer’, and you don’t live in a country, you live in a ‘market’) and
+                they gibber and twitch at their consoles creating frequency distributions (with 3-D effects)
+                of these values. The data they get are frequency data (the number of books sold in a certain
+                timeframe). Therefore, if they wanted to compare sales of this book to its competitors, in
+                different countries, they would need to read this chapter because it’s all about analysing
+                data, for which we know only the frequency with which events occur. Of course, they
+                won’t read this chapter, but they should …
+
+
+
+                18.2. Packages used in this chapter 1
+                We’ll use the gmodels package in this chapter to do chi-square, and MASS for loglinear
+                analysis. MASS should be installed by default in R so you should only need to install
+                gmodels by executing:
+                install.packages("gmodels")
+
+                However, you will need to load both packages by executing:
+                library(gmodels); library(MASS)
+
+
+
+
+                18.3. Analysing categorical data 1
+                Sometimes, we are interested not in test scores, or continuous measures, but in categori-
+                cal variables. These are not variables involving cats (although the examples in this chapter
+                might convince you otherwise), but are what we have mainly used as grouping variables.
+                They are variables that describe categories of entities (see section 1.5.1.2). We’ve come
+                across these types of variables in virtually every chapter of this book. There are different
+                types of categorical variable (see section 6.5.7), but in theory a person, or case, should
+                fall into only one category. Good examples of categorical variables are gender (with few
+                exceptions, people can be only biologically male or biologically female),1 pregnancy (a
+                woman can be only pregnant or not pregnant) and voting in an election (as a general rule
+                you are allowed to vote for only one candidate). In all cases (except logistic regression) so
+                far, we’ve used such categorical variables to predict some kind of continuous outcome, but
+                there are times when we want to look at relationships between lots of categorical variables.
+
+
+                1
+                  Before anyone rips my arms from their sockets and beats me around the head with them, I am aware that
+                numerous chromosomal and hormonal conditions exist that complicate the matter. Also, people can have a
+                different gender identity than their biological gender.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 813                                                                                            29/02/2012 6:39:40 PM
+

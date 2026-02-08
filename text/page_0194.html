@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Grafice Liniare pentru Mai Multe Variabile Independente</h2>
+
+  <p>Pagina introduce graficele liniare cu două variabile independente, folosind exemplul experimentului cu mesaje text și abilitățile gramaticale ale copiilor.</p>
+
+  <div class="highlight-box">
+    <strong>Experimentul cu mesaje text:</strong>
+    <ul>
+      <li>25 de copii încurajați să trimită mesaje text timp de 6 luni</li>
+      <li>25 de copii cărora li s-a interzis trimiterea mesajelor</li>
+      <li>Măsurătoare: scor la un test de gramatică (procent), înainte și după intervenție</li>
+      <li>Variabile independente: utilizarea mesajelor (text vs. control) × timp (baseline vs. 6 luni)</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Încărcarea datelor:</strong>
+    <code>textData &lt;- read.delim("Text Messages.dat", header = TRUE)</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Acest exemplu are un design mixt: un factor between-subjects (utilizarea mesajelor: da/nu) și un factor within-subjects (timp: înainte/după). Graficul liniar va arăta cum evoluează scorurile de gramatică în timp, separat pentru cele două grupuri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Un design mixt combină variabile between-subjects (grupuri diferite de persoane) și within-subjects (aceleași persoane măsurate la momente diferite). Graficele liniare sunt ideale pentru vizualizarea interacțiunilor: dacă liniile sunt paralele, nu există interacțiune; dacă se intersectează, interacțiunea este prezentă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Datele vor necesita probabil restructurare din format wide în long, deoarece scorurile înainte și după sunt probabil în coloane separate. Acest pattern — restructurare urmată de vizualizare — este fluxul de lucru tipic pentru date cu măsuri repetate.</p>
+    </div>
+  </div>
+</div>

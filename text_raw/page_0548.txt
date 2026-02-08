@@ -1,0 +1,48 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                    513
+
+
+                as in Chapters 5 and 10. You will need to run separate tests for alcohol and gender (as you
+                will see, by using commands we can also run the test for the interaction of these variables).
+                   To do the ANOVA, use the Statistics⇒Means⇒Multi-way ANOVA… menu. The result-
+                ing dialog box is fairly self-explanatory (Figure 12.4). You need to enter a name for the
+                model that you’re going to create (I have chosen gogglesModel) in the box labelled Enter
+                name for model, select any factors from the list labelled Factors (in this case we have two
+                factors, alcohol and gender) and select the outcome variable (in this case attractiveness)
+                from the list labelled Response Variable. You cannot do planned comparisons or post hoc
+                tests using this menu. Click on        to run the analysis. The resulting output is described
+                in sections 12.5.8. Note that R Commander uses Type II sums of squares when computing
+                a factorial ANOVA, which may or may not be what you want (see Jane Superbrain Box
+                11.1 in the previous chapter).
+
+
+                                                                                                                    FIGURE 12.4
+                                                                                                                    Factorial-way
+                                                                                                                    ANOVA using R
+                                                                                                                    Commander
+
+
+
+
+                  12.5.4.   Entering the data 2
+                The data for the example can be found in the file goggles.csv. You can load this data file by
+                setting your working directory and executing:
+                gogglesData<-read.csv("goggles.csv", header = TRUE)
+
+                Note that we have used the read.csv() function because the data are stored in a comma-
+                separated values file (.csv). If we look at the data in R we will see that levels of the between-
+                group variables have been entered in single columns.
+                     gender alcohol attractiveness
+                1    Female    None             65
+                2    Female    None             70
+                3    Female    None             60
+                4    Female    None             60
+                5    Female    None             60
+                6    Female    None             55
+                7    Female    None             60
+                8    Female    None             55
+
+
+
+
+12-Field_R-4368-Ch-12.indd 513                                                                                            29/02/2012 6:31:27 PM
+

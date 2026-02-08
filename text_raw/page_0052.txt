@@ -1,0 +1,61 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                        17
+
+
+                participate in each condition. Going back to our example, one group of chimps receives
+                training without feedback, whereas a second group of different chimps does receive feed-
+                back on their performance via bananas.12 Imagine again that we didn’t have an experimen-
+                tal manipulation. If we did nothing to the groups, then we would still find some variation
+                in behaviour between the groups because they contain different chimps who will vary in
+                their ability, motivation, IQ and other factors. In short, the type of factors that were held
+                constant in the repeated-measures design are free to vary in the independent-measures
+                design. So, the unsystematic variation will be bigger than for a repeated-measures design.
+                As before, if we introduce a manipulation (i.e., bananas) then we will see additional vari-
+                ation created by this manipulation. As such, in both the repeated-measures design and the
+                independent-measures design there are always two sources of variation:
+
+                     MM   Systematic variation: This variation is due to the experimenter doing something to all
+                          of the participants in one condition but not in the other condition.
+                     MM   Unsystematic variation: This variation results from random factors that exist between
+                          the experimental conditions (natural differences in ability, the time of day, etc.).
+
+                The role of statistics is to discover how much variation there is in performance, and then
+                to work out how much of this is systematic and how much is unsystematic.
+                   In a repeated-measures design, differences between two conditions can be caused by
+                only two things: (1) the manipulation that was carried out on the participants, or (2) any
+                other factor that might affect the way in which a participant performs from one time to
+                the next. The latter factor is likely to be fairly minor compared to the influence of the
+                experimental manipulation. In an independent design, differences between the two condi-
+                tions can also be caused by one of two things: (1) the manipulation that was carried out on
+                the participants, or (2) differences between the characteristics of the participants allocated
+                to each of the groups. The latter factor in this instance is likely to create considerable
+                random variation both within each condition and between them. Therefore, the effect
+                of our experimental manipulation is likely to be more apparent in a repeated-measures
+                design than in a between-group design because in the former unsystematic variation can
+                be caused only by differences in the way in which someone behaves at different times. In
+                independent designs we have differences in innate ability contributing to the unsystematic
+                variation. Therefore, this error variation will almost always be much larger than if the same
+                participants had been used. When we look at the effect of our experimental manipulation,
+                it is always against a background of ‘noise’ caused by random, uncontrollable differences
+                between our conditions. In a repeated-measures design this ‘noise’ is kept to a minimum
+                and so the effect of the experiment is more likely to show up. This means that, other things
+                being equal, repeated-measures designs have more power to detect effects than independ-
+                ent designs.
+
+
+
+                  1.6.3. Randomization 1
+                In both repeated-measures and independent-measures designs it is important to try to keep
+                the unsystematic variation to a minimum. By keeping the unsystematic variation as small
+                as possible we get a more sensitive measure of the experimental manipulation. Generally,
+                scientists use the randomization of participants to treatment conditions to achieve this goal.
+
+                12
+                  When I say ‘via’ I don’t mean that the bananas developed little banana mouths that opened up and said ‘well
+                done old chap, the economy grew that time’ in chimp language. I mean that when they got something right they
+                received a banana as a reward for their correct response.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 17                                                                                                   28/02/2012 3:23:05 PM
+

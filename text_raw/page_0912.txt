@@ -1,0 +1,62 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                    877
+
+
+                   Output 19.3 shows the results of the ANCOVA that you should get if you did the self-
+                test. The top output shows the Type I sums of squares, whereas the bottom is the same
+                model but with Type III sums of squares (they differ slightly for baseline quality of life
+                because we have an unbalanced design). With baseline quality of life included we find a
+                significant effect of surgery on quality of life, F(1, 273) = 4.04, p < .05. Baseline quality of
+                life also predicted quality of life after surgery, F(1, 273) = 214.89, p < .001.
+
+                             Df Sum Sq Mean Sq F value Pr(>F)
+                Base_QoL      1 10291.4 10291.4 211.4321 < 2e-16 ***
+                Surgery       1   196.8   196.8   4.0435 0.04533 *
+                Residuals   273 13288.3    48.7
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                Model:
+                Post_QoL ~ Base_QoL + Surgery
+                         Df Sum of Sq   RSS    AIC F value    Pr(F)
+                <none>                13288 1075.3
+                Base_QoL 1    10459.6 23748 1233.5 214.8876 < 2e-16 ***
+                Surgery   1     196.8 13485 1077.3   4.0435 0.04533 *
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                Output 19.3
+
+                   We can also think of ANCOVA within the general linear model framework: the outcome
+                (in this case Post_QoL) is predicted from group membership (in this case Surgery) and the
+                covariate (Base_QoL). As with before the covariate was added, we can fit the model but
+                using the lm() function by simply adding the baseline quality of life variable to the equation.
+                surgeryLinearModel<-lm(Post_QoL ~ Surgery + Base_QoL, data = surgeryData)
+                summary(surgeryLinearModel)
+
+                   As before, the lm() function creates an object called surgeryLinearModel. We have speci-
+                fied that Post_QoL is the outcome variable and that it is predicted from (the ~ symbol)
+                Surgery and baseline quality of life (Base_QoL). Again, notice how the Post_QoL~Surgery
+                + Base_QoL is basically just equation (19.8) without the bs. The rest of the function
+                specifies the data (data = surgeryData) and prints a summary of the model (summary
+                (surgeryLinearModel)).
+                   Output 19.4 shows the main table for the model. Compare this table with Output 19.3
+                and you’ll see that again there is no difference: we get a significant effect of surgery with
+                a t of –2.011, p < .05, and a significant effect of baseline quality of life with a t of 14.66,
+                p < .001. We can also see that the regression coefficient for surgery is −1.70.
+                   Hopefully this exercise, as well as being good revision, has convinced you that we’re just
+                doing a regression here, something you have been doing throughout this book. Multilevel
+                models are not radically different, and if you think about it as just an extension of what you
+                already know, then it’s really relatively easy to understand. So, having shown you that we
+                can do basic analyses through the linear models function, let’s now use its power to factor
+                in the hierarchical structure of the data.
+                Call:
+                lm(formula = Post_QoL ~ Surgery + Base_QoL, data = surgeryData)
+
+                Residuals:
+                     Min      1Q                  Median              3Q       Max
+                -13.4142 -5.1326                 -0.6495          4.0540   23.5005
+
+
+
+
+19-Field_R-4368-Ch-19.indd 877                                                                                     29/02/2012 6:00:38 PM
+

@@ -1,0 +1,62 @@
+     266                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 7.6.4.5. Choosing a method 2
+                                                  R allows you to opt for any one of these methods and it is important to select
+                     Which method of
+                 regression should I use?
+                                                  an appropriate one. The three directions of stepwise selection (forward, back-
+                                                  ward and both) and all-subsets regression all come under the general heading of
+                                                  stepwise methods because they all rely on the computer selecting variables based
+                                                  upon mathematical criteria. Many writers argue that this takes many important
+                                                  methodological decisions out of the hands of the researcher. What’s more, the
+                                                  models derived by computer often take advantage of random sampling varia-
+                                                  tion and so decisions about which variables should be included will be based
+                                                  upon slight differences in their semi-partial correlation. However, these slight
+                                                  statistical differences may contrast dramatically with the theoretical importance
+                                 of a predictor to the model. There is also the danger of over-fitting (having too many variables
+                                 in the model that essentially make little contribution to predicting the outcome) and under-
+                                 fitting (leaving out important predictors) the model. For this reason stepwise methods are best
+                                 avoided except for exploratory model building. If you must do a stepwise regression then it is
+                                 advisable to cross-validate your model by splitting the data (see section 7.7.2.2).
+                                    When there is a sound theoretical literature available, then base your model upon what
+                                 past research tells you. Include any meaningful variables in the model in their order of
+                                 importance. After this initial analysis, repeat the regression but exclude any variables that
+                                 were statistically redundant the first time around. There are important considerations in
+                                 deciding which predictors should be included. First, it is important not to include too many
+                                 predictors. As a general rule, the fewer predictors the better, and certainly include only
+                                 predictors for which you have a good theoretical grounding (it is meaningless to measure
+                                 hundreds of variables and then put them all into a regression model). So, be selective and
+                                 remember you should have a decent sample size – see section 7.7.2.3.
+
+
+
+                                 7.7. How accurate is my regression model? 2
+                                                When we have produced a model based on a sample of data there are two
+             How do I tell if my                important questions to ask. First, does the model fit the observed data well,
+             model is accurate?
+                                                or is it influenced by a small number of cases? Second, can my model gen-
+                                                eralize to other samples? These questions are vital to ask because they affect
+                                                how we use the model that has been constructed. These questions are also, in
+                                                some sense, hierarchical because we wouldn’t want to generalize a bad model.
+                                                However, it is a mistake to think that because a model fits the observed data
+                                                well we can draw conclusions beyond our sample. Generalization is a critical
+                                                additional step, and if we find that our model is not generalizable, then we
+                                                must restrict any conclusions based on the model to the sample used. First,
+                                                we will look at how we establish whether a model is an accurate representa-
+                                 tion of the actual data, and in section 7.7.2 we move on to look at how we assess whether
+                                 a model can be used to make inferences beyond the sample of data that has been collected.
+
+
+
+                                  7.7.1. Assessing the regression model I: diagnostics 2
+                                 To answer the question of whether the model fits the observed data well, or if it is influ-
+                                 enced by a small number of cases, we can look for outliers and influential cases (the differ-
+                                 ence is explained in Jane Superbrain Box 7.1). We will look at these in turn.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 266                                                                                                                29/02/2012 5:55:22 PM
+

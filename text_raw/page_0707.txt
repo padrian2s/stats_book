@@ -1,0 +1,64 @@
+     672                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 include the option paired = TRUE to tell R that the data are paired. (If we don’t include
+                                 this option R will do a Wilcoxon rank-sum test.) For these examples, we’re also going
+                                 to include the option correct = FALSE, because we do not want a continuity correction.
+                                 Therefore, to run the analysis for the alcohol group execute:
+                                 alcoholModel<-wilcox.test(alcoholData$wedsBDI, alcoholData$sundayBDI, paired =
+                                 TRUE, correct= FALSE)
+                                 alcoholModel
+
+                                 and for the ecstasy group:
+                                 ecstasyModel<-wilcox.test(ecstasyData$wedsBDI, ecstasyData$sundayBDI, paired =
+                                 TRUE, correct= FALSE)
+                                 ecstasyModel
+
+                                 In both cases we create a model (alcoholModel and ecstasyModel) based on a Wilcoxon test
+                                 between the sundayBDI and wedsBDI variables.
+
+
+
+                                     15.5.4.   Wilcoxon signed-rank test output 1
+                                          Output 15.6 shows the output for the alcohol group. You will get a warning when
+             What are the effects
+                of ecstasy?               the function runs, telling you that it couldn’t do an exact test, because there are
+                                          ties. We didn’t ask for an exact test, but when the sample size is less than 40 R tries
+                                          to do one anyway. It reports the value of T+ (which it calls V)8 and that this value is
+                                          significant at p = .047. Therefore, we should conclude (based on the medians) that
+                                          when taking alcohol there was a significant decline in depression (as measured by
+                                          the BDI) from the morning after to midweek (p = .047).
+                                             Output 15.7 shows the results for the ecstasy group. We should conclude that
+                                          when taking ecstasy there was a significant increase in depression (as measured by
+                                          the BDI) from the morning after to midweek, p = .012).
+                                        Wilcoxon signed rank test
+                                 data: alcoholData$wedsBDI and alcoholData$sundayBDI
+                                 V = 8, p-value = 0.04657
+                                 alternative hypothesis: true location shift is not equal to 0
+                                 Output 15.6
+
+                                             Wilcoxon signed rank test
+
+                                 data: ecstacy$bdi.wednesday and ecstacy$bdi.sunday
+                                 V = 36, p-value = 0.01151
+                                 alternative hypothesis: true location shift is not equal to 0
+                                 Output 15.7
+
+                                   From the results of the two different groups, we can see that there is an opposite effect
+                                 when alcohol is taken to that when ecstasy is taken. Alcohol makes you slightly depressed
+                                 the morning after, but this depression has dropped by midweek. Ecstasy also causes some
+                                 depression the morning after consumption; however, this depression increases towards the
+
+                                 8
+                                  The order in which you input variables into the function will affect the value of V because it is T+ and whether
+                                 ranks are positive or negative depends on which way around you subtract scores. In Table 15.2 we subtracted
+                                 Sunday BDI scores from those on the Wednesday and T+ = 36 and T− = 0 for the ecstasy group, but if we had
+                                 subtracted Wednesday scores from Sunday scores these would have been the opposite way around (T+ = 0 and T− =
+                                 36). So the order that you put variables into the functions affects the value of T+ (and, therefore, V). You don’t
+                                 need to worry about this little quirk: the p-value will be the same whichever way around you specify the variables.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 672                                                                                                                           29/02/2012 6:32:39 PM
+

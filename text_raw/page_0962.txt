@@ -1,0 +1,72 @@
+                 GLOSSARY                                                                                                                                 927
+
+
+                     the effect of an experimenter doing        Transformation: the process of                     been measured (i.e., ANOVA, t-tests,
+                     something to all of the participants          applying a mathematical function                Mann–Whitney tests, etc.).
+                     in one sample but not in other                to all observations in a data set,           Unstructured: a covariance structure
+                     samples, or natural variation                 usually to correct some distributional          used in multilevel models. This
+                     between sets of variables). We can            abnormality such as skew or                     covariance structure is completely
+                     think of this as variation that can be        kurtosis.                                       general. Covariances are assumed
+                     explained by the model that we’ve          Treatment contrast: a contrast in which            to be completely unpredictable:
+                     fitted to the data.                           each category is compared to a                  they do not conform to a systematic
+                 t-statistic: Student’s t is a test statistic      user-defined baseline category.                 pattern.
+                     with a known probability distribution      Trimmed mean: a statistic used in               Unstandardized residuals: the
+                     (the t-distribution). In the context          many robust tests. Imagine we had               residuals of a model expressed
+                     of regression it is used to test              20 scores representing the annual               in the units in which the original
+                     whether a regression coefficient b            income of students (in thousands,               outcome variable was measured.
+                     is significantly different from zero; in      rounded to the nearest thousand:             Unsystematic variation: this is
+                     the context of experimental work it is        2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4,       variation that isn’t due to the effect in
+                     used to test whether the differences          4, 4, 4, 4, 6, 35. The mean income              which we’re interested (so could be
+                     between two means are significantly           is 5 (£5000). This value is biased by           due to natural differences between
+                     different from zero. See also                 an outlier. A trimmed mean is simply            people in different samples such
+                     dependent t-test and independent              a mean based on the distribution                as differences in intelligence or
+                     t-test.                                       of scores after some percentage of              motivation). We can think of this as
+                 Tertium quid: the possibility that an             scores has been removed from each               variation that can’t be explained by
+                     apparent relationship between two             extreme of the distribution. So, a              whatever model we’ve fitted to the
+                     variables is actually caused by the           10% trimmed mean will remove 10%                data.
+                     effect of a third variable on them            of scores from the top and bottom of         Upper quartile: the value that cuts
+                     both (often called the third-variable         ordered scores before the mean is               off the highest 25% of ordered
+                     problem).                                     calculated. With 20 scores, removing            scores. If the scores are ordered
+                 Test–retest reliability: the ability of           10% of scores involves removing the             and then divided into two halves at
+                     a measure to produce consistent               top and bottom 2 scores. This gives             the median, then the upper quartile
+                     results when the same entities are            us: 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4,      is the median of the top half of the
+                     tested at two different points in time.       4, 4, 4, the mean of which is 3.44.             scores.
+                 Test statistic: a statistic for which we          The mean depends on a symmetrical            Validity: evidence that a study allows
+                     know how frequently different values          distribution to be accurate, but a              correct inferences about the
+                     occur. The observed value of such             trimmed mean produces accurate                  question it was aimed to answer or
+                     a statistic is typically used to test         results even when the distribution              that a test measures what it set out
+                     hypotheses.                                   is not symmetrical. There are                   to measure conceptually (see also
+                 Theory: although it can be defined                more complex examples of robust                 content validity, criterion validity).
+                     more formally, a theory is a                  methods such as the bootstrap.               Variable view: there are two ways to
+                     hypothesized general principle or          Two-tailed test: a test of a non-                  view the contents of the data editor
+                     set of principles that explain known          directional hypothesis. For                     window. The variable view allows you
+                     findings about a topic and from               example, the hypothesis ‘writing                to define properties of the variables
+                     which new hypotheses can be                   this glossary has some effect on                for which you wish to enter data. See
+                     generated.                                    what I want to do with my editor’s              also data view.
+                 Tolerance: tolerance statistics                   genitals’ requires a two-tailed test         Variables: anything that can be
+                     measure multicollinearity and are             because it doesn’t suggest the                  measured and can differ across
+                     simply the reciprocal of the variance         direction of the relationship. See              entities or across time.
+                     inflation factor (1/VIF). Values below        also one-tailed test.                        Variance: an estimate of average
+                     0.1 indicate serious problems,             Type I error: occurs when we believe               variability (spread) of a set of data. It
+                     although Menard (1995) suggests               that there is a genuine effect in our           is the sum of squares divided by the
+                     that values below 0.2 are worthy of           population, when in fact there isn’t.           number of values on which the sum
+                     concern.                                   Type II error: occurs when we                      of squares is based minus 1.
+                 Total SSCP (T): the total sum of                  believe that there is no effect in the       Variance components: a covariance
+                     squares and cross-product matrix.             population when, in reality, there is.          structure used in multilevel models.
+                     This is a sum of squares and cross-        Unique variance: variance that is                  This covariance structure is very
+                     product matrix for an entire set of           specific to a particular variable (i.e.,        simple and assumes that all
+                     observations. It is the multivariate          is not shared with other variables).            random effects are independent
+                     equivalent of the total sum of                We tend to use the term ‘unique                 and variances of random effects are
+                     squares.                                      variance’ to refer to variance that             assumed to be the same and sum to
+                 Total sum of squares: a measure                   can be reliably attributed to only              the variance of the outcome variable.
+                     of the total variability within a set         one measure, otherwise it is called          Variance–covariance matrix: a square
+                     of observations. It is the total              random variance.                                matrix (i.e., same number of columns
+                     squared deviance between each              Univariate: means ‘one variable’ and is            and rows) representing the variables
+                     observation and the overall mean of           usually used to refer to situations in          measured. The diagonals represent
+                     all observations.                             which only one outcome variable has             the variances within each variable,
+
+
+
+
+22-Field-4368-Glossary.indd 927                                                                                                                  28/02/2012 3:53:28 PM
+

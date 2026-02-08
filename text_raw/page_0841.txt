@@ -1,0 +1,63 @@
+     806                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Reliability analysis
+                                 Call: alpha(x = peerEvaluation)
+                                   raw_alpha std.alpha G6(smc) average_r mean  sd
+                                       0.57      0.57    0.53      0.21 3.4 0.65
+
+                                  Reliability if an item is dropped:
+                                     raw_alpha std.alpha G6(smc) average_r
+                                 Q02      0.52      0.52    0.45      0.21
+                                 Q09      0.48      0.48    0.41      0.19
+                                 Q19      0.52      0.53    0.46      0.22
+                                 Q22      0.49      0.49    0.43      0.19
+                                 Q23      0.56      0.57    0.50      0.25
+
+                                  Item statistics
+                                        n    r r.cor r.drop mean  sd
+                                 Q02 2571 0.61 0.45    0.34 4.4 0.85
+                                 Q09 2571 0.66 0.53    0.39 3.2 1.26
+                                 Q19 2571 0.60 0.42    0.32 3.7 1.10
+                                 Q22 2571 0.64 0.50    0.38 3.1 1.04
+                                 Q23 2571 0.53 0.31    0.24 2.6 1.04
+
+                                 Non missing response frequency for each item
+                                        1    2    3    4    5 miss
+                                 Q02 0.01 0.04 0.08 0.31 0.56    0
+                                 Q09 0.08 0.28 0.23 0.20 0.20    0
+                                 Q19 0.02 0.15 0.22 0.33 0.29    0
+                                 Q22 0.05 0.26 0.34 0.26 0.10    0
+                                 Q23 0.12 0.42 0.27 0.12 0.06    0
+                                 Output 17.17
+
+
+
+
+                                 CRAMMING SAM’S TIPS                           Reliability
+
+
+           • Reliability is really the consistency of a measure.
+           • Reliability analysis can be used to measure the consistency of a questionnaire.
+           • Remember to deal with reverse-scored items. Use the keys option when you run the analysis.
+           • Run separate reliability analyses for all subscales of your questionnaire.
+           • Cronbach’s α indicates the overall reliability of a questionnaire and values around .8 are good (or .7 for ability tests and such
+             like).
+           • The raw alpha when an item is dropped tells you whether removing an item will improve the overall reliability: values greater
+             than the overall reliability indicate that removing that item will improve the overall reliability of the scale. Look for items that
+             dramatically increase the value of α.
+           • If you do remove items, rerun your factor analysis to check that the factor structure still holds!
+
+
+
+
+                                 17.9. Reporting reliability analysis 2
+                                 You can report the reliabilities in the text using the symbol α and remembering that because
+                                 Cronbach’s α can’t be larger than 1 then we drop the zero before the decimal place (if we
+                                 are following APA format):
+
+
+
+
+17-Field_R-4368-Ch-17.indd 806                                                                                                                            29/02/2012 5:59:12 PM
+

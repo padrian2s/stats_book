@@ -1,0 +1,58 @@
+                CONTENTS                                                                                  xiii
+
+
+                                  11.4.9. Planned contrasts in ANCOVA 2                     479
+                                  11.4.10. Interpreting the covariate 2                     480
+                                  11.4.11. Post hoc tests in ANCOVA 2                       481
+                                  11.4.12. Plots in ANCOVA 2                                482
+                                  11.4.13. Some final remarks 2                             482
+                                  11.4.14. Testing for homogeneity of regression slopes 3   483
+                         11.5.    Robust ANCOVA 3                                           484
+                         11.6.    Calculating the effect size 2                             491
+                         11.7.    Reporting results 2                                       494
+                                  What have I discovered about statistics? 1                495
+                                  R packages used in this chapter                           495
+                                  R functions used in this chapter                          496
+                                  Key terms that I’ve discovered                            496
+                                  Smart Alex’s tasks                                        496
+                                  Further reading                                           497
+                                  Interesting real research                                 497
+
+
+                12 Factorial ANOVA (GLM 3)                                                  498
+                         12.1.    What will this chapter tell me? 2                         498
+                         12.2.    Theory of factorial ANOVA (independent design) 2          499
+                                  12.2.1. Factorial designs 2                               499
+                         12.3.    Factorial ANOVA as regression 3                           501
+                                  12.3.1. An example with two independent variables 2       501
+                                  12.3.2. Extending the regression model 3                  501
+                         12.4.    Two-way ANOVA: behind the scenes 2                        505
+                                  12.4.1. Total sums of squares (SST) 2                     506
+                                  12.4.2. The model sum of squares (SSM) 2                  507
+                                  12.4.3. The residual sum of squares (SSR) 2               510
+                                  12.4.4. The F-ratios 2                                    511
+                         12.5.    Factorial ANOVA using R 2                                 511
+                                  12.5.1. Packages for factorial ANOVA in R 1               511
+                                  12.5.2. General procedure for factorial ANOVA 1           512
+                                  12.5.3. Factorial ANOVA using R Commander 2               512
+                                  12.5.4. Entering the data 2                               513
+                                  12.5.5. Exploring the data 2                              516
+                                  12.5.6. Choosing contrasts 2                              518
+                                  12.5.7. Fitting a factorial ANOVA model 2                 520
+                                  12.5.8. Interpreting factorial ANOVA 2                    520
+                                  12.5.9. Interpreting contrasts 2                          524
+                                  12.5.10. Simple effects analysis 3                        525
+                                  12.5.11. Post hoc analysis 2                              528
+                                  12.5.12. Overall conclusions                              530
+                                  12.5.13. Plots in factorial ANOVA 2                       530
+                         12.6.    Interpreting interaction graphs 2                         530
+                         12.7.    Robust factorial ANOVA 3                                  534
+                         12.8.    Calculating effect sizes 3                                542
+                         12.9.    Reporting the results of two-way ANOVA 2                  544
+                                  What have I discovered about statistics? 1                546
+
+
+
+
+00-Field_R-4368-Prelims.indd 13                                                                   29/02/2012 5:52:43 PM
+

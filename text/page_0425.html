@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Comparatie t-test independent vs. dependent si avantajul masurilor repetate</h2>
+  <p>Pagina compara direct cele doua tipuri de t-test pe aceleasi date, demonstrand avantajul designului cu masuri repetate.</p>
+
+  <div class="highlight-box">
+    <strong>Comparatie directa:</strong> Acelasi efect (diferenta = 7), dar t-test-ul dependent este semnificativ (p = .031) pe cand cel independent nu este (p = .107). Demonstreaza concret avantajul designului within-subjects.
+  </div>
+  <div class="highlight-box">
+    <strong>De ce este mai puternic:</strong> Eroarea standard a diferentelor este mai mica la t-test-ul dependent deoarece variabilitatea inter-individuala este eliminata. Fiecare participant serveste ca propriul sau control.
+  </div>
+  <div class="highlight-box">
+    <strong>Verificare:</strong> df = 11 (N-1) la dependent, nu 22 (N1+N2-2) ca la independent. Intervalul de incredere [0.77, 13.23] nu include zero -- confirma semnificatia.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta pagina este demonstratia definitiva a avantajului masurilor repetate. Cu date identice, designul within-subjects detecteaza un efect pe care designul between-subjects il rateaza. Mecanismul: eliminarea variabilitatii inter-individuale reduce eroarea standard, crescand raportul semnal/zgomot.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Paradoxul: t-test-ul dependent are mai putine grade de libertate (11 vs. 22), ceea ce in mod normal reduce puterea. Dar reducerea erorii standard este atat de mare incat mai mult compenseaza pierderea de df. Acesta este motivul principal pentru care designul cu masuri repetate este preferat cand este posibil.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand planificati un studiu, evaluati daca masurile repetate sunt fezabile. Riscuri ale masurilor repetate: efecte de ordine, de practica, de oboseala. Contrabalansati ordinea conditiilor pentru a controla aceste efecte.</p>
+    </div>
+  </div>
+</div>

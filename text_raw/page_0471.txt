@@ -1,0 +1,72 @@
+     436                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Response Variable. You cannot do planned comparisons using R Commander, but if you
+                                 want a basic set of post hoc tests then select                     . Click on  to run the
+                                 analysis. The resulting output is described in sections 10.6.6.1 and 10.6.8.2.
+
+
+
+                                  10.6.5.   Exploring the data 2
+                                 In Chapter 4 we saw that it is always a good idea to look at a graph of your data. In this
+                                 case we will produce a line graph with error bars.
+
+
+
+
+                                                                     SELF-TEST
+
+                                                                     ü Use ggplot2 to produce a line chart with error bars
+                                                                       showing bootstrapped confidence intervals for the
+                                                                       Viagra data.
+
+
+
+
+                                   Figure 10.12 shows a line chart with error bars of the Viagra data. It’s clear from this
+                                 chart that all of the error bars overlap, indicating that, at face value, there are no between-
+                                 group differences (although this measure is only approximate). The line that joins the
+                                 means seems to indicate a linear trend in that, as the dose of Viagra increases, so does the
+                                 mean level of libido.
+
+
+        FIGURE 10.12
+                                                                 7
+        Error bar chart
+        of the Viagra
+        data (95%                                                6
+        bootstrapped
+        confidence
+        intervals)                                               5
+
+
+
+
+                                                   Mean Libido
+                                                                 4
+
+
+
+                                                                 3
+
+
+
+                                                                 2
+
+
+
+                                                                 1
+
+                                                                      Placebo          Low Dose           High Dose
+                                                                                     Dose of Viagra
+
+
+                                   To get some descriptive statistics for each group we can use the by() function that we
+                                 encountered in Chapter 5. Remember that this function takes the general form:
+                                 by(variable, group, output)
+
+
+
+
+10-Field_R-4368-Ch-10.indd 436                                                                                                                         29/02/2012 6:17:02 PM
+

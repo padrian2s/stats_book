@@ -1,0 +1,50 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                          319
+
+
+                                                                                                                     FIGURE 8.2
+                                                                                                                     Abraham Wald
+                                                                                                                     writing ‘I must
+                                                                                                                     not devise
+                                                                                                                     test statistics
+                                                                                                                     prone to having
+                                                                                                                     inflated standard
+                                                                                                                     errors’ on the
+                                                                                                                     blackboard 100
+                                                                                                                     times
+
+
+
+
+                   Equation (8.11) shows how the z-statistic is calculated and you can see it’s basically iden-
+                tical to the t-statistic in linear regression (see equation (7.6)): it is the value of the regres-
+                sion coefficient divided by its associated standard error. The z-statistic is usually used to
+                ascertain whether a variable is a significant predictor of the outcome; however, it is prob-
+                ably more accurate to examine the likelihood ratio statistics. The reason why the z-statistic
+                should be used a little cautiously is because, when the regression coefficient (b) is large, the
+                standard error tends to become inflated, resulting in the z-statistic being underestimated
+                (see Menard, 1995). The inflation of the standard error increases the probability of reject-
+                ing a predictor as being significant when in reality it is making a significant contribution to
+                the model (i.e., you are more likely to make a Type II error). The z-statistic was developed
+                by Abraham Wald (Figure 8.2), and is thus sometimes known as the Wald statistic.
+
+
+
+                  8.3.6.   The odds ratio 3
+                More crucial to the interpretation of logistic regression is the value of the odds ratio, which
+                is the exponential of B (i.e., eB or exp(B)) and is an indicator of the change in odds result-
+                ing from a unit change in the predictor. As such, it is similar to the b coefficient in logistic
+                regression but easier to understand (because it doesn’t require a logarithmic transforma-
+                tion). When the predictor variable is categorical the odds ratio is easier to explain, so ima­
+                gine we had a simple example in which we were trying to predict whether or not someone
+                got pregnant from whether or not they used a condom last time they made love. The odds
+                of an event occurring are defined as the probability of an event occurring divided by the
+                probability of that event not occurring (see equation (8.12)) and should not be confused
+                with the more colloquial usage of the word to refer to probability. So, for example, the
+                odds of becoming pregnant are the probability of becoming pregnant divided by the prob-
+                ability of not becoming pregnant:
+
+
+
+
+08-Field_R-4368-Ch-08.indd 319                                                                                               29/02/2012 6:17:58 PM
+

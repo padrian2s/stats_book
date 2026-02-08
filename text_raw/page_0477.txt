@@ -1,0 +1,60 @@
+     442                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 so far in this chapter. We can convert the data to wide format using the unstack() command
+                                 (see section 3.9.4), which has the general form:
+                                 newDataFrame<-unstack(oldDataFrame, scores ~ columns)
+
+                                 In this case our scores are stored in the variable libido and we want to make different
+                                 columns for each group, so our columns variable is dose. Therefore, we can reformat the
+                                 data by executing:
+                                 viagraWide<-unstack(viagraData, libido ~ dose)
+
+                                 This command creates a new dataframe called viagraWide, which is our Viagra data but in
+                                 wide format, so each column represents a different group:
+                                     Placebo Low.Dose High.Dose
+                                 1         3        5         7
+                                 2         2        2         4
+                                 3         1        4         5
+                                 4         1        2         3
+                                 5         4        3         6
+                                 This is the format that Wilcox’s functions expect. The first robust function, t1way(), is
+                                 based on a trimmed mean. It takes the general form:
+                                 t1way(dataFrame, tr = .2, grp = c(x, y, …, z))
+
+                                 in which,
+
+                                     MM   dataFrame is the name of the dataframe to be analysed.
+                                     MM   tr is the proportion of trimming to be done. The default is .2 or 20%, and you need
+                                          to use this option only if you want to specify an amount other than 20%.
+                                     MM   grp can be used to specify particular groups by referring to their column in the
+                                          dataframe; for example, if we wanted to analyse only the placebo and high-dose
+                                          group, we could do this using grp = c(1,3).
+
+                                 As such, for an ANOVA of the Viagra data based on 20% trimmed means we simply execute:
+                                 t1way(viagraWide)
+
+                                 If we wanted to trim only 10% of the data then we could execute:
+                                 t1way(viagraWide, tr = .1)
+
+                                 If you execute this command you will see Output 10.7, which shows that, based on this
+                                 robust test, there is not a significant difference in libido scores across the three dose groups,
+                                 Ft(2, 7.94) = 4.32, p = .054.
+                                    We can also compare medians rather than means using med1way(), which takes the gen-
+                                 eral form:
+                                 med1way(dataFrame, grp = c(x, y, …, z))
+
+                                 in which, dataFrame is the name of the dataframe to be analysed and grp is used in the
+                                 same way as in t1way(). As such, for an ANOVA of the Viagra data based on medians we
+                                 simply execute:
+                                 med1way(viagraWide)
+
+                                 If you execute this command you will see Output 10.7, which shows that, based on this
+                                 robust test, there is not a significant difference in median libido scores across the three dose
+                                 groups, Fm = 4.78, p = .07.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 442                                                                                                                29/02/2012 6:17:04 PM
+

@@ -1,0 +1,61 @@
+     104                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 This command creates a new dataframe (called newDataframe) that contains the specified
+                                 rows and columns from the old dataframe (called oldDataframe). Let’s return to our lec-
+                                 turer data (in the dataframe that we created earlier called lecturerData); imagine that we
+                                 wanted to look only at the variables that reflect some aspect of their personality (for exam-
+                                 ple, alcohol intake, number of friends, and neuroticism). We can create a new dataframe
+                                 (lecturerPersonality) that contains only these three variables by executing this command:
+                                 lecturerPersonality <- lecturerData[, c("friends", "alcohol", "neurotic")]
+
+                                 Note first that we have not specified rows (there is nothing before the comma); this means
+                                 that all rows will be selected. Note also that we have specified columns as a list of variables
+                                 with each variable placed in quotes (be careful to spell them exactly as they are in the
+                                 original dataframe); because we want several variables, we put them in a list using the c()
+                                 function. If you look at the contents of the new dataframe you’ll see that it now contains
+                                 only the three variables that we specified:
+                                 > lecturerPersonality
+                                       friends alcohol          neurotic
+                                 1         5      10                10
+                                 2         2      15                17
+                                 3         0      20                14
+                                 4         4       5                13
+                                 5         1      30                21
+                                 6        10      25                 7
+                                 7        12      20                13
+                                 8        15      16                 9
+                                 9        12      17                14
+                                 10       17      18                13
+
+                                    Similarly, we can select specific cases of data by specifying an instruction for rows in
+                                 the general function. This is done using a logical argument based on one of the operators
+                                 listed in Table 3.5. For example, let’s imagine that we wanted to keep all of the variables,
+                                 but look only at the lecturers’ data. We could do this by creating a new dataframe (lecturer
+                                 Only) by executing this command:
+                                 lecturerOnly <- lecturerData[job=="Lecturer",]
+
+                                 Note that we have not specified columns (there is nothing after the comma); this means
+                                 that all variables will be selected. However, we have specified rows using the condition job
+                                 == “Lecturer”. Remember that the ‘==’ means ‘equal to’, so we have basically asked R
+                                 to select any rows for which the variable job is exactly equal to the word ‘Lecturer’ (spelt
+                                 exactly as we have). The new dataframe contains only the lecturers’ data:
+                                 > lecturerOnly
+                                     Name        DoB      job             friends alcohol income                 neurotic
+                                 1 Ben    1977-07-03 Lecturer                 5      10 20000                         10
+                                 2 Martin 1969-05-24 Lecturer                 2      15 40000                         17
+                                 3 Andy   1973-06-21 Lecturer                 0      20 35000                         14
+                                 4 Paul   1970-07-16 Lecturer                 4       5 22000                         13
+                                 5 Graham 1949-10-10 Lecturer                 1      30 50000                         21
+
+                                    We can be really cunning and specify both rows and columns. Imagine that we wanted
+                                 to select the personality variables but only for people who drink more than 10 units of
+                                 alcohol. We could do this by executing:
+                                 alcoholPersonality <- lecturerData[alcohol > 10, c("friends", "alcohol",
+                                 "neurotic")]
+
+
+
+
+03-Field_R-4368-Ch-03.indd 104                                                                                                              28/02/2012 3:24:56 PM
+

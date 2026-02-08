@@ -1,0 +1,61 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                               643
+
+
+
+
+                                  L a b c o a t L e n i ’ s Real Research 14.1                   Keep the faith(ful)? 3
+
+
+                    Schützwohl, A. (2008). Personality and Individual Differences, 44, 633–644.
+
+                    People can be jealous. People can be especially jealous when they think that their partner is being unfaithful. An
+                    evolutionary view of jealousy suggests that men and women have evolved distinctive types of jealousy because
+                    male and female reproductive success is threatened by different types of infidelity. Specifically, a woman’s sexual
+                    infidelity deprives her mate of a reproductive opportunity and in some cases burdens him with years investing in
+                    a child that is not his. Conversely, a man’s sexual infidelity does not burden his mate with unrelated children, but
+                    may divert his resources from his mate’s progeny. This diversion of resources is signalled by emotional attach-
+                    ment to another female. Consequently, men’s jealousy mechanism should have evolved to prevent a mate’s
+                    sexual infidelity, whereas in women it has evolved to prevent emotional infidelity. If this is the case then men and
+                    women should divert their attentional resources towards different cues to infidelity: women should be ‘on the look-
+                    out’ for emotional infidelity, whereas men should be watching out for sexual infidelity.
+                        Achim Schützwohl put this theory to the test in a unique study in which men and women saw sentences
+                    presented on a computer screen (Schützwohl, 2008). On each trial, participants saw a target sentence that was
+                    always emotionally neutral (e.g., ‘The gas station is at the other side of the street’). However, the trick was that
+                    before each of these targets, a distractor sentence was presented that could also be affectively neutral, or could
+                    indicate sexual infidelity (e.g., ‘Your partner suddenly has difficulty becoming sexually aroused when he and you
+                    want to have sex’) or emotional infidelity (e.g., ‘Your partner doesn’t say ‘‘I love you’’ to you anymore’). The idea
+                    was that if these distractor sentences grabbed a person’s attention then (1) they would remember them, and (2)
+                    they would not remember the target sentence that came afterwards (because their attentional resources were still
+                    focused on the distractor). These effects should show up only in people currently in a relationship. The outcome
+                    was the number of sentences that a participant could remember (out of 6), and the predictors were whether the
+                    person had a partner or not (Relationship), whether the trial used a neutral distractor, an emotional infidelity
+                    distractor or a sexual infidelity distractor, and whether the sentence was a distractor or the target following the
+                    distractor. Schützwohl analysed men and women’s data separately (presumably to avoid having to interpret a
+                    hideous four-way interaction). The predictions are that women should remember more emotional infidelity sen-
+                    tences (distractors) but fewer of the targets that followed those sentences (target). For men, the same effect
+                                should be found but for sexual infidelity sentences.
+                                   The data from this study are in the file Schützwohl(2008).dat. Labcoat Leni wants you to carry out
+                                two three-way mixed ANOVAs (one for men and the other for women) to test these hypotheses. Answers
+                                are in the additional material on the companion website (or look at pages 638–642 in the original article).
+
+
+
+
+                14.9. Robust analysis for mixed designs 3
+                If I had £1 (or $1, €1 or whatever currency you fancy) for every time someone had told me
+                with 100% confidence that there was no ‘non-parametric’ equivalent of mixed ANOVA,
+                then I’d have a nice shiny new drum kit. Contrary to this popular assertion, there are robust
+                methods that can be used (see section 5.8.4) based on trimmed means and M-estimators
+                that are described in Rand Wilcox’s book (Wilcox, 2005). Wilcox also makes available
+                functions to do these tests in R. To access these tests we need to load the WRS package (see
+                section 5.8.4.). There are four functions that we will look at:
+
+                    MM   tsplit(): This performs a two-way mixed ANOVA on trimmed means.
+                    MM   sppba(): This computes the main effect of factor A of a two-way mixed design using
+                         an M-estimator and bootstrap.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 643                                                                                                       28/02/2012 3:44:28 PM
+

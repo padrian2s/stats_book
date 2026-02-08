@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Testul Levene si analiza principala ANOVA</h2>
+  <p>Pagina arata cum se ruleaza testul Levene pentru homogenitatea variantelor si cum se executa ANOVA de baza cu functiile lm() si aov().</p>
+
+  <div class="highlight-box">
+    <strong>Testul Levene (Output 10.4)</strong>: F(2, 12) = 0.118, p = .89. Nesemnificativ - variantele sunt foarte similare (confirmat si de variantele identice din Output 10.3).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comanda Levene</strong>: leveneTest(viagraData$libido, viagraData$dose, center = median)
+  </div>
+
+  <div class="highlight-box">
+    <strong>Doua functii pentru ANOVA</strong>:
+    lm(): Model liniar - functia de baza;
+    aov(): Analysis of Variance - "wrapper" in jurul lm() care produce output in format ANOVA traditional.
+    Ambele dau rezultate identice!
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comanda ANOVA</strong>: viagraModel <- aov(libido ~ dose, data = viagraData). Formula: outcome ~ predictor(s). summary(viagraModel) pentru tabelul ANOVA, summary.lm(viagraModel) pentru coeficientii de regresie.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul Levene nesemnificativ (p = .89) confirma ca variantele sunt similare - putem continua cu ANOVA standard. In R, aov() si lm() sunt echivalente; aov() doar formatreaza output-ul in stilul ANOVA traditional. summary() da tabelul ANOVA, summary.lm() da coeficientii de regresie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>aov() este un wrapper in jurul lm() - confirma ideea ca ANOVA = regresie cu predictori categorici. Formula R "libido ~ dose" inseamna "prezice libido din dose". na.action = na.exclude este optionala dar utila cand exista date lipsa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Daca testul Levene este semnificativ, folositi oneway.test() pentru Welch's F sau metode robuste. summary() si summary.lm() ofera informatii complementare: primul da tabelul ANOVA clasic, al doilea da coeficientii de regresie cu testele t individuale.</p>
+    </div>
+  </div>
+</div>

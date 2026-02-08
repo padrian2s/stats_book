@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="linear-regression">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regresia Liniara — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="linear-regression"] {
+      --sim-primary: #0d9488;
+      --sim-primary-light: #ccfbf1;
+      --sim-primary-dark: #0f766e;
+      --sim-gradient: linear-gradient(135deg, #134e4a, #0d9488);
+    }
+    .instructions { background: #f0fdfa; border-left: 3px solid #0d9488; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.9rem; color: #134e4a; }
+    .equation-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 20px; text-align: center; font-size: 1.15rem; font-family: var(--font-code); margin: 10px 0; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Regresia Liniara</h1>
+    <p class="sim-subtitle">Adaugati puncte pe grafic si vizualizati linia de regresie calculata prin metoda celor mai mici patrate</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Regresia liniara simpla modeleaza relatia dintre o variabila independenta (X) si una dependenta (Y) printr-o linie dreapta. Faceti clic pe grafic pentru a adauga puncte si observati cum se ajusteaza ecuatia de regresie si coeficientul de determinare R&sup2; in timp real.</p>
+    </div>
+
+    <div class="instructions">
+      Faceti clic pe zona graficului pentru a adauga puncte. Linia de regresie si statisticile se actualizeaza automat.
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="sim-btn-group">
+        <button class="sim-btn sim-btn-primary" id="btn-show-residuals">Arata reziduuri</button>
+        <button class="sim-btn sim-btn-primary" id="btn-add-sample">Adauga esantion (10 puncte)</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-clear">Sterge tot</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-r2">--</div>
+        <div class="stat-label">R&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-slope">--</div>
+        <div class="stat-label">Panta (b&#8321;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-intercept">--</div>
+        <div class="stat-label">Interceptul (b&#8320;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">0</div>
+        <div class="stat-label">Nr. puncte (n)</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px; cursor: crosshair;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="550"></canvas>
+    </div>
+
+    <div class="equation-box" id="equation-box">
+      Adaugati cel putin 2 puncte pentru a calcula regresia
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Faceti clic pe grafic pentru a adauga puncte.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const eqBox = document.getElementById('equation-box');
+
+    let points = [];
+    let showResiduals = false;
+    const pad = { top: 30, right: 40, bottom: 50, left: 60 };
+    const xRange = [0, 20];
+    const yRange = [0, 20];
+
+    function toCanvasX(x) { return pad.left + (x - xRange[0]) / (xRange[1] - xRange[0]) * (canvas.width - pad.left - pad.right); }
+    function toCanvasY(y) { return pad.top + (canvas.height - pad.top - pad.bottom) - (y - yRange[0]) / (yRange[1] - yRange[0]) * (canvas.height - pad.top - pad.bottom); }
+    function fromCanvasX(cx) { return xRange[0] + (cx - pad.left) / (canvas.width - pad.left - pad.right) * (xRange[1] - xRange[0]); }
+    function fromCanvasY(cy) { return yRange[0] + ((canvas.height - pad.top - pad.bottom) - (cy - pad.top)) / (canvas.height - pad.top - pad.bottom) * (yRange[1] - yRange[0]); }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function calcRegression() {
+      if (points.length < 2) return null;
+      const n = points.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+      for (const p of points) {
+        sumX += p.x; sumY += p.y;
+        sumXY += p.x * p.y;
+        sumX2 += p.x * p.x;
+        sumY2 += p.y * p.y;
+      }
+      const meanX = sumX / n;
+      const meanY = sumY / n;
+      const ssXY = sumXY - n * meanX * meanY;
+      const ssXX = sumX2 - n * meanX * meanX;
+      const ssYY = sumY2 - n * meanY * meanY;
+      if (ssXX === 0) return null;
+      const slope = ssXY / ssXX;
+      const intercept = meanY - slope * meanX;
+      const r = ssYY === 0 ? 0 : ssXY / Math.sqrt(ssXX * ssYY);
+      const r2 = r * r;
+      return { slope, intercept, r, r2 };
+    }
+
+    function draw() {
+      const W = canvas.width, H = canvas.height;
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      // Grid
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 0.5;
+      for (let x = 0; x <= 20; x += 2) {
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(x), pad.top);
+        ctx.lineTo(toCanvasX(x), pad.top + plotH);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= 20; y += 2) {
+        ctx.beginPath();
+        ctx.moveTo(pad.left, toCanvasY(y));
+        ctx.lineTo(pad.left + plotW, toCanvasY(y));
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      for (let x = 0; x <= 20; x += 5) {
+        ctx.fillText(x.toString(), toCanvasX(x), pad.top + plotH + 20);
+      }
+      ctx.fillText('X', pad.left + plotW / 2, pad.top + plotH + 40);
+      ctx.textAlign = 'right';
+      for (let y = 0; y <= 20; y += 5) {
+        ctx.fillText(y.toString(), pad.left - 10, toCanvasY(y) + 4);
+      }
+      ctx.save();
+      ctx.translate(15, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Y', 0, 0);
+      ctx.restore();
+
+      const reg = calcRegression();
+
+      // Regression line
+      if (reg) {
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const y0 = reg.intercept;
+        const y20 = reg.slope * 20 + reg.intercept;
+        ctx.moveTo(toCanvasX(0), toCanvasY(y0));
+        ctx.lineTo(toCanvasX(20), toCanvasY(y20));
+        ctx.stroke();
+
+        // Residuals
+        if (showResiduals) {
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+          ctx.lineWidth = 1.5;
+          for (const p of points) {
+            const predicted = reg.slope * p.x + reg.intercept;
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(p.x), toCanvasY(p.y));
+            ctx.lineTo(toCanvasX(p.x), toCanvasY(predicted));
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Points
+      for (const p of points) {
+        ctx.fillStyle = '#0d9488';
+        ctx.strokeStyle = '#0f766e';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(toCanvasX(p.x), toCanvasY(p.y), 6, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Stats
+      document.getElementById('stat-n').textContent = points.length;
+      if (reg) {
+        document.getElementById('stat-r2').textContent = reg.r2.toFixed(4);
+        document.getElementById('stat-slope').textContent = reg.slope.toFixed(4);
+        document.getElementById('stat-intercept').textContent = reg.intercept.toFixed(4);
+        const sign = reg.intercept >= 0 ? '+' : '-';
+        eqBox.innerHTML = '\u0177 = ' + reg.slope.toFixed(3) + 'x ' + sign + ' ' + Math.abs(reg.intercept).toFixed(3) + '&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;R&sup2; = ' + reg.r2.toFixed(4) + '&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;r = ' + reg.r.toFixed(4);
+      } else {
+        document.getElementById('stat-r2').textContent = '--';
+        document.getElementById('stat-slope').textContent = '--';
+        document.getElementById('stat-intercept').textContent = '--';
+        eqBox.textContent = points.length < 2 ? 'Adaugati cel putin 2 puncte pentru a calcula regresia' : 'Nu se poate calcula regresia (varianta X = 0)';
+      }
+    }
+
+    canvas.addEventListener('click', function(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const cx = (e.clientX - rect.left) * scaleX;
+      const cy = (e.clientY - rect.top) * scaleY;
+      const x = fromCanvasX(cx);
+      const y = fromCanvasY(cy);
+      if (x >= xRange[0] && x <= xRange[1] && y >= yRange[0] && y <= yRange[1]) {
+        points.push({ x, y });
+        draw();
+        addLog('Punct adaugat: (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') | Total: ' + points.length);
+      }
+    });
+
+    document.getElementById('btn-show-residuals').addEventListener('click', function() {
+      showResiduals = !showResiduals;
+      this.textContent = showResiduals ? 'Ascunde reziduuri' : 'Arata reziduuri';
+      draw();
+      addLog(showResiduals ? 'Reziduurile sunt afisate (linii galbene).' : 'Reziduurile au fost ascunse.');
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', function() {
+      points = [];
+      showResiduals = false;
+      document.getElementById('btn-show-residuals').textContent = 'Arata reziduuri';
+      draw();
+      addLog('Toate punctele au fost sterse.');
+    });
+
+    document.getElementById('btn-add-sample').addEventListener('click', function() {
+      for (let i = 0; i < 10; i++) {
+        const x = 2 + Math.random() * 16;
+        const y = 2 + 0.7 * x + (Math.random() - 0.5) * 6;
+        points.push({ x: Math.max(0, Math.min(20, x)), y: Math.max(0, Math.min(20, y)) });
+      }
+      draw();
+      addLog('10 puncte aleatorii adaugate. Total: ' + points.length);
+    });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+     568                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  13.4.6.   Choosing contrasts 2
+                                 It’s useful to follow up the main analysis with contrasts that break down the main effect
+                                 (or effects) and tell us where the differences between groups lie. For one-way independent
+                                 ANOVA, we entered codes that defined the contrasts we want to do. We can follow the
+                                 same procedure for repeated-measures designs. As we have seen before, if we want to look
+                                 at Type III sums of squares (see Jane Superbrain Box 11.1) then we must specify contrasts,
+                                 and the contrasts must also be orthogonal, otherwise the resulting sums of squares will not
+                                 be the Type III ones that we’re expecting.
+                                    Let’s imagine that we predicted that because eyes and testicles resemble human body
+                                 parts, celebrities would be more disgusted by eating them than witchetty grubs and stick
+                                 insects (which are eaten whole and don’t resemble anything very human). Our first con-
+                                 trast might, therefore, compare the fish eye and kangaroo testicle (combined) to the witch-
+                                 etty grub and stick insect (combined). We need a second contrast then to separate the fish
+                                 eye from the kangaroo testicle, and a third contrast to separate the witchetty grub from the
+                                 stick insect. The resulting codes are in Table 13.3.
+
+
+                                 Table 13.3      Orthogonal contrasts for the Animal variable
+
+                                  Group                         Contrast1               Contrast2                         Contrast3
+
+                                  Stick insect                      1                       0                                 -1
+                                  Kangaroo testicle                -1                      -1                                   0
+                                  Fish eye                         -1                       1                                   0
+                                  Witchetty grub                    1                       0                                   1
+
+
+
+                                   To set these orthogonal contrasts (see Chapter 10) we can first create variables represent-
+                                 ing each contrast (which is useful mainly because you can give the contrasts informative
+                                 names), and then bind these variables together and set them as the contrast for Animal:
+                                 PartvsWhole<-c(1, -1, -1, 1)
+                                 TesticlevsEye<-c(0, -1, 1, 0)
+                                 StickvsGrub<-c(-1, 0, 0, 1)
+                                 contrasts(longBush$Animal)<-cbind(PartvsWhole, TesticlevsEye, StickvsGrub)
+
+                                 The first three commands each create a variable relating to a contrast that contains the
+                                 codes for each group from Table 13.3. The final command sets these three variables to be
+                                 the contrasts for Animal. We can check that we have set the contrast correctly by executing
+                                 the name of the variable and looking at the contrast attribute:
+                                 longBush$Animal
+
+                                 attr(,"contrasts")
+                                                            PartvsWhole TesticlevsEye StickvsGrub
+                                 Stick Insect                         1             0          -1
+                                 Kangaroo Testicle                   -1            -1           0
+                                 Fish Eye                            -1             1           0
+                                 Witchetty Grub                       1             0           1
+
+                                 Remembering that positive numbers are compared with negative and a zero means that the
+                                 group is not involved at all, we can clearly see that the first contrast compares the eye and
+                                 testicle (combined) with the stick insect and grub (combined). The second contrast ignores
+
+
+
+
+13-Field_R-4368-Ch-13.indd 568                                                                                                                   29/02/2012 5:50:59 PM
+

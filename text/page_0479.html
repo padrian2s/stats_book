@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Definirea contrastelor proprii in R</h2>
+  <p>Pagina demonstreaza pas cu pas cum se definesc si se aplica contrastele planificate personalizate in R folosind c(), cbind() si contrasts().</p>
+
+  <div class="highlight-box">
+    <strong>Pasii pentru contraste personalizate</strong>:
+    1. contrast1 <- c(-2, 1, 1) (experimental vs. control);
+    2. contrast2 <- c(0, -1, 1) (doza mare vs. doza mica);
+    3. contrasts(viagraData$dose) <- cbind(contrast1, contrast2);
+    4. viagraPlanned <- aov(libido ~ dose, data = viagraData);
+    5. summary.lm(viagraPlanned) - pentru rezultatele contrastelor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ordinea ponderilor</strong>: CRITICA! Primul numar = primul nivel al factorului (Placebo), al doilea = al doilea nivel (Low Dose), al treilea = al treilea nivel (High Dose). Verificati cu levels(factor).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Verificarea contrastelor</strong>: Dupa setare, viagraData$dose afiseaza atributul "contrasts" cu matricea de ponderi. Verificati ca ponderile corespund comparatiilor dorite.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Definirea contrastelor in R urmeaza o procedura clara: creati vectorii de ponderi, legati-i cu cbind(), setati-i ca atribut al factorului cu contrasts(), apoi re-rulati aov(). Este esential ca ordinea ponderilor sa corespunda cu ordinea nivelurilor factorului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>cbind() combina doi vectori coloana intr-o matrice. contrasts() seteaza aceasta matrice ca atribut al factorului. Odata setate, orice model care foloseste acest factor va aplica automat aceste contraste. Scurtatura: contrasts(viagraData$dose) <- cbind(c(-2,1,1), c(0,-1,1)).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Intotdeauna verificati contrastele dupa setare! Erori in ordinea ponderilor duc la comparatii gresite. Greselile frecvente: inversarea semnelor, gresirea ordinii grupurilor, uitarea de a re-rula aov() dupa schimbarea contrastelor.</p>
+    </div>
+  </div>
+</div>

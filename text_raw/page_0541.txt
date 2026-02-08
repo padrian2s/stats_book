@@ -1,0 +1,59 @@
+     506                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 calculations that go on behind the scenes. The reason for doing this is that it should help
+                                 you to understand what the output of the analysis means.
+                                    Two-way ANOVA is conceptually very similar to one-way ANOVA. Basically, we still
+                                 find the total sum of squared errors (SST) and break this variance down into variance that
+                                 can be explained by the experiment (SSM) and variance that cannot be explained (SSR).
+                                 However, in two-way ANOVA, the variance explained by the experiment is made up of not
+                                 one experimental manipulation but two. Therefore, we break the model sum of squares
+                                 down into variance explained by the first independent variable (SSA), variance explained
+                                 by the second independent variable (SSB) and variance explained by the interaction of these
+                                 two variables (SSA × B) – see Figure 12.3.
+
+
+
+
+        FIGURE 12.3
+        Breaking down the                                                       SST
+        variance in two-                                                  Total Variability
+        way ANOVA
+
+
+
+
+                                                                        SSM                                   SSR
+                                                              Variance Explained by the                    Unexplained
+                                                                     Experiment                             Variability
+
+
+
+
+                                                         SSA               SSB                        SSA×B
+                                                      Variance          Variance               Variance Explained
+                                                     Explained by      Explained by                    by the
+                                                      Variable A        Variable B            Interaction of A and B
+
+
+
+
+                                  12.4.1.   Total sums of squares (SST) 2
+                                 We start off in the same way as we did for a one-way ANOVA. That is, we calculate how
+                                 much variability there is between scores when we ignore the experimental condition from
+                                 which they came. Remember from one-way ANOVA (equation (10.4)) that SST is calcu-
+                                 lated using the following equation:
+
+                                           N
+                                   SST = ∑ ( xi − xgrand )2
+                                          i =1
+
+                                       = sgrand
+                                          2
+                                                ( N − 1)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 506                                                                                                                           29/02/2012 6:31:23 PM
+

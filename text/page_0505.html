@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Introducerea datelor in R - Cod complet si dataframe-ul rezultat</h2>
+  <p>Pagina prezinta codul R complet pentru introducerea datelor Viagra cu covariabila si afiseaza dataframe-ul rezultat cu toate cele 30 de observatii.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R pentru introducerea datelor</strong>:
+    libido &lt;- c(3,2,5,2,2,2,7,2,4,7,5,3,4,4,7,5,4,9,2,6,3,4,4,4,6,4,6,2,8,5);
+    partnerLibido &lt;- c(4,1,5,1,2,2,7,4,5,5,3,1,2,2,6,4,2,1,3,5,4,3,3,2,0,1,3,0,1,0);
+    dose &lt;- c(rep(1,9), rep(2,8), rep(3,13));
+    dose &lt;- factor(dose, levels=c(1:3), labels=c("Placebo","Low Dose","High Dose"));
+    viagraData &lt;- data.frame(dose, libido, partnerLibido).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functia rep()</strong>: rep(valoare, numar) repeta o valoare de un numar specificat de ori. rep(1,9) creeaza 9 de unu-uri, rep(2,8) creeaza 8 de doi-uri, rep(3,13) creeaza 13 de trei-uri. Combinat cu c(), creeaza vectorul complet de codificare a grupurilor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Dataframe-ul rezultat</strong>: 30 de randuri cu 3 coloane: dose (factor cu 3 niveluri), libido (numeric), partnerLibido (numeric). Primele 9 randuri sunt Placebo, randurile 10-17 sunt Low Dose, randurile 18-30 sunt High Dose.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Codul demonstreaza procesul complet de creare a datelor in R: crearea vectorilor individuali, conversia variabilei categoriale in factor cu etichete, si combinarea intr-un dataframe. Functia rep() este utila pentru crearea eficienta a vectorilor de codificare a grupurilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Conversia in factor este esentiala: R trebuie sa stie ca "dose" este o variabila categorica (factor), nu numerica. Fara aceasta conversie, R ar trata doza ca variabila continua in analiza. Ordinea nivelurilor factorului (levels) determina grupul de referinta implicit.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Alternativ, datele pot fi incarcate direct din fisier: viagraData &lt;- read.delim("ViagraCovariate.dat", header=TRUE). Verificati mereu structura datelor cu str(viagraData) si head(viagraData) dupa incarcare. Asigurati-va ca variabilele categoriale sunt de tip factor.</p>
+    </div>
+  </div>
+</div>

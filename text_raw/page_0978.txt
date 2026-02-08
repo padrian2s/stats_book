@@ -1,0 +1,69 @@
+                REFEREN C E S                                                                                                                 943
+
+
+                Efron, B., & Tibshirani, R. (1993).          Field, A. P. (2009). Discovering              analysis of variance. Journal of the
+                    An introduction to the bootstrap:           statistics using SPSS: And sex and         American Statistical Association,
+                    Chapman & Hall.                             drugs and rock ’n’ roll (3rd ed.).         32, 675–701.
+                Enders, C. K., & Tofighi, D. (2007).            London: Sage.                           Gallup, G. G. J., Burch, R. L.,
+                    Centering predictor variables in         Field, A. P., & Davey, G. C. L.               Zappieri, M. L., Parvez, R.,
+                    cross-sectional multilevel models:          (1999). Reevaluating evaluative            Stockwell, M., & Davis, J. A.
+                    A new look at an old issue.                 conditioning: A nonassociative             (2003). The human penis as
+                    Psychological Methods, 12(2),               explanation of conditioning                a semen displacement device.
+                    121–138.                                    effects in the visual evaluative           Evolution and Human Behavior,
+                Eriksson, S.-G., Beckham, D., &                 conditioning paradigm. Journal of          24, 277–289.
+                    Vassell, D. (2004). Why are                 Experimental Psychology –               Games, P. A. (1983). Curvilinear
+                    the English so shit at penalties?           Animal Behavior Processes, 25(2),          transformations of the dependent
+                    A review. Journal of Sporting               211–224.                                   variable. Psychological Bulletin,
+                    Ineptitude, 31, 231–1072.                Field, A. P., & Hole, G. J. (2003).           93(2), 382–387.
+                Erlebacher, A. (1977). Design and               How to design and report                Games, P. A. (1984). Data
+                    analysis of experiments contrasting         experiments. London: Sage.                 transformations, power, and skew:
+                    the within- and between-subjects         Field, A. P., & Miles, J. N. V. (2010).       A rebuttal to Levine and Dunlap.
+                    manipulations of the independent            Discovering statistics using SAS:          Psychological Bulletin, 95(2),
+                    variable. Psychological Bulletin,           And sex and drugs and rock ’n’ roll.       345–347.
+                    84, 212–219.                                London: Sage.                           Games, P. A., & Lucas, P. A.
+                Eysenck, H. J. (1953). The structure         Field, A. P., & Moore, A. C.                  (1966). Power of the analysis of
+                    of human personality. New York:             (2005). Dissociating the effects           variance of independent groups
+                    Wiley.                                      of attention and contingency               on non-normal and normally
+                Fesmire, F. M. (1988). Termination              awareness on evaluative                    transformed data. Educational and
+                    of intractable hiccups with                 conditioning effects in the visual         Psychological Measurement, 26,
+                    digital rectal massage. Annals of           paradigm. Cognition and Emotion,           311–327.
+                    Emergency Medicine, 17(8), 872.             19(2), 217–243.                         Gelman, A., & Hill, J. (2007). Data
+                Field, A. P. (2000). Discovering             Fienberg, S. E., Stigler, S. M., &            analysis using regression and
+                    statistics using SPSS for Windows:          Tanur, J. M. (2007). The William           multilevel/hierarchical models.
+                    Advanced techniques for the                 Kruskal Legacy: 1919–2005.                 Cambridge: Cambridge University
+                    beginner. London: Sage.                     Statistical Science, 22(2), 255–261.       Press.
+                Field, A. P. (2001). Meta-analysis of        Fisher, R. A. (1921). On the probable      Girden, E. R. (1992). ANOVA:
+                    correlation coefficients: A Monte           error of a coefficient of correlation      Repeated measures. Sage University
+                    Carlo comparison of                         deduced from a small sample.               Paper Series on Quantitative
+                    fixed- and random-effects                   Metron, 1, 3–32.                           Applications in the Social Sciences,
+                    methods. Psychological Methods,          Fisher, R. A. (1922). On the                  07-084. Newbury Park, CA: Sage.
+                    6(2), 161–180.                              interpretation of chi square            Glass, G. V. (1966). Testing
+                Field, A. P. (2005a). Intraclass                from contingency tables, and               homogeneity of variances.
+                    correlation. In B. Everitt & D. C.          the calculation of P. Journal of           American Educational Research
+                    Howell (Eds.), Encyclopedia of              the Royal Statistical Society, 85,         Journal, 3(3), 187–190.
+                    statistics in behavioral science (Vol.      87–94.                                  Glass, G. V., Peckham, P. D.,
+                    2, pp. 948–954). Hoboken. NJ:            Fisher, R. A. (1925). Statistical             & Sanders, J. R. (1972).
+                    Wiley.                                      methods for research workers.              Consequences of failure to meet
+                Field, A. P. (2005b). Is the meta-analysis      Edinburgh: Oliver & Boyd.                  assumptions underlying the fixed
+                    of correlation coefficients accurate     Fisher, R. A. (1925/1991). Statistical        effects analyses of variance and
+                    when population correlations vary?          methods, experimental design,              covariance. Review of Educational
+                    Psychological Methods, 10(4),               and scientific inference. Oxford:          Research, 42(3), 237–288.
+                    444–467.                                    Oxford University Press. (This          Graham, J. M., Guthrie, A. C.,
+                Field, A. P. (2005c). Sir Ronald                reference is for the 1991 reprint.).       & Thompson, B. (2003).
+                    Aylmer Fisher. In B. S. Everitt &        Fisher, R. A. (1956). Statistical             Consequences of not interpreting
+                    D. C. Howell (Eds.), Encyclopedia           methods and scientific inference.          structure coefficients in published
+                    of statistics in behavioral science         New York: Hafner.                          CFA research: A reminder.
+                    (Vol. 2, pp. 658–659). Hoboken.          Flanagan, J. C. (1937). A proposed            Structural Equation Modeling,
+                    NJ: Wiley.                                  procedure for increasing the               10(1), 142–153.
+                Field, A. P. (2006). The behavioral             efficiency of objective tests.          Grayson, D. (2004). Some myths and
+                    inhibition system and the                   Journal of Educational Psychology,         legends in quantitative psychology.
+                    verbal information pathway                  28, 17–21.                                 Understanding Statistics, 3(1),
+                    to children’s fears. Journal of          Friedman, M. (1937). The use of               101–134.
+                    Abnormal Psychology, 115(4),                ranks to avoid the assumption           Green, S. B. (1991). How many subjects
+                    742–752.                                    of normality implicit in the               does it take to do a regression
+
+
+
+
+24-Field-4368-References.indd 943                                                                                                     29/02/2012 6:01:49 PM
+

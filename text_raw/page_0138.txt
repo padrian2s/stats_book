@@ -1,0 +1,61 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                                              103
+
+
+
+                3.8. Saving data 1
+                Having spent hours typing in data, you might want to save it. As with importing data,
+                you can export data from R in a variety of formats. Again, for the sake of flexibility we
+                recommend exporting to tab-delimited text or CSV (see R’s Souls’ Tip 3.11) because these
+                formats can be imported easily into a variety of different software packages (Excel, SPSS,
+                SAS, STATA, etc.). To save data as a tab-delimited file, we use the write.table() command
+                and for a CSV we can use write.csv().
+                  The write.table() command takes the general form:
+                write.table(dataframe, "Filename.txt", sep="\t", row.names = FALSE)
+
+                We replace dataframe with the name of the dataframe that we would like to save and
+                “Filename.txt” with the name of the file.7 The command sep=“” sets the character to be
+                used to separate data values: whatever you place between the “” will be used to separate
+                data values. As such, if we want to create a CSV file we could write sep = “,” (which tells
+                R to separate values with a comma), but to create a tab-delimited text file we would write
+                sep = “\t” (where we have written \t between quotes, which represents the tab key), and
+                we could also create a space-delimited text file by using sep = “ ” (note that there is a space
+                between the quotes). Finally, row.names = FALSE just prevents R from exporting a column
+                of row numbers (the reason for preventing this is because R does not name this column so
+                it throws the variable names out of sync). Earlier on we created a dataframe called metal-
+                lica. To export this dataframe to a tab-delimited text file called Metallica Data.txt, we
+                would execute this command:
+                write.table(metallica, "Metallica Data.txt", sep="\t", row.names = FALSE)
+
+                The write.csv() command takes the general form:
+                write.csv(dataframe, "Filename.csv")
+
+                As you can see, it is much the same as the write.table() function. In fact, it is the write.
+                table() function but with sep = “,” as the default.8 So, to save the metallica dataframe as a
+                CSV file we can execute:
+                write.csv(metallica, "Metallica Data.csv")
+
+
+
+                3.9. Manipulating data 3
+                    3.9.1.   Selecting parts of a dataframe 2
+                Sometimes (especially with large dataframes) you might want to select only a small portion
+                of your data. This could mean choosing particular variables, or selecting particular cases.
+                One way to achieve this goal is to create a new dataframe that contains only the variables
+                or cases that you want. To select cases, we can execute the general command:
+                newDataframe <- oldDataframe[rows, columns]
+
+                7
+                  Remember that if you have not set a working directory during your session then this filename will need to in-
+                clude the full location information. For example, “C:/Users/Andy F/Documents/Data/R Book Examples/Filename.
+                txt” or “~/Documents/Data/R Book Examples/Filename.txt” in MacOS. Hopefully, it is becoming ever clearer
+                why setting the working directory is a good thing to do.
+                8
+                  If you live in certain parts of western Europe, you might want to use write.csv2() instead which outputs the file
+                in the format conventional for that part of the world: it uses ‘;’ to separate values, and ‘,’ instead of ‘.’ to represent
+                the decimal point.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 103                                                                                                               28/02/2012 3:24:56 PM
+

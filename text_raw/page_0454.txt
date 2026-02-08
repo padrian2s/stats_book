@@ -1,0 +1,58 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                   419
+
+
+                we have to use the final comparison to make sense of the experimental conditions. For
+                the Viagra data the final comparison looked at whether the two experimental groups dif-
+                fer (i.e., is the mean of the high-dose group significantly different from the mean of the
+                low-dose group?). If this comparison turns out to be significant then we can conclude that
+                having a high dose of Viagra significantly affected libido compared to having a low dose.
+                If the comparison is non-significant then we have to conclude that the dosage of Viagra
+                made no significant difference to libido. In this latter scenario it is likely that both doses
+                affect libido more than placebo, whereas the former case implies that having a low dose
+                may be no different than having a placebo. However, the word implies is important here:
+                it is possible that the low-dose group might not differ from the placebo. To be completely
+                sure we must carry out post hoc tests.
+
+
+
+                  10.4.2.   Defining contrasts using weights 2
+                Hopefully by now you have got some idea of how to plan which comparisons to do (i.e., if
+                your brain hasn’t exploded by now). Much as I’d love to tell you that all of the hard work
+                is now over and R will magically carry out the comparisons that you’ve selected, it won’t.
+                To get R to carry out planned comparisons we need to tell it which groups we would like
+                to compare, and doing this can be quite complex. In fact, when we carry out contrasts we
+                assign values to certain variables in the regression model (sorry, I’m afraid that I have to
+                start talking about regression again) – just as we did when we used dummy coding for the
+                main ANOVA. To carry out contrasts we assign certain values to the dummy variables in
+                the regression model. Whereas before we defined the experimental groups by assigning the
+                dummy variables values of 1 or 0, when we perform contrasts we use different values to
+                specify which groups we would like to compare. The resulting coefficients in the regres-
+                sion model (b2 and b1) represent the comparisons in which we are interested. The values
+                assigned to the dummy variables are known as weights.
+                   This procedure can seem horribly confusing, but there are a few basic rules for assigning
+                values to the dummy variables to obtain the comparisons you want. I will explain these
+                simple rules before showing how the process actually works. Remember the previous sec-
+                tion when you read through these rules, and remind yourself of what I mean by a ‘chunk’
+                of variation.
+
+                    MM   Rule 1: Choose sensible comparisons. Remember that you want to compare only two
+                         chunks of variation and that if a group is singled out in one comparison, that group
+                         should be excluded from any subsequent contrasts.
+                    MM   Rule 2: Groups coded with positive weights will be compared against groups coded
+                         with negative weights. So, assign one chunk of variation positive weights and the
+                         opposite chunk negative weights.
+                    MM   Rule 3: The sum of weights for a comparison should be zero. If you add up the
+                         weights for a given contrast the result should be zero.
+                    MM   Rule 4: If a group is not involved in a comparison, automatically assign it a weight of
+                         0. If we give a group a weight of 0 then this eliminates that group from all calculations.
+                    MM   Rule 5: For a given contrast, the weights assigned to the group(s) in one chunk of
+                         variation should be equal to the number of groups in the opposite chunk of variation.
+
+                  OK, let’s follow some of these rules to derive the weights for the Viagra data. The first
+                comparison we chose was to compare the two experimental groups against the control:
+
+
+
+
+10-Field_R-4368-Ch-10.indd 419                                                                                        29/02/2012 6:16:40 PM
+

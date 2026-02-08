@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Regresia multiplă în R Commander — Exemplul Album Sales 2</h2>
+  <p>Pagina prezintă exemplul practic de regresie multiplă cu trei predictori: publicitate, airplay și atractivitate. Se descriu variabilele și setul de date Album Sales 2.dat cu 200 de albume.</p>
+
+  <div class="definition-box">
+    <strong>Variabilele din model:</strong> (1) adverts = buget publicitar (mii £); (2) airplay = difuzări Radio 1 în săptămâna dinainte; (3) attract = atractivitatea trupei (scală 0-10, modul eșantionului); (4) sales = vânzări (mii albume).
+  </div>
+  <div class="highlight-box">
+    <strong>Abordare ierarhică:</strong> Model 1: doar adverts (predictor cunoscut din cercetări anterioare). Model 2: adverts + airplay + attract (se adaugă predictori noi). Se compară R² între modele pentru a vedea îmbunătățirea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Executivul companiei de discuri extinde modelul adăugând difuzarea radio și atractivitatea trupei. Abordarea ierarhică introduce mai întâi predictorul confirmat (publicitate), apoi cei noi. Acest lucru permite evaluarea contribuției incrementale a noilor predictori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Atractivitatea este măsurată ca modul (valoarea cea mai frecventă) al ratingurilor, nu media — un detaliu metodologic interesant care evită influența valorilor extreme. Regresia ierarhică permite testarea „Ce adaugă variabilele noi peste ceea ce știam deja?"</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Structurați datele cu variabile în coloane și observații în rânduri. Verificați datele vizual după import. În R Commander: Statistics → Fit models → Linear regression, selectând variabilele corespunzătoare pentru fiecare model.</p>
+    </div>
+  </div>
+</div>

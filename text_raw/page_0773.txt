@@ -1,0 +1,62 @@
+     738                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 If you have used a robust MANOVA (Output 16.9) then you might report this as follows:
+
+                                      A MANOVA was conducted on the ranked data using Munzel and Brunner’s (2000)
+                                       method, implemented in R using the mulrank() function (Wilcox, 2005). There was no
+                                       significant main effect of the type of treatment on outcomes of OCD, F = 1.64, p = .168.
+                                      A MANOVA was conducted on the ranked data using Choi and Marden’s (1997)
+                                       method, implemented in R using the cmanova() function (Wilcox, 2005). There was
+                                       no significant main effect of the type of treatment on outcomes of OCD, H(4) = 9.06,
+                                       p = .060.
+
+
+
+                                 16.9. Following up MANOVA with
+                                 discriminant analysis 3
+                                 I mentioned earlier on that a significant MANOVA could be followed up using either uni-
+                                 variate ANOVA or discriminant analysis (sometimes called discriminant function analysis or
+                                 DFA for short). In the example in this chapter, the univariate ANOVAs were not a useful
+                                 way of looking at what the multivariate tests showed because the relationship between
+                                 dependent variables is obviously having an effect. However, these data were designed espe-
+                                 cially to illustrate how the univariate ANOVAs should be treated cautiously and in real life
+                                 a significant MANOVA is likely to be accompanied by at least one significant ANOVA.
+                                 However, this does not mean that the relationship between dependent variables is not
+                                 important, and it is still vital to investigate the nature of this relationship. Discriminant
+                                 analysis is the best way to achieve this, and I strongly recommend that you follow up a
+                                 MANOVA with both univariate tests and discriminant analysis if you want to fully under-
+                                 stand your data.
+                                    In discriminant analysis we look to see how we can best separate (or discriminate) a set
+                                 of groups using several predictors (so it is a little like logistic regression but where there
+                                 are several groups rather than two).7 In some senses it might seem as though we’re doing
+                                 the reverse of the MANOVA: in MANOVA we predicted a set of outcome measures from
+                                 a grouping variable, whereas in DFA we predict a grouping variable from a set of outcome
+                                 measures. However, the basic underlying principles of these tests are the same: remember
+                                 that when we looked at the theory of MANOVA we saw that it works by identifying linear
+                                 variates that best differentiate the groups, and these ‘linear variates’ are the ‘functions’ in
+                                 discriminant function analysis.
+                                    Discriminant analysis is quite straightforward in R: you use the lda() function from the
+                                 MASS package. The basic format of this function is:
+                                 newModel<-lda(Group ~ Predictor(s), data = dataFrame, prior = prior probabilities,
+                                 na.action = "na.omit")
+
+                                 There are a host of other options that you can use (execute ?lda for more information),
+                                 but within the context of MANOVA this is all we really need. Within the function, Group
+                                 is the name of the variable in your dataframe that contains the groups that you’re trying
+                                 to discriminate, and Predictor(s) is a list of continuous variables from which you are trying
+                                 to make the discrimination. This creates a formula for a linear model (just as we have seen
+                                 many times in this book). So, if you’re using a single predictor your model might be speci-
+                                 fied as Group ~ Predictor, but with two or more predictors you simply add each predictor
+
+                                 7
+                                   In fact, I could have just as easily described discriminant analysis rather than logistic regression in
+                                 Chapter 8 because they are different ways of achieving the same end result. However, logistic regres-
+                                 sion has far fewer restrictive assumptions and is generally more robust, which is why I have limited
+                                 the coverage of discriminant analysis to this chapter.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 738                                                                                                                     29/02/2012 6:33:47 PM
+

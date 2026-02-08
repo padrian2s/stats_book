@@ -1,0 +1,58 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                 663
+
+
+                    MM   outcome is a variable that contains the scores for the outcome measure (in this case drug).
+                    MM   predictor is a variable that tells us to which group a score belongs (in this case sun-
+                         dayBDI or wedsBDI).
+                    MM   dataFrame is the name of the dataframe containing the aforementioned variables.
+                    MM   paired = FALSE determines whether or not you want to do the Wilcoxon test
+                         on matched (in which case include paired = TRUE) or independent samples (in
+                         which case exclude the option because this is the default or include paired =
+                         FALSE).
+
+                  However, if you have the data for different groups stored in two columns, then the wil-
+                cox.test() function takes this form:
+                newModel<-wilcox.test(scores group 1, scores group 2, paired = FALSE/TRUE)
+
+                in which the options are the same as before except that:
+
+                    MM   scores group 1 is a variable that contains the scores for the first group.
+                    MM   scores group 2 is a variable that contains the scores for the second group.
+
+                  In both forms of the function, there are additional options that can be specified (but do
+                not need to be). These are:
+
+                    MM   alternative = c(“two.sided”/“less”/“greater”): This option determines whether you’re
+                         doing a two-tailed test, which is the default and happens if we don’t include this
+                         option. If you want to do a one-tailed test then you need to include the option alter-
+                         native = “less” (if you predict that the difference between means will be less than
+                         zero) or alternative = “greater” (if you predict that the difference between means will
+                         be greater than zero).
+                    MM   mu = 0: A difference between groups of zero is the default null hypothesis, but can
+                         be changed. For example, including mu = 5 would test the null hypothesis that the
+                         difference between groups is different to 5.
+                    MM   exact: By default the function does an exact test (exact = TRUE). You can switch this
+                         option off by including exact = FALSE.
+                    MM   correct: By default the function does a continuity correction (correct = TRUE); but if
+                         you don’t want one include correct = FALSE.
+                    MM   conf.level = 0.95: This determines the alpha level for the p-value and confidence
+                         intervals. By default it is 0.95 (for 95% confidence intervals), but if you want to use
+                         a different value, say 99%, you could include conf.level = 0.99.
+                    MM   na.action: If you have complete data (as we have here) you can exclude this option,
+                         but if you have missing values (i.e., NAs in the dataframe) then it can be useful to
+                         use na.action = na.exclude, which will exclude all cases with missing values – see R’s
+                         Souls’ Tip 7.1).
+
+                   Therefore, to compute a basic Wilcoxon test for our Sunday data we could execute:
+                sunModel<-wilcox.test(sundayBDI ~ drug, data = drugData)
+                sunModel
+
+                For the Wednesday data we need only change the name of the outcome variable:
+                wedModel<-wilcox.test(wedsBDI ~ drug, data = drugData)
+                wedModel
+
+
+
+
+15-Field_R-4368-Ch-15.indd 663                                                                                         29/02/2012 6:32:32 PM
+

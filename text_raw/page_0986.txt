@@ -1,0 +1,72 @@
+                 INDEX                                                                                                                             951
+
+
+                 factorial designs, 499–500                     graphs cont.                               identity matrices, 701, 919
+                 false discovery rate (FDR), 430–1                   overplotting, 130–1                   ifelse(), 198
+                 falsification, 6, 918                               process using Facebook research       I’m a Celebrity, Get Me Out of Here!:
+                 familywise error rate, 399–400, 428, 918                 data, 133–6                            repeated-measures designs, 556–82
+                 Fesmire, F.M., 165                                  saving, 131–2, 133                    independence: assumption of, 168,
+                 Fidell, L., 698                                     stats and geoms, 128–9                      860, 919
+                 Field, A.P., 582, 603                               themes and options, 161–3             independent design, 16, 17, 361, 914
+                 Field, A.P. and Hole, G.J., 53, 396              good and bad, 117–20                     independent variables, 7, 8, 920
+                 Fienberg, S.E. et al, 574                        histograms, 19–27, 142–4                 inferential staistics, 50
+                 first-order autoregressive (AR(1))               line graphs, 155–61                      interaction graphs, 516
+                       covariance structure, 869, 898, 913        scatterplots, 136–41                     Internet addiction: factor analysis, 797
+                 Fisher, Ronald A., 50, 51, 52, 56, 210         Grayson, D., 799                           interval variables, 9–10, 11
+                 Fisher’s exact test, 816                       Green, S.B., 274                           intraclass correlation, 859
+                 fitting statistical models to the data, 28–9   Greenhouse, S.W. and Geisser, S., 554,     is.na(), 196
+                 fixed coefficients, 863, 918                        570, 918                              iterative processes, 322
+                 fixed effects, 862                             group mean centring, 871, 918
+                 fixed intercepts, 863, 918                     growth curves, 892–904, 918                Japanese quail sperm count
+                 fixed slopes, 863, 918                         Guadagnoli, E. and Velicer, W.F.,            confidence intervals, 43–5, 46, 48
+                 fixed variables, 863, 918                           760, 769                                one-way ANOVA, 460–1
+                 forced entry regression, 264                                                                using Wilcoxon signed-rank test, 674
+                 frequency distributions, 19–27, 918            harmonic means, 918–19                     Jolliffe, I.T., 762
+                    normality                                   Harry Potter invisibility cloak: robust    Jolliffe’s criterion, 764
+                       checking visually, 169–73                     ANCOVA, 485–90                        Jonckheere-Tepstra test, 684–6
+                    and probabilty, 25–7                        Hartley’s Fmax, 189, 919                     effect size, 685
+                 Friedman’s ANOVA, 686–92, 918                  hat values, 269–70, 919                      reporting, 686
+                    effect size, 692                            hearing and loud concerts: homogeneity     Journal of Youth and Adolescence, 346
+                    inputting data, 689–90                           of variance, 185–6
+                    output, 691                                 heavy metal and suicide risk: logistic     Kahneman, Daniel, 894
+                    post hoc tests, 691                              regression, 345                       Kaiser-Meyer-Olkin (KMO) measure of
+                    in R, 690–1                                 heterogeneity of regression, 467                sampling adequacy, 769–70, 776
+                    in R Commander, 690                         hiccups: line graphs, 155–8                Kaiser’s alpha factoring, 759
+                    reporting, 692                              hierarchical data, 856–8                   Kaiser’s criterion, 762, 764
+                    theory, 688–9                                 three-level, 857–8                       Kass, R.A. and Tinsley, H.E., 769
+                 function for values of R2, 334                   two-level, 856–7                         Kellett et al, 861
+                                                                hierarchical regression, 264               Kendall’s tau, 215, 225–6, 233
+                 G*Power, 59                                    histograms, 19–27, 142–4, 919              Kerns, G.J., 776
+                 Gallup, G.G.J. et al, 454, 461                   and outliers, 143–4, 190–1               Keselman, H.J. and Keselman, J., 553
+                 Games, P.A., 193                                 and Q-Q plots, 172                       Kline, P., 799
+                 generalization, 918                              see also normal distributions            Kreft, I.G.G. et al, 872
+                 Girden, E.R., 554                              Hoaglin, D. and Welsch, R., 270            Kreft, I.G.G. and de Leeuw, J.,
+                 Glass, G.V., 186                               Hochberg, Y., 429                               870–1, 872
+                 Glass, G.V. et al, 193                         Holm, S., 429, 430                         Kruskal, William, 674, 675
+                 Glastonbury Music Festival                     Hommel, G., 429                            Kruskal-Wallis test, 674–84, 686
+                   dummy coding, 302–5                          homogeneity of regression slopes,            exploratory analyses, 67–9
+                   one-way ANOVA, 460                                466–7, 483–4, 919                       inputting, 677–9
+                 goodness of fit, 918                           homogeneity of variance, 168, 185–90,        output, 680–1
+                 grand mean, 364                                     412, 413, 919                           post hoc tests, 681–4
+                 grand mean centring, 871, 918                    Hartley’s Fmax, 189                        in R, 679–80
+                 grand variance, 918                              Levene’s test, 186–9                       in R Commander, 679
+                 graphics window, 918                           homoscedasticity, 272, 919                   theory, 675–7
+                 graphs                                         horoscopes: loglinear analysis, 853–4      kurtosis, 20, 21, 174, 176
+                   bar charts, 149–55                           Hosmer, D.W. and Lameshow, S.,
+                   boxplots, 144–8                                   317, 919                              Lacourse, E. et al, 345, 346, 358
+                   density plots, 148–9                         Hotelling, Harold, 716                     lady tasting tea: testing research
+                   with ggplot2, 121–36                         Hotelling’s T², 716                              questions, 50, 51
+                     aesthetics, 123, 124–5, 125–6              human penis: one-way ANOVA, 454            latent variables, 750
+                     anatomy of, 123, 127–8                     Hume, David, 14                            leptokurtic distributions, 21
+                     faceting, 130–1                            Huynh-Feldt correction, 554, 570, 919      levels of measurement, 8–11
+                     filename, 132                              hypotheses, 4–5, 7, 28–9                   Levene’s test, 186–9, 190
+                     geoms (geometric objects), 121–2,            alternative (experimental) hypotheses,      output, 188
+                          123, 124–5                                   28, 913                                in R, 187–8
+                     layers, 121–2                                directional, 28–9                           in R Commander, 187
+                     legends, 144                                 null hypotheses, 28                         reporting, 188–9
+
+
+
+
+25-Field-4368-Index.indd 951                                                                                                               29/02/2012 6:02:08 PM
+

@@ -1,0 +1,42 @@
+     820                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   The columns represent whether the training was done using food or affection, and the
+                                 rows show whether the animal danced (the second row) or not (the first row). As you can
+                                 see, this method of data entry is a fair bit easier than entering the raw data.
+
+
+
+                                  18.6.3.   Running the analysis with R Commander 1
+                                 As always, import the data, using Data⇒Import data⇒from text file, clipboard, or URL…
+                                 (see section 3.7.3) click on      and choose the file cats.dat. To do a chi-square test, select
+                                 Statistics⇒Proportions⇒Two-sample proportions test… to open the dialog box in Figure
+                                 18.2. Pick the variable in the list labelled Groups (pick one) that defines the difference
+                                 between the groups (in our case, that’s Training), and the outcome variable from the list
+                                 labelled Response Variable (pick one) (in our case, that’s whether or not the cat danced,
+                                 Dance).
+                                    You should probably leave the default option of a two-sided test as it is (although if you
+                                 have predicted a direction of the effect you could choose to test whether or not the differ-
+                                 ence will be bigger (Difference > 0) or smaller (Difference < 0) than zero. You can choose
+                                 the type of test: Normal approximation produces the Pearson chi-square test whereas
+                                 Normal approximation with continuity correction produces the Yates correction to the
+                                 chi-square test.
+                                    When you click on          Output 18.1 is produced. The first part of the output shows
+                                 a table that gives the percentages for each of the types of training; so when affection was
+                                 used as a reward, 29.6% of the cats danced, but when food was used as a reward, 73.7%
+                                 of the cats danced.
+                                    The second part of the output shows the chi-squared test. The chi-square value of 25.36,
+                                 with 1 degree of freedom, is highly significant because the p-value is less than .05 (in fact,
+                                 it is .000000477). You can rerun the analysis with Yates’s correction.
+
+
+        FIGURE 18.2
+        The chi-square
+        test using R
+        Commander
+
+
+
+
+18-Field_R-4368-Ch-18.indd 820                                                                                                              29/02/2012 6:39:45 PM
+

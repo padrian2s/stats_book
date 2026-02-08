@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Introducerea datelor Viagra in R</h2>
+  <p>Pagina demonstreaza cum se introduc datele exemplului Viagra direct in R si cum se creeaza un dataframe cu variabilele necesare.</p>
+
+  <div class="highlight-box">
+    <strong>Codul R pentru introducerea datelor</strong>:
+    libido <- c(3,2,1,1,4,5,2,4,2,3,7,4,5,3,6);
+    dose <- gl(3,5, labels = c("Placebo", "Low Dose", "High Dose"));
+    viagraData <- data.frame(dose, libido).
+  </div>
+
+  <div class="definition-box">
+    <strong>gl()</strong>: Functie R care genereaza un factor cu un numar specificat de niveluri si repetitii. gl(3,5) creeaza un factor cu 3 niveluri, fiecare cu 5 observatii. Parametrul labels atribuie etichete nivelurilor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Structura datelor</strong>: Format lung - 15 randuri cu doua coloane: dose (factor cu 3 niveluri) si libido (variabila numerica). Codarea: 1 = Placebo, 2 = Low Dose, 3 = High Dose.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Datele pentru ANOVA one-way se introduc in format lung: o coloana pentru variabila dependenta (libido) si o coloana factor pentru variabila independenta (dose). Functia gl() este utila pentru crearea rapida a factorilor cu niveluri echilibrate. Alternativ, datele pot fi citite din fisierul Viagra.dat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formatul lung este cel standard in R pentru ANOVA: fiecare rand este o observatie cu grupul asociat. Variabila de grupare TREBUIE sa fie de tip factor, nu numerica. Functia gl() creeaza automat un factor, dar daca cititi din fisier, poate fi nevoie sa convertiti cu factor().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna structura datelor cu str(dataframe). Asigurati-va ca variabila de grupare este factor: is.factor(viagraData$dose). Ordinea nivelurilor factorului afecteaza contrastele si codarea dummy.</p>
+    </div>
+  </div>
+</div>

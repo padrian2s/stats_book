@@ -1,0 +1,66 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                           615
+
+
+                    MM   type = 3: This tells ezANOVA that we want Type III sums of squares.
+                    MM   detailed = TRUE: This tells ezANOVA to produced a detailed output (i.e., one that
+                         includes sums of squares).
+
+                Executing the second command (speedModel) simply prints the model to the console.
+                $ANOVA
+                           Effect DFn DFd   SSn   SSd    F        p p<.05      ges
+                       (Intercept) 1 18 846249.8 760 2.00e+04 7.01e-29 * 9.94e-01
+                            gender 1 18      0.2 760 4.74e-03 9.46e-01    4.07e-05
+                             looks 2 36 20779.6 883 4.24e+02 9.59e-26 * 8.09e-01
+                      gender:looks 2 36   3944.1 883 8.04e+01 5.23e-14 * 4.45e-01
+                       personality 2 36 23233.6 1274 3.28e+02 7.69e-24 * 8.26e-01
+                gender:personality 2 36   4420.1 1274 6.24e+01 1.97e-12 * 4.74e-01
+                 looks:personality 4 72   4055.3 1993 3.66e+01 1.10e-16 * 4.52e-01
+                 gender:looks:pers 4 72   2669.7 1993 2.41e+01 1.11e-12 * 3.52e-01
+
+                $'Mauchly's Test for Sphericity'
+                                    Effect     W     p p<.05
+                3                    looks 0.960 0.708
+                4             gender:looks 0.960 0.708
+                5              personality 0.929 0.536
+                6       gender:personality 0.929 0.536
+                7        looks:personality 0.613 0.534
+                8 gender:looks:personality 0.613 0.534
+
+                $'Sphericity Corrections'
+                                  Effect GGe    p[GG] p[GG]<.05 HFe p[HF] p[HF]<.05
+                                   looks 0.962 7.62e-25 *     1.074 9.59e-26      *
+                            gender:looks 0.962 1.49e-13 *     1.074 5.23e-14      *
+                             personality 0.934 2.06e-22 *     1.038 7.69e-24      *
+                      gender:personality 0.934 9.44e-12 *     1.038 1.97e-12      *
+                       looks:personality 0.799 9.00e-14 *     0.992 1.43e-16      *
+                gender:looks:personality 0.799 1.47e-10 *     0.992 1.34e-12      *
+                Output 14.2
+
+
+
+
+                                                 SELF-TEST
+
+                                                 ü Output 14.2 shows the results of Mauchly’s
+                                                   sphericity test. Based on what you have already
+                                                   learnt, was sphericity violated?
+
+
+
+                   Output 14.2 shows the results of Mauchly’s sphericity test for each of the three repeated-
+                measures effects in the model and their interaction with gender. None of the effects violate
+                the assumption of sphericity because all of the values in the column labelled p are above .05
+                (there are also no asterisks in the column labelled p < .05 for Mauchley’s test); therefore,
+                we can assume sphericity when we look at our F-statistics.
+                   Output 14.2 shows the summary table (labelled $ANOVA) of the effects in the ANOVA.
+                There are the three main effects of our predictor variables, but also three interaction effects
+                involving two variables and another interaction that includes all three variables.
+                   Again, we need to look at the column labelled p and if the values in this column are less
+                than .05 for a particular effect then it is statistically significant. Working down from the
+                top of the table we find a non-significant effect of gender, which means that if we ignore
+
+
+
+
+14-Field_R-4368-Ch-14.indd 615                                                                                    28/02/2012 3:44:04 PM
+

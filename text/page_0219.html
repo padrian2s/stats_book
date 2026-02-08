@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Testul Shapiro-Wilk pe Subgrupuri</h2>
+
+  <p>Pagina arată rezultatele testului Shapiro-Wilk aplicat separat pe fiecare universitate, folosind funcția by().</p>
+
+  <div class="highlight-box">
+    <strong>Aplicarea pe subgrupuri:</strong>
+    <code>by(rexam$numeracy, rexam$uni, shapiro.test)</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultate pentru numeracy pe subgrupuri:</strong>
+    <ul>
+      <li>Duncetown University: W = 0.94, p = .015 → semnificativ non-normală</li>
+      <li>Sussex University: W = 0.93, p = .007 → semnificativ non-normală</li>
+    </ul>
+    Non-normalitatea persistă și la nivel de subgrup, confirmând că asimetria pozitivă a scorurilor de numeracy este o problemă reală, nu un artefact al combinării grupurilor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Spre deosebire de rezultatele la examen (unde non-normalitatea era cauzată de combinarea a două grupuri normale), scorurile de numeracy rămân non-normale și la nivel de subgrup. Aceasta confirmă că asimetria pozitivă este o caracteristică reală a distribuției, nu un artefact.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Funcția by() este extrem de versatilă — poate aplica orice funcție (inclusiv shapiro.test) pe subgrupuri definite de o variabilă categorială. Output-ul este organizat clar pe grupuri, facilitând compararea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Când testul Shapiro-Wilk indică non-normalitate în subgrupuri, avem două opțiuni principale: (1) transformarea datelor (logaritmică, rădăcină pătrată) pentru a le aduce mai aproape de normalitate, sau (2) utilizarea testelor non-parametrice care nu presupun normalitate.</p>
+    </div>
+  </div>
+</div>

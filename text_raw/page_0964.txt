@@ -1,0 +1,52 @@
+                Appendix
+
+
+
+
+                A.1 Table of the standard normal distribution
+
+
+
+                                                                                           Smaller
+                                                          Larger
+
+
+                                           Frequency
+                                                                                           Portion
+                                                          Portion
+
+
+
+
+                                                                                       z
+                                                                         Test Stalistic
+
+
+
+
+                                  Larger               Smaller                             Larger    Smaller
+                  z               Portion              Portion       y           z         Portion   Portion        y
+
+                  .00             .50000               .50000       .3989        .06       .52392    .47608       .3982
+
+                  .01             .50399               .49601       .3989        .07       .52790    .47210       .3980
+
+                  .02             .50798               .49202       .3989        .08       .53188    .46812       .3977
+
+                  .03             .51197               .48803       .3988        .09       .53586    .46414       .3973
+
+                  .04             .51595               .48405       .3986        .10       .53983    .46017       .3970
+
+                  .05             .51994               .48006       .3984        .11       .54380    .45620       .3965
+
+                                                                                                               (Continued)
+
+
+
+                                                                                                                                     929
+
+
+
+
+23-Field-4368-Appendix.indd 929                                                                                              28/02/2012 3:54:05 PM
+

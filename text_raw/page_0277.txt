@@ -1,0 +1,60 @@
+     242                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 6.1 W hy do you1 like your
+                                                                            lecturers?
+
+            Chamorro-Premuzic, T., et al. (2008). Personality and Individual Differences, 44, 965–976.
+            As students you probably have to rate your lecturers at the end of the course. There will be some lecturers you like
+            and others that you hate. As a lecturer I find this process horribly depressing (although this has a lot to do with
+            the fact that I tend focus on negative feedback and ignore the good stuff). There is some evidence that students
+            tend to pick courses of lecturers whom they perceive to be enthusastic and good communicators. In a fascinat-
+            ing study, Tomas Chamorro-Premuzic and his colleagues (Chamorro-Premuzic, Furnham, Christopher, Garwood,
+            & Martin, 2008) tested a slightly different hypothesis, which was that students tend to like lecturers who are like
+            themselves. (This hypothesis will have the students on my course who like my lectures screaming in horror.)
+                First of all, the authors measured students’ own personalities using a very well-established measure (the
+            NEO-FFI) which gives rise to scores on five fundamental personality traits: Neuroticism, Extroversion, Openness
+            to experience, Agreeableness and Conscientiousness. They also gave students a questionnaire that asked them
+            to rate how much they wanted their lecturer to have each of a list of characteristics. For example, they would
+            be given the description ‘warm: friendly, warm, sociable, cheerful, affectionate, outgoing’ and asked to rate
+            how much they wanted to see this in a lecturer from −5 (they don’t want this characteristic at all) through 0 (the
+            characteristic is not important) to +5 (I really want this characteristic in my lecturer). The characteristics on the
+            questionnaire all related to personality characteristics measured by the NEO-FFI. As such, the authors had a
+            measure of how much a student had each of the five core personality characteristics, but also a measure of how
+            much they wanted to see those same characteristics in their lecturer.
+                In doing so, Tomas and his colleagues could test whether, for instance, extroverted students want extrovert
+            lecturers. The data from this study (well, for the variables that I’ve mentioned) are in the file Chamorro-Premuzic.
+            dat. Run some Pearson correlations on these variables to see if students with certain personality characteristics
+            want to see those characteristics in their lecturers. What conclusions can you draw?
+                Answers are in the additional material on the companion website (or look at Table 3 in the original article, which
+            will also show you how to report a large number of correlations).
+
+
+
+
+                                 What have I discovered about statistics? 1
+                                 This chapter has looked at ways to study relationships between variables. We began
+                                 by looking at how we might measure relationships statistically by developing what
+                                 we already know about variance (from Chapter 1) to look at variance shared between
+                                 variables. This shared variance is known as covariance. We then discovered that when
+                                 data are parametric we can measure the strength of a relationship using Pearson’s cor-
+                                 relation coefficient, r. When data violate the assumptions of parametric tests we can
+                                 use Spearman’s rs, or for small data sets Kendall’s τ may be more accurate. We also saw
+                                 that correlations can be calculated between two variables when one of those variables is
+                                 a dichotomy (i.e., composed of two categories); when the categories have no underly-
+                                 ing continuum then we use the point-biserial correlation, rpb, but when the categories
+                                 do have an underlying continuum we use the biserial correlation, rb. Finally, we looked
+                                 at the difference between partial correlations, in which the relationship between two
+                                 variables is measured controlling for the effect that one or more variables has on both
+                                 of those variables, and semi-partial correlations, in which the relationship between two
+                                 variables is measured controlling for the effect that one or more variables has on only
+                                 one of those variables. We also discovered that I had a guitar and, like my favourite
+                                 record of the time, I was ready to ‘Take on the World’. Well, Wales at any rate …
+
+
+
+
+06-Field_R-4368-Ch-06.indd 242                                                                                                                28/02/2012 6:03:31 PM
+

@@ -1,0 +1,64 @@
+     774                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Executing this command creates a matrix of correlation coefficients called raqMatrix. We
+                                 can use this matrix in the analysis (although we don’t have to). It’s a good idea to have a
+                                 look at the correlation matrix, for the reasons we discussed earlier. To make our eyes hurt
+                                 a little less, let’s use the round() function to display only 2 decimal places of the correlation
+                                 matrix that we have just created:
+                                 round(raqMatrix, 2)
+
+                                 The R-matrix (or correlation matrix) produced using the cor() function is displayed in
+                                 Output 17.1. You should be comfortable with the idea that to do a factor analysis we need
+                                 to have variables that correlate fairly well, but not perfectly. Also, any variables that cor-
+                                 relate with no others should be eliminated. Therefore, we can use this correlation matrix
+                                 to check the pattern of relationships. First, scan the matrix for correlations greater than
+                                 .3, then look for variables that only have a small number of correlations greater than this
+                                 value. Then scan the correlation coefficients themselves and look for any greater than .9.
+                                 If any are found then you should be aware that a problem could arise because of multicol-
+                                 linearity in the data.
+                                       Q01  Q02   Q03  Q04   Q05   Q06   Q07   Q08
+                                 Q01 1.00 -0.10 -0.34 0.44 0.40 0.22 0.31 0.33
+                                 Q02 -0.10 1.00 0.32 -0.11 -0.12 -0.07 -0.16 -0.05
+                                 Q03 -0.34 0.32 1.00 -0.38 -0.31 -0.23 -0.38 -0.26
+                                 Q04 0.44 -0.11 -0.38 1.00 0.40 0.28 0.41 0.35
+                                 Q05 0.40 -0.12 -0.31 0.40 1.00 0.26 0.34 0.27
+                                 Q06 0.22 -0.07 -0.23 0.28 0.26 1.00 0.51 0.22
+                                 Q07 0.31 -0.16 -0.38 0.41 0.34 0.51 1.00 0.30
+                                 Q08 0.33 -0.05 -0.26 0.35 0.27 0.22 0.30 1.00
+                                 Q09 -0.09 0.31 0.30 -0.12 -0.10 -0.11 -0.13 0.02
+                                 Q10 0.21 -0.08 -0.19 0.22 0.26 0.32 0.28 0.16
+                                 Q11 0.36 -0.14 -0.35 0.37 0.30 0.33 0.34 0.63
+                                 Q12 0.35 -0.19 -0.41 0.44 0.35 0.31 0.42 0.25
+                                 Q13 0.35 -0.14 -0.32 0.34 0.30 0.47 0.44 0.31
+                                 Q14 0.34 -0.16 -0.37 0.35 0.32 0.40 0.44 0.28
+                                 Q15 0.25 -0.16 -0.31 0.33 0.26 0.36 0.39 0.30
+                                 Q16 0.50 -0.17 -0.42 0.42 0.39 0.24 0.39 0.32
+                                 Q17 0.37 -0.09 -0.33 0.38 0.31 0.28 0.39 0.59
+                                 Q18 0.35 -0.16 -0.38 0.38 0.32 0.51 0.50 0.28
+                                 Q19 -0.19 0.20 0.34 -0.19 -0.17 -0.17 -0.27 -0.16
+                                 Q20 0.21 -0.20 -0.32 0.24 0.20 0.10 0.22 0.18
+                                 Q21 0.33 -0.20 -0.42 0.41 0.33 0.27 0.48 0.30
+                                 Q22 -0.10 0.23 0.20 -0.10 -0.13 -0.17 -0.17 -0.08
+                                 Q23 0.00 0.10 0.15 -0.03 -0.04 -0.07 -0.07 -0.05
+
+                                       Q09  Q10   Q11   Q12   Q13   Q14   Q15   Q16
+                                 Q01 -0.09 0.21 0.36 0.35 0.35 0.34 0.25 0.50
+                                 Q02 0.31 -0.08 -0.14 -0.19 -0.14 -0.16 -0.16 -0.17
+                                 Q03 0.30 -0.19 -0.35 -0.41 -0.32 -0.37 -0.31 -0.42
+                                 Q04 -0.12 0.22 0.37 0.44 0.34 0.35 0.33 0.42
+                                 Q05 -0.10 0.26 0.30 0.35 0.30 0.32 0.26 0.39
+                                 Q06 -0.11 0.32 0.33 0.31 0.47 0.40 0.36 0.24
+                                 Q07 -0.13 0.28 0.34 0.42 0.44 0.44 0.39 0.39
+                                 Q08 0.02 0.16 0.63 0.25 0.31 0.28 0.30 0.32
+                                 Q09 1.00 -0.13 -0.12 -0.17 -0.17 -0.12 -0.19 -0.19
+                                 Q10 -0.13 1.00 0.27 0.25 0.30 0.25 0.30 0.29
+                                 Q11 -0.12 0.27 1.00 0.34 0.42 0.33 0.36 0.37
+                                 Q12 -0.17 0.25 0.34 1.00 0.49 0.43 0.33 0.41
+                                 Q13 -0.17 0.30 0.42 0.49 1.00 0.45 0.34 0.36
+
+
+
+
+17-Field_R-4368-Ch-17.indd 774                                                                                                                29/02/2012 5:58:59 PM
+

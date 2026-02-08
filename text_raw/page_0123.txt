@@ -1,0 +1,63 @@
+       88                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                           R’s Souls’ Tip 3.9             Dates 1
+
+
+            If you want to do calculations involving dates then you need to tell R to treat a variable as a date object. Let’s look
+            at what happens if we don’t. Imagine two variables (husband and wife) that contain the birthdates of four men
+            and their respective wives. We might create these variables and enter these birthdates as follows:
+            husband<-c("1973-06-21", "1970-07-16", "1949-10-08", "1969-05-24")
+
+            wife<-c("1984-11-12", "1973-08-02", "1948-11-11", "1983-07-23")
+
+            If we want to now calculate the age gap between these partners, then we could create a new variable, agegap,
+            which is the difference between the two variables (husband − wife):
+            agegap <- husband-wife
+
+            We’d find this rather disappointing message in the console:
+            Error in husband - wife : non-numeric argument to binary operator
+            This message is R’s way of saying ‘What the hell are trying to get me to do? These are words; I can’t subtract
+            letters from each other.’
+                However, if we use the as.Date() function when we create the variables then R knows that the strings of text
+            are dates:
+            husband<-as.Date(c("1973-06-21", "1970-07-16", "1949-10-08", "1969-05-24"))
+
+            wife<-as.Date(c("1984-11-12", "1973-08-02", "1948-11-11", "1983-07-23"))
+
+            If we try again to calculate the difference between the two variables:
+            agegap <- husband-wife
+
+            agegap
+
+            we get a more sensible output:
+            Time differences in days
+            [1] -4162 -1113              331 -5173
+            This output tells us that in the first couple the wife is 4162 days younger than her husband (about 11 years), for
+            the third couple the wife is 331 days older (just under a year).
+
+
+
+                                The as.Date() function is placed around the function that we would normally use to enter
+                                a series of strings. Normally if we enter strings we use the form:
+                                variable<-c("string 1", "string 2", "string 3", etc.)
+
+                                For dates, these strings need to be in the form yyyy-mm-dd. In other words, if we want to
+                                enter the date 21 June 1973, then we would enter it as “1973-06-21”. As such, we could
+                                create a variable called birth_date containing the dates of birth by executing the following
+                                command:
+                                birth_date<-as.Date(c("1977-07-03", "1969-05-24", "1973-06-21", "1970-07-16",
+                                "1949-10-10", "1983-11-05", "1987-10-08", "1989-09-16", "1973-05-20",
+                                "1984-11-12"))
+
+                                Note that we have entered each date as a text string (in quotations) in the appropriate
+                                format (yyyy-mm-dd). By enclosing these data in the as.Date() function, these strings are
+                                converted to date objects.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 88                                                                                                                  28/02/2012 3:24:38 PM
+

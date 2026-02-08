@@ -1,0 +1,37 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                    277
+
+
+                it and will not judge the results or give any indication of whether the model can be general-
+                ized or if it is valid. However, R provides the statistics necessary to judge these things, and
+                at this point our brains must take over the job – which is slightly worrying (especially if
+                your brain is as small as mine).
+
+
+
+                  7.8.2. Multiple regression: running the basic model 2
+
+                7.8.2.1. Multiple regression using R Commander:
+                the basic model 2
+                Imagine that the record company executive was now interested in extending the model of
+                album sales to incorporate other variables. He decides to measure two new variables: (1)
+                the number of times songs from the album are played on Radio 1 during the week prior
+                to release (airplay); and (2) the attractiveness of the band (attract). Before an album is
+                released, the executive notes the amount spent on advertising, the number of times songs
+                from the album are played on radio the week before release, and the attractiveness of the
+                band. He does this for 200 different albums (each made by a different band). Attractiveness
+                was measured by asking a random sample of the target audience to rate the attractiveness
+                of each band on a scale from 0 (hideous potato-heads) to 10 (gorgeous sex objects). The
+                mode attractiveness given by the sample was used in the regression (because he was inter-
+                ested in what the majority of people thought, rather than the average of people’s opinions).
+                The data are in a file called Album Sales 2.dat.
+
+
+                                                                                                                  FIGURE 7.11
+                                                                                                                  The Album Sales
+                                                                                                                  2.dat data
+
+
+
+
+07-Field_R-4368-Ch-07.indd 277                                                                                          29/02/2012 5:55:27 PM
+

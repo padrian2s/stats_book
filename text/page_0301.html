@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Metode stepwise de regresie</h2>
+  <p>Pagina descrie metodele stepwise (pas cu pas) de regresie: forward (înainte), backward (înapoi) și both (ambele direcții). Se explică criteriul de selecție bazat pe AIC și corelația semi-parțială.</p>
+
+  <div class="definition-box">
+    <strong>Forward (înainte):</strong> Pornește de la un model gol (doar constanta). Adaugă câte un predictor la fiecare pas — cel care explică cea mai mare parte din variația rămasă (corelația semi-parțială maximă). Se oprește când niciun predictor nu mai reduce AIC.
+  </div>
+  <div class="definition-box">
+    <strong>Backward (înapoi):</strong> Pornește cu toți predictorii incluși. Elimină câte un predictor la fiecare pas — cel a cărui eliminare reduce cel mai mult AIC. Se oprește când nicio eliminare nu mai îmbunătățește AIC.
+  </div>
+  <div class="definition-box">
+    <strong>Both (ambele):</strong> Combină forward și backward — adaugă predictori dar la fiecare pas verifică și dacă vreun predictor existent poate fi eliminat.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Metodele stepwise lasă computerul să decidă care predictori să fie incluși, pe baza criteriilor matematice (AIC). Metoda backward este preferabilă celei forward deoarece captează efectele de supresiune (un predictor care are efect doar când altul e controlat). R folosește AIC ca criteriu de oprire.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Corelația semi-parțială măsoară cât de multă „variație nouă" explică un predictor — partea care nu se suprapune cu predictorii deja incluși. Efectele de supresiune apar când un predictor nu corelează cu rezultatul singur, dar devine relevant când se controlează pentru alt predictor. Metoda backward le detectează mai bine.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Metodele stepwise sunt utile explorator, dar rareori dau rezultate replicabile. Sunt influențate de variația aleatorie din eșantion. Dacă le folosiți, preferați backward și validați modelul pe date noi (cross-validation).</p>
+    </div>
+  </div>
+</div>

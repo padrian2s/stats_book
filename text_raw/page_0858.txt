@@ -1,0 +1,65 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                  823
+
+
+                   Cell Contents
+                |-------------------------|
+                |                   Count |
+                |         Expected Values |
+                | Chi-square contribution |
+                |             Row Percent |
+                |          Column Percent |
+                |           Total Percent |
+                |            Std Residual |
+                |-------------------------|
+
+                Total Observations in Table:             200
+
+                                    | catsData$Dance
+                  catsData$Training |      Yes |         No | Row Total |
+                --------------------|-----------|-----------|-----------|
+                     Food as Reward |       28 |         10 |       38 |
+                                    |   14.440 |     23.560 |           |
+                                    |   12.734 |      7.804 |           |
+                                    |   73.684% |    26.316% |  19.000% |
+                                    |   36.842% |     8.065% |          |
+                                    |   14.000% |     5.000% |          |
+                                    |    3.568 |     -2.794 |           |
+                --------------------|-----------|-----------|-----------|
+                Affection as Reward |       48 |        114 |      162 |
+                                    |   61.560 | 100.440 |              |
+                                    |    2.987 |      1.831 |           |
+                                    |   29.630% |    70.370% |  81.000% |
+                                    |   63.158% |    91.935% |          |
+                                    |   24.000% |    57.000% |          |
+                                    |   -1.728 |      1.353 |           |
+                --------------------|-----------|-----------|-----------|
+                       Column Total |       76 |        124 |      200 |
+                                    |   38.000% |    62.000% |          |
+                --------------------|-----------|-----------|-----------|
+                Output 18.2
+
+                   The column totals contain the number of cases that fall into each combination of cat-
+                egories and are rather like our original contingency table. We can see that in total 76 cats
+                danced (38% of the total) and of these 28 were trained using food (36.8% of the total that
+                danced) and 48 were trained with affection (63.2% of the total that danced). Further, 124
+                cats didn’t dance at all (62% of the total) and of those that didn’t dance, 10 were trained
+                using food as a reward (8.1% of the total that didn’t dance) and a massive 114 were trained
+                using affection (91.9% of the total that didn’t dance). The proportion of cats within the
+                Dance variable (i.e., the column proportions) can be read from the fifth row in each cell. We
+                can also look at the percentages within the training categories by looking at the fourth rows
+                within each cell of the table. These values tell us, for example, that of those trained with
+                food as a reward, 73.7% danced and 26.3% did not. Similarly, for those trained with affec-
+                tion only 29.6% danced compared to 70.4% that didn’t. In summary, when food was used
+                as a reward most cats would dance, but when affection was used most cats refused to dance.
+                   Before moving on to look at the test statistics itself it is vital that we check that the
+                assumption for chi-square has been met. The assumption is that in 2 × 2 tables (which is
+                what we have here), all expected frequencies should be greater than 5. The second row of
+                each cell shows the expected frequencies, which incidentally are the same as we calculated
+                earlier; it should be clear that the smallest expected count is 14.44 (for cats that were
+                trained with food and did dance). This value exceeds 5 and so the assumption has been
+
+
+
+
+18-Field_R-4368-Ch-18.indd 823                                                                                  29/02/2012 6:39:45 PM
+

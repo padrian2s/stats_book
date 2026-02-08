@@ -1,0 +1,67 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                               681
+
+
+                                                                                                                              FIGURE 15.9
+                                                                                                                              Boxplot for the
+                                               12
+                                                                                                                              sperm counts of
+                                                                                                                              individuals eating
+                                                                                                                              different numbers
+                                                                                                                              of soya meals per
+                                                                                                                              week
+                                               15
+
+
+
+
+                                 Sperm Count
+                                               10
+
+
+
+
+                                                5
+
+
+
+
+                                                0
+
+                                                    No Soya Meals    1 Soya Meal    4 Soya Meals    7 Soya Meals
+
+                                                                    Number of Soya Meals Per Week
+
+
+
+
+                   One way to see which groups differ is to look at a boxplot (see section 4.7) of the groups
+                (see Figure 15.9). The first thing to note is that there are some outliers (note the circles
+                and asterisks that lie above the top whiskers) – these are men who produced a particularly
+                rampant amount of sperm. Using the control as our baseline, the medians of the first three
+                groups seem quite similar; however, the median of the group that ate seven soya meals per
+                week does seem a little lower, so perhaps this is where the difference lies. However, these
+                conclusions are subjective. What we really need are some contrasts or post hoc tests like we
+                used in ANOVA (see sections 10.4 and 10.5).
+
+
+
+                  15.6.6.   Post hoc tests for the Kruskal–Wallis test 2
+                One way to do non-parametric post hoc procedures is essentially the                                 Can I do non-
+                same as doing Wilcoxon rank-sum tests on all possible comparisons. This                              parametric
+                                                                                                                   post hoc tests?
+                method is described by Siegel and Castellan (1988) and involves taking
+                the difference between the mean ranks of the different groups and com-
+                paring this to a value based on the value of z (corrected for the number
+                of comparisons being done) and a constant based on the total sample size
+                and the sample size in the two groups being compared. The inequality is:
+
+
+                                                        N( N + 1)  1  1
+                     Ru − Rv ≥ zα / k( k −1)                         +                                            (15.2)
+                                                           12      nu nv 
+
+
+
+
+15-Field_R-4368-Ch-15.indd 681                                                                                                       29/02/2012 6:32:47 PM
+

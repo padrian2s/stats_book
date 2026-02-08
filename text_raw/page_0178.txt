@@ -1,0 +1,68 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                           143
+
+
+                function. The contents of this function specify the dataframe to be used (festivalData) and
+                any aesthetics that apply to the whole plot. I’ve said before that one aesthetic that is usu-
+                ally defined at this level is the variables that we want to plot. To begin with let’s plot the
+                hygiene scores for day 1, which are in the variable day1. Therefore, to specify this variable
+                as an aesthetic we type aes(day1). I have also decided to turn the legend off so I have added
+                opts(legend.position = “none”) to do this (see R’s Souls’ Tip 4.2):
+                festivalHistogram <- ggplot(festivalData, aes(day1)) + opts(legend.position
+                = "none")
+
+                  Remember that having executed the above command we have an object but no graphi-
+                cal layers, so we will see nothing. To add the graphical layer we need to add the histogram
+                geom to our existing plot:
+                festivalHistogram + geom_histogram()
+
+                Executing this command will create a graph in a new window. If you are happy using the
+                default options then this is all there is to it; sit back and admire your efforts. However, we
+                can tidy the graph up a bit. First, we could change the bin width. I would normally play
+                around with different bin widths to get a feel for the distribution. To save time, let’s just
+                change it to 0.4. We can do this by inserting a command within the histogram geom:
+                + geom_histogram(binwidth = 0.4)
+
+                We should also provide more informative labels for our axes using the labs() function:
+                + labs(x = "Hygiene (Day 1 of Festival)", y = "Frequency")
+
+                As you can see, I have simply typed in the labels I want (within quotation marks) for the
+                horizontal (x) and vertical (y) axes. Making these two changes leaves us with this com-
+                mand, which we must execute to see the graph:
+                festivalHistogram + geom_histogram(binwidth = 0.4) + labs(x = "Hygiene (Day
+                1 of Festival)", y = "Frequency")
+
+                  The resulting histogram is shown in Figure 4.18. The first thing that should leap out at
+                you is that there appears to be one case that is very different than the others. All of the
+
+
+
+                                                                                                                 FIGURE 4.18
+                                                                                                                 Histogram of the
+                                                 150                                                             day 1 Download
+                                                                                                                 Festival hygiene
+                                                                                                                 scores
+
+
+
+
+                                         Frequency
+                                                 100
+
+
+
+
+                                                     50
+
+
+
+
+                                                     0
+
+                                                          0     5         10        15      20
+                                                              Hygiene (Day 1 of Fesitval)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 143                                                                                          28/02/2012 8:06:21 PM
+

@@ -1,0 +1,65 @@
+     528                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+            (Continued)
+
+            when 4 pints were consumed. If you look back to Chapter 10 you’ll see that these contrasts conform to the rules
+            of orthogonal contrasts, and that the codes in Figure 12.10 specify the contrasts.
+               To create these contrasts in R we can create five variables (one for each contrast) that contain the codes for
+            the respective groups. (Bear in mind that in the dataframe the groups are ordered as: female none, female 2
+            pints, female 4 pints, male none, male 2 pints, male 4 pints, and we have to order the codes accordingly.) I have
+            also labelled the contrasts in a way that tells us something about what they represent:
+
+            alcEffect1<-c(-2, 1, 1, -2, 1, 1)
+            alcEffect2<-c(0, -1, 1, 0, -1, 1)
+            gender_none<-c(-1, 0, 0, 1, 0, 0)
+            gender_twoPint<-c(0, -1, 0, 0, 1, 0)
+            gender_fourPint<-c(0, 0, -1, 0, 0, 1)
+
+            To tidy things up lets merge these variables into an object called simpleEff:
+
+            simpleEff<-cbind(alcEffect1, alcEffect2, gender_none, gender_twoPint, gender_fourPint)
+
+            We can now set the contrasts for the variable simple to be this object:
+
+            contrasts(gogglesData$simple)<-simpleEff
+
+            We then create a new model in which attractiveness is predicted from simple (which, remember, contains both
+            the effects of alcohol and gender but coded so that the contrasts give us simple effects):
+            simpleEffectModel<-aov(attractiveness ~ simple, data = gogglesData)
+
+            To see the contrasts we use summary.lm() on the newly created model:
+            summary.lm(simpleEffectModel)
+
+            The resulting output contains the parameter estimates for the five contrasts. Looking at the significance values for
+            each simple effect, it appears that there was no significant difference between men and women when they drank
+            no alcohol, p = .177, or when they drank 2 pints, p = .34, but there was a very significant difference, p < .001,
+            when 4 pints were consumed (which, judging from the interaction graph, reflects the fact that the mean for men
+            is considerably lower than for women).
+            Coefficients:
+                                               Estimate Std. Error t value Pr(>|t|)
+            (Intercept)                          58.333      1.315 44.351 < 2e-16 ***
+            simplealcEffect1                     -2.708      0.930 -2.912 0.00573 **
+            simplealcEffect2                     -9.062      1.611 -5.626 1.37e-06 ***
+            simplegender_none                     3.125      2.278   1.372 0.17742
+            simplegender_twoPint                  2.188      2.278   0.960 0.34243
+            simplegender_fourPint               -10.938      2.278 -4.801 2.02e-05 ***
+
+
+
+
+                                  12.5.11. Post hoc analysis 2
+                                 The variable alcohol has three levels and so you might want to perform post hoc tests to see
+                                 where the differences between groups lie. I want to stress again that the significant main
+                                 effect of alcohol that we observed should not be interpreted given the significant interac-
+                                 tion with gender. Therefore, I’m covering post hoc tests here for illustrative purposes: if
+                                 this was a real piece of research I would focus on the interaction effect and not perform
+                                 post hoc tests on alcohol.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 528                                                                                                               29/02/2012 6:31:38 PM
+

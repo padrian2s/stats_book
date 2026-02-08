@@ -1,0 +1,64 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                       775
+
+
+                Q14 -0.12 0.25 0.33 0.43 0.45 1.00 0.38 0.42
+                Q15 -0.19 0.30 0.36 0.33 0.34 0.38 1.00 0.45
+                Q16 -0.19 0.29 0.37 0.41 0.36 0.42 0.45 1.00
+                Q17 -0.04 0.22 0.59 0.33 0.41 0.35 0.37 0.41
+                Q18 -0.15 0.29 0.37 0.49 0.53 0.50 0.34 0.42
+                Q19 0.25 -0.13 -0.20 -0.27 -0.23 -0.25 -0.21 -0.27
+                Q20 -0.16 0.08 0.26 0.30 0.20 0.23 0.21 0.27
+
+                      Q17   Q18  Q19   Q20   Q21  Q22  Q23
+                Q01 0.37 0.35 -0.19 0.21 0.33 -0.10 0.00
+                Q02 -0.09 -0.16 0.20 -0.20 -0.20 0.23 0.10
+                Q03 -0.33 -0.38 0.34 -0.32 -0.42 0.20 0.15
+                Q04 0.38 0.38 -0.19 0.24 0.41 -0.10 -0.03
+                Q05 0.31 0.32 -0.17 0.20 0.33 -0.13 -0.04
+                Q06 0.28 0.51 -0.17 0.10 0.27 -0.17 -0.07
+                Q07 0.39 0.50 -0.27 0.22 0.48 -0.17 -0.07
+                Q08 0.59 0.28 -0.16 0.18 0.30 -0.08 -0.05
+                Q09 -0.04 -0.15 0.25 -0.16 -0.14 0.26 0.17
+                Q10 0.22 0.29 -0.13 0.08 0.19 -0.13 -0.06
+                Q11 0.59 0.37 -0.20 0.26 0.35 -0.16 -0.09
+                Q12 0.33 0.49 -0.27 0.30 0.44 -0.17 -0.05
+                Q13 0.41 0.53 -0.23 0.20 0.37 -0.20 -0.05
+                Q14 0.35 0.50 -0.25 0.23 0.40 -0.17 -0.05
+                Q15 0.37 0.34 -0.21 0.21 0.30 -0.17 -0.06
+                Q16 0.41 0.42 -0.27 0.27 0.42 -0.16 -0.08
+                Q17 1.00 0.38 -0.16 0.21 0.36 -0.13 -0.09
+                Q18 0.38 1.00 -0.26 0.24 0.43 -0.16 -0.08
+                Q19 -0.16 -0.26 1.00 -0.25 -0.27 0.23 0.12
+                Q20 0.21 0.24 -0.25 1.00 0.47 -0.10 -0.03
+                Q21 0.36 0.43 -0.27 0.47 1.00 -0.13 -0.07
+                Q22 -0.13 -0.16 0.23 -0.10 -0.13 1.00 0.23
+                Q23 -0.09 -0.08 0.12 -0.03 -0.07 0.23 1.00
+                Output 17.1
+
+                  As well as looking at the correlation matrix, we should run Bartlett’s test and the
+                KMO on the correlation matrix. Bartlett’s test is run using the cortest.bartlett() function
+                from the psych package. We can run this test either on the raw data or on the correlation
+                matrix. To run it from the raw data simply input the dataframe (in this case raqData)
+                into the function:
+                cortest.bartlett(raqData)
+
+                To run it from the correlation matrix (in this case raqMatrix), input the name of the cor-
+                relation matrix but also provide the sample size (in this case 2751):
+                cortest.bartlett(raqMatrix, n = 2571)
+
+                Both methods will give you the results in Output 17.2. If you ran the test from the raw
+                data, you’ll get the warning R was not square, finding R from data, which is nothing to
+                worry about it just means that because we didn’t give the function a correlation matrix, it’s
+                calculating it from the raw data (that’s what we expect it to do). For factor analysis to work
+                we need some relationships between variables and if the R-matrix were an identity matrix
+                then all correlation coefficients would be zero. Therefore, we want this test to be signifi-
+                cant (i.e., have a significance value less than .05). A significant test tells us that the R-matrix
+                is not an identity matrix; therefore, there are some relationships between the variables we
+                hope to include in the analysis. For these data, Bartlett’s test is highly significant, χ2(253) =
+                19,334, p < .001, and therefore factor analysis is appropriate.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 775                                                                                        29/02/2012 5:59:00 PM
+

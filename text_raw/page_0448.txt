@@ -1,0 +1,63 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                           413
+
+
+                some truth to this statement, but it is also an oversimplification of the situation.
+                                                                                                                Is the F statistic
+                For one thing, the term ANOVA covers many different situations and the perfor-                       robust?
+                mance of F has been investigated in only some of those situations. There are two
+                issues to consider. First, does F control the Type I error rate or is it significant
+                even when there are no differences between means? Second, does F have enough
+                power (i.e., is it able to detect differences when they are there)? Let’s have a look
+                at the evidence.
+                   Looking at normality first, Glass et al. (1972) reviewed a lot of evidence that
+                suggests that F controls the Type I error rate well under conditions of skew, kurto-
+                sis and non-normality. Skewed distributions seem to have little effect on the error
+                rate and power for two-tailed tests (but can have serious consequences for one-
+                tailed tests). However, some of this evidence has been questioned (see Jane Superbrain Box
+                5.1). In terms of kurtosis, leptokurtic distributions make the Type I error rate too low (too
+                many null effects are significant) and consequently the power is too high; platykurtic distri-
+                butions have the opposite effect. The effects of kurtosis seem unaffected by whether sample
+                sizes are equal or not. One study that is worth mentioning in a bit of detail is by Lunney
+                (1970) who investigated the use of ANOVA in just about the most non-normal situation
+                you could imagine: when the dependent variable is binary (it could have values of only 0 or
+                1). The results showed that when the group sizes were equal, ANOVA was accurate when
+                there were at least 20 degrees of freedom and the smallest response category contained at
+                least 20% of all responses. If the smaller response category contained less than 20% of all
+                responses then ANOVA performed accurately only when there were 40 or more degrees
+                of freedom. The power of F also appears to be relatively unaffected by non-normality
+                (Donaldson, 1968). This evidence suggests that when group sizes are equal the F-statistic
+                can be quite robust to violations of normality.
+                   However, when group sizes are not equal the accuracy of F is affected by skew, and
+                non-normality also affects the power of F in quite unpredictable ways (Wilcox, 2005). One
+                situation that Wilcox describes shows that when means are equal the error rate (which
+                should be 5%) can be as high as 18%. If you make the differences between means bigger
+                you should find that power increases, but actually he found that initially power decreased
+                (although it increased when he made the group differences bigger still). As such F can be
+                biased when normality is violated.
+                   Turning to violations of the assumption of homogeneity of variance, ANOVA is fairly
+                robust in terms of the error rate when sample sizes are equal. However, when sample
+                sizes are unequal, ANOVA is not robust to violations of homogeneity of variance (this is
+                why earlier on I said it’s worth trying to collect equal-sized samples of data across condi-
+                tions!). When groups with larger sample sizes have larger variances than the groups with
+                smaller sample sizes, the resulting F-ratio tends to be conservative. That is, it’s more likely
+                to produce a non-significant result when a genuine difference does exist in the popula-
+                tion. Conversely, when the groups with larger sample sizes have smaller variances than
+                the groups with smaller samples sizes, the resulting F-ratio tends to be liberal. That is, it
+                is more likely to produce a significant result when there is no difference between groups
+                in the population (put another way, the Type I error rate is not controlled) – see Glass et al.
+                (1972) for a review. When variances are proportional to the means then the power of
+                F seems to be unaffected by the heterogeneity of variance and trying to stabilize variances
+                does not substantially improve power (Budescu, 1982; Budescu & Appelbaum, 1981).
+                   Violations of the assumption of independence are very serious indeed. Scariano and
+                Davenport (1987) showed that when this assumption is broken (i.e., observations across
+                groups are correlated) then the Type I error rate is substantially inflated. For example,
+                using the conventional .05 Type I error rate when observations are independent, if these
+                observations are made to correlate moderately (say, with a Pearson coefficient of .5), when
+                comparing three groups, each of 10 observations, the actual Type I error rate is .74 (a
+                substantial inflation!). Therefore, if observations are correlated you might think that you
+
+
+
+
+10-Field_R-4368-Ch-10.indd 413                                                                                                29/02/2012 6:16:37 PM
+

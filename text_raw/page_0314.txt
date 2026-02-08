@@ -1,0 +1,62 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                              279
+
+
+
+                7.8.2.2. Multiple regression using R: the basic model 2
+                First load the data file by setting your working directory to the location of the file (see sec-
+                tion 3.4.4) and executing:
+                album2<-read.delim("Album Sales 2.dat", header = TRUE)
+
+                We can again run the regression analysis using the lm() function. We need to create two
+                models: the first, albumSales.2, will have adverts as a predictor. The second, albumSales.3,
+                will have adverts, airplay and attract as predictors.
+                  The first model is the same as the one we created in section 7.4.2 and we can create it by
+                executing the following command:
+                albumSales.2 <- lm(sales ~ adverts, data = album2)
+
+                To remind you, this creates a model called albumSales.2, in which the variable sales is
+                predicted from the variable adverts (sales ~ adverts). The data = simply tells R which
+                dataframe contains the variables we’re using in the model.
+                  To create the second model, we need to specify additional predictors, and we can do
+                this in the same way that we added predictors to the regression equation itself: we simply
+                use ‘+’ to add them into the model. Therefore, if we want to predict sales from the vari-
+                ables adverts, airplay and attract, then our model is specified as sales ~ adverts + airplay +
+                attract. It basically looks the same as the regression equation but without the bs. Therefore,
+                to create this model we would execute:
+                albumSales.3 <- lm(sales ~ adverts + airplay + attract, data = album2)
+
+                This command creates a model albumSales.3, in which the variable sales is predicted from
+                the variables adverts, airplay and attract. We could also have used the update() function
+                to do this because this model is simply adding new predictors to the previous model (R’s
+                Souls’ Tip 19.3).
+
+
+
+
+                                 R ’ s S o u l s ’ T i p 7 .2    The update() function 2
+
+
+                    Writing out the models in full can be helpful to understand how the lm() function works: I think it’s useful to see
+                    how the code relates to the equation that describes the model. However, the update() function is a quicker way
+                    to add new things to old models. In our example our model albumSales.3 is the same as the previous model,
+                    albumSales.2, except that we added two variables (attract and airplay). Look at the two model specifications:
+                    albumSales.2 <- lm(sales ~ adverts, data = album2)
+                    albumSales.3 <- lm(sales ~ adverts + airplay + attract, data = album2)
+
+                    Note that they are identical except that the second model has two new variables added as predictors. Using the
+                    update() function we can create the second model in less text:
+                    albumSales.3<-update(albumSales.2, .~. + airplay + attract)
+
+                    This function, like the longhand one, creates a new model called albumSales.3, and it does this by updating an
+                    existing model. The first part of the parenthesis tells R which model to update (in this case we want to update the
+                    model called albumSales.2). The .~. means ‘keep the outcome and predictors the same as the baseline model’:
+                    the dots mean ‘keep the same’ so the fact that we put dots on both sides of the ~ means that we want to keep
+                    both the outcome and predictors the same as in the baseline model. The + airplay + attract means ‘add airplay
+                    and attract as predictors’. Therefore, ‘.~. + airplay + attract’ can be interpreted as ‘keep the same outcomes and
+                    predictors as the baseline model but add airplay and attract as predictors.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 279                                                                                                   29/02/2012 5:55:28 PM
+

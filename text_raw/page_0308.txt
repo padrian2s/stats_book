@@ -1,0 +1,63 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                 273
+
+
+                entire population. Unfortunately, this belief isn’t true. What an unbiased model does tell
+                us is that on average the regression model from the sample is the same as the population
+                model. However, you should be clear that even when the assumptions are met, it is possible
+                that a model obtained from a sample may not be the same as the population model – but
+                the likelihood of them being the same is increased.
+
+
+                7.7.2.2. Cross-validation of the model 3
+                Even if we can’t be confident that the model derived from our sample accurately repre-
+                sents the entire population, there are ways in which we can assess how well our model can
+                predict the outcome in a different sample. Assessing the accuracy of a model across dif-
+                ferent samples is known as cross-validation. If a model can be generalized, then it must be
+                capable of accurately predicting the same outcome variable from the same set of predictors
+                in a different group of people. If the model is applied to a different sample and there is a
+                severe drop in its predictive power, then the model clearly does not generalize. As a first
+                rule of thumb, we should aim to collect enough data to obtain a reliable regression model
+                (see the next section). Once we have a regression model there are two main methods of
+                cross-validation:
+
+                    MM   Adjusted R2: In R, not only is the value of R2 calculated, but also an adjusted R2. This
+                         adjusted value indicates the loss of predictive power or shrinkage. Whereas R2 tells
+                         us how much of the variance in Y is accounted for by the regression model from our
+                         sample, the adjusted value tells us how much variance in Y would be accounted for if
+                         the model had been derived from the population from which the sample was taken.
+                         R derives the adjusted R2 using Wherry’s equation. However, this equation has been
+                         criticized because it tells us nothing about how well the regression model would
+                         predict an entirely different set of data (how well can the model predict scores of a
+                         different sample of data from the same population?). One version of R2 that does tell
+                         us how well the model cross-validates uses Stein’s formula (see Stevens, 2002):
+
+                                              n − 1   n − 2   n + 1 
+                         adjusted R 2 = 1 −                               (1 − R )
+                                                                                             2
+
+                                              n − k − 1       n − k − 2       n                         (7.11)
+
+
+                         In Stein’s equation, R2 is the unadjusted value, n is the number of participants and k is
+                         the number of predictors in the model. For the more mathematically minded of you,
+                         it is worth using this equation to cross-validate a regression model.
+                    MM   Data splitting: This approach involves randomly splitting your data set, computing
+                         a regression equation on both halves of the data and then comparing the resulting
+                         models. When using stepwise methods, cross-validation is a good idea; you should
+                         run the stepwise regression on a random selection of about 80% of your cases. Then
+                         force this model on the remaining 20% of the data. By comparing values of the R2
+                         and b-values in the two samples you can tell how well the original model generalizes
+                         (see Tabachnick & Fidell, 2007, for more detail).
+
+
+
+                7.7.2.3. Sample size in regression 3
+                In the previous section I said that it’s important to collect enough data to obtain a reliable
+                regression model. Well, how much is enough? You’ll find a lot of rules of thumb float-
+                ing about, the two most common being that you should have 10 cases of data for each
+
+
+
+
+07-Field_R-4368-Ch-07.indd 273                                                                                       29/02/2012 5:55:25 PM
+

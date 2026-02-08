@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Odds ratio -- calcul detaliat si metode de regresie logistica</h2>
+  <p>Pagina detaliaza calculul odds ratio prin ecuatii (8.12-8.13) si prezinta metodele de regresie logistica: forced entry, stepwise (forward, backward, hibrida).</p>
+
+  <div class="highlight-box">
+    <strong>Calculul odds (ecuatia 8.12):</strong> odds = P(eveniment) / P(non-eveniment). P(eveniment) se calculeaza din ecuatia logistica. Delta_odds = odds_dupa / odds_inainte (ecuatia 8.13).
+  </div>
+  <div class="highlight-box">
+    <strong>Metoda forced entry:</strong> Toti predictorii sunt introdusi simultan. Este metoda implicita si recomandata pentru testarea teoriilor.
+  </div>
+  <div class="highlight-box">
+    <strong>Metode stepwise:</strong> Forward (adauga predictori pe baza AIC/BIC), backward (elimina predictori), hibrida (forward/backward sau backward/forward). Backward este preferata fata de forward din cauza efectelor de supresiune.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Odds ratio este exponentiala coeficientului b si se interpreteaza ca multiplicatorul sanselor. Daca OR > 1, predictorul creste sansele; daca OR < 1, le scade. Metodele de regresie sunt aceleasi ca in regresia liniara: forced entry pentru teorie, stepwise pentru explorare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Selectia metodei depinde de scop: testarea teoriei = forced entry; explorare = stepwise (preferabil backward). Forward este predispusa la omiterea predictorilor cu efecte de supresiune. AIC/BIC ghideaza selectia in metodele stepwise.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi forced entry cand aveti predictori selectati pe baza teoriei. Daca trebuie sa explorati, preferati backward. Raportati intotdeauna metoda folosita si justificarea alegerii.</p>
+    </div>
+  </div>
+</div>

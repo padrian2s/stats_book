@@ -1,0 +1,31 @@
+                                      Comparing several means:
+      10                              ANOVA (GLM 1)
+
+
+
+
+       FIGURE 10.1
+       My brother Paul
+       (left) and I (right)
+       in our very fetching
+       school uniforms.
+
+
+
+
+                                 10.1. What will this chapter tell me? 1
+                                 There are pivotal moments in everyone’s life, and one of mine was at the age of 11. Where
+                                 I grew up in England there were three choices when leaving primary school and moving
+                                 onto secondary school: (1) state school (where most people go); (2) grammar school (where
+                                 clever people who pass an exam called the 11+ go); and (3) private school (where rich
+                                 people go). My parents were not rich and I am not clever and consequently I failed my 11+,
+                                 so private school and grammar school (where my clever older brother had gone) were out.
+
+
+     398
+
+
+
+
+10-Field_R-4368-Ch-10.indd 398                                                                                          29/02/2012 6:16:26 PM
+

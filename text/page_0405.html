@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Demonstratia echivalentei t-test = regresie (Output 9.1) si asumptiile t-test-ului</h2>
+  <p>Pagina prezinta Output 9.1 din regresia cu variabila dummy si asumptiile ambelor tipuri de t-test.</p>
+
+  <div class="highlight-box">
+    <strong>Output 9.1 (regresie):</strong> Intercept = 40.000 (media Picture), GroupReal Spider = 7.000 (diferenta intre medii), t = 1.681, p = .107 (nesemnificativ). R² = .1139, F(1,22) = 2.827.
+  </div>
+  <div class="highlight-box">
+    <strong>Echivalenta confirmata:</strong> b0 = media grupului de referinta, b1 = diferenta intre medii, t si p sunt identice cu t-test-ul.
+  </div>
+  <div class="definition-box">
+    <strong>Asumptii t-test:</strong> Ambele: (1) Distributia de esantionare normala (la dependent -- normalitatea diferentelor). (2) Date cel putin la nivel interval. Suplimentar pentru independent: (3) Independenta scorurilor. (4) Omogenitatea variantelor (dar folositi Welch's t-test).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output 9.1 confirma empiric ca regresia cu variabila dummy produce exact aceleasi rezultate ca t-test-ul. Asumptiile sunt identice cu cele ale regresiei, deoarece t-test-ul ESTE regresie. Jane Superbrain Box 9.2 explica de ce omogenitatea variantelor nu mai este o preocupare practica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distinctie cruciala: la t-test-ul dependent, verificati normalitatea DIFERENTELOR, nu a scorurilor individuale. Doua masuri ne-normale pot produce diferente perfect normale. Omogenitatea variantelor conteaza doar cu grupuri de dimensiuni inegale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi intotdeauna Welch's t-test (default in R) si nu va mai faceti griji pentru omogenitatea variantelor. Verificati normalitatea cu shapiro.test() sau Q-Q plot, dar in esantioane N > 30, TLC va protejeaza.</p>
+    </div>
+  </div>
+</div>

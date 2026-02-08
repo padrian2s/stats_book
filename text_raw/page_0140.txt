@@ -1,0 +1,61 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                   105
+
+
+                   Note that we have specified rows using the condition alcohol > 10, which means ‘select
+                any cases for which the value of the variable alcohol is greater than 10. Also, we have speci-
+                fied columns as in our original example, c(“friends”, “alcohol”, “neurotic”), which means
+                we will select only the three listed variables. You’ll see that the new dataframe contains the
+                same data as the lecturerPersonality dataframe except that cases 1 and 4 have been dropped
+                because their scores on alcohol were not greater than 10:
+                > alcoholPersonality
+                           friends alcohol           neurotic
+                2             2      15                  17
+                3             0      20                  14
+                5             1      30                  21
+                6            10      25                   7
+                7            12      20                  13
+                8            15      16                   9
+                9            12      17                  14
+                10           17      18                  13
+
+
+
+
+                  3.9.2.   Selecting data with the subset() function 2
+                Another way to select parts of your dataframe is to use the subset() function. This function
+                takes the general form:
+                newDataframe<-subset(oldDataframe,              cases   to   retain,   select   =   c(list   of
+                variables))
+
+                Therefore, you create a new dataframe (newDataframe) from an exisiting dataframe (old-
+                Dataframe). As in the previous section, you have to specify a condition that determines
+                which cases are retained. This is usually some kind of logical argument based on one or
+                more of the operators listed in Table 3.5; for example in our lecturerData if we wanted to
+                retain cases who drank a lot we could set a condition of alcohol > 10, if we wanted neu-
+                rotic alcoholics we could set a condition of alcohol > 10 & neurotic > 15. The select com-
+                mand is optional, but can be used to select specific variables from the original dataframe.
+                  Let’s re-create a couple of the examples from the previous section but using the subset()
+                command. By comparing these commands to the ones in the previous section you can get
+                an idea of the similarity between the methods. First, if we want to select only the lecturers’
+                data we could do this by executing:
+                lecturerOnly <- subset(lecturerData, job=="Lecturer")
+
+                Second, if we want to select the personality variables but only for people who drink more
+                than 10 units of alcohol we could execute this command:
+                alcoholPersonality <- subset(lecturerData, alcohol > 10, select = c("friends",
+                "alcohol", "neurotic"))
+
+                Note that we have specified rows using the condition alcohol > 10, which means ‘select
+                any cases for which the value of the variable alcohol is greater than 10’. Also, we have
+                specified that we want only the variables friends, alcohol, and neurotic by listing them as
+                part of the select command. The resulting lecturerPersonality dataframe will be the same as
+                the one in the previous section.
+                  As a final point, it is worth noting that some functions have a subset() command within
+                them that allows you to select particular cases of data in much the same way as we have
+                done here (i.e., using logical arguments).
+
+
+
+
+03-Field_R-4368-Ch-03.indd 105                                                                                    28/02/2012 3:24:56 PM
+

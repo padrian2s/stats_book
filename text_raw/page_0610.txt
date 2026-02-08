@@ -1,0 +1,63 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                    575
+
+
+                   We can further explore the model by executing:
+                summary(bushModel)
+
+                Output 13.5 shows the parameter estimates for the model. Most important, these include
+                the parameters for the three contrasts that we set. First, when we compare whole animals
+                (stick insect and witchetty grub combined) to animal parts (testicle and eye) retching times
+                were significantly different, b = 1.38, t(21) = 3.15, p = .005. From the descriptive statistics
+                (Output 13.1) it looks as though people retched more quickly after eating parts of animals
+                ((4.25 + 4.125)/2 = 4.188) than whole animals ((8.125 + 5.75)/2 = 6.938). The second
+                contrast tells us that there was no significant difference in the time to retch after eating a
+                kangaroo testicle and a fish eye, b = −0.063, t(21) = −0.101, p = .920. The final contrast
+                tells us that there was a trend for retching times to be shorter after eating a witchetty grub
+                (M = 5.75) than a stick insect (M = 8.125), b = −1.188, t(21) = −1.924, p = .068.
+                Formula: ~1 | Animal %in% Participant
+                        (Intercept)   Residual
+                StdDev:    2.309935 0.01176165
+
+                Fixed effects: Retch ~ Animal
+                                      Value Std.Error DF   t-value p-value
+                (Intercept)          5.5625 0.4365423 21 12.742178 0.0000
+                AnimalPartvsWhole    1.3750 0.4365423 21 3.149752 0.0048
+                AnimalTesticlevsEye -0.0625 0.6173641 21 -0.101237 0.9203
+                AnimalStickvsGrub   -1.1875 0.6173641 21 -1.923500 0.0681
+                Output 13.5
+
+                  Although the contrasts tell us everything we need to know, if there had not been a
+                logical set of contrasts to do we might have done post hoc tests. We can, of course, use
+                the pairwise.t.test() function as explained in the previous section. However, by doing the
+                analysis in the slightly more complicated way, we also have the option to use the glht()
+                function that we have used in previous chapters (see Chapter 10 in particular). The format
+                of this option is exactly the same as when we have used this function before; therefore, to
+                get post hoc tests for the current data, execute:
+                postHocs<-glht(bushModel, linfct = mcp(Animal = "Tukey"))
+
+                summary(postHocs)
+                confint(postHocs)
+
+                Linear Hypotheses:
+                                             Estimate Std. Error z value Pr(>|z|)
+                Testicle - Stick Insect == 0 -3.875       1.155 -3.355 0.00444 **
+                Fish Eye - Stick Insect == 0 -4.000       1.155 -3.463 0.00319 **
+                Witchetty - Stick Insect == 0 -2.375      1.155 -2.056 0.16759
+                Fish Eye - Testicle == 0      -0.125      1.155 -0.108 0.99955
+                Witchetty - Testicle == 0      1.500      1.155   1.299 0.56371
+                Witchetty - Fish Eye == 0      1.625      1.155   1.407 0.49492
+
+                                 Simultaneous Confidence Intervals
+
+                Multiple Comparisons of Means: Tukey Contrasts
+
+                Linear Hypotheses:
+                                                                                     Estimate lwr    upr
+                Kangaroo Testicle - Stick Insect == 0                                -3.8750 -6.8401 -0.9099
+                Fish Eye - Stick Insect == 0                                         -4.0000 -6.9651 -1.0349
+
+
+
+
+13-Field_R-4368-Ch-13.indd 575                                                                                    29/02/2012 5:51:00 PM
+

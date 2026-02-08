@@ -1,0 +1,60 @@
+         2                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                               little scientific brain was working through what seemed like a particularly pressing ques-
+                               tion: ‘What happens when you stick your finger in a fan?’ The answer, as it turned out,
+                               was that it hurts – a lot.1 My point is this: my curiosity to explain the world never went
+                               away, and that’s why I’m a scientist, and that’s also why your evil lecturer is forcing you
+                               to learn statistics. It’s because you have a curious mind too and you want to answer new
+                               and exciting questions. To answer these questions we need statistics. Statistics is a bit like
+                               sticking your finger into a revolving fan blade: sometimes it’s very painful, but it does
+                               give you the power to answer interesting questions. This chapter is going to attempt
+                               to explain why statistics are an important part of doing research. We will overview the
+                               whole research process, from why we conduct research in the first place, through how
+                               theories are generated, to why we need data to test these theories. If that doesn’t con-
+                               vince you to read on then maybe the fact that we discover whether Coca-Cola kills sperm
+                               will. Or perhaps not.
+
+
+
+                               1.2. What the hell am I doing here?
+                               I don’t belong here 1
+                               You’re probably wondering why you have bought this book. Maybe you liked the pic-
+                               tures, maybe you fancied doing some weight training (it is heavy), or perhaps you need
+                               to reach something in a high place (it is thick). The chances are, though, that given the
+                               choice of spending your hard-earned cash on a statistics book or something more enter-
+                               taining (a nice novel, a trip to the cinema, etc.) you’d choose the latter. So, why have you
+                               bought the book (or downloaded an illegal pdf of it from someone who has way too much
+                               time on their hands if they can scan a 1000-page textbook)? It’s likely that you obtained
+                               it because you’re doing a course on statistics, or you’re doing some research, and you
+                               need to know how to analyse data. It’s possible that you didn’t realize when you started
+                               your course or research that you’d have to know this much about statistics but now find
+                               yourself inexplicably wading, neck high, through the Victorian sewer that is data analysis.
+                               The reason you’re in the mess that you find yourself in is because you have a curious
+                               mind. You might have asked yourself questions like why people behave the way they
+                               do (psychology), why behaviours differ across cultures (anthropology), how businesses
+                               maximize their profit (business), how the dinosaurs died (palaeontology), does eating
+                               tomatoes protect you against cancer (medicine, biology), is it possible to build a quantum
+                               computer (physics, chemistry), is the planet hotter than it used to be and in what regions
+                               (geography, environmental studies)? Whatever it is you’re studying or researching, the
+                               reason you’re studying it is probably because you’re interested in answering questions.
+                               Scientists are curious people, and you probably are too. However, you might not have
+                               bargained on the fact that to answer interesting questions, you need two things: data and
+                               an explanation of those data.
+                                  The answer to ‘what the hell are you doing here?’ is, therefore, simple: to answer
+                               interesting questions you need data. Therefore, one of the reasons why your evil sta-
+                               tistics lecturer is forcing you to learn about numbers is because they are a form of data
+                               and are vital to the research process. Of course there are forms of data other than
+                               numbers that can be used to test and generate theories. When numbers are involved
+                               the research involves quantitative methods, but you can also generate and test theories
+                               by analysing language (such as conversations, magazine articles, media broadcasts and so on).
+
+                               1
+                                 In the 1970s fans didn’t have helpful protective cages around them to prevent idiotic 3-year-olds sticking their
+                               fingers into the blades.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 2                                                                                                                           28/02/2012 3:22:57 PM
+

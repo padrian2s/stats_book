@@ -1,0 +1,62 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                             677
+
+
+                In this equation, Ri is the sum of ranks for each group, N is the total sample size (in this
+                case 80) and ni is the sample size of a particular group (in this case we have equal sample
+                sizes and they are all 20). Therefore, all we really need to do for each group is square the
+                sum of ranks and divide this value by the sample size for that group. We then add up these
+                values. That deals with the middle part of the equation; the rest of it involves calculating
+                various values based on the total sample size. For these data we get:
+
+                                         12  927 2 8832 8832 547 2 
+                                 H=                  +    +    +       − 3(81)
+                                        80(81)  20   20   20   20 
+                                       12
+                                    =      (42966.45 + 38984.45 + 38384.45 + 14960.45) − 243
+                                      6480
+                                    = 0.0019(135895.8) − 243
+                                    = 251.66 − 243
+                                    = 8.659
+
+                This test statistic has a special kind of distribution known as the chi-square distribution (see
+                Chapter 18) and for this distribution there is one value for the degrees of freedom, which
+                is one less than the number of groups (k − 1), in this case 3.
+
+
+
+                  15.6.2.   Inputting data and provisional analysis 1
+
+
+                                                 SELF-TEST
+
+                                                 ü See whether you can enter the data in Table 15.3 into
+                                                   R (you don’t need to enter the ranks). Then conduct
+                                                   some exploratory analyses on the data (see sections
+                                                   5.6 and 5.7).
+
+
+
+
+                When the data are collected using different participants in each group, we input the data
+                using a coding variable. So, the data editor will have two columns of data. The first column
+                is a factor (called something like Soya), which, in this case, will have four levels. We can
+                create this variable using the gl() function by executing:
+                Soya<-gl(4, 20, labels = c("No Soya", "1 Soya Meal", "4 Soya Meals", "7 Soya
+                Meals"))
+
+                This command creates a variable called Soya, which contains four blocks of 20 rows of
+                data; the first block will be labelled No Soya, the second block 1 Soya Meal, and so on. The
+                second variable will have values for the dependent variable (sperm count) measured at the
+                end of the year (call this variable Sperm) – see the online materials for a fuller description.
+                Finally, we can tie these variables together in a dataframe called soyaData by executing:
+                soyaData<-data.frame(Sperm, Soya)
+
+                   The data can also be found in the file Soya.dat. If you prefer, load this file into a data-
+                frame called soyaData by executing:
+                soyaData<-read.delim("Soya.dat", header = TRUE)
+
+
+
+
+15-Field_R-4368-Ch-15.indd 677                                                                                     29/02/2012 6:32:44 PM
+

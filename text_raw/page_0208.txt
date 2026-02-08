@@ -1,0 +1,64 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                               173
+
+
+                the course of the festival (I find baby wet-wipes are indispensable). However, these skewed
+                distributions might cause us a problem if we want to use parametric tests. In the next sec-
+                tion we’ll look at ways to try to quantify the skew and kurtosis of these distributions.
+
+
+
+                    5.5.2.   Quantifying normality with numbers 1
+                It is all very well to look at histograms, but they are subjective and open to abuse (I can
+                imagine researchers sitting looking at a completely distorted distribution and saying ‘yep,
+                well Bob, that looks normal to me’, and Bob replying ‘yep, sure does’). Therefore, having
+                inspected the distribution of hygiene scores visually, we can move on to look at ways to quan-
+                tify the shape of the distributions and to look for outliers. To further explore the distribution
+                of the variables, we can use the describe() function, in the psych package.
+                describe(dlf$day1)
+
+                  We can also use the stat.desc() function of the pastecs package,4 which takes the general
+                form:
+                stat.desc(variable name, basic = TRUE, norm = FALSE)
+
+                In this function, we simply name our variable and by default (i.e., if we simply name a vari-
+                able and don’t include the other commands) we’ll get a whole host of statistics including
+                some basic ones such as the number of cases (because basic = TRUE by default) but not
+                including statistics relating to the normal distribution (because norm = FALSE by default).
+                To my mind the basic statistics are not very useful so I usually specify basic = FALSE (to
+                get rid of these), but in the current context it is useful to override the default and specify
+                norm = TRUE so that we get statistics relating to the distribution of scores. Therefore, we
+                could execute:
+                stat.desc(dlf$day1, basic = FALSE, norm = TRUE)
+
+                Note that we have specified the variable day1 in the dlf dataframe, asked not to see the
+                basic statistics (basic = FALSE) but asked to see the normality statistics (norm = TRUE).
+                  We can also use describe() and stat.desc() with more than one variable at the same time,
+                using the cbind() function to combine two or more variables (see R’s Souls’ Tip 3.5).
+                describe(cbind(dlf$day1, dlf$day2, dlf$day3))
+
+                stat.desc(cbind(dlf$day1, dlf$day2, dlf$day3), basic = FALSE, norm = TRUE)
+
+                Note that in each case we have simply replaced a single variable with cbind(dlf$day1,
+                dlf$day2, dlf$day3) which combines the three variables day1, day2, and day3 into a single
+                object.
+                   A second way to describe more than one variable is to select the variable names directly
+                from the data set (see section 3.9.1):
+                describe(dlf[,c("day1", "day2", "day3")])
+
+                stat.desc(dlf[, c("day1", "day2", "day3")], basic = FALSE, norm = TRUE)
+
+
+
+                4
+                 There’s always a second way to do something with R. And often a third, fourth and fifth way. While writing this
+                book Jeremy and I would often look at each other’s bits (and sometimes what we’d written too) and then send an
+                email saying ‘oh, I didn’t know you could do that, I always use a different function in a different package’. People
+                can become quite attached to their ‘favourite’ way of doing things in R, but obviously we’re way too cool to have
+                favourite ways of doing stats, which is why I didn’t at all insist on adding reams of stuff on stat.desc() because I
+                prefer it to Jeremy’s crappy old describe() function.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 173                                                                                                         29/02/2012 5:54:00 PM
+

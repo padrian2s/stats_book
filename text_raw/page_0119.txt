@@ -1,0 +1,57 @@
+       84                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                Table 3.5    Some of main operators that can be used in R
+
+                                 Operator       What it does
+                                 +              Adds things together
+                                 −              Subtracts things
+                                 *              Multiplies things
+                                 /              Divides things
+                                 ^ or **        Exponentiation (i.e., to the power of, so, x^2 or x**2 is x2, x^3 is x3 and so on)
+                                 <              Less than
+                                 <=             Less than or equal to
+                                 >              Greater than
+                                 >=             Greater than or equal to
+                                 ==             Exactly equals to (this might confuse you because you’ll be used to using ‘=’ as
+                                                the symbol for ‘equals’, but in R you usually use ‘==’)
+                                 !=             Not equal to
+                                 !x             Not x
+                                 x|y            x OR y (e.g., name == “Lars”|“James” means ‘the variable name is equal to either
+                                                Lars or James’)
+                                 x&y            x AND y (e.g., age == 47 & name == “James” means ‘the variable age is equal to
+                                                47 and the variable name is equal to James’)
+                                 isTRUE(x)      Test if x is TRUE
+
+
+
+
+                           R ’ s S o u l s ’ T i p 3 . 6 Equals signs 1
+
+            A common cause of errors in R is that you will have spent your whole life using the symbol ‘=’ when you want
+            to say ‘equals’. For example, you’ll all be familiar with the idea that age = 37 is interpreted as ‘age equals 37’.
+            However, in a transparent attempt to wilfully confuse us, R uses the symbol ‘==’ instead. At first, you might
+            find that if you get error messages it is because you have used ‘=’ when you should have used ‘==’. It’s worth
+            checking your command to see whether you have inadvertently let everything you have ever learnt about equals
+            signs get the better of you.
+
+
+
+                                   If we wanted to find out how old (roughly) each band member was when he had their
+                                first child, then we can subtract his eldest child’s age from his current age. We can store
+                                this information in a new variable (fatherhoodAge). We would create this new variable as
+                                follows:
+                                metallica$fatherhoodAge<- metallica$Age − metallica$childAge
+
+                                This command is again straightforward: metallica$fatherhoodAge simply creates the vari-
+                                able called fatherhoodAge in the existing dataframe (metallica). The ‘<-’ means ‘create
+                                from’, then follows the instructions about how to create it; we ask that the new variable
+                                is the child’s age (which is the variable childAge in the metallica data set, referred to as
+                                metallica$childAge) subtracted from (−) the member’s age (metallica$Age). Again, if we
+                                look at the dataframe by executing
+
+
+
+
+03-Field_R-4368-Ch-03.indd 84                                                                                                                    28/02/2012 3:24:37 PM
+

@@ -1,0 +1,61 @@
+     702                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   Armed with this knowledge of what vectors are, we can have a brief look at how they
+                                 are used to conduct MANOVA.
+
+
+
+                                  16.4.2.   Some important matrices and their functions 3
+                                 As with ANOVA, we are primarily interested in how much variance can be explained by the
+                                 experimental manipulation (which in real terms means how much variance is explained by
+                                 the fact that certain scores appear in certain groups). Therefore, we need to know the sum
+                                 of squares due to the grouping variable (the systematic variation, SSM), the sum of squares
+                                 due to natural differences between participants (the residual variation, SSR) and of course
+                                 the total amount of variation that needs to be explained (SST); for more details about these
+                                 sources of variation reread Chapters 7 and 10. However, I mentioned that MANOVA also
+                                 takes into account several dependent variables simultaneously and it does this by using
+                                 a matrix that contains information about the variance accounted for by each dependent
+                                 variable. For the univariate F-test (e.g., ANOVA) we calculated the ratio of systematic
+                                 variance to unsystematic variance for a single dependent variable. In MANOVA, the test
+                                 statistic is derived by comparing the ratio of systematic to unsystematic variance for several
+                                 dependent variables. This comparison is made by using the ratio of a matrix representing
+                                 the systematic variance of all dependent variables to a matrix representing the unsystem-
+                                 atic variance of all dependent variables. To sum up, the test statistic in both ANOVA and
+                                 MANOVA represents the ratio of the effect of the systematic variance to the unsystematic
+                                 variance; in ANOVA these variances are single values, but in MANOVA each is a matrix
+                                 containing many variances and covariances.
+                                    The matrix that represents the systematic variance (or the model sum of squares for all
+                                 variables) is denoted by the letter H and is called the hypothesis sum of squares and cross-
+                                 products matrix (or hypothesis SSCP). The matrix that represents the unsystematic variance
+                                 (the residual sums of squares for all variables) is denoted by the letter E and is called the
+                                 error sum of squares and cross-products matrix (or error SSCP). Finally, there is a matrix that
+                                 represents the total amount of variance present for each dependent variable (the total sums
+                                 of squares for each dependent variable) and this is denoted by T and is called the total sum
+                                 of squares and cross-products matrix (or total SSCP).
+                                    Later, I will show how these matrices are used in exactly the same way as the simple sums
+                                 of squares (SSM, SSR and SST) in ANOVA to derive a test statistic representing the ratio of
+                                 systematic to unsystematic variance in the model. The observant among you may have
+                                 noticed that the matrices I have described are all called sum of squares and cross-products
+                                 (SSCP) matrices. It should be obvious why these matrices are referred to as sum of squares
+                                 matrices, but why is there a reference to cross-products in their name?
+
+
+                                                             SELF-TEST
+
+                                                             ü Can you remember (from Chapter 6) what a cross-
+                                                               product is?
+
+
+                                   Cross-products represent a total value for the combined error between two variables (so in
+                                 some sense they represent an unstandardized estimate of the total correlation between two
+                                 variables). As such, whereas the sum of squares of a variable is the total squared difference
+                                 between the observed values and the mean value, the cross-product is the total combined
+                                 error between two variables. I mentioned earlier that MANOVA had the power to account for
+                                 any correlation between dependent variables, and it does this by using these cross-products.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 702                                                                                                               29/02/2012 6:33:26 PM
+

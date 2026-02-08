@@ -1,0 +1,63 @@
+     170                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 biologist had visited the Download Festival (a rock and heavy metal festival in the UK) and
+                                 assessed people’s hygiene over the three days of the festival using a standardized technique
+                                 that results in a score ranging between 0 (you smell like a rotting corpse that’s hiding up a
+                                 skunk’s anus) and 4 (you smell of sweet roses on a fresh spring day). The data file can be
+                                 downloaded from the companion website (DownloadFestival.dat) – remember to use the
+                                 version of the data for which the outlier has been corrected (if you haven’t a clue what I
+                                 mean, then read section 4.4.8 or your graphs will look very different from mine!).
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Using what you learnt in Chapter 4, plot histograms
+                                                               for the hygiene scores for the three days of the
+                                                               Download Festival. (For reasons that will become
+                                                               apparent, use geom_histogram(aes(y = ..density..)
+                                                               rather than geom_histogram().)
+
+
+
+                                   When you drew the histograms, this gave you the distributions. It might be nice to also
+                                 have a plot of what a normal distribution looks like, for comparison purposes. Even better
+                                 would be if that we could put a normal distribution onto the same plot. Well, we can using
+                                 the power of ggplot2. First, load in the data:
+                                 dlf <- read.delim("DownloadFestival.dat", header=TRUE)
+
+                                 To draw the histogram, you should have used code something like:
+                                 hist.day1 <- ggplot(dlf, aes(day1)) + opts(legend.position = "none") +
+                                 geom_histogram(aes(y = ..density..), colour = "black", fill = "white") +
+                                 labs(x = "Hygiene score on day 1", y = "Density")
+
+                                 hist.day1
+
+                                   To see what this function is doing we can break down the command:
+
+                                   MM   ggplot(dlf, aes(day1)): This tells R to plot the day1 variable from the dlf dataframe.
+                                   MM   opts(legend.position = “none”): This command gets rid of the legend of the graph.
+                                   MM   geom_histogram(aes(y=..density..), colour = “black”, fill=”white”): This command
+                                        plots the histogram, sets the line colour to be black and the fill colour to be white.
+                                        Notice that we have asked for a density plot rather than frequency because we want
+                                        to plot the normal curve.
+                                   MM   labs(x = “Hygiene score on day 1”, y = “Density”): this command sets the labels for
+                                        the x- and y-axes.
+
+                                    We can add another layer to the chart, which is a normal curve. We need to tell ggplot2
+                                 what mean and standard deviation we’d like on that curve though. And what we’d like is
+                                 the same mean and standard deviation that we have in our data. To add the normal curve,
+                                 we take the existing histogram object (hist.day1) and add a new layer that uses stat_func-
+                                 tion() to produce a normal curve and lay it on top of the histogram:
+                                 hist.day1 + stat_function(fun = dnorm, args = list(mean = mean(dlf$day1,
+                                 na.rm = TRUE), sd = sd(dlf$day1, na.rm = TRUE)), colour = "black", size = 1)
+
+                                   The stat_function() command draws the normal curve using the function dnorm(). This
+                                 function basically returns the probability (i.e., the density) for a given value from a normal
+
+
+
+
+05-Field_R-4368-Ch-05.indd 170                                                                                                               29/02/2012 5:53:57 PM
+

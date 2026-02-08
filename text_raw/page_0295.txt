@@ -1,0 +1,59 @@
+     260                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  7.5.3. Using the model 1
+                                 So far, we have discovered that we have a useful model, one that significantly improves our
+                                 ability to predict album sales. However, the next stage is often to use that model to make
+                                 some predictions. The first stage is to define the model by replacing the b-values in equa-
+                                 tion (7.2) with the values from the output. In addition, we can replace the X and Y with the
+                                 variable names so that the model becomes:
+
+                                   album salesi = b0+ b1 advertising budgeti
+                                                =134.14 + (0.096 × advertising budgeti)                                                                (7.7)
+
+                                 It is now possible to make a prediction about album sales, by replacing the advertising bud-
+                                 get with a value of interest. For example, imagine a recording company executive wanted
+                                 to spend £100,000 on advertising a new album. Remembering that our units are already
+                                 in thousands of pounds, we can simply replace the advertising budget with 100. He would
+                                 discover that album sales should be around 144,000 for the first week of sales:
+
+                                   album salesi = 134.14 + (0.096 × advertising budgeti)
+                                                = 134.14 + (0.096 × 100)
+                                                = 143.74                                                                                               (7.8)
+
+
+
+
+                                                                  SELF-TEST
+
+                                                                  ü How many units would be sold if we spent £666,000
+                                                                    on advertising the latest album by black metal band
+                                                                    Abgott?
+
+
+
+
+                                 CRAMMING SAM’S TIPS                             Simple regression
+
+
+
+            ·   Simple regression is a way of predicting values of one variable from another.
+            ·   We do this by fitting a statistical model to the data in the form of a straight line.
+            ·   This line is the line that best summarizes the pattern of the data.
+            ·   We have to assess how well the line fits the data using:
+
+                   R2, which tells us how much variance is explained by the model compared to how much variance there is to explain in the
+                    first place. It is the proportion of variance in the outcome variable that is shared by the predictor variable.
+                   F, which tells us how much variability the model can explain relative to how much it can’t explain (i.e., it’s the ratio of how
+                    good the model is compared to how bad it is).
+
+            · The b-value tells us the gradient of the regression line and the strength of the relationship between a predictor and the out-
+              come variable. If it is significant (Pr(>|t|) < .05 in the R output) then the predictor variable significantly predicts the outcome
+              variable.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 260                                                                                                                             29/02/2012 5:55:20 PM
+

@@ -1,0 +1,59 @@
+     836                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 we’ve seen in the two-variable case, when our data are categorical and we include all of the
+                                 available terms (main effects and interactions) we get no error: our predictors can perfectly
+                                 predict our outcome (the expected values). So, if we start with the most complex model
+                                 possible, we will get no error. The job of loglinear analysis is to try to fit a simpler model
+                                 to the data without any substantial loss of predictive power. Therefore, loglinear analysis
+                                 typically works on a principle of backward elimination (yes, the same kind of backward
+                                 elimination that we can use in multiple regression – see section 7.6.4.3). So we begin with
+                                 the saturated model, and then we remove a predictor from the model and, using this new
+                                 model, we predict our data (calculate expected frequencies, just like the chi-square test)
+                                 and then see how well the model fits the data (i.e., are the expected frequencies close to the
+                                 observed frequencies?). If the fit of the new model is not very different from the more com-
+                                 plex model, then we abandon the complex model in favour of the new one. Put another
+                                 way, we assume the term we removed was not having a significant impact on the ability of
+                                 our model to predict the observed data.
+                                    However, we don’t just remove terms randomly, we do it hierarchically. So, we start with
+                                 the saturated model and then remove the highest-order interaction, and assess the effect
+                                 that this has. If removing the interaction term has no effect on the model then it’s obvi-
+                                 ously not having much of an effect; therefore, we get rid of it and move on to remove any
+                                 lower-order interactions. If removing these interactions has no effect then we carry on to
+                                 any main effects until we find an effect that does affect the fit of the model if it is removed.
+                                    To put this in more concrete terms, at the beginning of the section on loglinear analysis I
+                                 asked you to imagine we’d extended our training and line-dancing example to incorporate
+                                 a sample of dogs. So, we now have three variables: Animal (dog or cat), Training (food or
+                                 affection) and Dance (did they dance or not?). Just as in ANOVA this results in three main
+                                 effects:
+
+                                   MM   Animal
+                                   MM   Training
+                                   MM   Dance
+
+                                 three interactions involving two variables:
+                                   MM   Animal × Training
+                                   MM   Animal × Dance
+                                   MM   Training × Dance
+
+                                 and one interaction involving all three variables:
+                                   MM   Animal × Training × Dance
+
+                                    When I talk about backward elimination, all I mean is that loglinear analysis starts by
+                                 including all of these effects; we then take the highest-order interaction (in this case the
+                                 three-way interaction of Animal × Training × Dance) and remove it. We construct a new
+                                 model without this interaction, and from the model calculate expected frequencies. We
+                                 (well, the computer) then compares these expected frequencies (or model frequencies) to
+                                 the observed frequencies using the standard equation for the likelihood ratio statistic (see
+                                 section 18.4.3). If the new model significantly changes the likelihood ratio statistic, then
+                                 removing this interaction term has a significant effect on the fit of the model and we know
+                                 that this effect is statistically important. If this is the case then we will stop there and say
+                                 that we have a significant three-way interaction! We won’t test any other effects because
+                                 with categorical data all lower-order effects are consumed within higher-order effects.
+                                 If, however, removing the three-way interaction doesn’t significantly affect the fit of the
+
+
+
+
+18-Field_R-4368-Ch-18.indd 836                                                                                                               29/02/2012 6:39:55 PM
+

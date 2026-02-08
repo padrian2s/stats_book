@@ -1,0 +1,61 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                          515
+
+
+                gogglesData$alcohol<-factor(gogglesData$alcohol,                    levels   =   c("None",   "2
+                Pints", "4 Pints"))
+
+                we take the variable alcohol from the gogglesData dataframe, and we reorder the levels of
+                the factor as ‘None’, ‘2 Pints’ and ‘4 Pints’ (levels = c(“None”, “2 Pints”, “4 Pints”)).
+                  You can see from the data that there are 24 females followed by 24 males, and within
+                these groups there are 8 people who had no alcohol, 8 who had two pints and 8 who
+                consumed four pints. Finally, I created a variable called attractiveness into which I put the
+                scores (out of 100) representing the attractiveness of the each participant’s date.
+                  If we wanted to enter the data directly into R, we would need to assign group codes for
+                the gender and alcohol variables. We might code gender as 1 for females and 2 for males,
+                and we might code alcohol as no alcohol = 1, 2 pints = 2 and 4 pints = 3. The way this
+                coding works is as follows:
+
+                 Gender               Alcohol        Participant was
+                 1                         1         Male who consumed no alcohol
+                 1                         2         Male who consumed 2 pints
+                 1                         3         Male who consumed 4 pints
+                 2                         1         Female who consumed no alcohol
+                 2                         2         Female who consumed 2 pints
+                 2                         3         Female who consumed 4 pints
+
+                  We can create these two coding variables very quickly by using the gl() function (Chapter 3).
+                Remember that this function takes the general form:
+                factor<-gl(number of levels, cases in each level, total cases, labels =
+                c("label1", "label2"…))
+
+                This function creates a factor variable called factor; you specify the number of levels or
+                groups of the factor, how many cases are in each level/group, optionally the total number
+                of cases (the default is to multiply the number of groups by the number of cases per group),
+                and you can also use the labels option to list names for each level/group. For gender, we
+                want 24 females followed by 24 males, so we can specify it as:
+                gender<-gl(2, 24, labels = c("Female", "Male"))
+
+                The numbers in the function tell R that we want 2 groups of 24 cases, the labels option
+                then specifies the names to attach to these two groups. To create the alcohol variable we
+                want 3 groups that each contain 8 cases. This will create 24 cases (3 × 8 = 24), or, put
+                another way, it will create the codes for the first gender group (i.e., females). However, we
+                want this pattern to be repeated for the second gender group also; we can do this by adding
+                a third value to the function that is the total number of cases (i.e., 48). By specifying the
+                total number of cases, the gl() function will repeat the pattern of 24 codes until it reaches
+                this total number of cases – in other words if we specify 48 as the limit, it will repeat the
+                pattern twice.
+                alcohol<-gl(3, 8, 48, labels = c("None", "2 Pints", "4 Pints"))
+
+                     We can add the attractiveness values by creating a numeric variable in the usual way:
+                attractiveness<-c(65,70,60,60,60,55,60,55,70,65,60,70,65,60,
+                60,50,55,65,70,55,55,60,50,50,50,55,80,65,70,75,75,65,45,60,85,65,70,
+                70,80,60,30,30,30,55,35,20,45,40)
+
+                     Finally, we can merge these variables into a dataframe called gogglesData by executing:
+                gogglesData<-data.frame(gender, alcohol, attractiveness)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 515                                                                                    29/02/2012 6:31:28 PM
+

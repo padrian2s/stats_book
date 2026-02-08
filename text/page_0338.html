@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Pașii codării dummy — Exemplul Glastonbury</h2>
+  <p>Pagina prezintă cei 8 pași ai codării dummy și schema completă de codare pentru exemplul festivalului Glastonbury cu 4 categorii muzicale.</p>
+
+  <div class="highlight-box">
+    <strong>Cei 8 pași ai codării dummy:</strong> (1) Numără grupurile, scade 1; (2) Creează atâtea variabile dummy; (3) Alege categoria de bază (control/majoritate); (4) Baza primește 0 pe toate dummy-urile; (5-7) Fiecare dummy primește 1 pentru un grup specific; (8) Include toate dummy-urile în regresie.
+  </div>
+  <div class="highlight-box">
+    <strong>Tabelul 7.3 — Schema de codare:</strong> Crusty: (1,0,0); Indie Kid: (0,1,0); Metaller: (0,0,1); No Affiliation (baza): (0,0,0). 4 grupuri → 3 variabile dummy.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Fiecare grup are 1 pe exact o variabilă dummy (sau 0 pe toate, pentru bază). Această schemă permite regresiei să compare fiecare grup cu baza. Categoria de bază este „No Musical Affiliation" — logică deoarece celelalte grupuri sunt comparate cu „populația generală".</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>De ce k-1 dummy-uri? Deoarece un grup definit de (0,0,0) este implicit identificat — nu trebuie specificat explicit. Dacă am folosi k dummy-uri, ar exista colinearitate perfectă (suma lor ar fi întotdeauna 1, perfect predictibilă). Aceasta este o restricție matematică, nu o convenție.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Alegeți cu grijă categoria de referință — toate rezultatele se interpretează relativ la ea. Pentru studii experimentale: grupul de control. Pentru date observaționale: grupul cel mai mare sau cel mai „standard". Documentați alegerea.</p>
+    </div>
+  </div>
+</div>

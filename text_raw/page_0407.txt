@@ -1,0 +1,59 @@
+     372                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Coefficients:
+                                                  Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)        40.000      2.944 13.587 3.53e-12 ***
+                                 GroupReal Spider    7.000      4.163   1.681    0.107
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Residual standard error: 10.2 on 22 degrees of freedom
+                                 Multiple R-squared: 0.1139,      Adjusted R-squared: 0.07359
+                                 F-statistic: 2.827 on 1 and 22 DF, p-value: 0.1068
+                                 Output 9.1
+
+                                    Although we have looked at the situation in which the different groups are independent
+                                 (i.e., different entities are tested in different conditions) repeated-measures designs can be
+                                 conceptualized in much the same way; however, because in this situation data points will
+                                 not be independent it’s more complicated to explain how it works (and also unnecessary).
+                                 However, we will get into this subject more in Chapters 13, 14 and 19. For now, I hope to
+                                 have demonstrated that differences between means can be represented in terms of linear
+                                 models. If you have understood this section, then you are well on your way to understand-
+                                 ing the next six chapters of this book.
+
+
+
+                                  9.4.3.   Assumptions of the t-test 1
+                                 Given that the t-test is basically regression, it has much the same assumptions. Both the
+                                 independent t-test and the dependent t-test are parametric tests based on the normal distri-
+                                 bution (see Chapter 5). Therefore, they assume:
+
+                                   MM   The sampling distribution is normally distributed. In the dependent t­-test this means
+                                        that the sampling distribution of the differences between scores should be normal, not
+                                        the scores themselves (see section 9.6.3.4).
+                                   MM   Data are measured at least at the interval level.
+
+                                 The independent t-test, because it is used to test different groups of people, also assumes:
+
+                                   MM   Scores in different treatment conditions are independent (because they come from
+                                        different people).
+                                   MM   Homogeneity of variance – well, at least in theory we assume equal variances, but in
+                                        reality we don’t (Jane Superbrain Box 9.2).
+
+                                    These assumptions were explained in detail in Chapter 5 and, in that chapter, I empha-
+                                 sized the need to check these assumptions before you reach the point of carrying out your
+                                 statistical test. Let’s now look at each of the two t-tests in more detail.
+
+
+
+                                 9.5. The independent t-test 1
+                                  9.5.1.   The independent t-test equation explained 1
+                                 We’ll stick with the situation in which different entities have been tested in the different
+                                 conditions of your experiment. This is a situation in which the independent t-test is used.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 372                                                                                                              28/02/2012 6:05:17 PM
+

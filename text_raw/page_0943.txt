@@ -1,0 +1,57 @@
+     908                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  R packages used in this chapter
+                                   car                                       nlme
+                                   ggplot2                                   reshape
+
+
+
+                                  R functions used in this chapter
+                                   aov()                                     lme()
+                                   anova()                                   loglik()
+                                   ggplot()                                  melt()
+                                   gls()                                     poly()
+                                   I()                                       summary()
+                                   intervals()                               update()
+                                   lm()
+
+
+
+
+                                  Key terms that I’ve discovered
+                                   AIC                                       Group mean centring
+                                   AR(1)                                     Growth curve
+                                   BIC                                       Multilevel linear model
+                                   Centring                                  Polynomial
+                                   Diagonal                                  Random coefficient
+                                   Fixed coefficient                         Random effect
+                                   Fixed effect                              Random intercept
+                                   Fixed intercept                           Random slope
+                                   Fixed slope                               Random variable
+                                   Fixed variable                            Unstructured
+                                   Grand mean centring                       Variance components
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: Using the cosmetic surgery example, run the analysis described in section
+                                       19.6.9 but also including BDI, Age and Gender as fixed effect predictors. What dif-
+                                       ferences does including these predictors make? 4
+                                  MM   Task 2: Using our growth model example in this chapter, analyse the data but include
+                                       Gender as an additional covariate. Does this change your conclusions? 4
+                                  MM   Task 3: Getting kids to exercise (Hill, Abraham, & Wright, 2007): The purpose of
+                                       this research was to examine whether providing children with a leaflet based on the
+                                       ‘theory of planned behaviour’ increases children’s exercise. There were four differ-
+                                       ent interventions (Intervention): a control group, a leaflet, a leaflet and quiz, and a
+                                       leaflet and plan. A total of 503 children from 22 different classrooms were sampled
+                                       (Classroom). It was not practical to have children in the same classrooms in different
+
+
+
+
+19-Field_R-4368-Ch-19.indd 908                                                                                                              29/02/2012 6:00:52 PM
+

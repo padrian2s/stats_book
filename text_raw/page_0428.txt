@@ -1,0 +1,63 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                                       393
+
+
+                  We can also compare trimmed means but include a bootstrap by using ydbt(), which takes
+                the general form:
+                ydbt(scores group 1, scores group 2,                      tr = .2, nboot = 599, alpha = .05, side
+                = F)
+
+                As you can see, this function takes the same form as yuenbt() in section 9.5.2.7. As such, for
+                a bootstrap test of dependent means based on 20% trimming we simply execute:
+                ydbt(spiderWide$real, spiderWide$picture, nboot = 2000)
+
+                If you execute this command you will see Output 9.6, which shows that based on this
+                robust test there is not a significant difference (because the confidence interval crosses
+                zero) in anxiety scores across the two spider groups, Yt = 6.75 (−1.63, 15.13), p = .105.
+                   A final method is to use a bootstrap and an M-estimator (rather than trimmed mean) by
+                applying bootdpci() function. This function has the general form:
+                bootdpci(scores group 1, scores group 2, alpha=.05, nboot=2000, est = tmean)
+
+                For a bootstrap test of dependent M-estimators we execute:
+                bootdpci(spiderWide$real, spiderWide$picture, est=tmean, nboot=2000)
+
+                If you execute the bootdpci() function with the default settings you will see Output 9.7,
+                which shows that based on this robust test there is a significant difference (because the
+                confidence interval does not cross zero and p is less than .05) in anxiety scores across the
+                                    – = 7.5 (0.50, 13.13), p = .037. In short, the robust methods disagree
+                two spider groups, ψ
+                about whether the type of spider stimulus does not affect anxiety.
+
+                $output
+                     con.num psihat p.value p.crit ci.lower ci.upper
+                [1,]       1    7.5   0.037   0.05      0.5   13.125
+                Output 9.7
+
+
+                9.6.3.8. Calculating the effect size 2
+                Even though our t-statistic is statistically significant, this doesn’t mean our effect is impor-
+                tant in practical terms. To discover whether the effect is substantive we need to use what
+                we know about effect sizes (see section 2.6.4). We can compute this value in the same way
+                that we did for the independent t-test (section 9.5.2.8) by executing:5
+                t<-dep.t.test$statistic[[1]]
+                df<-dep.t.test$parameter[[1]]
+                r <- sqrt(t^2/(t^2+df))
+                round(r, 3)
+
+                [1] 0.598
+
+                Notice that the code is identical to last time we used it except that we have used the dep.t.test
+                model to get the values of t and the degrees of freedom. You may also notice that the effect
+                has grown. If you think back to our benchmarks for effect sizes this represents a very large
+                effect (it is above .5, the threshold for a large effect). Therefore, as well as being statistically
+                significant, this effect is large and probably substantive finding. This growth in the effect
+                size might seem slightly odd given that we used exactly the same data (but see section 9.7).
+                5
+                 Actually, this will overestimate the effect size because of the correlation between the two conditions. This is quite
+                a technical issue and I’m trying to keep things simple here, but bear this in mind and if you’re interested read
+                Dunlap, Cortina, Vaslow, and Burke (1996).
+
+
+
+
+09-Field_R-4368-Ch-09.indd 393                                                                                                           28/02/2012 6:05:26 PM
+

@@ -1,0 +1,58 @@
+     634                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 a dullard. The same is also true for average-looking dates. In fact the two lines are fairly
+                                 parallel. The contrast, however, is significant, b = −13.4, t(108) = −3.95, p < .001, and
+                                 tells us that as dates become less attractive the decline in interest is different depending on
+                                 whether charisma is average or low. This significant contrast seems at odds with what the
+                                 graph shows (as was the case for the previous contrast) – if this contradiction is bothering
+                                 you then read Jane Superbrain Box 14.1.
+
+
+
+
+                                                                         lines, which we usually associate with non-significant
+                                                                         interactions, yet the contrast was significant. This is
+                                                                         because of the influence of the higher-order looks ×
+                                                                         personality × gender interaction. When we built up
+                                                                         the model we created a model that contained every-
+                                                                         thing apart from the three-way interaction (this is the
+                                                                         model called looks_personality). Let’s have a look at
+                     JANE SUPERBRAIN 14.1                                the parameter estimates for this model by using the
+                                                                         summary() function:
+                  Contrasts that are significant when                        The contrast in bold is contrast 3 of the looks × per-
+                   the graphs don’t seem to show                         sonality interaction, which, from the graph, looked non-
+                          an interaction 3                               significant. This contrast looks at the effect of attractive
+                                                                         dates compared to average ones in dull dates relative
+        The parameters in the model will depend on what else             to those with average charisma. When the three-way
+        is included in the model. I have said many times in              interaction was included this contrast was highly sig-
+        this chapter (and others) that you should not interpret          nificant, but in its absence the contrast reflects the non-
+        main effects and interactions when a higher-order                significant result that we’d expect from the graph. This
+        interaction is significant. These data are a good illus-         example highlights the reason why you should interpret
+        tration of why. Contrast 3 of the looks × personal-              the highest-order significant effect and not worry about
+        ity interaction had a graph that showed parallel                 interpreting lower-order effects in the model.
+
+
+        summary(looks_personality)
+
+                                     Value Std.Error DF   t-value p-value
+        (Intercept)              70.46667 1.884462 112 37.39353 0.0000
+        AttractivevsAv           11.20000 2.467340 36    4.53930 0.0001
+        UglyvsAv                -15.40000 2.467340 36 -6.24154 0.0000
+        HighvsAv                 21.61667 2.467340 112   8.76112 0.0000
+        DullvsAv                -28.71667 2.467340 112 -11.63872 0.0000
+        genderMale               -0.23333 2.252362 18 -0.10359 0.9186
+        AttractivevsAv:gender    12.50000 2.467340 36    5.06619 0.0000
+        UglyvsAv:gender         -10.40000 2.467340 36 -4.21507 0.0002
+        HighvsAv:gender         -12.73333 2.467340 112 -5.16075 0.0000
+        DullvsAv:gender          11.53333 2.467340 112   4.67440 0.0000
+        AttractivevsAv:HighvsAv -14.10000 3.021861 112 -4.66600 0.0000
+        looksUglyvsAv:HighvsAv    6.75000 3.021861 112   2.23372 0.0275
+        AttractivevsAv:DullvsAv   4.70000 3.021861 112   1.55533 0.1227
+        UglyvsAv:DullvsAv        19.15000 3.021861 112   6.33715 0.0000
+
+
+
+
+14-Field_R-4368-Ch-14.indd 634                                                                                                                28/02/2012 3:44:22 PM
+

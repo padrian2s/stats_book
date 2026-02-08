@@ -1,0 +1,62 @@
+     554                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  13.2.5.   What do you do if you violate sphericity? 2
+                                                 If data violate the sphericity assumption, there are several corrections that
+                       What do I do if
+                    sphericity is violated?
+                                                 can be applied to produce a valid F-ratio. There are three commonly used
+                                                 corrections based upon the estimates of sphericity advocated by Greenhouse
+                                                 and Geisser (1959) and Huynh and Feldt (1976). Both of these estimates
+                                                 give rise to a correction factor that is applied to the degrees of freedom used
+                                                 to assess the observed F-ratio. The calculation of these estimates is beyond
+                                                 the scope of this book (interested readers should consult Girden, 1992); we
+                                                 need know only that the three estimates differ. The Greenhouse–Geisser cor-
+                                                 rection (usually denoted as ε̂) varies between 1/(k−1), where k is the number
+                                                 of repeated-measures conditions, and 1. The closer ε̂ is to 1, the more homo-
+                                 geneous the variances of differences, and hence the closer the data are to being spherical.
+                                 For example, in a situation in which there are five conditions the lower limit of ε̂ will be
+                                 1/(5−1), or .25 (known as the lower-bound estimate of sphericity).
+                                    Huynh and Feldt (1976) reported that when the Greenhouse–Geisser estimate is greater
+                                 than .75 too many false null hypotheses fail to be rejected (i.e., the correction is too con-
+                                 servative) and Collier, Baker, Mandeville, and Hayes (1967) showed that this was also true
+                                 when the sphericity estimate was as high as .90. Huynh and Feldt, therefore, proposed
+                                 their own less conservative correction (usually denoted as ~       ε ). However, Maxwell and
+                                 Delaney (1990) report that ~     ε overestimates sphericity. Stevens (2002) therefore recom-
+                                 mends taking an average of the two and adjusting df by this averaged value. Girden (1992)
+                                 recommends that when estimates of sphericity are greater than .75 the Huynh–Feldt correc-
+                                 tion should be used, but when sphericity estimates are less than .75 or nothing is known
+                                 about sphericity at all, then the Greenhouse–Geisser correction should be used instead. We
+                                 will see how these values are used in due course.
+                                    Given that violations of sphericity affect the accuracy of F, a second option when you
+                                 have data that violate sphericity is to use a test other than F. The first possibility is to use
+                                 multivariate test statistics (multivariate analysis of variance, MANOVA), because they are
+                                 not dependent upon the assumption of sphericity (see O’Brien & Kaiser, 1985). MANOVA
+                                 is covered in depth in Chapter 16, but we can get R to produce multivariate test statistics
+                                 in the context of repeated-measures ANOVA. However, there may be trade-offs in power
+                                 between these univariate and multivariate tests (see Jane Superbrain Box 13.2). A second
+                                 possibility is to analyse the data as a multilevel model (described in detail in Chapter 19).
+                                 This idea probably sounds a bit scary, but it is simply a regression in which we can include
+                                 multiple observations from the same entities. If we analyse the data in this way then we
+                                 can interpret the model coefficients without worrying about sphericity because dummy-
+                                 coding our grouping variables ensures that these coefficients only ever compare two things
+                                 (and sphericity is only an issue when comparing three or more means). Also, the model fit
+                                 can be tested without an F-ratio, and if we’re feeling really brave we can explicitly model
+                                 the assumed relationship between observations at different time points (this is called the
+                                 covariance structure and is described in Chapter 19). Although we cover a basic ANOVA
+                                 approach to be consistent with what you might well be taught, we recommend the multi-
+                                 level approach and demonstrate that as well for all of the examples.
+
+
+
+                                 13.3. Theory of one-way
+                                 repeated-measures ANOVA 2
+                                 In a repeated-measures ANOVA the effect of our experiment is shown up in the within-
+                                 participant variance (rather than in the between-group variance). Remember that in
+
+
+
+
+13-Field_R-4368-Ch-13.indd 554                                                                                                               29/02/2012 5:50:50 PM
+

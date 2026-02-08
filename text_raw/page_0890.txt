@@ -1,0 +1,28 @@
+                Multilevel linear models
+                                                                                                                   19
+
+
+                                                                                                                FIGURE 19.1
+                                                                                                                Having a therapy
+                                                                                                                session in 2007
+
+
+
+
+                19.1. What will this chapter tell me? 1
+                Over the last couple of chapters we saw that I had gone from a child having dreams and
+                aspirations of being a rock star, to becoming a living (barely) statistical test. A more dra-
+                matic demonstration of my complete failure to achieve my life’s ambitions I can scarcely
+                imagine. Having devoted far too much of my life to statistics, it was time to unlock the
+                latent rock star once more. The second edition of the SPSS version of this book had left
+                me in desperate need for some therapy and, therefore, at the age of 29 I decided to start
+                playing the drums (there’s a joke in there somewhere about it being the perfect instrument
+                for a failed musician, but really they’re much harder to play than people think). A couple
+
+                                                                                                                               855
+
+
+
+
+19-Field_R-4368-Ch-19.indd 855                                                                                         29/02/2012 6:00:23 PM
+

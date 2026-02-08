@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Testul Durbin-Watson pentru independența erorilor</h2>
+  <p>Pagina prezintă testul Durbin-Watson pentru autocorelația erorilor și verificarea multicolinearității cu VIF în R.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R:</strong> durbinWatsonTest(albumSales.3) sau dwt(albumSales.3). Output 7.8: D-W = 1.950, autocorelație = 0.003, p = 0.7. Valoarea aproape de 2 confirmă independența erorilor.
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare D-W:</strong> Valoarea 1.950 este foarte aproape de 2 (ideal). p = 0.7 (mult peste 0.05) — autocorelația nu este semnificativă. Notă: valoarea p este bootstrapped și poate varia ușor între execuții.
+  </div>
+  <div class="highlight-box">
+    <strong>VIF — Cod R:</strong> vif(albumSales.3); 1/vif(albumSales.3) pentru toleranță; mean(vif(albumSales.3)) pentru VIF mediu.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul Durbin-Watson confirmă independența erorilor (D-W = 1.95, aproape perfect). Funcția dwt() din pachetul car este o scurtătură utilă. Atenție: testul depinde de ordinea datelor — reordonarea va da alte rezultate. Este relevant mai ales pentru date temporale sau seriale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Autocorelația erorilor apare când reziduurile succesive sunt corelate — frecvent în date de serie temporală. D-W = 2 → zero autocorelație; < 2 → corelație pozitivă (reziduuri consecutive similare); > 2 → corelație negativă (reziduuri consecutive opuse).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Rulați dwt() ca parte a rutinei de diagnostic. Dacă D-W este departe de 2 (sub 1 sau peste 3), investigați structura temporală a datelor. Soluții posibile: includeți variabile temporale ca predictori sau folosiți modele de serie temporală.</p>
+    </div>
+  </div>
+</div>

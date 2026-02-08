@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Testul t dependent -- ecuatia si eroarea standard a diferentelor</h2>
+  <p>Pagina prezinta ecuatia t-test-ului dependent, conceptul de distributie de esantionare a diferentelor si eroarea standard a diferentelor.</p>
+
+  <div class="definition-box">
+    <strong>Ecuatia t dependent (9.6):</strong> t = (D_barat - mu_D) / (s_D / sqrt(N)). D_barat = media diferentelor intre conditii. Sub H0: mu_D = 0. s_D/sqrt(N) = eroarea standard a diferentelor.
+  </div>
+  <div class="highlight-box">
+    <strong>Distributia de esantionare a diferentelor:</strong> Daca am lua perechi repetate de esantioane si am calcula diferentele mediilor, aceste diferente ar avea o distributie normala cu media = diferenta populatiilor. Abaterea standard a acestei distributii = eroarea standard a diferentelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul dependent compara media diferentelor cu zero. In loc sa comparam mediile celor doua conditii separat, calculam diferenta pentru fiecare participant si testam daca aceasta medie a diferentelor este semnificativ diferita de zero. Abordarea este mai puternica deoarece elimina variabilitatea inter-individuala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cheia: se lucreaza cu diferentele, nu cu scorurile brute. O eroare standard mica a diferentelor inseamna ca perechi aleatorii de esantioane din aceeasi populatie ar avea diferente foarte mici -- deci o diferenta mare este semnificativa. df = N - 1 (numarul de participanti minus 1).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati normalitatea diferentelor, nu a scorurilor brute. Calculati si inspectati diferentele inainte de a rula testul. Puterea este mai mare decat t-test-ul independent cu aceleasi date.</p>
+    </div>
+  </div>
+</div>

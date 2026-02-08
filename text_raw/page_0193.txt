@@ -1,0 +1,72 @@
+     158                                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The default error bars are quite wide, so I recommend setting the width parameter to 0.2
+                                 to make them look nicer:
+                                 + stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.2)
+
+                                 You can, of course, also change the colour and other properties of the error bar in the usual
+                                 way (e.g., by adding colour = “Red” to make them red). Finally, we will add some labels to
+                                 the x- and y-axes using the labs() function:
+                                 + labs(x = "Intervention", y = "Mean Number of Hiccups")
+
+                                   If we put all of these commands together, we can create the graph by executing the fol-
+                                 lowing command:
+                                 line <- ggplot(hiccups, aes(Intervention_Factor, Hiccups))
+
+                                 line + stat_summary(fun.y = mean, geom = "point") + stat_summary(fun.y =
+                                 mean, geom = "line", aes(group = 1),colour = "Blue", linetype = "dashed")
+                                 + stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.2) +
+                                 labs(x = "Intervention", y = "Mean Number of Hiccups")
+
+
+
+
+        FIGURE 4.28
+        Line chart with
+        error bars of the                                                  20
+        mean number
+        of hiccups at
+
+
+
+
+                                                  Mean Number of Hiccups
+        baseline and
+        after various                                                      15
+        interventions
+
+
+
+                                                                           10
+
+
+
+
+                                                                           5
+
+
+                                                                           0
+
+                                                                                Baseline   Tongue        Carotid         Rectum
+                                                                                               Intervention
+
+
+
+
+                                 The resulting graph in Figure 4.28 displays the mean number of hiccups at baseline and
+                                 after the three interventions (and the confidence intervals of those means based on boot-
+                                 strapping). As we will see in Chapter 9, the error bars on graphs of repeated-measures
+                                 designs aren’t corrected for the fact that the data points are dependent; I don’t want to get
+                                 into the reasons why here because I want to keep things simple, but if you’re doing a graph
+                                 of your own data then I would read section 9.2 before you do.
+                                    We can conclude that the amount of hiccups after tongue pulling was about the same as
+                                 at baseline; however, carotid artery massage reduced hiccups, but not by as much as a good
+                                 old fashioned digital rectal massage. The moral here is: if you have hiccups, find something
+                                 digital and go amuse yourself for a few minutes.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 158                                                                                                                                  28/02/2012 8:06:35 PM
+

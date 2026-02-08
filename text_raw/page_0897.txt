@@ -1,0 +1,71 @@
+     862                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+      FIGURE 19.5
+      Diagram to show
+                                                                                    ...                                   Level 2:
+      the hierarchical              Clinic 1         Clinic 2         Clinic 3                Clinic n
+                                                                                                                           Clinic
+      structure of
+      the cosmetic
+      surgery data
+      set. People are                  Person           Person           Person
+                                                                                                Person x
+      clustered within                   1                5                9
+      clinics. Note that
+      for each person                  Person           Person           Person
+                                                                                                Person y
+      there would be a                   2                6                10
+      series of variables
+      measured:
+                                       Person           Person           Person
+      surgery, BDI, age,                                                                        Person z
+                                         3                7                11
+      gender, reason
+      and pre-surgery
+                                       Person           Person           Person
+      quality of life
+                                         4                8                12
+                                                                                                                          Level 1:
+                                                                                                                          People
+                                                                         Person
+                                                                           13
+
+
+                                                                         Person
+                                                                           14
+
+
+
+
+                                    Figure 19.5 shows the hierarchical structure of the data. Essentially, people being treated
+                                 in the same surgeries are not independent of each other because they will have had surgery
+                                 from the same surgeon. Surgeons will vary in how good they are, and quality of life will to
+                                 some extent depend on how well the surgery went (if they did a nice neat job then qual-
+                                 ity of life should be higher than if they left you with unpleasant scars). Therefore, people
+                                 within clinics will be more similar to each other than people in different clinics. As such,
+                                 the person undergoing surgery is the level 1 variable, but there is a level 2 variable, a vari-
+                                 able higher in the hierarchy, which is the clinic attended.
+
+
+
+                                  19.3.2.   Fixed and random coefficients 3
+                                 Throughout this book we have discussed effects and variables, and these concepts should
+                                 be very familiar to you by now. However, we have viewed these effects and variables in a
+                                 relatively simple way: we have not distinguished between whether something is fixed or
+                                 random.
+                                    What we mean by ‘fixed’ and ‘random’ can be a bit confusing because the terms are used
+                                 in a variety of contexts. You hear people talk about fixed effects and random effects. An
+                                 effect in an experiment is said to be a fixed effect if all possible treatment conditions that
+                                 a researcher is interested in are present in the experiment. An effect is said to be random if
+                                 the experiment contains only a random sample of possible treatment conditions. This dis-
+                                 tinction is important because fixed effects can be generalized only to the situations in your
+                                 experiment, whereas random effects can be generalized beyond the treatment conditions in
+                                 the experiment (provided that the treatment conditions are representative). For example, in
+                                 our Viagra example from Chapter 10, the effect is fixed if we say that we are interested only
+
+
+
+
+19-Field_R-4368-Ch-19.indd 862                                                                                                              29/02/2012 6:00:26 PM
+

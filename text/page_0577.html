@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Calculul marimilor de efect in ANOVA factoriala (omega patrat)</h2>
+  <p>Sectiunea 12.8 prezinta calculul omega patrat (omega squared) ca masura a marimii efectului in designuri factoriale. Calculul implica componente de varianta pentru fiecare efect (efectele principale si interactiunea) si eroarea. Se folosesc formulele pentru componentele de varianta bazate pe mediile patratelor.</p>
+
+  <div class="definition-box">
+    <strong>Omega patrat (omega^2)</strong>: O masura a marimii efectului care estimeaza proportia din varianta totala explicata de un anumit efect. Este mai putin biasata decat eta patrat.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formulele componentelor de varianta</strong>: sigma^2_A = (a-1)(MS_A - MS_R) / (nab); sigma^2_B = (b-1)(MS_B - MS_R) / (nab); sigma^2_AB = (a-1)(b-1)(MS_AB - MS_R) / (nab). Varianta totala = suma componentelor + MS_R.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Omega patrat se calculeaza impartind componenta de varianta a efectului la varianta totala estimata. In designuri factoriale, se calculeaza separat pentru fiecare efect principal si pentru interactiune. Se prezinta si o functie R personalizata (omega_factorial) pentru automatizarea calculului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Componentele de varianta se bazeaza pe mediile patratelor (mean squares) si pe numarul de niveluri ale fiecarui factor. Parametrii sunt: a = niveluri factor A, b = niveluri factor B, n = participanti per conditie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi functia omega_factorial o singura data si apoi o puteti refolosi in orice analiza factoriala. Este disponibila si in pachetul DSUR al cartii.</p>
+    </div>
+  </div>
+</div>

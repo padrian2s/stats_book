@@ -1,0 +1,65 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                            527
+
+
+
+
+                                  R ’ s S o u l s ’ T i p 1 2.2     Simple effects analysis in R 3
+
+
+                    Unfortunately, simple effects are not that easy to do in R. The first thing we need to do is create a variable in the
+                    dataframe that merges the variables of interest into a single factor. In other words, rather than have alcohol and
+                    gender as separate variables, we want a new variable that simply codes the six groups that result from com-
+                    bining all levels of alcohol and gender. We can do this using the gl() function to add a variable (simple) to the
+                    dataframe that is six groups each containing eight observations:
+
+                    gogglesData$simple<-gl(6,8)
+
+                    We can then use the factor() function to specify labels for these six groups:
+
+                    gogglesData$simple<-factor(gogglesData$simple, levels = c(1:6),                               labels     =    c("F_
+                    None","F_2pints", "F_4pints","M_None","M_2pints", "M_4pints"))
+
+                    The data now look like this (I’ve edited out cases to save space):
+
+                       gender alcohol    alcohol2 attractiveness   simple
+                    1 Female      None No Alcohol             65   F_None
+                    2 Female      None No Alcohol             70   F_None
+                    …    …      …          …                  …       …
+                    9 Female 2 Pints      Alcohol             70 F_2pints
+                    10 Female 2 Pints     Alcohol             65 F_2pints
+                    …    …      …          …                  …       …
+                    17 Female 4 Pints     Alcohol             55 F_4pints
+                    18 Female 4 Pints     Alcohol             65 F_4pints
+                    …    …      …          …                  …       …
+                    25   Male     None No Alcohol             50   M_None
+                    26   Male     None No Alcohol             55   M_None
+                    …    …      …          …                  …       …
+                    33   Male 2 Pints     Alcohol             45 M_2pints
+                    34   Male 2 Pints     Alcohol             60 M_2pints
+                    …    …      …          …                  …       …
+                    47   Male 4 Pints     Alcohol             45 M_4pints
+                    48   Male 4 Pints     Alcohol             40 M_4pints
+
+                    Note that we have added the variable simple, which codes whether a person was male or female and how much
+                    alcohol they had in a single variable.
+                       Next, we create contrasts that break these six groups up using the standard rules for planned contrasts.
+                    Figure 12.10 shows how we would break the groups up into five contrasts to do a simple effects analysis of
+                    gender. The first contrast compares no alcohol to alcohol (2 or 4 pints combined). Remember that these two
+                    ‘chunks’ of variation are made up of the different gender groups and so need to be broken down further. For
+                    example, the no-alcohol group is made up of the males that had no alcohol (‘0 M’) and the females that had no
+                    alcohol (‘0 F’), and the alcohol chunk contains the males and females that had 2 pints (‘2 M’ and ‘2 F’) and the
+                    males and females that had 4 pints (‘4 M’ and ‘4 F’). The second contrast breaks down the ‘alcohol’ chunk to
+                    compare 2 pints against 4 pints. Again, remember that both chunks at this stage are made up of the two corre-
+                    sponding gender groups. The third contrast takes the no-alcohol ‘chunk’ and compares the two gender groups
+                    contained within it. This contrast is the simple effect of gender when no alcohol was consumed. The fourth con-
+                    trast takes the 2-pint ‘chunk’ and breaks the variance down to compare the two gender groups contained within it.
+                    This contrast is the simple effect of gender when 2 pints were consumed. Finally, the fifth contrast takes the 4-pint
+                    ‘chunk’ and compares the two gender groups contained within it. This contrast is the simple effect of gender
+
+                                                                                                                            (Continued)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 527                                                                                                     29/02/2012 6:31:38 PM
+

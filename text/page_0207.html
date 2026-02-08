@@ -1,0 +1,29 @@
+<div class="page-content">
+  <h2>Histograme și Q-Q Ploturi pentru Verificarea Normalității</h2>
+
+  <p>Pagina prezintă histogramele și Q-Q ploturile (quantile-quantile) pentru scorurile de igienă pe cele 3 zile ale festivalului.</p>
+
+  <div class="figure-box">
+    <strong>Figura 5.2</strong>: Histograme (stânga) și Q-Q ploturi (dreapta) pentru scorurile de igienă pe cele 3 zile. Ziua 1 este aproape normală, zilele 2 și 3 devin progresiv mai asimetrice pozitiv.
+  </div>
+
+  <div class="definition-box">
+    <strong>Q-Q plot (quantile-quantile):</strong> Grafic care compară cuantilele observate ale datelor cu cuantilele teoretice ale distribuției normale. Dacă datele sunt normale, punctele se aliniază pe o linie dreaptă diagonală.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Histogramele arată că distribuțiile igienei devin progresiv mai asimetrice pozitiv (concentrate la valori scăzute) pe parcursul celor 3 zile — igiena se deteriorează. Q-Q ploturile confirmă: punctele deviază de la linia diagonală, mai ales în zilele 2 și 3.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Q-Q plotul este complementar histogramei. Pe Q-Q plot: dacă punctele sunt pe linia diagonală = distribuție normală; dacă se curbează în sus = asimetrie pozitivă; dacă se curbează în jos = asimetrie negativă; dacă formează o S = excesul de curtoză (cozi mai grele sau mai ușoare decât normalul).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Combinarea histogramei cu Q-Q plotul oferă o imagine completă a distribuției. Histograma arată forma generală, iar Q-Q plotul evidențiază mai clar devierile de la normalitate, mai ales în cozi. Ambele sunt disponibile ușor în R cu funcțiile ggplot2 sau qqnorm()/qqline().</p>
+    </div>
+  </div>
+</div>

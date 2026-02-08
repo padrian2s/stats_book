@@ -1,0 +1,60 @@
+     412                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 This value is greater than 1, which indicates that the experimental manipulation had some
+                                 effect above and beyond the effect of individual differences in performance. However, it
+                                 doesn’t yet tell us whether the F-ratio is large enough to not be a chance result. To discover
+                                 this we can compare the obtained value of F against the maximum value we would expect
+                                 to get by chance if the group means were equal in an F-distribution with the same degrees
+                                 of freedom (these values can be found in the Appendix); if the value we obtain exceeds this
+                                 critical value we can be confident that this reflects an effect of our independent variable
+                                 (because this value would be very unlikely if there were no effect in the population). In this
+                                 case, with 2 and 12 degrees of freedom the critical values are 3.89 (p = .05) and 6.93 (p =
+                                 .01). The observed value, 5.12, is, therefore, significant at a .05 level of significance but
+                                 not significant at a .01 level. The exact significance produced by R should, therefore, fall
+                                 somewhere between .05 and .01 (which, incidentally, it does).
+
+
+
+                                 10.3. Assumptions of ANOVA 3
+                                 The assumptions under which the F-statistic is reliable are the same as for all parametric
+                                 tests based on the normal distribution (see section 5.2). That is, the variances in each experi-
+                                 mental condition need to be fairly similar (homogeneity of variance), observations should be
+                                 independent and the dependent variable should be measured on at least an interval scale. In
+                                 terms of normality, what matters is that distributions within groups are normally distributed.
+
+
+
+                                  10.3.1.   Homogeneity of variance 2
+                                 As with the t-test, there is an assumption that the variances of the groups are equal. This
+                                 assumption can be tested using Levene’s test, which tests the null hypothesis that the vari-
+                                 ances of the groups are the same (see section 5.7.1). Basically, it is an ANOVA test con-
+                                 ducted on the absolute differences between the observed data and the mean or median
+                                 from which the data came (see Oliver Twisted). If Levene’s test is significant (i.e., the
+                                 p-value is less than .05) then we can say that the variances are significantly different. This
+                                 would mean that we had violated one of the assumptions of ANOVA and we would have
+                                 to take steps to rectify this matter.
+
+
+
+
+                            OLIVER TWISTED                     ‘Liar! Liar! Pants on fire!’ screams Oliver, his cheeks red and his
+                                                               eyes about to explode, ‘You promised in Chapter 5 to explain
+                            Please Sir, can I have some        Levene’s test properly and you haven’t, you spatula head’. True
+                            more … Levene’s test?              enough, Oliver, I do have a spatula for a head. I also have a very
+                                                               nifty little demonstration of Levene’s test in the additional mate-
+                                                               rial for this chapter on the companion website. It will tell you more
+                                                               than you could possibly want to know. Let’s go fry an egg …
+
+
+
+
+                                  10.3.2.   Is ANOVA robust? 3
+                                 You often hear people say ‘ANOVA is a robust test’, which means that it doesn’t matter
+                                 much if we break the assumptions of the test: the F-ratio will still be accurate. There is
+
+
+
+
+10-Field_R-4368-Ch-10.indd 412                                                                                                                29/02/2012 6:16:36 PM
+

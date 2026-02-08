@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Diferența dintre reziduuri și statistici de influență (Jane Superbrain 7.1)</h2>
+  <p>Pagina prezintă caseta Jane Superbrain 7.1 care ilustrează diferența esențială dintre reziduuri și statisticile de influență, folosind exemplul pub-urilor din Londra și mortalității.</p>
+
+  <div class="figure-box">
+    <strong>Exemplul pub-urilor din Londra:</strong> Grafic cu numărul de pub-uri vs. decese în 8 cartiere. 7 cartiere au o relație liniară perfectă (linia punctată). Cazul 8 (City of London) este un outlier care schimbă dramatic linia de regresie, dar are un reziduu mic deoarece se află aproape de noua linie (distorsionată).
+  </div>
+  <div class="highlight-box">
+    <strong>Lecție cheie:</strong> Un caz cu influență masivă poate avea un reziduu mic! Cazul 8 are al doilea cel mai mic reziduu, dar distanța Cook de 227 și leverage de 0.99 (aproape maximul de 1) — indicând influență enormă. Trebuie verificate AMBELE: reziduuri ȘI statistici de influență.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>City of London avea puțini locuitori dar mii de navitori care frecventau pub-urile. Acest caz a „tras" linia de regresie spre el, reducându-și propriul reziduu dar distorsionând întregul model. Reziduurile singure nu sunt suficiente — trebuie verificate și statisticile de influență (Cook's distance, leverage).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Un caz influent poate avea un reziduu mic tocmai pentru că a distorsionat modelul în direcția sa. Este ca și cum un dictator ar schimba legile ca să nu mai fie infractor. Distanța Cook, leverage și DFBeta detectează aceste cazuri. Întotdeauna investigați contextul real al outlierilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați atât reziduurile (pentru erori de predicție) cât și statisticile de influență (pentru cazuri care distorsionează modelul). Un caz cu Cook's distance > 1 și leverage aproape de 1 este un semnal de alarmă major. Investigați motivul: poate fi o eroare de date sau un caz special care trebuie exclus sau tratat separat.</p>
+    </div>
+  </div>
+</div>

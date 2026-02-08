@@ -1,0 +1,49 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                             137
+
+
+                   Figure 4.12 shows the contents of the dataframe. There are five variables:
+
+
+                    1 Code: a number indicating from which participant the scores came.
+                    2 Revise: the total hours spent revising.
+                    3 Exam: mark on the exam as a percentage.
+                    4 Anxiety: the score on the EAQ.
+                    5 Gender: whether the participant was male or female (stored as strings of text).
+
+
+
+                                                                                                                   FIGURE 4.12
+                                                                                                                   The examData
+                                                                                                                   dataframe
+
+
+
+
+                   First we need to create the plot object, which I have called scatter. Remember that we
+                initiate this object using the ggplot() function. The contents of this function specify the
+                dataframe to be used (examData) and any aesthetics that apply to the whole plot. I’ve said
+                before that one aesthetic that is usually defined at this level is the variables that we want to
+                plot. To begin with, let’s plot the relationship between exam anxiety (Anxiety) and exam
+                performance (Exam). We want Anxiety plotted on the x-axis and Exam on the y-axis.
+                Therefore, to specify these variables as an aesthetic we type aes(Anxiety, Exam). Therefore,
+                the final command that we execute is:
+                scatter <- ggplot(examData, aes(Anxiety, Exam))
+
+                This command creates an object based on the examData dataframe and specifies the aes-
+                thetic mapping of variables to the x- and y-axes. When you execute this command nothing
+                will happen: we have created the object, but there is nothing to print.
+                  If we want to see something then we need to take our object (scatter) and add a layer
+                containing visual elements. For a scatterplot we essentially want to add dots, which is done
+                using the geom_point() function.
+                scatter + geom_point()
+
+                  If we want to add some nice labels to our axes then we can also add a layer with these
+                on using labs():
+                scatter + geom_point() + labs(x = "Exam Anxiety", y = "Exam
+                Performance %")
+
+
+
+
+04-Field_R-4368-Ch-04.indd 137                                                                                           28/02/2012 8:06:15 PM
+

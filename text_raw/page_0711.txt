@@ -1,0 +1,58 @@
+     676                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 15.3    Data for the soya example with ranks
+
+                                  No Soya                      1 Soya Meal            4 Soya Meals                 7 Soya Meals
+                                  Sperm                      Sperm                  Sperm                        Sperm
+                                  (millions)       Rank     (millions)   Rank      (millions)    Rank           (millions)             Rank
+                                  0.35                4        0.33           3        0.40           6            0.31                     1
+                                  0.58                9        0.36           5        0.60         10             0.32                     2
+                                  0.88               17        0.63          11        0.96         19             0.56                     7
+                                  0.92               18        0.64          12        1.20         21             0.57                     8
+                                  1.22               22        0.77          14        1.31         24             0.71                   13
+                                  1.51               30        1.53          32        1.35         27             0.81                   15
+                                  1.52               31        1.62          34        1.68         35             0.87                   16
+                                  1.57               33        1.71          36        1.83         37             1.18                   20
+                                  2.43               41        1.94          38        2.10         40             1.25                   23
+                                  2.79               46        2.48          42        2.93         48             1.33                   25
+                                  3.40               55        2.71          44        2.96         49             1.34                   26
+                                  4.52               59        4.12          57        3.00         50             1.49                   28
+                                  4.72               60        5.65          61        3.09         52             1.50                   29
+                                  6.90               65        6.76          64        3.36         54             2.09                   39
+                                  7.58               68        7.08          66        4.34         58             2.70                   43
+                                  7.78               69        7.26          67        5.81         62             2.75                   45
+                                  9.62               72        7.92          70        5.94         63             2.83                   47
+                                  10.05              73        8.04          71       10.16         74             3.07                   51
+                                  10.32              75       12.10          77       10.98         76             3.28                   53
+                                  21.08              80       18.47          79       18.21         78             4.11                   56
+                                  Total (Ri)       927                    883                     883                                   547
+
+
+
+                                 on (see section 15.4.1 for more detail). When you’ve ranked the data you collect the scores
+                                 back into their groups and simply add up the ranks for each group. The sum of ranks for
+                                 each group is denoted by Ri (where i is used to denote the particular group). Table 15.3
+                                 shows the raw data for this example along with the ranks.
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Have a go at ranking the data and see if you get the
+                                                               same results as me.
+
+
+
+                                    Once the sum of ranks has been calculated for each group, the test statistic, H, is calcu-
+                                 lated as:
+                                                          2
+                                             12       k R
+                                    H=              ∑ i − 3( N + 1)                                                                     (15.1)
+                                          N( N + 1) i =1 n i
+
+
+
+
+15-Field_R-4368-Ch-15.indd 676                                                                                                                  29/02/2012 6:32:42 PM
+

@@ -1,0 +1,65 @@
+     798                                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                               Reliability means that a measure (or in this case questionnaire) should con-
+              How do I tell if my
+           questionnaire is reliable?          sistently reflect the construct that it is measuring. One way to think of this is
+                                               that, other things being equal, a person should get the same score on a ques-
+                                               tionnaire if they complete it at two different points in time (we have already
+                                               discovered that this is called test–retest reliability). So, someone who is terrified
+                                               of statistics and who scores highly on our RAQ should score similarly highly
+                                               if we tested them a month later (assuming they hadn’t gone into some kind of
+                                               statistics-anxiety therapy in that month). Another way to look at reliability is to
+                                               say that two people who are the same in terms of the construct being measured
+                                 should get the same score. So, if we took two people who were equally statistics-phobic,
+                                 then they should get more or less identical scores on the RAQ. Likewise, if we took two
+                                 people who loved statistics, they should both get equally low scores. It should be appar-
+                                 ent that if we took someone who loved statistics and someone who was terrified of it, and
+                                 they got the same score on our questionnaire, then it wouldn’t be an accurate measure of
+                                 statistical anxiety. In statistical terms, the usual way to look at reliability is based on the idea
+                                 that individual items (or sets of items) should produce results consistent with the overall
+                                 questionnaire. So, if we take someone scared of statistics, then their overall score on the
+                                 RAQ will be high; if the RAQ is reliable then if we randomly select some items from it the
+                                 person’s score on those items should also be high.
+                                    The simplest way to do this in practice is to use split-half reliability. This method ran-
+                                 domly splits the data set into two. A score for each participant is then calculated based on
+                                 each half of the scale. If a scale is very reliable a person’s score on one half of the scale
+                                 should be the same (or similar) to their score on the other half: therefore, across several
+                                 participants, scores from the two halves of the questionnaire should correlate perfectly
+                                 (well, very highly). The correlation between the two halves is the statistic computed in the
+                                 split-half method, with large correlations being a sign of reliability. The problem with this
+                                 method is that there are several ways in which a set of data can be split into two and so
+                                 the results could be a product of the way in which the data were split. To overcome this
+                                 problem, Cronbach (1951) came up with a measure that is loosely equivalent to splitting
+                                 data in two in every possible way and computing the correlation coefficient for each split.
+                                 The average of these values is equivalent to Cronbach’s alpha, α, which is the most common
+                                 measure of scale reliability.11
+                                    Cronbach’s α is:
+
+                                                  N 2 Cov
+                                      α=      2                                                                                                         (17.6)
+                                           ∑ sitem + ∑ Covitem
+
+                                 which may look complicated, but actually isn’t. The first thing to note is that for each item
+                                 on our scale we can calculate two things: the variance within the item, and the covari-
+                                 ance between a particular item and any other item on the scale. Put another way, we can
+                                 construct a variance–covariance matrix of all items. In this matrix the diagonal elements
+                                 will be the variance within a particular item, and the off-diagonal elements will be covari-
+                                 ances between pairs of items. The top half of the equation is simply the number of items
+                                 (N) squared multiplied by the average covariance between items (the average of the off-
+                                 diagonal elements in the aforementioned variance–covariance matrix). The bottom half is
+
+                                 11
+                                    Although this is the easiest way to conceptualize Cronbach’s α, whether or not it is exactly equal to the average
+                                 of all possible split-half reliabilities depends on exactly how you calculate the split-half reliability (see the glossary
+                                 for computational details). If you use the Spearman–Brown formula, which takes no account of item standard
+                                 deviations, then Cronbach’s α will be equal to the average split-half reliability only when the item standard devia-
+                                 tions are equal; otherwise α will be smaller than the average. However, if you use a formula for split-half reli-
+                                 ability that does account for item standard deviations (such as Flanagan, 1937; Rulon, 1939) then α will always
+                                 equal the average split-half reliability (see Cortina, 1993).
+
+
+
+
+17-Field_R-4368-Ch-17.indd 798                                                                                                                                29/02/2012 5:59:10 PM
+

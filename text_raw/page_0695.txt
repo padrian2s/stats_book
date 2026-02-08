@@ -1,0 +1,63 @@
+     660                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 When the data are collected using different participants in each group, we need to input
+                                 the data using a factor variable. So, the data editor will have three columns of data. The
+                                 first column is a coding variable (called something like drug), which, in this case, will have
+                                 only two levels (ecstasy group and alcohol group). We can create this variable using the gl()
+                                 function (see section 3.5.4.3), by executing:
+                                 drug<-gl(2, 10, labels = c("Ecstasy", "Alcohol"))
+
+                                 This command creates a variable called drug, which contains two blocks of 10 rows of
+                                 data: the first block will be labelled Ecstasy and the second block Alcohol.
+                                    The second column will have values for the dependent variable (BDI) measured the day after
+                                 (call this variable sundayBDI) and the third will have the midweek scores on the same ques-
+                                 tionnaire (call this variable wedsBDI). We can, therefore, create these variables by executing:
+                                 sundayBDI<-c(15, 35, 16, 18, 19, 17, 27, 16, 13, 20, 16, 15, 20, 15, 16, 13,
+                                 14, 19, 18, 18)
+                                 wedsBDI<-c(28, 35, 35, 24, 39, 32, 27, 29, 36, 35, 5, 6, 30, 8, 9, 7, 6, 17,
+                                 3, 10)
+
+                                   Finally, we can tie these variables together in a dataframe called drugData by executing:
+                                 drugData<-data.frame(drug, sundayBDI, wedsBDI)
+
+                                   If you don’t want to do that, you’ll find the data in the file called Drug.dat, which you
+                                 can load by executing:
+                                 drugData<-read.delim("Drug.dat", header = TRUE)
+
+                                   First, we would run some exploratory analyses on the data and because we’re going to
+                                 be looking for group differences we need to run these exploratory analyses for each group.
+
+
+                                                            SELF-TEST
+
+                                                            ü Carry out some analyses to test for normality and
+                                                              homogeneity of variance in these data (see sections
+                                                              5.6 and 5.7).
+
+
+
+                                   The results of these exploratory analyses are shown in Outputs 15.1 and 15.2. Output
+                                 15.1 shows that for the Sunday data the distribution for ecstasy, p < .05, appears to be non-
+                                 normal whereas the alcohol data, W = 0.96 , ns, are normal; we can tell this by whether
+                                 the significance of the Shapiro–Wilk test is less than .05 (and, therefore, significant) or
+                                 greater than .05 (and, therefore, non-significant, ns). For the Wednesday data, although the
+                                 data for ecstasy are normal, W = 0.94 , ns, the data for alcohol appear to be significantly
+                                 non-normal, W = 0.75, p < .01. This finding would alert us to the fact that the sampling
+                                 distribution might also be non-normal for the Sunday and Wednesday data and that a non-
+                                 parametric test should be used.
+                                   Output 15.2 shows the results of Levene’s test. For the Sunday data, F(1, 18) = 3.64,
+                                 ns, and for Wednesday, F(1, 18) = 0.51, ns, the variances are not significantly different,
+                                 indicating that the assumption of homogeneity has been met.
+                                 drug: Ecstasy
+                                               Sunday_BDI Wednesday_BDI
+                                 median       17.50000000    33.5000000
+                                 mean         19.60000000    32.0000000
+                                 SE.mean       2.08806130     1.5129074
+                                 CI.mean.0.95 4.72352283      3.4224344
+
+
+
+
+15-Field_R-4368-Ch-15.indd 660                                                                                                              29/02/2012 6:32:31 PM
+

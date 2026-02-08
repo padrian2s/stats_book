@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                 283
+
+
+                t(196) = 4.55, p < .001, are all significant predictors of album sales.11 From the magnitude
+                of the t-statistics we can see that the advertising budget and radio play had a similar impact,
+                whereas the attractiveness of the band had less impact.
+                   The b-values and their significance are important statistics to look at; however, the
+                standardized versions of the b-values are in many ways easier to interpret (because they are
+                not dependent on the units of measurement of the variables). To obtain the standardized
+                beta estimates (usually denoted by βi) we need to use a function called lm.beta(). This is
+                found in the QuantPsyc package, and so you need to install and load this package (see sec-
+                tion 7.3). All we need to do is to specify our model within this function and then execute
+                it. Therefore, to get standardized betas for the albumSales.3 model, we execute:
+                lm.beta(albumSales.3)
+
+                The resulting output is:
+                  adverts   airplay   attract
+                0.5108462 0.5119881 0.1916834
+
+                  These estimates tell us the number of standard deviations by which the outcome will
+                change as a result of one standard deviation change in the predictor. The standardized
+                beta values are all measured in standard deviation units and so are directly comparable:
+                therefore, they provide a better insight into the ‘importance’ of a predictor in the model.
+                The standardized beta values for airplay and advertising budget are virtually identical
+                (0.512 and 0.511, respectively) indicating that both variables have a comparable degree of
+                importance in the model (this concurs with what the magnitude of the t-statistics told us).
+
+                     MM   Advertising budget (standardized β = .511): This value indicates that as advertising
+                          budget increases by one standard deviation (£485,655), album sales increase by 0.511
+                          standard deviations. The standard deviation for album sales is 80,699 and so this con-
+                          stitutes a change of 41,240 sales (0.511 × 80,699). Therefore, for every £485,655
+                          more spent on advertising, an extra 41,240 albums are sold. This interpretation is
+                          true only if the effects of attractiveness of the band and airplay are held constant.
+                     MM   Airplay (standardized β = .512): This value indicates that as the number of plays on
+                          radio in the week before release increases by 1 standard deviation (12.27), album
+                          sales increase by 0.512 standard deviations. The standard deviation for album sales is
+                          80,699 and so this constitutes a change of 41,320 sales (0.512 × 80,699). Therefore,
+                          if Radio 1 plays the song an extra 12.27 times in the week before release, 41,320
+                          extra album sales can be expected. This interpretation is true only if the effects of
+                          attractiveness of the band and advertising are held constant.
+                     MM   Attractiveness (standardized β = .192): This value indicates that a band rated one
+                          standard deviation (1.40 units) higher on the attractiveness scale can expect addi-
+                          tional album sales of 0.192 standard deviations units. This constitutes a change of
+                          15,490 sales (0.192 × 80,699). Therefore, a band with an attractiveness rating 1.40
+                          higher than another band can expect 15,490 additional sales. This interpretation is
+                          true only if the effects of radio airplay and advertising are held constant.
+
+                  Next we need to think about the confidence intervals. We know the estimate, the stand-
+                ard error of the estimate, and the degrees of freedom, and so it would be relatively straight-
+                forward to calculate the confidence intervals for each estimate. It would be even more
+
+                11
+                   For all of these predictors I wrote t(196). The number in parentheses is the degrees of freedom. We saw in sec-
+                tion 7.2.4 that in regression the degrees of freedom are N – p – 1, where N is the total sample size (in this case
+                200) and p is the number of predictors (in this case 3). For these data we get 200 – 3 – 1 = 196.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 283                                                                                                       29/02/2012 5:55:28 PM
+

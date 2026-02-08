@@ -1,0 +1,63 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                              449
+
+
+                comparisons (remember that contrast 2 compared these groups and found a significant
+                difference).
+
+
+
+                                                  SELF-TEST
+
+                                                  ü Why does the post hoc test show a non-significant
+                                                    difference between high and low dose, when
+                                                    the planned comparison showed a significant
+                                                    difference?
+
+
+                  This contradiction occurs for two possible reasons. First, post hoc tests by their nature
+                are two-tailed (you use them when you have made no specific hypotheses and you cannot
+                predict the direction of hypotheses that don’t exist!) and contrast 2 was significant only
+                when considered as a one-tailed hypothesis. However, even at the two-tailed level the
+                planned comparison was closer to significance than the post hoc test and this fact illustrates
+                that post hoc procedures are more conservative (i.e., have less power to detect true effects)
+                than planned comparisons.
+                  Looking now at the BH corrected tests, we find the same pattern of results as for
+                Bonferroni: placebo is significantly different from a high dose (because .025 is less than
+                .05), but not a low dose (.282 is greater than .05) and low and high doses did not signifi-
+                cantly differ (.098 is greater than .05).
+
+                         Bonferroni                                          BH
+
+                         Pairwise comparisons using t                        Pairwise comparisons using t
+                         tests with pooled SD                                tests with pooled SD
+
+                         data: viagraData$libido and                         data: viagraData$libido and
+                         viagraData$dose                                     viagraData$dose
+
+                                   Placebo Low Dose                                    Placebo Low Dose
+                         Low Dose 0.845    -                                 Low Dose 0.282    -
+                         High Dose 0.025   0.196                             High Dose 0.025   0.098
+
+                         P value adjustment               method:            P value adjustment method: BH
+                         bonferroni
+
+                Output 10.11
+
+
+
+                10.6.8.2. Tukey and Dunnett 2
+                Tukey and Dunnett can be implemented using the glht() function that is part of the mult-
+                comp package (so remember to install and load it). This function takes the general form:
+                newModel<-glht(aov.Model, linfct = mcp(predictor = "method"), base = x)
+
+                in which:
+
+                    MM   newModel is an object containing the information from the post hoc tests. To see
+                         this information we can use summary(newModel) for the basic post hoc tests and
+                         confint(newModel) to see the confidence intervals.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 449                                                                                   29/02/2012 6:17:06 PM
+

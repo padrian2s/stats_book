@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Implementarea Transformărilor în R</h2>
+  <p>Pagina arată cum se creează variabile noi în R și introduce comenzile de bază pentru transformări.</p>
+  <div class="highlight-box">
+    <strong>Crearea variabilelor noi:</strong>
+    <code>dataframe$variabilă_nouă &lt;- expresie</code>
+    — Adaugă o nouă coloană la dataframe bazată pe o expresie matematică.
+  </div>
+  <div class="highlight-box">
+    <strong>Operatori și funcții de bază:</strong>
+    <ul>
+      <li><code>+, -, *, /</code> — Operații aritmetice de bază</li>
+      <li><code>log(x)</code> — Logaritm natural</li>
+      <li><code>sqrt(x)</code> — Rădăcină pătrată</li>
+      <li><code>abs(x)</code> — Valoare absolută</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Transformările în R sunt directe: creați o nouă variabilă aplicând funcția dorită pe variabila existentă. Operatorul $ permite accesarea și crearea coloanelor în dataframe-uri. Expresia este aplicată automat pe toate rândurile (vectorizat).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R operează vectorizat: <code>dlf$logday1 &lt;- log(dlf$day1)</code> aplică automat logaritmul pe fiecare valoare din coloana day1. Nu este nevoie de bucle. Noua variabilă logday1 este adăugată ca o nouă coloană la dataframe.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Păstrați variabilele originale și creați variabile transformate noi cu nume descriptive (logday1, sqrtday1). Aceasta permite compararea rezultatelor cu și fără transformare și revenirea la variabilele originale dacă transformarea nu ajută.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+       24                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                           SELF-TEST
+                                                              ü Compute the mean but excluding the score of
+                                                                252.
+
+
+
+                                   If you calculate the mean without our extremely popular person (i.e., excluding the
+                                value 252), the mean drops to 81.1 friends. One disadvantage of the mean is that it can
+                                be influenced by extreme scores. In this case, the person with 252 friends on Facebook
+                                increased the mean by about 15 friends! Compare this difference with that of the median.
+                                Remember that the median hardly changed if we included or excluded 252, which illus-
+                                trates how the median is less affected by extreme scores than the mean. While we’re being
+                                negative about the mean, it is also affected by skewed distributions and can be used only
+                                with interval or ratio data.
+                                   If the mean is so lousy then why do we use it all of the time? One very important reason
+                                is that it uses every score (the mode and median ignore most of the scores in a data set).
+                                Also, the mean tends to be stable in different samples.
+
+
+
+                                 1.7.3. The dispersion in a distribution 1
+                                It can also be interesting to try to quantify the spread, or dispersion, of scores in the data.
+                                The easiest way to look at dispersion is to take the largest score and subtract from it the
+                                smallest score. This is known as the range of scores. For our Facebook friends data, if we
+                                order these scores we get 22, 40, 53, 57, 93, 98, 103, 108, 116, 121, 252. The highest
+                                score is 252 and the lowest is 22; therefore, the range is 252 − 22 = 230. One problem
+                                with the range is that because it uses only the highest and lowest score it is affected dra-
+                                matically by extreme scores.
+
+
+
+                                                           SELF-TEST
+                                                              ü Compute the range but excluding the score of
+                                                                252.
+
+
+
+
+                                    If you have done the self-test task you’ll see that without the extreme score the range
+                                drops dramatically from 230 to 99 – less than half the size!
+                                    One way around this problem is to calculate the range when we exclude values at the
+                                extremes of the distribution. One convention is to cut off the top and bottom 25% of
+                                scores and calculate the range of the middle 50% of scores – known as the interquartile
+                                range. Let’s do this with the Facebook data. First we need to calculate what are called quar-
+                                tiles. Quartiles are the three values that split the sorted data into four equal parts. First we
+                                calculate the median, which is also called the second quartile, which splits our data into two
+                                equal parts. We already know that the median for these data is 98. The lower quartile is the
+                                median of the lower half of the data and the upper quartile is the median of the upper half
+                                of the data. One rule of thumb is that the median is not included in the two halves when
+                                they are split (this is convenient if you have an odd number of values), but you can include
+                                it (although which half you put it in is another question). Figure 1.7 shows how we would
+                                calculate these values for the Facebook data. Like the median, the upper and lower quartile
+
+
+
+
+01-Field_R-4368-Ch-01.indd 24                                                                                                               28/02/2012 3:23:09 PM
+

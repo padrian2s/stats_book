@@ -1,0 +1,63 @@
+     174                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Remember that we can select rows and columns using [rows, columns], therefore, dlf[,
+                                 c(“day1”, “day2”, “day3”)] means from the dlf dataframe select all of the rows (because
+                                 nothing is specified before the comma) and select the columns labelled day1, day2, and
+                                 day3 (because we have specified c(“day1”, “day2”, “day3”)).
+
+
+
+
+                            R’s Souls’ Tip 5.1                    Funny numbers 1
+
+
+            You might notice that R sometimes reports numbers with the letter ‘e’ placed in the mix just to confuse you. For
+            example, you might see a value such as 9.612 e−02 and many students find this notation confusing. Well, this
+            notation means 9.612 × 10−2 (which might be a more familiar notation, or could be even more confusing). OK,
+            some of you are still confused. Well think of e−02 as meaning ‘move the decimal place 2 places to the left’, so
+            9.612 e−02 becomes 0.09612. If the notation read 9.612 e−01, then that would be 0.9612, and if it read 9.612
+            e−03, that would be 0.009612. Likewise, think of e+02 (notice the minus sign has changed) as meaning ‘move
+            the decimal place 2 places to the right’. So 9.612 e+02 becomes 961.2.
+
+
+
+
+                                    The results of these commands are shown in Output 5.1 (describe) and Output 5.2
+                                 (stat.desc). These outputs basically contain the same values5 although they are presented
+                                 in a different notation in Output 5.2 (see R’s Souls’ Tip 5.1). We can see that, on average,
+                                 hygiene scores were 1.77 (out of 4) on day 1 of the festival, but went down to 0.96 and
+                                 0.98 on days 2 and 3, respectively. The other important measures for our purposes are the
+                                 skew and the kurtosis (see section 1.7.1). The values of skew and kurtosis should be zero
+                                 in a normal distribution. Positive values of skew indicate a pile-up of scores on the left of
+                                 the distribution, whereas negative values indicate a pile-up on the right. Positive values of
+                                 kurtosis indicate a pointy and heavy-tailed distribution, whereas negative values indicate
+                                 a flat and light-tailed distribution. The further the value is from zero, the more likely it is
+                                 that the data are not normally distributed. For day 1 the skew value is very close to zero
+                                 (which is good) and kurtosis is a little negative. For days 2 and 3, though, there is a skew
+                                 of around 1 (positive skew).
+                                    Although the values of skew and kurtosis are informative, we can convert these values
+                                 to z-scores. We saw in section 1.7.4 that a z-score is simply a score from a distribution
+                                 that has a mean of 0 and a standard deviation of 1. We also saw that this distribution has
+                                 known properties that we can use. Converting scores to a z-score can be useful (if treated
+                                 with suitable caution) because (1) we can compare skew and kurtosis values in different
+                                 samples that used different measures, and (2) we can see how likely our values of skew and
+                                 kurtosis are to occur. To transform any score to a z-score you simply subtract the mean of
+                                 the distribution (in this case zero) and then divide by the standard deviation of the distribu-
+                                 tion (in this case we use the standard error). Skew and kurtosis are converted to z-scores
+                                 in exactly this way.
+
+                                                    S−0                                  K −0
+                                     zskewness =                          zkurtosis =
+                                                   SEskewness                           SEkurtosis
+
+
+                                 5
+                                  The observant will notice that the values of kurtosis differ, this is because describe() produces an unbiased esti-
+                                 mate (DeCarlo, 1997) whereas stat.desc() produces a biased one.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 174                                                                                                                            29/02/2012 5:54:01 PM
+

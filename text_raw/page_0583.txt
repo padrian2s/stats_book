@@ -1,0 +1,44 @@
+     548                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                       muscle and tendon strains. A researcher was interested to see whether these inju-
+                                       ries could be prevented. She hypothesized that a stretching warm-up before playing
+                                       Wii would help lower injuries, and that athletes would be less susceptible to injuries
+                                       because their regular activity makes them more flexible. She took 60 athletes and
+                                       60 non-athletes (athlete), half of them played Wii and half watched others play-
+                                       ing as a control (wii), and within these groups half did a 5-minute stretch routine
+                                       before playing/watching whereas the other half did not (stretch). The outcome was
+                                       a pain score out of 10 (where 0 is no pain, and 10 is severe pain) after playing for 4
+                                       hours (injury). The data are in the file Wii.dat. Conduct a three-way ANOVA to test
+                                       whether athletes are less prone to injury, and whether the prevention programme
+                                       worked. 3
+
+                                 The answers are on the companion website. Task 1 is an example from Field and Hole
+                                 (2003) and so has a more detailed answer if you feel like you want it.
+
+
+
+                                 Further reading
+                                 Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                                   might prefer his Fundamental Statistics for the Behavioral Sciences, also in its 6th edition, 2007.)
+                                 Rosenthal, R., Rosnow, R. L., & Rubin, D. B. (2000). Contrasts and effect sizes in behavioural research:
+                                   A correlational approach. Cambridge: Cambridge University Press. (This is quite advanced but
+                                   really cannot be bettered for contrasts and effect size estimation.)
+                                 Rosnow, R. L., & Rosenthal, R. (2005). Beginning behavioral research: A conceptual primer (5th ed.).
+                                   Upper Saddle River, NJ: Pearson/Prentice Hall. (Has some wonderful chapters on ANOVA, with
+                                   a particular focus on effect size estimation, and some very insightful comments on what interac-
+                                   tions actually mean.)
+
+
+
+
+                                 Interesting real research
+                                 Davey, G. C. L., Startup, H. M., Zara, A., MacDonald, C. B., & Field, A. P. (2003). Perseveration of
+                                   checking thoughts and mood-as-input hypothesis. Journal of Behavior Therapy & Experimental
+                                   Psychiatry, 34, 141–160.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 548                                                                                                                    29/02/2012 6:31:46 PM
+

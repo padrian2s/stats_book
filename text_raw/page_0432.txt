@@ -1,0 +1,44 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                      397
+
+
+                    MM   Task 2: Imagine Twaddle and Sons, the publishers of Women are from Bras, Men
+                         are from Penis, were upset about my claims that their book was about as useful as a
+                         paper umbrella. They decided to take me to task and design their own experiment in
+                         which participants read their book and one of my books (Field and Hole) at different
+                         times. Relationship happiness was measured after reading each book. To maximize
+                         their chances of finding a difference they used a sample of 500 participants, but got
+                         each participant to take part in both conditions (they read both books). The order
+                         in which books were read was counterbalanced and there was a delay of 6 months
+                         between reading the books. They predicted that reading their wonderful contribu-
+                         tion to popular psychology would lead to greater relationship happiness than read-
+                         ing some dull and tedious book about experiments. The data are in FieldHole.dat.
+                         Analyse them using the appropriate t-test. 1
+
+                Answers can be found on the companion website (or for more detail see Field and Hole,
+                2003).
+
+
+
+                Further reading
+                Field, A. P., & Hole, G. (2003). How to design and report experiments. London: Sage. (In my com-
+                   pletely unbiased opinion this is a useful book to get some more background on experimental
+                   methods.)
+                Miles, J. N. V., & Banyard, P. (2007). Understanding and using statistics in psychology: A practical
+                   introduction. London: Sage. (A fantastic and amusing introduction to statistical theory.)
+                Rosnow, R. L., & Rosenthal, R. (2005). Beginning behavioral research: A conceptual primer (5th ed.).
+                   Upper Saddle River, NJ: Pearson/Prentice Hall.
+                Wright, D. B., & London, K. (2009). First steps in statistics (2nd ed.). London: Sage. (This book has
+                   very clear introductions to the t-test.)
+
+
+
+
+                Interesting real research
+                Board, B. J., & Fritzon, K. (2005). Disordered personalities at work. Psychology, Crime & Law,
+                  11(1), 17–32.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 397                                                                                          28/02/2012 6:05:28 PM
+

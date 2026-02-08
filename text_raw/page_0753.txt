@@ -1,0 +1,61 @@
+     718                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    Most of the assumptions can be checked in the same way as for univariate tests (see
+                                 Chapter 10); the additional assumptions of multivariate normality and equality of covari-
+                                 ance matrices require different procedures. The assumption of multivariate normality can
+                                 be tested using R with a test known as the Shapiro test that we used to test for univariate
+                                 normality; however, this version of the test looks for multivariate normality. We can also
+                                 look at some graphical displays of multivariate outliers produced by the aq.plot() function
+                                 of the mvoutlier package.
+                                    The assumption of equality of covariance matrices is often tested using Box’s test. This
+                                 test should be non-significant if the matrices are the same. The effect of violating this
+                                 assumption is unclear, except that Hotelling’s T2 is robust in the two-group situation when
+                                 sample sizes are equal (Hakstian, Roed, & Lind, 1979). Box’s test is notoriously susceptible
+                                 to deviations from multivariate normality and so can be non-significant not because the
+                                 matrices are similar, but because the assumption of multivariate normality is not tenable.
+                                 Also, as with any significance test, in large samples Box’s test could be significant even
+                                 when covariance matrices are relatively similar. As a general rule, if sample sizes are equal
+                                 then people tend to disregard Box’s test, because (1) it is unstable, and (2) in this situation
+                                 we can assume that Hotelling’s and Pillai’s statistics are robust (see section 16.5.2). For
+                                 these reasons Box’s test has yet to be implemented in R because it is of questionable use
+                                 given its inaccuracy.
+                                    However, if group sizes are different, then robustness of the MANOVA cannot be
+                                 assumed. The more dependent variables you have measured, and the greater the differ-
+                                 ences in sample sizes, the more distorted the probability values become. Tabachnick and
+                                 Fidell (2007) suggest that if the larger samples produce greater variances and covariances
+                                 then the probability values will be conservative (and so significant findings can be trusted).
+                                 However, if it is the smaller samples that produce the larger variances and covariances
+                                 then the probability values will be liberal and so significant differences should be treated
+                                 with caution (although non-significant effects can be trusted). Therefore, the variance–
+                                 covariance matrices for samples should be inspected to assess whether the printed prob-
+                                 abilities for the multivariate test statistics are likely to be conservative or liberal. In the
+                                 event that you cannot trust the printed probabilities, there is little you can do except equal-
+                                 ize the samples by randomly deleting cases in the larger groups (although with this loss of
+                                 information comes a loss of power). Of course, if you like a belt and braces approach, you
+                                 can always check your results by using a robust MANOVA too.
+
+
+
+
+                                  16.5.2.   Choosing a test statistic 3
+                                         Only when there is one underlying variate will the four test statistics necessar-
+                   Which test statistic  ily be the same. Therefore, it is important to know which test statistic is best
+                     should I use?       in terms of test power and robustness. A lot of research has investigated the
+                                         power of the four MANOVA test statistics (Olson, 1974, 1976, 1979; Stevens,
+                                         1980). Olson (1974) observed that for small and moderate sample sizes the
+                                         four statistics differ little in terms of power. If group differences are concen-
+                                         trated on the first variate (as will often be the case in social science research)
+                                         Roy’s statistic should prove most powerful (because it takes account of only
+                                         that first variate), followed by Hotelling’s trace, Wilks’s lambda and Pillai’s
+                                         trace. However, when groups differ along more than one variate, the power
+                              ordering is the reverse (i.e., Pillai’s trace is most powerful and Roy’s root is least). One
+                              final issue pertinent to test power is that of sample size and the number of dependent
+                              variables. Stevens (1980) recommends using fewer than 10 dependent variables unless
+                              sample sizes are large.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 718                                                                                                               29/02/2012 6:33:35 PM
+

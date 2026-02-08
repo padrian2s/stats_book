@@ -1,0 +1,47 @@
+<div class="page-content">
+  <h2>Proprietăți Estetice ale Geom-urilor — Tabelul 4.1</h2>
+
+  <p>Pagina conține tabelul detaliat al proprietăților estetice obligatorii și opționale pentru fiecare geom comun din ggplot2.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 4.1 — Estetici ale geom-urilor (prima parte):</strong>
+    <ul>
+      <li><code>geom_bar()</code>: Obligatoriu: x. Opțional: colour, size, fill, linetype, weight, alpha</li>
+      <li><code>geom_point()</code>: Obligatoriu: x, y. Opțional: shape, colour, size, fill, alpha</li>
+      <li><code>geom_line()</code>: Obligatoriu: x, y. Opțional: colour, size, linetype, alpha</li>
+      <li><code>geom_smooth()</code>: Obligatoriu: x, y. Opțional: colour, size, fill, linetype, weight, alpha</li>
+      <li><code>geom_histogram()</code>: Obligatoriu: x. Opțional: colour, size, fill, linetype, weight, alpha</li>
+      <li><code>geom_boxplot()</code>: Obligatoriu: x, ymin, ymax, lower, upper, middle. Opțional: colour, size, fill, weight, alpha</li>
+      <li><code>geom_text()</code>: Obligatoriu: x, y, label. Opțional: colour, size, angle, hjust, vjust, alpha</li>
+      <li><code>geom_density()</code>: Obligatoriu: x, y. Opțional: colour, size, fill, linetype, weight, alpha</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>Estetici comune:</strong>
+    <ul>
+      <li><strong>colour:</strong> culoarea conturului elementului</li>
+      <li><strong>fill:</strong> culoarea de umplere</li>
+      <li><strong>size:</strong> dimensiunea elementului</li>
+      <li><strong>alpha:</strong> transparența (0 = complet transparent, 1 = complet opac)</li>
+      <li><strong>linetype:</strong> tipul liniei (continuă, întreruptă etc.)</li>
+      <li><strong>shape:</strong> forma punctului (cerc, triunghi, pătrat etc.)</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tabelul 4.1 este o referință esențială pentru lucrul cu ggplot2. Arată ce trebuie specificat obligatoriu pentru fiecare geom și ce poate fi personalizat opțional. Multe estetici sunt comune între geom-uri (colour, alpha, size), ceea ce face învățarea mai ușoară odată ce înțelegeți un geom.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distincția între colour și fill este importantă: colour controlează conturul, iar fill controlează interiorul. De exemplu, o bară poate avea contur negru (colour = "black") și umplere roșie (fill = "red"). Alpha este util pentru grafice cu multe puncte suprapuse, permițând vizualizarea densității prin transparență.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Geom_boxplot are cele mai multe estetici obligatorii (ymin, ymax, lower, upper, middle), dar în practică ggplot2 le calculează automat din date. Nu trebuie să le specificați manual — R le determină din distribuția datelor. Geom_text necesită coordonate (x, y) și textul de afișat (label).</p>
+    </div>
+  </div>
+</div>

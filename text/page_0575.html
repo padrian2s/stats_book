@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Output-ul testelor post hoc robuste - mcp2atm (Output 12.9)</h2>
+  <p>Se prezinta outputul detaliat al testelor post hoc bazate pe medii trunchiate. Pentru efectul principal al genului: test = 1.29, crit = 2.06, nesemnificativ. Pentru alcool: trei contraste, dintre care contrastele 2 si 3 sunt semnificative. Codurile de contrast ($conA, $conB, $conAB) explica ce comparatii se fac.</p>
+
+  <div class="highlight-box">
+    <strong>Factor A (gen)</strong>: psihat = 10, IC = [-6.00, 26.00], p = .209 - nesemnificativ, intervalul de incredere contine zero.
+  </div>
+  <div class="highlight-box">
+    <strong>Factor B (alcool)</strong>: Contrast 2: psihat = 35.83, IC = [19.33, 52.34], p < .001; Contrast 3: psihat = 39.17, IC = [22.47, 55.87], p < .001.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Outputul complet al mcp2atm() ofera doua modalitati de interpretare: (1) compararea valorii test cu valoarea critica, si (2) examinarea intervalului de incredere al psihat. Se prefera intervalele de incredere deoarece sunt corectate pentru numarul de teste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Matricele de coduri de contrast ($conA, $conB, $conAB) sunt esentiale pentru interpretare. Cele 6 randuri corespund celor 6 coloane de date: F_None, F_2Pints, F_4Pints, M_None, M_2Pints, M_4Pints.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Daca nivelul de trunchiere a fost modificat in analiza principala (de exemplu, tr = .1), trebuie aplicat acelasi nivel si in testele post hoc pentru consistenta.</p>
+    </div>
+  </div>
+</div>

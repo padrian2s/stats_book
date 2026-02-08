@@ -1,0 +1,50 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                          215
+
+
+                menu enables you to compute Kendall’s correlation, produces a confidence interval and
+                allows you to select both two-tailed and one-tailed tests, but can be used to compute only
+                one correlation coefficient at a time; in contrast, the correlation matrix cannot produce
+                Kendall’s correlation but can compute partial correlations, and can also compute multiple
+                correlations from a single command.
+                   Let’s look at the Correlation Matrix dialog box first. Having accessed the main dialog box,
+                you should find that the variables in the dataframe are listed on the left-hand side of the
+                dialog box (Figure 6.4). You can select the variables that you want from the list by clicking
+                with the mouse while holding down the Ctrl key. R will create a grid of correlation coef-
+                ficients for all of the combinations of variables that you have selected. This table is called a
+                correlation matrix. For our current example, select the variables Exam, Anxiety and Revise.
+                Having selected the variables of interest you can choose between three correlation coef-
+                ficients: Pearson’s product-moment correlation coefficient (                     ), Spearman’s
+                rho (                    ) and a partial correlation (     ). Any of these can be selected by
+                clicking on the appropriate tick-box with a mouse. Finally, if you would like p-values for the
+                correlation coefficients then select3                         .
+                   For the correlation test dialog box you will again find that the variables in the dataframe
+                are listed on the left-hand side of the dialog box (Figure 6.4). You can select only two by
+                clicking with the mouse while holding down the Ctrl key. Having selected the two variables
+                of interest, choose between three correlation coefficients: Pearson’s product-moment cor-
+                relation coefficient (                    ), Spearman’s rho (                   ) and Kendall’s
+                tau (          ). In addition, it is possible to specify whether or not the test is one- or two-
+                tailed (see section 2.6.2). To recap, a two-tailed test (the default) should be used when you
+                cannot predict the nature of the relationship (i.e., ‘I’m not sure whether exam anxiety will
+                improve or reduce exam marks’). If you have a non-directional hypothesis like this, click
+
+
+                                                                                                                                        FIGURE 6.4
+                                                                                                                                        Conducting
+                                                                                                                                        a bivariate
+                                                                                                                                        correlation using
+                                                                                                                                        R Commander
+
+
+
+
+                3
+                  Selecting this option changes the function that R Commander uses to generate the output. If this option is not
+                selected then the function cor() is used, but if it is selected rcorr() is used (which is part of the Hmisc package).
+                The main implication is that rcorr() reports the results to only 2 decimal places (see the next section for a full
+                description of these functions).
+
+
+
+
+06-Field_R-4368-Ch-06.indd 215                                                                                                                  28/02/2012 6:03:11 PM
+

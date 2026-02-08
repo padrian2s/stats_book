@@ -1,0 +1,60 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                 253
+
+
+                error. The standard error tells us something about how different b-values would be
+                across different samples. We could take lots and lots of samples of data regarding
+                album sales and advertising budgets and calculate the b-values for each sample. We
+                could plot a frequency distribution of these samples to discover whether the b-values
+                from all samples would be relatively similar, or whether they would be very different
+                (think back to section 2.5.1). We can use the standard deviation of this distribution
+                (known as the standard error) as a measure of the similarity of b-values across samples.
+                If the standard error is very small, then it means that most samples are likely to have
+                a b-value similar to the one in our sample (because there is little variation across sam-
+                ples). The t-test tells us whether the b-value is different from 0 relative to the variation
+                in b-values across samples. When the standard error is small even a small deviation
+                from zero can reflect a meaningful difference because b is representative of the major-
+                ity of possible samples.
+                   Equation (7.6) shows how the t-test is calculated and you’ll find a general version of
+                this equation in Chapter 9 (equation (9.1)). The bexpected term is simply the value of b that
+                we would expect to obtain if the null hypothesis were true. I mentioned earlier that the
+                null hypothesis is that b is 0 and so this value can be replaced by 0. The equation sim-
+                plifies to become the observed value of b divided by the standard error with which it is
+                associated:
+
+                       bobserved - bexpected
+                   t = ———————
+                              SEb
+                        bobserved                                                                           (7.6)
+                     = ————
+                          SEb
+
+
+                The values of t have a special distribution that differs according to the degrees of freedom
+                for the test. In regression, the degrees of freedom are N − p − 1, where N is the total
+                sample size and p is the number of predictors. In simple regression when we have only
+                one predictor, so this gives N − 2. Having established which t-distribution needs to be
+                used, the observed value of t can then be compared to the values that we would expect to
+                find if there was no effect (i.e., b = 0): if t is very large then it is unlikely to have occurred
+                when there is no effect (these values can be found in the Appendix). R provides the exact
+                probability that the observed value (or a larger one) of t would occur if the value of b was,
+                in fact, 0. As a general rule, if this observed significance is less than .05, then scientists
+                assume that b is significantly different from 0; put another way, the predictor makes a
+                significant contribution to predicting the outcome.
+
+
+
+
+                7.3. Packages used in this chapter 1
+                There are several packages we will use in this chapter. Some, but not all, can be accessed
+                through R Commander. You will need the packages boot (for bootstrapping), car (for
+                regression diagnostics) and QuantPsyc (to get standardized regression coefficients). If you
+                don’t have these packages installed you’ll need to install them (boot comes pre-installed)
+                by executing:
+
+                install.packages("car"); install.packages("QuantPsyc")
+
+
+
+
+07-Field_R-4368-Ch-07.indd 253                                                                                       29/02/2012 5:55:17 PM
+

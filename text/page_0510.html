@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Jane Superbrain 11.1 - Tipuri de sume de patrate (Tip I, II, III)</h2>
+  <p>Pagina prezinta explicatia detaliata a celor patru tipuri de sume de patrate si cand sa le folositi, in caseta Jane Superbrain 11.1.</p>
+
+  <div class="definition-box">
+    <strong>Tip I (secventiale)</strong>: Ca o regresie ierarhica - fiecare predictor evaluat dupa cei introdusi inainte. Varianta comuna atribuita primului predictor. Nu evalueaza corect efectele principale reale. Ordinea conteaza.
+  </div>
+
+  <div class="definition-box">
+    <strong>Tip II</strong>: Fiecare efect evaluat controland pentru toate celelalte efecte EXCEPTAND interactiunile de ordin superior care il contin. Cel mai puternic pentru efecte principale cand nu exista interactiune. Nu este afectat de tipul de codare a contrastelor.
+  </div>
+
+  <div class="definition-box">
+    <strong>Tip III</strong>: Fiecare efect evaluat controland pentru TOATE celelalte efecte (inclusiv interactiunile). Util cu design neechilibrat (grupuri inegale). Functioneaza corect doar cu contraste ortogonale. Default in multe programe statistice.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Recomandari de alegere</strong>:
+    Efectul de ordin cel mai inalt (interactiune): Tip II = Tip III (rezultate identice);
+    Interesat de efecte principale, fara interactiune asteptata: Tip II (mai puternic);
+    Design neechilibrat: Tip III;
+    Tip I: in general nerecomandabil pentru testarea ipotezelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Alegerea tipului de sume de patrate este o decizie importanta cu implicatii practice. Tip II este optim pentru efecte principale (mai puternic), Tip III este mai sigur cu design-uri neechilibrate. Tip I nu este recomandat deoarece depinde de ordinea de intrare. Dezbaterea Tip II vs. Tip III este una activa in comunitatea statistica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Trade-off Tip II vs. III: Tip II este mai puternic pentru efecte principale dar interpreteaza gresit efectele principale in prezenta unei interactiuni semnificative. Tip III functioneaza mereu dar necesita contraste ortogonale si poate incuraja interpretarea gresita a efectelor principale cand exista interactiune. Tip IV este pentru date lipsa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: summary(aov_model) = Tip I; Anova(model, type="II") = Tip II; Anova(model, type="III") = Tip III. Pentru Tip III, setati contraste ortogonale inainte de creare modelului: contrasts(factor) &lt;- contr.helmert(k) sau coduri custom ortogonale. Cu Tip II, nu este necesara aceasta precautie.</p>
+    </div>
+  </div>
+</div>

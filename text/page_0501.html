@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Omogenitatea pantelor de regresie - Presupunerea ANCOVA</h2>
+  <p>Pagina explica presupunerea omogeneitatii pantelor de regresie: relatia dintre covariabila si variabila dependenta trebuie sa fie similara in toate grupurile experimentale.</p>
+
+  <div class="definition-box">
+    <strong>Omogenitatea pantelor de regresie</strong>: Presupunerea ca relatia (panta de regresie) dintre covariabila si variabila dependenta este aceeasi in toate grupurile experimentale. Daca pantele difera, modelul general de regresie nu reprezinta corect toate grupurile.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Verificare vizuala</strong>: Se traseaza un scatterplot pentru fiecare conditie experimentala cu covariabila pe o axa si VD pe cealalta. Daca liniile de regresie arata "mai mult sau mai putin la fel" (valorile lui b sunt egale in fiecare grup), presupunerea este indeplinita.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplul Viagra - Figura 11.3</strong>: Relatia dintre libidoul partenerului si libidoul participantului este pozitiva si similara in grupurile placebo si doza mica (pante similare). Dar in grupul doza mare, relatia este aproape zero (panta foarte plata) - aceasta sugereaza incalcarea omogeneitatii pantelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Omogenitatea pantelor de regresie este o presupunere critica a ANCOVA. Daca relatia dintre covariabila si VD difera intre grupuri, modelul ANCOVA general este inexact. In exemplul Viagra, pantele sunt similare pentru placebo si doza mica dar diferite pentru doza mare, sugerand o posibila incalcare a presupunerii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>ANCOVA foloseste o singura linie de regresie generala pentru toate grupurile. Daca aceasta linie nu reprezinta corect toate grupurile (pante diferite), corectia aplicata de ANCOVA va fi inadecvata. Heterogenitatea pantelor nu este neaparat "rea" - poate fi o ipoteza interesanta in sine, testabila prin modele liniare multinivel (Capitolul 19).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Pasul 1: verificare vizuala cu scatterplot separat pe grupuri. Pasul 2: testare formala prin includerea interactiunii covariabila*tratament in model (explicat mai tarziu in capitol). Daca interactiunea este semnificativa, pantele difera si ANCOVA traditionala nu este adecvata.</p>
+    </div>
+  </div>
+</div>

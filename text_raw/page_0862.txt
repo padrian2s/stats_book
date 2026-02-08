@@ -1,0 +1,62 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                   827
+
+
+
+                                                     number that had affection and danced
+                    oddsdancing after affection =
+                                                  number that had affection but didn’t dance
+                                                   48
+                                                =
+                                                  114
+                                                = 0.421
+
+                The odds ratio is simply the odds of dancing after food divided by the odds of dancing
+                after affection:
+
+                                      oddsdancing after food
+                    odds ratio =
+                                     oddsdancing after affection
+                                    2.8
+                                 =
+                                   0.421
+                                 = 6.65
+
+                What this tells us is that if a cat was trained with food the odds of their dancing were
+                6.65 times higher than if they had been trained with affection. As you can see, this is an
+                extremely elegant and easily understood metric for expressing the effect you’ve got.
+                   The above description shows the basic odds ratio, which is particularly useful for get-
+                ting a sense of what the measure represents; however, there are other more sophisticated
+                ways to estimate the odds ratio and its associated confidence interval. Luckily, if we include
+                fisher = TRUE in our CrossTable() function then the output will include one such method.
+                In Output 18.3 we are told that the odds ratio is 6.58 (note that this is slightly smaller
+                than our calculation), and that it has a confidence interval of 2.84 to 16.43. Remember
+                from Chapter 8 that the important thing is that the confidence interval does not cross 1.
+                Remember that a value of 1 means that the odds of dancing after food would be exactly
+                the same as dancing after affection, a value less than 1 means that the odds of dancing are
+                smaller after food than after affection, and a value greater than 1 means that the odds of
+                dancing are greater after food than after affection. Therefore, a 1 is the point at which
+                the direction of the effect changes. Therefore, if the confidence interval crosses 1 it means
+                that the population value of the observed effect might be in the same direction as in your
+                sample, but it could also be in the opposite direction.
+
+
+
+
+                  18.6.8. Reporting the results of chi-square 1
+                When reporting Pearson’s chi-square we simply state the value of the test statistic with its
+                associated degrees of freedom and the significance value. The test statistic, as we’ve seen,
+                is denoted by χ2. The output tells us that the value of χ2 was 25.36, that the degrees of
+                freedom on which this was based were 1, and that it was significant at p < .001. It’s also
+                useful to reproduce the contingency table, and my vote would go to quoting the odds ratio
+                and its confidence interval too. As such, we could report:
+
+                     There was a significant association between the type of training and whether or not
+                      cats would dance χ2(1) = 25.36, p < .001. This seems to represent the fact that, based
+                      on the odds ratio, the odds of cats dancing were 6.58 (2.84, 16.43) times higher if
+                      they were trained with food than if trained with affection.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 827                                                                                   29/02/2012 6:39:46 PM
+

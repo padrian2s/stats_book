@@ -1,0 +1,58 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                   601
+
+
+                    ✓ The type of drink had a significant effect on attitudes, χ2(2) = 9.1, p = .010, as did
+                      the type of imagery used in the advert, χ2(2) = 151.9, p < .001. Most important, the
+                      drink × imagery interaction was significant, χ2(4) = 42.0, p < .001. Contrasts revealed
+                      that (1) the effect of negative imagery (compared to other forms) in lowering atti-
+                      tudes is comparable in alcoholic and non-alcoholic drinks, b = 0.19, t(114) = 0.69,
+                      p = .492; (2) the effect of negative imagery (compared to other forms) in lowering
+                      attitudes to beer was significantly smaller than for wine, b = 3.24, t(114) = 6.77,
+                      p < .001; (3) positive imagery has a similar effect in increasing attitudes (compared to
+                      neutral imagery) in both alcoholic and non-alcoholic drinks, b = 0.45, t(114) = 0.93,
+                      p = .353; and (4) the effect of positive imagery (compared to neutral) in increasing
+                      attitudes to beer was not significantly different from that for wine, b = −0.66, t(114)
+                      = −0.80, p = .426.
+
+
+
+
+                What have I discovered about statistics? 2
+                This chapter has helped us to walk through the murky swamp of repeated-measures
+                designs. We discovered that is was infested with rabid leg-eating crocodiles. The first
+                thing we learnt was that with repeated-measures designs there is yet another assumption
+                to worry about: sphericity. Having recovered from this shock revelation, we were fortu-
+                nate to discover that this assumption, if violated, can be easily remedied. It can also be
+                remedied by doing a multilevel model; not so easy, but as rewarding as a cocktail on a hot
+                beach. We then moved on to look at the theory of repeated-measures ANOVA for one
+                independent variable. Although not essential by any stretch of the imagination, this was a
+                useful exercise to demonstrate that basically it’s exactly the same as when we have an inde-
+                pendent design (well, there are a few subtle differences, but I was trying to emphasize the
+                similarities). We then worked through an example using R, before tackling the particularly
+                foul-tempered, starving hungry, and mad as Stabby the mercury-sniffing hatter, piranha
+                fish of omega squared. That’s a road I kind of regretted going down after I’d started, but,
+                stubborn as ever, I persevered. This led us ungracefully on to factorial repeated-meas-
+                ures designs and, specifically, the situation where we have two independent variables. We
+                learnt that, as with other factorial designs, we have to worry about interaction terms. But,
+                we also discovered some useful ways to break these terms down using contrasts. I kept
+                going on about multilevel models a lot as well, which is a topic to which we shall return,
+                but not until I’ve taken a three-month trip to the aforementioned hot beach.
+                   By 16 I had started my first ‘serious’ band. We actually stayed together for about
+                7 years (with the same line-up, and we’re still friends now) before Mark (drummer)
+                moved to Oxford, I moved to Brighton to do my Ph.D., and rehearsing became a mam-
+                moth feat of organization. We had a track on a CD, some radio play and transformed
+                from a thrash metal band to a blend of Fugazi, Nirvana and metal. I never split my trou-
+                sers during a gig again (although I did once split my head open). Why didn’t we make
+                it? Well, Mark was an astonishingly good drummer so it wasn’t his fault, the other Mark
+                was an extremely good bassist too (of the three of us he is the one that has always been
+                in a band since we split up), so the weak link was me. This was especially unfortunate
+                given that I had three roles in the band (guitar, singing, songs) – my poor band mates
+                never stood a chance. I stopped playing music for quite a few years after we split. I still
+                wrote songs (for personal consumption) but the three of us were such close friends that
+                I couldn’t bear the thought of playing with other people. At least not for a few years …
+
+
+
+
+13-Field_R-4368-Ch-13.indd 601                                                                                   29/02/2012 5:51:14 PM
+

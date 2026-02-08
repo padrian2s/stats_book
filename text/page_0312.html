@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Detectarea multicolinearității: VIF și toleranța</h2>
+  <p>Pagina prezintă instrumentele de diagnostic pentru multicolinearitate: VIF (Variance Inflation Factor) și toleranța, cu praguri de interpretare. Se introduce secțiunea despre pregătirea analizei de regresie multiplă.</p>
+
+  <div class="highlight-box">
+    <strong>VIF (Variance Inflation Factor):</strong> Indică dacă un predictor are o relație liniară puternică cu ceilalți predictori. VIF > 10 = problematic (Myers, 1990). VIF mediu > 1 = posibilă distorsiune.
+  </div>
+  <div class="highlight-box">
+    <strong>Toleranța = 1/VIF:</strong> Valorea reciprocă a VIF. Toleranță < 0.1 = problemă serioasă; < 0.2 = îngrijorătoare (Menard, 1995).
+  </div>
+  <div class="highlight-box">
+    <strong>Strategia de regresie recomandată:</strong> (1) Alegeți predictori cu bază teoretică; (2) Includeți-i pe toți în model; (3) Eliminați predictorii redundanți; (4) Re-rulați analiza cu predictorii importanți.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>VIF și toleranța sunt instrumente complementare pentru detectarea multicolinearității. VIF mare (sau toleranță mică) indică că un predictor este bine prezis de ceilalți predictori — redundant. Strategia corectă: alegeți predictori pe bază de teorie, verificați multicolinearitatea, apoi decideți ce păstrați.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>VIF = 1/(1-R²_predictor), unde R²_predictor este R² obținut din regresia unui predictor pe toți ceilalți. VIF = 1 = zero multicolinearitate. R poate genera orice output, dar nu judecă calitatea — rolul cercetătorului este să evalueze critic modelul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>În R, funcția vif() din pachetul car calculează VIF. Rulați-o după fiecare regresie multiplă. Dacă VIF > 10: eliminați predictorul cel mai problematic sau combinați predictorii corelați. Verificați și matricea de corelații ca verificare „la ochi".</p>
+    </div>
+  </div>
+</div>

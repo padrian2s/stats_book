@@ -1,0 +1,62 @@
+     320                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                                      P(event )
+                                              odds =
+                                                     P(no event)
+                                                            1
+                                       P(event Y ) =      −( b0 + b1 X 1i)
+                                                     1+ e                                                                              (8.12)
+                                    P(no event Y ) = 1 − P(event Y )
+
+
+                                    To calculate the change in odds that results from a unit change in the predictor, we must
+                                 first calculate the odds of becoming pregnant given that a condom wasn’t used. We then
+                                 calculate the odds of becoming pregnant given that a condom was used. Finally, we calcu-
+                                 late the proportionate change in these two odds.
+                                    To calculate the first set of odds, we need to use equation (8.3) to calculate the probabil-
+                                 ity of becoming pregnant given that a condom wasn’t used. If we had more than one pre-
+                                 dictor we would use equation (8.4). There are three unknown quantities in this equation:
+                                 the coefficient of the constant (b0), the coefficient for the predictor (b1) and the value of the
+                                 predictor itself (X). We’ll know the value of X from how we coded the condom use variable
+                                 (chances are we would’ve used 0 = condom wasn’t used and 1 = condom was used). The
+                                 values of b1 and b0 will be estimated for us. We can calculate the odds as in equation (8.12).
+                                    Next, we calculate the same thing after the predictor variable has changed by one unit.
+                                 In this case, because the predictor variable is dichotomous, we need to calculate the odds of
+                                 getting pregnant, given that a condom was used. So, the value of X is now 1 (rather than 0).
+                                    We now know the odds before and after a unit change in the predictor variable. It is a
+                                 simple matter to calculate the proportionate change in odds by dividing the odds after a
+                                 unit change in the predictor by the odds before that change:
+
+                                               odds after a unit change in the predictor
+                                    ∆odds =                                                                                            (8.13)
+                                                             original odds
+
+                                 This proportionate change in odds is the odds ratio, and we can interpret it in terms of the
+                                 change in odds: if the value is greater than 1 then it indicates that as the predictor increases,
+                                 the odds of the outcome occurring increase. Conversely, a value less than 1 indicates that
+                                 as the predictor increases, the odds of the outcome occurring decrease. We’ll see how this
+                                 works with a real example shortly.
+
+
+
+                                  8.3.7.   Methods of logistic regression 2
+                                 As with multiple regression (section 7.6.4), there are several different methods that can be
+                                 used in logistic regression.
+
+
+                                 8.3.7.1. The forced entry method 2
+                                 The default method of conducting the regression is simply to place predictors into the
+                                 regression model in one block, and estimate parameters for each predictor.
+
+
+                                 8.3.7.2. Stepwise methods 2
+                                 If you are undeterred by the criticisms of stepwise methods in the previous chapter, then
+                                 you can select either a forward or a backward stepwise method, or a combination of them.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 320                                                                                                               29/02/2012 6:17:59 PM
+

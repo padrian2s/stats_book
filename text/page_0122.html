@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Crearea variabilelor string si date (Sectiunea 3.5.4.1, 3.5.4.2)</h2>
+  <p>Crearea variabilei de nume (string): name &lt;- c("Ben", "Martin", ...). R trateaza automat variabilele string ca nominale. Variabilele de data se creeaza cu as.Date(): birth_date &lt;- as.Date(c("1977-07-03", ...)) in formatul yyyy-mm-dd.</p>
+
+  <div class="highlight-box">
+    <strong>Variabile string</strong>: name &lt;- c("Ben", "Martin", "Andy", ...) - valorile text in ghilimele. R le trateaza automat ca nominale (fara ordine sau magnitudine).
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.9 - Date</strong>: Fara as.Date(), R trateaza datele ca text simplu si nu poate face calcule. Cu as.Date(), se pot face operatii precum scaderea (ex: husband - wife returneaza diferenta in zile). Formatul standard: yyyy-mm-dd.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Variabilele de data necesita atentie speciala in R. Functia as.Date() converteste textul in obiecte de data care permit calcule (scaderi, comparatii). Fara conversie, R trateaza datele ca simple siruri de caractere.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Tipuri de variabile in R: character (text/string), numeric (numere), factor (categorii), Date (date calendaristice), logical (TRUE/FALSE). Fiecare tip are functii si operatii specifice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, pachetul lubridate simplifica lucrul cu date: ymd(), dmy(), mdy() convertesc din diverse formate. difftime() calculeaza diferente intre date. Sys.Date() returneaza data curenta.</p>
+    </div>
+  </div>
+</div>

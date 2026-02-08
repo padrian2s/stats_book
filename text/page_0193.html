@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Grafic Liniar Complet cu Bare de Eroare</h2>
+
+  <p>Pagina arată comanda completă pentru graficul liniar al sughițurilor, inclusiv barele de eroare bootstrap și personalizarea liniei.</p>
+
+  <div class="highlight-box">
+    <strong>Bare de eroare bootstrap:</strong>
+    <code>+ stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.2)</code>
+    — Intervale de încredere bootstrap (nu presupun normalitate). Width = 0.2 face barele mai înguste.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comanda completă:</strong>
+    <code>line &lt;- ggplot(hiccups, aes(Intervention_Factor, Hiccups))</code>
+    <code>line + stat_summary(fun.y = mean, geom = "point") + stat_summary(fun.y = mean, geom = "line", aes(group = 1), colour = "Blue", linetype = "dashed") + stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.2) + labs(x = "Intervention", y = "Mean Number of Hiccups")</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficul liniar complet combină patru straturi: puncte, linie, bare de eroare și etichete. Linia întreruptă albastră (linetype = "dashed", colour = "Blue") conectează mediile grupurilor. Barele de eroare bootstrap oferă estimări robuste ale incertitudinii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Bootstrap-ul (mean_cl_boot) reșantionează datele de multe ori pentru a estima intervalul de încredere empiric, fără a presupune o distribuție specifică. Este mai robust decât mean_cl_normal, mai ales pentru eșantioane mici sau distribuții non-normale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Parametrul width = 0.2 pentru barele de eroare este o alegere estetică: barele implicite sunt prea late. Experimentați cu valori între 0.1 și 0.5 pentru a găsi aspectul optim. Culoarea și tipul liniei se setează direct în stat_summary(), nu în aes().</p>
+    </div>
+  </div>
+</div>

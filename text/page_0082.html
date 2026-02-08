@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Alte intervale de incredere si CI pentru esantioane mici (Sectiunea 2.5.2.2 si 2.5.2.3)</h2>
+  <p>Calculul CI de 99% sau 90%: se inlocuieste valoarea z = 1.96 cu valoarea z corespunzatoare nivelului de incredere dorit. Formula generala: CI = X-bara +/- (z_(1-p/2) x SE). Pentru esantioane mici se foloseste distributia t in loc de z.</p>
+
+  <div class="highlight-box">
+    <strong>Valori critice z</strong>: CI 95% foloseste z = 1.96; CI 99% foloseste z = 2.58; CI 90% foloseste z = 1.64. Aceste valori se gasesc in tabelul distributiei normale standard.
+  </div>
+
+  <div class="highlight-box">
+    <strong>CI pentru esantioane mici</strong>: Se inlocuieste z cu valoarea t critica: CI = X-bara +/- (t_(n-1) x SE). Distributia t are cozi mai groase decat distributia normala, reflectand incertitudinea mai mare la esantioane mici.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Formula generala a CI permite calcularea intervalelor la orice nivel de incredere. Cheia este gasirea valorii critice corespunzatoare. Pentru esantioane mici, distributia t inlocuieste distributia normala, dand intervale mai largi (mai conservative).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Gradele de libertate (n-1) determina ce distributie t se foloseste. Pe masura ce n creste, distributia t se apropie de distributia normala. Self-test: pentru Facebook (N=11, medie=96.64, SD=61.27), CI 95% se calculeaza cu t_(10) = 2.228.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: qt(0.975, df=n-1) returneaza valoarea t critica pentru CI 95%. qnorm(0.975) returneaza 1.96 (valoarea z). Functia t.test() foloseste automat distributia t, deci este corecta pentru orice dimensiune a esantionului.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Funcțiile stack() și unstack() pentru Restructurarea Datelor</h2>
+
+  <p>Pagina prezintă funcțiile stack() și unstack() pentru conversia între formatele wide și long, precum și pachetul reshape cu funcțiile melt() și cast().</p>
+
+  <div class="highlight-box">
+    <strong>Forma generală stack()</strong>: <code>newDataFrame &lt;- stack(oldDataFrame, select = c(variable list))</code> — Stivuiește coloanele specificate într-o singură coloană.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu practic</strong>: <code>satisfactionStacked &lt;- stack(satisfactionData, select = c("Satisfaction_Base", "Satisfaction_6_Months", "Satisfaction_12_Months", "Satisfaction_18_Months"))</code>
+  </div>
+
+  <div class="definition-box">
+    <strong>Coloana „values":</strong> Rezultatul funcției stack() creează o coloană numită „values" care conține toate scorurile stivuite.
+  </div>
+
+  <div class="definition-box">
+    <strong>Coloana „ind":</strong> Variabila index creată automat de stack(), care indică din ce coloană originală provine fiecare scor.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 3.16</strong>: Rezultatul comenzii stack() — datele de satisfacție stivuite într-o singură coloană cu variabila index asociată.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Funcția unstack()</strong>: <code>satisfactionUnstacked &lt;- unstack(satisfactionStacked)</code> — Inversează operația de stivuire, recreând coloanele separate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcțiile stack() și unstack() oferă o modalitate simplă de a converti între formatele wide și long. stack() combină mai multe coloane într-una singură, creând automat o variabilă index. unstack() face operația inversă. Argumentul select permite selectarea doar a coloanelor dorite pentru stivuire.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Este important să selectăm doar variabilele care trebuie stivuite. De exemplu, nu vrem să stivuim variabila Gender împreună cu scorurile de satisfacție — Gender este o variabilă de identificare, nu o măsurătoare repetată. Opțiunea select = c() ne permite această selecție.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Funcția <code>stack()</code> este utilă pentru seturi de date simple. Pentru operații mai complexe, autorul recomandă pachetul reshape cu funcțiile melt() și cast(). Funcția <code>unstack()</code> poate deduce automat cum să desfacă stivuirea dacă datele au fost tocmai stivuite, dar în general este bine să specificăm formula explicit.</p>
+    </div>
+  </div>
+</div>

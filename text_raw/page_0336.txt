@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                             301
+
+
+                Intervals :
+                Level       BCa
+                95%   ( 6.52, 15.32 )
+                Calculations and Intervals on Original Scale
+                Output 7.10
+
+
+                  This gives us Output 7.10, which shows the confidence interval for the intercept is from
+                −58.49 to 5.17 (remember that because of how bootstrapping works, you won’t get exactly
+                the same result as me, but it should be very close). Compare that with the confidence inter-
+                val we found using the plug-in approach, shown in Output 7.4, which was from −60.83 to
+                7.60; the bootstrap results are pretty close.
+                  The first predictor (but second variable) was adverts. The plug-in approach gave us a
+                confidence interval from 0.071 to 0.099; the bootstrap confidence interval is from 0.072
+                to 0.099. Next came airplay, which had a plug-in confidence interval from 2.82 to 3.92
+                and a bootstrap confidence interval from 2.74 to 3.98. Finally, attract had a plug-in confi-
+                dence interval from 6.28 to 15.89 and a bootstrap confidence interval from 6.52 to 15.32.
+                All of the bootstrap confidence intervals are very close to the plug-in confidence intervals,
+                suggesting that we did not have a problem of non-normal distribution in the model.
+
+
+
+                7.11. How to report multiple regression 2
+                If you follow the American Psychological Association guidelines for reporting multiple
+                regression then the implication seems to be that tabulated results are the way forward. The
+                APA also seem in favour of reporting, as a bare minimum, the standardized betas, their sig-
+                nificance value and some general statistics about the model (such as the R2). If you do decide
+                to do a table then the beta values and their standard errors are also very useful. Personally
+                I’d like to see the constant as well because then readers of your work can construct the full
+                regression model if they need to. Also, if you’ve done a hierarchical regression you should
+                report these values at each stage of the hierarchy. So, basically, you want to reproduce the
+                table labelled Estimates from the output and omit some of the non-essential information.
+                For the example in this chapter we might produce a table like that in Table 7.2.
+                   Look back through the output in this chapter and see if you can work out from where
+                the values came. Things to note are: (1) I’ve rounded off to 2 decimal places throughout;
+                (2) in line with APA convention, I’ve omitted 0 from the probability values, as these cannot
+                exceed 1. All other values can, so the 0 is included.
+
+
+
+
+                Table 7.2        How to report multiple regression
+
+                                                     ∆R2              B      SE B        β            P
+                 Step 1                              0.34                                           <.001
+                     Constant                                    134.14       7.54                  <.001
+                     Advertising budget                               0.10    0.01     0.58*        <.001
+                 Step 2                              0.33                                           <.001
+                     Constant                                    -26.61      17.35                    .127
+                     Advertising budget                               0.09    0.01     0.51*        <.001
+                     Plays on BBC Radio 1                             3.37    0.28     0.51*        <.001
+                     Attractiveness                                  11.09    2.44     0.19*        <.001
+
+
+
+
+07-Field_R-4368-Ch-07.indd 301                                                                                   29/02/2012 5:55:34 PM
+

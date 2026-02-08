@@ -1,0 +1,62 @@
+     348                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   The data currently look like Output 8.8: data for each person are stored as a row (i.e.,
+                                 the data are wide format – see section 3.9). The outcome (Success) and Gender are stored
+                                 as text, therfore R should have imported these variables as factors. We can check this by
+                                 entering each variable into the is.factor() function:
+                                 is.factor(chatData$Success)
+                                 is.factor(chatData$Gender)
+
+                                 You should find that you get the response TRUE for both, which means that R has imported
+                                 these variables as factors, which is what we want. (If these variables were not factors I could
+                                 convert them, by placing them into the as.factor() function and executing.)
+                                    One consideration at this point is that Gender will have been imported as a factor with
+                                 ‘female’ as the baseline category (because female is before male alphabetically – see the first
+                                 example in the chapter). All of our predictions are based on females behaving differently than
+                                 males, so it would be better (in terms of framing out interpretation) to have ‘male’ as the
+                                 baseline category. We saw earlier in the chapter that we can achieve this change by executing:
+                                 chatData$Gender<-relevel(chatData$Gender, ref = 2)
+
+                                 This command resets the levels of the variable Gender such that the reference or baseline
+                                 category is the category currently set as 2 (i.e., males become the reference category).9
+                                    Before we can run a multinomial logistic regression, we need to get the data into a particu-
+                                 lar format. Instead of having one row per person, we need to have one row per person per
+                                 category of the outcome variable. Each row will contain TRUE if the person was assigned to
+                                 that category, and FALSE if they weren’t. If that doesn’t make sense, you shouldn’t worry:
+                                 first, because it will make sense in a minute; and second, because we can use the mlogit.data()
+                                 function to convert our data into the correct format. This function takes the general form:
+                                 newDataframe<-mlogit.data(oldDataFrame, choice = "outcome variable", shape
+                                 = "wide"/"long")
+
+                                 It actually has a quite a few more options than this, but we really need to use only the basic
+                                 options. This function creates a new dataframe from an old dataframe (specified in the func-
+                                 tion). We need to tell the function the name of the categorical outcome variable, because this
+                                 is the variable it uses to restructure the data. In this example the outcome variable is Success.
+                                 Finally, we tell the function the shape of our original dataframe (wide or long) – in this case
+                                 our data are wide format. Therefore, to restructure the current data we could execute:
+                                 mlChat <- mlogit.data(chatData, choice = "Success", shape = "wide")
+
+                                 This command will create a new dataframe called mlChat (which takes a lot less typing
+                                 than ‘multinomial logit chat-up lines’) from the existing dataframe (chatData). We tell the
+                                 function that the outcome variable is Success (choice = “Success”) and the format of the
+                                 original dataframe is wide (shape = “wide”). The new dataframe looks like Output 8.9.
+                                                                   Success Funny Sex Good_Mate Gender chid
+                                 1.Get Phone Number                    TRUE     3   7         6   Male     1
+                                 1.Go Home with Person                FALSE     3   7         6   Male     1
+                                 1.No response/Walk Off               FALSE     3   7         6   Male     1
+                                 2.Get Phone Number                   FALSE     5   7         2   Male     2
+                                 2.Go Home with Person                 TRUE     5   7         2   Male     2
+                                 2.No response/Walk Off               FALSE     5   7         2   Male     2
+                                 etc.
+                                 Output 8.9
+
+                                 9
+                                  Making this change will affect the parameter estimates for the main effects, but not for the interaction terms,
+                                 which are the effects in which we’re actually interested.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 348                                                                                                                          29/02/2012 6:18:14 PM
+

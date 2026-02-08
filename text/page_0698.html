@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Rularea testului Wilcoxon signed-rank in R Commander si R</h2>
+  <p>Sectiunile 15.5.2-15.5.3 prezinta rularea testului: in R Commander prin Statistics > Nonparametric tests > Paired-samples Wilcoxon test, si in R cu wilcox.test(..., paired=TRUE, correct=FALSE).</p>
+
+  <div class="highlight-box">
+    <strong>Wilcoxon signed-rank in R</strong>: Sintaxa: wilcox.test(data1$var1, data1$var2, paired=TRUE, correct=FALSE). Important: includeti paired=TRUE! Fara aceasta optiune, R face testul rank-sum in loc de signed-rank.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Sectiunile 15.5.2-15.5.3 prezinta rularea testului: in R Commander prin Statistics > Nonparametric tests > Paired-samples Wilcoxon test, si in R cu wilcox.test(..., paired=TRUE, correct=FALSE).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sintaxa: wilcox.test(data1$var1, data1$var2, paired=TRUE, correct=FALSE). Important: includeti paired=TRUE! Fara aceasta optiune, R face testul rank-sum in loc de signed-rank.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Separati datele pe grupuri cu subset() inainte de a rula testul signed-rank. Fiecare grup trebuie analizat separat.</p>
+    </div>
+  </div>
+</div>

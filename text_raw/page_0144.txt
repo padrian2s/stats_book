@@ -1,0 +1,37 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                                            109
+
+
+                                                                                                                                   FIGURE 3.15
+                                                                                                                                   The life
+                                                                                                                                   satisfaction data
+                                                                                                                                   in the ‘long’ or
+                                                                                                                                   ‘molten’ form9
+
+
+
+
+                    MM   An outcome variable: This variable contains the scores for each person at each time
+                         point. In this case it contains all of the values for life satisfaction that were previously
+                         contained in four columns. It is the column labelled ‘value’ in Figure 3.15.
+                    MM   An index variable: A variable that tells you from which column the data originate. It
+                         is the column labelled ‘variable’ in Figure 3.15. Note that it takes on four values that
+                         represent baseline, 6 months, 12 months and 18 months. As such, this variable con-
+                         tains information about the time point to which each life satisfaction score belongs.
+
+                   Each person’s data, therefore, is now represented by four rows (one for each time point)
+                instead of one. Variables such as Gender that are invariant over the time points have the
+                same value within each person at each time point; however, our outcome variable (life sat-
+                isfaction) does vary over the four time points (the four rows for each person).9
+
+
+                9
+                  If you look at your own data then you will probably see something a bit different because your data will be
+                ordered by variable. I wanted to show how each person had 4 rows of data so I created a new dataframe (restruc-
+                turedData.sorted) that sorted the data by Person rather than Time; I did this using: restructuredData.sorted<-re
+                structuredData[order(Person),].
+
+
+
+
+03-Field_R-4368-Ch-03.indd 109                                                                                                             28/02/2012 3:25:59 PM
+

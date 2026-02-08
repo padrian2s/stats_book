@@ -1,0 +1,26 @@
+<div class="page-content">
+  <h2>Teste Unilaterale vs. Bilaterale și Ipoteze Direcționale pentru Corelații</h2>
+  <p>Pagina explică diferența dintre testele unilaterale și bilaterale în contextul corelațiilor și când să alegeți fiecare tip.</p>
+  <div class="highlight-box">
+    <strong>Alegerea direcției testului:</strong>
+    <ul>
+      <li><strong>Test bilateral:</strong> Folosit când nu aveți o ipoteză despre direcția relației</li>
+      <li><strong>Test unilateral pozitiv:</strong> Când predicția este că r > 0 (relație pozitivă)</li>
+      <li><strong>Test unilateral negativ:</strong> Când predicția este că r < 0 (relație negativă)</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Funcțiile principale pentru corelații în R (Tabelul 6.2):</strong>
+    <ul>
+      <li><strong>cor()</strong> — calculează coeficientul de corelație (fără p-value)</li>
+      <li><strong>cor.test()</strong> — calculează corelația cu p-value și interval de încredere (doar pentru perechi)</li>
+      <li><strong>rcorr()</strong> — calculează matricea de corelații cu p-values (din pachetul Hmisc)</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Alegerea între test unilateral și bilateral depinde de ipoteza dvs. înainte de a vedea datele. Dacă aveți o predicție clară despre direcție (ex. „anxietatea reduce performanța"), folosiți test unilateral. Dacă nu, folosiți bilateral. Cele trei funcții principale în R — cor(), cor.test() și rcorr() — acoperă toate nevoile practice.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Diferențele cheie: cor() este simplă dar nu oferă p-values; cor.test() oferă totul dar funcționează doar cu două variabile; rcorr() oferă matrici complete cu p-values dar necesită conversie la matrice. Alegerea depinde de context: explorare (cor() sau rcorr()) vs. testare formală (cor.test()).</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Recomandare practică: (1) Folosiți cor() sau rcorr() pentru a obține o imagine de ansamblu a tuturor corelațiilor, (2) Folosiți cor.test() pentru perechile specifice de interes, (3) Raportați întotdeauna direcția testului (unilateral/bilateral) în rezultate.</p></div>
+  </div>
+</div>

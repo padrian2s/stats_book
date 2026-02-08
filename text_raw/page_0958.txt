@@ -1,0 +1,72 @@
+                 GLOSSARY                                                                                                                                 923
+
+
+                    1 would indicate that the odds of             used for parametric tests based on                categories). Phi is a variant of the
+                    a particular outcome are equal in             the normal distribution, which require            chi-square test, χ2: it is given by
+                    both groups.                                  four basic assumptions that must                   φ = χ2 /n , in which n is the total
+                 Omega squared: an effect size                    be met for the test to be accurate:               number of observations.
+                    measure associated with ANOVA                 a normally distributed sampling               Pillai–Bartlett trace (V): a test statistic
+                    that is less bias than eta squared. It        distribution (see normal distribution),           in MANOVA. It is the sum of the
+                    is a (sometimes hideous) function             homogeneity of variance, interval or              proportion of explained variance on
+                    of the model sum of squares and               ratio data, and independence.                     the discriminant function variates of
+                    the residual sum of squares and            Part correlation: another name for a                 the data. As such, it is similar to the
+                    isn’t actually much use because it            semi-partial correlation.                         ratio of SSM/SST.
+                    measures the overall effect of the         Partial correlation: a measure of the            Planned comparisons: another name
+                    ANOVA and so can’t be interpreted             relationship between two variables                for planned contrasts.
+                    in a meaningful way. In all other             while ‘controlling’ the effect on both        Planned contrasts: a set of
+                    respects it’s great though.                   of one or more additional variables.              comparisons between group means
+                 One-tailed test: a test of a directional      Partial eta squared (partial η2): a                  that are constructed before any data
+                    hypothesis. For example, the                  version of eta squared that is the                are collected. These are theory-led
+                    hypothesis ‘the longer I write this           proportion of variance that a variable            comparisons and are based on
+                    glossary, the more I want to place            explains when excluding other                     the idea of partitioning the variance
+                    my editor’s genitals in a starved             variables in the analysis. Eta squared            created by the overall effect of group
+                    crocodile’s mouth’ requires a one-            is the proportion of total variance               differences into gradually smaller
+                    tailed test because I’ve stated the           explained by a variable, whereas                  portions of variance. These tests
+                    direction of the relationship (see also       partial eta squared is the proportion             have more power than post hoc
+                    two-tailed test).                             of variance that a variable explains              tests.
+                 Ordinal variable: data that tell us not          that is not explained by other                Platykurtic: see kurtosis.
+                    only that things have occurred,               variables.                                    Point-biserial correlation: a
+                    but also the order in which they           Partial out: to partial out the effect of            standardized measure of the
+                    occurred. These data tell us nothing          a variable is to remove the variance              strength of relationship between
+                    about the differences between                 that the variable shares with other               two variables when one of the two
+                    values. For example, gold, silver             variables in the analysis before                  variables is dichotomous. The point-
+                    and bronze medals are ordinal: they           looking at their relationships (see               biserial correlation coefficient is used
+                    tell us that the gold medallist was           partial correlation).                             when the dichotomy is discrete, or
+                    better than the silver medallist, but      Pattern matrix: a matrix in factor                   true, dichotomy (i.e., one for which
+                    they don’t tell us how much better            analysis containing the regression                there is no underlying continuum
+                    (was gold a lot better than silver, or        coefficients for each variable on                 between the categories). An example
+                    were gold and silver very closely             each factor in the data. See also                 of this is pregnancy: you can be
+                    competed?).                                   structure matrix.                                 either pregnant or not, there is no
+                 Orthogonal: means perpendicular (at           Pearson’s correlation coefficient:                   in-between state.
+                    right angles) to something. It tends          or Pearson’s product-moment                   Polychotomous logistic regression:
+                    to be equated to independence in              correlation coefficient to give it its full       another name for multinomial logistic
+                    statistics because of the connotation         name, is a standardized measure of                regression.
+                    that perpendicular linear models in           the strength of relationship between          Polynomial: a posh name for a growth
+                    geometric space are completely                two variables. It can take any value              curve or trend over time. If time is
+                    independent (one is not influenced            from -1 (as one variable changes,                 our predictor variable, then any
+                    by the other).                                the other changes in the opposite                 polynomial is tested by including a
+                 Orthogonal rotation: a method of                 direction by the same amount),                    variable that is the predictor to the
+                    rotation in factor analysis that keeps        through 0 (as one variable changes                power of the order of polynomial
+                    the underlying factors independent            the other doesn’t change at all), to              that we want to test: a linear trend is
+                    (i.e., not correlated).                       +1 (as one variable changes, the                  tested by time alone, a quadratic or
+                 Outcome variable: a variable whose               other changes in the same direction               second-order polynomial is tested
+                    values we are trying to predict from          by the same amount).                              by including a predictor that is time2,
+                    one or more predictor variables.           Perfect collinearity: exists when at                 for a fifth-order polynomial we need
+                 Outlier: an observation very different           least one predictor in a regression               a predictor of time5 and for an nth-
+                    from most others. Outliers can bias           model is a perfect linear combination             order polynomial we would have to
+                    statistics such as the mean.                  of the others (the simplest example               include timen as a predictor.
+                 Package: a collection of functions that,         being two predictors that are                 Polynomial contrast: a contrast that
+                    once the package is installed and             perfectly correlated – they have a                tests for trends in the data. In its
+                    loaded, can be used in R.                     correlation coefficient of 1).                    most basic form it looks for a linear
+                 Pairwise comparisons: comparisons             Phi: a measure of the strength of                    trend (i.e., that the group means
+                    of pairs of means.                            association between two categorical               increase proportionately).
+                 Parametric test: a test that requires            variables. Phi is used with 2 × 2             Population: in statistical terms this
+                    data from one of the large catalogue          contingency tables (tables which                  usually refers to the collection of
+                    of distributions that statisticians have      have two categorical variables                    units (be they people, plankton,
+                    described. Normally this term is              and each variable has only two                    plants, cities, suicidal authors, etc.)
+
+
+
+
+22-Field-4368-Glossary.indd 923                                                                                                                  28/02/2012 3:53:27 PM
+

@@ -1,0 +1,52 @@
+       60                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                   Key terms that I’ve discovered
+                                   α-level                                                   Sample
+                                   β-level                                                   Sampling distribution
+                                   Central limit theorem                                     Sampling variation
+                                   Confidence interval                                       Standard deviation
+                                   Degrees of freedom                                        Standard error
+                                   Deviance                                                  Standard error of the mean (SE)
+                                   Effect size                                               Sum of squared errors (SS)
+                                   Fit                                                       Test statistic
+                                   Linear model                                              Two-tailed test
+                                   Meta-analysis                                             Type I error
+                                   One-tailed test                                           Type II error
+                                   Population                                                Variance
+                                   Power
+
+
+
+
+                                Smart Alex’s tasks
+                                   MM   Task 1: Why do we use samples? 1
+                                   MM   Task 2: What is the mean and how do we tell if it’s representative of our data? 1
+                                   MM   Task 3: What’s the difference between the standard deviation and the standard error? 1
+                                   MM   Task 4: In Chapter 1 we used an example of the time taken for 21 heavy smokers to
+                                        fall off a treadmill at the fastest setting (18, 16, 18, 24, 23, 22, 22, 23, 26, 29, 32, 34,
+                                        34, 36, 36, 43, 42, 49, 46, 46, 57). Calculate the sums of squares, variance, standard
+                                        deviation, standard error and 95% confidence interval of these data. 1
+                                   MM   Task 5: What do the sum of squares, variance and standard deviation represent? How
+                                        do they differ? 1
+                                   MM   Task 6: What is a test statistic and what does it tell us? 1
+                                   MM   Task 7: What are Type I and Type II errors? 1
+                                   MM   Task 8: What is an effect size and how is it measured? 2
+                                   MM   Task 9: What is statistical power? 2
+
+                                  Answers can be found on the companion website.
+
+
+
+                                Further reading
+                                Cohen, J. (1990). Things I have learned (so far). American Psychologist, 45(12), 1304–1312.
+                                Cohen, J. (1994). The earth is round (p < .05). American Psychologist, 49(12), 997–1003. (A couple
+                                  of beautiful articles by the best modern writer of statistics that we’ve had.)
+
+
+
+
+02-Field_R-4368-Ch-02.indd 60                                                                                                                  29/02/2012 3:36:33 PM
+

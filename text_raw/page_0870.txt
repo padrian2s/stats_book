@@ -1,0 +1,60 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                       835
+
+
+                   This demonstrates how chi-square can work as a linear model, just like regression and
+                ANOVA, in which the beta values tell us something about the relative differences in fre-
+                quencies across categories of our two variables. If nothing else made sense, I want you to
+                leave this section aware that chi-square (and analysis of categorical data generally) can be
+                expressed as a linear model (although we have to use log values). We can express catego-
+                ries of a variable using dummy variables, just as we did with regression and ANOVA, and
+                the resulting beta values can be calculated in exactly the same way as for regression and
+                ANOVA. In ANOVA, these beta values represented differences between the means of a
+                particular category compared against a baseline category. With categorical data, the beta
+                values represent the same thing, the only difference being that rather than dealing with
+                means, we’re dealing with expected values. Grasping this idea (that regression, t-tests,
+                ANOVAs and categorical data analysis are basically the same) will help (me) considerably
+                in the next section.
+
+
+
+                  18.7.2.   Loglinear analysis 3
+                In the previous section, after nearly reducing my brain to even more of a rotting vegetable
+                than it already is trying to explain how categorical data analysis is just another form of
+                regression, I ran the data through an ordinary regression in R to prove that I wasn’t talking
+                complete gibberish. At the time I rather glibly said ‘oh, by the way, there’s no error in the
+                model, that’s odd isn’t it?’ and sort of passed this off by telling you that it was a ‘saturated’
+                model and not to worry too much about it because I’d explain it all later just as soon as I’d
+                worked out what the hell was going on. That seemed like a good avoidance tactic at the
+                time, but unfortunately I now have to explain what I was going on about.
+                   To begin with, I hope you’re now happy with the idea that categorical data can be
+                expressed in the form of a linear model provided that we use log values (this, incidentally,
+                is why the technique we’re discussing is called loglinear analysis). From what you hopefully
+                already know about ANOVA and linear models generally, you should also be cosily tucked
+                up in bed with the idea that we can extend any linear model to include any amount of pre-
+                dictors and any resulting interaction terms between predictors. Therefore, if we can repre-
+                sent a simple two-variable categorical analysis in terms of a linear model, then it shouldn’t
+                amaze you to discover that if we have more than two variables this is no problem: we
+                can extend the simple model by adding whatever variables and the resulting interaction
+                terms. This is all you really need to know. So, just as in multiple regression and ANOVA,
+                if we think of things in terms of a linear model, then conceptually it becomes very easy to
+                understand how the model expands to incorporate new variables. So, for example, if we
+                have three predictors (A, B and C) in ANOVA (think back to section 14.4) we end up with
+                three two-way interactions (AB, AC, BC) and one three-way interaction (ABC). Therefore,
+                the resulting linear model of this is just:
+
+                    outcomeijk = (b0 + b1 Ai + b2 Bj + b3Ck + b4 ABij + b5 ACik + b6 BC jk + b7 ABCijk ) +εij
+
+                  In exactly the same way, if we have three variables in a categorical data analysis we get
+                an identical model, but with an outcome in terms of logs :
+
+                    ln(Oijk ) = (b0 + b1 Ai + b2 Bj + b3Ck + b4 ABij + b5 ACik + b6 BC jk + b7 ABCijk ) + ln(εij )
+
+                Obviously the calculation of beta values and expected values from the model becomes con-
+                siderably more cumbersome and confusing, but that’s why we invented computers – so that
+                we don’t have to worry about it. Loglinear analysis works on these principles. However, as
+
+
+
+
+18-Field_R-4368-Ch-18.indd 835                                                                                       29/02/2012 6:39:55 PM
+

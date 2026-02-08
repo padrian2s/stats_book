@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Teste post hoc cu bootstrap si marimi de efect (Output 13.9)</h2>
+  <p>Se prezinta rezultatele pairdepb() - teste post hoc cu bootstrap. Valoarea critica este 4.98, si niciun test nu depaseste aceasta valoare. Se trece la sectiunea 13.5 despre marimi de efect, introducand formula omega patrat pentru masuri repetate.</p>
+
+  <div class="highlight-box">
+    <strong>Omega patrat pentru masuri repetate</strong>: Formula difera de cea pentru ANOVA independenta si include MSB (varianta inter-participanti). O alternativa practica este eta patrat generalizat (ges) produs de ezANOVA().
+  </div>
+
+  <div class="definition-box">
+    <strong>Eta patrat generalizat (ges)</strong>: Din Output 13.2, ges = .327 pentru efectul Animal. Aceasta marimea de efect este produsa automat de ezANOVA() si este mai usor de calculat decat omega patrat.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Formula omega patrat pentru masuri repetate este mai complexa decat cea pentru ANOVA independenta, deoarece trebuie sa tina cont de varianta inter-participanti. Alternativa practica este eta patrat generalizat, disponibil direct in outputul ezANOVA().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Este mai informativ sa calculati marimi de efect focalizate (pentru contraste specifice) decat marimi globale. Se pot converti valorile t in r folosind formula r = sqrt(t^2 / (t^2 + df)).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi functia rcontrast() din pachetul DSUR pentru a converti t in r. Exemplu: rcontrast(3.15, 21) = .57, indicand un efect mare pentru contrastul parti vs. intreg.</p>
+    </div>
+  </div>
+</div>

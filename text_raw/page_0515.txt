@@ -1,0 +1,71 @@
+     480                                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Coefficients:
+                                                   Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)         3.1260     0.6250   5.002 3.34e-05 ***
+                                 partnerLibido       0.4160     0.1868   2.227 0.03483 *
+                                 dose1               0.6684     0.2400   2.785 0.00985 **
+                                 dose2               0.2196     0.4056   0.541 0.59284
+                                 Output 11.5
+
+
+
+
+                                  11.4.10.   Interpreting the covariate 2
+                                 I’ve already mentioned that the parameter estimates tell us how to interpret the covariate.
+                                 If the b-value for the covariate is positive then it means that the covariate and the outcome
+                                 variable have a positive relationship (as the covariate increases, so does the outcome). If
+                                 the b-value is negative it means the opposite: that the covariate and the outcome variable
+                                 have a negative relationship (as the covariate increases, the outcome decreases). For these
+                                 data the b-value was positive, indicating that as the partner’s libido increases, so does the
+                                 participant’s libido. Another way to discover the same thing is simply to draw a scatterplot
+                                 of the covariate against the outcome.
+
+
+
+                                                                                    SELF-TEST
+
+                                                                                    ü Plot a scatterplot of partnerLibido against libido.
+
+
+
+
+       FIGURE 11.5                                                          9
+       Scatterplot of
+       partner’s libido
+                                                                            8
+       against libido
+
+                                                                            7
+
+
+
+
+                                                     Participant’s Libido
+                                                                            6
+
+
+                                                                            5
+
+
+                                                                            4
+
+
+                                                                            3
+
+
+                                                                            2
+                                                                                0        1      2       3      4     5       6        7
+                                                                                                    Partner’s Libido
+
+
+                                   Figure 11.5 shows the resulting scatterplot for these data and confirms what we already
+                                 know: the effect of the covariate is that as partner’s libido increases, so does the partici-
+                                 pant’s libido (as shown by the slope of the regression line).
+
+
+
+
+11-Field_R-4368-Ch-11.indd 480                                                                                                                                       28/02/2012 3:37:03 PM
+

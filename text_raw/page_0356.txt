@@ -1,0 +1,58 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                     321
+
+
+                When the forward method is employed the computer begins with a model that includes
+                only a constant and then adds single predictors to the model based on the criterion that
+                adding the variable must improve the AIC or BIC (whichever you chose). The computer
+                proceeds until none of the remaining predictors have decreased the criterion.
+                   The opposite of the forward method is the backward method. This method uses the
+                same criteria, but instead of starting the model with only a constant, it begins the model
+                with all predictors included. The computer then tests whether any of these predictors can
+                be removed from the model without increasing the information criterion. If it can, it is
+                removed from the model, and the variables are all tested again.
+                   Better than these two simple methods are the backward/forward and the forward/back-
+                ward methods. These are hybrids of the two methods – the forward/backward approach
+                starts off doing a forward method, but each time a variable is added, it tests whether it’s
+                worth removing any variables.
+
+
+                8.3.7.3. How do I select a method? 2
+                As with ordinary regression (previous chapter), the method of regression chosen
+                will depend on several things. The main consideration is whether you are testing        Which method
+                                                                                                        should I use?
+                a theory or merely carrying out exploratory work. As noted earlier, some people
+                believe that stepwise methods have no value for theory testing. However, stepwise
+                methods are defensible when used in situations where causality is not of interest and
+                you merely wish to find a model to fit your data (Agresti & Finlay, 1986; Menard,
+                1995). Also, as I mentioned for ordinary regression, if you do decide to use a step-
+                wise method then the backward method is preferable to the forward method. This is
+                because of suppressor effects, which occur when a predictor has a significant effect
+                but only when another variable is held constant. Forward selection is more likely
+                than backward elimination to exclude predictors involved in suppressor effects. As
+                such, the forward method runs a higher risk of making a Type II error.
+
+
+
+                8.4. Assumptions and things that can
+                go wrong 4
+                  8.4.1.   Assumptions 2
+                Logistic regression shares some of the assumptions of normal regression:
+
+                    1 Linearity: In ordinary regression we assumed that the outcome had linear relation-
+                      ships with the predictors. In logistic regression the outcome is categorical and so
+                      this assumption is violated. As I explained before, this is why we use the log (or
+                      logit) of the data. The linearity assumption in logistic regression, therefore, is that
+                      there is a linear relationship between any continuous predictors and the logit of the
+                      outcome variable. This assumption can be tested by looking at whether the interac-
+                      tion term between the predictor and its log transformation is significant (Hosmer &
+                      Lemeshow, 1989). We will go through an example in section 8.8.1.
+                    2 Independence of errors: This assumption is the same as for ordinary regression
+                      (see section 7.7.2.1). Basically it means that cases of data should not be related; for
+                      example, you cannot measure the same people at different points in time (well, you
+                      can actually, but then you have to use a multilevel model – see Chapter 19).
+
+
+
+
+08-Field_R-4368-Ch-08.indd 321                                                                                          29/02/2012 6:17:59 PM
+

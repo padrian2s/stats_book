@@ -1,0 +1,63 @@
+     888                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    We need to see whether adding these new terms has improved the fit of the model and
+                                 again we can simply use the anova() function. We have two new models (addReason and
+                                 finalModel) that we want to compare to our previous model (addRandomSlope). We can do
+                                 this comparison in a single function, remembering to order our models in the same order
+                                 that they were built (so each time we have added only a single parameter):
+                                 anova(addRandomSlope, addReason, finalModel)
+
+                                   Output 19.13 presents the resulting output, which shows that adding Reason to the
+                                 model reduces the −2LL by 3.80, which is not quite a significant change, p = .0513; how-
+                                 ever, adding the Surgery × Reason interaction reduces the −2LL by 5.78, which is a signifi-
+                                 cant change, p < .05.
+                                             Model df  AIC     BIC   logLik Test L.Ratio p-value
+                                 addRandomSlope 1 7 1812.62 1837.96 -899.31
+                                 addReason      2 8 1810.82 1839.78 -897.41 1 vs 2 3.7989 0.0513
+                                 finalModel     3 9 1807.04 1839.62 -894.52 2 vs 3 5.7795 0.0162
+                                 Output 19.13
+
+                                    Output 19.14 shows the summary of the final model. Quality of life before surgery sig-
+                                 nificantly predicted quality of life after surgery, t(262) = 5.75, p < .001, surgery still did
+                                 not significantly predict quality of life, t(262) = −1.46, p = .15, but the reason for surgery,
+                                 t(262) = −3.08, p < .01, and the interaction of the reason for surgery and surgery, t(262)
+                                 = 2.48, p < .05, both did significantly predict quality of life. The table of estimates also
+                                 gives us the regression coefficients. However, if we want to get confidence intervals for
+                                 these parameters we need to use the function intervals(), within which we simply specify
+                                 the model for which we would like confidence intervals, and the level of the confidence
+                                 intervals as a proportion (i.e., 0.99 produces 99% confidence intervals). For example:
+                                 intervals(finalModel, 0.90)
+                                 intervals(finalModel, 0.95)
+                                 intervals(finalModel, 0.99)
+
+                                 produce 90%, 95% and 99% intervals. If you insert only the model name into the function
+                                 you will get 95% CIs by default.
+                                   Output 19.15 shows the 95% confidence intervals for our final model. We can see, for
+                                 example, that Surgery had a b = −3.19, with a 95% confidence interval of −7.45 (lower)
+                                 and 1.08 (upper). This interval crosses zero and so is not significant at p < .05, which
+                                 of course we knew already from the main summary. These confidence intervals are very
+                                 useful for establishing whether the variance of the intercepts and slopes is significant. For
+                                 example, we can see that the standard deviation for intercepts was 5.48 with a 95% confi-
+                                 dence interval from 3.31 to 9.07, for the slope of Surgery we get 5.42 (3.13, 9.37); because
+                                 both confidence intervals do not cross zero we can see that the variability in both slopes
+                                 and intercepts was significant, p < .05.
+
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: surgeryData
+                                        AIC      BIC    logLik
+                                   1807.045 1839.629 -894.5226
+
+                                 Random effects:
+                                  Formula: ~Surgery | Clinic
+                                  Structure: General positive-definite, Log-Cholesky parametrization
+                                             StdDev   Corr
+                                 (Intercept) 5.482366 (Intr)
+                                 Surgery     5.417501 -0.946
+                                 Residual    5.818910
+
+
+
+
+19-Field_R-4368-Ch-19.indd 888                                                                                                              29/02/2012 6:00:40 PM
+

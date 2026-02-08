@@ -1,0 +1,54 @@
+     428                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 have been constructed by plotting the coding values for the five groups. Also, if you add the
+                                 codes for a given trend the sum will equal zero and if you multiply the codes you will find that
+                                 the sum of the products also equals zero. Hence, these contrasts are orthogonal. The great thing
+                                 about these contrasts is that you don’t need to construct your own coding values to do them,
+                                 because the codings already exist.
+
+
+
+                                 10.5. Post hoc procedures 2
+                                 Often it is the case that you have no specific a priori predictions about the data you have
+                                 collected and instead you are interested in exploring the data for any between-group differ-
+                                 ences between means that exist. This procedure is sometimes called data mining or explor-
+                                 ing data. Now, personally I have always thought that these two terms have certain ‘rigging
+                                 the data’ connotations to them and so I prefer to think of these procedures as ‘finding the
+                                 differences that I should have predicted if only I’d been clever enough’.
+                                    Post hoc tests consist of pairwise comparisons that are designed to compare all differ-
+                                 ent combinations of the treatment groups. So, it is rather like taking every pair of groups
+                                 and then performing a t-test on each pair of groups. Now, this might seem like a particu-
+                                 larly stupid thing to say in the light of what I have already told you about the problems
+                                 of inflated familywise error rates. However, pairwise comparisons control the familywise
+                                 error by correcting the level of significance for each test such that the overall Type I error
+                                 rate (a) across all comparisons remains at .05. There are several ways in which the fami-
+                                 lywise error rate can be controlled. The most popular (and easiest) way is to divide α by
+                                 the number of comparisons, k, thus ensuring that the cumulative Type I error is below .05:
+
+                                              α
+                                    pcrit =
+                                              k
+
+                                 Therefore, if we conduct 10 tests, we use .005 as our criterion for significance. This method
+                                 is known as the Bonferroni correction (Figure 10.9). There is a trade-off for controlling the
+                                 familywise error rate, and that is a loss of statistical power. This means that the probability
+                                 of rejecting an effect that does actually exist is increased (this is called a Type II error).
+                                 By being more conservative in the Type I error rate for each comparison, we increase the
+                                 chance that we will miss a genuine difference in the data.
+
+
+        FIGURE 10.9
+        Carlo Bonferroni
+        before the
+        celebrity of his
+        correction led
+        to drink, drugs
+        and statistics
+        groupies
+
+
+
+
+10-Field_R-4368-Ch-10.indd 428                                                                                                                29/02/2012 6:16:55 PM
+

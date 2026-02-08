@@ -1,0 +1,57 @@
+                 Glossary
+
+
+
+                 0: the amount of a clue that Sage have        AIC (Akaike’s information criterion):         AR(1): this stands for first-order
+                     about how much effort I put into             a goodness-of-fit measure that is              autoregressive structure. It is
+                     writing this book.                           corrected for model complexity.                a covariance structure used in
+                 −2LL: the log-likelihood multiplied              That just means that it takes into             multilevel models in which the
+                     by minus 2. This version of the              account how many parameters have               relationship between scores changes
+                     likelihood is used in logistic               been estimated. It is not intrinsically        in a systematic way. It is assumed
+                     regression.                                  interpretable, but can be compared             that the correlation between scores
+                 α-level: the probability of making a Type        in different models to see how                 gets smaller over time and variances
+                     I error (usually this value is .05).         changing the model affects the fit. A          are assumed to be homogeneous.
+                 A life: what you don’t have when writing         small value represents a better fit of         This structure is often used for
+                     statistics textbooks.                        the data.                                      repeated-measures data (especially
+                 Adjusted mean: in the context of              Alpha factoring: a method of factor               when measurements are taken over
+                     analysis of covariance this is the           analysis.                                      time such as in growth models).
+                     value of the group mean adjusted for      Alternative hypothesis: the prediction        Autocorrelation: when the residuals
+                     the effect of the covariate.                 that there will be an effect (i.e., that       of two observations in a regression
+                 Adjusted predicted value: a measure              your experimental manipulation will            model are correlated.
+                     of the influence of a particular case        have some effect or that certain           bi: unstandardized regression
+                     of data. It is the predicted value of a      variables will relate to each other).          coefficient. Indicates the strength
+                     case from a model estimated without       Analysis of covariance: a statistical             of relationship between a given
+                     that case included in the data. The          procedure that uses the F-ratio to             predictor, i, and an outcome in
+                     value is calculated by re-estimating         test the overall fit of a linear model,        the units of measurement of the
+                     the model without the case in                controlling for the effect that one            predictor. It is the change in the
+                     question, then using this new model          or more covariates have on the                 outcome associated with a unit
+                     to predict the value of the excluded         outcome variable. In experimental              change in the predictor.
+                     case. If a case does not exert a large       research this linear model tends to        βi: standardized regression coefficient.
+                     influence over the model then its            be defined in terms of group means,            Indicates the strength of relationship
+                     predicted value should be similar            and the resulting ANOVA is therefore           between a given predictor, i, and
+                     regardless of whether the model was          an overall test of whether group               an outcome in a standardized form.
+                     estimated including or excluding that        means differ after the variance in the         It is the change in the outcome (in
+                     case. The difference between the             outcome variable explained by any              standard deviations) associated with
+                     predicted value of a case from the           covariates has been removed.                   a one standard deviation change in
+                     model when that case was included         Analysis of variance: a statistical               the predictor.
+                     and the predicted value from the             procedure that uses the F-ratio to         β-level: the probability of making a Type
+                     model when it was excluded is the            test the overall fit of a linear model.        II error (Cohen, 1992, suggests a
+                     DFFit.                                       In experimental research this linear           maximum value of .2).
+                 Adjusted R2: a measure of the loss               model tends to be defined in terms         Bar chart: a graph in which a summary
+                     of predictive power or shrinkage in          of group means, and the resulting              statistic (usually the mean) is
+                     regression. The adjusted R2 tells us         ANOVA is therefore an overall test of          plotted on the y-axis against a
+                     how much variance in the outcome             whether group means differ.                    categorical variable on the x-axis
+                     would be accounted for if the             ANCOVA: acronym for analysis of                   (this categorical variable could
+                     model had been derived from the              covariance.                                    represent, for example, groups of
+                     population from which the sample          ANOVA: acronym for analysis of                    people, different times or different
+                     was taken.                                   variance.                                      experimental conditions). A bar
+
+
+
+                                                                                                                                                     913
+
+
+
+
+22-Field-4368-Glossary.indd 913                                                                                                              28/02/2012 3:53:24 PM
+

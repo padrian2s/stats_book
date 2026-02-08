@@ -1,0 +1,59 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                     63
+
+
+                make me think that I’d be spending the next 6 years building sand castles, the teacher told
+                me to play in the sand pit. While I was nervously trying to discover whether I could build a
+                pile of sand high enough to bury my head in, a boy came and joined me. He was Jonathan
+                Land, and he was really nice. Within an hour he was my new best friend (5-year-olds are
+                fickle …) and I loved school. Sometimes new environments seem scarier than they really
+                are. This chapter introduces you to a scary new environment: R. The R environment is a
+                generally more unpleasant environment in which to spend time than your normal environ-
+                ment; nevertheless, we have to spend time there if we are to analyse our data. The purpose
+                of this chapter is, therefore, to put you in a sand pit with a 5-year-old called Jonathan. I will
+                orient you in your new home and reassure you that everything will be fine. We will explore
+                how R works and the key windows in R (the console, editor and graphics/quartz windows).
+                We will also look at how to create variables, data sets, and import and manipulate data.
+
+
+
+                3.2. Before you start 1
+                R is a free software environment for statistical computing and graphics. It is what’s known
+                as ‘open source’, which means that unlike commercial software companies that protec-
+                tively hide away the code on which their software is based, the people who developed R
+                allow everyone to access their code. This open source philosophy allows anyone, anywhere
+                to contribute to the software. Consequently, the capabilities of R dynamically expand as
+                people from all over the world add to it. R very much embodies all that is good about the
+                World Wide Web.
+
+
+
+                  3.2.1.   The R-chitecture 1
+                In essence, R exists as a base package with a reasonable amount of functionality. Once you
+                have downloaded R and installed it on your own computer, you can start doing some data
+                analysis and graphs. However, the beauty of R is that it can be expanded by download-
+                ing packages that add specific functionality to the program. Anyone with a big enough
+                brain and a bit of time and dedication can write a package for other people to use. These
+                packages, as well as the software itself, are stored in a central location known as the CRAN
+                (Comprehensive R Archive Network). Once a package is stored in the CRAN, anyone with
+                an Internet connection can download it from the CRAN and install it to use within their
+                own copy of R. R is basically a big global family of fluffy altruistic people contributing to
+                the goal of producing a versatile data analysis tool that is free for everyone to use. It’s a
+                statistical embodiment of The Beatles’ utopian vision of peace, love and humanity: a sort
+                of ‘give ps a chance’.
+                   The CRAN is central to using R: it is the place from where you download the software
+                and any packages that you want to install. It would be a shame, therefore, if the CRAN
+                were one day to explode or be eaten by cyber-lizards. The statistical world might col-
+                lapse. Even assuming the cyber-lizards don’t rise up and overthrow the Internet, it is still
+                a busy place. Therefore, rather than have a single CRAN location that everyone accesses,
+                the CRAN is ‘mirrored’ at different places across the globe. ‘Mirrored’ simply means that
+                there are identical versions of the CRAN scattered across the world. As a resident of the
+                UK, I might access a CRAN location in the UK, whereas if you are in a different country
+                you would likely access the copy of the CRAN in your own country (or one nearby). Bigger
+                countries, such as the US, have multiple CRANs to serve them: the basic philosophy is to
+                choose a CRAN that is geographically close to you.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 63                                                                                       28/02/2012 3:24:26 PM
+

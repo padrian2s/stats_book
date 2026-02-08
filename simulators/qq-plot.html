@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="qq-plot">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q-Q Plot si Evaluarea Normalitatii — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="qq-plot"] {
+      --sim-primary: #dc2626;
+      --sim-primary-light: #fee2e2;
+      --sim-primary-dark: #b91c1c;
+      --sim-gradient: linear-gradient(135deg, #7f1d1d, #dc2626);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code, monospace); }
+    .canvas-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .canvas-col { flex: 1; min-width: 300px; }
+    .canvas-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 0 0 6px; }
+    .guide-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+    .guide-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 14px; border-left: 4px solid #d1d5db; }
+    .guide-card h4 { margin: 0 0 6px; font-size: 0.9rem; color: #111827; }
+    .guide-card p { margin: 0; font-size: 0.8rem; color: #6b7280; line-height: 1.5; }
+    .guide-card.heavy { border-left-color: #ef4444; }
+    .guide-card.light { border-left-color: #3b82f6; }
+    .guide-card.skew-r { border-left-color: #f59e0b; }
+    .guide-card.skew-l { border-left-color: #8b5cf6; }
+    .guide-card.perfect { border-left-color: #22c55e; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Q-Q Plot si Evaluarea Normalitatii</h1>
+    <p class="sim-subtitle">Genereaza date din diferite distributii si evalueaza normalitatea cu Q-Q plot, histograma si testul Shapiro-Wilk</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Q-Q plot-ul (quantile-quantile) compara distributia datelor cu o distributie teoretica normala. Daca punctele urmeaza linia diagonala, datele sunt aproximativ normale. Deviatiile de la linie indica tipul de abatere: cozi grele, cozi usoare, asimetrie, etc.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiune esantion (n): <span class="slider-val" id="n-val">100</span>
+        </label>
+        <input type="range" id="n-slider" min="20" max="500" step="10" value="100">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary dist-btn" data-dist="normal">Normala</button>
+        <button class="sim-btn sim-btn-primary dist-btn" data-dist="uniform">Uniforma</button>
+        <button class="sim-btn sim-btn-primary dist-btn" data-dist="exponential">Exponentiala</button>
+        <button class="sim-btn sim-btn-primary dist-btn" data-dist="chi2">Chi-patrat</button>
+        <button class="sim-btn sim-btn-primary dist-btn" data-dist="t">t (df=3)</button>
+        <button class="sim-btn sim-btn-primary dist-btn" data-dist="lognormal">Log-normala</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-generate">Genereaza date</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-w">-</div>
+        <div class="stat-label">W (Shapiro-Wilk)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-p">-</div>
+        <div class="stat-label">p-value</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-skew">-</div>
+        <div class="stat-label">Asimetrie (skewness)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-kurt">-</div>
+        <div class="stat-label">Curtoza (kurtosis)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">-</div>
+        <div class="stat-label">n</div>
+      </div>
+    </div>
+
+    <!-- Viz Panels -->
+    <div class="canvas-row" style="margin-bottom: 24px;">
+      <div class="canvas-col">
+        <div class="viz-panel">
+          <div class="canvas-label">Q-Q Plot</div>
+          <canvas id="canvas-qq" class="viz-canvas" width="460" height="420"></canvas>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #374151;"></div> Linia de referinta</div>
+            <div class="legend-item"><div class="legend-color" style="background: #22c55e;"></div> Aproape de normal</div>
+            <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Deviere de la normal</div>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-col">
+        <div class="viz-panel">
+          <div class="canvas-label">Histograma cu curba normala</div>
+          <canvas id="canvas-hist" class="viz-canvas" width="460" height="420"></canvas>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: rgba(220,38,38,0.3);"></div> Date observate</div>
+            <div class="legend-item"><div class="legend-color" style="background: #1d4ed8;"></div> Curba normala</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual guide -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <h3 style="margin: 0 0 12px; font-size: 1rem; color: #111827;">Ghid vizual: Interpretarea Q-Q plot-ului</h3>
+      <div class="guide-cards">
+        <div class="guide-card perfect">
+          <h4>Distributie normala</h4>
+          <p>Punctele urmeaza linia diagonala. Datele sunt normale.</p>
+        </div>
+        <div class="guide-card heavy">
+          <h4>Cozi grele (heavy tails)</h4>
+          <p>Punctele deviaza in sus la dreapta si in jos la stanga. Indica valori extreme mai frecvente (ex: t, Cauchy).</p>
+        </div>
+        <div class="guide-card light">
+          <h4>Cozi usoare (light tails)</h4>
+          <p>Punctele se aplatizeaza la capete. Indica o distributie mai concentrata decat normala (ex: uniforma).</p>
+        </div>
+        <div class="guide-card skew-r">
+          <h4>Asimetrie dreapta</h4>
+          <p>Punctele se curbeza in sus la capatul drept. Distributia are o coada lunga la dreapta (ex: exponentiala).</p>
+        </div>
+        <div class="guide-card skew-l">
+          <h4>Asimetrie stanga</h4>
+          <p>Punctele se curbeza in jos la capatul stang. Distributia are o coada lunga la stanga.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati o distributie si apasati &laquo;Genereaza date&raquo;.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvasQQ = document.getElementById('canvas-qq');
+    const ctxQQ = canvasQQ.getContext('2d');
+    const canvasHist = document.getElementById('canvas-hist');
+    const ctxHist = canvasHist.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    let currentDist = 'normal';
+    let data = [];
+
+    const distNames = {
+      'normal': 'Normala', 'uniform': 'Uniforma', 'exponential': 'Exponentiala',
+      'chi2': 'Chi-patrat', 't': 't (df=3)', 'lognormal': 'Log-normala'
+    };
+
+    // Highlight active button
+    document.querySelectorAll('.dist-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.dist-btn').forEach(b => b.style.opacity = '0.6');
+        this.style.opacity = '1';
+        currentDist = this.dataset.dist;
+      });
+    });
+
+    function randomNormal(mu, sigma) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mu + sigma * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function randomT(df) {
+      // Using ratio of normals and chi-squared
+      const z = randomNormal(0, 1);
+      let s = 0;
+      for (let i = 0; i < df; i++) { const x = randomNormal(0, 1); s += x * x; }
+      return z / Math.sqrt(s / df);
+    }
+
+    function randomChi2(df) {
+      let s = 0;
+      for (let i = 0; i < df; i++) { const x = randomNormal(0, 1); s += x * x; }
+      return s;
+    }
+
+    function generateData(dist, n) {
+      const arr = [];
+      for (let i = 0; i < n; i++) {
+        switch (dist) {
+          case 'normal': arr.push(randomNormal(0, 1)); break;
+          case 'uniform': arr.push(Math.random() * 6 - 3); break;
+          case 'exponential': arr.push(-Math.log(1 - Math.random())); break;
+          case 'chi2': arr.push(randomChi2(4)); break;
+          case 't': arr.push(randomT(3)); break;
+          case 'lognormal': arr.push(Math.exp(randomNormal(0, 0.8))); break;
+        }
+      }
+      return arr;
+    }
+
+    function erf(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x) { return 0.5 * (1 + erf(x / Math.sqrt(2))); }
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    // Inverse normal CDF (rational approximation)
+    function normalInv(p) {
+      if (p <= 0) return -Infinity;
+      if (p >= 1) return Infinity;
+      if (p === 0.5) return 0;
+      const a = [
+        -3.969683028665376e+01, 2.209460984245205e+02,
+        -2.759285104469687e+02, 1.383577518672690e+02,
+        -3.066479806614716e+01, 2.506628277459239e+00
+      ];
+      const b = [
+        -5.447609879822406e+01, 1.615858368580409e+02,
+        -1.556989798598866e+02, 6.680131188771972e+01,
+        -1.328068155288572e+01
+      ];
+      const c = [
+        -7.784894002430293e-03, -3.223964580411365e-01,
+        -2.400758277161838e+00, -2.549732539343734e+00,
+        4.374664141464968e+00, 2.938163982698783e+00
+      ];
+      const d = [
+        7.784695709041462e-03, 3.224671290700398e-01,
+        2.445134137142996e+00, 3.754408661907416e+00
+      ];
+
+      const pLow = 0.02425;
+      const pHigh = 1 - pLow;
+      let q, r;
+
+      if (p < pLow) {
+        q = Math.sqrt(-2 * Math.log(p));
+        return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+               ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      } else if (p <= pHigh) {
+        q = p - 0.5;
+        r = q * q;
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q /
+               (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+      } else {
+        q = Math.sqrt(-2 * Math.log(1 - p));
+        return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+                ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      }
+    }
+
+    function computeStats(data) {
+      const n = data.length;
+      const mean = data.reduce((s, v) => s + v, 0) / n;
+      const variance = data.reduce((s, v) => s + (v - mean) ** 2, 0) / (n - 1);
+      const sd = Math.sqrt(variance);
+      const m3 = data.reduce((s, v) => s + ((v - mean) / sd) ** 3, 0) / n;
+      const m4 = data.reduce((s, v) => s + ((v - mean) / sd) ** 4, 0) / n;
+      const skewness = m3;
+      const kurtosis = m4 - 3; // excess kurtosis
+      return { mean, sd, variance, skewness, kurtosis };
+    }
+
+    // Simplified Shapiro-Wilk approximation
+    function shapiroWilk(data) {
+      const n = data.length;
+      const sorted = [...data].sort((a, b) => a - b);
+      const mean = sorted.reduce((s, v) => s + v, 0) / n;
+      const ss = sorted.reduce((s, v) => s + (v - mean) ** 2, 0);
+
+      // Compute a_i weights using normal order statistics
+      let aSum = 0;
+      const m = [];
+      for (let i = 0; i < n; i++) {
+        m.push(normalInv((i + 1 - 0.375) / (n + 0.25)));
+      }
+      const mss = m.reduce((s, v) => s + v * v, 0);
+      const c = Math.sqrt(mss);
+
+      let bNum = 0;
+      for (let i = 0; i < n; i++) {
+        bNum += (m[i] / c) * sorted[i];
+      }
+
+      const W = (bNum * bNum) / ss;
+      // Approximate p-value using a transformed statistic
+      const logW = Math.log(1 - W);
+      const mu_w = -1.2725 + 1.0521 * Math.log(Math.log(n));
+      const sigma_w = 1.0308 - 0.26758 * Math.log(Math.log(n));
+      const z = (logW - mu_w) / sigma_w;
+      const pValue = 1 - normalCDF(z);
+
+      return { W: Math.min(W, 1), pValue: Math.max(0, Math.min(1, pValue)) };
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function drawQQ() {
+      const W = canvasQQ.width, H = canvasQQ.height;
+      const pad = { top: 30, right: 30, bottom: 50, left: 60 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctxQQ.clearRect(0, 0, W, H);
+
+      if (data.length === 0) {
+        ctxQQ.fillStyle = '#9ca3af';
+        ctxQQ.font = '13px system-ui';
+        ctxQQ.textAlign = 'center';
+        ctxQQ.fillText('Generati date pentru a vizualiza Q-Q plot-ul', W / 2, H / 2);
+        return;
+      }
+
+      const sorted = [...data].sort((a, b) => a - b);
+      const n = sorted.length;
+      const stats = computeStats(data);
+
+      // Compute theoretical and sample quantiles
+      const points = [];
+      for (let i = 0; i < n; i++) {
+        const p = (i + 0.5) / n;
+        const theoretical = normalInv(p);
+        const sample = (sorted[i] - stats.mean) / stats.sd;
+        points.push({ theo: theoretical, samp: sample });
+      }
+
+      // Range
+      let tMin = Infinity, tMax = -Infinity, sMin = Infinity, sMax = -Infinity;
+      points.forEach(pt => {
+        if (pt.theo < tMin) tMin = pt.theo;
+        if (pt.theo > tMax) tMax = pt.theo;
+        if (pt.samp < sMin) sMin = pt.samp;
+        if (pt.samp > sMax) sMax = pt.samp;
+      });
+      const range = Math.max(tMax - tMin, sMax - sMin) * 1.15;
+      const mid = ((tMin + tMax) / 2 + (sMin + sMax) / 2) / 2;
+      const axMin = mid - range / 2;
+      const axMax = mid + range / 2;
+
+      function toX(v) { return pad.left + ((v - axMin) / (axMax - axMin)) * plotW; }
+      function toY(v) { return pad.top + plotH - ((v - axMin) / (axMax - axMin)) * plotH; }
+
+      // Grid
+      ctxQQ.strokeStyle = '#e5e7eb';
+      ctxQQ.lineWidth = 1;
+      const nTicks = 6;
+      const tickStep = (axMax - axMin) / nTicks;
+      for (let i = 0; i <= nTicks; i++) {
+        const v = axMin + i * tickStep;
+        ctxQQ.beginPath();
+        ctxQQ.moveTo(pad.left, toY(v));
+        ctxQQ.lineTo(pad.left + plotW, toY(v));
+        ctxQQ.stroke();
+        ctxQQ.beginPath();
+        ctxQQ.moveTo(toX(v), pad.top);
+        ctxQQ.lineTo(toX(v), pad.top + plotH);
+        ctxQQ.stroke();
+      }
+
+      // Reference line (y = x)
+      ctxQQ.strokeStyle = '#374151';
+      ctxQQ.lineWidth = 2;
+      ctxQQ.setLineDash([6, 4]);
+      ctxQQ.beginPath();
+      ctxQQ.moveTo(toX(axMin), toY(axMin));
+      ctxQQ.lineTo(toX(axMax), toY(axMax));
+      ctxQQ.stroke();
+      ctxQQ.setLineDash([]);
+
+      // Points with color based on deviation
+      points.forEach(pt => {
+        const dev = Math.abs(pt.samp - pt.theo);
+        const r = Math.min(dev / 1.5, 1);
+        const red = Math.round(34 + r * (239 - 34));
+        const green = Math.round(197 + r * (68 - 197));
+        const blue = Math.round(94 + r * (68 - 94));
+        ctxQQ.fillStyle = 'rgb(' + red + ',' + green + ',' + blue + ')';
+        ctxQQ.beginPath();
+        ctxQQ.arc(toX(pt.theo), toY(pt.samp), 3.5, 0, 2 * Math.PI);
+        ctxQQ.fill();
+      });
+
+      // Axes
+      ctxQQ.strokeStyle = '#374151';
+      ctxQQ.lineWidth = 1;
+      ctxQQ.beginPath();
+      ctxQQ.moveTo(pad.left, pad.top + plotH);
+      ctxQQ.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxQQ.moveTo(pad.left, pad.top);
+      ctxQQ.lineTo(pad.left, pad.top + plotH);
+      ctxQQ.stroke();
+
+      // Tick labels
+      ctxQQ.fillStyle = '#374151';
+      ctxQQ.font = '10px system-ui';
+      ctxQQ.textAlign = 'center';
+      for (let i = 0; i <= nTicks; i++) {
+        const v = axMin + i * tickStep;
+        ctxQQ.fillText(v.toFixed(1), toX(v), pad.top + plotH + 14);
+      }
+      ctxQQ.textAlign = 'right';
+      for (let i = 0; i <= nTicks; i++) {
+        const v = axMin + i * tickStep;
+        ctxQQ.fillText(v.toFixed(1), pad.left - 6, toY(v) + 4);
+      }
+
+      ctxQQ.fillStyle = '#374151';
+      ctxQQ.font = '11px system-ui';
+      ctxQQ.textAlign = 'center';
+      ctxQQ.fillText('Cuantile teoretice', pad.left + plotW / 2, pad.top + plotH + 36);
+      ctxQQ.save();
+      ctxQQ.translate(14, pad.top + plotH / 2);
+      ctxQQ.rotate(-Math.PI / 2);
+      ctxQQ.fillText('Cuantile observate', 0, 0);
+      ctxQQ.restore();
+    }
+
+    function drawHistogram() {
+      const W = canvasHist.width, H = canvasHist.height;
+      const pad = { top: 30, right: 30, bottom: 50, left: 60 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctxHist.clearRect(0, 0, W, H);
+
+      if (data.length === 0) {
+        ctxHist.fillStyle = '#9ca3af';
+        ctxHist.font = '13px system-ui';
+        ctxHist.textAlign = 'center';
+        ctxHist.fillText('Generati date pentru a vizualiza histograma', W / 2, H / 2);
+        return;
+      }
+
+      const stats = computeStats(data);
+      const nBins = Math.max(10, Math.ceil(Math.sqrt(data.length)));
+      const dMin = Math.min(...data);
+      const dMax = Math.max(...data);
+      const binWidth = (dMax - dMin) / nBins;
+
+      // Count bins
+      const bins = new Array(nBins).fill(0);
+      data.forEach(v => {
+        let idx = Math.floor((v - dMin) / binWidth);
+        if (idx >= nBins) idx = nBins - 1;
+        if (idx < 0) idx = 0;
+        bins[idx]++;
+      });
+
+      // Convert to density
+      const density = bins.map(c => c / (data.length * binWidth));
+      const maxDensity = Math.max(...density);
+      const normalMax = normalPDF(stats.mean, stats.mean, stats.sd);
+      const yMax = Math.max(maxDensity, normalMax) * 1.15;
+
+      function toX(v) { return pad.left + ((v - dMin) / (dMax - dMin)) * plotW; }
+      function toY(v) { return pad.top + plotH - (v / yMax) * plotH; }
+
+      // Histogram bars
+      for (let i = 0; i < nBins; i++) {
+        const x = dMin + i * binWidth;
+        ctxHist.fillStyle = 'rgba(220, 38, 38, 0.3)';
+        ctxHist.fillRect(toX(x), toY(density[i]), toX(x + binWidth) - toX(x), toY(0) - toY(density[i]));
+        ctxHist.strokeStyle = 'rgba(220, 38, 38, 0.6)';
+        ctxHist.lineWidth = 1;
+        ctxHist.strokeRect(toX(x), toY(density[i]), toX(x + binWidth) - toX(x), toY(0) - toY(density[i]));
+      }
+
+      // Normal curve overlay
+      ctxHist.strokeStyle = '#1d4ed8';
+      ctxHist.lineWidth = 2.5;
+      ctxHist.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const x = dMin + (px / plotW) * (dMax - dMin);
+        const y = normalPDF(x, stats.mean, stats.sd);
+        if (px === 0) ctxHist.moveTo(toX(x), toY(y));
+        else ctxHist.lineTo(toX(x), toY(y));
+      }
+      ctxHist.stroke();
+
+      // Mean line
+      ctxHist.strokeStyle = '#dc2626';
+      ctxHist.lineWidth = 1.5;
+      ctxHist.setLineDash([5, 5]);
+      ctxHist.beginPath();
+      ctxHist.moveTo(toX(stats.mean), toY(0));
+      ctxHist.lineTo(toX(stats.mean), toY(normalPDF(stats.mean, stats.mean, stats.sd)));
+      ctxHist.stroke();
+      ctxHist.setLineDash([]);
+
+      ctxHist.fillStyle = '#dc2626';
+      ctxHist.font = 'bold 11px system-ui';
+      ctxHist.textAlign = 'center';
+      ctxHist.fillText('\u0078\u0304 = ' + stats.mean.toFixed(2), toX(stats.mean), toY(normalPDF(stats.mean, stats.mean, stats.sd)) - 6);
+
+      // Axes
+      ctxHist.strokeStyle = '#374151';
+      ctxHist.lineWidth = 1;
+      ctxHist.beginPath();
+      ctxHist.moveTo(pad.left, pad.top + plotH);
+      ctxHist.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxHist.moveTo(pad.left, pad.top);
+      ctxHist.lineTo(pad.left, pad.top + plotH);
+      ctxHist.stroke();
+
+      // X ticks
+      ctxHist.fillStyle = '#374151';
+      ctxHist.font = '10px system-ui';
+      ctxHist.textAlign = 'center';
+      const nTicks = 8;
+      for (let i = 0; i <= nTicks; i++) {
+        const v = dMin + (i / nTicks) * (dMax - dMin);
+        ctxHist.fillText(v.toFixed(1), toX(v), pad.top + plotH + 14);
+      }
+      ctxHist.fillText('Valoare', pad.left + plotW / 2, pad.top + plotH + 36);
+
+      // Y ticks
+      ctxHist.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const v = (i / 5) * yMax;
+        ctxHist.fillText(v.toFixed(2), pad.left - 6, toY(v) + 4);
+      }
+      ctxHist.save();
+      ctxHist.translate(14, pad.top + plotH / 2);
+      ctxHist.rotate(-Math.PI / 2);
+      ctxHist.textAlign = 'center';
+      ctxHist.fillText('Densitate', 0, 0);
+      ctxHist.restore();
+    }
+
+    function generate() {
+      const n = parseInt(document.getElementById('n-slider').value);
+      data = generateData(currentDist, n);
+
+      const stats = computeStats(data);
+      const sw = shapiroWilk(data);
+
+      document.getElementById('stat-w').textContent = sw.W.toFixed(4);
+      document.getElementById('stat-p').textContent = sw.pValue < 0.001 ? '< 0.001' : sw.pValue.toFixed(4);
+      document.getElementById('stat-skew').textContent = stats.skewness.toFixed(3);
+      document.getElementById('stat-kurt').textContent = stats.kurtosis.toFixed(3);
+      document.getElementById('stat-n').textContent = data.length;
+
+      // Color p-value
+      const pEl = document.getElementById('stat-p');
+      pEl.style.color = sw.pValue < 0.05 ? '#ef4444' : '#22c55e';
+
+      drawQQ();
+      drawHistogram();
+
+      const verdict = sw.pValue < 0.05 ? 'datele NU sunt normale (p < 0.05)' : 'datele par normale (p >= 0.05)';
+      addLog('Date generate din distributia ' + distNames[currentDist] + ', n=' + n + '. Shapiro-Wilk W=' + sw.W.toFixed(4) + ', p=' + (sw.pValue < 0.001 ? '<0.001' : sw.pValue.toFixed(4)) + ' — ' + verdict);
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', generate);
+    document.getElementById('n-slider').addEventListener('input', function() {
+      document.getElementById('n-val').textContent = this.value;
+    });
+
+    // Initial state
+    drawQQ();
+    drawHistogram();
+  })();
+  </script>
+</body>
+</html>

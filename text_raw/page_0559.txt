@@ -1,0 +1,60 @@
+     524                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  12.5.9.   Interpreting contrasts 2
+                                 To see the output for the contrasts that we specified, execute:
+                                 summary.lm(gogglesModel)
+
+                                 Doing so will display the parameter estimates for the model (Output 12.5). Let’s look at
+                                 each effect in the analysis in turn:
+
+                                   MM   gender1: This is the contrast for the main effect of gender; because gender has only
+                                        two groups this is the same as the effect of gender from Output 12.4. (Quite literally,
+                                        in fact: the t- and F-statistics are directly related by F = t2. Our t-value for this con-
+                                        trast is −1.426, and the value of F for the effect of gender is −1.4262 = 2.03).
+                                   MM   alcohol1: This contrast compares the no-alcohol group to the two alcohol groups.
+                                        This tests whether the mean of the no-alcohol group (63.75) is different than the
+                                        mean of the 2-pints and 4-pints groups combined ((64.69 + 46.56)/2 = 55.625). This
+                                        is a difference of −8.125 (55.63 − 63.75). As explained in Chapter 10, the estimate
+                                        for this difference is this difference divided by the number of groups involved in the
+                                        contrast (−8.125/3 = −2.708). The p-value is .006, which is smaller than .05, indicat-
+                                        ing a significant difference. So we could conclude that the effect of alcohol is that any
+                                        amount of alcohol reduces the attractiveness of the dates selected compared to when
+                                        no alcohol is drunk. Of course this is misleading because, in fact, the means for the no-
+                                        alcohol and 2-pints groups are fairly similar (63.75 and 64.69), so 2 pints of alcohol
+                                        don’t reduce the attractiveness of selected dates. The comparison is significant because
+                                        it’s testing the combined effect of 2 and 4 pints; 4 pints has such a drastic effect that it
+                                        drags down the overall mean. This example shows why you need to be careful about
+                                        how you interpret contrasts: you need to have a look at the next contrast as well.
+                                   MM   alcohol2: This contrast tests whether the mean of the 2-pints group (64.69) is dif-
+                                        ferent than the mean of the 4-pints group (46.56). This is a difference of −18.13
+                                        (46.56 − 64.69); as explained in Chapter 10, the estimate is this value divided by the
+                                        number of groups involved in the contrast (−18.13/2 = 9.06). The p-value is .000,
+                                        which is smaller than .05, and therefore indicates a significant difference between the
+                                        groups. We can conclude that having 4 pints significantly reduced the attractiveness
+                                        of selected dates compared to having only 2 pints.
+                                   MM   gender1:alcohol1: This contrast tests whether the effect of alcohol1 described above
+                                        is different in men and women. It answers the question: is the effect of alcohol com-
+                                        pared to no alcohol on the attractiveness of dates comparable in men and women?
+                                        The p-value is .010, which is significant, so the answer is no, the extent to which
+                                        alcohol vs. no alcohol has an effect on date attractiveness is different in men and
+                                        women. Figure 12.9 (left) shows what this contrast is testing. The ‘Alcohol’ group is
+                                        the combined 2- and 4-pints groups. For the women, the difference in means between
+                                        the no-alcohol group and the other groups combined is 60 − 60.625 = −0.625 (the
+                                        line is flat, reflecting this small difference). For the men, the difference between the
+                                        two means is 51.25 − 66.875 = −15.625 (the line for males on the graph slopes
+                                        down, reflecting this decrease). This contrast tests whether −0.625 (the difference for
+                                        females) is significantly different from 15.625 (the difference for males). In terms of
+                                        the graph, it tests whether the lines for males and females have different slopes.
+                                   MM   gender1:alcohol2: This contrast tests whether the effect of alcohol2 described above
+                                        is different in men and women. It answers the question: is the effect of 2 pints com-
+                                        pared to 4 pints on the attractiveness of dates comparable in men and women? The
+                                        p-value is .000, which is significant, so the answer is no, the extent to which 2 vs. 4
+
+
+
+
+12-Field_R-4368-Ch-12.indd 524                                                                                                                 29/02/2012 6:31:36 PM
+

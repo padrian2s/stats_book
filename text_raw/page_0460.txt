@@ -1,0 +1,58 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                                               425
+
+
+
+
+                                        CRAMMING SAM’S TIPS                              Planned contrasts
+
+
+                    •    After an ANOVA you need more analysis to find out which groups differ.
+                    •    When you have generated specific hypotheses before the experiment, use planned contrasts.
+                    •    Each contrast compares two ‘chunks’ of variance. (A chunk can contain one or more groups.)
+                    •    The first contrast will usually be experimental groups vs. control groups.
+                    •    The next contrast will be to take one of the chunks that contained more than one group (if there were any) and divide it in to
+                         two chunks.
+                    •    You then repeat this process: if there are any chunks in previous contrasts that contained more than one group that haven’t
+                         already been broken down into smaller chunks, then create a new contrast that breaks it down into smaller chunks.
+                    •    Carry on creating contrasts until each group has appeared in a chunk on its own in one of your contrasts.
+                    •    You should end up with one less contrast than the number of experimental conditions. If not, you’ve done it wrong.
+                    •    In each contrast assign a ‘weight’ to each group that is the value of the number of groups in the opposite chunk in that
+                         contrast.
+                    •    For a given contrast, randomly select one chunk, and for the groups in that chunk change their weights to be negative
+                         numbers.
+                    •    Breathe a sigh of relief.
+
+
+
+
+                  10.4.3.   Non-orthogonal comparisons 2
+                I have spent a lot of time labouring how to design appropriate orthogonal comparisons with-
+                out mentioning the possibilities that non-orthogonal contrasts provide. Non-orthogonal
+                contrasts are comparisons that are in some way related, and the best way to get them is to
+                disobey Rule 1 in the previous section. Using my cake analogy again, non-orthogonal com-
+                parisons are where you slice up your cake and then try to stick slices of cake together again.
+                So, for the Viagra data a set of non-orthogonal contrasts might be to have the same initial
+                contrast (comparing experimental groups against the placebo), but then to compare the
+                high-dose group to the placebo. This disobeys rule 1 because the placebo group is singled
+                out in the first contrast but used again in the second contrast. The coding for this set of
+                contrasts is shown in Table 10.5, and by looking at the last column it is clear that when you
+                multiply and add the codings from the two contrasts the sum is not zero. This tells us that
+                the contrasts are not orthogonal.
+
+
+
+
+                Table 10.5       Non-orthogonal contrasts for the Viagra data
+
+                                           Dummy variable 1             Dummy variable 2                   Product
+                 Group                       (Contrast1)                  (Contrast2)                Contrast1 × Contrast2
+                 Placebo                              -2                           -1                              2
+                 Low dose                              1                             0                             0
+                 High dose                             1                             1                             1
+                 Total                                 0                             0                             3
+
+
+
+
+10-Field_R-4368-Ch-10.indd 425                                                                                                                  29/02/2012 6:16:47 PM
+

@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Omega-patrat si marimea efectului pentru comparatii individuale</h2>
+  <p>Pagina introduce omega-patrat ca masura mai precisa a marimii efectului si functia mes() din pachetul compute.es pentru efecte perechi.</p>
+
+  <div class="definition-box">
+    <strong>Omega-patrat (omega^2)</strong>: Masura mai precisa a marimii efectului decat eta-patrat, corectata pentru bias-ul esantionului. Formula: omega^2 = (SS_M - df_M * MS_R) / (SS_T + MS_R). Estimeaza mai bine efectul in populatie.
+  </div>
+
+  <div class="highlight-box">
+    <strong>De ce omega^2 si nu eta^2?</strong>: Eta-patrat este usor biasata deoarece se bazeaza doar pe sumele de patrate din esantion. Omega-patrat ajusteaza pentru aceasta, oferind o estimare mai precisa a efectului in populatie.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functia mes()</strong>: mes(mean1, mean2, sd1, sd2, n1, n2). Calculeaza d (Cohen's d) si r (marimea efectului corelationala) pentru fiecare pereche de grupuri.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Omega-patrat corecteaza bias-ul lui eta-patrat prin includerea variantei de eroare in formula. Functia mes() din compute.es calculeaza automat marimile efectului (d si r) pentru fiecare comparatie intre doua grupuri, avand nevoie doar de medii, deviatii standard si dimensiuni de esantion.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Omega^2 este preferata lui eta^2 in cercetare deoarece este mai putin biasata. d (Cohen) masoara diferenta in unitati de deviatie standard. r masoara forta asocierii. Praguri Cohen: d: 0.2=mic, 0.5=mediu, 0.8=mare; r: 0.1=mic, 0.3=mediu, 0.5=mare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati omega^2 pentru efectul general al ANOVA si d sau r pentru fiecare comparatie perechi. In R: omega^2 se calculeaza manual din tabelul ANOVA; d si r se obtin cu mes() din pachetul compute.es.</p>
+    </div>
+  </div>
+</div>

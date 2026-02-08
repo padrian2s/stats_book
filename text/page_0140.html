@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Matrice si selectarea avansata (continuare Sectiunea 3.9.3)</h2>
+  <p>Exemplu complet: alcoholPersonalityMatrix &lt;- as.matrix(lecturerData[alcohol > 10, c("friends", "alcohol", "neurotic")]) - selecteaza si filtreaza datele, apoi le converteste la matrice intr-o singura comanda.</p>
+
+  <div class="highlight-box">
+    <strong>Conversie directa</strong>: Se poate combina selectarea/filtrarea cu conversia la matrice: as.matrix(dataframe[conditie, c(variabile)]). Aceasta evita crearea unui dataframe intermediar.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Matricele sunt necesare pentru anumite functii R (corelatie matriceala, factorizare). In general, dataframe-urile sunt mai versatile si mai frecvent utilizate. Conversia este simpla cu as.matrix().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sectiunea 3.9.4 va introduce restructurarea datelor (reshaping) - conversia intre formatele wide si long. Functiile stack()/unstack() si melt()/cast() din pachetul reshape2 permit aceasta transformare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica moderna, majoritatea functiilor R accepta dataframe-uri direct. Matricele sunt necesare mai ales pentru: cor() (corelatii), prcomp() (PCA), dist() (distante). Verificati documentatia functiei daca primiti erori.</p>
+    </div>
+  </div>
+</div>

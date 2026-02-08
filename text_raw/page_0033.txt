@@ -1,0 +1,46 @@
+                                   SYMBOLS USED IN THIS BOOK
+
+
+
+                                  Mathematical operators
+                                             This symbol (called sigma) means ‘add everything up’. So, if you see something
+                                       Σ
+                                             like Σxi it just means ‘add up all of the scores you’ve collected’.
+                                             This symbol means ‘multiply everything’. So, if you see something like Π xi it just
+                                       Π
+                                             means ‘multiply all of the scores you’ve collected’.
+
+                                       √x    This means ‘take the square root of x’.
+
+
+
+
+                                  Greek symbols
+                                  α         The probability of making a Type I error
+                                  β         The probability of making a Type II error
+                                  βi        Standardized regression coefficient
+                                  χ2        Chi-square test statistic
+                                  χ2F       Friedman’s ANOVA test statistic
+                                  ε         Usually stands for ‘error’
+                                  η2        Eta-squared
+                                  µ         The mean of a population of scores
+                                  ρ         The correlation in the population
+                                  σ   2
+                                            The variance in a population of data
+                                  σ         The standard deviation in a population of data
+                                  σ–x       The standard error of the mean
+                                  τ         Kendall’s tau (non-parametric correlation coefficient)
+                                  ω2        Omega squared (an effect size measure). This symbol also means ‘expel the
+                                            contents of your intestine immediately into your trousers’; you will understand why in
+                                            due course.
+
+
+
+
+    xxxii
+
+
+
+
+00-Field_R-4368-Prelims.indd 32                                                                                                    29/02/2012 5:52:59 PM
+

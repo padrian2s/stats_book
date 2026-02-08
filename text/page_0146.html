@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Funcțiile unstack(), melt() și Pachetul reshape</h2>
+
+  <p>Pagina continuă cu sintaxa completă a funcției unstack() și introduce pachetul reshape cu funcția melt() pentru transformarea datelor din format wide în format long.</p>
+
+  <div class="highlight-box">
+    <strong>Forma completă unstack()</strong>: <code>newDataFrame &lt;- unstack(oldDataFrame, scores ~ columns)</code> — unde „scores" este variabila cu scorurile, iar „columns" este variabila index.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu</strong>: <code>satisfactionUnstacked &lt;- unstack(satisfactionStacked, values ~ ind)</code> — Specifică explicit că „values" conține scorurile și „ind" indică coloanele.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Instalarea pachetului reshape</strong>: <code>install.packages("reshape")</code> urmat de <code>library(reshape)</code>
+  </div>
+
+  <div class="definition-box">
+    <strong>melt():</strong> Funcție din pachetul reshape care „topește" datele din format wide în format long. Folosește doi parametri principali: id (variabile constante) și measured (variabile care se schimbă).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Forma generală melt()</strong>: <code>newDataFrame &lt;- melt(oldDataFrame, id = c(variabile constante), measured = c(variabile care se schimbă))</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu complet</strong>: <code>restructuredData &lt;- melt(satisfactionData, id = c("Person", "Gender"), measured = c("Satisfaction_Base", "Satisfaction_6_Months", "Satisfaction_12_Months", "Satisfaction_18_Months"))</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Operatorul tildă (~) în formula unstack() separă variabila cu scoruri de variabila index. Pachetul reshape oferă funcții mai puternice decât stack/unstack. Funcția melt() necesită specificarea variabilelor id (cele care nu se schimbă, precum Person și Gender) și a variabilelor measured (cele care se schimbă, precum scorurile de satisfacție la diferite momente).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Parametrul „id" identifică variabilele care rămân constante pentru fiecare entitate (persoană). Parametrul „measured" identifică variabilele care trebuie restructurate — adică cele care în formatul wide sunt coloane separate, dar în formatul long vor fi stivuite într-o singură coloană.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Funcția <code>melt()</code> este mai flexibilă decât <code>stack()</code> deoarece permite specificarea explicită a variabilelor de identificare. Aceasta este esențială când avem variabile demografice (gen, vârstă) care nu trebuie stivuite. Pachetul reshape este o unealtă fundamentală pentru pregătirea datelor pentru analize cu măsuri repetate.</p>
+    </div>
+  </div>
+</div>

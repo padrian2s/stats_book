@@ -1,0 +1,59 @@
+     350                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    The best option is probably “No response / Walk off ”. This is referenced with number
+                                 3 in the data (it is the third category listed in Output 8.9). We can specify this by using
+                                 reflevel = 3 in the function.
+                                    The next issue is what to include within the model. In this example, the main effects
+                                 are not particularly interesting: based on past research, we don’t necessarily expect
+                                 funny chat-up lines to be successful, but we do expect them to be more successful when
+                                 used on women than on men. What this prediction implies is that the interaction of
+                                 Gender and Funny will be significant. Similarly, chat-up lines with a high sexual content
+                                 might not be successful overall, but we expect them to be relatively successful when
+                                 used on men. Again, this means that we might not expect the Sex main effect to be
+                                 significant, but we do expect the Sex×Gender interaction to be significant. As such, we
+                                 need to enter these interaction terms (Sex×Gender and Funny×Gender) into the model.
+                                 To evaluate these interactions we must also include the main effects. However, we are
+                                 not particularly interested in higher-order interactions such as Sex×Funny×Gender
+                                 because we don’t (theoretically) predict the success of chat-up lines should vary across
+                                 genders with the combination of being sexy and funny. We can, therefore, create the
+                                 model by executing:
+                                 chatModel <- mlogit(Success ~ 1 | Good_Mate + Funny + Gender + Sex +
+                                 Gender:Sex + Funny:Gender, data = mlChat, reflevel = 3)
+
+                                 This command looks (as I said) very like the glm() model. However, notice that instead of
+                                 the outcome variable just being Success we write ‘Success~1 |’. We won’t worry about why,
+                                 that’s just how you do it. Then you put the formula, as with the glm() or the lm() functions.
+                                 Notice that the model contains all main effects but just two interactions: Sex×Gender and
+                                 Funny×Gender.
+
+
+
+                                  8.9.2.   Interpreting the multinomial logistic regression output 3
+                                 The summary of the model can be obtained by executing:
+                                 summary(chatModel)
+
+
+
+
+                                                           SELF-TEST
+
+                                                           ü What does the log-likelihood measure?
+
+
+
+
+                                 Call:
+                                 mlogit(formula = Success ~ 1 | Good_Mate + Funny + Gender + Sex +
+                                     Gender:Sex + Funny:Gender, data = mlChat, reflevel = 3, method = "nr",
+                                     print.level = 0)
+
+                                 Frequencies of alternatives:
+                                 No response/Walk Off     Get Phone Number     Go Home with Person
+                                              0.39216              0.47549                 0.13235
+
+
+
+
+08-Field_R-4368-Ch-08.indd 350                                                                                                             29/02/2012 6:18:17 PM
+

@@ -1,0 +1,65 @@
+     208                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 if one deviation is positive and one negative then the resulting product will be negative
+                                 (indicative of the deviations being opposite in direction). When we multiply the deviations
+                                 of one variable by the corresponding deviations of a second variable, we get what is known
+                                 as the cross-product deviations. As with the variance, if we want an average value of the
+                                 combined deviations for the two variables, we must divide by the number of observations
+                                 (we actually divide by N − 1 for reasons explained in Jane Superbrain Box 2.2). This aver-
+                                 aged sum of combined deviations is known as the covariance. We can write the covariance
+                                 in equation form as in equation (6.2) – you will notice that the equation is the same as the
+                                 equation for variance, except that instead of squaring the differences, we multiply them by
+                                 the corresponding difference of the second variable:
+
+
+                                    cov( x, y) =
+                                                   ∑ ( xi − x )( yi − y )                                                                     (6.2)
+                                                          N −1
+
+                                   For the data in Table 6.1 and Figure 6.2 we reach the following value:
+
+
+                                    cov( x, y) =
+                                                   ∑ ( xi − x )( yi − y )
+                                                        N −1
+                                                ( −0.4)( −3) + ( −1.4)( −2) + ( −1.4)( −1) + (0.6)(2) + (2.6)(4)
+                                              =
+                                                                                 4
+                                                1.2 + 2.8 + 1.4 + 1.2 + 10.4
+                                              =
+                                                               4
+                                                17
+                                              =
+                                                 4
+                                              = 4.25
+
+                                    Calculating the covariance is a good way to assess whether two variables are related to
+                                 each other. A positive covariance indicates that as one variable deviates from the mean,
+                                 the other variable deviates in the same direction. On the other hand, a negative covariance
+                                 indicates that as one variable deviates from the mean (e.g., increases), the other deviates
+                                 from the mean in the opposite direction (e.g., decreases).
+                                    There is, however, one problem with covariance as a measure of the relationship between
+                                 variables and that is that it depends upon the scales of measurement used. So, covariance is
+                                 not a standardized measure. For example, if we use the data above and assume that they rep-
+                                 resented two variables measured in miles then the covariance is 4.25 (as calculated above). If
+                                 we then convert these data into kilometres (by multiplying all values by 1.609) and calculate
+                                 the covariance again then we should find that it increases to 11. This dependence on the
+                                 scale of measurement is a problem because it means that we cannot compare covariances
+                                 in an objective way – so, we cannot say whether a covariance is particularly large or small
+                                 relative to another data set unless both data sets were measured in the same units.
+
+
+
+                                  6.3.2.   Standardization and the correlation coefficient 1
+                                 To overcome the problem of dependence on the measurement scale, we need to convert
+                                 the covariance into a standard set of units. This process is known as standardization. A very
+                                 basic form of standardization would be to insist that all experiments use the same units
+                                 of measurement, say metres – that way, all results could be easily compared. However,
+                                 what happens if you want to measure attitudes – you’d be hard pushed to measure them
+
+
+
+
+06-Field_R-4368-Ch-06.indd 208                                                                                                                    28/02/2012 6:03:04 PM
+

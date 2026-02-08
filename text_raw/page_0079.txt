@@ -1,0 +1,79 @@
+       44                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                                                Population
+        FIGURE 2.7
+        Illustration of
+                                                                                          µ=3
+        the standard
+        error (see text
+        for details)
+
+
+
+
+                                                    X=3                                                                 X=2
+
+
+
+
+                                                                         X=4                               X=3
+
+                                                  X=2                                     X=1                                 X=5
+
+
+
+
+                                                                               X=3                     X=4
+
+
+
+
+                                                                                          Mean = 3
+                                                                                          SD = 1.22
+                                                                 4
+
+
+
+                                                                 3
+
+
+
+
+                                                     Frequency
+                                                                 2
+
+
+
+                                                                 1
+
+
+
+                                                                 0
+                                                                     0     1         2        3        4         5           6
+                                                                                         Sample Mean
+
+
+
+
+                                test phase the poor quail were tricked into copulating with a terry cloth with an embalmed
+                                female quail head stuck on top).8 Anyway, if we look at the mean amount of sperm released
+                                in the experimental chamber, there is a true mean (the mean in the population); let’s
+                                imagine it’s 15 million sperm. Now, in our actual sample, we might find the mean amount
+                                of sperm released was 17 million. Because we don’t know the true mean, we don’t really
+                                know whether our sample value of 17 million is a good or bad estimate of this value. What
+                                we can do instead is use an interval estimate: we use our sample value as the mid-point, but
+                                set a lower and upper limit as well. So, we might say, we think the true value of the mean
+                                sperm release is somewhere between 12 million and 22 million spermatozoa (note that 17
+                                million falls exactly between these values). Of course, in this case the true value (15 million)
+                                8
+                                 This may seem a bit sick, but the male quails didn’t appear to mind too much, which probably tells us all we
+                                need to know about male mating behaviour.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 44                                                                                                                             29/02/2012 3:36:21 PM
+

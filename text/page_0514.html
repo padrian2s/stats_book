@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Output 11.4 - Medii ajustate si contraste planificate ANCOVA</h2>
+  <p>Pagina prezinta mediile ajustate (Output 11.4), erorile standard si introduce contrastele planificate pentru ANCOVA.</p>
+
+  <div class="highlight-box">
+    <strong>Output 11.4 - Medii ajustate</strong>:
+    Placebo: 2.93 (IC: 1.70 - 4.15); SE = 0.60;
+    Low Dose: 4.71 (IC: 3.44 - 5.99); SE = 0.62;
+    High Dose: 5.15 (IC: 4.12 - 6.18); SE = 0.50.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comparatie medii brute vs. ajustate</strong>:
+    Placebo: bruta=3.22 vs. ajustata=2.93 (scazuta);
+    Low Dose: bruta=4.88 vs. ajustata=4.71 (similara);
+    High Dose: bruta=4.85 vs. ajustata=5.15 (crescuta).
+    Dupa ajustare, diferentele intre grupuri sunt mai pronuntate si progresive.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Contraste planificate - summary.lm()</strong>:
+    summary.lm(viagraModel) afiseaza parametrii modelului care corespund contrastelor setate anterior.
+    Contrastul 1 (dose1): Placebo vs. ambele doze;
+    Contrastul 2 (dose2): Doza mica vs. Doza mare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Mediile ajustate revela un pattern clar: libidoul creste progresiv cu doza (2.93 -> 4.71 -> 5.15). Acest pattern era mascat de mediile brute unde doza mica si doza mare aveau valori aproape identice (4.88 vs. 4.85). Ajustarea a "corectat" faptul ca participantii din grupul doza mare aveau parteneri cu libido mai scazut.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Mediile ajustate sunt calculate la valoarea medie a covariabilei. In esenta, ele raspund la intrebarea: "Care ar fi fost mediile grupurilor daca toti participantii ar fi avut acelasi nivel de libido al partenerului?" Intervalele de incredere care nu se suprapun cu cele ale altor grupuri sugereaza diferente semnificative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Mereu raportati mediile ajustate, nu cele brute, cand prezentati rezultate ANCOVA. Contrastele planificate se interpreteaza la fel ca in ANOVA, dar se bazeaza pe mediile ajustate. summary.lm() este aceeasi functie folosita in Capitolul 10 pentru interpretarea contrastelor.</p>
+    </div>
+  </div>
+</div>

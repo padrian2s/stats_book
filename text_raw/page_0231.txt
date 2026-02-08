@@ -1,0 +1,60 @@
+     196                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 5.2   Some useful functions
+                                  Function        Name         Input example          Output
+                                  rowMeans()      Mean for a rowMeans(cbind           For each row, R calculates the mean
+                                                  row        (dlf$day1, dlf$day2,     hygiene score across the three days of the
+                                                             dlf$day3), na.rm =       festival. na.rm tells R whether to exclude
+                                                             TRUE)                    missing values from the calculation (see R’s
+                                                                                      Souls’ Tip 5.3).
+                                  rowSums()       Sums for     rowSums(cbind          For each row, R calculates the sum of the
+                                                  a row        (dlf$day1, dlf$day2,   hygiene scores across the three days of the
+                                                               dlf$day3), na.rm =     festival. na.rm tells R whether to exclude
+                                                               TRUE)                  missing values from the calculation (see R’s
+                                                                                      Souls’ Tip 5.4).
+                                  sqrt()          Square       sqrt(dlf$day2)         Produces a column containing the square
+                                                  root                                root of each value in the column labelled day2
+                                  abs()           Absolute     abs(dlf$day1)          Produces a variable that contains the
+                                                  value                               absolute value of the values in the column
+                                                                                      labelled day1 (absolute values are ones
+                                                                                      where the signs are ignored: so −5
+                                                                                      becomes +5 and +5 stays as +5)
+                                  log10()         Base 10      log10(dlf$day1)        Produces a variable that contains the logarithm
+                                                  logarithm                           (to base 10) values of the variable day1.
+                                  log()           Natural      log10(dlf$day1)        Produces a variable that contains the natural
+                                                  logarithm                           logarithm values of the variable day1.
+                                  is.na()         Is           is.na(dlf$day1)        This is used to determine if a variable is
+                                                  missing?                            missing or not. If the variable is missing,
+                                                                                      the case will be assigned TRUE (or 1); if
+                                                                                      the case is not missing, the case will be
+                                                                                      assigned FALSE (or 0).
+
+
+
+
+                            R’s Souls’ Tip 5.3                The is.na() function and missing data 3
+
+
+            If we want to count missing data, we can use is.na(). For example, if we want to know whether a person is missing
+            for their day 2 hygiene score, we use:
+            dlf$missingDay2 <- is.na(dlf$day2)
+
+            But we can then use that variable in some clever ways. How many people were missing on day 2? Well, we know
+            that the variable we just created is TRUE (or 1) if they are missing, so we can just add them up:
+            sum(dlf$missingDay2)
+
+            If we want to be lazy, we can embed those functions in each other, and not bother to create a variable:
+            (sum(is.na(dlf$day2))
+
+            which tells us that 546 scores are missing. What proportion of scores is that? Well, we have a 1 if they are missing,
+            and a zero if not. So the mean of that variable will be the proportion which are missing:
+            mean(is.na(dlf$day2))
+
+            This tells us that the mean is 0.674, so 67.4% of people are missing a hygiene score on day 2.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 196                                                                                                                 29/02/2012 5:54:11 PM
+

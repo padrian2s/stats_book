@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Manipularea datelor - selectarea partilor dintr-un dataframe (Sectiunea 3.9, 3.9.1)</h2>
+  <p>Selectarea partilor dintr-un dataframe: newDF &lt;- oldDF[randuri, coloane]. Se pot selecta variabile specifice, cazuri specifice sau ambele. Conditiile logice (==, >, &lt;) filtreaza randurile.</p>
+
+  <div class="highlight-box">
+    <strong>Selectarea variabilelor</strong>: lecturerPersonality &lt;- lecturerData[, c("friends", "alcohol", "neurotic")] - selecteaza doar coloanele specificate (nimic inainte de virgula = toate randurile).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Selectarea cazurilor</strong>: lecturerOnly &lt;- lecturerData[job=="Lecturer",] - selecteaza randurile unde job este "Lecturer" (nimic dupa virgula = toate coloanele). Se pot combina: lecturerData[alcohol > 10, c("friends", "alcohol", "neurotic")].
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Selectarea partilor din dataframe este o operatie fundamentala. Sintaxa [randuri, coloane] permite selectarea flexibila. Lasand una dintre pozitii goala se selecteaza toate randurile/coloanele. Conditiile logice filtreaza datele.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Operatorii de comparatie din Tabelul 3.5 sunt folositi pentru filtrare: == (egal), != (diferit), > (mai mare), &lt; (mai mic), &amp; (si), | (sau). Se pot combina conditii multiple.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse: select() alege coloane, filter() alege randuri. Exemplu: lecturerData %>% filter(job == "Lecturer") %>% select(friends, alcohol, neurotic). Pipe-ul %>% inlantuieste operatiile.</p>
+    </div>
+  </div>
+</div>

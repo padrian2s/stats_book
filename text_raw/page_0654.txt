@@ -1,0 +1,61 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                        619
+
+
+
+                  14.6.2.   Building the model 2
+                We saw in the previous chapter that if we want to look at the overall main effects and
+                interactions then we should build up the model one predictor at a time from a baseline that
+                includes no predictors other than the intercept. We can specify the baseline model as we
+                did in the previous chapter:
+                baseline<-lme(dateRating ~ 1, random              =   ~1|participant/looks/personality,
+                data = speedData, method = "ML")
+
+                Compare this model with the one that we used for a factorial repeated-measures design in
+                the previous chapter. Apart from the variables we’re using, it is exactly the same: we have
+                specified the model as the outcome predicted only from the intercept (dateRating ~ 1),
+                specified the relevant dataframe (data = speedData), and asked to use maximum likelihood
+                to estimate the model (method = “ML”). The random part of the model reflects the fact that
+                there are two repeated-measures predictors: random = ~1|participant/looks/personality
+                tells R that the variables looks and personality are nested within the variable participant
+                (in other words, scores for levels of these variables can be found within each participant).
+                Execute the above command to create the baseline model.
+                   To see the overall effect of each main effect and interaction we need to add them to the
+                model one at a time. To add looks to the model we could just change the model from dat-
+                eRating ~ 1 to dateRating ~ looks. In other words, execute:
+                looksM<-lme(dateRating ~ looks, random = ~1|participant/looks/personality,
+                data = speedData, method = "ML")
+
+                However, it is quicker to use the update() function (see R’s Souls’ Tip 7.2):
+                looksM<-update(baseline, .~. + looks)
+
+                This command takes the model called baseline (which we have already created), and the .~.
+                means keep the outcome and predictors the same as the baseline model (the dots mean ‘keep
+                the same’, so the fact that we put dots on both sides of the ~ means that we want to keep
+                both the outcome and predictors the same as in the baseline model). The ‘+ looks’ means
+                ‘add looks as a predictor’. Therefore, ‘.~. + looks’ can be interpreted as ‘keep the same
+                outcomes and predictors as the baseline model but add looks as a predictor’. Executing this
+                command creates a model called looksM that includes only looks as a predictor.
+                  In a similar way we can add personality to the model as a predictor.
+                personalityM<-update(looksM, .~. + personality)
+
+                This command takes the model called looksM (which we have just created), as before, the
+                .~. means keep the outcome and predictors the same as in looksM, and the ‘+ personality’
+                adds personality as a predictor. Therefore, ‘.~. + personality’ can be interpreted as ‘keep
+                the same outcomes and predictors as looksM but add personality as a predictor’. Executing
+                this command creates a model called personalityM that includes both looks and personality
+                as predictors.
+                   We can add gender to the model in exactly the same way:
+                genderM<-update(personalityM, .~. + gender)
+
+                This command takes the previous model (personalityM), keeps all of the same predictors
+                and outcomes (.~.) and adds gender (+ gender). Therefore, executing this command creates
+                a model called genderM that includes looks, personality and gender as predictors.
+                  We also need to add in the interactions between pairs of variables (the two-way inter-
+                actions). There are three of these interactions made up from all of the combinations of
+                the three main effects: looks × personality, looks × gender, and personality × gender.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 619                                                                                 28/02/2012 3:44:07 PM
+

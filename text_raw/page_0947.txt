@@ -1,0 +1,72 @@
+                                 Tr o u b l e s h o o t i n g R
+
+
+
+                                                                                                                         Are you using the
+                                       Have you installed                                                                  correct function
+                                                                                          My data
+                                        and loaded the                                                                    for the type of file
+                                                                                         won’t load
+                                      necessary package?                                                                 (i.e., read.csv() for
+                                                                                                                              a csv file)?
+
+
+
+                                                                                                                       Have you set your
+                                                                      Check your commands are                          working directory
+                                           My function                                                               correctly? (Chapter 3)
+                                                                     typed correctly (i.e., you use
+                                            doesn’t
+                                                                   lower and upper case letters in
+                                              work
+                                                                           the right places)
+                                                                                                                   Try using
+                                                                                                                file.choose()
+                                                                                                               instead of the
+                                                                                                                   filename
+                                                          My model
+                                                                                                                 (Chapter 3)
+                                                         looks weird
+
+
+
+                                                                        Check that variables
+                                                                         are set up correctly
+                                                                        (i.e., are your factors
+                                                                         defined as factors?)
+
+
+
+                                   Check that missing values
+                                      in the data file are                                   I can’t see a
+                                     represented by ‘NA’.                                      menu in R
+                                                                                             commander
+
+
+
+
+                                             My data                                                                    Wilcox’s
+                                           have loaded                                                                 functions
+                                             weirdly                                                                   don’t work
+
+
+
+
+                                                                                  Have you told R what to do
+                                       Check there are no                                                              Try sourcing the
+                                                                                   with missing cases (e.g.,
+                                      spaces in the variable                                                          functions from his
+                                                                                    use na.rm = TRUE, or
+                                      names in the original                                                          web page (Chapter 5)
+                                                                                   na.action = na.exclude)?
+                                            data file
+
+
+
+      912
+
+
+
+
+21-Field-4368-Troubleshooting R.indd 912                                                                                                     28/02/2012 3:52:59 PM
+

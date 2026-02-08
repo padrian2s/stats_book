@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Corectarea Presupunerilor — Tratarea Outlierilor</h2>
+  <p>Pagina discută opțiunile pentru tratarea outlierilor: eliminare, modificare, transformare sau utilizarea metodelor robuste.</p>
+  <div class="highlight-box">
+    <strong>Opțiuni pentru tratarea outlierilor:</strong>
+    <ul>
+      <li><strong>Eliminare:</strong> Ștergerea cazului — doar dacă există motive întemeiate (eroare de măsurare)</li>
+      <li><strong>Scorul următor + 1:</strong> Înlocuirea cu valoarea imediat următoare mai una unitate</li>
+      <li><strong>Conversia din scorul z:</strong> Calcularea ce valoare originală corespunde unui z de 3.29 sau 3 și înlocuirea cu aceasta</li>
+      <li><strong>Transformarea datelor:</strong> Aplicarea unei funcții matematice pe toate datele</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Nu există o soluție unică pentru outlieri. Eliminarea este justificată doar pentru erori evidente. Metodele de înlocuire (windsorizing) mențin dimensiunea eșantionului dar modifică datele. Transformările afectează toate datele, nu doar outlierii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Conversia din scorul z: dacă un z de 3.29 este considerat outlier, putem calcula scorul original corespunzător (X = z × s + medie) și înlocui outlierii cu această valoare. Aceasta este o formă de windsorizing — limitarea valorilor extreme.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Documentați întotdeauna ce ați făcut cu outlierii și de ce. Raportați rezultatele atât cu, cât și fără outlieri. Dacă rezultatele diferă substanțial, aceasta sugerează că concluziile sunt fragile și dependente de câteva cazuri extreme.</p>
+    </div>
+  </div>
+</div>

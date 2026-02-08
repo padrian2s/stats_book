@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Intervale de incredere - Introducere (Sectiunea 2.5.2)</h2>
+  <p>Intervalele de incredere (CI) sunt limite in care credem ca se afla valoarea adevarata a parametrului populatiei. Exemplul eliberarii de spermatozoizi la prepelite japoneze: media esantionului = 17 milioane, adevarata medie = 15 milioane (necunoscuta in practica).</p>
+
+  <div class="figure-box">
+    <strong>Figura 2.8</strong>: 50 de esantioane cu medii diferite si intervale de incredere. Majoritatea intervalelor contin media adevarata (15 milioane), dar cateva nu.
+  </div>
+
+  <div class="definition-box">
+    <strong>Interval de incredere 95%</strong>: Un interval construit astfel incat, daca am repeta experimentul de 100 de ori, 95 din cele 100 de intervale ar contine valoarea adevarata a parametrului populatiei.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Intervalul de incredere este o alternativa la testarea ipotezelor, oferind un interval de valori plauzibile pentru parametrul populatiei. Un CI de 95% nu inseamna ca exista 95% sansa ca media adevarata sa fie in interval - inseamna ca 95% din intervalele construite in mod repetat ar contine media adevarata.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Intervalele de incredere inguste indica estimari precise; intervalele largi indica incertitudine. Latimea depinde de: eroarea standard (care depinde de SD si N) si nivelul de incredere ales (95%, 99%).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati intervalele de incredere alaturi de estimarile punctuale. In R: t.test(x)$conf.int returneaza CI de 95% pentru medie.</p>
+    </div>
+  </div>
+</div>

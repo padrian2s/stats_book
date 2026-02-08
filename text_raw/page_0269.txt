@@ -1,0 +1,59 @@
+     234                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 6.6. Partial correlation 2
+                                  6.6.1.   The theory behind part and partial correlation 2
+                                 I mentioned earlier that there is a type of correlation that can be done that allows you
+                                 to look at the relationship between two variables when the effects of a third variable are
+                                 held constant. For example, analyses of the exam anxiety data (in the file Exam Anxiety.
+                                 dat) showed that exam performance was negatively related to exam anxiety, but positively
+                                 related to revision time, and revision time itself was negatively related to exam anxiety.
+                                 This scenario is complex, but given that we know that revision time is related to both
+                                 exam anxiety and exam performance, then if we want a pure measure of the relationship
+                                 between exam anxiety and exam performance we need to take account of the influence of
+                                 revision time. Using the values of R2 for these relationships (refer back to Output 6.4), we
+                                 know that exam anxiety accounts for 19.4% of the variance in exam performance, that
+                                 revision time accounts for 15.7% of the variance in exam performance, and that revision
+                                 time accounts for 50.2% of the variance in exam anxiety. If revision time accounts for half
+                                 of the variance in exam anxiety, then it seems feasible that at least some of the 19.4% of
+                                 variance in exam performance that is accounted for by anxiety is the same variance that
+                                 is accounted for by revision time. As such, some of the variance in exam performance
+                                 explained by exam anxiety is not unique and can be accounted for by revision time. A cor-
+                                 relation between two variables in which the effects of other variables are held constant is
+                                 known as a partial correlation.
+                                    Let’s return to our example of exam scores, revision time and exam anxiety to illus-
+                                 trate the principle behind partial correlation (Figure 6.8). In part 1 of the diagram there
+                                 is a box for exam performance that represents the total variation in exam scores (this
+                                 value would be the variance of exam performance). There is also a box that represents
+                                 the variation in exam anxiety (again, this is the variance of that variable). We know
+                                 already that exam anxiety and exam performance share 19.4% of their variation (this
+                                 value is the correlation coefficient squared). Therefore, the variations of these two vari-
+                                 ables overlap (because they share variance) creating a third box (the blue cross hatched
+                                 box). The overlap of the boxes representing exam performance and exam anxiety is the
+                                 common variance. Likewise, in part 2 of the diagram the shared variation between exam
+                                 performance and revision time is illustrated. Revision time shares 15.7% of the variation
+                                 in exam scores. This shared variation is represented by the area of overlap (the dotted-
+                                 blue lines box). We know that revision time and exam anxiety also share 50% of their
+                                 variation; therefore, it is very probable that some of the variation in exam performance
+                                 shared by exam anxiety is the same as the variance shared by revision time.
+                                    Part 3 of the diagram shows the complete picture. The first thing to note is that the boxes
+                                 representing exam anxiety and revision time have a large overlap (this is because they share
+                                 50% of their variation). More important, when we look at how revision time and anxiety
+                                 contribute to exam performance we see that there is a portion of exam performance that
+                                 is shared by both anxiety and revision time (the white area). However, there are still small
+                                 chunks of the variance in exam performance that are unique to the other two variables.
+                                 So, although in part 1 exam anxiety shared a large chunk of variation in exam perform-
+                                 ance, some of this overlap is also shared by revision time. If we remove the portion of
+                                 variation that is also shared by revision time, we get a measure of the unique relationship
+                                 between exam performance and exam anxiety. We use partial correlations to find out the
+                                 size of the unique portion of variance. Therefore, we could conduct a partial correlation
+                                 between exam anxiety and exam performance while ‘controlling’ for the effect of revision
+                                 time. Likewise, we could carry out a partial correlation between revision time and exam
+                                 performance while ‘controlling’ for the effects of exam anxiety.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 234                                                                                                              28/02/2012 6:03:25 PM
+

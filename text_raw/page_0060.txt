@@ -1,0 +1,62 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                                   25
+
+
+                need not be values that actually appear in the data (like the median, if each half of the data
+                had an even number of values in it then the upper and lower quartiles would be the aver-
+                age of two values in the data set). Once we have worked out the values of the quartiles, we
+                can calculate the interquartile range, which is the difference between the upper and lower
+                quartile. For the Facebook data this value would be 116−53 = 63. The advantage of the
+                interquartile range is that it isn’t affected by extreme scores at either end of the distribu-
+                tion. However, the problem with it is that you lose a lot of data (half of it in fact !).
+
+                                                                  Interquartile Range                                          FIGURE 1.7
+                                                                                                                               Calculating
+                                                                                                                               quartiles and
+                                22     40       53        57       93       98      103      108      116          121   252   the interquartile
+                                                                                                                               range
+
+                                         Lower Quartile                Median                   Upper Quartile
+                                                                    Second Quartile
+
+
+
+
+                                                     SELF-TEST
+                                                       ü Twenty-one heavy smokers were put on a
+                                                         treadmill at the fastest setting. The time in
+                                                         seconds was measured until they fell off from
+                                                         exhaustion: 18, 16, 18, 24, 23, 22, 22, 23, 26, 29,
+                                                         32, 34, 34, 36, 36, 43, 42, 49, 46, 46, 57
+
+                                                     Compute the mode, median, mean, upper and lower
+                                                     quartiles, range and interquartile range
+
+
+
+
+                  1.7.4.   Using a frequency distribution to go beyond the data 1
+                Another way to think about frequency distributions is not in terms of how often scores
+                actually occurred, but how likely it is that a score would occur (i.e., probability). The
+                word ‘probability’ induces suicidal ideation in most people (myself included) so it seems
+                fitting that we use an example about throwing ourselves off a cliff. Beachy Head is a large,
+                windy cliff on the Sussex coast (not far from where I live) that has something of a reputa-
+                tion for attracting suicidal people, who seem to like throwing themselves off it (and after
+                several months of rewriting this book I find my thoughts drawn towards that peaceful
+                chalky cliff top more and more often). Figure 1.8 shows a frequency distribution of some
+                completely made-up data of the number of suicides at Beachy Head in a year by people of
+                different ages (although I made these data up, they are roughly based on general suicide
+                statistics such as those in Williams, 2001). There were 172 suicides in total and you can
+                see that the suicides were most frequently aged between about 30 and 35 (the highest
+                bar). The graph also tells us that, for example, very few people aged above 70 committed
+                suicide at Beachy Head.
+                   I said earlier that we could think of frequency distributions in terms of probability. To
+                explain this, imagine that someone asked you ‘How likely is it that a person who commit-
+                ted suicide at Beachy Head is 70 years old?’ What would your answer be? The chances are
+                that if you looked at the frequency distribution you might respond ‘not very likely’ because
+                you can see that only 3 people out of the 172 suicides were aged around 70. What about
+
+
+
+
+01-Field_R-4368-Ch-01.indd 25                                                                                                          28/02/2012 3:23:10 PM
+

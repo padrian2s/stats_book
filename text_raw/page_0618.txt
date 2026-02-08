@@ -1,0 +1,57 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                        583
+
+
+
+                13.7. Factorial repeated-measures designs 2
+                We have seen already that simple between-group designs can be extended to incorporate a
+                second (or third) independent variable. It is equally easy to incorporate a second, third or
+                even fourth independent variable into a repeated-measures analysis.
+                   There is evidence from advertising research that attitudes towards stimuli can be changed
+                using positive imagery (e.g., Stuart, Shimp, & Engle, 1987). As part of an initiative to stop
+                binge drinking in teenagers, the government funded some scientists to look at whether neg-
+                ative imagery could be used to make teenagers’ attitudes towards alcohol more negative.
+                The scientists designed a study to address this issue by comparing the effects of negative
+                imagery against positive and neutral imagery for different types of drinks. Table 13.4 illus-
+                trates the experimental design and contains the data for this example (each row represents
+                a single participant).
+                   Participants viewed a total of nine mock adverts over three sessions. In one session, they
+                saw three adverts: (1) a brand of beer (Brain Death) presented with a negative image (a
+                dead body with the slogan ‘drinking Brain Death makes your liver explode’); (2) a brand
+                of wine (Dangleberry) presented in the context of a positive image (a sexy naked man or
+                woman – depending on the participant’s preference – and the slogan ‘drinking Dangleberry
+                wine makes you irresistible’); and (3) a brand of water (Puritan) presented alongside a neu-
+                tral image (a person watching television accompanied by the slogan ‘drinking Puritan water
+                makes you behave completely normally’). In a second session (a week later), the participants
+
+
+
+                Table 13.4       Data from Attitude.dat
+
+                 Drink                         Beer                                Wine                Water
+                 Imagery            +ve         −ve        Neut        +ve         −ve    Neut   +ve   −ve     Neut
+                 Male                  1           6          5          38          -5     4    10    -14      -2
+                                     43          30           8          20        -12      4     9    -10     -13
+                                     15          15          12          20        -15      6     6    -16       1
+                                     40          30          19          28          -4     0    20    -10       2
+                                       8         12           8          11          -2     6    27      5      -5
+                                     17          17          15          17          -6     6     9     −6     -13
+                                     30          21          21          15          -2    16    19    -20       3
+                                     34          23          28          27          -7     7    12    -12       2
+                                     34          20          26          24        -10     12    12     -9       4
+                                     26          27          27          23        -15     14    21     -6       0
+                 Female                1       -19         -10           28        -13     13    33     -2       9
+                                       7       -18            6          26        -16     19    23    -17       5
+                                     22          -8           4          34        -23     14    21    -19       0
+                                     30          -6           3          32        -22     21    17    -11       4
+                                     40          -6           0          24          -9    19    15    -10       2
+                                     15          -9           4          29        -18      7    13    -17       8
+                                     20        -17            9          30        -17     12    16     -4      10
+                                       9       -12           -5          24        -15     18    17     -4       8
+                                     14        -11            7          34        -14     20    19     -1      12
+                                     15          -6          13          23        -15     15    29     -1      10
+
+
+
+
+13-Field_R-4368-Ch-13.indd 583                                                                                        29/02/2012 5:51:02 PM
+

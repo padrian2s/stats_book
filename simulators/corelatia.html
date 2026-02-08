@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="correlation-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corelatia — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="correlation-sim"] {
+      --sim-primary: #f43f5e;
+      --sim-primary-light: #ffe4e6;
+      --sim-primary-dark: #e11d48;
+      --sim-gradient: linear-gradient(135deg, #881337, #f43f5e);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .r-display { text-align: center; font-size: 2rem; font-weight: 700; margin: 12px 0; font-family: var(--font-code); }
+    .r-positive { color: #059669; }
+    .r-negative { color: #ef4444; }
+    .r-zero { color: #6b7280; }
+    .instructions { background: #fff1f2; border-left: 3px solid #f43f5e; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 0.9rem; color: #881337; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Corelatia</h1>
+    <p class="sim-subtitle">Explorati coeficientul de corelatie Pearson, adaugati puncte si observati impactul outlierilor</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Coeficientul de corelatie Pearson (r) masoara taria si directia relatiei liniare intre doua variabile. Valori aproape de +1 indica o corelatie pozitiva puternica, aproape de -1 o corelatie negativa puternica, iar aproape de 0 absenta corelatiei liniare.</p>
+    </div>
+
+    <div class="instructions">
+      Ajustati slider-ul pentru a genera date cu o corelatie tinta, sau faceti clic pe grafic pentru a adauga puncte individual. Butonul "Adauga outlier" plaseaza un punct extrem.
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Corelatie tinta (r): <span class="slider-val" id="r-target-val">0.70</span>
+        </label>
+        <input type="range" id="r-slider" min="-1" max="1" step="0.05" value="0.7">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Nr. puncte generate: <span class="slider-val" id="n-gen-val">30</span>
+        </label>
+        <input type="range" id="n-gen-slider" min="10" max="100" step="5" value="30">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-primary" id="btn-outlier">Adauga outlier</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-clear">Sterge tot</button>
+      </div>
+    </div>
+
+    <div class="r-display" id="r-display">r = --</div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-r">--</div>
+        <div class="stat-label">r (Pearson)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-r2">--</div>
+        <div class="stat-label">r&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">0</div>
+        <div class="stat-label">n</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eq">--</div>
+        <div class="stat-label">Ecuatie regresie</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px; cursor: crosshair;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="600"></canvas>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Generati date sau faceti clic pe grafic.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const rSlider = document.getElementById('r-slider');
+    const nGenSlider = document.getElementById('n-gen-slider');
+
+    let points = [];
+    const pad = { top: 30, right: 40, bottom: 50, left: 60 };
+    const dataRange = [0, 100];
+
+    function toX(x) { return pad.left + (x - dataRange[0]) / (dataRange[1] - dataRange[0]) * (canvas.width - pad.left - pad.right); }
+    function toY(y) { return pad.top + (canvas.height - pad.top - pad.bottom) - (y - dataRange[0]) / (dataRange[1] - dataRange[0]) * (canvas.height - pad.top - pad.bottom); }
+    function fromX(cx) { return dataRange[0] + (cx - pad.left) / (canvas.width - pad.left - pad.right) * (dataRange[1] - dataRange[0]); }
+    function fromY(cy) { return dataRange[0] + ((canvas.height - pad.top - pad.bottom) - (cy - pad.top)) / (canvas.height - pad.top - pad.bottom) * (dataRange[1] - dataRange[0]); }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function generateCorrelatedData(n, targetR) {
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const z1 = randn();
+        const z2 = randn();
+        const x = z1;
+        const y = targetR * z1 + Math.sqrt(1 - targetR * targetR) * z2;
+        // Scale to 10-90 range
+        pts.push({ x: 50 + x * 15, y: 50 + y * 15 });
+      }
+      return pts;
+    }
+
+    function calcStats() {
+      if (points.length < 2) return null;
+      const n = points.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+      for (const p of points) {
+        sumX += p.x; sumY += p.y;
+        sumXY += p.x * p.y;
+        sumX2 += p.x * p.x;
+        sumY2 += p.y * p.y;
+      }
+      const meanX = sumX / n;
+      const meanY = sumY / n;
+      const ssXY = sumXY - n * meanX * meanY;
+      const ssXX = sumX2 - n * meanX * meanX;
+      const ssYY = sumY2 - n * meanY * meanY;
+      if (ssXX === 0 || ssYY === 0) return null;
+      const r = ssXY / Math.sqrt(ssXX * ssYY);
+      const slope = ssXY / ssXX;
+      const intercept = meanY - slope * meanX;
+      return { r: r, r2: r * r, slope: slope, intercept: intercept, n: n };
+    }
+
+    function draw() {
+      document.getElementById('r-target-val').textContent = parseFloat(rSlider.value).toFixed(2);
+      document.getElementById('n-gen-val').textContent = nGenSlider.value;
+
+      const W = canvas.width, H = canvas.height;
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Grid
+      ctx.strokeStyle = '#f3f4f6';
+      ctx.lineWidth = 0.5;
+      for (let v = 0; v <= 100; v += 10) {
+        ctx.beginPath();
+        ctx.moveTo(toX(v), pad.top);
+        ctx.lineTo(toX(v), pad.top + plotH);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(pad.left, toY(v));
+        ctx.lineTo(pad.left + plotW, toY(v));
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      for (let v = 0; v <= 100; v += 20) {
+        ctx.fillText(v.toString(), toX(v), pad.top + plotH + 18);
+      }
+      ctx.fillText('X', pad.left + plotW / 2, pad.top + plotH + 38);
+      ctx.textAlign = 'right';
+      for (let v = 0; v <= 100; v += 20) {
+        ctx.fillText(v.toString(), pad.left - 8, toY(v) + 4);
+      }
+      ctx.save();
+      ctx.translate(15, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Y', 0, 0);
+      ctx.restore();
+
+      const stats = calcStats();
+
+      // Regression line
+      if (stats) {
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const y0 = stats.slope * dataRange[0] + stats.intercept;
+        const y100 = stats.slope * dataRange[1] + stats.intercept;
+        ctx.moveTo(toX(dataRange[0]), toY(y0));
+        ctx.lineTo(toX(dataRange[1]), toY(y100));
+        ctx.stroke();
+      }
+
+      // Points
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        ctx.fillStyle = p.isOutlier ? '#f59e0b' : '#f43f5e';
+        ctx.strokeStyle = p.isOutlier ? '#d97706' : '#e11d48';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(toX(p.x), toY(p.y), p.isOutlier ? 7 : 5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Stats
+      document.getElementById('stat-n').textContent = points.length;
+      const rDisplay = document.getElementById('r-display');
+      if (stats) {
+        document.getElementById('stat-r').textContent = stats.r.toFixed(4);
+        document.getElementById('stat-r2').textContent = stats.r2.toFixed(4);
+        const sign = stats.intercept >= 0 ? '+' : '-';
+        document.getElementById('stat-eq').textContent = '\u0177 = ' + stats.slope.toFixed(2) + 'x ' + sign + ' ' + Math.abs(stats.intercept).toFixed(2);
+        rDisplay.textContent = 'r = ' + stats.r.toFixed(4);
+        rDisplay.className = 'r-display ' + (stats.r > 0.05 ? 'r-positive' : (stats.r < -0.05 ? 'r-negative' : 'r-zero'));
+
+        // Draw r value on canvas
+        ctx.font = 'bold 16px system-ui';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = stats.r > 0 ? '#059669' : '#ef4444';
+        ctx.fillText('r = ' + stats.r.toFixed(3) + '  |  r\u00B2 = ' + stats.r2.toFixed(3), pad.left + plotW - 10, pad.top + 20);
+      } else {
+        document.getElementById('stat-r').textContent = '--';
+        document.getElementById('stat-r2').textContent = '--';
+        document.getElementById('stat-eq').textContent = '--';
+        rDisplay.textContent = 'r = --';
+        rDisplay.className = 'r-display r-zero';
+      }
+    }
+
+    rSlider.addEventListener('input', function() {
+      document.getElementById('r-target-val').textContent = parseFloat(this.value).toFixed(2);
+    });
+    nGenSlider.addEventListener('input', function() {
+      document.getElementById('n-gen-val').textContent = this.value;
+    });
+
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      const targetR = parseFloat(rSlider.value);
+      const n = parseInt(nGenSlider.value);
+      points = generateCorrelatedData(n, targetR);
+      draw();
+      addLog('Generate ' + n + ' puncte cu corelatie tinta r = ' + targetR.toFixed(2));
+    });
+
+    document.getElementById('btn-outlier').addEventListener('click', function() {
+      // Add an outlier in opposite corner
+      const stats = calcStats();
+      let ox, oy;
+      if (stats && stats.r > 0) {
+        // Positive correlation - add point in upper-left or lower-right corner
+        if (Math.random() > 0.5) { ox = 5 + Math.random() * 10; oy = 85 + Math.random() * 10; }
+        else { ox = 85 + Math.random() * 10; oy = 5 + Math.random() * 10; }
+      } else {
+        // Negative or no correlation - add point in upper-right or lower-left
+        if (Math.random() > 0.5) { ox = 85 + Math.random() * 10; oy = 85 + Math.random() * 10; }
+        else { ox = 5 + Math.random() * 10; oy = 5 + Math.random() * 10; }
+      }
+      points.push({ x: ox, y: oy, isOutlier: true });
+      const beforeR = stats ? stats.r.toFixed(3) : '--';
+      draw();
+      const afterStats = calcStats();
+      const afterR = afterStats ? afterStats.r.toFixed(3) : '--';
+      addLog('Outlier adaugat la (' + ox.toFixed(1) + ', ' + oy.toFixed(1) + '). r: ' + beforeR + ' \u2192 ' + afterR);
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', function() {
+      points = [];
+      draw();
+      addLog('Toate punctele au fost sterse.');
+    });
+
+    canvas.addEventListener('click', function(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const cx = (e.clientX - rect.left) * scaleX;
+      const cy = (e.clientY - rect.top) * scaleY;
+      const x = fromX(cx);
+      const y = fromY(cy);
+      if (x >= 0 && x <= 100 && y >= 0 && y <= 100) {
+        points.push({ x: x, y: y, isOutlier: false });
+        draw();
+        addLog('Punct adaugat: (' + x.toFixed(1) + ', ' + y.toFixed(1) + ')');
+      }
+    });
+
+    // Initial generation
+    points = generateCorrelatedData(30, 0.7);
+    draw();
+  })();
+  </script>
+</body>
+</html>

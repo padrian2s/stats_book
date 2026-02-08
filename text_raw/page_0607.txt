@@ -1,0 +1,63 @@
+     572                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Using this correction, the F-value is still significant because the probability value of .048 is
+                                 just below the criterion value of .05. So, by this correction, we would accept the hypothesis
+                                 that the type of animal eaten affected the time to retch. However, it was also noted earlier
+                                 that this correction is quite liberal and so tends to accept values as significant when, in real-
+                                 ity, they are not significant. This leaves us with the puzzling dilemma of whether or not to
+                                 accept this F-statistic as significant (and also illustrates how ridiculous it is to have a fixed
+                                 criterion like .05 against which to determine significance).
+                                    I mentioned earlier that Stevens (2002) recommends taking an average of the two esti-
+                                 mates, and certainly when the two corrections give different results (as is the case here)
+                                 this can be useful. If the two corrections give rise to the same conclusion it makes little
+                                 difference which you choose to report (although if you accept the F-statistic as significant
+                                 you might as well report the more conservative Greenhouse–Geisser estimate to avoid
+                                 criticism). Although it is easy to calculate the average of the two correction factors and
+                                 to correct the degrees of freedom accordingly, it is not so easy to then calculate an exact
+                                 probability for those degrees of freedom. Therefore, should you ever be faced with this
+                                 perplexing situation (and to be honest that’s fairly unlikely) I recommend taking an aver-
+                                 age of the two significance values to give you a rough idea of which correction is giving the
+                                 most accurate answer. In this case, the average of the two p-values is (.063 + .048)/2 = .056.
+                                 Therefore, we should probably go with the Greenhouse–Geisser correction and conclude
+                                 that the F-ratio is non-significant.
+                                    These data illustrate how important it is to use a valid critical value of F: it can potentially
+                                 mean the difference between making a Type I error and not. However, it also highlights how
+                                 arbitrary it is that we use a .05 level of significance. These two corrections produce signifi-
+                                 cance values that differ by only .015 and yet they lead to completely opposite conclusions.
+                                 The decision about ‘significance’ has, in some ways, become rather arbitrary. The F, and hence
+                                 the size of effect, is unaffected by these corrections and so whether the p falls slightly above or
+                                 slightly below .05 is less important than how big the effect is. We might be well advised to look
+                                 at an effect size to see whether the effect is substantive regardless of its significance.
+                                    In terms of post hoc tests, we can use the pairwise.t.test() function that we have used in
+                                 previous chapters (see Chapter 10 in particular). The format of this option is exactly the
+                                 same as before except that we need to add the option paired = TRUE to reflect the fact that
+                                 means are dependent (so, we’re asking for paired t-tests rather than independent t-tests).
+                                 To get post hoc tests for the current data, execute:
+                                 pairwise.t.test(longBush$Retch, longBush$Animal, paired = TRUE, p.adjust.
+                                 method = "bonferroni")
+
+                                 Pairwise comparisons using paired t tests
+
+                                 data:    longBush$Retch and longBush$Animal
+
+                                                   Stick Insect Kangaroo Testicle Fish Eye
+                                 Kangaroo Testicle 0.0121       -                 -
+                                 Fish Eye          0.0056       1.0000            -
+                                 Witchetty Grub    1.0000       1.0000            1.0000
+
+                                 P value adjustment method: bonferroni
+                                 Output 13.3
+
+                                 Output 13.3 shows the results of the post hoc tests. We can see that the time to retch was
+                                 significantly longer after eating a stick insect compared to a kangaroo testicle (p = .012)
+                                 and a fish eye (p = .006) but not compared to a witchetty grub. The time to retch after
+                                 eating a kangaroo testicle was not significantly different than after eating a fish eyeball or
+                                 witchetty grub (both ps > .05). Finally, the time to retch was not significantly different after
+                                 eating a fish eyeball compared to a witchetty grub (p > .05).
+
+
+
+
+13-Field_R-4368-Ch-13.indd 572                                                                                                                 29/02/2012 5:51:00 PM
+

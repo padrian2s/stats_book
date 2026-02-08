@@ -1,0 +1,31 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                               135
+
+
+
+                                                                                                                                    FIGURE 4.11
+                                                                                                                                    Different
+                                                                                                                                    aesthetics for the
+                                                                                                                                    point geom
+
+
+
+
+                creates the graph in the middle left panel of Figure 4.11. Note that the default shape has
+                been used (because we haven’t specified otherwise), but the size is larger than by default. At
+                this stage we don’t know whether a rating represented coolness, attractiveness or whatever.
+                It would be nice if we could differentiate different ratings, perhaps by plotting them in
+                different colours. We can do this by setting the colour aesthetic to be the variable Rating_
+                Type. Executing this command:
+                graph + geom_point(aes(colour = Rating_Type))
+
+                creates the graph in the middle right panel of Figure 4.11, in which, onscreen, different
+                types of ratings are now presented in different colours.5
+                5
+                 Note that here we set the colour aesthetic by enclosing it in aes() whereas in the previous examples we did not.
+                This is because we’re setting the value of colour based on a variable, rather than a single value.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 135                                                                                                              28/02/2012 8:06:14 PM
+

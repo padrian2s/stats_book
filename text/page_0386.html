@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Output-ul t-test-ului independent si Welch's correction</h2>
+  <p>Pagina prezinta Output 9.3 cu rezultatele t-test-ului independent si explica corectia Welch pentru gradele de libertate.</p>
+
+  <div class="highlight-box">
+    <strong>Output 9.3:</strong> t = -1.6813, df = 21.385, p = .1072. 95% CI: [-15.65, 1.65]. Medii: Picture = 40, Real = 47. Diferenta nesemnificativa (p > .05).
+  </div>
+  <div class="highlight-box">
+    <strong>Welch's t-test:</strong> Gradele de libertate sunt ajustate: 21.39 in loc de 22. Corectia este mica cand grupurile au dimensiuni egale. Formula ajusteaza df pe baza raportului variantelor.
+  </div>
+  <div class="highlight-box">
+    <strong>Intervalul de incredere:</strong> [-15.65, 1.65] include zero, confirmand nesemnificatia. Intervalul larg indica incertitudine substantiala despre adevarata diferenta.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul independent nu arata o diferenta semnificativa intre conditii (p = .107). Welch's correction produce df neinteger (21.39), ceea ce este normal. Intervalul de incredere larg sugereaza ca esantionul este prea mic pentru a detecta un efect de aceasta marime.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Welch's t-test este mai sigur decat t-test-ul clasic: corecteaza automat pentru heteroscedasticitate fara a pierde putere cand variantele sunt egale. df fractionar este normal si se raporteaza ca atare. Compararea cu regresia (Output 9.1) confirma echivalenta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati: t(21.39) = -1.68, p = .107. Includeti intervalul de incredere. df fractionar este acceptabil si nu trebuie rotunjit la intreg. Comparati cu rezultatul regresiei pentru a verifica echivalenta.</p>
+    </div>
+  </div>
+</div>

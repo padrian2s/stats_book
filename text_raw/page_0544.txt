@@ -1,0 +1,58 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                        509
+
+
+                The grand mean is the mean of all scores (above) and n is the number of scores in each group
+                (i.e., the number of males and females; 24 in this case). Therefore, the equation becomes:
+
+                    SSgender = 24(60.21 − 58.33)2 + 24(56.46 − 58.33)2
+                                 = 24(1.88)2 + 24(−1.87)2
+                                 = 84.8256 + 83.9256
+                                 = 168.75
+
+                The degrees of freedom for this SS will be the number of groups used, k, minus 1. We
+                used two groups (males and females) and so df = 1. To sum up, the main effect of gender
+                compares the mean of all males against the mean of all females (regardless of which alcohol
+                group they were in).
+
+
+                12.4.2.2. The main effect of alcohol (SSB) 2
+                To work out the variance accounted for by the second independent variable (in this case,
+                alcohol) we need to group the scores in the data set according to how much alcohol was
+                consumed. So, basically we ignore the gender of the participant, and we just place all of the
+                scores after no drinks in one group, the scores after 2 pints in another group and the scores
+                after 4 pints in a third group. So, the data will look like this:
+
+                        B1: None                              B2: 2 Pints                 B3: 4 Pints
+                     65          50                       70             45           55               30
+                     70          55                       65             60           65               30
+                     60          80                       60             85           70               30
+                     60          65                       70             65           55               55
+                     60          70                       65             70           55               35
+                     55          75                       60             70           60               20
+                     60          75                       60             80           50               45
+                     55          65                       50             60           50               40
+                   Mean None = 63.75                    Mean 2 pints = 64.6875      Mean 4 pints = 46.5625
+
+                We can then apply the same equation for the model sum of squares that we used for the
+                overall model sum of squares and for the main effect of gender:
+                                 k
+                    SSB = ∑ nk ( xk − xgrand )2
+                             n =1
+
+                The grand mean is the mean of all scores (58.33 as before) and n is the number of scores
+                in each group (i.e., the number of scores in each of the boxes above, in this case 16).
+                Therefore, the equation becomes:
+
+                          SSalcohol = 16(63.75 − 58.33)2 + 16(64.6875 − 58.33)2 + 16(46.5625 − 58.33)2
+                                     = 16(5.42)2 + 16(6.3575)2 + 16(−11.7675)2
+                                     = 470.0224 + 646.6849 + 2215.5849
+                                     = 3332.292
+
+                The degrees of freedom for this SS will be the number of groups used, k, minus 1 (see sec-
+                tion 10.2.6). We used three groups and so df = 2. To sum up, the main effect of alcohol
+
+
+
+
+12-Field_R-4368-Ch-12.indd 509                                                                                  29/02/2012 6:31:24 PM
+

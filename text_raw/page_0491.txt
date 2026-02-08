@@ -1,0 +1,64 @@
+     456                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 We have entered the mean of the placebo group (2.2), the mean of the low-dose group
+                                 (3.2), the standard deviation of the placebo group (1.3038), the standard deviation of the
+                                 low-dose group (also 1.3038), and both groups have a sample size of 5. Similarly, we can
+                                 get effect sizes for the difference between the placebo and high-dose group by executing:
+                                 mes(2.2, 5, 1.3038405, 1.5811388, 5, 5)
+
+                                 Finally, the difference between the low- and high-dose groups can be quantified by
+                                 executing:
+                                 mes(3.2, 5, 1.3038405, 1.5811388, 5, 5)
+
+                                 The outputs of these commands are shown in Output 10.17 (I have edited them to show
+                                 only the effect sizes d and r). The difference between the placebo and low-dose group is a
+                                 medium-sized effect (the means are about three-quarters of a standard deviation different),
+                                 d = −0.77, r = –.36; the difference between the placebo and high-dose group is a very large
+                                 effect (a difference between the group means of almost 2 standard deviations), d = −1.93,
+                                 r = –.69; finally, the difference between the low- and high-dose groups is a largish effect
+                                 (more than a standard deviation difference between the group means), d = −1.24, r = –.53.
+
+
+                                 Placebo vs. Low Dose:
+                                 $MeanDifference
+                                          d      var.d         g                var.g
+                                 -0.7669650 0.4294118 -0.6927426            0.3503214
+
+                                 $Correlation
+                                           r      var.r
+                                 -0.35805743 0.07113067
+
+                                 Placebo vs. High Dose:
+                                 $MeanDifference
+                                          d      var.d         g                var.g
+                                 -1.9321836 0.5866667 -1.7451981            0.4786126
+
+                                 $Correlation
+                                           r      var.r
+                                 -0.69480834 0.02029603
+
+                                 Low Dose vs. High Dose:
+                                 $MeanDifference
+                                          d      var.d         g                var.g
+                                 -1.2421180 0.4771429 -1.1219130            0.3892612
+
+                                 $Correlation
+                                           r      var.r
+                                 -0.52758935 0.04482986
+
+                                 Output 10.17
+
+                                   An alternative is to compute effect sizes for the orthogonal contrasts. We can use the
+                                 same equation as in section 9.5.2.8:
+
+                                                   t2
+                                   rcontrast =
+                                                 t + 26
+                                                 2
+
+
+
+
+10-Field_R-4368-Ch-10.indd 456                                                                                                            29/02/2012 6:17:11 PM
+

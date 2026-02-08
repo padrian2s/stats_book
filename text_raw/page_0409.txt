@@ -1,0 +1,66 @@
+     374                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 samples. From what we have learnt about sampling distributions, we know that the majority
+                                 of samples from a population will have fairly similar means. Therefore, if we took several
+                                 pairs of samples (from different populations), the differences between the sample means will
+                                 be similar across pairs. However, often the difference between a pair of sample means will
+                                 deviate by a small amount and very occasionally it will deviate by a large amount. If we could
+                                 plot a sampling distribution of the differences between every pair of sample means that could
+                                 be taken from two populations, then we would find that it had a normal distribution with a
+                                 mean equal to the difference between population means (µ1 −µ2). The sampling distribution
+                                 would tell us by how much we can expect the means of two (or more) samples to differ. As
+                                 before, the standard deviation of the sampling distribution (the standard error) tells us how
+                                 variable the differences between sample means are by chance alone. If the standard deviation
+                                 is high then large differences between sample means can occur by chance; if it is small then
+                                 only small differences between sample means are expected. It, therefore, makes sense that we
+                                 use the standard error of the sampling distribution to assess whether the difference between
+                                 two sample means is statistically meaningful or simply a chance result. Specifically, we divide
+                                 the difference between sample means by the standard deviation of the sampling distribution.
+                                    So, how do we obtain the standard deviation of the sampling distribution of differences
+                                 between sample means? Well, we use the variance sum law, which states that the variance of
+                                 a difference between two independent variables is equal to the sum of their variances (see,
+                                 for example, Howell, 2006). This statement means that the variance of the sampling distri-
+                                 bution is equal to the sum of the variances of the two populations from which the samples
+                                 were taken. We saw earlier that the standard error is the standard deviation of the sampling
+                                 distribution of a population. We can use the sample standard deviations to calculate the
+                                 standard error of each population’s sampling distribution:
+
+                                                                                    s1
+                                   SE of sampling distribution of population 1 =
+                                                                                    N1
+                                                                                    s2
+                                   SE of sampling distribution of population 2 =
+                                                                                    N2
+
+                                 Therefore, remembering that the variance is simply the standard deviation squared, we can
+                                 calculate the variance of each sampling distribution:
+                                                                                             2
+                                                                                      s1     s12
+                                   varianceof sampling distribution of population1 =  N  =
+                                                                                        1    N1
+                                                                                              2
+                                                                                       s2     s22
+                                   varianceof sampling distribution of population 2 =  N  =
+                                                                                         2    N2
+
+                                 The variance sum law means that to find the variance of the sampling distribution of dif-
+                                 ferences we merely add together the variances of the sampling distributions of the two
+                                 populations:
+                                                                                      s12   s22
+                                   var ianceof sampling distribution of differences =     +
+                                                                                      N1 N 2
+
+                                 To find out the standard error of the sampling distribution of differences we merely take
+                                 the square root of the variance (because variance is the standard deviation squared):
+
+
+                                   SE of sampling distribution of differences =    s12   s22
+                                                                                       +
+                                                                                   N1 N 2
+
+
+
+
+09-Field_R-4368-Ch-09.indd 374                                                                                                              28/02/2012 6:05:18 PM
+

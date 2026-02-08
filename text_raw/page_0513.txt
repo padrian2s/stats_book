@@ -1,0 +1,63 @@
+     478                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 What’s more interesting is that when the effect of partner’s libido is removed, the effect of
+                                 Viagra is significant (p is .027, which is less than .05).
+                                 Anova Table (Type III tests)
+                                 Response: libido
+                                               Sum Sq Df F value   Pr(>F)
+                                 (Intercept)   76.069 1 25.0205 3.342e-05 ***
+                                 partnerLibido 15.076 1 4.9587    0.03483 *
+                                 dose          25.185 2 4.1419    0.02745 *
+                                 Residuals     79.047 26
+                                 Output 11.3
+
+                                    Looking back at the group means from Table 11.2 for the libido data, it seems pretty
+                                 clear that the significant ANOVA reflects a difference between the placebo group and the
+                                 two experimental groups (because the low- and high-dose groups have very similar means,
+                                 4.88 and 4.85, whereas the placebo group mean is much lower at 3.22). Actually we can’t
+                                 interpret these group means because they have not been adjusted for the effect of the cov-
+                                 ariate. These original means tell us nothing about the group differences reflected by the
+                                 significant ANCOVA. To get the adjusted means we need to use the effect() function in the
+                                 effects package. This produces a summary table of means for a specified effect in a model
+                                 created by aov() or lm(), but adjusted for other variables in the model (so called marginal
+                                 means). The function takes the general form:
+
+                                 object<-effect("name of effect", modelName, se=TRUE)
+                                 summary(object)
+                                 object$se
+
+                                            Note that we create an object that contains information about a given effect.
+                                         The “name of effect” should be replaced with the effect in the model that interests
+          How do I interpret
+             ANCOVA?                     you (in the current example we want the effect of dose). We also have to tell the
+                                         function the name of the model (so we would replace modelName with the name
+                                         of the ANCOVA model, in this case, viagraModel). Finally, if we want to see the
+                                         standard errors associated with each mean, then we need to include the option
+                                         se=TRUE.
+                                            The effect object we created with this command contains various bits of informa-
+                                         tion, but to print the adjusted means and confidence intervals we can just apply the
+                                         summary() function to the newly created object. The standard errors are stored as
+                                 a variable called se within the effect object; therefore, to see the standard errors we need
+                                 to execute object$se.
+                                   To put all of this into practice for the Viagra data, to see the adjusted means we should
+                                 execute:
+
+                                 adjustedMeans<-effect("dose", viagraModel, se=TRUE)
+                                 summary(adjustedMeans)
+                                 adjustedMeans$se
+
+                                 Output 11.4 shows the adjusted means (and their confidence intervals) and also the stand-
+                                 ard errors. Unlike the means in Table 11.2, these adjusted means for the low-dose and
+                                 high-dose groups are fairly different. In other words, when the means are adjusted for
+                                 the effect of the covariate it looks very much like as dose increases, libido increases (from
+                                 2.93 in the placebo group, to 4.71 in the low-dose group and 5.15 in the high-dose
+                                 group). The standard errors for each group appear after the adjustedMeans$se com-
+                                 mand: 0.59 for the placebo group, 0.62 for the low-dose group and 0.50 for the high-
+                                 dose group.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 478                                                                                                             28/02/2012 3:37:01 PM
+

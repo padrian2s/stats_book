@@ -1,0 +1,63 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                     347
+
+
+                   Let’s look at an example. There has been some work looking at how men and women
+                evaluate chat-up lines (Bale, Morrison, & Caryl, 2006; Cooper, O’Donnell, Caryl,
+                Morrison, & Bale, 2007). This research has looked at how the content (e.g., whether the
+                chat-up line is funny, has sexual content, or reveals desirable personality characteristics)
+                affects how favourably the chat-up line is viewed. To sum up this research, it has found
+                that men and women like different things in chat-up lines: men prefer chat-up lines with a
+                high sexual content, and women prefer chat-up lines that are funny and show
+                good moral fibre.
+                                                                                                      The best cat-up line
+                   Imagine that we wanted to assess how successful these chat-up lines were.
+                                                                                                    ever is ‘Hello, would you
+                We did a study in which we recorded the chat-up lines used by 348 men                   like some fish?’
+                and 672 women in a nightclub. Our outcome was whether the chat-up line
+                resulted in one of the following three events: the person got no response or
+                the recipient walked away, the person obtained the recipient’s phone number,
+                or the person left the nightclub with the recipient. Afterwards, the chat-up
+                lines used in each case were rated by a panel of judges for how funny they
+                were (0 = not funny at all, 10 = the funniest thing that I have ever heard),
+                sexuality (0 = no sexual content at all, 10 = very sexually direct) and whether
+                the chat-up line reflected good moral values (0 = the chat-up line does not
+                reflect good characteristics, 10 = the chat-up line is very indicative of good
+                characteristics). For example, ‘I may not be Fred Flintstone, but I bet I could
+                make your bed rock’ would score high on sexual content, low on good characteristics and
+                medium on humour; ‘I’ve been looking all over for you, the woman of my dreams’ would
+                score high on good characteristics, low on sexual content and low on humour (as well as
+                high on cheese, had it been measured). We predict based on past research that the success
+                of different types of chat-up line will interact with gender.
+                   This situation is perfect for multinomial regression. The data are in the file Chat-Up
+                Lines.dat. There is one outcome variable (Success) with three categories (no response,
+                phone number, go home with recipient) and four predictors: funniness of the chat-up
+                line (Funny), sexual content of the chat-up line (Sex), degree to which the chat-up line
+                reflects good characteristics (Good_Mate) and the gender of the person being chatted
+                up (Female – scored as 1 = female, 0 = male). Read this data file into a dataframe called
+                chatData by setting your working directory to the location of the file (see section 3.4.4)
+                and executing:
+                chatData<-read.delim("Chat-Up Lines.dat", header = TRUE)
+
+
+
+
+                  8.9.1.   Running multinomial logistic regression in R 3
+                It’s possible to use R Commander to do multinomial logistic regression, but it uses a com-
+                mand that I think is a little less friendly than the one I prefer. Hence, in this section, you
+                will need to use commands. It’s not so bad though. Honest. We are going to use a function
+                called mlogit() from the package of the same name (so make sure it is installed and loaded).
+                             Success Funny Sex Good_Mate Gender
+                1    Get Phone Number     3   7         6   Male
+                2 Go Home with Person     5   7         2   Male
+                3    Get Phone Number     4   6         6   Male
+                4 Go Home with Person     3   7         5   Male
+                5    Get Phone Number     5   1         6   Male
+                6    Get Phone Number     4   7         5   Male
+                etc.
+                Output 8.8
+
+
+
+
+08-Field_R-4368-Ch-08.indd 347                                                                                          29/02/2012 6:18:14 PM
+

@@ -1,0 +1,60 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                   755
+
+
+                To understand what the matrix means, try relating the elements to the loadings in equa-
+                tion (17.3). For example, the top row represents the first variable, Talk1, which had a
+                loading of .87 for the first factor (Sociability) and a loading of .01 for the second factor
+                (Consideration). This matrix is called the factor matrix or component matrix (if doing prin-
+                cipal components analysis) – see Jane Superbrain Box 17.1 to find out about the different
+                forms of this matrix.
+                   The major assumption in factor analysis is that these algebraic factors represent real-
+                world dimensions, the nature of which must be guessed at by inspecting which variables
+                have high loads on the same factor. So, psychologists might believe that factors represent
+                dimensions of the psyche, education researchers might believe they represent abilities, and
+                sociologists might believe they represent races or social classes. However, it is an extremely
+                contentious point whether this assumption is tenable, and some believe that the dimensions
+                derived from factor analysis are real only in the statistical sense – and are real-world fictions.
+
+
+
+
+                                                                              factor loadings tell us about the relative contribution that
+                                                                              a variable makes to a factor. As long as you understand
+                                                                              that much, you have no problems.
+                                                                                  However, the factor loadings in a given analysis can
+                                                                              be both correlation coefficients and regression coeffi-
+                                                                              cients. Soon we’ll discover that the interpretation of fac-
+                                                                              tor analysis is helped greatly by a technique known as
+                             JANE SUPERBRAIN 17.1                             rotation. Without going into details, there are two types:
+                                                                              orthogonal and oblique rotation (see section 17.3.9).
+                What’s the difference between a pattern matrix                When orthogonal rotation is used, any underlying factors
+                          and a structure matrix? 3                           are assumed to be independent, and the factor loading
+                                                                              is the correlation between the factor and the variable, but
+                                                                              is also the regression coefficient. Put another way, the
+                Throughout my discussion of factor loadings I’ve been         values of the correlation coefficients are the same as the
+                quite vague. Sometimes I’ve said that these loadings can      values of the regression coefficients. However, there are
+                be thought of as the correlation between a variable and       situations in which the underlying factors are assumed to
+                a given factor, then at other times I’ve described these      be related or correlated to each other. In these situations,
+                loadings in terms of regression coefficients (b). Now, it     oblique rotation is used and the resulting correlations
+                should be obvious from what we discovered in Chapters         between variables and factors will differ from the corre-
+                6 and 7 that correlation coefficients and regression coef-    sponding regression coefficients. In this case, there are,
+                ficients are quite different things, so what the hell am I    in effect, two different sets of factor loadings: the correla-
+                going on about: shouldn’t I make up my mind what the          tion coefficients between each variable and factor (which
+                factor loadings actually are?                                 are put in the factor structure matrix) and the regression
+                    Well, in vague terms (the best terms for my brain) both   coefficients for each variable on each factor (which are
+                correlation coefficients and regression coefficients repre-   put in the factor pattern matrix). These coefficients can
+                sent the relationship between a variable and linear model     have quite different interpretations (see Graham, Guthrie,
+                in a broad sense, so the key take-home message is that        & Thompson, 2003).
+
+
+
+
+                  17.3.3.   Factor scores 2
+                A factor can be described in terms of the variables measured and the relative importance
+                of them for that factor (represented by the value of b). Therefore, having discovered which
+
+
+
+
+17-Field_R-4368-Ch-17.indd 755                                                                                                    29/02/2012 5:58:52 PM
+

@@ -1,0 +1,61 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                            229
+
+
+
+
+                       As a final point, just to be clear, when we define our function we can name things anything we like. For
+                    example, although I named the input to the function ‘variable’ to remind myself what the function needs, I could
+                    have named it ‘HarryTheHungryHippo’ if I had wanted to. Provided that I carry this name through to the
+                    commands within the function, it will work:
+                    meanOfVariable<-function(HarryTheHungryHippo)
+                    {
+                        mean<-sum(HarryTheHungryHippo)/length(HarryTheHungryHippo)
+                        cat("Mean = ", mean)
+                    }
+
+                    Note that within the function I now apply the sum() and length() functions to HarryTheHungryHippo because this
+                    is the name that I gave to the input of the function. It will work, but people will be probably confused about what
+                    HarryTheHungryHippo is when they read your code.
+
+
+
+
+                  6.5.8. Biserial and point-biserial correlations 3
+                The biserial and point-biserial correlation coefficients are distinguished by only a concep-
+                tual difference, yet their statistical calculation is quite different. These correlation coef-
+                ficients are used when one of the two variables is dichotomous (i.e., it is categorical with
+                only two categories). An example of a dichotomous variable is being pregnant, because a
+                woman can be either pregnant or not (she cannot be ‘a bit pregnant’). Often it is necessary
+                to investigate relationships between two variables when one of the variables is dichoto-
+                mous. The difference between the use of biserial and point-biserial correlations depends
+                on whether the dichotomous variable is discrete or continuous. This difference is very
+                subtle. A discrete, or true, dichotomy is one for which there is no underlying continuum
+                between the categories. An example of this is whether someone is dead or alive: a person
+                can be only dead or alive, they can’t be ‘a bit dead’. Although you might describe a person
+                as being ‘half-dead’ – especially after a heavy drinking session – they are clearly still alive
+                if they are still breathing! Therefore, there is no continuum between the two categories.
+                However, it is possible to have a dichotomy for which a continuum does exist. An example
+                is passing or failing a statistics test: some people will only just fail while others will fail by
+                a large margin; likewise some people will scrape a pass while others will excel. So although
+                participants fall into only two categories there is an underlying continuum along which
+                people lie. Hopefully, it is clear that in this case there is some kind of continuum underlying
+                the dichotomy, because some people passed or failed more dramatically than others. The
+                point-biserial correlation coefficient (rpb) is used when one variable is a discrete dichotomy
+                (e.g., pregnancy), whereas the biserial correlation coefficient (rb) is used when one variable
+                is a continuous dichotomy (e.g., passing or failing an exam).
+                   Imagine that I was interested in the relationship between the gender of a cat and how
+                much time it spent away from home (what can I say? I love cats so these things interest me).
+                I had heard that male cats disappeared for substantial amounts of time on long-distance
+                roams around the neighbourhood (something about hormones driving them to find mates)
+                whereas female cats tended to be more homebound. So, I used this as a purr-fect (sorry!)
+                excuse to go and visit lots of my friends and their cats. I took a note of the gender of the
+                cat and then asked the owners to note down the number of hours that their cat was absent
+                from home over a week. Clearly the time spent away from home is measured at an interval
+                level – and let’s assume it meets the other assumptions of parametric data – while the gen-
+                der of the cat is discrete dichotomy. A point-biserial correlation has to be calculated and
+
+
+
+
+06-Field_R-4368-Ch-06.indd 229                                                                                                   28/02/2012 6:03:21 PM
+

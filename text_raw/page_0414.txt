@@ -1,0 +1,63 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                379
+
+
+                between-group differences (although this measure is only approximate). The boxplot
+                shows that the spread of scores was reasonably similar in the two groups, although the real
+                spider condition exhibits a spread of scores below the median that is wider than that above
+                the median.
+                  To get some descriptive statistics for each group we can use the by() function that we
+                encountered in Chapter 5. Remember that this function takes the general form:
+                by(variable, group, output)
+
+                in which variable is the thing that you want to summarize (in this case Anxiety), group is
+                the variable that defines the groups by which you want to organize the output (in this case
+                Group), and output is a function that tells R what output you would like to see (i.e., the
+                mean). If we use the function stat.desc() from the package pastecs then R will output a host
+                of useful descriptive statistics). Therefore, by combining by() and stat.desc(), we can get a
+                table of descriptives for each group in a single line of code:
+                by(spiderLong$Anxiety, spiderLong$Group, stat.desc, basic = FALSE, norm =
+                TRUE)
+
+                   Output 9.2 shows the resulting descriptive statistics (I have edited the output slightly
+                to fit the page so you will see more decimal places). From this output, we can see that the
+                group who saw the picture of the spider had a mean anxiety of 40, with a standard devia-
+                tion of 9.29. What’s more, the standard error of that group (the standard deviation of the
+                sampling distribution) is 2.68 (SE = 9.293/√12 = 9.293/3.464 = 2.68). In addition, the
+                table tells us that the average anxiety level in participants who were shown a real spider
+                was 47, with a standard deviation of 11.03 and a standard error of 3.18 (SE = 11.029/√12
+                = 11.029/3.464 = 3.18). Also, both normality tests are non-significant (p = .852 for the
+                picture group and p = .621 for the real group) implying that we can probably assume nor-
+                mality of errors in the model.
+
+                spiderLong$Group: Picture
+                median    mean SE.mean CI.mean.0.95 var    std.dev coef.var
+                40.000   40.000 2.683     5.905     86.364   9.293    0.232
+
+                skewness skew.2SE kurtosis kurt.2SE normtest.W       normtest.p
+                0.000        0.000   -1.394     -0.566     0.965        0.852
+                -------------------------------------------------------------------
+                :
+                spiderLong$Group: Real Spider
+                median    mean SE.mean CI.mean.0.95 var     std.dev coef.var
+                50.000   47.000 3.1834 7.007        121.636 11.029     0.235
+
+                skewness         skew.2SE     kurtosis       kurt.2SE   normtest.W    normtest.p
+                -0.006             -0.004      -1.460          -0.592      0.949         0.621
+                Output 9.2
+
+
+
+
+                9.5.2.5. The independent t-test using R 1
+                To do a t-test we use the function t.test(). There are two different ways that you can use this
+                function and it depends on whether your group data are in a single column (as they are in
+                spiderLong.dat) or if they are in two different columns (as they are in spiderWide.dat). If
+                you have the data for different groups stored in a single column, then the t.test() function
+                is used like the lm() function (in other words, like a regression):
+                newModel<-t.test(outcome ~ predictor, data = dataFrame, paired = FALSE/TRUE)
+
+
+
+
+09-Field_R-4368-Ch-09.indd 379                                                                                    28/02/2012 6:05:21 PM
+

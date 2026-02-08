@@ -1,0 +1,69 @@
+     490                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+       FIGURE 11.9
+       Plot of baseline
+       mischievousness                              12                           +         +
+       (X) against
+       post-cloak                                                     +     +              +
+
+       mischievousness
+                                                    10                      +    +    +    +
+       (Y) from the
+       ancova() function
+                                                Y            +   +          +    +    +
+
+
+                                                     8                +          +                +
+
+
+                                                                 +    +     +    +    +
+
+
+                                                     6   +   +        +
+
+
+
+
+                                                         0       2          4         6           8             10
+                                                                                 X
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 11.1            Space invaders 2
+
+
+            Muris, P., et al. (2008). Child Psychiatry and Human Development, 39, 469–480.
+
+            Anxious people tend to interpret ambiguous information in a negative way. For example, being highly anxious
+            myself, if I overheard a student saying ‘Andy Field’s lectures are really different’ I would assume that ‘different’
+            meant ‘rubbish’, but it could also mean ‘refreshing’ or ‘innovative’. One current mystery is how these interpre-
+            tational biases develop in children. Peter Muris and his colleagues addressed this issue in an ingenious study.
+            Children did a task in which they imagined that they were astronauts who had discovered a new planet. Although
+            the planet was similar to Earth, some things were different. They were given some scenarios about their time
+            on the planet (e.g., ‘On the street, you encounter a spaceman. He has a sort of toy handgun and he fires at you
+            …’) and the child had to decide which of two outcomes occurred. One outcome was positive (‘You laugh: it is a
+            water pistol and the weather is fine anyway’) and the other negative (‘Oops, this hurts! The pistol produces a red
+            beam which burns your skin!’). After each response the child was told whether their choice was correct. Half of
+            the children were always told that the negative interpretation was correct, and the remainder were told that the
+            positive interpretation was correct.
+                Over 30 scenarios children were trained to interpret their experiences on the planet as negative or positive.
+            Muris et al. then gave children a standard measure of interpretational biases in everyday life to see whether the
+            training had created a bias to interpret things negatively. In doing so, they could ascertain whether children learn
+            interpretational biases through feedback (e.g., from parents) about how to disambiguate ambiguous situations.
+                The data from this study are in the file Muris et al (2008).dat. The independent variable is Training (positive
+            or negative) and the outcome was the child’s interpretational bias score (Interpretational_Bias) – a high score
+            reflects a tendency to interpret situations negatively. It is important to factor in the Age and Gender of the child
+            and also their natural anxiety level (which they measured with a standard questionnaire of child anxiety called the
+            SCARED) because these things affect interpretational biases also. Labcoat Leni wants you to carry out a one-
+                        way ANCOVA on these data to see whether Training significantly affected children’s Interpretational_
+                        Bias using Age, Gender and SCARED as covariates. What can you conclude?
+                           Answers are in the additional material on the companion website (or look at pages 475–476 in the
+                        original article).
+
+
+
+
+11-Field_R-4368-Ch-11.indd 490                                                                                                               28/02/2012 3:37:13 PM
+

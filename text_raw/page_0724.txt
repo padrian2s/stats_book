@@ -1,0 +1,64 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                           689
+
+
+                   Once the sum of ranks has been calculated for each group, the test statistic, Fr, is calcu-
+                lated as:
+
+                                       k
+                          12              
+                    Fr =            ∑ Ri2  − 3N(k + 1)                                               (15.3)
+                          Nk(k + 1) i =1  
+
+                In this equation, Ri is the sum of ranks for each group, N is the total sample size (in this
+                case 10) and k is the number of conditions (in this case 3). This equation is very similar to
+                that for the Kruskal–Wallis test (compare equations (15.1) and (15.3)). All we need to do
+                for each condition is square the sum of ranks and then add up these values. That deals with
+                the middle part of the equation; the rest of it involves calculating various values based on
+                the total sample size and the number of conditions. For these data we get:
+
+                                12                          
+                    Fr =                  (192 + 202 + 212 ) − (3 × 10)(3 + 1)
+                          (10 × 3)(3 + 1)                   
+                          12
+                       =      (361 + 400 + 441) − 120
+                         120
+                       = 0.1(1202) − 120
+                       = 120.2 − 120
+                       = 0 .2
+
+                  When the number of people tested is large (bigger than about 10) this test statistic, like
+                the Kruskal–Wallis test in the previous section, has a chi-square distribution (see Chapter
+                18) and for this distribution there is one value for the degrees of freedom, which is one less
+                than the number of groups (k − 1), in this case 2.
+
+
+
+                  15.7.2.   Inputting data and provisional analysis 1
+
+
+                                                 SELF-TEST
+
+                                                 ü Using what you know about inputting data, try to
+                                                   enter these data into R and run some exploratory
+                                                   analyses (see Chapter 5).
+
+
+
+                When the data are collected using the same participants in each condition, the data are
+                entered using different columns. So, the data editor will have three columns of data. The
+                first column is for the data from the start of the diet (called something like Start), the
+                second column will have values for the weights after one month (called Month1) and
+                the final column will have the weights at the end of the diet (called Month2). The data can
+                be found in the file Diet.dat.
+                   Output 15.15 shows the results of some exploratory analysis (using the stat.desc func-
+                tion from Chapter 5). With a bit of luck you’ll get the same results, which shows that the
+                Friedman’s ANOVA is significant for the baseline data (Start), W(10) = 0.78, p = .009,
+                and one month into the diet, W(10) = 0.68, p < .001. Therefore the variables Start and
+                Month1 deviate significantly from normal. The data at the end of the diet do not appear
+                to differ from normal, though, W(10) = 0.87, p = .121.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 689                                                                                   29/02/2012 6:32:52 PM
+

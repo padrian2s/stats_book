@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Functia t.test() in R -- sintaxa si optiuni</h2>
+  <p>Pagina prezinta functia t.test() cu toate optiunile: formula vs. variabile separate, paired, alternative, var.equal, conf.level.</p>
+
+  <div class="highlight-box">
+    <strong>Format formula (date long):</strong> t.test(outcome ~ predictor, data = dataFrame, paired = FALSE). Exemplu: ind.t.test &lt;- t.test(Anxiety ~ Group, data = spiderLong).
+  </div>
+  <div class="highlight-box">
+    <strong>Format variabile separate (date wide):</strong> t.test(scores_grup1, scores_grup2, paired = FALSE). Exemplu: ind.t.test &lt;- t.test(spiderWide$real, spiderWide$picture).
+  </div>
+  <div class="highlight-box">
+    <strong>Optiuni importante:</strong> paired = TRUE/FALSE; alternative = "two.sided"/"less"/"greater"; var.equal = FALSE (implicit, Welch); conf.level = 0.95 (implicit); na.action = na.exclude.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t.test() este remarcabil de flexibila: accepta doua formate de date, permite teste uni- si bi-laterale, si aplica implicit corectia Welch. Aceeasi functie serveste atat t-test-ul independent cat si cel dependent, diferentiate doar prin paired.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Implicit: test bilateral (two-sided), variances neegale (Welch), 95% CI. Testele unilaterale (alternative = "less" sau "greater") sunt mai puternice dar necesita o directie prezisa a priori. var.equal = TRUE ar forta pooled variance (rar necesar).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi formatul formula cand datele sunt in format lung. Lasati optiunile implicite in majoritatea cazurilor. Schimbati alternative doar cand aveti o predictie directionala clara din teoria anterioara.</p>
+    </div>
+  </div>
+</div>

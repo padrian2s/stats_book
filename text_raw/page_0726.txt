@@ -1,0 +1,59 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                              691
+
+
+                and execute we’ll get back the same dataframe but with cases that have any missing data
+                deleted. Therefore, we could execute:
+                dietCompleteCases <- na.omit(dietData)
+
+                This would create a dataframe called dietCompleteCases, which is the same as the dietData
+                dataframe except that it will have deleted any case (row) for which there is missing data in
+                any column.
+                   To run the Friedman test we simply input the name of our dataframe, but within the
+                as.matrix() function, which converts it to a matrix. In this example, we would execute:
+                friedman.test(as.matrix(dietData))
+
+
+
+                  15.7.5.   Output from Friedman’s ANOVA 1
+                Output 15.16 shows the result of the Friedman test: the main part is the test statistic, which
+                R calls chi-squared rather that Fr because Fr has a chi-square distribution). The value of this
+                statistic is 0.2, the same value that we calculated earlier. We’re also told the test statistic’s
+                degrees of freedom (in this case we had three groups so the degrees of freedom are 3−1, or
+                2), and the significance. The significance value is .905, which is well above .05, therefore
+                we could conclude that the there is no evidence that the Andikins diet has any effect: the
+                weights didn’t significantly change over the course of the diet.
+                Friedman rank sum test
+
+                data: just.diet
+                Friedman chi-squared = 0.2, df = 2, p-value = 0.9048
+                Output 15.16
+
+
+
+                  15.7.6.   Post hoc tests for Friedman’s ANOVA 2
+                In normal circumstances we wouldn’t do any follow-up tests because the overall effect from
+                Friedman’s ANOVA was not significant. However, in case you get a result that is significant
+                we will have a look at what options you have. As with the Kruskal–Wallis test, there is a func-
+                tion that enables us to compare all groups, or to compare groups to a baseline. This function,
+                friedmanmc(), requires the data to be in exactly the same format as the friedman.test() func-
+                tion and we use it in exactly the same way. Therefore, for the current data we would execute:
+                friedmanmc(as.matrix(dietData))
+
+                The results are in Output 15.17. As with the Kruskal–Wallis test, you need to look at the
+                column labelled differences; if this says TRUE then the groups differ significantly, but if
+                it says FALSE, they don’t. In this case, we have a clean sweep of non-significant results
+                (which, given the main test was ragingly non-significant, isn’t a surprise).
+                Multiple comparisons between groups after Friedman test
+                p.value: 0.05
+                Comparisons
+                    obs.dif critical.dif difference
+                1-2       1      10.7062      FALSE
+                1-3       2      10.7062      FALSE
+                2-3       1      10.7062      FALSE
+                Output 15.17
+
+
+
+
+15-Field_R-4368-Ch-15.indd 691                                                                                      29/02/2012 6:32:54 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                    151
+
+
+                Table 4.4        Using stat_summary() to create graphs
+
+                 Option                             Plots                                       Common geom
+                 fun.y = mean                       The mean                                    geom = “bar”
+                 fun.y = median                     The median                                  geom = “bar”
+                 fun.data =                         95% confidence intervals assuming           geom = “errorbar”
+                 mean_cl_normal()                   normality                                   geom = “pointrange”
+                 fun.data = mean_cl_boot()          95% confidence intervals based on a         geom = “errorbar”
+                                                    bootstrap (i.e., not assuming normality)    geom = “pointrange”
+                 mean_sdl()                         Sample mean and standard deviation          geom = “errorbar”
+                                                                                                geom = “pointrange”
+                 fun.data = median_hilow()          Median and upper and lower quantiles        geom = “pointrange”
+
+
+                from the Hmisc package, which should automatically be installed. Table 4.4 summarizes
+                these functions and how they are specified within the stat_summary() function.
+                  If we want to add the mean, displayed as bars, we can simply add this as a layer to ‘bar’
+                using the stat_summary() function:
+                bar + stat_summary(fun.y = mean, geom = "bar", fill = "White", colour                                 How do I plot an
+                = "Black"                                                                                             error bar graph?
+
+                As shown in Table 4.4, fun.y = mean computes the mean for us, geom = “bar”
+                displays these values as bars, fill = “White” makes the bars white (the default is
+                dark grey and you can replace with a different colour if you like), and colour =
+                “Black” makes the outline of the bars black.
+                   If we want to add error bars to create an error bar chart, we can again add these
+                as a layer using stat_summary():
+                + stat_summary(fun.data = mean_cl_normal, geom = "pointrange")
+
+                This command adds a standard 95% confidence interval in the form of the pointrange
+                geom. Again, if you like you could change the colour of the pointrange geom by setting its
+                colour as described in Table 4.2.
+                  Finally, let’s add some nice labels to the graph using lab():
+                + labs(x = "Film", y = "Mean Arousal")
+
+                  To sum up, if we put all of these commands together we can create the graph by execut-
+                ing the following command:
+                bar + stat_summary(fun.y = mean, geom = "bar", fill = "White", colour =
+                "Black") + stat_summary(fun.data = mean_cl_normal, geom = "pointrange") +
+                labs(x = "Film", y = "Mean Arousal")
+
+                Figure 4.23 shows the resulting bar chart. This graph displays the means (and the 95% con-
+                fidence interval of those means) and shows us that on average, people were more aroused
+                by Memento than they were by Bridget Jones’s Diary. However, we originally wanted to
+                look for gender effects, so we need to add this variable into the mix.
+
+
+                                                   SELF-TEST
+
+                                                   ü Change the geom for the error bar to ‘errorbar’ and
+                                                     change its colour to red. Replot the graph.
+                                                   ü Plot the graph again but with bootstrapped confidence
+                                                     intervals.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 151                                                                                                 28/02/2012 8:06:30 PM
+

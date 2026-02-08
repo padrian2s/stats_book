@@ -1,0 +1,59 @@
+     214                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 ‘controlling’ the effect of one or more additional variables. Pearson’s product-moment cor-
+                                 relation coefficient (described earlier), Spearman’s rho (see section 6.5.5) and Kendall’s tau
+                                 (see section 6.5.6) are examples of bivariate correlation coefficients.
+                                    Let’s return to the example from Chapter 4 about exam scores. Remember that a psy-
+                                 chologist was interested in the effects of exam stress and revision on exam performance.
+                                 She had devised and validated a questionnaire to assess state anxiety relating to exams
+                                 (called the Exam Anxiety Questionnaire, or EAQ). This scale produced a measure of anxi-
+                                 ety scored out of 100. Anxiety was measured before an exam, and the percentage mark
+                                 of each student on the exam was used to assess the exam performance. She also measured
+                                 the number of hours spent revising. These data are in Exam Anxiety.dat on the companion
+                                 website. We already created scatterplots for these data (section 4.5) so we don’t need to
+                                 do that again.
+
+
+
+                                  6.5.1.   Packages for correlation analysis in R 1
+                                 There are several packages that we will use in this chapter. Some of them can be accessed
+                                 through R Commander (see the next section) but others can’t. For the examples in this
+                                 chapter you will need the packages Hmisc, polycor, boot, ggplot2 and ggm. If you do not
+                                 have these packages installed (some should be installed from previous chapters), you can
+                                 install them by executing the following commands (boot is part of the base package and
+                                 doesn’t need to be installed):
+                                 install.packages("Hmisc"); install.packages("ggm");
+                                 install.packages("ggplot2"); install.packages("polycor")
+
+                                 You then need to load these packages by executing the commands:
+                                 library(boot); library(ggm); library(ggplot2); library(Hmisc);
+                                 library(polycor)
+
+
+
+
+                                  6.5.2.  General procedure for correlations using R
+                                           Commander 1
+                                 To conduct a bivariate correlation using R Commander, first initiate the package by execut-
+                                 ing (and install it if you haven’t – see section 3.6):
+                                 library(Rcmdr)
+
+                                 You then need to load the data file into R Commander by using the Data⇒Import
+                                 data⇒from text file, clipboard, or URL… menu (see section 3.7.3). Once the data are
+                                 loaded in a dataframe (I have called the dataframe examData), you can use either the Statis
+                                 tics⇒Summaries⇒Correlation matrix… or the Statistics⇒Summaries⇒Correlation test…
+                                 menu to get the correlation coefficients. These menus and their dialog boxes are shown in
+                                 Figure 6.4.
+                                    The correlation matrix menu should be selected if you want to get correlation
+                                 coefficients for more than two variables (in other words, produce a grid of correlation
+                                 coefficients); the correlation test menu should be used when you want only a single corre-
+                                 lation coefficient. Both menus enable you to compute Pearson’s product-moment correla-
+                                 tion and Spearman’s correlation, and both can be used to produce p-values associated with
+                                 these correlations. However, there are some important differences too: the correlation test
+
+
+
+
+06-Field_R-4368-Ch-06.indd 214                                                                                                              28/02/2012 6:03:09 PM
+

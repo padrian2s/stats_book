@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Rotunjirea Zecimalelor cu round() — R's Souls' Tip 5.2</h2>
+
+  <p>Pagina explică funcția round() pentru a controla numărul de zecimale afișate în output-ul R.</p>
+
+  <div class="highlight-box">
+    <strong>Funcția round():</strong>
+    <code>round(obiect, digits = x)</code>
+    — Rotunjește valorile la x zecimale. Exemplu: round(stat.desc(...), digits = 3) afișează 3 zecimale.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output-ul implicit al R poate conține prea multe zecimale, fiind greu de citit. Funcția round() permite controlul preciziei afișate. De obicei, 2-3 zecimale sunt suficiente pentru scopuri practice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Rotunjirea se aplică doar la afișare — valorile originale rămân intacte în memorie. Funcția round() poate fi aplicată pe vectori, matrice și dataframe-uri, rotunjind toate valorile numerice simultan.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți <code>round(output, digits = 3)</code> pentru a face output-ul lizibil. Pentru p-value-uri, APA recomandă 3 zecimale. Pentru medii și deviații standard, de obicei 2 zecimale sunt suficiente. Funcția format() oferă și mai mult control asupra formatului de afișare.</p>
+    </div>
+  </div>
+</div>

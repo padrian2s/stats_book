@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="hypothesis-testing">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testarea Ipotezelor — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="hypothesis-testing"] {
+      --sim-primary: #8b5cf6;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #7c3aed;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #8b5cf6);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .alpha-selector { display: flex; gap: 8px; margin-top: 6px; }
+    .alpha-btn { padding: 6px 14px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+    .alpha-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Testarea Ipotezelor</h1>
+    <p class="sim-subtitle">Vizualizati puterea statistica, erorile de tip I si tip II, si efectul dimensiunii esantionului</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Acest simulator arata doua distributii suprapuse: ipoteza nula (H&#8320;) si ipoteza alternativa (H&#8321;). Ajustati dimensiunea efectului (Cohen's d), nivelul alpha si dimensiunea esantionului pentru a observa cum se schimba puterea statistica si probabilitatile erorilor de tip I si tip II.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiunea efectului (Cohen's d): <span class="slider-val" id="d-val">0.50</span>
+        </label>
+        <input type="range" id="d-slider" min="0" max="3" step="0.05" value="0.5">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiunea esantionului (n per grup): <span class="slider-val" id="n-val">30</span>
+        </label>
+        <input type="range" id="n-slider" min="10" max="200" step="1" value="30">
+      </div>
+      <div class="control-group">
+        <label class="control-label">Nivelul alpha (&#945;):</label>
+        <div class="alpha-selector">
+          <button class="alpha-btn" data-alpha="0.01">0.01</button>
+          <button class="alpha-btn active" data-alpha="0.05">0.05</button>
+          <button class="alpha-btn" data-alpha="0.10">0.10</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-power" style="color: #10b981;">--</div>
+        <div class="stat-label">Putere (1 - &#946;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-alpha" style="color: #ef4444;">0.05</div>
+        <div class="stat-label">Eroare tip I (&#945;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-beta" style="color: #f59e0b;">--</div>
+        <div class="stat-label">Eroare tip II (&#946;)</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="500"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> Distributia H&#8320;</div>
+        <div class="legend-item"><div class="legend-color" style="background: #059669;"></div> Distributia H&#8321;</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(239,68,68,0.4);"></div> Eroare tip I (&#945;)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(245,158,11,0.4);"></div> Eroare tip II (&#946;)</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(16,185,129,0.3);"></div> Putere (1 - &#946;)</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati parametrii pentru a explora puterea statistica.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const dSlider = document.getElementById('d-slider');
+    const nSlider = document.getElementById('n-slider');
+    const dValEl = document.getElementById('d-val');
+    const nValEl = document.getElementById('n-val');
+    const logPanel = document.getElementById('log-panel');
+    let alpha = 0.05;
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function erf(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function normalQuantile(p) {
+      // Rational approximation for the normal quantile (Beasley-Springer-Moro)
+      if (p <= 0) return -Infinity;
+      if (p >= 1) return Infinity;
+      if (p === 0.5) return 0;
+      let t;
+      if (p < 0.5) {
+        t = Math.sqrt(-2 * Math.log(p));
+      } else {
+        t = Math.sqrt(-2 * Math.log(1 - p));
+      }
+      const c0 = 2.515517, c1 = 0.802853, c2 = 0.010328;
+      const d1 = 1.432788, d2 = 0.189269, d3 = 0.001308;
+      let q = t - (c0 + c1 * t + c2 * t * t) / (1 + d1 * t + d2 * t * t + d3 * t * t * t);
+      return p < 0.5 ? -q : q;
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function draw() {
+      const d = parseFloat(dSlider.value);
+      const n = parseInt(nSlider.value);
+      dValEl.textContent = d.toFixed(2);
+      nValEl.textContent = n;
+
+      // Standard error of the mean difference for two groups
+      const se = Math.sqrt(2 / n);
+      const mu0 = 0;
+      const mu1 = d; // Effect in standard deviation units on the sampling distribution scale is d / se
+
+      // For a z-test analogy: the distributions of test statistics
+      const sigma = se; // SE of the difference
+      const muH0 = 0;
+      const muH1 = d; // Difference in means in SD units
+
+      // Critical value (two-tailed)
+      const zCrit = normalQuantile(1 - alpha / 2);
+      const critUpper = zCrit * sigma;
+      const critLower = -zCrit * sigma;
+
+      // Power: P(reject H0 | H1 is true)
+      const powerUpper = 1 - normalCDF(critUpper, muH1 * 1, sigma);
+      const powerLower = normalCDF(critLower, muH1 * 1, sigma);
+      const power = powerUpper + powerLower;
+      const beta = 1 - power;
+
+      document.getElementById('stat-power').textContent = (power * 100).toFixed(1) + '%';
+      document.getElementById('stat-alpha').textContent = (alpha * 100).toFixed(1) + '%';
+      document.getElementById('stat-beta').textContent = (beta * 100).toFixed(1) + '%';
+
+      // Canvas
+      const W = canvas.width, H = canvas.height;
+      const padC = { top: 30, right: 40, bottom: 50, left: 50 };
+      const plotW = W - padC.left - padC.right;
+      const plotH = H - padC.top - padC.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const xMin = Math.min(muH0, muH1) - 4 * sigma;
+      const xMax = Math.max(muH0, muH1) + 4 * sigma;
+      const yMax = Math.max(normalPDF(muH0, muH0, sigma), normalPDF(muH1, muH1, sigma)) * 1.2;
+
+      function toX(x) { return padC.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toY(y) { return padC.top + plotH - (y / yMax) * plotH; }
+
+      // Type I error region (alpha) - tails of H0 beyond critical values
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.4)';
+      // Right tail
+      ctx.beginPath();
+      ctx.moveTo(toX(critUpper), toY(0));
+      for (let x = critUpper; x <= xMax; x += (xMax - xMin) / 500) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH0, sigma)));
+      }
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+      // Left tail
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (let x = xMin; x <= critLower; x += (xMax - xMin) / 500) {
+        ctx.lineTo(toX(x), toY(normalPDF(x, muH0, sigma)));
+      }
+      ctx.lineTo(toX(critLower), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Type II error region (beta) - H1 curve between critical values
+      if (d > 0) {
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(toX(critLower), toY(0));
+        for (let x = critLower; x <= critUpper; x += (xMax - xMin) / 500) {
+          ctx.lineTo(toX(x), toY(normalPDF(x, muH1, sigma)));
+        }
+        ctx.lineTo(toX(critUpper), toY(0));
+        ctx.closePath();
+        ctx.fill();
+
+        // Power region - H1 curve beyond critical values
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.3)';
+        ctx.beginPath();
+        ctx.moveTo(toX(critUpper), toY(0));
+        for (let x = critUpper; x <= xMax; x += (xMax - xMin) / 500) {
+          ctx.lineTo(toX(x), toY(normalPDF(x, muH1, sigma)));
+        }
+        ctx.lineTo(toX(xMax), toY(0));
+        ctx.closePath();
+        ctx.fill();
+        // Left power
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0));
+        for (let x = xMin; x <= critLower; x += (xMax - xMin) / 500) {
+          ctx.lineTo(toX(x), toY(normalPDF(x, muH1, sigma)));
+        }
+        ctx.lineTo(toX(critLower), toY(0));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // H0 curve
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = normalPDF(x, muH0, sigma);
+        if (px === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // H1 curve
+      if (d > 0) {
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 0; px <= plotW; px++) {
+          const x = xMin + (px / plotW) * (xMax - xMin);
+          const y = normalPDF(x, muH1, sigma);
+          if (px === 0) ctx.moveTo(toX(x), toY(y));
+          else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+      }
+
+      // Critical value lines
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(toX(critUpper), toY(0));
+      ctx.lineTo(toX(critUpper), toY(yMax * 0.9));
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(toX(critLower), toY(0));
+      ctx.lineTo(toX(critLower), toY(yMax * 0.9));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Labels
+      ctx.fillStyle = '#2563eb';
+      ctx.font = 'bold 13px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('H\u2080', toX(muH0), toY(normalPDF(muH0, muH0, sigma)) - 12);
+      if (d > 0) {
+        ctx.fillStyle = '#059669';
+        ctx.fillText('H\u2081', toX(muH1), toY(normalPDF(muH1, muH1, sigma)) - 12);
+      }
+
+      // Critical value labels
+      ctx.fillStyle = '#ef4444';
+      ctx.font = '11px system-ui';
+      ctx.fillText('z\u209C=' + zCrit.toFixed(2), toX(critUpper), padC.top + 15);
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padC.left, padC.top + plotH);
+      ctx.lineTo(padC.left + plotW, padC.top + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Statistica test', padC.left + plotW / 2, padC.top + plotH + 35);
+    }
+
+    dSlider.addEventListener('input', draw);
+    nSlider.addEventListener('input', draw);
+
+    document.querySelectorAll('.alpha-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.alpha-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        alpha = parseFloat(this.dataset.alpha);
+        draw();
+        addLog('Nivelul alpha setat la ' + alpha);
+      });
+    });
+
+    dSlider.addEventListener('change', function() {
+      const d = parseFloat(this.value);
+      let size = 'mic';
+      if (d >= 0.8) size = 'mare';
+      else if (d >= 0.5) size = 'mediu';
+      addLog("Dimensiunea efectului: d = " + d.toFixed(2) + " (efect " + size + ")");
+    });
+
+    nSlider.addEventListener('change', function() {
+      addLog("Dimensiunea esantionului: n = " + this.value + " per grup");
+    });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

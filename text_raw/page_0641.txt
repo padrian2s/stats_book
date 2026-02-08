@@ -1,0 +1,58 @@
+     606                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 linear model, give it a b and remember to also include any interactions involving the new
+                                 predictor.
+                                    This chapter is spent looking at an example using R and then interpreting the output. In
+                                 the process you’ll hopefully develop your understanding of interactions and how to break
+                                 them down using contrasts.
+
+
+
+                                 14.3. What do men and women look for
+                                 in a partner? 2
+                                 The example we’re going to use in this chapter stays with the dating theme. It seems that lots
+                                 of magazines (or perhaps it’s just my wife’s copies of Marie Claire, which I don’t read – hon-
+                                 estly) go on all the time about how men and women want different things from relationships.
+                                 The big question seems to be: are looks or personality more important? Imagine you wanted
+                                 to put this to the test. You devised a cunning plan whereby you’d set up a speed-dating night.
+                                 Little did the people who came along know that you’d got some of your friends to act as the
+                                 dates. Each date varied in their attractiveness (attractive, average or ugly) and their charisma
+                                 (charismatic, average and dull). By combining these characteristics you get nine different com-
+                                 binations and each combination was represented by one of your stooge dates. As such, your
+                                 stooge dates were made up of nine different people. Three were extremely attractive people
+                                 but differed in their personality: one had tons of charisma,3 one had some charisma and the
+                                 other was as dull as this book. Another three people were of average attractiveness, and again
+                                 differed in their personality: one was highly charismatic, one had average charisma and the
+                                 third was a dullard. The final three were, with no offence intended to pigs, pig-ugly, and again
+                                 one was charismatic, one had some charisma and the final poor soul was mind-numbingly
+                                 tedious. Obviously you had two sets of stooge dates: one set was male and the other female,
+                                 so that your participants could match up with dates of the appropriate sex.
+                                    The participants themselves were not these nine stooges, but 10 men and 10 women who
+                                 came to the speed-dating event that you had set up. Over the course of the evening they speed-
+                                 dated all nine stooges of the gender that they’d normally date. After their 3-minute date, they
+                                 rated how much they’d like to have a proper date with the person as a percentage (100% = ‘I’d
+                                 pay large sums of money for their phone number’, 0% = ‘I’d pay a large sum of money for a
+                                 plane ticket to get me as far away from them as possible’). As such, each participant rated nine
+                                 different people who varied in their attractiveness and personality. So, there are two repeated-
+                                 measures variables: looks (with three levels because the person could be attractive, average or
+                                 ugly) and personality (again with three levels because the person could have lots of charisma,
+                                 have some charisma or be a dullard). The people giving the ratings could be male or female,
+                                 so we should also include the gender of the person making the ratings (male or female), and
+                                 this, of course, will be a between-group variable. The data are in Table 14.1.
+
+
+
+                                 14.4. Entering and exploring your data 2
+                                     14.4.1.   Packages for mixed designs in R 1
+                                 You can analyse a mixed design using any of the four methods that I outlined in the previ-
+                                 ous chapter for doing a repeated-measures designs. As with the previous chapter, we’re
+                                 3
+                                  The highly attractive people with tons of charisma were, of course, taken to a remote cliff top and shot after the
+                                 experiment because life is hard enough without having people like that floating around making you feel inadequate.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 606                                                                                                                           28/02/2012 3:43:59 PM
+

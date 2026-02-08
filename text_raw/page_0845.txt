@@ -1,0 +1,60 @@
+     810                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    MM   Task 2: Dr Sian Williams (University of Brighton) devised a questionnaire to measure
+                                         organizational ability. She predicted five factors to do with organizational ability:
+                                         (1) preference for organization; (2) goal achievement; (3) planning approach; (4)
+                                         acceptance of delays; and (5) preference for routine. These dimensions are theoreti-
+                                         cally independent. Williams’s questionnaire (Figure 17.10) contains 28 items using a
+                                         7-point Likert scale (1 = strongly disagree, 4 = neither, 7 = strongly agree). She gave
+                                         it to 239 people. Run a principal components analysis on the data in Williams.dat. 2
+
+                                 Answers can be found on the companion website.
+
+
+       FIGURE 17.10                           1    I like to have a plan to work to in everyday life
+       Williams’s                             2    I feel frustrated when things don’t go to plan
+       organizational
+                                              3    I get most things done in a day that I want to
+       ability
+       questionnaire                          4    I stick to a plan once I have made it
+                                              5    I enjoy spontaneity and uncertainty
+                                              6    I feel frustrated if I can’t find something I need
+                                              7    I find it difficult to follow a plan through
+                                              8    I am an organized person
+                                              9    I like to know what I have to do in a day
+                                             10    Disorganized people annoy me
+                                             11    I leave things to the last minute
+                                             12    I have many different plans relating to the same goal
+                                             13    I like to have my documents filed and in order
+                                             14    I find it easy to work in a disorganized environment
+                                             15    I make ‘to do’ lists and achieve most of the things on it
+                                             16    My workspace is messy and disorganized
+                                             17    I like to be organized
+                                             18    Interruptions to my daily routine annoy me
+                                             19    I feel that I am wasting my time
+                                             20    I forget the plans I have made
+                                             21    I prioritize the things I have to do
+                                             22    I like to work in an organized environment
+                                             23    I feel relaxed when I don’t have a routine
+                                             24    I set deadlines for myself and achieve them
+                                             25    I change rather aimlessly from one activity to another during the day
+                                             26    I have trouble organizing the things I have to do
+                                             27    I put tasks off to another day
+                                             28    I feel restricted by schedules and plans
+
+
+
+
+                                 Further reading
+                                 Cortina, J. M. (1993). What is coefficient alpha? An examination of theory and applications. Journal
+                                   of Applied Psychology, 78, 98–104. (A very readable paper on Cronbach’s α.)
+                                 Dunteman, G. E. (1989). Principal components analysis. Sage University Paper Series on Quantitative
+                                   Applications in the Social Sciences, 07-069. Newbury Park, CA: Sage. (This monograph is quite
+                                   high level but comprehensive.)
+
+
+
+
+17-Field_R-4368-Ch-17.indd 810                                                                                                                          29/02/2012 5:59:13 PM
+

@@ -1,0 +1,25 @@
+<div class="page-content">
+  <h2>Efectele Transformărilor pe Distribuții</h2>
+  <p>Pagina compară distribuțiile originale cu cele transformate, arătând efectele și potențialele probleme ale transformărilor.</p>
+  <div class="figure-box">
+    <strong>Figura 5.9</strong>: Distribuțiile scorurilor de igienă din zilele 1 și 2 înainte și după transformare (log, sqrt, reciprocă). Ziua 2 (asimetrică pozitiv) beneficiază de transformări, dar ziua 1 (aproape simetrică) devine asimetrică negativ după transformare.
+  </div>
+  <div class="highlight-box">
+    <strong>Observație critică:</strong> Transformarea care îmbunătățește o variabilă poate deteriora alta. Dacă ziua 1 era simetrică și ziua 2 asimetrică, transformarea corectează ziua 2 dar strică ziua 1.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exemplul demonstrează dilemma practică a transformărilor: ele nu sunt selective. Transformarea logaritmică reduce asimetria pozitivă a zilei 2 dar introduce asimetrie negativă în ziua 1 (care era aproape normală). Dacă analiza compară cele două zile, aceasta este o problemă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Aceeași transformare trebuie aplicată tuturor variabilelor, dar efectul poate fi diferit pe fiecare. O transformare care „repară" o variabilă poate „strica" alta. Aceasta este una dintre limitările majore ale abordării prin transformări.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Când transformările creează probleme noi, considerați alternative: teste robuste, bootstrap, sau teste non-parametrice. Aceste metode nu necesită normalitate și evită dilema transformărilor conflictuale.</p>
+    </div>
+  </div>
+</div>

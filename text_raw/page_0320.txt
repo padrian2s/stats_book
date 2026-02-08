@@ -1,0 +1,62 @@
+                CHAPTER 7 R E G R E SS I O N                                                                               285
+
+
+                significance of R2 can be tested using an F-ratio, and this F is calculated from the following
+                equation (in which N is the number of cases or participants, and k is the number of predic-
+                tors in the model):
+
+                          ( N − k − 1)R 2
+                    F=
+                             k(1 − R 2 )
+
+                  The first model (albumSales.2) causes R2 to change from 0 to .335, and this change
+                in the amount of variance explained gives rise to an F-ratio of 99.59, which is signifi-
+                cant with a probability less than .001. Bearing in mind for this first model that we have
+                only one predictor (so k = 1) and 200 cases (N = 200), this F comes from the equation
+                above:
+
+                                 (200 − 1 − 1)0.334648
+                    FModel1 =                          = 99.587
+                                    1(1 − 0.334648)
+
+                   The addition of the new predictors (albumSales.3) causes R2 to increase by a further
+                .330 (see above). We can calculate the F-ratio for this change using the same equation,
+                but because we’re looking at the change in models we use the change in R2, R2Change,
+                and the R2 in the new model (model 2 in this case, so I’ve called it R22 ) and we also
+                use the change in the number of predictors, kChange (model 1 had one predictor and
+                model 2 had three predictors, so the change in the number of predictors is 3 − 1 = 2),
+                and the number of predictors in the new model, k2 (in this case because we’re looking
+                at model 2):
+
+                                 ( N − k2 − 1)R 2 Change
+                    FChange =
+                                    kChange (1 − R22 )
+                               (200 − 3 − 1) × 0.330
+                             =
+                                 2(1 − 0.664668)
+                             = 96.44
+
+
+                The degrees of freedom for this change are kChange (in this case 2) and N – k2 – 1 (in this case
+                196). As such, the change in the amount of variance that can be explained is significant,
+                F(2, 196) = 96.44, p < .001. The change statistics therefore tell us about the difference
+                made by adding new predictors to the model.
+
+
+
+                7.8.4.1. Comparing models with R Commander 2
+                To compare two hierarchical models using R Commander we choose Models ⇒
+                Hypothesis tests ⇒ Compare two models… (Figure 7.13). Note that there are two
+                lists of models that we have previously created in the current session of R Commander.
+                Both lists contain the same models, which are the albumSales.1, albumSales.2, and
+                albumSales.3 models. We want to compare albumSales.2 with albumSales.3 so we need
+                to click on albumSales.2 in the list labelled First model (pick one) and then click on
+                albumSales.3 in the list labelled Second model (pick one). Once the two models are
+                selected, click on       to make the comparison. The resulting output is described in
+                the following section.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 285                                                                                     29/02/2012 5:55:29 PM
+

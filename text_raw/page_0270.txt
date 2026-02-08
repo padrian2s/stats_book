@@ -1,0 +1,67 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                   235
+
+
+                                                                                                                FIGURE 6.8
+                                                                         Exam                                   Diagram showing
+                                                                      Performance
+                                                                                                                the principle of
+
+
+                             1
+                                                                                                                partial correlation
+
+
+
+
+                                             Variance Accounted for by        Exam Anxiety
+                                               Exam Anxiety (19.4%)
+
+
+                                                                         Exam
+                                                                      Performance
+
+
+
+
+                             2                                                            Revision Time
+
+
+
+
+                                             Variance Accounted for by
+                                               Revision Time (15.7%)
+
+                                                                                    Unique Variance Accounted
+                                                                                       for by Revision Time
+
+                                     Variance Accounted for by           Exam
+                                      both Exam Anxiety and           Performance
+                                           Revision Time
+
+
+                                 3                                                           Revision Time
+
+
+
+
+                                          Unique Variance Accounted           Exam Anxiety
+                                             for by Exam Anxiety
+
+
+
+
+                  6.6.2.   Partial correlation using R 2
+                We will use the examData2 dataframe again, so if you haven’t got this loaded then execute
+                these commands:
+                examData = read.delim("Exam Anxiety.dat", header = TRUE)
+                examData2 <- examData[, c("Exam", "Anxiety", "Revise")]
+
+                This will import the Exam Anxiety.dat file and create a dataframe containing only the
+                three variables of interest. We will conduct a partial correlation between exam anxiety and
+                exam performance while ‘controlling’ for the effect of revision time. To compute a partial
+
+
+
+
+06-Field_R-4368-Ch-06.indd 235                                                                                          28/02/2012 6:03:26 PM
+

@@ -1,0 +1,60 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                        43
+
+
+                different samples. The standard deviation of sample means is known as the standard error
+                of the mean (SE). Therefore, the standard error could be calculated by taking the difference
+                between each sample mean and the overall mean, squaring these differences, adding them
+                up, and then dividing by the number of samples. Finally, the square root of this value would
+                need to be taken to get the standard deviation of sample means, the standard error.
+                   Of course, in reality we cannot collect hundreds of samples and so we rely on approxi-
+                mations of the standard error. Luckily for us some exceptionally clever statisticians have
+                demonstrated that as samples get large (usually defined as greater than 30), the sampling
+                distribution has a normal distribution with a mean equal to the population mean, and a
+                standard deviation of:
+
+                                s
+                     σX =                                                                                                             (2.5)
+                                N
+                This is known as the central limit theorem and it is useful in this context because it means
+                that if our sample is large we can use the above equation to approximate the standard error
+                (because, remember, it is the standard deviation of the sampling distribution).7 When the
+                sample is relatively small (fewer than 30) the sampling distribution has a different shape,
+                known as a t-distribution, which we’ll come back to later.
+
+
+
+
+                                        CRAMMING SAM’S TIPS                               The standard error
+
+                                    The standard error is the standard deviation of sample means. As such, it is a measure of how representative a
+                                    sample is likely to be of the population. A large standard error (relative to the sample mean) means that there is a
+                                    lot of variability between the means of different samples and so the sample we have might not be representative of
+                                    the population. A small standard error indicates that most sample means are similar to the population mean and
+                                    so our sample is likely to be an accurate reflection of the population.
+
+
+
+
+                    2.5.2.   Confidence intervals 2
+                2.5.2.1. Calculating confidence intervals 2
+                Remember that usually we’re interested in using the sample mean as an estimate of the
+                value in the population. We’ve just seen that different samples will give rise to different val-
+                ues of the mean, and we can use the standard error to get some idea of the extent to which
+                sample means differ. A different approach to assessing the accuracy of the sample mean
+                as an estimate of the mean in the population is to calculate boundaries within which we
+                believe the true value of the mean will fall. Such boundaries are called confidence intervals.
+                The basic idea behind confidence intervals is to construct a range of values within which
+                we think the population value falls.
+                   Let’s imagine an example: Domjan, Blesbois, and Williams (1998) examined the learnt
+                release of sperm in Japanese quail. The basic idea is that if a quail is allowed to copulate
+                with a female quail in a certain context (an experimental chamber) then this context will
+                serve as a cue to copulation and this in turn will affect semen release (although during the
+                7
+                 In fact it should be the population standard deviation (σ) that is divided by the square root of the sample size;
+                however, for large samples this is a reasonable approximation.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 43                                                                                                                     29/02/2012 3:36:20 PM
+

@@ -1,0 +1,48 @@
+     150                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   Figure 4.22 shows the data. Note there are three variables:
+
+                                    MM   gender: specifies the gender of the participant as text.
+                                    MM   film: specifies the film watched as text.
+                                    MM   arousal: is their arousal score.
+
+                                   Each row in the data file represents a different person.
+
+
+        FIGURE 4.22
+        The ChickFlick.
+        dat data
+
+
+
+
+                                 4.9.1.1 Bar charts for one independent variable 2
+                                 To begin with, let’s just plot the mean arousal score (y-axis) for each film (x-axis). We can
+                                 set this up by first creating the plot object and defining any aesthetics that apply to the plot
+                                 as a whole. I have called the object bar, and have created it using the ggplot() function. The
+                                 function specifies the dataframe to be used (chickFlick) and has set film to be plotted on
+                                 the x-axis, and arousal to be plotted on the y-axis:
+                                 bar <- ggplot(chickFlick, aes(film, arousal))
+
+                                 This is where things get a little bit tricky; because we want to plot a summary of the data
+                                 (the mean) rather than the raw scores themselves, we have to use a stat (section 4.4.5) to
+                                 do this for us. Actually, we already used a stat when we plotted the boxplot in an earlier
+                                 section, but we didn’t notice because the boxplot geom sneaks off when we’re not looking
+                                 and uses the bin stat without us having to really do anything. However, if we want means
+                                 then we have no choice but to dive head first into the pit of razors that is a stat. Specifically
+                                 we are going to use stat_summary().
+                                    The stat_summary() function takes the following general form:
+                                 stat_summary(function = x, geom = y)
+
+                                 Functions can be specified either for individual points (fun.y) or for the data as a whole
+                                 (fun.data) and are set to be common statistical functions such as ‘mean’, ‘median’ and so
+                                 on. As you might expect, the geom option is a way of telling the stat which geom to use to
+                                 represent the function, and this can take on values such as ‘errorbar’, ‘bar’ and ‘pointrange’
+                                 (see Table 4.3). The stat_summary() function takes advantage of several built-in functions
+
+
+
+
+04-Field_R-4368-Ch-04.indd 150                                                                                                                   28/02/2012 8:06:29 PM
+

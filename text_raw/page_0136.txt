@@ -1,0 +1,34 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                         101
+
+
+
+                  3.7.3.   Importing data with R Commander 1
+                You can access the read.delim(), read.csv() and read.spss() commands through the R
+                Commander interface too. Select Data⇒Import data to activate a submenu that enables
+                you open a text file, SPSS, Minitab, STATA or Excel file (Figure 3.12). If you select a text
+                file then a dialog box is opened into which you can place a name for the dataframe (in the
+                box labelled Enter name for data set:), select whether variable names are included in the
+                file, and what characters you have used to indicate missing values. By default, it assumes
+                you want to open a file on your computer, and that a white space separates data values. For
+                CSV and tab-delimited files you need to change this default to Commas or Tabs respec-
+                tively (you can also specify a non-standard text character). Finally, by default it is assumed
+                that a full stop denotes a decimal point, but in some locations a comma is used: if you live
+                in one of these locations you should again choose the default. Having set these options,
+                click on        to open a standard ‘open file’ dialog box, choose the file you want to open
+                and then click on          .
+                   Opening an SPSS file is much the same except that there are fewer options (Figure 3.12).
+                The dialog box for importing an SPSS file again asks for a name for the dataframe, but then
+                asks only whether variables that you have set up as coding variables should be converted
+                to factors (see section 3.5.4.3). The default is to say yes (which is the same as specifying
+                use.value.labels = TRUE, see section 3.7.2). Again, once you have set these options, click
+
+                                                                                                                 FIGURE 3.12
+                                                                                                                 Importing
+                                                                                                                 data with R
+                                                                                                                 Commander
+
+
+
+
+03-Field_R-4368-Ch-03.indd 101                                                                                          28/02/2012 3:24:56 PM
+

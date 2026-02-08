@@ -1,0 +1,70 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                         255
+
+
+                each one representing a different album. There are also two columns, one representing
+                the sales of each album (in thousands) in the week after release and the other represent-
+                ing the amount (in thousands of pounds) spent promoting the album before release.
+                This is the format for entering regression data: the outcome variable and any predictors
+                should be entered in different columns, and each row should represent independent val-
+                ues of those variables.
+                   The pattern of the data is shown in Figure 7.6, and it should be clear that a positive
+                relationship exists: so, the more money spent advertising the album, the more it is likely
+                to sell. Of course there are some albums that sell well regardless of advertising (top left
+                of scatterplot), but there are none that sell badly when advertising levels are high (bottom
+                right of scatterplot). The scatterplot also shows the line of best fit for these data: bearing in
+                mind that the mean would be represented by a flat line at around the 200,000 sales mark,
+                the regression line is noticeably different.
+
+
+
+                                                                                                                     FIGURE 7.6
+                                                               350                                                   Scatterplot
+                                                                                                                     showing the
+                                                               300                                                   relationship
+                                                                                                                     between album
+
+
+
+
+                                    Record Sales (Thousands)
+                                                                                                                     sales and the
+                                                               250
+                                                                                                                     amount spent
+                                                                                                                     promoting the
+                                                               200                                                   album
+
+                                                               150
+
+
+                                                               100
+
+
+                                                               50
+
+
+
+                                                                             500      1000      1500      2000
+                                                                     Amount Spent on Adverts (thousands of pounds)
+
+
+
+
+                   To find out the parameters that describe the regression line, and to see whether this
+                line is a useful model, we need to run a regression analysis. In R Commander, choose
+                Statistics⇒Fit models⇒Linear regression to activate the linear regression dialog box
+                (Figure 7.7). On the left we choose a response variable − this is the outcome, or depend-
+                ent variable. On the right we choose an explanatory (predictor, or independent) variable.
+                In this case our outcome is sales so we have highlighted this variable in the list labelled
+                Response variable (pick one), and the predictor variable is adverts, so we have selected
+                this variable in the list labelled Explanatory variables (pick one or more). At the top of the
+                dialog box, there is a box labelled Enter name for model: by default R Commander has
+                named the model albumSales.1. By replacing the text in this box we can change that name
+                of the model, for example, to albumSalesModel or whatever makes sense to you. When you
+                have selected your variables and named the model, click on           . The resulting output is
+                described in section 7.5.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 255                                                                                             29/02/2012 5:55:17 PM
+

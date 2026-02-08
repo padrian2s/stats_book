@@ -1,0 +1,61 @@
+     664                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 These commands create models called sunModel and wedModel that predict Sunday and
+                                 Wednesday depression levels from group membership (drug). We execute the name of
+                                 the model to see the output.7 Having left all of the default options as they are, R will
+                                 calculate the p-value, using the exact approach if N is less than 40 and there are no ties,
+                                 or the normal approximation approach if N is more than 40 or if there are any ties. It will
+                                 also use a continuity correction. To use a normal approximation rather than exact p, and
+                                 to get rid of the continuity correction we can exclude exact = FALSE and correct = FALSE
+                                 respectively:
+                                 sunModel<-wilcox.test(sundayBDI ~ drug, data = drugData, exact = FALSE,
+                                 correct= FALSE)
+                                 wedModel<-wilcox.test(wedsBDI ~ drug, data = drugData, exact = FALSE,
+                                 correct= FALSE)
+
+
+
+
+                                     15.4.5.   Output from the Wilcoxon rank-sum test 1
+                                 The output from the Wilcoxon tests is shown in Output 15.3 (Sunday) and Output 15.4
+                                 (Wednesday). For the BDI score on Sunday, you will find the p-value is 0.286 with the
+                                 continuity correction (the default − if you rerun the test without this correction, you’ll
+                                 find the p-value is 0.269). We could say that the type of drug did not significantly affect
+                                 depression levels the day after, W = 35.5, p = .286.
+                                 Wilcoxon rank sum test with continuity correction
+
+                                 data: sundayBDI by drug
+                                 W = 35.5, p-value = 0.2861
+                                 alternative hypothesis: true location shift is not equal to 0
+                                 Output 15.3
+
+                                 Wilcoxon rank sum test with continuity correction
+
+                                 data: wedsBDI by drug
+                                 W = 4, p-value = 0.000569
+                                 alternative hypothesis: true location shift is not equal to 0
+                                 Output 15.4
+
+                                    For the Wednesday data, however, the type of drug did significantly affect depression
+                                 levels the day after, W = 4, p < .001. Note that because we left the default of an exact test,
+                                 R gives us a warning message that it cannot do this, because of the ties.
+
+
+
+                                     15.4.6.   Calculating an effect size 2
+                                 As we’ve seen throughout this book, it’s important to report effect sizes so that people have
+                                 a standardized measure of the size of the effect you observed, which they can compare to
+                                 other studies. R doesn’t calculate an effect size for us, but we can calculate approximate
+                                 effect sizes fairly easily. First, we take the p-value. Recall that R used a normal approxima-
+                                 tion to calculate the p-value; it did this via calculating a z for the data. It doesn’t report, or
+                                 store, the z-value, but we can recover it from the p-value using the qnorm() function. We
+                                 7
+                                  We could run the commands without creating a model to get the output in a single command, but having the
+                                 models is useful later for computing effect sizes.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 664                                                                                                                     29/02/2012 6:32:32 PM
+

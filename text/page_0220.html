@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Raportarea Testului Shapiro-Wilk și Sfaturile lui Cramming Sam</h2>
+
+  <p>Pagina explică cum se raportează testul Shapiro-Wilk în stil APA și oferă sfaturile concise ale lui Cramming Sam despre testele de normalitate.</p>
+
+  <div class="highlight-box">
+    <strong>Raportarea în stil APA:</strong>
+    „The percentage on the R exam, W = 0.96, p = .005, and the numeracy scores, W = 0.92, p < .001, were both significantly non-normal."
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cramming Sam's Tips — Teste de normalitate:</strong>
+    <ul>
+      <li>Folosiți histograme și Q-Q ploturi pentru inspecția vizuală</li>
+      <li>Calculați asimetria și curtoza (și scorurile lor z) cu stat.desc()</li>
+      <li>Aplicați testul Shapiro-Wilk cu shapiro.test()</li>
+      <li>Verificați normalitatea la nivelul relevat al analizei (pe subgrupuri)</li>
+      <li>Atenție: testele formale sunt prea sensibile în eșantioane mari</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Raportarea testului Shapiro-Wilk este simplă: statistica W și p-value-ul. Convențiile APA cer: statistica testului, gradele de libertate (dacă există) și p-value-ul. Concluzia trebuie formulată în termeni de semnificație statistică.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Abordarea completă a verificării normalității combină mai multe metode: vizuală (histograme, Q-Q ploturi), descriptivă (asimetrie, curtoză) și formală (Shapiro-Wilk). Niciuna singură nu este suficientă — consensul între mai multe metode oferă cea mai fiabilă evaluare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Un flux de lucru recomandat: (1) Faceți histograme pe subgrupuri, (2) Examinați Q-Q ploturi, (3) Calculați asimetria și curtoza, (4) Rulați Shapiro-Wilk. Dacă toate indică normalitate, procedați cu teste parametrice. Dacă nu, considerați transformări sau teste non-parametrice.</p>
+    </div>
+  </div>
+</div>

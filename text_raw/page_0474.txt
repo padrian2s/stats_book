@@ -1,0 +1,58 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                  439
+
+
+                in which:
+
+                    MM   newModel is an object created that contains information about the model. We can
+                         get summary statistics for this model by executing summary(newModel) for the main
+                         ANOVA summary and summary.lm(newModel) for specific parameters of the model.
+                    MM   outcome is the variable that you’re trying to predict, also known as the dependent
+                         variable. In this example it will be the variable libido.
+                    MM   predictor(s) lists the variable or variables from which you’re trying to predict the
+                         outcome variable, also known as the independent variable(s). In this example it will
+                         be the variable dose. In more complex designs we can specify several predictors or
+                         independent variables, but we’ll come to that in subsequent chapters.
+                    MM   dataFrame is the name of the dataframe from which your outcome and predictor
+                         variables come.
+                    MM   na.action is an optional command. If you have complete data (as we have here) you
+                         can ignore it, but if you have missing values (i.e., NAs in the dataframe) then it can be
+                         useful to use na.action = na.exclude, which will exclude all cases with missing values
+                         – see R’s Souls’ Tip 7.1).
+
+                     For the current example, then, we could execute the following command:
+                viagraModel<-aov(libido ~ dose, data = viagraData)
+
+                to generate the model (note that the command is basically identical to when we used lm()
+                to run an ANOVA above). We now have an object called viagraModel that contains infor-
+                mation about how well dose predicts libido. To see the summary statistics execute:
+                summary(viagraModel)
+
+                   Executing this command generates Output 10.5. The output is divided into effects due
+                to the model (the experimental effect) and residuals (this is the unsystematic variation in
+                the data). The effect labelled dose is the overall experimental effect. In this row we are told
+                the sums of squares for the model (SSM = 20.13) and this value corresponds to the value
+                calculated in section 10.2.6. The degrees of freedom are equal to 2 and the mean squares
+                value for the model corresponds to that calculated in section 10.2.8 (10.067). The sum of
+                squares and mean squares represent the experimental effect. The row labelled Residuals
+                gives details of the unsystematic variation within the data (the variation due to natural
+                individual differences in libido and different reactions to Viagra). The table tells us how
+                much unsystematic variation exists (the residual sum of squares, SSR) and this value (23.60)
+                corresponds to the value calculated in section 10.2.7. The table then gives the average
+                amount of unsystematic variation, the mean squares (MSR), which corresponds to the value
+                (1.967) calculated in section 10.2.8. The test of whether the group means are the same is
+                represented by the F-ratio for the effect of dose. The value of this ratio is 5.12, which is
+                the same as was calculated in section 10.2.9. Finally, R tells us whether this value is likely
+                to have happened by chance. The final column labelled Pr(>F) indicates the likelihood of
+                an F-ratio the size of the one obtained occurring if there was no effect in the population
+                (see also R’s Souls’ Tip 10.1). In this case, there is a probability of .025 that an F-ratio of
+                this size would occur if in reality there was no effect (that’s only a 2.5% chance!). We have
+                seen in previous chapters that we use a cut-off point of .05 as a criterion for statistical sig-
+                nificance. Hence, because the observed significance value is less than .05 we can say that
+                there was a significant effect of Viagra. However, at this stage we still do not know exactly
+                what the effect of Viagra was (we don’t know which groups differed). One thing that is
+
+
+
+
+10-Field_R-4368-Ch-10.indd 439                                                                                       29/02/2012 6:17:02 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                      731
+
+
+                   From this result we should probably conclude that the type of therapy employed had a
+                significant effect on OCD. The nature of this effect is not clear from the multivariate test
+                statistic: first, it tells us nothing about which groups differed from which; and second it
+                tells us nothing about whether the effect of therapy was on the obsession-related thoughts,
+                the obsession-related behaviours, or a combination of both. To determine the nature of the
+                effect, we can look at univariate tests.
+
+
+
+
+                  16.6.8.   Follow-up analysis: univariate test statistics 2
+                If we want to follow up the analysis with univariate analyses of the individual outcome
+                measures, then we can simply execute:
+
+                summary.aov(ocdModel)
+
+                This produces Output 16.6, which shows the ANOVA summary table for the dependent
+                variables. The table labelled Response 1 is for the Actions variable and Response 2 is for
+                the Thoughts variable. The rows labelled Group show the values of the sums of squares for
+                both actions and thoughts (these values correspond to the values of SSM calculated in sec-
+                tions 16.4.3.1 and 16.4.3.2, respectively). The row labelled Residuals contains information
+                about the residual sums of squares and mean squares for each of the dependent variables:
+                these values of SSR were calculated in sections 16.4.3.1 and 16.4.3.2, and I urge you to
+                look back to these sections to consolidate what these values mean.
+
+                Response 1 :
+                            Df Sum Sq Mean Sq F value Pr(>F)
+                Group        2 10.467 5.2333 2.7706 0.08046 .
+                Residuals   27 51.000 1.8889
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                Response 2 :
+                                     Df Sum Sq Mean Sq F value Pr(>F)
+                Group                 2 19.467 9.7333 2.1541 0.1355
+                Residuals            27 122.000 4.5185
+                Output 16.6
+
+                   The important parts of this table are the columns labelled F value and Pr(>F) in which
+                the F-ratios for each univariate ANOVA and their significance values are listed. What
+                should be clear from Output 16.6, and the calculations made in sections 16.4.3.1 and
+                16.4.3.2, is that the values associated with the univariate ANOVAs conducted after the
+                MANOVA are identical to those obtained if one-way ANOVA was conducted on each
+                dependent variable. This fact illustrates that MANOVA offers only hypothetical protec-
+                tion of inflated Type I error rates: there is no real-life adjustment made to the values
+                obtained.
+                   The values of p in Output 16.6 indicate that there was a non-significant difference
+                between therapy groups in terms of both obsession-related thoughts (p = .136) and obses-
+                sion-related behaviours (p = .080). These two results should lead us to conclude that the
+                type of therapy has had no significant effect on the levels of OCD experienced by clients.
+                Those of you who are still awake may have noticed something odd about this example: the
+                multivariate test statistics led us to conclude that therapy had a significant impact on OCD,
+                yet the univariate results indicate that therapy has not been successful.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 731                                                                                  29/02/2012 6:33:44 PM
+

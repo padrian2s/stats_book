@@ -1,0 +1,54 @@
+     796                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 17.1 Summary of exploratory factor analysis results for the R anxiety questionnaire
+                                 (N = 2571)
+
+                                                                                             Varimax rotated factor loadings
+                                                                                      Fear of      Fear of          Peer                Fear of
+                                  Item                                              computers     statistics      evaluation            maths
+                                  I have little experience of computers                .80           -.01              -.07                  .10
+                                  R always crashes when I try to use it                .68            .33              -.08                  .13
+                                  I worry that I will cause irreparable damage         .65            .23              -.10                  .23
+                                  because of my incompetence with
+                                  computers
+                                  All computers hate me                                .64            .33              -.08                  .16
+                                  Computers have minds of their own and                .58            .36              -.07                  .14
+                                  deliberately go wrong whenever I use them
+                                  Computers are useful only for playing                .55            .00              -.12                  .13
+                                  games
+                                  Computers are out to get me                          .46            .22              -.19                  .29
+                                  I can’t sleep for thoughts of eigen vectors         -.04            .68              -.14                  .08
+                                  I wake up under my duvet thinking that I             .29            .66              -.07                  .16
+                                  am trapped under a normal distribution
+                                  Standard deviations excite me                       -.20           -.57                .37               -.18
+                                  People try to tell you that R makes statistics       .47            .52              -.08                  .10
+                                  easier to understand but it doesn’t
+                                  I dream that Pearson is attacking me with            .32            .52                .04                 .31
+                                  correlation coefficients
+                                  I weep openly at the mention of central              .33            .51              -.12                  .31
+                                  tendency
+                                  Statistics makes me cry                              .24            .50                .06                 .36
+                                  I don’t understand statistics                        .32            .43                .02                 .24
+                                  I have never been good at mathematics                .13            .17                .01                 .83
+                                  I slip into a coma whenever I see an                 .27            .22              -.04                  .75
+                                  equation
+                                  I did badly at mathematics at school                 .26            .21              -.14                  .75
+                                  My friends are better at statistics than me         -.09           -.20                .65                 .12
+                                  My friends are better at R than I am                -.19            .03                .65               -.10
+                                  If I’m good at statistics my friends will think     -.02            .17                .59               -.20
+                                  I’m a nerd
+                                  My friends will think I’m stupid for not being      -.01           -.34                .54                 .07
+                                  able to cope with R
+                                  Everybody looks at me when I use R                  -.15           -.37                .43               -.03
+                                  Eigenvalues                                         3.73           3.34              1.95                2.55
+                                  % of variance                                      16.22          14.52              8.48              11.10
+                                  α                                                    .82            .82                .57                 .82
+
+                                 Note: Factor loadings over .40 appear in bold.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 796                                                                                                                     29/02/2012 5:59:07 PM
+

@@ -1,0 +1,64 @@
+     782                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    Output 17.5 shows the second principal components model. Again, the output con-
+                                 tains the unrotated factor loadings, but only for the first four factors. Notice that these
+                                 are unchanged from the previous factor loading matrix. Also notice that the eigenvalues
+                                 (SS loadings), proportions of variance explained and cumulative proportion of variance
+                                 explained are also unchanged (except now there are only four of them, because we only
+                                 have four components). However, the communalities (the h2 column) and uniquenesses
+                                 (the u2 column) are changed. Remember that the communality is the proportion of com-
+                                 mon variance within a variable (see section 17.3.4). Principal components analysis works
+                                 on the initial assumption that all variance is common; therefore, before extraction the
+                                 communalities are all 1. In effect, all of the variance associated with a variable is assumed
+                                 to be common variance. Once factors have been extracted, we have a better idea of how
+                                 much variance is, in reality, common. The communalities in the output reflect this common
+                                 variance. So, for example, we can say that 43% of the variance associated with question
+                                 1 is common, or shared, variance. Another way to look at these communalities is in terms
+                                 of the proportion of variance explained by the underlying factors. Before extraction, there
+                                 were as many factors as there are variables, so all variance is explained by the factors and
+                                 communalities are all 1. However, after extraction some of the factors are discarded and
+                                 so some information is lost. The retained factors cannot explain all of the variance present
+                                 in the data, but they can explain some. The amount of variance in each variable that can
+                                 be explained by the retained factors is represented by the communalities after extraction.
+                                    Now that we have the communalities, we can go back to Kaiser’s criterion to see whether
+                                 we still think that four factors should have been extracted. In section 17.3.8 we saw that
+                                 Kaiser’s criterion is accurate when there are fewer than 30 variables and communalities
+                                 after extraction are greater than .7 or when the sample size exceeds 250 and the average
+                                 communality is greater than .6. Of the communalities in Output 17.5, only one exceeds
+                                 .7. The average of these communalities can be found by adding them up and dividing by
+                                 the number of communalities (11.573/23 = .503). So, on both grounds Kaiser’s rule may
+                                 not be accurate. However, in this instance we should consider the huge sample that we
+                                 have, because the research into Kaiser’s criterion gives recommendations for much smaller
+                                 samples. It’s also worth remembering that we have already inspected the scree plot, which
+                                 should be a good guide in a sample as large as ours. However, given the ambiguity in the
+                                 scree plot (there was also a case for retaining only two factors) you might like to rerun the
+                                 analysis specifying that R extract only two factors and compare the results.
+
+                                 Principal Components Analysis
+                                 Call: principal(r = raq, nfactors = 4, rotate = "none")
+                                 Standardized loadings based upon correlation matrix
+                                      PC1   PC2   PC3   PC4    h2  u2
+                                 Q01 0.59 0.18 -0.22 0.12 0.43 0.57
+                                 Q02 -0.30 0.55 0.15 0.01 0.41 0.59
+                                 Q03 -0.63 0.29 0.21 -0.07 0.53 0.47
+                                 Q04 0.63 0.14 -0.15 0.15 0.47 0.53
+                                 Q05 0.56 0.10 -0.07 0.14 0.34 0.66
+                                 Q06 0.56 0.10 0.57 -0.05 0.65 0.35
+                                 Q07 0.69 0.04 0.25 0.10 0.55 0.45
+                                 Q08 0.55 0.40 -0.32 -0.42 0.74 0.26
+                                 Q09 -0.28 0.63 -0.01 0.10 0.48 0.52
+                                 Q10 0.44 0.03 0.36 -0.10 0.33 0.67
+                                 Q11 0.65 0.25 -0.21 -0.40 0.69 0.31
+                                 Q12 0.67 -0.05 0.05 0.25 0.51 0.49
+                                 Q13 0.67 0.08 0.28 -0.01 0.54 0.46
+                                 Q14 0.66 0.02 0.20 0.14 0.49 0.51
+                                 Q15 0.59 0.01 0.12 -0.11 0.38 0.62
+                                 Q16 0.68 0.01 -0.14 0.08 0.49 0.51
+                                 Q17 0.64 0.33 -0.21 -0.34 0.68 0.32
+
+
+
+
+17-Field_R-4368-Ch-17.indd 782                                                                                                             29/02/2012 5:59:01 PM
+

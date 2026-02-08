@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Median split si problema graficelor cu bare de eroare pentru masuri repetate</h2>
+  <p>Pagina prezinta Jane Superbrain Box 9.1 despre median split si introduce problema graficelor cu bare de eroare in designuri cu masuri repetate.</p>
+
+  <div class="highlight-box">
+    <strong>Jane Superbrain 9.1 -- Median split:</strong> Dicotomizarea variabilelor continue prin median split este problematica: (1) informatia originala se pierde dramatic, (2) effect size-urile devin mai mici, (3) creste riscul de efecte false. MacCallum et al. (2002) argumenteaza impotriva acestei practici.
+  </div>
+  <div class="highlight-box">
+    <strong>Cand este justificat:</strong> Numai cand exista o justificare teoretica clara pentru categorii distincte bazate pe un prag semnificativ (nu mediana), de exemplu: fobic vs. non-fobic diagnosticat de un clinician.
+  </div>
+  <div class="highlight-box">
+    <strong>Problema barelor de eroare:</strong> Graficele cu bare de eroare standard nu reflecta sensibilitatea suplimentara a designului cu masuri repetate. Barele de eroare arata identic indiferent daca datele provin de la participanti diferiti sau aceiasi.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Doua probleme importante: (1) median split-ul distruge informatie si produce rezultate mai slabe -- evitati-l; (2) graficele standard cu bare de eroare nu functioneaza corect pentru masuri repetate deoarece barele includ variabilitate inter-individuala irelevanta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Median split-ul transforma Kiki (60%) si Peter (40%) -- care sunt foarte similari -- in categorii opuse (fobic vs. non-fobic). Variabilele continue contin mai multa informatie decat cele dicotomizate. Barele de eroare pentru masuri repetate necesita ajustarea Loftus-Masson.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu faceti median split decat daca aveti un prag clinic validat. Pentru grafice cu masuri repetate, folositi intotdeauna ajustarea Loftus-Masson (prezentata in paginile urmatoare) sau functia rmMeanAdjust().</p>
+    </div>
+  </div>
+</div>

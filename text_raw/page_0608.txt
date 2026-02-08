@@ -1,0 +1,64 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                         573
+
+
+
+                13.4.7.2. The slightly more complicated way:
+                the multilevel approach 2
+                The most complicated thing about the slightly more complicated way is trying to explain
+                it; it is not actually that hard to do. The method we will use is known as a multilevel linear
+                model, and the whole of Chapter 19 is dedicated to explaining these models. Therefore,
+                I’m going to gloss over some of the details and refer you to that chapter if you want to get
+                a better understanding of what we’re doing. In short, a multilevel model is simply a regres-
+                sion or linear model that considers dependency in the data. We learnt in Chapter 7 that
+                one of the assumptions of regression was that residuals (errors) needed to be independent.
+                If they’re not, demons will rise from statistics hell and waggle their reproductive organs at
+                us. Repeated-measures designs, as we have seen, have dependent data, therefore depend-
+                ent residuals; if we try to analyse them with an ordinary regression, we need to prepare
+                ourselves to run screaming from the demons’ ….
+                   A multilevel model is an extension of regression that handles dependent data by expli­
+                citly modelling the dependency. It is, therefore, very well suited to repeated-measures
+                experimental designs. One advantage of this approach is that we can continue to think
+                about the analysis as a linear model; we just use a different function, lme(), rather than
+                aov(), which will allow us to model the fact that some scores come from the same entities
+                and are, therefore, correlated.
+                   We saw in Chapter 10 that we can write a one-way ANOVA as a linear model in R as:
+                newModel<-aov(outcome ~ predictor, data = dataFrame)
+
+                In the current example we’re trying to predict the time taken to retch (Retch) from the
+                type of animal eaten (Animal), and our dataframe is called longBush. Therefore, we could
+                write our model as:
+                bushModel<-aov(Retch ~ Animal, data = longBush)
+
+                However, this model takes no account of the fact that the predictor (Animal) is made up
+                of data from the same people (and thus dependent). As it stands, we would violate an
+                assumption of our linear model. We need to factor this dependency into the model.5 We
+                can do this using lme(), which has an option random that enables us to specify that there is
+                variability in participants’ propensities to retch within the variable Animal.
+                  The general format of lme() is as follows:
+                newModel <-lme(outcome ~ predictor(s), random = random effects, data =
+                dataFrame, method = "ML")
+
+                The key thing to focus on is that this command is basically exactly the same as if we had
+                used the lm() and aov() functions. We simply specify our outcome and predictor variables.
+                However, there are two additional options. The first is to specify a method. The default
+                is something known as restricted maximum-likelihood estimation (REML), but – for vari-
+                ous reasons that we’ll get into in Chapter 19 – it’s preferable to use maximum likelihood
+                (ML), so always set the method to be “ML” when doing repeated-measures ANOVA. The
+                second option is random =, which allows us to specify any random effects. Again, we’ll get
+                into what random effects are in Chapter 19, because it’s quite complicated. However, for
+
+                5
+                 We can do this using aov() by adding an error term to the model that is based on within-participant variability
+                across different animals, Error(Participant/Animal):
+
+                bushModel<-aov(Retch ~ Animal + Error(Participant/Animal), data = longBush)
+
+                However, the resulting model would still be assessed using an F-ratio which means that we need to worry about
+                sphericity, which is slightly irritating because aov() won’t throw out sphericity-corrected estimates, or indeed the
+                estimates themselves. For this reason, I favour using lme() and forgetting that sphercity even exists.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 573                                                                                                         29/02/2012 5:51:00 PM
+

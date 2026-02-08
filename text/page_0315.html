@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Regresia multiplă în R — Codul și funcția update()</h2>
+  <p>Pagina prezintă codul R pentru crearea modelelor de regresie multiplă folosind lm() și funcția update() ca alternativă mai eficientă.</p>
+
+  <div class="highlight-box">
+    <strong>Crearea modelelor cu lm():</strong> albumSales.2 &lt;- lm(sales ~ adverts, data = album2) și albumSales.3 &lt;- lm(sales ~ adverts + airplay + attract, data = album2). Predictorii se adaugă cu „+" în formulă.
+  </div>
+  <div class="highlight-box">
+    <strong>Funcția update():</strong> albumSales.3 &lt;- update(albumSales.2, .~. + airplay + attract). Sintaxa .~. înseamnă „păstrează aceeași variabilă rezultat și aceiași predictori", iar + adaugă predictori noi. Mai eficient decât rescrierea întregului model.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>În R, predictorii multipli se adaugă în formula lm() cu semnul +, ca în ecuația matematică (dar fără coeficienții b). Funcția update() permite modificarea incrementală a modelelor existente — utilă pentru regresia ierarhică unde fiecare model extinde pe cel anterior.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formula sales ~ adverts + airplay + attract corespunde ecuației: sales = b₀ + b₁×adverts + b₂×airplay + b₃×attract. Notația .~. din update() este un „joker" care păstrează structura modelului anterior. Aceasta facilitează experimentarea cu diferite combinații de predictori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți update() pentru a construi progresiv modele ierarhice. Este mai puțin predispus la erori decât rescrierea completă și documentează clar ce s-a schimbat. Ambele metode (lm() complet sau update()) produc rezultate identice.</p>
+    </div>
+  </div>
+</div>

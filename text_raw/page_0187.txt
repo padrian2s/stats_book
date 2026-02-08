@@ -1,0 +1,66 @@
+     152                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 4.23
+        Bar chart of the                                            35
+        mean arousal for
+        each of the two                                             30
+        films
+                                                                    25
+
+
+
+
+                                                     Mean Arousal
+                                                                    20
+
+                                                                    15
+
+                                                                    10
+
+                                                                    5
+
+                                                                    0
+
+                                                                         Bridget Jones’s          Memento
+                                                                              Diary
+                                                                                           Film
+
+
+                                 4.9.1.2. Bar charts for several independent variables 2
+                                 If we want to factor in gender we could do this in several ways. First we could set an aes-
+                                 thetic (such as colour) to represent the different genders, but we could also use faceting to
+                                 create separate plots for men and women. We could also do both. Let’s first look at sepa-
+                                 rating men and women on the same graph. This takes a bit of work, but if we build up the
+                                 code bit by bit the process should become clear.
+                                    First, as always we set up our plot object (again I’ve called it bar). This command is the
+                                 same as before, except that we have set the fill aesthetic to be the variable gender. This
+                                 means that any geom specified subsequently will be filled with different colours for men
+                                 and women.
+                                 bar <- ggplot(chickFlick, aes(film, arousal, fill = gender))
+
+                                 If we want to add the mean, displayed as bars, we can simply add this as a layer to bar
+                                 using the stat_summary() function as we did before, but with one important difference: we
+                                 have to specify position = “dodge” (see section 4.4.6) so that the male and female bars are
+                                 forced to stand side-by-side, rather than behind each other.
+                                 bar + stat_summary(fun.y = mean, geom = "bar", position="dodge")
+
+                                 As before, fun.y = mean computes the mean for us, geom = “bar” displays these values as
+                                 bars.
+                                   If we want to add error bars we can again add these as a layer using stat_summary():
+                                 + stat_summary(fun.data = mean_cl_normal, geom = "errorbar", position = posi-
+                                 tion_dodge(width=0.90), width = 0.2)
+
+                                 This command is a bit more complicated than before. Note we have changed the geom to
+                                 errorbar; by default these bars will be as wide as the bars displaying the mean, which looks
+                                 a bit nasty, so I have reduced their width with width = 0.2, which should make them 20%
+                                 of the width of the bar (which looks nice in my opinion). The other part of the command
+                                 is that we have again had to use the dodge position to make sure that the error bars stand
+                                 side-by-side). In this case position = position_dodge(width=0.90) does the trick, but you
+                                 might have to play around with the values of width to get what you want.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 152                                                                                                                     28/02/2012 8:06:31 PM
+

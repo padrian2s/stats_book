@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Puterea statistica (Sectiunea 2.6.5)</h2>
+  <p>Puterea statistica este probabilitatea ca un test sa detecteze un efect, presupunand ca acesta exista in populatie. Patru variabile sunt interconectate: marimea esantionului (N), nivelul alfa, marimea efectului si puterea statistica. Cunoscand trei, o putem calcula pe a patra.</p>
+
+  <div class="definition-box">
+    <strong>Puterea statistica</strong>: Probabilitatea de a detecta un efect daca acesta exista cu adevarat in populatie. Putere = 1 - beta. Cohen recomanda putere de cel putin .80 (80% sansa de a detecta un efect real).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Dimensiunea esantionului necesara</strong> (la alfa = .05, putere = .80): Efect mic (r = .1): N = 783 participanti; Efect mediu (r = .3): N = 85 participanti; Efect mare (r = .5): N = 28 participanti.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Doua utilizari principale: (1) Calculul puterii dupa experiment - daca puterea este sub .80, experimentul ar trebui replicat cu mai multi participanti. (2) Calculul numarului de participanti inainte de experiment - aceasta este utilizarea mai comuna si mai valoroasa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Puterea depinde de: marimea esantionului (N mai mare = putere mai mare), marimea efectului (efect mai mare = putere mai mare), nivelul alfa (alfa mai mare = putere mai mare, dar risc mai mare de eroare tip I) si tipul testului (unilateral vs. bilateral).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, pachetul 'pwr' contine functii pentru analiza puterii: pwr.t.test(), pwr.r.test(), pwr.f2.test(). G*Power este un program gratuit alternativ. Calculati puterea INAINTE de colectarea datelor pentru a determina N necesar.</p>
+    </div>
+  </div>
+</div>

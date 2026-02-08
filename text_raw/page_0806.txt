@@ -1,0 +1,66 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                                                 771
+
+
+                correlated). As with regression, multicollinearity causes problems in factor analysis because
+                it becomes impossible to determine the unique contribution to a factor of the variables that
+                are highly correlated (as was the case for multiple regression). Multicollinearity does not
+                cause a problem for principal components analysis. Therefore, as well as scanning the cor-
+                relation matrix for low correlations, we could also look out for very high correlations (r >
+                .8). The problem with a heuristic such as this is that the effect of two variables correlating
+                with r = .9 might be less than the effect of, say, three variables that all correlate at r = .6. In
+                other words, eliminating such highly correlating variables might not be getting at the cause
+                of the multicollinearity (Rockwell, 1975).
+                   Multicollinearity can be detected by looking at the determinant of the R-matrix, denoted
+                |R| (see Jane Superbrain Box 17.3). One simple heuristic is that the determinant of the
+                R-matrix should be greater than 0.00001.
+                   If you have reason to believe that the correlation matrix has multicollinearity then you
+                could look through the correlation matrix for variables that correlate very highly (R > .8)
+                and consider eliminating one of the variables (or more, depending on the extent of the
+
+
+
+                                                                                                           The way that I think of the determinant is as describing
+                                                                                                           the ‘area’ of the data. In Jane Superbrain Box 16.2 we
+                                                                                                           saw the two diagrams below.
+                                                                                                               At the time I used these to describe eigenvectors and
+                                                                                                           eigenvalues (which describe the shape of the data). The
+                                                                                                           determinant is related to eigenvalues and eigenvectors, but
+                                                                                                           instead of describing the height and width of the data it
+                             JANE SUPERBRAIN 17.3                                                          describes the overall area. So, in the left diagram below, the
+                                                                                                           determinant of those data would represent the area inside
+                                 What is the determinant? 3                                                the dashed elipse. These variables have a low correlation
+                                                                                                           so the determinant (area) is big; the biggest value it can be
+                                                                                                           is 1. In the right diagram, the variables are perfectly cor-
+                The determinant of a matrix is an important diagnostic                                     related or singular, and the elipse (dashed line) has been
+                tool in factor analysis, but the question of what it is is not                             squashed down to basically a straight line. In other words,
+                easy to answer because it has a mathematical definition                                    the opposite sides of the ellipse have actually met each
+                and I’m not a mathematician. Rather than pretending that                                   other and there is no distance between them at all. Put
+                I understand the maths, all I’ll say is that a good explana-                               another way, the area, or determinant, is zero. Therefore,
+                tion of how the determinant is derived can be found at                                     the determinant tells us whether the correlation matrix is
+                http://mathworld.wolfram.com. However, we can bypass                                       singular (determinant is 0), or if all variables are completely
+                the maths and think about the determinant conceptually.                                    unrelated (determinant is 1), or somewhere in between.
+
+
+                                                10                                                      10
+
+                                                       8                                                       8
+
+
+
+
+                                 Salary (£ Millions)                                     Salary (£ Millions)
+                                                       6                                                       6
+
+                                                       4                                                       4
+
+                                                       2                                                       2
+
+                                                       0                                                       0
+                                                           0   2   4        6   8   10                             0    2       4        6       8      10
+                                                                       Beauty                                                       Beauty
+
+
+
+
+17-Field_R-4368-Ch-17.indd 771                                                                                                                                  29/02/2012 5:58:59 PM
+

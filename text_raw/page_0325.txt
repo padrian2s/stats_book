@@ -1,0 +1,61 @@
+     290                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 For each case, it tells us whether it is TRUE that they have a residual more than 2 or
+                                 less than −2 (i.e., a large residual), or FALSE, that they do not (i.e., the residual falls
+                                 between ± 2). As before, we can store this information as a new variable in our dataframe
+                                 by executing:
+                                 album2$large.residual <- album2$standardized.residuals > 2 | album2$standardized.
+                                 residuals < -2
+
+                                   Now we have a variable that we can use. To use it, it is useful to remember that R stores
+                                 ‘TRUE’ as 1, and ‘FALSE’ as 0. Because of that, we can use the sum() function to get the
+                                 sum of the variable large.residual, and this will be the number of cases with a large residual.
+                                 To use the sum() function we simply enter into it the variable that we want to sum; there-
+                                 fore, to find out how many large residuals there are we can execute:
+                                 sum(album2$large.residual)
+
+                                 [1] 12
+
+                                 In other words, R will tell you that only 12 cases had a large residual (which we
+                                 defined as one bigger than 2 or smaller than −2). It might be better to know not just
+                                 how many cases there are, but also which cases they are. We can do this by selecting
+                                 only those cases for which the variable large.residual is TRUE. Remember from sec-
+                                 tion 3.9.1 that we can select parts of the data set by using dataFrame[rows, columns]
+                                 in which we can specify conditions for rows and columns that tell R what we want to
+                                 see. If we set rows to be album2$large.residual, then we will see only those rows for
+                                 which large.residual is TRUE. If we don’t want to see all of the columns, we could
+                                 also list the columns that we do want to see by providing a list of variable names. For
+                                 example, if we execute:
+                                 album2[album2$large.residual,c("sales",            "airplay",       "attract",              "adverts",
+                                 "standardized.residuals")]
+
+                                 we will see the variables (or columns) labelled sales, airplay, attract, adverts and standard-
+                                 ized.residuals but only for cases for which large.residual is TRUE. Output 7.6 shows these
+                                 values. From this output we can see that we have 12 cases (6%) that are outside of the lim-
+                                 its: therefore, our sample is within 1% of what we would expect. In addition, 99% of cases
+                                 should lie within ±2.5 and so we would expect only 1% of cases to lie outside of these
+                                 limits. From the cases listed here, it is clear that two cases (1%) lie outside of the limits
+                                 (cases 164 and 169). Therefore, our sample appears to conform to what we would expect
+                                 for a fairly accurate model. These diagnostics give us no real cause for concern except that
+                                 case 169 has a standardized residual greater than 3, which is probably large enough for us
+                                 to investigate this case further.
+                                    We have saved a range of other casewise diagnostics from our model. One useful strat-
+                                 egy is to use the casewise diagnostics to identify cases that you want to investigate further.
+                                 Let’s continue to look at the diagnostics for the cases of interest. Let’s look now at the
+                                 leverage (hat value), Cook’s distance and covariance ratio for these 12 cases that have large
+                                 residuals. We can do this by using the same command as before, but listing different vari-
+                                 ables (columns) in the data set:
+                                 album2[album2$large.residual , c("cooks.distance", "leverage", "covariance.
+                                 ratios")]
+
+                                 Executing this command prints the variables (or columns) labelled cooks.distance,
+                                 leverage, and covariance.ratios but only for cases for which large.residual is TRUE.
+                                 Output 7.7 shows these values; none of them has a Cook’s distance greater than 1 (even
+                                 case 169 is well below this criterion), so none of the cases is having an undue influence
+
+
+
+
+07-Field_R-4368-Ch-07.indd 290                                                                                                              29/02/2012 5:55:31 PM
+

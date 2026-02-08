@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>R's Souls' Tip 9.2 -- Calcularea t din medii, SD si N</h2>
+  <p>Pagina prezinta o functie R personalizata care calculeaza t-test-ul din statistici sumarizate (medii, abateri standard, dimensiuni de grup).</p>
+
+  <div class="highlight-box">
+    <strong>Extragerea statisticilor:</strong> x1 &lt;- mean(...$Anxiety); sd1 &lt;- sd(...$Anxiety); n1 &lt;- length(...$Anxiety). Separat pentru fiecare grup, folosind indexare logica.
+  </div>
+  <div class="highlight-box">
+    <strong>Functia ttestfromMeans():</strong> Calculeaza df = n1+n2-2; poolvar = varianta pooled; t din medii si poolvar; sig = 2*(1-pt(abs(t),df)). Output: "t(df = 22) = 1.681, p = 0.107" -- identic cu rezultatul din date brute.
+  </div>
+  <div class="highlight-box">
+    <strong>Procedura generala t-test independent:</strong> (1) Introduceti datele. (2) Explorati datele si verificati asumptiile. (3) Rulati testul (sau versiunea robusta). (4) Calculati effect size-ul.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Functia ttestfromMeans() demonstreaza ca t-test-ul poate fi calculat fara date brute -- suficient sunt mediile, SD-urile si dimensiunile grupurilor. Aceasta este esentiala in meta-analize sau cand verificati rezultate din articole publicate. Rezultatul este identic cu t.test() pe date brute.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>pt() este functia distributiei cumulative t in R. 2*(1-pt(abs(t),df)) calculeaza p-value bilateral. Functia presupune variante pooled (var.equal = TRUE), deci va da rezultate usor diferite de Welch's t-test default.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Procedura in 4 pasi este universala: (1) date, (2) explorare/asumptii, (3) test, (4) effect size. Respectati aceasta ordine pentru orice analiza statistica. Nu sariti direct la test fara explorare!</p>
+    </div>
+  </div>
+</div>

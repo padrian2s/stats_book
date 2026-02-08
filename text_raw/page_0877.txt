@@ -1,0 +1,79 @@
+     842                                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 the squares are wider for affection than food), but the same number of cats danced and
+                                 didn’t dance (because the squares are the same height). In the bottom left we can see that an
+                                 equal number of cats were trained with food and affection (because the boxes are equally
+                                 wide), but more cats danced than didn’t (the boxes are longer for the ‘yes’ category than
+                                 the ‘no’). Finally, the bottom right shows a situation in which more cats were trained with
+                                 affection than food (we can tell because the boxes under ‘affection’ are wider than for
+                                 ‘food’), but also for food training more cats danced than not (the box is longer for ‘yes’)
+                                 and for affection training equal numbers of cats danced and did not (the boxes for this
+                                 category are of equal size). Therefore, by looking at mosaic plots we can get an idea of the
+                                 relative frequency of different categories. To do a mosaic plot in R, we can use the mosaic-
+                                 plot() function, which takes the general form:
+
+                                 mosaicplot(contingencyTable, shade = TRUE, main = "Title")
+
+                                 Therefore, we need only input a contingency table, then we can optionally provide a title
+                                 by using the main = option, and ask for shading to show which areas of the plot are signifi-
+                                 cant by including the shade = option.
+                                   We can create plots of the expected values from our two models: these are stored in a
+                                 variable called fit that is attached to each model, so we can access them using model$fit
+
+
+        FIGURE 18.3                               Equal Number of Dance/No Dance                                      Equal Number of Dance/No Dance
+                                                   Equal Number of Food/Affection                                         More Affection than Food
+        Examples of
+        mosaic plots                           Food as Reward              Affection as Reward                 Food as Reward           Affection as Reward
+
+
+
+
+                                         Yes                                                             Yes
+
+
+
+
+                                 Dance                                                           Dance
+
+
+
+
+                                         No                                                              No
+
+
+
+
+                                                                Training                                                            Training
+
+
+
+
+                                                     More Dance than No Dance                                             More Dance than No Dance
+                                                   Equal Number of Food/Affection                                          More Affection than Food
+
+                                               Food as Reward              Affection as Reward                   Food as Reward            Affection as Reward
+
+
+
+
+                                         Yes                                                             Yes
+
+
+                                 Dance                                                           Dance
+
+
+
+
+                                         No                                                              No
+
+
+
+                                                                Training                                                            Training
+
+
+
+
+18-Field_R-4368-Ch-18.indd 842                                                                                                                                      29/02/2012 6:39:57 PM
+

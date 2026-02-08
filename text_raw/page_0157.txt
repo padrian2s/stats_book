@@ -1,0 +1,41 @@
+     122                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 ggplot2. Therefore, when we define a layer, we have to tell R what geom we want displayed
+                                 on that layer (do we want a bar, line dot, etc.?). These geoms also have aesthetic properties
+                                 that determine what they look like and where they are plotted (do we want red bars or
+                                 green ones? do we want our data point to be a triangle or a square? etc.). These aesthetics
+                                 (aes() for short) control the appearance of graph elements (for example, their colour, size,
+                                 style and location). Aesthetics can be defined in general for the whole plot, or individually
+                                 for a specific layer. We’ll come back to this point in due course.
+
+
+
+        FIGURE 4.5                                                                                         Plot
+        In ggplot2 a plot
+        is made up of
+        layers
+
+
+
+
+                                                                                           s
+                                                                                       La
+                                                                                          ye
+                                                                                             r
+
+
+
+
+                                    To recap, the finished plot is made up of layers, each layer contains some geometric
+                                 element (such as bars, points, lines, text) known as a geom, and the appearance and loca-
+                                 tion of these geoms (e.g., size, colour, shape used) is controlled by the aesthetic properties
+                                 (aes()). These aesthetics can be set for all layers of the plot (i.e., defined in the plot as a
+                                 whole) or can be set individually for each geom in a plot (Figure 4.6). We will learn more
+                                 about geoms and aesthetics in the following sections.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 122                                                                                                                28/02/2012 8:06:11 PM
+

@@ -1,0 +1,62 @@
+     822                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            R’s Souls’ Tip 18.1              Other CrossTable() options 2
+
+
+            The CrossTable() function has several other options that you might find useful (execute ?CrossTable to investigate
+            further):
+
+                • digits = x: You can specify the number of digits after the decimal point for cell proportions in the output.
+                • mcnemar = TRUE: This option will produce the results of McNemar’s test. This tests differences between
+                  two related groups when nominal data have been collected. It’s typically used when we’re looking for
+                  changes in people’s scores and it compares the proportion of people who changed their response in one
+                  direction (i.e., scores increased) to those who changed in the opposite direction (scores decreased). So,
+                  this test needs to be used when we’ve got two related dichotomous variables.
+                • prop.c = FALSE: This stops the column proportions being displayed in the output.
+                • prop.t = FALSE: This stops the total proportions being displayed in the output.
+                • prop.chisq = FALSE: This stops the chi-square proportions being displayed in the output.
+                • resid = TRUE: This produces Pearson residuals in the resulting contingency table.
+                • sresid = TRUE: This produces standardized residuals in the resulting contingency table.
+                • asresid = TRUE: This produces adjusted standardized residuals in the resulting contingency table.
+                • Format = “SAS”/“SPSS”: This sets the output to mimic that of SAS (default) or SPSS. To see residuals you
+                  need to set the format to SPSS.
+
+
+
+                                 (expected = TRUE) and standardized residuals (sresid = TRUE in combination with format
+                                 = “SPSS”).
+
+
+
+                                  18.6.5.   Output from the CrossTable() function 1
+                                 The output produced by R first shows the contingency table (Output 18.2). For each com-
+                                 bination of training (food or affection) we are given (in this order) the number of cats,
+                                 the expected frequency, the chi-square contribution of the cell, the row proportion, the
+                                 column proportion, the total proportion, and the standardized residual. You can adapt the
+                                 command you execute to produce a slightly simpler version of this table if you prefer – see
+                                 R’s Souls’ Tip 18.2.
+
+
+
+
+                             R’s Souls’ Tip 18.2             Simplifying the contingency table 2
+
+
+             The table in Output 18.2 has rather more information than we want: we probably need only the numbers, and the
+             proportion of cats that danced for each type of training. That is, we probably don’t need the column proportion,
+             total proportion and chi-square contribution. We can remove these by adding prop.c=FALSE, prop.t=FALSE, prop.
+             chisq=FALSE to the command (R’s Souls’ Tip 18.1), so if you find the table confusing execute:
+             CrossTable(catsData$Training, catsData$Dance, fisher = TRUE, chisq = TRUE, expected
+             = TRUE, prop.c = FALSE, prop.t = FALSE, prop.chisq = FALSE sresid = TRUE, format =
+             "SPSS")
+
+             This version of the command will result in a simpler table in the output.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 822                                                                                                              29/02/2012 6:39:45 PM
+

@@ -1,0 +1,62 @@
+     692                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  15.7.7.   Calculating an effect size 2
+                                 As I mentioned before, there isn’t an easy way to convert a chi-square statistic that has
+                                 more than one degree of freedom to an effect size r and, in any case, it’s not always that
+                                 helpful to have an effect size for a general effect like that tested by Friedman’s ANOVA.13
+                                 Therefore, it’s more sensible (in my opinion at least) to calculate effect sizes for any com-
+                                 parisons you’ve done after the ANOVA. As we saw in section 15.5.5, it’s straightforward to
+                                 get an effect size r from the Wilcoxon signed-rank test. Therefore, you could conduct some
+                                 Wilcoxon tests and get the effect sizes using the rFromWilcox() function.
+
+
+
+                                  15.7.8.   Writing and interpreting the results 1
+                                 For Friedman’s ANOVA we need only report the test statistic (which we saw earlier is
+                                 denoted by χ2),14 its degrees of freedom and its significance. So, we could report something
+                                 like:
+
+                                       ✓ The weight of participants did not significantly change over the two months of the
+                                         diet, χ2(2) = 0.20, p > .05.
+
+                                 Although with no significant initial analysis we wouldn’t report post hoc tests for these
+                                 data, in case you need to, you should say something like this:
+
+                                       ✓ The weight of participants did not significantly change over the two months of the
+                                         diet, χ2(2) = 0.20, p > .05. Post hoc tests were used with Bonferroni correction applied.
+                                         It appeared that weight didn’t significantly change from the start of the diet to one
+                                         month, (difference = 1), from the start of the diet to two months, (difference = 2),
+                                         or from one month to two months, (difference = 1). In all cases, the critical difference
+                                         (α = .05 corrected for the number of tests) was 10.71. We can conclude that the
+                                         Andikins diet, like its creator, is a complete failure.
+
+
+
+                                 CRAMMING SAM’S TIPS                             Friedman’s ANOVA
+
+
+
+           • Friedman’s ANOVA compares several conditions when the same participants take part in each condition and the resulting
+             data violate an assumption of one-way repeated-measures ANOVA.
+           • Look at the row labelled p-value. If the value is less than .05 then the conditions are significantly different.
+           • You can follow up the main analysis with post hoc tests using the friedmanmc() function. Look at the column labelled differ-
+             ences: if it says TRUE then the groups differ significantly.
+           • Report the χ2 statistic, its degrees of freedom and significance.
+           • Report the medians and their ranges (or draw a boxplot).
+
+
+                                 13
+                                   If you really want to, though, you can (as with the Kruskal–Wallis test) use the significance value of the chi-
+                                 square test statistic to find an associated value of z from a table of probability values for the normal distribution
+                                 (see Appendix) and then use the conversion to r that we’ve seen throughout this chapter.
+
+                                 14
+                                      You might also see it denoted as χ2F.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 692                                                                                                                             29/02/2012 6:32:54 PM
+

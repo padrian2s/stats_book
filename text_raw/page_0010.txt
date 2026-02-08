@@ -1,0 +1,59 @@
+                 CONTENTS                                                                                           ix
+
+
+
+                         6.6.    Partial correlation 2                                                234
+                                 6.6.1.     The theory behind part and partial correlation 2          234
+                                 6.6.2.     Partial correlation using R 2                             235
+                                 6.6.3      Semi-partial (or part) correlations 2                     237
+                         6.7.    Comparing correlations 3                                             238
+                                 6.7.1.     Comparing independent rs 3                                238
+                                 6.7.2.     Comparing dependent rs 3                                  239
+                         6.8.    Calculating the effect size 1                                        240
+                         6.9.    How to report correlation coefficents 1                              240
+                                 What have I discovered about statistics? 1                           242
+                                 R packages used in this chapter                                      243
+                                 R functions used in this chapter                                     243
+                                 Key terms that I’ve discovered                                       243
+                                 Smart Alex’s tasks 1                                                 243
+                                 Further reading                                                      244
+                                 Interesting real research                                            244
+
+
+                 7		 Regression                                                                       245
+                         7.1.    What will this chapter tell me? 1                                    245
+                         7.2.    An introduction to regression 1                                      246
+                                 7.2.1.     Some important information about straight lines 1         247
+                                 7.2.2.     The method of least squares 1                             248
+                                 7.2.3.	Assessing the goodness of fit: sums of squares, R and R2 1   249
+                                 7.2.4.     Assessing individual predictors 1                         252
+                         7.3.    Packages used in this chapter 1                                      253
+                         7.4.    General procedure for regression in R 1                              254
+                                 7.4.1.     Doing simple regression using R Commander 1               254
+                                 7.4.2.     Regression in R 1                                         255
+                         7.5.    Interpreting a simple regression 1                                   257
+                                 7.5.1.     Overall fit of the object model 1                         258
+                                 7.5.2.     Model parameters 1                                        259
+                                 7.5.3.     Using the model 1                                         260
+                         7.6.    Multiple regression: the basics 2                                    261
+                                 7.6.1.     An example of a multiple regression model 2               261
+                                 7.6.2.     Sums of squares, R and R2 2                               262
+                                 7.6.3.     Parsimony-adjusted measures of fit 2                      263
+                                 7.6.4.     Methods of regression 2                                   263
+                         7.7.    How accurate is my regression model? 2                               266
+                                 7.7.1.     Assessing the regression model I: diagnostics 2           266
+                                 7.7.2.     Assessing the regression model II: generalization 2       271
+                         7.8.    How to do multiple regression using R Commander and R 2              276
+                                 7.8.1.     Some things to think about before the analysis 2          276
+                                 7.8.2.     Multiple regression: running the basic model 2            277
+                                 7.8.3.     Interpreting the basic multiple regression 2              280
+                                 7.8.4.     Comparing models 2                                        284
+                         7.9.    Testing the accuracy of your regression model 2                      287
+                                 7.9.1.     Diagnostic tests using R Commander 2                      287
+                                 7.9.2.     Outliers and influential cases 2                          288
+
+
+
+
+00-Field_R-4368-Prelims.indd 9                                                                              29/02/2012 5:52:39 PM
+

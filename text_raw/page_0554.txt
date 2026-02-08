@@ -1,0 +1,63 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                           519
+
+
+
+
+                                  OLIVER TWISTED                       ‘This example is too similar to the one in Chapter 10’, sulks Oliver
+                                                                       as he stamps his feet on the floor. ‘It smells of rotting cabbage.’
+                                  Please Sir, can I have some          I think actually, Oliver, the stench of rotting cabbage is probably
+                                  more … contrasts?                    because you stood your Dickensian self under a window when
+                                                                       someone emptied his or her toilet bucket into the street. On the web-
+                                                                       site I’ve prepared a different (slightly more complicated) example of
+                                                                       how to specify your own contrasts to give you a bit more practice.
+
+
+
+
+                   The effect of alcohol has three levels: none, 2 pints and 4 pints. The no-alcohol group
+                is a control, so, following the advice from Chapter 10, our first contrast might compare
+                the no-alcohol group to the remaining categories (that is, all of the groups that had some
+                alcohol). We need a second contrast then to separate the two alcohol groups. The resulting
+                codes are in Table 12.3; this scenario is basically the same as the Viagra data in Chapter 10
+                so reread that chapter if you don’t understand the values in the table.
+
+
+                            Table 12.3    Orthogonal contrasts for the alcohol variable
+
+                             Group                                 Contrast1                Contrast2
+                             No Alcohol                               -2                          0
+                             2 Pints                                   1                        -1
+                             4 Pints                                   1                          1
+
+
+
+
+                   Setting contrasts for the two variables will also produce parameter estimates for the
+                interaction term. So, in this case, we’ll get not only a contrast comparing no alcohol to the
+                combined effect of 2 and 4 pints, but also one that tests whether this effect is different in
+                men and women. Similarly, contrast 2 tests whether the 2- and 4-pints groups differ, but
+                we will also get a parameter estimate that tests whether the difference between the 2- and
+                4-pints groups is affected by the gender of the participant. To set the orthogonal contrasts
+                we execute:
+                contrasts(gogglesData$alcohol)<-cbind(c(-2, 1, 1), c(0, -1, 1))
+                contrasts(gogglesData$gender)<-c(-1, 1)
+
+                  The first command sets the two contrasts for alcohol, just as we did in Chapter 10; the
+                second sets a single contrast for gender. We can check that we have set the contrast cor-
+                rectly by executing the name of the variable and looking at the contrast attribute:
+                > gogglesData$alcohol
+
+                attr(,"contrasts")
+                        [,1] [,2]
+                None      -2    0
+                2 Pints    1   -1
+                4 Pints    1    1
+                Levels: None 2 Pints 4 Pints
+
+                > gogglesData$gender
+
+
+
+
+12-Field_R-4368-Ch-12.indd 519                                                                                                     29/02/2012 6:31:33 PM
+

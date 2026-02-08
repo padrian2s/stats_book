@@ -1,0 +1,74 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                               119
+
+
+                should compare this to the more sober version in this edition, Figure 16.4). What’s wrong
+                with this graph?
+
+                     The bars have a 3-D effect: Never use 3-D plots for a graph plotting two variables: it
+                      obscures the data.2 In particular it makes it hard to see the values of the bars because
+                      of the 3-D effect. This graph is a great example because the 3-D effect makes the
+                      error bars almost impossible to read.
+                     Patterns: The bars also have patterns, which, although very pretty, merely distract the
+                      eye from what matters (namely the data). These are completely unnecessary.
+                     Cylindrical bars: What’s that all about, eh? Again, they muddy the data and distract
+                      the eye from what is important.
+                     Badly labelled y-axis: ‘number’ of what? Delusions? Fish? Cabbage-eating sea lizards
+                      from the eighth dimension? Idiots who don’t know how to draw graphs?
+
+                  Now take a look at the alternative version of this graph (Figure 4.3). Can you see what
+                improvements have been made?
+
+                    � A 2-D plot: The completely unnecessary third dimension is gone, making it much
+                      easier to compare the values across therapies and thoughts/behaviours.
+                    � The y-axis has a more informative label: We now know that it was the number of
+                      obsessive thoughts or actions per day that was being measured.
+                    � Distractions: There are fewer distractions like patterns, cylindrical bars and the like!
+                    � Minimum ink: I’ve got rid of superfluous ink by getting rid of the axis lines and by
+                      using lines on the bars rather than grid lines to indicate values on the y-axis. Tufte
+                      would be pleased.3
+
+
+                                                                   18                                                                FIGURE 4.3
+                                                                        Thoughts    Error Bars Show 95% CI
+                                                                        Actions                                                      Figure 4.2 drawn
+                                                                   16
+                                                                                                                                     properly
+                                                                   14
+
+
+
+                                          Number of Obsessive
+                                                                   12
+
+                                                                   10
+
+
+
+
+                                        Thoughts/Actions per Day
+                                                                   8
+
+                                                                   6
+
+                                                                   4
+
+                                                                   2
+
+                                                                   0
+                                                                          CBT        BT      No Treatment
+
+                                                                                   Therapy
+
+
+                2
+                  If you do 3-D plots when you’re plotting only two variables then a bearded statistician will come to your house,
+                lock you in a room and make you write Ι µυστ νοτ δο 3−∆ γραπησ 75,172 times on the blackboard. Really, they will.
+                3
+                 Although he probably over-prescribes this advice: grid lines are more often than not very useful for interpreting
+                the data.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 119                                                                                                              28/02/2012 8:06:10 PM
+

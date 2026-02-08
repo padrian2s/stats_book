@@ -1,0 +1,55 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                         503
+
+
+                   To work out what the b-values represent in this model we can do the same as we did for
+                the t-test and one-way ANOVA; that is, look at what happens when we insert values of
+                our predictors (gender and alcohol). To begin with, let’s see what happens when we look
+                at men who had no alcohol. In this case, the value of gender is 0, the value of alcohol is 0
+                and the value of interaction is also 0. The outcome we predict (as with one-way ANOVA)
+                is the mean of this group (66.875), so our model becomes:
+
+
+                    attractiveness i = (b0 + b1genderi + b2 alcoholi + b3 interaction i ) + ε i
+                             X Men , None = b0 + (b1 × 0) + (b2 × 0) + (b3 × 0)
+                                        b0 = X Men , None
+                                        b0 = 66.875
+
+                So, the constant b0 in the model represents the mean of the group for which all variables
+                are coded as 0. As such it’s the mean value of the base category (in this case men who had
+                no alcohol).
+                  Now, let’s see what happens when we look at females who had no alcohol. In this case,
+                the gender variable is 1 and the alcohol and interaction variables are still 0. Also remember
+                that b0 is the mean of the men who had no alcohol. The outcome is the mean for women
+                who had no alcohol. Therefore, the equation becomes:
+
+                    X Women , None = b0 + (b1 × 1) + (b2 × 0) + (b3 × 0)
+                    X Women , None = b0 + b1
+                    X Women , None = X Men , None + b1
+                                  b1 = X Women , None − X Men , None
+                                  b1 = 60.625 − 66.875
+                                  b1 = − 6.25
+
+                So, b1 in the model represents the difference between men and women who had no alcohol.
+                More generally we can say it’s the effect of gender for the base category of alcohol (the base
+                category being the one coded with 0, in this case no alcohol).
+                  Now let’s look at males who had 4 pints of alcohol. In this case, the gender variable is 0,
+                the alcohol variable is 1 and the interaction variable is still 0. We can also replace b0 with
+                the mean of the men who had no alcohol. The outcome is the mean for men who had 4
+                pints. Therefore, the equation becomes:
+
+                    X Men , 4 P int s = b0 + (b1 × 0) + (b2 × 1) + (b3 × 0)
+                    X Men , 4 P int s = b0 + b2
+                    X Men , 4 P int s = X Men , None + b2
+                                 b2 = X Men , 4 P int s − X Men , None
+                                 b2 = 35.625 − 66.875
+                                 b2 = − 31.25
+
+                So, b2 in the model represents the difference between having no alcohol and 4 pints in
+                men. Put more generally, it’s the effect of alcohol in the base category of gender (i.e., the
+                category of gender that was coded with a 0, in this case men).
+
+
+
+
+12-Field_R-4368-Ch-12.indd 503                                                                                   29/02/2012 6:31:21 PM
+

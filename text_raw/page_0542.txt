@@ -1,0 +1,59 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                          507
+
+
+                The grand variance is simply the variance of all scores when we ignore the group to which
+                they belong. So if we treated the data as one big group it would look as follows:
+
+
+                                      65           50              70   45       55      30
+                                      70           55              65   60       65      30
+                                      60           80              60   85       70      30
+                                      60           65              70   65       55      55
+                                      60           70              65   70       55      35
+                                      55           75              60   70       60      20
+                                      60           75              60   80       50      45
+                                      55           65              50   60       50      40
+                                                            Grand mean = 58.33
+
+
+
+                If we calculate the variance of all of these scores, we get 190.78 (try this on your calculator
+                if you don’t trust me). We used 48 scores to generate this value, and so N is 48. As such
+                the equation becomes:
+
+                    SST = sgrand
+                           2
+                                 ( N − 1)
+                         = 190.78(48 − 1)
+                         = 8966.66
+
+
+                The degrees of freedom for this SS will be N − 1, or 47.
+
+
+
+                  12.4.2.   The model sum of squares (SSM) 2
+                The next step is to work out the model sum of squares. As I suggested earlier, this sum of
+                squares is then further broken into three components: variance explained by the first inde-
+                pendent variable (SSA), variance explained by the second independent variable (SSB) and
+                variance explained by the interaction of these two variables (SSA × B).
+                   Before we break down the model sum of squares into its component parts, we must first
+                calculate its value. We know we have 8966.66 units of variance to be explained, and our
+                first step is to calculate how much of that variance is explained by our experimental manipu-
+                lations overall (ignoring which of the two independent variables is responsible). When we
+                did one-way ANOVA we worked out the model sum of squares by looking at the difference
+                between each group mean and the overall mean (see section 10.2.6). We can do the same
+                here. We effectively have six experimental groups if we combine all levels of the two inde-
+                pendent variables (three doses for the male participants and three doses for the females).
+                So, given that we have six groups of different people we can then apply the equation for the
+                model sum of squares that we used for one-way ANOVA (equation (10.5)):
+
+                                 k
+                    SSM = ∑ nk ( xk − xgrand )2
+                             n =1
+
+
+
+
+12-Field_R-4368-Ch-12.indd 507                                                                                    29/02/2012 6:31:23 PM
+

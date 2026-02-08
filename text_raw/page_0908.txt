@@ -1,0 +1,58 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                         873
+
+
+
+                19.6. Multilevel modelling in R 4
+                Multilevel modelling can be done with specialist software such as MLwiN and HLM.
+                There are several excellent books that compare R with various other packages (Tabachnick
+                & Fidell, 2001; Twisk, 2006). R is more versatile than packages such as SPSS in that it can
+                do multilevel modelling when the outcome variable is categorical. However, the packages
+                that do multilevel models in R do not currently produce bootstrap estimates of the model
+                parameters, and these can be a very useful way to circumvent pesky distributional assump-
+                tions (see section 5.8.4).
+                   We saw in section 19.4.1 that it is useful to build up models starting with a ‘basic’ model
+                in which all parameters are fixed and then add random coefficients as appropriate before
+                exploring confounding variables. We will take this approach in our example.
+
+
+
+                  19.6.1.   Packages for multilevel modelling in R 1
+                There are several packages that can be used for multilevel models. Two of the most used
+                are: nlme (Pinheiro, Bates, DebRoy, Sarkar, & R Development Core Team, 2010) and lme4
+                (Bates & Maechler, 2010). I am going to focus on the package nlme (non linear mixed
+                effect) because, unlike lme4, it enables you to model the covariance structure, which will be
+                useful when we come to look at growth models towards the end of the chapter.
+                   For the examples in this chapter you will need the packages car (to recode variables), nlme
+                (for the multilevel analysis), ggplot2 (for graphs), and reshape (to restructure the data). If you do
+                not have these packages installed, you can install them by executing the following commands:
+                install.packages("car"); install.packages("ggplot2"); install.
+                packages("nlme"); install.packages("reshape")
+
+                You then need to load these packages by executing the commands:
+                library(car); library(ggplot2); library(nlme); library(reshape)
+
+
+
+
+                  19.6.2.   Entering the data 2
+                Data entry depends a bit on the type of multilevel model that you wish to run: the data
+                layout is slightly different when the same variables are measured at several points in time.
+                However, we will look at the case of repeated-measures data in a second example. In this
+                first example, the situation we have is very much like multiple regression in that data from
+                each person who had surgery are not measured over multiple time points. Figure 19.7
+                shows the data layout. Each row represents a case of data (in this case a person who had
+                surgery). Their scores on the various variables are simply entered in different columns. So,
+                for example, the first person was 31 years old, had a BDI score of 12, was in the waiting
+                list control group (Surgery = 0) at clinic 1, was female (Gender = 0) and was waiting for
+                surgery to change her appearance (Reason = 0).
+                   To access these data we need to create a dataframe, which I have called surgeryData,
+                that contains the data from the file CosmeticSurgery.dat. This file stores the data as tab-
+                delimited text, so we can import it into the dataframe using the following command (I’m
+                assuming as always that you have set the working directory to be where the file is stored):
+                surgeryData = read.delim("Cosmetic Surgery.dat",                  header = TRUE)
+
+
+
+
+19-Field_R-4368-Ch-19.indd 873                                                                                          29/02/2012 6:00:32 PM
+

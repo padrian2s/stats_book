@@ -1,0 +1,84 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                                                                                                        297
+
+
+                                                                      Normality Assumed                                                                              Non-Normal                                 FIGURE 7.17
+                                                            Histogram of album2$studentized.residuals                                                           Histogram of Outcome
+                                                                                                                                                                                                                Histograms
+                                                                                                                                                    40                                                          and Q-Q plots
+                                                       40
+                                                                                                                                                                                                                of normally
+                                                       30
+                                                                                                                                                    30                                                          distributed
+                                                                                                                                                                                                                residuals (left-
+                            Frequency                                                                                    Frequency
+                                                                                                                                                    20
+                                                       20                                                                                                                                                       hand side) and
+                                                                                                                                                                                                                non-normally
+                                                       10                                                                                           10
+                                                                                                                                                                                                                distributed
+                                                        0                                                                                           0
+                                                                                                                                                                                                                residuals (right-
+                                                              −3          −2   −1      0       1       2       3                                          −2    −1       0          1       2       3           hand side)
+                                                                     album2$studentized.residuals                                                                            Outcome
+
+
+                                                                                    Normal Q-Q                                                                           Normal Q-Q
+
+
+                                                        3                                                      169                                   3                                               200
+                                                                                                                                                                                                      199
+                                                                                                                                                                                                    198
+
+
+
+
+                              Standardized residuals                                                                       Standardized residuals
+                                                        2                                                                                            2
+
+                                                        1
+                                                                                                                                                    1
+                                                        0
+                                                                                                                                                    0
+                                                       −1
+                                                                                                                                                    −1
+                                                       −2
+                                                                     47
+                                                                  164
+
+                                                             −3           −2   −1          0       1       2         3                                   −3    −2      −1       0       1       2           3
+                                                                          Theoretical Quantiles                                                                      Theoretical Quantiles
+                                                                  Im(sales ~ adverts + airplay + attract)                                                            Im(outcome ~ pred3)
+
+
+
+
+                into this function and it will plot us a histogram. We saved the studentized residuals in our
+                dataframe earlier so we could enter this variable into the function and execute it:
+                hist(album2$studentized.residuals)
+
+                If you haven’t saved the studentized residuals into your dataframe you can generate the
+                same plot by entering the rstudent() function that we used earlier directly into hist():
+                hist(rstudent(albumSales.3))
+
+                Figure 7.17 shows the histogram of the data for the current example (left-hand side). The
+                histogram should look like a normal distribution (a bell-shaped curve). For the record com-
+                pany data, the distribution is roughly normal. Compare this histogram to the non-normal
+                histogram next to it and it should be clear that the non-normal distribution is skewed
+                (asymmetrical). So, you should look for a distribution that has the same shape as the one
+                for the album sales data: any deviation from this shape is a sign of non-normality – the
+                greater the deviation, the more non-normally distributed the residuals. For both the histo-
+                gram and normal Q-Q plots, the non-normal examples are extreme cases and you should
+                be aware that the deviations from normality are likely to be subtler.
+                   We could summarize by saying that the model appears, in most senses, to be both accu-
+                rate for the sample and generalizable to the population. Therefore, we could conclude
+                that in our sample advertising budget and airplay are fairly equally important in predicting
+                album sales. Attractiveness of the band is a significant predictor of album sales but is less
+                important than the other two predictors (and probably needs verification because of pos-
+                sible heteroscedasticity). The assumptions seem to have been met and so we can probably
+                assume that this model would generalize to any album being released.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 297                                                                                                                                                                                          29/02/2012 5:55:34 PM
+

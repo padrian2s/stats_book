@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Graficele efectelor principale (Figurile 12.6, 12.7) si contrastele</h2>
+  <p>Pagina prezinta graficele efectelor principale ale alcoolului si genului si introduce interpretarea contrastelor.</p>
+
+  <div class="figure-box">
+    <strong>Figura 12.6 - Efectul principal al alcoolului</strong>:
+    Medii marginale: None=63.75, 2 Pints=64.69, 4 Pints=46.56.
+    Scadere dramatica la 4 pints. Pattern-ul sugereaza un efect de prag: 2 pints nu afecteaza, 4 pints da.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 12.7 - Efectul principal al genului</strong>:
+    Medii marginale: Female=60.21, Male=56.46.
+    Diferenta mica (3.75 puncte), nesemnificativa. Genul singur nu afecteaza selectia partenerilor (cand ignoram alcoolul).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 12.5 - Contrastele planificate</strong>:
+    summary.lm(gogglesModel) afiseaza toti coeficientii modelului, inclusiv contrastele pentru efecte principale si interactiune.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele efectelor principale arata pattern-urile "colapsate" (mediind peste celelalte niveluri). Efectul principal al alcoolului este dominat de scaderea la 4 pints. Efectul principal al genului este nesemnificativ deoarece media barbatilor este trasa in jos de scorul lor foarte mic la 4 pints.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Graficele efectelor principale trebuie interpretate MEREU in contextul interactiunii. Daca interactiunea este semnificativa, graficele efectelor principale pot fi inselatoare. Graficul de interactiune (care arata linii separate per grup) este mai informativ.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>La raportare, prezentati graficul de interactiune si doar mentionati efectele principale. Daca interactiunea este semnificativa, focalizati-va pe ea. Daca interactiunea nu este semnificativa, focalizati-va pe efectele principale semnificative.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+     698                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                             the same: the more tests we conduct on the same data, the more we inflate the
+           Why not do lots
+            of ANOVAs?
+                                             familywise error rate (see section 10.2.1). The more dependent variables we
+                                             have measured, the more ANOVAs we would need to conduct and the greater
+                                             the chance of making a Type I error.
+                                                However, there are other reasons for preferring MANOVA to several
+                                             ANOVAs. For one thing, there is important additional information that is
+                                             gained from a MANOVA. If separate ANOVAs are conducted on each depen-
+                                             dent variable, then any relationship between dependent variables is ignored.
+                                             As such, we lose information about any correlations that might exist between
+                                 the dependent variables. MANOVA, by including all dependent variables in the same
+                                 analysis, takes account of the relationship between outcome variables. Related to this
+                                 point, ANOVA can tell us only whether groups differ along a single dimension, whereas
+                                 MANOVA has the power to detect whether groups differ along a combination of dimen-
+                                 sions. For example, ANOVA tells us how scores on a single dependent variable distinguish
+                                 groups of participants (so, for example, we might be able to distinguish people who are
+                                 married, living together or single by their happiness). MANOVA incorporates information
+                                 about several outcome measures and, therefore, informs us of whether groups of partici-
+                                 pants can be distinguished by a combination of scores on several dependent measures. For
+                                 example, ‘happiness’ is a complex construct, so we might want to measure participants’
+                                 happiness with work, socially, sexually and within themselves (self-esteem). It may not be
+                                 possible to distinguish people who are married, living together or single only by their hap-
+                                 piness at work, but they might be distinguished by a combination of their happiness across
+                                 all four domains: work, social, sexual, and the self. So, in this sense MANOVA has greater
+
+
+
+                                                                        high intercorrelations is in most cases greater than that
+                                                                        for moderate intercorrelations, and in some cases it is
+                                                                        dramatically higher’ (p. 736). These findings are slightly
+                                                                        contradictory, which leaves us with the puzzling conun-
+                                                                        drum of what, exactly, the relationship is between power
+                                                                        and intercorrelation of the dependent variables. Luckily,
+                                                                        Cole, Maxwell, Arvey, and Salas (1994) have done a great
+                      JANE SUPERBRAIN 16.1                              deal to illuminate this relationship. They found that the
+                                                                        power of MANOVA depends on a combination of the
+                        The power of MANOVA 3                           correlation between dependent variables and the effect
+                                                                        size to be detected. In short, if you are expecting to find
+                                                                        a large effect, then MANOVA will have greater power if
+        I mentioned in the previous section that MANOVA had             the measures are somewhat different (even negatively
+        greater power than ANOVA to detect effects because it           correlated) and if the group differences are in the same
+        could take account of the correlations between depend-          direction for each measure. If you have two dependent
+        ent variables (Huberty & Morris, 1989). However, the            variables, one of which exhibits a large group difference,
+        issue of power is more complex than alluded to by my            and one of which exhibits a small or no group differ-
+        simple statement. Ramsey (1982) found that as the               ence, then power will be increased if these variables are
+        correlation between dependent variables increased,              highly correlated. The take-home message from Cole et
+        the power of MANOVA decreased. This led Tabachnick              al.’s work is that if you are interested in how powerful the
+        and Fidell (2007) to recommend that MANOVA ‘works               MANOVA is likely to be you should consider not just the
+        best with highly negatively correlated DVs, and accept-         intercorrelation of dependent variables but also the size
+        ably well with moderately correlated DVs in either direc-       and pattern of group differences that you expect to get.
+        tion’ and that ‘MANOVA also is wasteful when DVs are            However, it should be noted that Cole et al.’s work is lim-
+        uncorrelated’ (p. 268). In contrast, Stevens’s (1980)           ited to the case where two groups are being compared,
+        investigation of the effect of dependent variable cor-          and power considerations are more complex in multiple-
+        relations on test power revealed that ‘the power with           group situations.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 698                                                                                                               29/02/2012 6:33:24 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                    417
+
+
+                   Finally, in most social science research we use at least one control condition, and in the
+                vast majority of experimental designs we predict that the experimental conditions will dif-
+                fer from the control condition (or conditions). As such, the biggest hint that I can give you
+                is that when planning comparisons the chances are that your first contrast should be one
+                that compares all of the experimental groups with the control group (or groups). Once you
+                have done this first comparison, any remaining comparisons will depend upon which of
+                the experimental groups you predict will differ.
+                   To illustrate these principles, Figures 10.6 and 10.7 show the contrasts that might be
+                done in a four-group experiment. The first thing to notice is that in both scenarios there
+                are three possible comparisons (one less than the number of groups). Also, every contrast
+                compares only two chunks of variance. What’s more, in both scenarios the first contrast is
+                the same: the experimental groups are compared against the control group or groups. In
+                Figure 10.6 there was only one control condition and so this portion of variance is used
+                only in the first contrast (because it cannot be broken down any further). In Figure 10.7
+                there were two control groups, and so the portion of variance due to the control conditions
+                (contrast 1) can be broken down again so as to see whether or not the scores in the control
+                groups differ from each other (contrast 3).
+                   In Figure 10.6, the first contrast contains a chunk of variance that is due to the three
+                experimental groups and this chunk of variance is broken down by first looking at whether
+                groups E1 and E2 differ from E3 (contrast 2). It is equally valid to use contrast 2 to com-
+                pare groups E1 and E3 to E2, or to compare groups E2 and E3 to E1. The exact compari-
+                son that you choose depends upon your hypotheses. For contrast 2 in Figure 10.6 to be
+                valid we need to have a good reason to expect group E3 to be different from the other
+                two groups. The third comparison in Figure 10.6 depends on the comparison chosen for
+
+
+
+
+                                                                                                                FIGURE 10.6
+                                                            SSM                                                 Partitioning
+                                            Variance Explained by the Experiment
+                                                                                                                variance
+                                               Four Groups: E1, E2, E3 and C1
+                                                                                                                for planned
+                                                                                                                comparisons
+                                                                                                                in a four-group
+                                                                                                                experiment using
+                                                                                                                one control
+                                                                                                                group
+                                         Experimental Groups                     Control Group   Contrast 1
+                                            E1, E2 and E3                             C1
+
+
+
+
+                                                                                                 Contrast 2
+                                         E1 and E2               E3
+
+
+
+
+                                                                                                 Contrast 3
+                                    E1               E2
+
+
+
+
+10-Field_R-4368-Ch-10.indd 417                                                                                         29/02/2012 6:16:39 PM
+

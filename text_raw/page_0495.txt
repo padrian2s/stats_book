@@ -1,0 +1,59 @@
+     460                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                      were encouraging and supporting of questions and comments. I took three statistics
+                                      courses where I taught the same material. For one group of students I wandered
+                                      around with a large cane and beat anyone who asked daft questions or got questions
+                                      wrong (punish). In the second group I used my normal teaching style, which is to
+                                      encourage students to discuss things that they find difficult and to give anyone work-
+                                      ing hard a nice sweet (reward). The final group I remained indifferent to and neither
+                                      punished nor rewarded students’ efforts (indifferent). As the dependent measure I
+                                      took the students’ exam marks (percentage). Based on theories of operant condition-
+                                      ing, we expect punishment to be a very unsuccessful way of reinforcing learning, but
+                                      we expect reward to be very successful. Therefore, one prediction is that reward will
+                                      produce the best learning. A second hypothesis is that punishment should actually
+                                      retard learning such that it is worse than an indifferent approach to learning. The
+                                      data are in the file Teach.dat. Carry out a one-way ANOVA and use planned compari-
+                                      sons to test the hypotheses that: (1) reward results in better exam results than either
+                                      punishment or indifference; and (2) indifference will lead to significantly better exam
+                                      results than punishment. 2
+                                 MM   Task 2: Earlier in this chapter we encountered some data relating to children’s inju-
+                                      ries while wearing superhero costumes. Children reporting to the emergency centre
+                                      at hospitals had the severity of their injury (injury) assessed (on a scale from 0, no
+                                      injury, to 100, death). In addition, a note was taken of which superhero costume they
+                                      were wearing (hero): Spiderman, Superman, the Hulk or a Teenage Mutant Ninja
+                                      Turtle. Use one-way ANOVA and multiple comparisons to test the hypotheses that
+                                      different costumes are associated with more severe injuries. 2
+                                 MM   Task 3: In Chapter 15 (section 15.6) there are some data looking at whether eating
+                                      soya meals reduces your sperm count. Have a look at this section, access the data for
+                                      that example, but analyse them with ANOVA. What’s the difference between what
+                                      you find and what is found in section 15.6.4? Why do you think this difference has
+                                      arisen? 2
+                                 MM   Task 4: Students (and lecturers for that matter) love their mobile phones, which is
+                                      rather worrying given some recent controversy about links between mobile phone
+                                      use and brain tumours. The basic idea is that mobile phones emit microwaves, and
+                                      so holding one next to your brain for large parts of the day is a bit like sticking your
+                                      brain in a microwave oven and hitting the ‘cook until well done’ button. If we wanted
+                                      to test this experimentally, we could get six groups of people and strap a mobile
+                                      phone to their heads (so that they can’t remove it). Then, by remote control, we turn
+                                      the phones on for a certain amount of time each day. After 6 months, we measure the
+                                      size of any tumour (in mm3) close to the site of the phone antenna (just behind the
+                                      ear). The six groups experienced 0, 1, 2, 3, 4 or 5 hours per day of phone microwaves
+                                      for 6 months. The data are in Tumour.dat (from Field & Hole, 2003, so there is a
+                                      very detailed answer in there). 2
+                                 MM   Task 5: Using the Glastonbury data from Chapter 7 (GlastonburyFestivalRegression.
+                                      dat), carry out a one-way ANOVA on the data to see if the change in hygiene (change)
+                                      is significantly different across people with different musical tastes (music). Do a
+                                      contrast to compare each group against ‘No Affiliation’. Compare the results to those
+                                      described in section 7.12. 2
+                                 MM   Task 6: Labcoat Leni’s Real Research 15.2 describes an experiment (Çetinkaya &
+                                      Domjan, 2006) on quails with fetishes for terrycloth objects (really, it does). In this
+                                      example, you are asked to analyse two of the variables that they measured with a
+                                      Kruskal–Wallis test. However, there were two other outcome variables (time spent
+                                      near the terrycloth object and copulatory efficiency). These data can be analysed
+
+
+
+
+10-Field_R-4368-Ch-10.indd 460                                                                                                             29/02/2012 6:17:13 PM
+

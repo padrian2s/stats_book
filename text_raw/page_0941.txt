@@ -1,0 +1,64 @@
+     906                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+             (Continued)
+
+                 To measure how attractive men found women in an ecologically valid way, they came up with the ingenious idea
+             of collecting data from women working at lap-dancing clubs. These women maximize their tips from male visitors
+             by attracting more dances. In effect the men ‘try out’ several dancers before choosing a dancer for a prolonged
+             dance. For each dance the male pays a ‘tip’. Therefore, the greater the number of men choosing a particular
+             woman, the more her earnings will be. As such, each dancer’s earnings are a good index of how attractive the
+             male customers have found her. Miller and his colleagues argued, therefore, that if women do have an estrus
+             phase then they will be more attractive during this phase and therefore earn more money. This study is a brilliant
+             example of using a real-world phenomenon to address an important scientific question in an ecologically valid way.
+                 The data for this study are in the file Miller et al. (2007).dat. The researchers collected data via a website
+             from several dancers (ID), who provided data for multiple lap-dancing shifts (so for each person there are sev-
+             eral rows of data). They also measured what phase of the menstrual cycle the women were in at a given shift
+             (Cyclephase), and whether they were using hormonal contraceptives (Contraceptive) because this would
+             affect their cycle. The outcome was their earnings on a given shift in dollars (Tips).
+                 A multilevel model can be used here because the data are unbalanced: the women differed in the number of
+             shifts they provided data for (the range was 9 to 29 shifts); multilevel models can handle this problem.
+                              Labcoat Leni wants you to carry out a multilevel model to see whether Tips can be predicted
+                          from Cyclephase, Contraceptive and their interaction. Is the ‘estrus-hidden’ hypothesis supported?
+                          Answers are in the additional material on the companion website (or look at page 378 in the original
+                          article).
+
+
+
+
+                                 19.8. How to report a multilevel model 3
+                                 Specific advice on reporting multilevel models is hard to come by. Also, the models themselves
+                                 can take on so many forms that giving standard advice is hard. If you have built up your model
+                                 from one with only fixed parameters to one with a random intercept, and then random slope,
+                                 it is advisable to report all stages of this process (or at the very least report the fixed-effects-
+                                 only model and the final model). For any model you need to say something about the random
+                                 effects. For the final model of the cosmetic surgery example you could write something like:
+
+                                    ✓ The relationship between surgery and quality of life showed significant variance in
+                                      intercepts across participants, SD = 5.48 (95% CI: 3.31, 9.07), χ2(1) = 107.65, p <
+                                      .0001. In addition, the slopes varied across participants, SD = 5.42 (3.13, 9.37), χ2
+                                      (2) = 38.87, p < .0001, and the slopes and intercepts were negatively and significantly
+                                      correlated, cor = −.95 (−.99, −.60).
+                                   For the model itself, you have two choices. The first is to report the results in the text,
+                                 with the b-values, ts and degrees of freedom for the fixed effects, and then report the
+                                 parameters for the random effects in the text as well. The second is to produce a table of
+                                 parameters as you would for regression. For example, we might report our cosmetic sur-
+                                 gery example as follows:
+                                    ✓ Quality of life before surgery significantly predicted quality of life after surgery, b
+                                      = 0.31, t(262) = 5.75, p < .001, surgery did not significantly predict quality of life,
+                                      b = −3.19, t(262) = −1.46, p = .15, but the reason for surgery, b = −3.52, t(262) = −3.08,
+                                      p < .01, and the interaction of the reason for surgery and surgery, b = 4.22, t(262) =
+                                      2.48, p < .05, both did significantly predict quality of life. This interaction was broken
+                                      down by conducting separate multilevel models on the ‘physical reason’ and ‘attrac-
+                                      tiveness reason’. The models specified were the same as the main model but excluded
+                                      the main effect and interaction term involving the reason for surgery. These analyses
+                                      showed that for those operated on only to change their appearance, surgery almost
+                                      significantly predicted quality of life after surgery, b = −4.31, t(87) = −1.89, p = .06:
+
+
+
+
+19-Field_R-4368-Ch-19.indd 906                                                                                                                  29/02/2012 6:00:50 PM
+

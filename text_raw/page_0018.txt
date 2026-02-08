@@ -1,0 +1,58 @@
+                CONTENTS                                                                                      xvii
+
+
+                                 16.5.2. Choosing a test statistic 3                            718
+                                 16.5.3. Follow-up analysis 3                                   719
+                         16.6. MANOVA using R 2                                                 719
+                                 16.6.1. Packages for factorial ANOVA in R 1                    719
+                                 16.6.2. General procedure for MANOVA 1                         720
+                                 16.6.3. MANOVA using R Commander 2                             720
+                                 16.6.4. Entering the data 2                                    720
+                                 16.6.5. Exploring the data 2                                   722
+                                 16.6.6. Setting contrasts 2                                    728
+                                 16.6.7. The MANOVA model 2                                     728
+                                 16.6.8. Follow-up analysis: univariate test statistics 2       731
+                                 16.6.9. Contrasts 3                                            732
+                         16.7. Robust MANOVA 3                                                  733
+                         16.8. Reporting results from MANOVA 2                                  737
+                         16.9. Following up MANOVA with discriminant analysis 3                 738
+                         16.10. Reporting results from discriminant analysis 2                  743
+                         16.11. Some final remarks 4                                            743
+                                 16.11.1. The final interpretation 4                            743
+                                 16.11.2. Univariate ANOVA or discriminant analysis?            745
+                         What have I discovered about statistics? 2                             745
+                         R packages used in this chapter                                        746
+                         R functions used in this chapter                                       746
+                         Key terms that I’ve discovered                                         747
+                         Smart Alex’s tasks                                                     747
+                         Further reading                                                        748
+                         Interesting real research                                              748
+
+
+                17 Exploratory factor analysis                                                  749
+                         17.1.    What will this chapter tell me? 1                             749
+                         17.2.    When to use factor analysis 2                                 750
+                         17.3.    Factors 2                                                     751
+                                  17.3.1. Graphical representation of factors 2                 752
+                                  17.3.2. Mathematical representation of factors 2              753
+                                  17.3.3. Factor scores 2                                       755
+                                  17.3.4. Choosing a method 2                                   758
+                                  17.3.5. Communality 2                                         759
+                                  17.3.6. Factor analysis vs. principal components analysis 2   760
+                                  17.3.7. Theory behind principal components analysis 3         761
+                                  17.3.8. Factor extraction: eigenvalues and the scree plot 2   762
+                                  17.3.9. Improving interpretation: factor rotation 3           764
+                         17.4.    Research example 2                                            767
+                                  17.4.1. Sample size 2                                         769
+                                  17.4.2. Correlations between variables 3                      770
+                                  17.4.3. The distribution of data 2                            772
+                         17.5.    Running the analysis with R Commander                         772
+                         17.6.    Running the analysis with R                                   772
+                                  17.6.1. Packages used in this chapter 1                       772
+                                  17.6.2. Initial preparation and analysis                      772
+
+
+
+
+00-Field_R-4368-Prelims.indd 17                                                                       29/02/2012 5:52:47 PM
+

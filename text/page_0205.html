@@ -1,0 +1,25 @@
+<div class="page-content">
+  <h2>Vizualizarea Normalității — Histograme cu Curba Normală</h2>
+
+  <p>Pagina folosește datele de la festivalul Download pentru a demonstra verificarea vizuală a normalității prin histograme suprapuse cu curba normală.</p>
+
+  <div class="highlight-box">
+    <strong>Datele utilizate:</strong> DownloadFestival.dat — scorurile de igienă pe 3 zile de festival, cu outlierul corectat din Capitolul 4.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Primul pas în verificarea normalității este vizualizarea distribuției. Suprapunerea unei curbe normale peste histogramă permite compararea vizuală a distribuției reale cu cea teoretică. Devierile evidente (asimetrie, bimodalitate) sunt ușor de detectat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Este important să folosiți versiunea corectată a datelor (fără outlierul de 20). Outlierii extremi distorsionează distribuția și fac verificarea normalității nesemnificativă. Eliminarea sau corectarea outlierilor trebuie făcută ÎNAINTE de verificarea presupunerilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Histograma cu curbă normală suprapusă se creează adăugând stat_function(fun = dnorm) la histogramă. Parametrii args trebuie să specifice media și deviația standard ale variabilei analizate. Na.rm = TRUE exclude valorile lipsă din calcul.</p>
+    </div>
+  </div>
+</div>

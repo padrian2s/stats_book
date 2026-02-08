@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Grafice de diagnostic ANOVA si testul Welch F</h2>
+  <p>Pagina prezinta graficele de diagnostic generate automat de plot(model) si introduce testul Welch F pentru situatii cu variante inegale.</p>
+
+  <div class="figure-box">
+    <strong>Figura 10.13</strong>: Doua grafice de diagnostic: (1) Residuals vs Fitted - verifica homogenitatea variantelor (nu ar trebui sa aiba forma de palnie); (2) Normal Q-Q - verifica normalitatea reziduurilor (punctele ar trebui sa urmeze linia diagonala).
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 10.1</strong>: ANOVA produce intotdeauna un test bilateral. Nu puteti imparti p la 2 pentru un test unilateral deoarece cu mai mult de 2 grupuri nu puteti formula o ipoteza directionala.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Welch's F (Output 10.6)</strong>: oneway.test(libido ~ dose, data = viagraData). Rezultat: F(2, 7.94) = 4.32, p = .054. Gradele de libertate ale erorii sunt ajustate. Pentru aceste date, Welch's F este marginal nesemnificativ.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele de diagnostic arata ca punctele sunt distribuite relativ uniform (bun pentru homogenitate), dar Q-Q plot-ul sugereaza abateri de la normalitate. Welch's F ajusteaza gradele de libertate (de la 12 la 7.94) si produce un p marginal mai mare (.054 vs .025). Pentru aceste date nu am avea nevoie de Welch's F deoarece Levene nu e semnificativ.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Welch's F este mai conservator decat F standard: ajusteaza df reziduale in jos, crescand pragul de semnificatie. Este recomandat cand variantele grupurilor sunt inegale. Nota importanta: testul Levene depinde de dimensiunea esantionului - in esantioane mici poate rata diferente reale, in esantioane mari poate gasi diferente triviale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi plot(model) dupa fiecare ANOVA pentru verificarea vizuala a presupunerilor. Daca Levene este semnificativ SAU graficele arata probleme, folositi oneway.test() pentru Welch's F. Raportati gradele de libertate ajustate cand folositi Welch's F.</p>
+    </div>
+  </div>
+</div>

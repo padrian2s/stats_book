@@ -1,0 +1,44 @@
+     118                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 consciousness at the excitement of colouring your graph bright pink (really, it’s amaz-
+                                 ing how excited my undergraduate psychology students get at the prospect of bright pink
+                                 graphs – personally I’m not a fan of pink). Much as pink graphs might send a twinge of
+                                 delight down your spine, I want to urge you to remember why you’re doing the graph –
+                                 it’s not to make yourself (or others) purr with delight at the pinkness of your graph, it’s to
+                                 present information (dull, perhaps, but true).
+                                    Tufte (2001) wrote an excellent book about how data should be presented. He points out
+                                 that graphs should, among other things:
+
+                                   MM   Show the data.
+                                   MM   Induce the reader to think about the data being presented (rather than some other
+                                        aspect of the graph, like how pink it is).
+                                   MM   Avoid distorting the data.
+                                   MM   Present many numbers with minimum ink.
+                                   MM   Make large data sets (assuming you have one) coherent.
+                                   MM   Encourage the reader to compare different pieces of data.
+                                   MM   Reveal data.
+
+                                 However, graphs often don’t do these things (see Wainer, 1984, for some examples).
+                                   Let’s look at an example of a bad graph. When searching around for the worst example
+                                 of a graph that I have ever seen, it turned out that I didn’t need to look any further than
+                                 myself – it’s in the first edition of the SPSS version of this book (Field, 2000). Overexcited
+                                 by SPSS’s ability to put all sorts of useless crap on graphs (like 3-D effects, fill effects and
+                                 so on – Tufte calls these chartjunk), I literally went into some weird orgasmic state and
+                                 produced an absolute abomination (I’m surprised Tufte didn’t kill himself just so he could
+                                 turn in his grave at the sight of it). The only consolation was that because the book was
+                                 published in black and white, it’s not pink! The graph is reproduced in Figure 4.2 (you
+
+        FIGURE 4.2
+        A cringingly bad
+        example of a
+        graph from the
+        first edition of the
+        SPSS version of
+        this book
+
+
+
+
+04-Field_R-4368-Ch-04.indd 118                                                                                                               28/02/2012 8:06:10 PM
+

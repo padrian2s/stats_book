@@ -1,0 +1,83 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                          633
+
+
+
+                                          100
+                                                                                                                          FIGURE 14.10
+                                                                                                                          Graph displaying
+                                                                                                                          looks × personality
+                                                     80                                                                   interaction 2:
+                                                                                                                          ugly vs. average,
+
+
+
+
+                             Mean Rating of Date
+                                                                                                                          high charisma vs.
+                                                     60                                                                   some charisma
+                                                                                                     Charisma
+                                                                                                       Charismatic
+                                                                                                       Average Charisma
+                                                     40
+
+
+
+                                                     20
+
+
+
+                                                      0
+
+                                                          Average Looks                   Ugly
+                                                                         Attractiveness
+
+
+
+
+                14.6.8.3. Looks × personality interaction 3: attractive vs.
+                average, dullard vs. some charisma 2
+                The third contrast for this interaction term (AttractivevsAv:DullvsAv) investigates ratings
+                of attractive compared to average looking dates, when comparing dullards to dates with
+                average charisma. This is like asking: is the difference between no charisma and average
+                charisma the same for attractive people and average-looking people? Again, the best way to
+                understand what this contrast is testing is to extract the relevant bit of the interaction graph
+                (see Figure 14.11). If you look at this you can see that the interest (as indicated by high
+                ratings) in attractive dates was higher when they had some charisma than when they were
+
+
+
+                                                                                                                          FIGURE 14.11
+                                             100
+                                                                                                                          Graph displaying
+                                                                                                                          looks × personality
+                                                     80
+                                                                                                                          interaction
+                                                                                                                          3: attractive
+                                                                                                                          vs. average,
+
+
+
+
+                               Mean Rating of Date
+                                                     60                                                                   dullard vs. some
+                                                                                                     Charisma             charisma
+                                                                                                       Averge Charisma
+                                                                                                       Dullard
+                                                     40
+
+
+
+                                                     20
+
+
+
+                                                      0
+
+                                                            Attractive               Average Looks
+                                                                         Attractiveness
+
+
+
+
+14-Field_R-4368-Ch-14.indd 633                                                                                                   28/02/2012 3:44:22 PM
+

@@ -1,0 +1,64 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                                    659
+
+
+                exact approach uses a Monte Carlo method to obtain the significance level.4 This basically
+                involves creating lots of data sets that match the sample, but instead of putting people into
+                the correct groups, it puts them into a random group. Because the people were assigned to
+                a group randomly, we know that the null hypothesis is true – so it calculates the value for
+                W, based on these data in which the null hypothesis is true. Let’s think about this – if the
+                null hypothesis is true, and the results of this analysis look like your analysis, well, that’s
+                not so good for your hypothesis. However, R doesn’t just put the people into a random
+                group and analyse them once, it then repeats it, and looks at the results again … and again
+                … and again. It does this thousands of times and looks at how often the difference that
+                appears in the data when the null hypothesis is true is as large as the difference in your data.
+                   This method is great, because we don’t need to make any assumptions about the
+                distribution,5 but it’s not so great because it takes a long time; and as the sample size
+                increases, the length of time it takes increases more and more. If your sample is big enough
+                you might actually die before you get an answer. In addition, if you have ties in the data,
+                you cannot use the exact method.
+                   With large sample sizes, you are better off using a normal approximation to calculate
+                the p-value. The normal approximation doesn’t assume that the data are normal. Instead
+                it assumes that the sampling distribution of the W statistic is normal, which means that
+                a standard error can be computed that is used to calculate a z and hence a p-value. The
+                default in R is to use a normal approximation if the sample size is larger than 40; and if you
+                have ties, you have to use a normal approximation whether you like it or not.
+                   If you use a normal approximation to calculate the p-value, you also have the option to use
+                a continuity correction.6 The reason for the continuity correction is that we’re using a normal
+                distribution, which is smooth, but a person can change in rank only by 1 (or 0.5, if there are
+                ties), which is not smooth. Therefore, the p-value using the normal approximation is a lit-
+                tle too small; the continuity correction attempts to rectify this problem but can make your
+                p-value a little too high instead. The difference that the correction makes is pretty small – there
+                is no consensus on the best thing to do. If you don’t specify, R will include the correction.
+
+
+                    15.4.2.   Inputting data and provisional analysis 1
+
+                                                  SELF-TEST
+                                                  ü See whether you can use what you have learnt about
+                                                    data entry to enter the data in Table 15.1 into R.
+
+
+
+                4
+                  If you’re wondering why it’s called the Monte Carlo method, it’s because back in the late nineteenth century
+                when Karl Pearson was trying to simulate data he didn’t have a computer to do it for him. So he used to toss
+                coins. A lot. That is, until a friend suggested that roulette wheels, if unbiased, were excellent random number
+                generators. Rather than trying to persuade the Royal Society to fund trips to Monte Carlo casinos to collect data
+                from their roulette wheels, he purchased copies of Le Monaco, a weekly Paris periodical that published exactly
+                the data that he required, at the cost of 1 franc (Pearson, 1894; Plackett, 1983). When simulated data are used
+                to test a statistical method, or to estimate a statistic, it is known as the Monte Carlo method even though we use
+                computers now and not roulette wheels.
+                5
+                  Actually it does make an assumption, but it’s a good one: it assumes that the distribution in your sample looks
+                exactly like the distribution in your sample. This assumption is, of course, true. It also explains why it has to do
+                this analysis every time you run the test, because it’s different for every sample (unlike tests like the t-test, where
+                it is assumed that the distribution is normal).
+                6
+                 If you’re reading this book out of order, the continuity correction is the same as the Yates correction that you
+                came across in Chapter 18. Or if you’re reading it in order, that you will come across in Chapter 18.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 659                                                                                                            29/02/2012 6:32:29 PM
+

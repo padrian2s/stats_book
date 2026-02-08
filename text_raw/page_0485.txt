@@ -1,0 +1,63 @@
+     450                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   MM   aov.Model is the name of a model that has already been created with the aov() func-
+                                        tion (in this case it will be viagraModel).
+                                   MM   predictor is the name of your grouping variable (in this case it will be dose
+                                        (viagraData$dose).
+                                   MM   linfct = mcp(predictor = “method”) specifies which correction you would like to apply
+                                        to your p-values. You can replace “method” in the command above with “Dunnett”,
+                                        “Tukey”, “Sequen”, “AVE”, “Changepoint”, “Williams”, “Marcus”, “McDermott”,
+                                        “UmbrellaWilliams”, and “GrandMean”.
+                                   MM   base is used only when “Dunnett” is specified. This option allows you to specify
+                                        the baseline group using a group number. In this case if we wanted the placebo as
+                                        the baseline we would use base = 1, but if we wanted the high-dose group we could
+                                        specify base = 3.
+
+                                   For the Viagra data, we can obtain Tukey post hoc tests by executing:
+                                 postHocs<-glht(viagraModel, linfct = mcp(dose = "Tukey"))
+                                 summary(postHocs)
+                                 confint(postHocs)
+
+                                 The first command creates an object (which I’ve called postHocs) that is based on the via-
+                                 graModel that we created in section 10.6.6.1. The linfct command is set to perform Tukey
+                                 tests on the variable dose (the reason why we can type ‘dose’ rather than ‘viagraData$dose’
+                                 is because the function will look for ‘dose’ within viagraModel, which has been specified
+                                 within the function). To access the information within postHocs we execute summary() to
+                                 get the post hoc tests (Output 10.12) and confint() to get the corresponding confidence
+                                 intervals (Output 10.13).
+                                    Output 10.12 shows the three comparisons (low dose vs. placebo, high dose vs. pla-
+                                 cebo, high dose vs. low dose), the estimate (which is the difference between the group
+                                 means), the standard error associated with the difference between means, the t-test
+                                 (which is simply the difference between means divided by the standard error, so for the
+                                 first contrast it is 1/0.8869 = 1.127), and its associated p-value. As with the tests in the
+                                 previous section, this output confirms significant differences between the high dose and
+                                 placebo groups, t = 3.16, p < .05, but not between the low-dose group and the placebo,
+                                 t = 1.13, p = .52, and high dose, t = 2.03, p = .15, groups. The confidence intervals
+                                 (Output 10.13) also confirm this because they do not cross zero for the comparison of
+                                 the high dose and placebo group, which means that the true difference between group
+                                 means is likely not to be zero (i.e., no difference); conversely, for the other contrasts the
+                                 confidence intervals cross zero, implying that the true difference between means could
+                                 be zero.
+
+                                 Simultaneous Tests for General Linear Hypotheses
+
+                                 Multiple Comparisons of Means: Tukey Contrasts
+
+                                 Fit: aov(formula = libido ~ dose, data = viagraData)
+
+                                 Linear Hypotheses:
+                                                           Estimate Std. Error t value Pr(>|t|)
+                                 Low Dose - Placebo == 0     1.0000     0.8869   1.127   0.5162
+                                 High Dose - Placebo == 0    2.8000     0.8869   3.157   0.0208 *
+                                 High Dose - Low Dose == 0   1.8000     0.8869   2.029   0.1474
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                                 (Adjusted p values reported -- single-step method)
+                                 Output 10.12
+
+
+
+
+10-Field_R-4368-Ch-10.indd 450                                                                                                              29/02/2012 6:17:06 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                       751
+
+
+
+                17.3. Factors 2
+                If we measure several variables, or ask someone several questions about
+                themselves, the correlation between each pair of variables (or questions) can            What is a factor?
+                be arranged in what’s known as an R-matrix. An R-matrix is just a correla-
+                tion matrix: a table of correlation coefficients between variables (in fact, we
+                saw small versions of these matrices in Chapter 6). The diagonal elements of
+                an R-matrix are all ones because each variable will correlate perfectly with
+                itself. The off-diagonal elements are the correlation coefficients between
+                pairs of variables, or questions.1 The existence of clusters of large correlation
+                coefficients between subsets of variables suggests that those variables could
+                be measuring aspects of the same underlying dimension. These underlying
+                dimensions are known as factors (or latent variables). By reducing a data set from a group
+                of interrelated variables into a smaller set of factors, factor analysis achieves parsimony by
+                explaining the maximum amount of common variance in a correlation matrix using the
+                smallest number of explanatory constructs.
+                   There are numerous examples of the use of factor analysis in the social sciences. The
+                trait theorists in psychology used factor analysis endlessly to assess personality traits. Most
+                readers will be familiar with the extroversion−introversion and neuroticism traits meas-
+                ured by Eysenck (1953). Most other personality questionnaires are based on factor analysis
+                – notably Cattell’s (1966a) 16 personality factors questionnaire – and these inventories are
+                frequently used for recruiting purposes in industry (and even by some religious groups).
+                However, although factor analysis is probably most famous for being adopted by psycholo-
+                gists, its use is by no means restricted to measuring dimensions of personality. Economists,
+                for example, might use factor analysis to see whether productivity, profits and workforce
+                can be reduced down to an underlying dimension of company growth.
+                   Let’s put some of these ideas into practice by imagining that we wanted to measure dif-
+                ferent aspects of what might make a person popular. We could administer several measures
+                that we believe tap different aspects of popularity. So, we might measure a person’s social
+                skills (Social Skills), their selfishness (Selfish), how interesting others find them (Interest),
+                the proportion of time they spend talking about the other person during a conversation
+                (Talk1), the proportion of time they spend talking about themselves (Talk2), and their
+                propensity to lie to people (the Liar scale). We can then calculate the correlation coef-
+                ficients for each pair of variables and create an R-matrix. Figure 17.2 shows this matrix.
+                Any significant correlation coefficients are shown in bold type. It is clear that there are
+                two clusters of interrelating variables. Therefore, these variables might be measuring some
+                common underlying dimension. The amount that someone talks about the other person
+                during a conversation seems to correlate highly with both the level of social skills and how
+                interesting the other finds that person. Also, social skills correlate well with how interest-
+                ing others perceive a person to be. These relationships indicate that the better your social
+                skills, the more interesting and talkative you are likely to be. However, there is a second
+                cluster of variables. The amount that people talk about themselves within a conversation
+                correlates with how selfish they are and how much they lie. Being selfish also correlates
+                with the degree to which a person tells lies. In short, selfish people are likely to lie and talk
+                about themselves.
+                   In factor analysis we strive to reduce this R-matrix down into its underlying dimensions
+                by looking at which variables seem to cluster together in a meaningful way. This data
+
+                1
+                  This matrix is called an R-matrix, or just R, because it contains correlation coefficients and r usually denotes
+                Pearson’s correlation (see Chapter 6) – the r turns into a capital letter when it denotes a matrix. Given that this
+                book is about some software called R, this is slightly confusing, so be careful – it should be obvious when we are
+                talking about the program, and when I’m talking about the correlation matrix, and when it’s not, I’ll tell you.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 751                                                                                                        29/02/2012 5:58:49 PM
+

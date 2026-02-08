@@ -1,0 +1,65 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                             107
+
+
+
+                  3.9.4.   Reshaping data 3
+                Once you have typed your data into R, Sod’s law says you’ll discover that it’s in the wrong
+                format. Throughout this chapter we have taught you to use the wide format of data entry;
+                however, there is another format known as the long or molten format. Figure 3.13 shows
+                the difference between wide and long/molten format data. As we have seen, in wide format
+                each person’s data is contained in a single row of the data. Scores on different variables are
+                placed in different columns. In Figure 3.13, the first participant has a score of 32 on the first
+
+
+                                                                                     Index
+                                                                                               Score
+                                                                                                                    FIGURE 3.13
+                                                                                    Variable                        ‘Wide’ format
+                                                                                                                    data places
+                                                                                                 32                 each person’s
+                                                                                                                    scores on
+                                                                                                                    several variables
+                                                                                                 45                 in different
+                                                                                     Var 1                          columns,
+                                                                                                 21
+                                                                                                                    whereas ‘long
+                                                                                                                    format’ or
+                                                                                                                    ‘molten’ data
+                                                                                                 22                 places scores for
+                                                                                                                    all variables in a
+                                                                                                                    single column
+                                      Var 1      Var 2      Var 3
+                                                                                                 12
+                                       32         12         25
+                                                                                                 15
+                                       45         15         36                      Var 2
+                                                                                                 13
+                                       21         13         45
+
+                                                                                                 8
+                                       22          8         32
+
+
+
+
+                                                                                                 25
+
+
+                                                                                                 36
+                                                                                     Var 3
+                                                                                                 45
+
+
+                                                                                                 32
+
+
+
+                                              Wide format                        Long format/‘Molten’ Data
+                                               unstack()                                  stack()
+                                                cast()                                    melt()
+
+
+
+
+03-Field_R-4368-Ch-03.indd 107                                                                                              28/02/2012 3:25:46 PM
+

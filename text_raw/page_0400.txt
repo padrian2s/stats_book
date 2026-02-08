@@ -1,0 +1,63 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                               365
+
+
+                we plot, we will get the same graph as if an independent design had been used. Loftus and
+                Masson (1994) argue that to eliminate this contamination we should equalize the means
+                between participants (i.e., adjust the scores in each condition such that when we take the
+                mean score across conditions, it is the same for all participants). To do this, we need to
+                calculate an adjustment factor by subtracting each participant’s mean score (pMean) from
+                the grand mean (grandMean):
+                spiderWide$adj<-grandMean-spiderWide$pMean
+
+                Executing this command creates a variable adj (short for adjustment) in the spiderWide
+                dataframe by taking the variable grandMean (which we just computed) and subtracting
+                from it the mean anxiety for each participant (which is stored in the variable pMean, which
+                we computed earlier on). The dataframe now looks like this:
+                  picture real pMean  adj
+                1      30   40 35.0   8.5
+                2      35   35 35.0   8.5
+                3      45   50 47.5 -4.0
+                4      40   55 47.5 -4.0
+                5      50   65 57.5 -14.0
+                6      35   55 45.0 -1.5
+                etc.
+
+                   There is a new variable in the data editor called adj. The scores in this column represent
+                the difference between each participant’s mean anxiety and the mean anxiety level across
+                all participants. You’ll notice that some of the values are positive, and these participants
+                are ones who were less anxious than average. Other participants were more anxious than
+                average, and they have negative adjustment scores. We can now use these adjustment values
+                to eliminate the between-subject differences in anxiety.
+
+
+
+                  9.3.5.   Step 4: create adjusted values for each variable 2
+                So far, we have calculated the difference between each participant’s mean score and the
+                mean score of all participants (the grand mean). This difference can be used to adjust the
+                existing scores for each participant. First we need to adjust the scores in the picture condi-
+                tion. All we do is take the original score (picture) and add to it the value of the adjustment
+                (adj):
+                spiderWide$picture_adj<-spiderWide$picture + spiderWide$adj
+
+                Executing this command creates a variable picture_adj in the spiderWide dataframe by add-
+                ing the adjustment (spiderWide$adj) to the original anxiety scores after seeing the picture
+                (spiderWide$picture). We can do exactly the same to create adjusted values of real:
+                spiderWide$real_adj<-spiderWide$real + spiderWide$adj
+
+                Executing this command creates a variable real_adj in the spiderWide dataframe by adding
+                the adjustment (spiderWide$adj) to the original anxiety scores after seeing the real spider
+                (spiderWide$real). The dataframe now looks like this:
+                  picture real pMean  adj picture_adj real_adj
+                1      30   40 35.0   8.5        38.5     48.5
+                2      35   35 35.0   8.5        43.5     43.5
+                3      45   50 47.5 -4.0         41.0     46.0
+                4      40   55 47.5 -4.0         36.0     51.0
+                5      50   65 57.5 -14.0        36.0     51.0
+                6      35   55 45.0 -1.5         33.5     53.5
+                etc.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 365                                                                                   28/02/2012 6:05:10 PM
+

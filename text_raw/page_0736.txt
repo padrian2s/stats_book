@@ -1,0 +1,69 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                       701
+
+
+                two rows and three columns, and a 5 × 4 matrix is one with five rows and four columns
+                (examples below):
+
+                                                                                 2       4       6   8
+                                                                                 3       4       6   7
+                                                         2 5 6                                       
+                                                         3 5 8               4       3       5   8
+                                                                                 2       5       7   9
+                                                                                 
+                                                                                  4     6       6   9
+                                                        2 × 3 matrix               5 × 4matrix
+
+                   In many of our dataframes we have thought of each row as representing the data from a
+                single participant and each column as representing data relating to a particular variable. So,
+                for the 5 × 4 matrix, we can imagine a situation where five participants were tested on four
+                variables: the first participant scored 2 on the first variable and 8 on the fourth variable.
+                The values within a matrix are typically referred to as components or elements.
+                   A square matrix is one in which there are equal numbers of columns and rows. In this
+                type of matrix it is sometimes useful to distinguish between the diagonal components (i.e.,
+                the values that lie on the diagonal line from the top left component to the bottom right
+                component) and the off-diagonal components (the values that do not lie on the diagonal).
+                In the matrix below, the diagonal components are 5, 12, 2 and 6 because they lie along the
+                diagonal line. The off-diagonal components are all of the other values. A square matrix in
+                which the diagonal elements are equal to 1 and the off-diagonal elements are equal to 0 is
+                known as an identity matrix:
+
+
+                                                                     Diagonal Component
+
+
+                                                5     3    6 10
+                                                                                                 1 0 0
+                                                3     12   4 6                                        
+                                                                                                   0 1 0
+                                                6     4    2 7                                   0 0 1
+                                                                                                      
+                                                 10
+                                                      6    7 6 
+
+                                                 Square matrix                                Identity matrix
+
+
+                Hopefully, the concept of a matrix should now be slightly less scary than it was previously:
+                it is not some magical mathematical entity, merely a way of representing a data set – just
+                like a spreadsheet.
+                   Now, there is a special case of a matrix where there are data from only one entity, and
+                this is known as a row vector. Likewise, if there is only one column in a matrix this is
+                known as a column vector. In the examples below, the row vector can be thought of as a
+                single person’s score on four different variables, whereas the column vector can be thought
+                of as five participants’ scores on one variable:
+
+
+                                                                                         8
+                                                                                         6
+                                                                                         
+                                                         (2 6 4 8)                       10
+                                                                                         15
+                                                                                         
+                                                                                         6 
+                                                            Row vector         Column vector
+
+
+
+
+16-Field_R-4368-Ch-16.indd 701                                                                                   29/02/2012 6:33:25 PM
+

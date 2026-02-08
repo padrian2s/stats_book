@@ -1,0 +1,45 @@
+     108                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 variable, a score of 12 in the second variable and a score of 25 on the third. In long/molten
+                                 format, scores on different variables are placed in a single column. It’s as though the columns
+                                 representing the different variables have been ‘stacked’ on top of each other to make a single
+                                 column. Notice in the figure that the same scores are present but they are now in a single
+                                 column. So that we know to what variable a score belongs a new variable has been added
+                                 (called an index variable) that indicates whether the score was from the first, second or third
+                                 variable. If we look at our first participant again, we can see that his three scores of 32, 12
+                                 and 25 are still present, but they are in the same column now; the index variable tells us to
+                                 which variable the score relates. These formats are quite different, but fortunately there are
+                                 functions that convert between the two. This final section looks at these functions.
+                                    Let’s look at an example of people who had their life satisfaction measured at four points
+                                 in time (if you want to know more about this example, see section 19.7.2). The data are in
+                                 the file Honeymoon Period.dat. Let’s first create a dataframe called satisfactionData based
+                                 on this file by executing the following command:
+                                 satisfactionData = read.delim("Honeymoon Period.dat", header = TRUE)
+
+                                    Figure 3.14 shows the contents of this dataframe. The data have been inputted in wide
+                                 format: each row represents a person. Notice also that four different columns represent
+                                 the repeated-measures variable of time. However, there might be a situation (such as in
+                                 Chapter 19), where we need the variable Time to be represented by a single column (i.e.,
+                                 in long format). This format is shown in Figure 3.15. To put the hypothetical example in
+                                 Figure 3.13 into a real context, let’s again compare the two data structures.
+
+
+        FIGURE 3.14
+        The life
+        satisfaction data
+        in ‘wide’ format’
+
+
+
+
+                                   In the wide format (Figure 3.14), each person is represented by a single row of data.
+                                 Their life satisfaction is represented at four points in time by four columns. In contrast,
+                                 the long format (Figure 3.15) replaces the four columns representing different time points
+                                 with two new variables:
+
+
+
+
+03-Field_R-4368-Ch-03.indd 108                                                                                                              28/02/2012 3:25:50 PM
+

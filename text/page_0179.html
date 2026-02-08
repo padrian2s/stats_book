@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Outlieri și Detectarea Lor — R's Souls' Tip despre Legende</h2>
+
+  <p>Pagina discută outlierul detectat în histogramă, cum outlierii afectează media, și oferă sfatul tehnic despre eliminarea legendei din grafice.</p>
+
+  <div class="highlight-box">
+    <strong>Outlierul detectat:</strong> Scorul de 20 este peste maximul scalei (0-4), deci este cu siguranță o eroare de introducere a datelor. Outlierii pot fi detectați prin histograme sau boxploturi.
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 4.2 — Eliminarea legendei:</strong>
+    <code>+ opts(legend.position = "none")</code>
+    — Se adaugă fie la crearea obiectului grafic, fie la adăugarea straturilor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Două modalități de detectare a outlierilor:</strong>
+    <ul>
+      <li>Grafic: histograme sau boxploturi</li>
+      <li>Numeric: prin examinarea scorurilor z (detalii în Jane Superbrain Box 4.2)</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Outlierii au un impact disproporționat asupra statisticilor descriptive. Un singur scor extrem poate trage media semnificativ în sus sau în jos și poate umfla deviația standard. Detectarea și tratarea outlierilor este un pas critic în pregătirea datelor pentru analiză.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Trebuie distins între outlieri care sunt erori (ca scorul de 20 pe o scală de 0-4, care este imposibil) și outlieri care sunt valori extreme dar reale. Erorile trebuie corectate sau eliminate. Valorile extreme reale necesită abordări mai nuanțate (teste robuste, transformări).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Legenda este utilă când aveți mai multe grupuri pe un grafic, dar inutilă (și chiar confuză) pentru grafice cu o singură variabilă. Eliminarea sa cu opts(legend.position = "none") face graficul mai curat. În versiunile mai noi ale ggplot2, se folosește theme() în loc de opts().</p>
+    </div>
+  </div>
+</div>

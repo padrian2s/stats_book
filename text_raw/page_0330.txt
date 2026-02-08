@@ -1,0 +1,73 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                                                         295
+
+
+                                                                                  Normal                                              Heteroscedasticity            FIGURE 7.15
+                                                     3                                                                                                              Plots of
+                                                                                                                                                                    predicted (fitted)
+                                                     2                                                                                                              values against
+                                                                                                                                                                    standardized
+                                                     1                                                                                                              residuals
+                                                     0
+
+                                                     −1
+
+
+
+
+                      Standardized Predicted Value
+                                                     −2
+
+                                                     −3
+
+                                                                                Non-linearity                            Heteroscedasticity and non-linearity
+                                                     3
+
+                                                     2
+
+                                                     1
+
+                                                     0
+
+                                                     −1
+
+                                                     −2
+
+                                                     −3
+
+
+                                                          −2       −1             0       1         2         3     −2           −1        0      1        2    3
+                                                                                                    Standardized Residual
+
+
+
+                                                                                                    Residuals vs Fitted                                             FIGURE 7.16
+                                                                                                                                                                    Plot of residuals
+                                                                       150                                         169
+                                                                                                                                                                    against predicted
+                                                                                                                                                                    (fitted) values for
+                                                                       100                                                                                          the album sales
+                                                                                                                                                                    model
+                                                                           50
+
+
+                                                               Residuals   0
+
+
+                                                                       −50
+
+
+                                                                   −100
+                                                                                                          47
+                                                                                                                          164
+
+                                                                   −150
+                                                                                   50         100       150       200           250       300
+
+                                                                                                        Fitted values
+                                                                                        Im(sales ~ adverts + airplay + attract)
+
+
+
+
+07-Field_R-4368-Ch-07.indd 295                                                                                                                                              29/02/2012 5:55:33 PM
+

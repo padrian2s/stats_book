@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Executarea t-test-ului dependent in R</h2>
+  <p>Pagina arata cum se ruleaza t-test-ul dependent cu t.test() in ambele formate de date.</p>
+
+  <div class="highlight-box">
+    <strong>Format wide:</strong> dep.t.test &lt;- t.test(spiderWide$real, spiderWide$picture, paired = TRUE); dep.t.test. Identic cu t-test-ul independent, dar cu paired = TRUE.
+  </div>
+  <div class="highlight-box">
+    <strong>Format lung:</strong> dep.t.test &lt;- t.test(Anxiety ~ Group, data = spiderLong, paired = TRUE); dep.t.test. Acelasi rezultat, dar R trebuie sa stie ca perechile sunt aliniate corect.
+  </div>
+  <div class="highlight-box">
+    <strong>Distinctia cheie:</strong> Singura diferenta in cod fata de t-test-ul independent este adaugarea parametrului paired = TRUE. R calculeaza automat diferentele, media diferentelor si eroarea standard.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Simplitatea codului este remarcabila: doar un singur parametru (paired = TRUE) schimba complet analiza. R calculeaza intern diferentele per participant, testeaza daca media lor difera de zero si ajusteaza gradele de libertate (df = N-1 in loc de N1+N2-2).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cu format lung si paired = TRUE, R presupune ca randurile sunt deja aliniate corect per pereche. Daca datele nu sunt sortate corect, rezultatele vor fi eronate fara nicio avertizare! Formatul wide este mai sigur deoarece alinierea este explicita.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Preferati formatul wide pentru t-test-ul dependent -- elimina riscul de dezaliniere. Daca folositi formatul lung, asigurati-va ca datele sunt sortate corect (acelasi participant pe aceeasi pozitie in ambele grupuri).</p>
+    </div>
+  </div>
+</div>

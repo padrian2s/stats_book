@@ -1,0 +1,61 @@
+       12                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                motility using absorption spectrophotometry, whereas Dr Late used laser light-scattering
+                                techniques.10 Perhaps his measure is more sensitive than ours.
+                                   There will often be a discrepancy between the numbers we use to represent the thing
+                                we’re measuring and the actual value of the thing we’re measuring (i.e., the value we would
+                                get if we could measure it directly). This discrepancy is known as measurement error. For
+                                example, imagine that you know as an absolute truth that you weigh 80 kg. One day
+                                you step on the bathroom scales and it says 83 kg. There is a difference of 3 kg between
+                                your actual weight and the weight given by your measurement tool (the scales): there is a
+                                measurement error of 3 kg. Although properly calibrated bathroom scales should produce
+                                only very small measurement errors (despite what we might want to believe when it says
+                                we have gained 3 kg), self-report measures do produce measurement error because factors
+                                other than the one you’re trying to measure will influence how people respond to our
+                                measures. Imagine you were completing a questionnaire that asked you whether you had
+                                stolen from a shop. If you had, would you admit it, or might you be tempted to conceal
+                                this fact?
+
+
+
+                                 1.5.3.   Validity and reliability 1
+                                One way to try to ensure that measurement error is kept to a minimum is to determine
+                                properties of the measure that give us confidence that it is doing its job properly. The first
+                                property is validity, which is whether an instrument actually measures what it sets out to
+                                measure. The second is reliability, which is whether an instrument can be interpreted con-
+                                sistently across different situations.
+                                   Validity refers to whether an instrument measures what it was designed to measure;
+                                a device for measuring sperm motility that actually measures sperm count is not valid.
+                                Things like reaction times and physiological measures are valid in the sense that a reaction
+                                time does in fact measure the time taken to react and skin conductance does measure the
+                                conductivity of your skin. However, if we’re using these things to infer other things (e.g.,
+                                using skin conductance to measure anxiety) then they will be valid only if there are no
+                                other factors other than the one we’re interested in that can influence them.
+                                   Criterion validity is whether the instrument is measuring what it claims to measure (does
+                                your lecturer helpfulness rating scale actually measure lecturers’ helpfulness?). In an ideal
+                                world, you could assess this by relating scores on your measure to real-world observations.
+                                For example, we could take an objective measure of how helpful lecturers were and com-
+                                pare these observations to students’ ratings on ratemyprofessor.com. This is often imprac-
+                                tical and, of course, with attitudes you might not be interested in the reality so much as
+                                the person’s perception of reality (you might not care whether they are a psychopath but
+                                whether they think they are a psychopath). With self-report measures/questionnaires we
+                                can also assess the degree to which individual items represent the construct being meas-
+                                ured, and cover the full range of the construct (content validity).
+                                   Validity is a necessary but not sufficient condition of a measure. A second consideration
+                                is reliability, which is the ability of the measure to produce the same results under the same
+                                conditions. To be valid the instrument must first be reliable. The easiest way to assess reli-
+                                ability is to test the same group of people twice: a reliable instrument will produce similar
+                                scores at both points in time (test–retest reliability). Sometimes, however, you will want to
+                                measure something that does vary over time (e.g., moods, blood-sugar levels, productiv-
+                                ity). Statistical methods can also be used to determine reliability (we will discover these in
+                                Chapter 17).
+                                10
+                                  In the course of writing this chapter I have discovered more than I think is healthy about the measurement of
+                                sperm motility.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 12                                                                                                                         28/02/2012 3:23:03 PM
+

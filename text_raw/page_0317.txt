@@ -1,0 +1,60 @@
+     282                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 will be concerned only with the parameters for the final model (in which all predictors were
+                                 included). Output 7.3 shows the estimate, standard error, t-value and p-value.
+                                   Remember that in multiple regression the model takes the form of equation (7.9) and in
+                                 that equation there are several unknown quantities (the b-values). The first column gives
+                                 us estimates for these b-values, and these values indicate the individual contribution of
+                                 each predictor to the model (notice that in the first model, R is using the slightly annoying
+                                 1.341e+02 notation, which means ‘move the decimal point two places to the right’, so this
+                                 value is equal to 134.1). If we replace the b-values in equation (7.9) we find that we can
+                                 define the model as follows:
+
+                                   salesi = b0 + b1advertisingi + b2airplayi + b3attractivenessi
+                                          = -26.61 + (0.08 advertisingi) + (3.37 airplayi) + (11.09 attractivenessi)
+
+                                 The b-values tell us about the relationship between album sales and each predictor. If the
+                                 value is positive we can tell that there is a positive relationship between the predictor and
+                                 the outcome, whereas a negative coefficient represents a negative relationship. For these
+                                 data all three predictors have positive b-values indicating positive relationships. So, as
+                                 advertising budget increases, album sales increase; as plays on the radio increase, so do
+                                 album sales; and finally more attractive bands will sell more albums. The b-values tell us
+                                 more than this, though. They tell us to what degree each predictor affects the outcome if
+                                 the effects of all other predictors are held constant:
+
+                                    MM   Advertising budget (b = 0.085): This value indicates that as advertising budget
+                                         increases by one unit, album sales increase by 0.085 units. Both variables were mea-
+                                         sured in thousands; therefore, for every £1000 more spent on advertising, an extra
+                                         0.085 thousand albums (85 albums) are sold. This interpretation is true only if the
+                                         effects of attractiveness of the band and airplay are held constant.
+                                    MM   Airplay (b = 3.367): This value indicates that as the number of plays on radio in the
+                                         week before release increases by one, album sales increase by 3.367 units. Therefore,
+                                         every additional play of a song on radio (in the week before release) is associated with
+                                         an extra 3.367 thousand albums (3367 albums) being sold. This interpretation is true
+                                         only if the effects of attractiveness of the band and advertising are held constant.
+                                    MM   Attractiveness (b = 11.086): This value indicates that a band rated one unit higher on
+                                         the attractiveness scale can expect additional album sales of 11.086 units. Therefore,
+                                         every unit increase in the attractiveness of the band is associated with an extra 11.086
+                                         thousand albums (11,086 albums) being sold. This interpretation is true only if the
+                                         effects of radio airplay and advertising are held constant.
+
+                                    Each of these beta values has an associated standard error indicating to what extent
+                                 these values would vary across different samples, and these standard errors are used to
+                                 determine whether or not the b-value differs significantly from zero. As we saw in section
+                                 7.5.2, a t-statistic can be derived that tests whether a b-value is significantly different from
+                                 0. In simple regression, a significant value of t indicates that the slope of the regression
+                                 line is significantly different from horizontal, but in multiple regression, it is not so easy to
+                                 visualize what the value tells us. Well, it is easiest to conceptualize the t-tests as measures of
+                                 whether the predictor is making a significant contribution to the model. Therefore, if the
+                                 t-test associated with a b-value is significant (if the value in the column labelled Pr(>|t|)
+                                 is less than .05) then the predictor is making a significant contribution to the model. The
+                                 smaller the value of Pr(>|t|) (and the larger the value of t), the greater the contribution of
+                                 that predictor. For this model, the advertising budget, t(196) = 12.26, p < .001, the amount
+                                 of radio play prior to release, t(196) = 12.12, p < .001, and attractiveness of the band,
+
+
+
+
+07-Field_R-4368-Ch-07.indd 282                                                                                                                29/02/2012 5:55:28 PM
+

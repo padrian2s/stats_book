@@ -1,0 +1,65 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                             231
+
+
+                is the same as the variable gender except that the coding is reversed (1 = female, 0 = male).
+                If you repeat the Pearson correlation using recode instead of gender you will find that the
+                correlation coefficient becomes −.378. The sign of the coefficient is completely dependent
+                on which category you assign to which code and so we must ignore all information about
+                the direction of the relationship. However, we can still interpret R2 as before. So in this
+                example, R2 = .3782 = .143. Hence, we can conclude that gender accounts for 14.3% of
+                the variability in time spent away from home.
+
+
+                                                 SELF-TEST
+
+                                                 ü Carry out a Pearson correlation on time and recode.
+
+
+
+
+                            Pearson’s product-moment correlation
+                data: catData$time and catData$gender
+                t = 3.1138, df = 58, p-value = 0.002868
+                alternative hypothesis: true correlation is not equal to 0
+                95 percent confidence interval:
+                 0.137769 0.576936
+                sample estimates:
+                      cor
+                0.3784542
+                Output 6.8
+
+                   Imagine now that we wanted to convert the point-biserial correlation into the biserial
+                correlation coefficient (rb) (because some of the male cats were neutered and so there might
+                be a continuum of maleness that underlies the gender variable). We must use equation (6.9)
+                in which p is the proportion of cases that fell into the largest category and q is the propor-
+                tion of cases that fell into the smallest category. Therefore, p and q are simply the number
+                of male and female cats. In this equation y is the ordinate of the normal distribution at
+                the point where there is p% of the area on one side and q% on the other (this will become
+                clearer as we do an example):
+
+                            rpb pq
+                     rb =                                                                                 (6.9)
+                                 y
+
+                   To calculate p and q, we first need to use the table() function to compute the frequencies
+                of males and female cats. We will store these frequencies in a new object called catFrequen-
+                cies. We then use this object to compute the proportion of male and female cats using the
+                prop.table() function. We execute these two commands as follows:
+
+                catFrequencies<-table(catData$gender)
+                prop.table(catFrequencies)
+
+                The resulting output tells us that the proportion of male cats (1) was .467 (this is q because
+                it is the smallest portion) and the proportion of females (0) was .533 (this is p because it is
+                the largest portion):
+                        0         1
+                0.5333333 0.4666667
+
+                  To calculate y, we use these values and the values of the normal distribution displayed in the
+                Appendix. Figure 6.7 shows how to find the ordinate (the value in the column labelled y)
+
+
+
+
+06-Field_R-4368-Ch-06.indd 231                                                                                     28/02/2012 6:03:24 PM
+

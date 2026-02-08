@@ -1,0 +1,49 @@
+<div class="page-content">
+  <h2>Tutorial Practic — Crearea unui Scatterplot cu Facebook Data</h2>
+
+  <p>Pagina descrie pas cu pas crearea unui grafic scatterplot folosind datele despre narcisism și evaluările fotografiilor de profil pe Facebook.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.10</strong>: Conținutul dataframe-ului facebookData cu cele 4 variabile: id, NPQC_R_Total, Rating_Type, Rating.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 1 — Crearea obiectului grafic:</strong>
+    <code>graph &lt;- ggplot(facebookData, aes(NPQC_R_Total, Rating))</code>
+    — Definește narcisismul pe axa X și evaluarea pe axa Y.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 2 — Adăugarea punctelor:</strong>
+    <code>graph + geom_point()</code>
+    — Creează un scatterplot simplu cu cercuri implicite.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 3 — Modificarea formei:</strong>
+    <code>graph + geom_point(shape = 17)</code>
+    — Schimbă cercurile în triunghiuri.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 4 — Modificarea dimensiunii:</strong>
+    <code>graph + geom_point(size = 6)</code>
+    — Mărește punctele la 6mm.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tutorialul demonstrează fluxul de lucru tipic cu ggplot2: crearea obiectului grafic, apoi adăugarea și modificarea straturilor. Fiecare pas adaugă sau modifică o singură proprietate, permițând înțelegerea progresivă a efectului fiecărei schimbări.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Observați că la crearea obiectului grafic nu se afișează nimic — trebuie să adăugați cel puțin un geom. Esteticile shape și size sunt specificate direct în geom (nu în aes()) deoarece sunt valori fixe, nu variabile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Experimentarea cu diferite forme și dimensiuni vă ajută să găsiți reprezentarea vizuală optimă. Pentru prezentări pe ecran, dimensiuni mai mari sunt mai vizibile. Pentru publicații tipărite, dimensiuni mai mici sunt mai potrivite pentru a evita aglomerarea.</p>
+    </div>
+  </div>
+</div>

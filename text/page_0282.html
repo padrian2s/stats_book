@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Metoda Celor Mai Mici Pătrate și Ecuația Dreptei de Regresie</h2>
+  <p>Pagina introduce modelul liniar general, metoda celor mai mici pătrate (least squares) și parametrii dreptei de regresie.</p>
+  <div class="definition-box">
+    <strong>Metoda celor mai mici pătrate (least squares):</strong> O tehnică matematică pentru a găsi dreapta care minimizează suma pătratelor diferențelor (reziduurilor) dintre valorile observate și cele prezise. Este o alternativă obiectivă la estimarea „cu ochiul liber".
+  </div>
+  <div class="highlight-box">
+    <strong>Ecuația dreptei de regresie — ecuația (7.2):</strong>
+    Yi = (b0 + b1 * Xi) + ei
+    <ul>
+      <li><strong>Yi</strong> — rezultatul prezis pentru participantul i</li>
+      <li><strong>b0</strong> — interceptul (valoarea lui Y când X = 0)</li>
+      <li><strong>b1</strong> — panta (gradient) — cu cât crește Y pentru fiecare unitate de creștere a lui X</li>
+      <li><strong>Xi</strong> — scorul participantului i pe variabila predictor</li>
+      <li><strong>ei</strong> — reziduul (eroarea) — diferența dintre valoarea prezisă și cea observată</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Orice dreaptă poate fi definită de doi parametri: panta (b1) și interceptul (b0). Regresia găsește valorile optime ale acestor parametri prin metoda celor mai mici pătrate — minimizând distanțele verticale dintre punctele de date și dreaptă. Termenul rezidual (ei) recunoaște că modelul nu va fi perfect.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Panta b1 este cel mai important coeficient: arată cu cât se schimbă Y pentru fiecare unitate de creștere a lui X. Dacă b1 = 2, fiecare unitate suplimentară de X crește Y cu 2 unități. Interceptul b0 este util tehnic dar adesea nu are sens practic (ex. „performanța la examen când anxietatea = 0").</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Ecuația de regresie permite predicții concrete: dacă b0 = 80 și b1 = -0.5, un student cu anxietate = 60 are performanța prezisă de 80 + (-0.5)(60) = 50%. Aceasta este puterea regresiei: transformă relații statistice în predicții utilizabile.</p></div>
+  </div>
+</div>

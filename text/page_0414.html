@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Output-ul t-test-ului independent (Output 9.3) si Welch's t-test</h2>
+  <p>Pagina prezinta Output 9.3 cu rezultatele t-test-ului independent si explica corectia Welch.</p>
+
+  <div class="highlight-box">
+    <strong>Output 9.3:</strong> Welch Two Sample t-test. t = -1.6813, df = 21.385, p = .1072. 95% CI: [-15.65, 1.65]. Medii: Picture = 40, Real Spider = 47. Diferenta NU este semnificativa (p > .05).
+  </div>
+  <div class="highlight-box">
+    <strong>Corectia Welch:</strong> df = 21.39 in loc de 22 (care ar fi df = N1 + N2 - 2 = 12 + 12 - 2). Welch ajusteaza df bazat pe omogenitatea variantelor. Cand N1 = N2, ajustarea este minima (p trece de la .1068 la .1072).
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare CI:</strong> Intervalul [-15.65, 1.65] include zero, confirmand ca diferenta nu este semnificativa. Intervalul este larg, sugerand incertitudine mare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul independent nu detecteaza o diferenta semnificativa (p = .107). Corectia Welch ajusteaza df-ul, dar cu grupuri egale efectul este minimal. Intervalul de incredere care include zero confirma rezultatul nesemnificativ. Mediile (40 vs. 47) sugereaza o diferenta de 7 puncte, dar variabilitatea este prea mare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>t negativ inseamna ca primul grup (in ordinea factorului) are media mai mica. df non-intreg este marca Welch's t-test. CI care include zero echivaleaza cu p > .05. Welch este default-ul in R si ar trebui folosit intotdeauna.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati: t(21.39) = -1.68, p = .107 (nu p = .1072 -- rotunjiti la 3 zecimale). Daca doriti Student's t-test clasic (cu df = 22), adaugati var.equal = TRUE, dar nu este recomandat.</p>
+    </div>
+  </div>
+</div>

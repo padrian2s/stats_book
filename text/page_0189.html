@@ -1,0 +1,44 @@
+<div class="page-content">
+  <h2>Grafice cu Bare și Faceting pe Gen</h2>
+
+  <p>Pagina arată o alternativă la graficul grupat: folosirea facet_wrap() pentru a crea grafice separate pentru bărbați și femei.</p>
+
+  <div class="highlight-box">
+    <strong>Grafic simplu (fără dodge):</strong>
+    <code>bar + stat_summary(fun.y = mean, geom = "bar")</code>
+    — Fără position = "dodge" deoarece nu mai avem bare grupate pe același grafic.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Bare de eroare simplificate:</strong>
+    <code>+ stat_summary(fun.data = mean_cl_normal, geom = "errorbar", width = 0.2)</code>
+    — Fără position_dodge deoarece fiecare subgrafic conține un singur gen.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Separarea pe gen cu faceting:</strong>
+    <code>+ facet_wrap(~ gender)</code>
+    — Creează grafice separate pentru fiecare gen.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Etichetele:</strong>
+    <code>+ labs(x = "Film", y = "Mean Arousal")</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Faceting oferă o alternativă clară la graficele grupate. În loc de bare plasate una lângă alta (dodge), fiecare gen primește propriul subgrafic. Aceasta poate fi mai clară când avem multe grupuri, evitând aglomerarea graficului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Alegerea între grafic grupat (dodge) și faceting depinde de context. Graficele grupate permit compararea directă între grupuri, dar pot deveni confuze cu multe categorii. Faceting oferă claritate individuală dar face compararea între panouri mai dificilă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Observați cum eliminarea position = "dodge" simplifică codul: fără grupare pe același grafic, nu mai sunt necesare instrucțiuni de poziționare. Faceting simplifică atât codul, cât și interpretarea vizuală.</p>
+    </div>
+  </div>
+</div>

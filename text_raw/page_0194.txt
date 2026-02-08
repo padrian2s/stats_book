@@ -1,0 +1,62 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                      159
+
+
+
+                4.9.2 2.   Line graphs for several independent variables 2
+                We all like to text-message (especially students in my lectures who feel the need to text-
+                message the person next to them to say ‘Bloody hell, this guy is so boring I need to poke
+                out my own eyes’). What will happen to the children, though? Not only will they develop
+                super-sized thumbs, they might not learn correct written English. Imagine we conducted
+                an experiment in which a group of 25 children was encouraged to send text messages on
+                their mobile phones over a six-month period. A second group of 25 children was forbidden
+                from sending text messages for the same period. To ensure that kids in this latter group
+                didn’t use their phones, this group was given armbands that administered painful shocks in
+                the presence of radio waves (like those emitted from phones).11 The outcome was a score
+                on a grammatical test (as a percentage) that was measured both before and after the inter-
+                vention. The first independent variable was, therefore, text message use (text messagers
+                versus controls) and the second independent variable was the time at which grammatical
+                ability was assessed (baseline or after 6 months). The data are in the file Text Messages.dat.
+                  Load this file into a dataframe called textData by executing this command (I’m assuming
+                you have set the working directory to be where the data file is stored):
+                textData <- read.delim("TextMessages.dat", header = TRUE)
+
+                Figure 4.29 shows the data. Note there are three variables:
+
+                     MM   Group: specifies whether they were in the text message group or the control group.
+                     MM   Baseline: grammar scores at baseline.
+                     MM   Six_months: grammar scores after 6 months.
+
+                  Each row in the data file represents a different person. These data are again in the wrong
+                format for ggplot2. Instead of the current wide format, we need the data in long (i.e., mol-
+                ten) format (see section 3.9.4). This format will have the following variables:
+                     MM   Group: specifies whether they were in the text message group or the control group.
+                     MM   Time: specifies whether the score relates to baseline or 6 months.
+                     MM   Grammar_Score: the grammar scores.
+
+
+
+                                                   SELF-TEST
+
+                                                   ü Restructure the data to a new dataframe called
+                                                     textMessages that is in long format. Use the factor()
+                                                     function (see section 3.5.4.3) to convert the ‘Time’
+                                                     variable to a factor with levels called ‘Baseline’ and ‘6
+                                                     Months’.
+
+
+
+                   Assuming that you have done the self-test, you should now have a dataframe called
+                textMessages that is formatted correctly for ggplot2. As ever, we set up our plot object
+                (I’ve called it line). This command is the same as before, except that we have set the ‘fill’
+                aesthetic to be the variable Group. This means that any geom specified subsequently will
+
+                11
+                  Although this punished them for any attempts to use a mobile phone, because other people’s phones also emit
+                microwaves, an unfortunate side effect was that these children acquired a pathological fear of anyone talking on
+                a mobile phone.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 159                                                                                                     28/02/2012 8:06:37 PM
+

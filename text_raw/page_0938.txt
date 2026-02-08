@@ -1,0 +1,65 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                     903
+
+
+                interval again does not cross zero, suggesting that the change in life satisfaction over time
+                varied significantly across people too. Finally, the correlation between the slopes and
+                intercepts, −0.35 (−0.67, 0.10) suggests that as intercepts increased, the slope decreased
+                (although the confidence interval crosses zero so this trend is not significant).
+                Approximate 95% confidence intervals
+
+
+                  Fixed effects:
+                                  lower       est.      upper
+                (Intercept) 6.19800573 6.6347826 7.0715595
+                Time         0.61204293 1.5466350 2.4812271
+                I(Time^2)   -2.15079781 -1.3264264 -0.5020551
+                I(Time^3)   -0.01089790 0.1710958 0.3530895
+                attr(,"label")
+                [1] "Fixed effects:"
+
+                  Random Effects:
+                   Level: Person
+                                           lower       est.      upper
+                sd((Intercept))        1.4852030 1.8826725 2.38651276
+                sd(Time)               0.1705194 0.4051351 0.96255585
+                cor((Intercept),Time) -0.6738687 -0.3461486 0.09538264
+
+                 Correlation structure:
+                         lower      est.     upper
+                Phi -0.1856231 0.1326346 0.4257069
+                attr(,"label")
+                [1] "Correlation structure:"
+
+                 Within-group standard error:
+                   lower     est.    upper
+                1.173241 1.457237 1.809978
+                Output 19.23
+
+                   Another way to test for trends over time is by converting Time to power polynomials. This
+                is achieved with a simple function poly(). Within this function you specify the variable that
+                you want to be converted, and the number of polynomials you want (up to the number of
+                time points that you measured minus 1). For example, poly(Time, 1) will create a linear trend,
+                poly(Time, 2) creates a linear and quadratic and poly(Time, 3) creates a linear, quadratic and
+                cubic trend. In our current example we had four time points so a cubic trend is the highest order
+                polynomial that we can have; if we, for example, specified poly(Time, 4) we would get an error.
+                Linear mixed-effects model fit by maximum likelihood
+                 Data: restructuredData
+                       AIC      BIC     logLik
+                  1816.162 1852.902 -899.0808
+
+                Random effects:
+                 Formula: ~Time | Person
+                 Structure: General positive-definite, Log-Cholesky parametrization
+                            StdDev    Corr
+                (Intercept) 1.8826725 (Intr)
+                Time        0.4051351 -0.346
+                Residual    1.4572374
+
+                Correlation Structure: AR(1)
+                 Formula: ~Time | Person
+
+
+
+
+19-Field_R-4368-Ch-19.indd 903                                                                                      29/02/2012 6:00:46 PM
+

@@ -1,0 +1,60 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                   833
+
+
+                Coefficients:
+                              Estimate Std. Error   t value Pr(>|t|)
+                (Intercept) 3.332e+00 1.289e-15 2.585e+15     <2e-16 ***
+                Training     5.390e-01 1.622e-15 3.322e+14    <2e-16 ***
+                Dance       -1.030e+00 2.513e-15 -4.097e+14   <2e-16 ***
+                Interaction 1.895e+00 2.774e-15 6.830e+14     <2e-16 ***
+                Output 18.4
+
+                   OK, this is all very well, but the heading of this section did rather imply that I would
+                show you how the chi-square test can be conceptualized as a linear model. Well, basically,
+                the chi-square test looks at whether two variables are independent; therefore, it has no
+                interest in the combined effect of the two variables, only their unique effect. Thus, we can
+                conceptualize chi-square in much the same way as the saturated model, except that we
+                don’t include the interaction term. If we remove the interaction term, our model becomes:
+
+                    ln(Modelij ) = b0 + b1Training + b2 Dance j
+
+
+                   With this new model, we cannot predict the observed values like we did for the saturated
+                model because we’ve lost some information (namely, the interaction term). Therefore, the
+                outcome from the model changes, and therefore the beta-values change too. We saw earlier
+                that the chi-square test is based on ‘expected frequencies’. Therefore, if we’re conceptualiz-
+                ing the chi-square test as a linear model, our outcomes will be these expected values. If you
+                look back to the beginning of this chapter you’ll see we already have the expected frequen-
+                cies based on this model. We can recalculate the beta values based on these expected values:
+
+                    ln( Eij ) = b0 + b1Training + b2 Dance j
+
+
+                  For cats that had food reward and did dance, the Training and Dance variables will be 0
+                and so the equation reduces down to:
+
+
+                    ln( EFood,Yes ) = b0 + (b1 × 0) + (b2 × 0)
+                    ln( EFood,Yes ) = b0
+                                 b0 = ln(14.44)
+                                    = 2.67
+
+
+                Therefore, b0 in the model represents the log of the expected value when all of the catego-
+                ries are zero.
+                   When we look at cats that had affection as a reward and danced, the Training variable is
+                1 and the Dance variable is still 0. Also, our outcome now changes to be the expected value
+                for cats that received affection and danced:
+
+                    ln( EAffection,Yes ) = b0 + (b1 × 1) + (b2 × 0)
+                    ln( EAffection,Yes ) = b0 + b1
+                                    b1 = ln( EAffection,Yes ) − b0
+                                       = ln( EAffection,Yes ) − ln( EFood,Yes )
+                                       = ln(61.56) − ln(14.44)
+                                       = 1.45
+
+
+
+
+18-Field_R-4368-Ch-18.indd 833                                                                                   29/02/2012 6:39:52 PM
+

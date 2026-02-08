@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Metode robuste pentru compararea mediilor independente</h2>
+  <p>Pagina prezinta metodele robuste din pachetul WRS: yuen() (medii trunchiate), yuenbt() (bootstrap), pb2gen() (M-estimator bootstrap).</p>
+
+  <div class="highlight-box">
+    <strong>yuen() -- Medii trunchiate:</strong> yuen(spiderWide$real, spiderWide$picture, tr = .2). Output 9.4: Ty(13.91) = 1.296, p = .216. 20% trunchiere implicita.
+  </div>
+  <div class="highlight-box">
+    <strong>yuenbt() -- Bootstrap:</strong> yuenbt(spiderWide$real, spiderWide$picture, nboot = 2000). Yt = 1.19, CI [-5.40, 17.87]. CI include 0 = nesemnificativ.
+  </div>
+  <div class="highlight-box">
+    <strong>pb2gen() -- M-estimator:</strong> pb2gen(spiderWide$real, spiderWide$picture, nboot = 2000). p = .16, CI [-2.25, 20.00]. Toate trei metodele confirma: nicio diferenta semnificativa.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Cele trei metode robuste confirma rezultatul t-test-ului clasic: diferenta nu este semnificativa. Metodele robuste sunt mai putin sensibile la outlieri si violari ale normalitatii. Toate necesita datele in format wide (doua coloane).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>yuen() trunchiaza 20% din fiecare extrema. yuenbt() adauga bootstrap la mediile trunchiate. pb2gen() foloseste M-estimatori (mai rezistenti la outlieri decat media). Toate sunt din pachetul WRS (Wilcox Robust Statistics).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi metode robuste cand normalitatea este indoielnica sau exista outlieri. Raportati alaturi de t-test-ul clasic pentru transparenta. Daca rezultatele converg, aveti incredere mai mare in concluzie.</p>
+    </div>
+  </div>
+</div>

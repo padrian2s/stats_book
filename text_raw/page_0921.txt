@@ -1,0 +1,70 @@
+     886                                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Fixed effects: Post_QoL ~ Surgery + Base_QoL
+                                                 Value Std.Error DF   t-value p-value
+                                 (Intercept) 40.10253 3.892945 264 10.301334 0.0000
+                                 Surgery     -0.65453 2.110917 264 -0.310069 0.7568
+                                 Base_QoL      0.31022 0.053506 264 5.797812 0.0000
+                                  Correlation:
+                                          (Intr) Surgery
+                                 Surgery -0.430
+                                 Base_QoL -0.855 -0.063
+
+                                 Standardized Within-Group Residuals:
+                                        Min         Q1        Med        Q3                                                  Max
+                                 -2.4114778 -0.6628574 -0.1138411 0.6833110                                            2.8334730
+
+                                 Number of Observations: 276
+                                 Number of Groups: 10
+                                 Output 19.12
+
+
+        FIGURE 19.9                                                                   90
+        Predicted values
+        from the model
+        (surgery predicting                                                           80
+
+
+
+
+                                             Quality of Life After Cosmetic Surgery
+        quality of life after
+        controlling for
+        baseline quality                                                              70
+        of life) plotted
+        against the
+        observed values                                                               60
+
+
+
+                                                                                      50
+
+
+
+                                                                                      40                                        Clinic
+                                                                                                                                 1       6
+                                                                                                                                 2       7
+                                                                                                                                 3       8
+                                                                                      30                                         4       9
+                                                                                                                                 5       10
+
+
+                                                                                      20 45   50   55     60       65            70             75
+                                                                                                    Predicted Values
+
+
+
+
+                                  19.6.9.   Adding an interaction term to the model 4
+                                 We can now build up the model by adding in another variable. One of the variables we
+                                 measured was the reason for the person having cosmetic surgery: was it to resolve a physi-
+                                 cal problem or was it purely for vanity? We can add this variable to the model, and also
+                                 look at whether it interacts with surgery in predicting quality of life. Our model will simply
+                                 expand to incorporate these new terms, and each term will have a regression coefficient
+
+
+
+
+19-Field_R-4368-Ch-19.indd 886                                                                                                                                        29/02/2012 6:00:40 PM
+

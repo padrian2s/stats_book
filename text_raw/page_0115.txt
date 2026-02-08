@@ -1,0 +1,62 @@
+       80                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                                 . This will have the same effect as using the install.packages() command. You
+                                can load packages by selecting Packages & Data⇒Package Manager, which opens a dialog box
+                                with all of the available packages that you could load. Click on the tick boxes next to the one(s)
+                                you want to load. This has the same effect as the library() command.
+                                   One entertaining (by which I mean annoying) consequence of any Tom, Dick or Harriet
+                                being able to contribute packages to R is that you sometimes encounter useful functions
+                                that have the same name as different functions in different packages. For example, there is
+                                a recode() function that exists in both the Hmisc and car packages. Therefore, if you have
+                                both of these packages loaded you will need to tell R which particular recode function you
+                                want to use (see R’s Souls’ Tip 3.4).
+
+
+
+
+                           R’s Souls’ Tip 3.4              Disambiguating functions 1
+
+
+            Occasionally you might stumble across two functions in two different packages that have the same name. For
+            example, there is a recode() function in both the Hmisc and car packages. If you have both packages loaded and
+            you try to use recode(), R won’t know which one to use or will have a guess (perhaps incorrectly). This situation
+            is easy to rectify: you can specify the package when you use the function as follows:
+            package::function()
+
+            For example, if we want to use the recode() function in the car package we would write:
+            car::recode()
+
+            but to use the one in Hmisc we would write:
+            Hmisc::recode()
+
+            Here is an example where we recode a variable using recode() from the car package:
+            variableName <-car::recode(variableName, "2=0;0=2")
+
+
+
+
+                                 3.4.6.   Getting help 1
+                                There is an enormous amount of information on the Internet about using R, and I gener-
+                                ally find that if I get stuck I can find help with a quick Google (or whatever search engine
+                                you use) search. However, there is help built into R as well. If you are using a particular
+                                function and you want to know more about it then you can get help by executing the help()
+                                command:
+                                help(function)
+
+                                or by executing:
+                                ?function
+
+                                In both cases function is the name of the function about which you need help. For example,
+                                we used the concatenate function earlier on, c(), if we wanted help with this function we
+                                could execute either:
+                                help(c)
+
+                                or
+                                ?c
+
+
+
+
+03-Field_R-4368-Ch-03.indd 80                                                                                                                28/02/2012 3:24:35 PM
+

@@ -1,0 +1,59 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                       431
+
+
+                Like Holm’s method this procedure is stepped; however, rather than working down the
+                table we work up (hence it is known as a ‘step-up’ procedure). So, we begin at the bottom
+                and conclude a non-significant difference between Spiderman and Hulk costumes (because
+                .3431 is greater than .05); given this non-significance we move up the table and see a non-
+                significant difference between Ninja Turtle and Hulk costumes (because .1704 is greater
+                than .0417); given this non-significance we again move up the table and see a significant
+                difference between Ninja Turtle and Spiderman costumes (because .0252 is less than the
+                critical value of .0333); because of this significance we stop and assume that all other com-
+                parisons are also significant. Procedurally this step-up approach is the opposite of Holm’s
+                step-down procedure.
+                   There are many other post hoc procedures. I have explained only a few of the main ones
+                that can be implemented in R. I could go into all of the other methods in tedious detail but
+                there are some excellent texts already available for those who wish to know (Klockars &
+                Sax, 1986; Toothaker, 1993) and R does not implement most of them anyway. (That said,
+                the nice thing about R of course is that you could write your own function to do them if
+                you had a few spare hours, a maths degree, and a bottle of gin.) However, it is important
+                that you have an idea of which post hoc tests perform best. ‘Best’ is a word that can mean
+                many things. For post hoc procedures, deciding on what’s ‘best’ requires us to consider
+                three things: whether the test controls the Type I error rate; whether the test controls the
+                Type II error rate (i.e., has good statistical power); and whether the test is reliable when the
+                test assumptions of ANOVA have been violated.
+
+
+
+                    10.5.1.  Post hoc procedures and Type I (a) and
+                              Type II error rates 2
+                The Type I error rate and the statistical power of a test are linked. Therefore, there is
+                always a trade-off: if a test is conservative (the probability of a Type I error is small) then
+                it is likely to lack statistical power (the probability of a Type II error will be high). So, it is
+                important that multiple comparison procedures control the Type I error rate but without a
+                substantial loss in power. If a test is too conservative then we are likely to reject differences
+                between means that are, in reality, meaningful.
+                   Bonferroni’s and Tukey’s HSD6 tests both control the Type I error rate very well but are
+                conservative tests (they lack statistical power). Of the two, Bonferroni has more power
+                when the number of comparisons is small, whereas Tukey is more powerful when testing
+                large numbers of means. Tukey generally has greater power than other tests of which you
+                might have heard such as Dunn and Scheffé. Holm’s method should have more power than
+                Bonferroni, and the Benjamini–Hochberg method should have more power than Holm’s
+                procedure. If you are obsessed with controlling the Type I error rate, it is worth remember-
+                ing that the Benjamini–Hochberg method does not attempt to do this: it controls the FDR.
+
+
+
+                    10.5.2.  Post hoc procedures and violations of test
+                              assumptions 2
+                Most research on post hoc tests has looked at whether the test performs well when the
+                group sizes are different (an unbalanced design), when the population variances are very
+
+                6
+                    HSD stands for ‘honest significant difference’,which has a slightly dodgy ring to it if you ask me!
+
+
+
+
+10-Field_R-4368-Ch-10.indd 431                                                                                            29/02/2012 6:16:56 PM
+

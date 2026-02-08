@@ -1,0 +1,64 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )           53
+
+
+
+
+                  2.6.1.   Test statistics 1
+                We have seen that we can fit statistical models to data that represent the hypotheses that we
+                want to test. Also, we have discovered that we can use probability to see whether scores are
+                likely to have happened by chance (section 1.7.4). If we combine these two ideas then we
+                can test whether our statistical models (and therefore our hypotheses) are significant fits of
+                the data we collected. To do this we need to return to the concepts of systematic and unsys-
+                tematic variation that we encountered in section 1.6.2.2. Systematic variation is variation
+                that can be explained by the model that we’ve fitted to the data (and, therefore, due to the
+                hypothesis that we’re testing). Unsystematic variation is variation that cannot be explained
+                by the model that we’ve fitted. In other words, it is error, or variation not attributable to
+                the effect we’re investigating. The simplest way, therefore, to test whether the model fits the
+                data, or whether our hypothesis is a good explanation of the data we have observed, is to
+                compare the systematic variation against the unsystematic variation. In doing so we compare
+                how good the model/hypothesis is at explaining the data against how bad it is (the error):
+
+                                          variance explained by the model    effect
+                     test statistic =                                      =
+                                        variance not explained by the model error
+
+                   This ratio of systematic to unsystematic variance or effect to error is a test statistic, and
+                you’ll discover later in the book there are lots of them: t, F and χ2 to name only three. The
+                exact form of this equation changes depending on which test statistic you’re calculating,
+                but the important thing to remember is that they all, crudely speaking, represent the same
+                thing: the amount of variance explained by the model we’ve fitted to the data compared to
+                the variance that can’t be explained by the model (see Chapters 7 and 9 in particular for a
+                more detailed explanation). The reason why this ratio is so useful is intuitive really: if our
+                model is good then we’d expect it to be able to explain more variance than it can’t explain.
+                In this case, the test statistic will be greater than 1 (but not necessarily significant).
+                   A test statistic is a statistic that has known properties; specifically, we know how frequently
+                different values of this statistic occur. By knowing this, we can calculate the probability of
+                obtaining a particular value (just as we could estimate the probability of getting a score of a cer-
+                tain size from a frequency distribution in section 1.7.4). This allows us to establish how likely it
+                would be that we would get a test statistic of a certain size if there were no effect (i.e., the null
+                hypothesis were true). Field and Hole (2003) use the analogy of the age at which people die.
+                Past data have told us the distribution of the age of death. For example, we know that on aver-
+                age men die at about 75 years old, and that this distribution is top heavy; that is, most people
+                die above the age of about 50 and it’s fairly unusual to die in your twenties. So, the frequen-
+                cies of the age of demise at older ages are very high but are lower at younger ages. From these
+                data, it would be possible to calculate the probability of someone dying at a certain age. If we
+                randomly picked someone and asked them their age, and it was 53, we could tell them how
+                likely it is that they will die before their next birthday (at which point they’d probably punch
+                us!). Also, if we met a man of 110, we could calculate how probable it was that he would have
+                lived that long (it would be a very small probability because most people die before they reach
+                that age). The way we use test statistics is rather similar: we know their distributions and this
+                allows us, once we’ve calculated the test statistic, to discover the probability of having found a
+                value as big as we have. So, if we calculated a test statistic and its value was 110 (rather like our
+                old man) we can then calculate the probability of obtaining a value that large. The more varia-
+                tion our model explains (compared to the variance it can’t explain), the bigger the test statistic
+                will be, and the more unlikely it is to occur by chance (like our 110-year-old man). So, as test
+                statistics get bigger, the probability of them occurring becomes smaller. When this probability
+                falls below .05 (Fisher’s criterion), we accept this as giving us enough confidence to assume that
+                the test statistic is as large as it is because our model explains a sufficient amount of variation to
+                reflect what’s genuinely happening in the real world (the population). The test statistic is said
+
+
+
+
+02-Field_R-4368-Ch-02.indd 53                                                                                                         29/02/2012 3:36:29 PM
+

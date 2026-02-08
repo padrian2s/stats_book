@@ -1,0 +1,78 @@
+       22                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                1.7.2.1. The mode 1
+                                The mode is simply the score that occurs most frequently in the data set. This is easy to spot in
+                                a frequency distribution because it will be the tallest bar! To calculate the mode, simply place
+                                the data in ascending order (to make life easier), count how many times each score occurs,
+                                and the score that occurs the most is the mode! One problem with the mode is that it can
+                                often take on several values. For example, Figure 1.6 shows an example of a distribution with
+                                two modes (there are two bars that are the highest), which is said to be bimodal. It’s also pos-
+                                sible to find data sets with more than two modes (multimodal). Also, if the frequencies of cer-
+                                tain scores are very similar, then the mode can be influenced by only a small number of cases.
+
+        FIGURE 1.6
+                                                          1500
+        A bimodal
+        distribution                                      1400
+
+                                                          1300
+
+                                                          1200
+
+                                                          1100
+
+                                                          1000
+
+                                                               900
+
+
+
+                                                   Frequency
+                                                               800
+
+                                                               700
+
+                                                               600
+
+                                                               500
+
+                                                               400
+
+                                                               300
+
+                                                               200
+
+                                                               100
+
+                                                                0
+
+
+
+
+                                1.7.2.2. The median
+                                       Another way to quantify the centre of a distribution is to look for the middle
+                                       score when scores are ranked in order of magnitude. This is called the median.
+            What are the mode,         For example, Facebook is a popular social networking website, in which users
+            median and mean?           can sign up to be ‘friends’ of other users. Imagine we looked at the number
+                                       of friends that a selection (actually, some of my friends) of 11 Facebook users
+                                       had. Number of friends: 108, 103, 252, 121, 93, 57, 40, 53, 22, 116, 98.
+                                          To calculate the median, we first arrange these scores into ascending order:
+                                       22, 40, 53, 57, 93, 98, 103, 108, 116, 121, 252.
+                                          Next, we find the position of the middle score by counting the number of
+                                       scores we have collected (n), adding 1 to this value, and then dividing by 2.
+                                       With 11 scores, this gives us (n + 1)/2 = (11 + 1)/2 = 12/2 = 6. Then, we
+                                       find the score that is positioned at the location we have just calculated. So, in
+                           this example we find the sixth score:
+
+                                                                 22, 40, 53, 57, 93, 98, 103, 108, 116, 121, 252
+
+
+                                                                                 Median
+
+
+
+
+01-Field_R-4368-Ch-01.indd 22                                                                                                                     28/02/2012 3:23:07 PM
+

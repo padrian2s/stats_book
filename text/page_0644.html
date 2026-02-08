@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Transformarea datelor in format lung cu melt()</h2>
+  <p>Se transforma datele din format larg in format lung folosind melt(). Se creeaza variabilele personality si looks cu gl(). Coloana groups este separata in doua variabile predictor distincte.</p>
+
+  <div class="highlight-box">
+    <strong>Restructurarea datelor mixte</strong>: melt() cu id = c('participant', 'gender') pastreaza variabila inter-subiect. gl(3, 60) creeaza personality, gl(3, 20, 180) creeaza looks. Variabila gender ramane intacta din formatul original.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Se transforma datele din format larg in format lung folosind melt(). Se creeaza variabilele personality si looks cu gl(). Coloana groups este separata in doua variabile predictor distincte.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>melt() cu id = c('participant', 'gender') pastreaza variabila inter-subiect. gl(3, 60) creeaza personality, gl(3, 20, 180) creeaza looks. Variabila gender ramane intacta din formatul original.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati ca fiecare participant are exact 9 randuri in formatul lung si ca variabila gender este corect asociata cu fiecare participant.</p>
+    </div>
+  </div>
+</div>

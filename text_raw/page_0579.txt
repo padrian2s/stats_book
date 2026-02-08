@@ -1,0 +1,59 @@
+     544                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 (the means are under a standard deviation different), d = 0.77, r = .36; the difference
+                                 between males and females who drank 2 pints is a fairly small effect (there is less than half
+                                 a standard deviation difference between the group means), d = 0.44, r = .21; finally, the
+                                 difference between males and females who drank 4 pints is a very large effect (the means
+                                 are more than 2 standard deviation apart), d = −2.39, r = −.77.
+                                 No Alcohol: Males vs. Females
+                                 $MeanDifference
+                                         d     var.d         g     var.g
+                                 0.7715168 0.2686012 0.7294340 0.2400984
+
+                                 $Correlation
+                                          r      var.r
+                                 0.35990788 0.04428981
+
+                                 2 Pints: Males vs. Females
+                                 $MeanDifference
+                                         d     var.d         g     var.g
+                                 0.4379891 0.2559948 0.4140988 0.2288298
+
+                                 $Correlation
+                                         r     var.r
+                                 0.2139249 0.0556082
+
+                                 4 Pints: Males vs. Females
+                                 $MeanDifference
+                                          d      var.d         g                 var.g
+                                 -2.3909552 0.4286458 -2.2605394             0.3831598
+
+                                 $Correlation
+                                            r            var.r
+                                 -0.767030763      0.007475955
+                                 Output 12.11
+
+
+
+
+                                 12.9. Reporting the results of two-way
+                                 ANOVA 2
+                                 As with the other ANOVAs we’ve encountered, we have to report the details of the F-ratio
+                                 and the degrees of freedom from which it was calculated. For the various effects in these
+                                 data the F-ratio will be based on different degrees of freedom: it was derived from divid-
+                                 ing the mean squares for the effect by the mean squares for the residual. For the effects of
+                                 alcohol and the alcohol × gender interaction, the model degrees of freedom were 2 (dfM = 2),
+                                 but for the effect of gender the degrees of freedom were only 1 (dfM = 1). For all effects,
+                                 the degrees of freedom for the residuals were 42 (dfR = 42). We can, therefore, report the
+                                 three effects from this analysis as follows:
+
+                                   ✓ There was a significant main effect of the amount of alcohol consumed at the night-
+                                     club, on the attractiveness of the mate they selected, F(2, 42) = 20.07, p < .001,
+                                     ω2 = .35. The Bonferroni post hoc tests revealed that the attractiveness of selected
+
+
+
+
+12-Field_R-4368-Ch-12.indd 544                                                                                                             29/02/2012 6:31:43 PM
+

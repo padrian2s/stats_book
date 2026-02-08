@@ -1,0 +1,58 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                            655
+
+
+
+                15.3. Packages used in this chapter 1
+                Most of the tests used in this chapter are in the stats package, which is installed and loaded
+                automatically. However, we will need the packages clinfun (for the Jonckheere test), pastecs
+                (for descriptive statistics), pgirmess (for post hoc tests), ggplot2 (for graphs), and Rcmdr (R
+                Commander) if you’re going to use that rather than commands (see section 3.6). If you
+                don’t have these packages installed you’ll need to install them by executing:
+                install.packages("clinfun"); install.packages("ggplot2"); install.packages
+                ("pastecs"); install.packages("pgirmess");
+
+                Then you need to load the packages by executing these commands:
+                library(clinfun); library(ggplot2); library(pastecs); library(pgirmess)
+
+
+
+
+                15.4. Comparing two independent conditions:
+                the Wilcoxon rank-sum test 1
+                When you want to test differences between two conditions and different participants have
+                been used in each condition then you have two choices: the Mann–Whitney test (Mann &
+                Whitney, 1947) and the Wilcoxon’s rank-sum test (Wilcoxon, 1945; Figure 15.2). These
+                tests are the non-parametric equivalent of the independent t-test. In fact both tests are
+                equivalent, and there’s another, more famous, Wilcoxon test, so it gets extremely confus-
+                ing for most of us. R does the Wilcoxon rank-sum test, but if you read about the Mann–
+                Whitney test, it’s the same. (I’d prefer it if R did the Mann–Whitney test, that way we’d
+                only have one Wilcoxon test to worry about. But that’s not the way it is, so we’ll have to
+                get used to it.)
+                   For example, a neurologist might collect data to investigate the depressant effects of
+                certain recreational drugs. She tested 20 clubbers in all: 10 were given an ecstasy tablet to
+                take on a Saturday night and 10 were allowed to drink only alcohol. Levels of depression
+                were measured using the Beck Depression Inventory (BDI) the day after and midweek. The
+                data are in Table 15.1 and in the file Drug.dat.
+
+
+
+                  15.4.1.   Theory of the Wilcoxon rank-sum test 2
+                The logic behind the Wilcoxon rank-sum test is incredibly elegant. First, let’s imagine a
+                scenario in which there is no difference in depression levels between ecstasy and alcohol
+                users. If we were to rank the data ignoring the group to which a person belonged from
+                lowest to highest (i.e., give the lowest score a rank of 1 and the next lowest a rank of 2,
+                etc.), then what should we find? Well, if there’s no difference between the groups then we
+                would expect to find a similar number of high and low ranks in each group; specifically,
+                if we added up the ranks, then we’d expect the summed total of ranks in each group to be
+                about the same. Now think about what would happen if there was a difference between the
+                groups. Let’s imagine that the ecstasy group is more depressed than the alcohol group. If
+                we ranked the scores as before, then we would expect the higher ranks to be in the ecstasy
+                group and the lower ranks to be in the alcohol group. Again, if we summed the ranks in
+                each group, we’d expect the sum of ranks to be higher in the ecstasy group than in the
+                alcohol group.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 655                                                                                    29/02/2012 6:32:26 PM
+

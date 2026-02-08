@@ -1,0 +1,49 @@
+     650                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 What have I discovered about statistics? 2
+                                 Three-way ANOVA is a confusing nut to crack. I’ve probably done hundreds of three-
+                                 way ANOVAs in my life and still I kept getting confused throughout writing this chapter
+                                 (and so if you’re confused after reading it it’s not your fault, it’s mine). Hopefully, what
+                                 you should have discovered is that the general linear model is flexible enough that you
+                                 can mix and match independent variables that are measured using the same or differ-
+                                 ent participants. In addition, we’ve looked at how ANOVA is also flexible enough to
+                                 go beyond merely including two independent variables. Hopefully, you’ve also started
+                                 to realize why there are good reasons to limit the number of independent variables that
+                                 you include (for the sake of interpretation).
+                                    Of course, far more interesting than that is that you’ve discovered that men are
+                                 superficial creatures who value looks over charisma, and that women are prepared
+                                 to date the hunchback of Notre Dame provided he has sufficient charisma. This is
+                                 why as a 16–18-year-old my life was so complicated, because where on earth do you
+                                 discover your hidden charisma? Luckily for me, some girls find alcoholics appeal-
+                                 ing. The girl I was particularly keen on at 16 was, as it turned out, keen on me too.
+                                 I refused to believe this for at least a month. All of our friends were getting bored
+                                 of us declaring our undying love for each other to them but then not speaking to
+                                 each other; they eventually intervened. There was a party one evening and all of her
+                                 friends had spent hours convincing me to ask her on a date, guaranteeing me that she
+                                 would say ‘yes’. I had psyched myself up, I was going to do it: I was actually going
+                                 to ask a girl out on a date. My whole life had been leading up to this moment and I
+                                 must not do anything to ruin it. By the time she arrived my nerves had got the bet-
+                                 ter of me and she had to step over my paralytic corpse to get into the house. Later
+                                 on, my friend Paul Spreckley (see Figure 9.1) physically carried the girl in question
+                                 from another room and put her next to me and then said something to the effect of
+                                 ‘Andy, I’m going to sit here until you ask her out’. He had a long wait but eventually,
+                                 miraculously, the words came out of my mouth. Like the undying love of many a
+                                 16-year-old, our love died about 2 years later.
+
+
+
+
+                                 R packages used in this chapter
+                                  ez                                       pastecs
+                                  ggplot2                                  reshape
+                                  multcomp                                 WRS
+                                  nlme
+
+
+
+
+14-Field_R-4368-Ch-14.indd 650                                                                                                           28/02/2012 3:44:34 PM
+

@@ -1,0 +1,62 @@
+     684                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 mean ranks of groups are the same as for the corresponding parts of the previous output).
+                                 Looking at the column labelled difference, we can see that there was a significant differ-
+                                 ence between the no-soya and seven soya meals a week group. This result contradicts our
+                                 earlier finding (Output 15.12) in which the test for the no-soya group compared to the
+                                 seven meals group was deemed non-significant; why do you think that is? Well, for our
+                                 current tests, we have done three comparisons and so corrected the critical difference for
+                                 only these three tests. However, our earlier tests corrected for six tests, which resulted in a
+                                 stricter (therefore, larger) critical difference. This example illustrates the benefits of choos-
+                                 ing selective comparisons over blindly comparing everything and anything.
+                                 Multiple comparison test after Kruskal-Wallis, treatment vs control
+                                 (two-tailed)
+                                 p.value: 0.05
+                                 Comparisons
+                                                            obs.dif critical.dif difference
+                                 No Soya Meals-1 Soya Meal      2.2     15.63787      FALSE
+                                 No Soya Meals-4 Soya Meals     2.2     15.63787      FALSE
+                                 No Soya Meals-7 Soya Meals    19.0     15.63787       TRUE
+                                 Output 15.13
+
+
+
+
+                                  15.6.7.   Testing for trends: the Jonckheere–Terpstra test 2
+                                 Sometimes we don’t think that groups will just be different, but we want to hypothesize
+                                 a trend. The Jonckheere–Terpstra statistic tests for an ordered pattern to the medians of
+                                 the groups you’re comparing. Essentially it does the same thing as the Kruskal–Wallis test
+                                 (i.e., test for a difference between the medians of the groups) but it incorporates informa-
+                                 tion about whether the order of the groups is meaningful. As such, you should use this test
+                                 when you expect the groups you’re comparing to produce a meaningful order of medians.
+                                 So, in the current example we expect that the more soya a person eats, the more their
+                                 sperm count will go down. Therefore, the control group should have the highest sperm
+                                 count, those having one soya meal per week should have a lower sperm count, the sperm
+                                 count in the four meals per week group should be lower still, and the seven meals per
+                                 week group should have the lowest sperm count. Therefore, there is an order to our medi-
+                                 ans: they should decrease across the groups. Conversely, there might be situations where
+                                 you expect your medians to increase. For example, there’s a phenomenon in psychology
+                                 known as the ‘mere exposure effect’, which basically means that the more you’re exposed
+                                 to something, the more you’ll like it. Record companies use this to good effect by making
+                                 sure songs are played on radio for about two months prior to their release, so on the day of
+                                 release, everyone loves the song and is dying to have it and rushes out to buy it, sending it
+                                 to number one.11 Anyway, if you took three groups and exposed them to a song 10 times,
+                                 20 times and 30 times respectively and then measured how much people liked the song,
+                                 you’d expect the medians to increase. Those who heard it 10 times would like it a bit, but
+                                 those who heard it 20 times would like it more, and those who heard it 30 times would
+                                 like it the most.
+                                    The Jonckheere–Terpstra test (actually referred to more often just as the Jonckheere test)
+                                 was designed for these situations. In R, it works on the principle that your coding variable
+
+
+                                 11
+                                   In most cases the mere exposure effect seems to have the reverse effect on me: the more I hear the manufactured
+                                 rubbish that gets into the charts, the more I want to rid my brain of the mental anguish it creates by making myself
+                                 deaf by ramming hot irons into my ears.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 684                                                                                                                            29/02/2012 6:32:48 PM
+

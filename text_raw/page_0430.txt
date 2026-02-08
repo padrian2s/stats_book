@@ -1,0 +1,61 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                                      395
+
+
+
+
+                                                                             You don’t have to
+                                 L a b c o a t L e n i ’ s Real Research 9.1 be mad to work here,
+                                                                              but it helps 3
+                    Board, B. J., & Fritzon, K. (2005). Psychology, Crime & Law, 11, 17–32.
+
+                    In the UK you often see the ‘humorous’ slogan ‘You don’t have to be mad to work here, but it helps’ displayed
+                    in work places. Well, Board and Fritzon (2005) took this a step further by measuring whether 39 senior busi-
+                    ness managers and chief executives from leading UK companies were mad (well, had personality disorders).
+                    They tested them with the Minnesota Multiphasic Personality Inventory Scales for DSM III Personality Disorders
+                    (MMPI-PD), which is a well-validated measure of 11 personality disorders: Histrionic, Narcissistic, Antisocial,
+                    Borderline, Dependent, Compulsive, Passive-aggressive, Paranoid, Schizotypal, Schizoid and Avoidant. They
+                    needed a comparison group, and what better one to choose than 317 legally classified psychopaths at Broadmoor
+                    Hospital (a high-security psychiatric hospital in the UK).
+                        The authors report the means and standard deviations for these two groups in Table 2 of their paper. Using
+                    these values we can run t-tests on these means. The data from Board and Fritzon’s Table 2 are in the file
+                            Board&Fritzon2005.dat. Use this file to run t-tests to see whether managers score higher on personal-
+                            ity disorder questionnaires than legally classified psychopaths.
+                                Report these results. What do you conclude?
+                                Answers are in the additional material on the companion website (or look at Table 2 in the original article).
+
+
+
+
+                easier to detect any systematic variance. It is often assumed that the way in which you col-
+                lect data is irrelevant, but I hope to have illustrated that it can make the difference between
+                detecting a difference and not detecting one. In fact, researchers have carried out studies
+                using the same participants in experimental conditions, then repeated the study using differ-
+                ent participants in experimental conditions, and then used the method of data collection as
+                an independent variable in the analysis. Typically, they have found that the method of data
+                collection interacts significantly with the results found (see Erlebacher, 1977).
+
+
+
+
+                What have I discovered about statistics? 1
+                We started this chapter by looking at my relative failures as a human being compared to
+                Simon Hudson before investigating some problems with the way R produces error bars for
+                repeated-measures designs. We then had a look at some general conceptual features of the
+                t-test, a parametric test that’s used to test differences between two means. After this general
+                taster, we moved onto look specifically at the dependent t-test (used when your conditions
+                involve the same entities). I explained how it was calculated, how to do it in R and how to
+                interpret the results. We then discovered much the same for the independent t-test (used
+                when your conditions involve different entities). I also rattled on excitedly about how a sit-
+                uation with two conditions can be conceptualized as a general linear model, by which point
+                those of you who have a life had gone to the pub for a stiff drink. My excitement about
+                things like general linear models could explain why Clair Sparks chose Simon Hudson all
+                those years ago. Perhaps she could see the writing on the wall! Fortunately, I was a ruth-
+                less pragmatist at the age of 10, and the Clair Sparks episode didn’t seem to concern me
+                unduly; I just set my sights elsewhere during the obligatory lunchtime game of kiss chase.
+                These games were the last I would see of women for quite some time …
+
+
+
+
+09-Field_R-4368-Ch-09.indd 395                                                                                                         28/02/2012 6:05:27 PM
+

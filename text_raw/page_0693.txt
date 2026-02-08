@@ -1,0 +1,64 @@
+     658                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 same score occurs more than once in a data set (e.g., in these data a score of 6 occurs twice,
+                                 and a score of 35 occurs three times). These are called tied ranks and these values need
+                                 to be given the same rank, so all we do is assign a rank that is the average of the potential
+                                 ranks for those scores. So, with our two scores of 6, because they would’ve been ranked 3
+                                 and 4, we take an average of these values (3.5) and use this value as a rank for both occur-
+                                 rences of the score. Likewise, with the three scores of 35, we have potential ranks of 16,
+                                 17 and 18; we actually use the average of these three ranks, (16 + 17 + 18)/3 = 17. When
+                                 we’ve ranked the data, we add up all of the ranks for the two groups. So, add the ranks
+                                 for the scores that came from the alcohol group (you should find the sum is 59) and then
+                                 add the ranks for the scores that came from the ecstasy group (this value should be 151).
+                                 We’re almost at the answer.
+                                    For each of these values, we need to correct for the number of people in the group, by
+                                 subtracting the mean rank of the group for a group of that many people (because otherwise
+                                 larger groups would have larger ranks). The mean rank is the mean of the numbers from
+                                 1 to 10:
+
+                                   mean rank = 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10
+
+                                   There’s a slightly easier formula, especially if you have a lot of numbers:
+
+                                                  N( N + 1)
+                                   mean rank =
+                                                      2
+                                                 10 × 11
+                                               =
+                                                    2
+                                               = 55
+
+                                   We therefore calculate two potential values for W, one for each group:
+
+                                   W = sum of ranks − mean rank
+                                   W1 = 59 − 55 = 4
+                                   W2 = 151 − 55 = 96
+
+                                    Typically, we take the smallest of these values to be our test statistic, therefore the test
+                                 statistic for the Wednesday data is W = 4. However, which of the two values of W is
+                                 reported by R depends on which way around you input variables into the function, which
+                                 is a little confusing, but don’t worry about it – it makes no difference to the significance.
+
+
+
+                                                              SELF-TEST
+
+                                                              ü Based on what you have just learnt, try ranking the
+                                                                Sunday data. (The answers are in Figure 15.3 – there are
+                                                                lots of tied ranks and the data are generally horrible.)
+
+
+
+                                   You should find that when you’ve ranked the data, and added the ranks for the two
+                                 groups, the sum of ranks for the alcohol group is 90.5 and for the ecstasy group it is 119.5.
+                                 These are the sums of the ranks. We take the smaller of the two (90.5) and subtract 55,
+                                 thereby obtaining a value of W of 35.5.
+                                   Having computed the test statistic, R then calculates the associated p-value, which can
+                                 be done in two ways. First, there is the exact approach, which is the best one to take. The
+
+
+
+
+15-Field_R-4368-Ch-15.indd 658                                                                                                                 29/02/2012 6:32:28 PM
+

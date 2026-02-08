@@ -1,0 +1,25 @@
+<div class="page-content">
+  <h2>Histograme pe Grupuri și Distribuții Bimodale</h2>
+
+  <p>Pagina prezintă histogramele datelor de examen R separate pe universitate și explică cum o distribuție bimodală generală poate fi compusă din două distribuții normale.</p>
+
+  <div class="figure-box">
+    <strong>Figura 5.3</strong>: Histograme ale rezultatelor la examenul R — distribuția generală pare bimodală (două vârfuri), dar separarea pe universitate arată distribuții aproximativ normale centrate pe valori diferite.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exemplul demonstrează un principiu important: distribuția generală poate fi înșelătoare. O distribuție bimodală (cu două vârfuri) poate fi de fapt suma a două distribuții normale ale subgrupurilor. Duncetown are note centrate pe ~40%, iar Sussex pe ~76%.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Verificarea normalității trebuie făcută la nivelul la care se face analiza. Dacă comparăm cele două universități, normalitatea trebuie verificată în cadrul fiecărei universități, nu pe datele combinate. Bimodalitatea la nivel general nu este o problemă dacă fiecare grup este normal.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți subset() pentru a crea dataframe-uri separate per grup, apoi creați histograme pentru fiecare. Alternativ, folosiți facet_wrap(~ uni) în ggplot2 pentru a genera histograme separate pe un singur grafic. Aceasta este o practică standard de explorare pre-analiză.</p>
+    </div>
+  </div>
+</div>

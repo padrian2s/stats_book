@@ -1,0 +1,17 @@
+<div class="page-content">
+  <h2>Covarianța — Deviațiile Produsului Încrucișat și Formula Covarianței</h2>
+  <p>Pagina explică cum se calculează covarianța prin multiplicarea deviațiilor corespondente ale celor două variabile și derivă formula matematică a covarianței.</p>
+  <div class="definition-box">
+    <strong>Deviațiile produsului încrucișat (cross-product deviations):</strong> Rezultatul multiplicării deviației unei variabile cu deviația corespunzătoare a celei de-a doua variabile. Un produs pozitiv indică deviații în aceeași direcție; un produs negativ indică deviații în direcții opuse.
+  </div>
+  <div class="highlight-box">
+    <strong>Formula covarianței:</strong>
+    cov(x, y) = SUM[(xi - x_medie)(yi - y_medie)] / (N - 1) — ecuația (6.2). Este similară cu formula varianței, dar în loc să ridicăm la pătrat diferențele, le multiplicăm cu diferențele corespunzătoare ale celeilalte variabile.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Covarianța este media deviațiilor combinate ale celor două variabile. Se împarte la N-1 (nu la N) din aceleași motive pentru care variația eșantionului se împarte la N-1 — pentru a obține un estimator nebiased al populației. Formula este identică cu cea a varianței, cu excepția că înlocuim pătrarea cu multiplicarea încrucișată.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Covarianța pozitivă mare indică o relație pozitivă puternică, iar covarianța negativă mare indică o relație negativă puternică. Totuși, problema covarianței este că depinde de unitățile de măsură ale variabilelor, ceea ce o face greu de interpretat direct.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Înțelegerea formulei covarianței este esențială pentru a înțelege corelația Pearson, care este pur și simplu covarianța standardizată. În R, funcția cov() calculează covarianța, dar în practică lucrăm direct cu corelația, care este mai ușor de interpretat.</p></div>
+  </div>
+</div>

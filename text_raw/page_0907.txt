@@ -1,0 +1,60 @@
+     872                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 (Enders & Tofighi, 2007; Kreft & de Leeuw, 1998; Kreft, de Leeuw, & Aiken, 1995), and
+                                 here I will just give a very basic précis of what they say. Essentially if you fit a multilevel
+                                 model using the raw score predictors and then fit the same model but with grand mean
+                                 centred predictors then the resulting models are equivalent. By this, I mean that they will
+                                 fit the data equally well, have the same predicted values, and the residuals will be the same.
+                                 The parameters themselves (the bs) will, of course, be different but there will be a direct
+                                 relationship between the parameters from the two models (i.e., they can be directly trans-
+                                 formed into each other). Therefore, grand mean centring doesn’t change the model, but it
+                                 would change your interpretation of the parameters (you can’t interpret them as though
+                                 they are raw scores). When group mean centring is used the picture is much more compli-
+                                 cated. In this situation the raw score model is not equivalent to the centred model in either
+                                 the fixed part or the random part. One exception is when only the intercept is random
+                                 (which arguably is an unusual situation), and the group means are reintroduced into the
+                                 model as level 2 variables (Kreft & de Leeuw, 1998).
+                                    The decision about whether to centre or not is quite complicated and you really need
+                                 to make the decision yourself in a given analysis. Centring can be a useful way to combat
+                                 multicollinearity between predictor variables. It’s also helpful when predictors do not have
+                                 a meaningful zero point. Finally, multilevel models with centred predictors tend to be
+                                 more stable, and estimates from these models can be treated as more or less independent
+                                 of each other, which might be desirable. If group mean centring is used then the group
+                                 means should be reintroduced as a level 2 variable unless you want to look at the effect
+                                 of your ‘group’ or level 2 variable uncorrected for the mean effect of the centred level 1
+                                 predictor, such as when fitting a model when time is your main explanatory variable (Kreft
+                                 & de Leeuw, 1998).
+                                    The question arises of whether grand mean or group mean centring is ‘better’. People
+                                 doing statistics often fixate on their being a ‘best’ way to do things, but the ‘best’ method
+                                 often depends on what it is that you’re actually trying to do. Centring is a good example.
+                                 Some people make a decision about whether to use group or grand mean centring based on
+                                 some statistical criterion; however, there is no statistically correct choice between not cen-
+                                 tring, group mean centring and grand mean centring (Kreft et al., 1995). Instead, Enders
+                                 and Tofighi (2007) recommend making decisions based on the substantive research ques-
+                                 tion. In short, they make four recommendations when analysing data with a two-level
+                                 hierarchy: (1) group mean clustering should be used if the primary interest is in an associa-
+                                 tion between variables measured at level 1 (i.e., the aforementioned relationship between
+                                 surgery and quality of life after surgery); (2) grand mean centring is appropriate when the
+                                 primary interest is in the level 2 variable but you want to control for the level 1 covariate
+                                 (i.e., you want to look at the effect of clinic on quality of life after surgery while controlling
+                                 for the type of surgery); (3) both types of centring can be used to look at the differential
+                                 influence of a variable at level 1 and 2 (i.e., is the effect of surgery on quality of life post-
+                                 surgery different at the clinic level to the client level?); and (4) group mean centring is
+                                 preferable for examining cross-level interactions (e.g., the interactive effect of clinic and
+                                 surgery on quality of life after surgery).
+
+
+
+
+                            OLIVER TWISTED                      ‘Recentgin’, babbles Oliver as he stumbles drunk out of Mrs
+                                                                Moonshine’s alcohol emporium. ‘I’ve had some recent gin.’ I
+                            Please Sir, can I have              think you mean centring, Oliver, not recentgin. If you want to
+                            some more … centring?               know how to centre your variables using R, then the additional
+                                                                material for this chapter on the companion website will tell you.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 872                                                                                                                29/02/2012 6:00:31 PM
+

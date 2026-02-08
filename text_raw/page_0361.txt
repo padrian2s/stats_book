@@ -1,0 +1,66 @@
+     326                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                     Can an eel cure
+                                              eel-eating sharks about, the sun is out, the water is nice, what could possibly go
+                      constipation?           wrong?’ The next thing it knows, it’s being shoved up the anus of a man from
+                                              Hong Kong. ‘Well, I didn’t see that coming’, thinks the eel. Putting myself in
+                                              the mindset of an eel for a moment, he has found himself in a tight dark tunnel,
+                                              there’s no light, there’s a distinct lack of water compared to his usual habitat, and
+                                              he probably fears for his life. His day has gone very wrong. How can he escape
+                                              this horrible fate? Well, doing what any self-respecting eel would do, he notices
+                                              that his prison cell is fairly soft and decides ‘bugger this,2 I’ll eat my way out of
+                                              here’. Unfortunately he didn’t make it, but he went out with a fight (there’s a
+                                              fairly unpleasant photograph in the article of the eel biting the splenic flexure).
+                                 The authors conclude that ‘Insertion of a live animal into the rectum causing rectal perfora-
+                                 tion has never been reported. This may be related to a bizarre healthcare belief, inadvertent
+                                 sexual behavior , or criminal assault. However, the true reason may never be known.’ Quite.
+                                    OK, so this is a really grim tale.3 It’s not really very funny for the man or the eel, but it did
+                                 make me laugh. Of course my instant reaction was that sticking an eel up your anus to ‘relieve
+                                 constipation’ is the poorest excuse for bizarre sexual behaviour I have ever heard. But upon
+                                 reflection I wondered if I was being harsh on the man – maybe an eel up the anus really can
+                                 cure constipation. If we wanted to test this, we could collect some data. Our outcome might be
+                                 ‘constipated’ vs. ‘not constipated’, which is a dichotomous variable that we’re trying to predict.
+                                 One predictor variable would be intervention (eel up the anus) vs. waiting list (no treatment).
+                                 We might also want to factor how many days the patient had been constipated before treat-
+                                 ment. This scenario is perfect for logistic regression (but not for eels). The data are in Eel.dat.
+                                    I’m quite aware that many statistics lecturers do not share my unbridled joy at discussing
+                                 eel-created rectal perforations with students, so I have named the variables in the file more
+                                 generally:
+
+                                       MM   outcome (dependent variable): Cured (cured or not cured);
+                                       MM   predictor (independent variable): Intervention (intervention or no treatment);
+                                       MM   predictor (independent variable): Duration (the number of days before treatment
+                                            that the patient had the problem).
+
+                                 In doing so, your tutor can adapt the example to something more palatable if they wish to,
+                                 but you will secretly know that the example is all about putting eels up your bum.
+
+
+
+                                     8.6.1.   Preparing the data 1
+                                 To carry out logistic regression, the data must be entered as for normal regression: they
+                                 are arranged in whatever data editor you use in three columns (one representing each vari-
+                                 able). First load the data file by setting your working directory to the location of the file
+                                 (see section 3.4.4) and executing:
+
+                                 eelData<-read.delim("eel.dat", header = TRUE)
+
+                                 2
+                                     Literally.
+                                 3
+                                   As it happens, it isn’t an isolated grim tale. Through this article I found myself hurtling down a road of morbid
+                                 curiosity that was best left untravelled. Although the eel was my favourite example, I could have chosen from
+                                 a very large stone (Sachdev, 1967), a test tube (Hughes, Marice, & Gathright, 1976), a baseball (McDonald &
+                                 Rosenthal, 1977), an aerosol deodorant can, hose pipe, iron bar, broomstick, penknife, marijuana, bank notes,
+                                 blue plastic tumbler, vibrator and primus stove (Clarke, Buccimazza, Anderson, & Thomson, 2005), or (a close
+                                 second place to the eel) a toy pirate ship, with or without pirates I’m not sure (Bemelman & Hammacher, 2005).
+                                 So, although I encourage you to send me bizarre research, if it involves objects in the rectum then probably don’t,
+                                 unless someone has managed to put Buckingham Palace up there.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 326                                                                                                                            29/02/2012 6:18:02 PM
+

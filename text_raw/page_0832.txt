@@ -1,0 +1,56 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                     797
+
+
+                Finally, if you have used oblique rotation you should consider reporting a table of both the
+                structure and pattern matrix because the loadings in these tables have different interpreta-
+                tions (see Jane Superbrain Box 17.1).
+
+
+
+
+                                  L a b c o a t L e n i ’ s Real Research 17.1                  World wide addiction? 2
+
+
+                    Nichols, L. A., & Nicki, R. (2004). Psychology of Addictive Behaviors, 18(4), 381–384.
+
+                    The Internet is now a houshold tool. In 2007 it was estimated that around 179 million people worldwide used the
+                    Internet (over 100 million of those were in the USA and Canada). From the increasing popularity (and usefulness)
+                    of the Internet has emerged a new phenomenon: Internet addiction. This is now a serious and recognized problem,
+                    but until very recently it was very difficult to research this topic because there was not a psychometrically sound
+                    measure of Internet addition. That is, until Laura Nichols and Richard Nicki developed the Internet Addiction Scale,
+                    IAS (Nichols & Nicki, 2004). (Incidentally, while doing some research on this topic I encountered an Internet addic-
+                    tion recovery website that I won’t name but that offered a whole host of resources that would keep you online for
+                    ages, such as questionnaires, an online support group, videos, articles, a recovery blog and podcasts. It struck
+                    me that this was a bit like having a recovery centre for heroin addiction where the addict arrives to be greeted by a
+                    nice-looking counsellor who says ‘there’s a huge pile of heroin in the corner over there, just help yourself’.)
+                        Anyway, Nichols and Nicki developed a 36-item questionnaire to measure internet addiction. It contained items
+                    such as ‘I have stayed on the Internet longer than I intended to’ and ‘My grades/work have suffered because of
+                    my Internet use’, which could be responded to on a 5-point scale (Never, Rarely, Sometimes, Frequently, Always).
+                    They collected data from 207 people to validate this measure.
+                        The data from this study are in the file Nichols & Nicki (2004).dat. The authors dropped two items because
+                    they had low means and variances, and dropped three others because of relatively low correlations with other
+                    items. They performed a principal components analysis on the remaining 31 items. Labcoat Leni wants you to run
+                              some descriptive statistics to work out which two items were dropped for having low means/variances,
+                              then inspect a correlation matrix to find the three items that were dropped for having low correlations.
+                              Finally, he wants you to run a principal components analysis on the data.
+                                 Answers are in the additional material on the companion website (or look at the original article).
+
+
+
+
+                17.8. Reliability analysis 2
+                  17.8.1.   Measures of reliability 3
+                If you’re using factor analysis to validate a questionnaire, it is useful to check the reliability
+                of your scale.
+
+
+                                                 SELF-TEST
+
+                                                 ü Thinking back to Chapter 1, what are reliability and
+                                                   test–retest reliability?
+
+
+
+
+17-Field_R-4368-Ch-17.indd 797                                                                                                     29/02/2012 5:59:10 PM
+

@@ -1,0 +1,60 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                    767
+
+
+                Therefore, interpreting variables becomes easier. However, this often results in lots of vari-
+                ables loading highly on a single factor. Varimax is the opposite in that it attempts to maxi-
+                mize the dispersion of loadings within factors. Therefore, it tries to load a smaller number
+                of variables highly on each factor, resulting in more interpretable clusters of factors. For a
+                first analysis, you should probably select varimax because it is a good general approach that
+                simplifies the interpretation of factors.
+                   The two important oblique rotations are promax and oblimin. Promax is a faster
+                procedure designed for very large data sets. (If you are interested in adjustments that can
+                be made to these rotations, other rotations, and even hand rotations, you can consult the
+                GPARotate() function, found in the psych package.)
+                   In theory, the exact choice of rotation will depend largely on whether or not you think
+                that the underlying factors should be related. If you expect the factors to be independ-
+                ent then you should choose one of the orthogonal rotations (I recommend varimax). If,
+                however, there are theoretical grounds for supposing that your factors might correlate,
+                then direct oblimin should be selected. In practice, there are strong grounds to believe that
+                orthogonal rotations are a complete nonsense for naturalistic data, and certainly for any
+                data involving humans (can you think of any psychological construct that is not in any way
+                correlated with some other psychological construct?). As such, some argue that orthogonal
+                rotations should never be used.
+
+
+                17.3.9.2. Substantive importance of factor loadings 2
+                Once a factor structure has been found, it is important to decide which variables make
+                up which factors. Earlier I said that the factor loadings were a gauge of the substantive
+                importance of a given variable to a given factor. Therefore, it makes sense that we use these
+                values to place variables with factors. It is possible to assess the statistical significance of
+                a factor loading (after all, it is simply a correlation coefficient or regression coefficient);
+                however, there are various reasons why this option is not as easy as it seems (see Stevens,
+                2002, p. 393). Typically, researchers take a loading of an absolute value of more than 0.3
+                to be important. However, the significance of a factor loading will depend on the sam-
+                ple size. Stevens (2002) produced a table of critical values against which loadings can be
+                compared. To summarize, he recommends that for a sample size of 50 a loading of 0.722
+                can be considered significant, for 100 the loading should be greater than 0.512, for 200
+                it should be greater than 0.364, for 300 it should be greater than 0.298, for 600 it should
+                be greater than 0.21, and for 1000 it should be greater than 0.162. These values are based
+                on an alpha level of .01 (two-tailed), which allows for the fact that several loadings will
+                need to be tested (see Stevens, 2002, for further detail). Therefore, in very large samples,
+                small loadings can be considered statistically meaningful. (R can provide significance tests
+                of factor loadings, but these get rather complex and are rarely used. By applying Stevens’s
+                guidelines you should gain some insight into the structure of variables and factors.)
+                   The significance of a loading gives little indication of the substantive importance of
+                a variable to a factor. This value can be found by squaring the factor loading to give an
+                estimate of the amount of variance in a factor accounted for by a variable (like R2). In this
+                respect Stevens (2002) recommends interpreting only factor loadings with an absolute
+                value greater than 0.4 (which explain around 16% of the variance in the variable).
+
+
+
+                17.4. Research example 2
+                One of the uses of factor analysis is to develop questionnaires: after all, if you want to meas-
+                ure an ability or trait, you need to ensure that the questions asked relate to the construct
+
+
+
+
+17-Field_R-4368-Ch-17.indd 767                                                                                     29/02/2012 5:58:56 PM
+

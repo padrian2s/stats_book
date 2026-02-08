@@ -1,0 +1,61 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                   41
+
+
+                that can be fitted to data. What do I mean by this? Well, everything in statistics essentially
+                boils down to one equation:
+
+
+                     outcomei = (model) + errori                                                                                      (2.3)
+
+
+                   This just means that the data we observe can be predicted from the model we choose to
+                fit to the data plus some amount of error. When I say that the mean is a simple statistical
+                model, then all I mean is that we can replace the word ‘model’ with the word ‘mean’ in
+                that equation. If we return to our example involving the number of friends that statistics
+                lecturers have and look at lecturer 1, for example, we observed that they had one friend
+                and the mean of all lecturers was 2.6. So, the equation becomes:
+
+                     outcomelecturer1 = X + ε lecturer1
+                                      1 = 2.6 + ε lecturer1
+
+                From this we can work out that the error is 1 − 2.6, or −1.6. If we replace this value
+                in the equation we get 1 = 2.6 − 1.6 or 1 = 1. Although it probably seems like I’m
+                stating the obvious, it is worth bearing this general equation in mind throughout this
+                book because if you do you’ll discover that most things ultimately boil down to this one
+                simple idea!
+                   Likewise, the variance and standard deviation illustrate another fundamental concept:
+                how the goodness of fit of a model can be measured. If we’re looking at how well a
+                model fits the data (in this case our model is the mean) then we generally look at devia-
+                tion from the model, we look at the sum of squared error, and in general terms we can
+                write this as:
+
+
+                    deviation = ∑ (observed − model)2                                                                                 (2.4)
+
+
+                Put another way, we assess models by comparing the data we observe to the model we’ve
+                fitted to the data, and then square these differences. Again, you’ll come across this funda-
+                mental idea time and time again throughout this book.
+
+
+
+
+                2.5. Going beyond the data 1
+                Using the example of the mean, we have looked at how we can fit a statistical model to
+                a set of observations to summarize those data. It’s one thing to summarize the data that
+                you have actually collected, but usually we want to go beyond our data and say something
+                general about the world (remember in Chapter 1 that I talked about how good theories
+                should say something about the world). It’s one thing to be able to say that people in our
+                sample responded well to medication, or that a sample of high-street stores in Brighton
+                had increased profits leading up to Christmas, but it’s more useful to be able to say, based
+                on our sample, that all people will respond to medication, or that all high-street stores in
+                the UK will show increased profits. To begin to understand how we can make these general
+                inferences from a sample of data we can first look not at whether our model is a good fit to
+                the sample from which it came, but whether it is a good fit to the population from which
+                the sample came.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 41                                                                                                                 29/02/2012 3:36:20 PM
+

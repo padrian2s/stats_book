@@ -1,0 +1,57 @@
+     468                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 not have these packages installed (some should be installed from previous chapters), you
+                                 can install them by executing the following commands:
+                                 install.packages("car"); install.packages("compute.es"); install.packages
+                                 ("effects"); install.packages("ggplot2"); install.packages("multcomp"); install.
+                                 packages("pastecs"); install.packages("WRS", repos="http://R-Forge.R-project.
+                                 org")
+
+                                 You then need to load these packages by executing these commands:
+                                 library(car); library(compute.es); library(effects); library(ggplot2);
+                                 library(multcomp); library(pastecs); library(WRS)
+
+
+
+
+                                  11.4.2.   General procedure for ANCOVA 1
+                                 To conduct ANCOVA you should follow this general procedure:
+
+                                   1 Enter data: I’m stating the obvious again.
+                                   2 Explore your data: begin by graphing your data and computing some descriptive
+                                     statistics. You should also check distributional assumptions and use Levene’s test to
+                                     check for homogeneity of variance (see Chapter 5).
+                                   3 Check that the covariate and any independent variables are independent: you need
+                                     to run an ANOVA with the covariate as the outcome and any independent variables
+                                     as predictors to check that the covariate does not differ significantly across levels of
+                                     these variables. If you get a significant result then stop the analysis here. You have
+                                     basically entered a bottomless pit of despair from which there is no escape.
+                                   4 Do the ANCOVA: assuming all was fine in steps 2 and 3, run the main analysis of
+                                     covariance. Depending on what you found with step 2, you might need to run a
+                                     robust version of the test.
+                                   5 Compute contrasts or post hoc tests: you can try to follow up the analysis to see
+                                     which groups differ.
+                                   6 Check for homogeneity of regression slopes: rerun the ANCOVA, including the inter-
+                                     action between the independent variable and the covariate. If this interaction is sig-
+                                     nificant then you cannot assume homogeneity of regression slopes.
+
+                                   We will work through these steps in turn.
+
+
+
+                                  11.4.3.   Entering data 1
+                                 The data for the main example are in Table 11.1 and can be found in the file ViagraCovariate.
+                                 dat. Table 11.1 shows the participant’s libido and their partner’s libido, and Table 11.2
+                                 shows the means and standard deviations of these data. You can load this data file by setting
+                                 your working directory to the location of the file (see section 3.4.4) and executing:
+                                 viagraData<-read.delim("ViagraCovariate.dat", header = TRUE)
+
+                                   In essence, if you’re entering the data in an external package such as Excel then the
+                                 data should be laid out more or less as they are in Table 11.1. So, create a coding variable
+
+
+
+
+11-Field_R-4368-Ch-11.indd 468                                                                                                             28/02/2012 3:36:53 PM
+

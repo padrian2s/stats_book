@@ -1,0 +1,60 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                             123
+
+
+                                                                                                                   FIGURE 4.6
+                                                                                                                   The anatomy of a
+                                                 Plot
+                                                                                                                   graph
+                                       (The finished product)
+
+
+
+
+                                                                               Aesthetics
+                                                Layers                     (Colour, shape, size,
+                                                                                 location)
+
+
+
+
+                                                 Geoms
+                                       (Bars, lines, text, points)
+
+
+
+
+                  4.3.2.   Geometric objects (geoms) 1
+                There are a variety of geom functions that determine what kind of geometric object is
+                printed on a layer. Here is a list of a few of the more common ones that you might use (for
+                a full list see the ggplot2 website http://had.co.nz/ggplot2/):
+
+                    MM   geom_bar(): creates a layer with bars representing different statistical properties.
+                    MM   geom_point(): creates a layer showing the data points (as you would see on a
+                         scatterplot).
+                    MM   geom_line(): creates a layer that connects data points with a straight line.
+                    MM   geom_smooth(): creates a layer that contains a ‘smoother’ (i.e., a line that summarizes
+                         the data as a whole rather than connecting individual data points).
+                    MM   geom_histogram(): creates a layer with a histogram on it.
+                    MM   geom_boxplot(): creates a layer with a box–whisker diagram.
+                    MM   geom_text(): creates a layer with text on it.
+                    MM   geom_density(): creates a layer with a density plot on it.
+                    MM   geom_errorbar(): creates a layer with error bars displayed on it.
+                    MM   geom_hline() and geom_vline(): create a layer with a user-defined horizontal or verti-
+                         cal line, respectively.
+
+                   Notice that each geom is followed by ‘()’, which means that it can accept aesthetics that
+                specify how the layer looks. Some of these aesthetics are required and others are optional.
+                For example, if you want to use the text geom then you have to specify the text that you
+                want to print and the position at which you want to print it (using x and y coordinates),
+                but you do not have to specify its colour.
+                   In terms of required aesthetics, the bare minimum is that each geom needs you to specify
+                the variable or variables that the geom represents. It should be self-evident that ggplot2
+                can’t create the geom without knowing what it is you want to plot! Optional aesthetics
+                take on default values but you can override these defaults by specifying a value. These are
+                attributes of the geom such as the colour of the geom, the colour to fill the geom, the type
+
+
+
+
+04-Field_R-4368-Ch-04.indd 123                                                                                            28/02/2012 8:06:11 PM
+

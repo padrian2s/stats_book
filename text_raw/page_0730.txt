@@ -1,0 +1,61 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                         695
+
+
+                          and nice people who love each other oh so very much – but for some reason I love it
+                          anyway!), and a National Geographic programme about whales (this was supposed to
+                          act as a control). The data are in the file Eastenders.dat. Access the file and conduct
+                          Friedman’s ANOVA on the data. 1
+                     MM   Task 4: A researcher was interested in trying to prevent coulrophobia (fear of clowns)
+                          in children. She decided to do an experiment in which different groups of children
+                          (15 in each) were exposed to different forms of positive information about clowns.
+                          The first group watched some adverts for McDonald’s in which their mascot Ronald
+                          McDonald is seen cavorting about with children going on about how they should
+                          love their mums. A second group was told a story about a clown who helped some
+                          children when they got lost in a forest (although what on earth a clown was doing
+                          in a forest remains a mystery). A third group was entertained by a real clown, who
+                          came into the classroom and made balloon animals for the children.15 A final group
+                          acted as a control condition and they had nothing done to them at all. The researcher
+                          took self-report ratings of how much the children liked clowns, resulting in a score
+                          for each child that could range from 0 (not scared of clowns at all) to 5 (very scared
+                          of clowns). The data are in the file coulrophobia.dat. Access them and conduct a
+                          Kruskal–Wallis test. 1
+
+                Answers can be found on the companion website and, because these examples are used in
+                Field and Hole (2003), you could steal this book or photocopy Chapter 7 to get some very
+                detailed answers.
+
+
+
+                Further reading
+                Siegel, S., & Castellan, N. J. (1988). Nonparametric statistics for the behavioral sciences (2nd ed.).
+                   New York: McGraw-Hill. (This has become the definitive text on non-parametric statistics, and is
+                   the only book seriously worth recommending as ‘further’ reading. It is probably not a good book
+                   for anyone with a statistics phobia, but if you’ve coped with my chapter then this book will be an
+                   excellent next step.)
+                Wilcox, R. R. (2005). Introduction to robust estimation and hypothesis testing (2nd ed.). Burlington,
+                   MA: Elsevier. (Wilcox’s book is quite technical compared to this one, but really is a wonderful
+                   resource. Wilcox describes how to use an astonishing range of robust tests, many of which we
+                   discuss throughout this book.)
+
+
+
+
+                Interesting real research
+                Çetinkaya, H., & Domjan, M. (2006). Sexual fetishism in a quail (Coturnix japonica) model system:
+                  Test of reproductive success. Journal of Comparative Psychology, 120(4), 427–432.
+                Matthews, R. C., Domjan, M., Ramsey, M., & Crews, D. (2007). Learning effects on sperm competi-
+                  tion and reproductive fitness. Psychological Science, 18(9), 758–762.
+
+
+
+
+                15
+                  Unfortunately, the first time they attempted the study the clown accidentally burst one of the balloons.
+                The noise frightened the children and they associated that fear response with the clown. All 15 children are
+                currently in therapy for coulrophobia!
+
+
+
+
+15-Field_R-4368-Ch-15.indd 695                                                                                                 29/02/2012 6:32:55 PM
+

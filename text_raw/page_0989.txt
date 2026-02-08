@@ -1,0 +1,72 @@
+     954                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        Popper, Karl, 5                              R cont.                                     repeated-measures designs cont.
+        population, 923–4                               help, 80–1                                    partitioning variance, 555–6
+        post hoc tests, 924                             icons                                         reporting, 581–2
+        power, 924                                         in MacOS, 72                               residual sum of squares, 560
+        practice effects, 18, 924                          in Windows, 70                             robust procedures, 576–80
+        predictor and outcome variables, 7, 8           keyboard shortcuts, 68                        total sum of squares, 557–8
+        predictor variables, 246, 924                   list(), 83                                    within-participant sum of squares,
+        principal components analysis, 755,             main windows, 67                                   558–9
+             759, 760–1, 924                            menus, 67–8                                   within-participant variance, 554–5
+          compared with MANOVA, 761                        in MacOS, 71                            one-way in R
+          theory, 761                                      in Windows, 68, 69                         contrasts, 568
+        probability distributions, 924                  open source, 63                               entering data, 563–5
+        probability, 25–7                               packages, 63, 78–80, 923                      exploring the data, 565–7
+        promax, 924                                     pros and cons, 64–5                           graphs, 566, 567
+                                                        scripts, 75–6                                 multilevel, 573–6
+        Q-Q plots, 171, 172, 924                        setd(), 77                                    packages, 561–2
+        quadratic trend, 427, 924                       troubleshooting, 912                          procedure, 562
+        qualitative methods, 2, 924                     versions, 66                                  using ezANOVA(), 569–72
+        quantitative methods, 2, 924                    wide format, 85                            packages, 602
+        quartic trend, 427, 924                         working directory, 77–8                    sphericity, 551–4, 570–1
+        quartiles, 24, 924                              workspace, 76–7                               departures from, 552
+        questionnaire on R anxiety: factor              writing functions, 228–9                      and F-test, 552–3
+             analysis, 767–97                        R-matrix, 751, 752, 759                          measurement of, 551–2
+                                                     Ramsey, P.H., 698                                and post hoc tests, 553
+        R                                            random coefficients, 863, 924               research methods lecturers: factor
+            case sensitivity, 74                     random effects, 862, 924                         analysis, 808–9
+            cbind(), 83                              random intercept model, 863, 924            research process, 3, 49–50
+            commands, 71, 72, 73, 74–5, 76           random variables, 863                         observation, 4
+               multiple, 73                          random variance, 759                          generating theories, 4–7
+            console window, 67                       randomization, 17–19, 924                     data collection, 7–19
+            CRAN, 63–4                               ranges, 24–5, 924                             analysing data, 19–30
+            data                                     ranking data, 654, 656–8, 667, 924          residual sum of squares, 250, 925
+               coding variables, 89–90, 95           ratio variables, 10, 11, 924                residuals, 248, 925
+               combined variables, 83                reciprocal transformation, 192,               standardized, 268
+               dataframes, 81–2, 86                        197–8, 200                              studentized, 269
+                  selecting parts, 103–5             regression see logistic regression;         residuals and influence statistics,
+               date variables, 87–8                        multiple regression; simple                267
+               equals sign, 84                             regression                            reverse score transformation, 192
+               factors, 89–90                        regression coefficients, 247, 924           robust tests, 193, 201–2, 925
+               importing, 97–102                     relationships and jealousy: mixed           Rosenthal, R., 117
+                  problems, 102                            designs, 643                          rotation, 765–7, 925
+                  with R Commander, 101–2            reliability, 12, 925                        Rouanet, H. and Lépine, D., 552
+                  SPSS files, 99–100                 removing a case, 190                        row vectors, 701
+               inputting, 85–7                       repeated-measures designs, 16, 17, 361,     rowMeans(), 196
+               long (molten) format, 107, 108,             394–5, 549–603, 925                   rowSums(), 196
+                     110, 921                           error bar graphs, 361–6                  Roy-Bose simultaneous confidence
+               missing data, 92                         F-test, 551                                   interval, 553
+               naming variables, 85                     factorial, 583–603                       Roy’s largest root, 717, 925
+               numeric variables, 81, 91                   contrasts, 588–9                      R², 222, 250–1
+               operators, 83, 84                           entering data, 584–6
+               with R Commander, 92–7, 101–2               exploring the data, 586–7             Sage editors playing football: chi square
+               saving, 103                                 as GLM, 594–9                              test, 853
+               string variables, 81, 87                    output, 590–4                         Salsburg, David, 51
+               using Excel, 95–7                           procedure, 389–94                     sample size
+            data manipulation                              reporting, 601                          in factor analysis, 769–70
+               matrices, 106                               robust method, 599–600                  in regression, 273–4
+               reshaping data, 107–12                   one-way, 554–82                          samples, 36, 925
+               selecting data with subset(), 105–6         between-participant sum of squares,     central limit theorem, 43, 169
+               selecting parts of dataframe, 103–6               561                               sampling distribution, 42, 925
+            disambiguating functions, 80                   effect sizes, 580–1                     sampling variation, 42, 925
+            downloading, 65–6                              F-ratio, 560–1                          and standard error, 42–3, 44
+            file locations, 99                             mean squares, 560                       standard error of the mean, 42–3
+            graphics window, 67                            model sum of squares, 559             saturated models, 925
+
+
+
+
+25-Field-4368-Index.indd 954                                                                                                                    29/02/2012 6:02:08 PM
+

@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Definirea contrastelor folosind ponderi (weights)</h2>
+  <p>Pagina explica cele 5 reguli pentru atribuirea ponderilor (weights) variabilelor dummy in contrastele planificate.</p>
+
+  <div class="highlight-box">
+    <strong>Cele 5 reguli pentru ponderi</strong>:
+    Regula 1: Alegeti comparatii sensibile (doua "bucati" de varianta, un grup izolat nu reapare);
+    Regula 2: Grupurile cu ponderi pozitive sunt comparate cu cele cu ponderi negative;
+    Regula 3: Suma ponderilor pentru un contrast trebuie sa fie zero;
+    Regula 4: Grupurile neincluse in contrast primesc ponderea 0;
+    Regula 5: Ponderea unui grup = numarul de grupuri din "bucata" opusa.
+  </div>
+
+  <div class="definition-box">
+    <strong>Ponderi (weights)</strong>: Valori numerice atribuite variabilelor dummy care specifica ce grupuri sunt comparate intr-un contrast. Inlocuiesc codarea simpla 0/1 cu valori care reflecta structura comparatiei.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Ponderile sunt mecanismul prin care spunem R-ului ce comparatii sa faca. Regulile 2 si 5 sunt cele mai importante: grupurile pozitive sunt comparate cu cele negative, iar magnitudinea ponderii reflecta numarul de grupuri din bucata opusa. Regula 3 (suma = 0) este o verificare utila ca ati aplicat corect celelalte reguli.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ponderile transforma comparatiile conceptuale in valori numerice care pot fi utilizate in ecuatia de regresie. Fiecare set de ponderi defineste o variabila dummy care testeaza o comparatie specifica. Coeficientii de regresie rezultati (b) vor reprezenta diferentele dintre mediile "bucatilor" comparate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, ponderile se specifica cu contrasts(factor) <- matrix(...). Regulile par complicate la prima vedere, dar daca le urmati sistematic, ponderile corecte rezulta natural. Verificati intotdeauna ca suma ponderilor = 0 si ca produsul ponderilor celor doua contraste are de asemenea suma = 0 (ortogonalitate).</p>
+    </div>
+  </div>
+</div>

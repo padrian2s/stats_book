@@ -1,0 +1,33 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                               73
+
+
+
+
+                                R’s Souls’ Tip 3.2             Running multiple commands at once 1
+
+
+                    The command line format of R tends to make you think that you have to run commands one at a time. Even if you
+                    use the R editor it is tempting to put different commands on a new line. There’s nothing wrong with doing this,
+                    and it can make it easier to decipher your commands if you go back to a long script months after you wrote it.
+                    However, it can be useful to run several commands in a single line. Separating them with a semicolon does this.
+                    For example, the two commands:
+                    metallica<-metallica[metallica != "Jason"]
+
+                    metallica<-c(metallica, "Rob")
+
+                    can be run in a single line by using a semicolon to separate them:
+                    metallica<-metallica[metallica != "Jason"]; metallica<-c(metallica, "Rob")
+
+
+
+
+                                                                                                                       FIGURE 3.5
+                                                                                                                       Using the
+                                                                                                                       command line
+                                                                                                                       in R
+
+
+
+
+03-Field_R-4368-Ch-03.indd 73                                                                                                28/02/2012 3:24:32 PM
+

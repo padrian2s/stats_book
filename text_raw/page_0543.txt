@@ -1,0 +1,59 @@
+     508                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The grand mean is the mean of all scores (we calculated this above as 58.33) and n is the
+                                 number of scores in each group (i.e., the number of participants in each of the six experi-
+                                 mental groups; eight in this case). Therefore, the equation becomes:
+
+
+                                         SSM = 8(60.625 − 58.33)2 + 8(66.875 − 58.33)2 + 8(62.5 − 58.33)2 + …
+                                                      + 8(66.875 − 58.33)2 + 8(57.5 − 58.33)2 + 8(35.625 − 58.33)2
+                                                 = 8(2.295)2 + 8(8.545)2 + 8(4.17)2 + 8(8.545)2 + 8( −0.83)2 + 8( −22.705)2
+                                                 = 42.1362 + 584.1362 + 139.1112 + 584.1362 + 5.5112 + 4124.1362
+                                                 = 5479.167
+
+
+                                 The degrees of freedom for this SS will be the number of groups used, k, minus 1. We used
+                                 six groups and so df = 5.
+                                    At this stage we know that the model (our experimental manipulations) can explain
+                                 5479.167 units of variance out of the total of 8966.66 units. The next stage is to further
+                                 break down this model sum of squares to see how much variance is explained by our inde-
+                                 pendent variables separately.
+
+
+
+                                 12.4.2.1. The main effect of gender (SSA) 2
+                                 To work out the variance accounted for by the first independent variable (in this case,
+                                 gender) we need to group the scores in the data set according to the gender to which they
+                                 belong. So, basically we ignore the amount of drink that has been drunk, and we just place
+                                 all of the male scores into one group and all of the female scores into another. So, the data
+                                 will look like this (note that the first box contains the three female columns from our origi-
+                                 nal table and the second box contains the male columns):
+
+
+
+                                                      A1: Female                                         A2: Male
+                                                 65       70       55                         50             45              30
+                                                 70       65       65                         55             60              30
+                                                 60       60       70                         80             85              30
+                                                 60       70       55                         65             65              55
+                                                 60       65       55                         70             70              35
+                                                 55       60       60                         75             70              20
+                                                 60       60       50                         75             80              45
+                                                 55       50       50                         65             60              40
+                                                 Mean Female = 60.21                            Mean Male = 56.46
+
+
+
+                                 We can then apply the equation for the model sum of squares that we used to calculate the
+                                 overall model sum of squares:
+
+                                           k
+                                   SS A = ∑ nk ( xk − xgrand )2
+                                          n =1
+
+
+
+
+12-Field_R-4368-Ch-12.indd 508                                                                                                                  29/02/2012 6:31:24 PM
+

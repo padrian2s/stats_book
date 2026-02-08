@@ -1,0 +1,62 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                   589
+
+
+                  We can set these contrasts in the same way as for drink. We first create variables repre-
+                senting each contrast, and then bind these variables together and set them as the contrast
+                for imagery:
+                NegativevsOther<-c(1, -2, 1)
+                PositivevsNeutral<-c(-1, 0, 1)
+                contrasts(longAttitude$imagery)<-cbind(NegativevsOther, PositivevsNeutral)
+
+                The first two commands each create a variable relating to a contrast that contains the
+                codes for each group from in Table 13.6. The final command sets these variables to be the
+                contrasts for drink.
+                  We can check that we have set the contrast correctly by executing the name of the vari-
+                able and looking at the contrast attribute:
+                longAttitude$drink
+
+                attr(,"contrasts")
+                      AlcoholvsWater BeervsWine
+                Beer                1        -1
+                Wine                1         1
+                Water              -2         0
+                Levels: Beer Wine Water
+                longAttitude$imagery
+
+                         NegativevsOther PositivevsNeutral
+                Positive               1                -1
+                Negative              -2                 0
+                Neutral                1                 1
+                Levels: Positive Negative Neutral
+
+                Remembering that positive numbers are compared with negative and a zero means that
+                the group is not involved at all, we can see that for drink, contrast 1 compares water to
+                the other drinks and contrast 2 compares wine and beer; for imagery, contrast 1 compares
+                negative imagery to other forms, and contrast 2 compares positive and neutral imagery.
+
+
+
+                  13.7.4.   Factorial repeated-measures ANOVA 2
+                As with one-way repeated-measures ANOVA, we can do a fairly easy analysis using the
+                ezANOVA() function. Earlier in the chapter we saw that all we need to do is to specify our
+                repeated-measures predictor within the option labelled within = .(). In the previous example,
+                we specified a single variable within the brackets, but when we have several predictors we
+                can simply list the predictors separated by commas. The rest of the function is similar to the
+                previous example. For these data, therefore, we would execute these commands:
+                attitudeModel<-ezANOVA(data = longAttitude, dv = .(attitude), wid = .(par-
+                ticipant), within = .(imagery, drink), type = 3, detailed = TRUE)
+                attitudeModel
+
+                This creates a model (attitudeModel) from our dataframe (longAttitude). Note that we
+                have set the variable attitude as the outcome (dv = .(attitude)), we have told the function
+                that participants can be identified by the variable participants (wid = .(participant)), the
+                predictors are drink and imagery (within = .(imagery, drink)), that we want Type III sums
+                of squares (type = 3), and that we want to see the sums of squares in the output (detailed
+                = TRUE). Executing the second command (attitudeModel) simply prints the model to the
+                console.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 589                                                                                   29/02/2012 5:51:06 PM
+

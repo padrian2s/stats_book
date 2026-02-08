@@ -1,0 +1,62 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                          315
+
+
+                it is that the assumptions of a model are met for it to be accurate. Therefore,                      Why can’t I use
+                for linear regression to be a valid model, the observed data should contain a                      linear regression?
+                linear relationship. When the outcome variable is categorical, this assumption
+                is violated (Berry, 1993). One way around this problem is to transform the data
+                using the logarithmic transformation (see Berry & Feldman, 1985, and Chapter
+                5). This transformation is a way of expressing a non-linear relationship in a lin-
+                ear way. The logistic regression equation described above is based on this prin-
+                ciple: it expresses the multiple linear regression equation in logarithmic terms
+                (called the logit) and thus overcomes the problem of violating the assumption
+                of linearity.
+                   The exact form of the equation can be arranged in several ways but the ver-
+                sion I have chosen expresses the equation in terms of the probability of Y occurring (i.e.,
+                the probability that a case belongs in a certain category). The resulting value from the equa-
+                tion, therefore, varies between 0 and 1. A value close to 0 means that Y is very unlikely to
+                have occurred, and a value close to 1 means that Y is very likely to have occurred. Also, just
+                like linear regression, each predictor variable in the logistic regression equation has its own
+                coefficient. When we run the analysis we need to estimate the value of these coefficients so
+                that we can solve the equation. These parameters are estimated by fitting models, based on
+                the available predictors, to the observed data. The chosen model will be the one that, when
+                values of the predictor variables are placed in it, results in values of Y closest to the observed
+                values. Specifically, the values of the parameters are estimated using maximum-likelihood esti-
+                mation, which selects coefficients that make the observed values most likely to have occurred.
+                So, as with multiple regression, we try to fit a model to our data that allows us to estimate
+                values of the outcome variable from known values of the predictor variable or variables.
+
+
+
+                  8.3.1.   Assessing the model: the log-likelihood statistic 3
+                We’ve seen that the logistic regression model predicts the probability of an event occurring
+                for a given person (we would denote this as P(Yi), the probability that Y occurs for the ith
+                person), based on observations of whether or not the event did occur for that person (we
+                could denote this as Yi, the actual outcome for the ith person). So, for a given person, Y
+                will be either 0 (the outcome didn’t occur) or 1 (the outcome did occur), and the predicted
+                value, P(Y), will be a value between 0 (there is no chance that the outcome will occur) and
+                1 (the outcome will certainly occur). We saw in multiple regression that if we want to assess
+                whether a model fits the data we can compare the observed and predicted values of the
+                outcome (if you remember, we use R2, which is the Pearson correlation between observed
+                values of the outcome and the values predicted by the regression model). Likewise, in logis-
+                tic regression, we can use the observed and predicted values to assess the fit of the model.
+                The measure we use is the log-likelihood:
+
+                                           N
+                    log-likelihood = ∑  Yi ln ( P(Yi )) + (1 − Yi )ln (1 − P(Yi ))                        (8.5)
+                                          i =1
+
+
+                   The log-likelihood is based on summing the probabilities associated with the predicted
+                and actual outcomes (Tabachnick & Fidell, 2007). The log-likelihood statistic is analogous
+                to the residual sum of squares in multiple regression in the sense that it is an indicator of
+                how much unexplained information there is after the model has been fitted. It, therefore,
+                follows that large values of the log-likelihood statistic indicate poorly fitting statistical
+                models, because the larger the value of the log-likelihood, the more unexplained observa-
+                tions there are.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 315                                                                                               29/02/2012 6:17:54 PM
+

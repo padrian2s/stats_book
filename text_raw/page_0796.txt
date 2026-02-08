@@ -1,0 +1,60 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                    761
+
+
+
+                  17.3.7.   Theory behind principal components analysis 3
+                Principal components analysis works in a very similar way to MANOVA and discrimi-
+                nant function analysis (see previous chapter). Although it isn’t necessary to understand the
+                mathematical principles in any detail, readers of the previous chapter may benefit from
+                some comparisons between the two techniques. For those who haven’t read that chapter, I
+                suggest you flick through it before moving ahead!
+                   In MANOVA, various sum of squares and cross-product matrices were calculated that
+                contained information about the relationships between dependent variables. I mentioned
+                before that these SSCP matrices could be easily converted to variance–covariance matrices,
+                which represent the same information but in averaged form (i.e., taking account of the
+                number of observations). I also said that by dividing each element by the relevant standard
+                deviation the variance–covariance matrices become standardized. The result is a correla-
+                tion matrix. In principal components analysis we usually deal with correlation matrices
+                (although it is possible to analyse a variance–covariance matrix too), and the point to
+                note is that this matrix pretty much represents the same information as an SSCP matrix in
+                MANOVA. The difference is just that the correlation matrix is an averaged version of the
+                SSCP that has been standardized.
+                   In MANOVA, we used several SSCP matrices that represented different components
+                of experimental variation (the model variation and the residual variation). In principal
+                components analysis the covariance (or correlation) matrix cannot be broken down in this
+                way (because all data come from the same group of participants). In MANOVA, we ended
+                up looking at the variates or components of the SSCP matrix that represented the ratio
+                of the model variance to the error variance. These variates were linear dimensions that
+                separated the groups tested, and we saw that the dependent variables mapped onto these
+                underlying components. In short, we looked at whether the groups could be separated by
+                some linear combination of the dependent variables. These variates were found by calcu-
+                lating the eigenvectors of the SSCP. The number of variates obtained was the smaller of
+                p (the number of dependent variables) and k − 1 (where k is the number of groups). In
+                component analysis we do something similar (I’m simplifying things a little, but it will give
+                you the basic idea). That is, we take a correlation matrix and calculate the variates. There
+                are no groups of observations, and so the number of variates calculated will always equal
+                the number of variables measured (p). The variates are described, as for MANOVA, by the
+                eigenvectors associated with the correlation matrix. The elements of the eigenvectors are
+                the weights of each variable on the variate (see equation (16.5)). These values are the factor
+                loadings described earlier. The largest eigenvalue associated with each of the eigenvectors
+                provides a single indicator of the substantive importance of each variate (or component).
+                The basic idea is that we retain factors with relatively large eigenvalues and ignore those
+                with relatively small eigenvalues.
+                   The eigenvalue for a factor can also be calculated by summing the square of the loadings
+                for that factor. This isn’t much use if you’re calculating factor analysis, because you need
+                to calculate the eigenvalues to calculate the loadings. But it can be a useful way to help
+                understand the eigenvalues – the higher the loadings on a factor, the more of the variance
+                in the variables that the factor explains.
+                   In summary, component analysis works in a similar way to MANOVA. We begin with
+                a matrix representing the relationships between variables. The linear components (also
+                called variates, or factors) of that matrix are then calculated by determining the eigenvalues
+                of the matrix. These eigenvalues are used to calculate eigenvectors, the elements of which
+                provide the loading of a particular variable on a particular factor (i.e., they are the b-values
+                in equation (17.1)). The eigenvalue is also a measure of the substantive importance of the
+                eigenvector with which it is associated.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 761                                                                                     29/02/2012 5:58:53 PM
+

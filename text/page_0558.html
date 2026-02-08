@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Efecte simple (simple effects) si analiza lor in R</h2>
+  <p>Pagina introduce conceptul de efecte simple si demonstreaza cum se efectueaza analiza efectelor simple in R.</p>
+
+  <div class="definition-box">
+    <strong>Efecte simple (simple effects)</strong>: Efectul unui factor la un singur nivel al celuilalt factor. Exemplu: efectul alcoolului DOAR la barbati, sau efectul genului DOAR la 4 pints. Sunt utile pentru descompunerea interactiunii semnificative.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Figura 12.10 - Schema contrastelor pentru efecte simple</strong>:
+    Contrast 1 (alcool): None vs. (2 Pints + 4 Pints) - aplicat separat pe barbati si femei;
+    Contrast 2 (alcool): 2 Pints vs. 4 Pints - aplicat separat pe barbati si femei;
+    Contrastele genului: barbati vs. femei la 0, 2 si 4 pints separat.
+    Total: 5 contraste ortogonale.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Implementare in R</strong>:
+    Pas 1: Creati o variabila "simple" care combina gender si alcohol intr-un singur factor cu 6 niveluri:
+    gogglesData$simple &lt;- gl(6, 8);
+    gogglesData$simple &lt;- factor(gogglesData$simple, levels=c(1:6), labels=c("F_None","F_2pints","F_4pints","M_None","M_2pints","M_4pints")).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Efectele simple descompun interactiunea examinand efectul unui factor la fiecare nivel al celuilalt factor. Aceasta ofera informatii mai detaliate decat interactiunea globala. In R, implementarea necesita crearea unui factor combinat cu 6 niveluri si setarea de contraste specifice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Efecte simple vs. efecte principale: efectul principal "mediaz" peste nivelurile celuilalt factor; efectul simplu "fixeaz" celelalte factor la un nivel specific. Efectele simple sunt mai informative cand exista interactiune, deoarece arata UNDE exact difera grupurile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Analiza efectelor simple este o "follow-up" naturala a unei interactiuni semnificative. Ne spune: "La care niveluri ale unui factor exista diferente semnificative pe celalalt factor?" Aceasta informatie este esentiala pentru interpretare completa.</p>
+    </div>
+  </div>
+</div>

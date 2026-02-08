@@ -1,0 +1,65 @@
+     410                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+                                  10.2.7.   Residual sum of squares (SSR) 2
+                                 We now know that there are 43.74 units of variation to be explained in our data, and that
+                                 our model can explain 20.14 of these units (nearly half). The final sum of squares is the
+                                 residual sum of squares (SSR), which tells us how much of the variation cannot be explained
+                                 by the model. This value is the amount of variation caused by extraneous factors such as
+                                 individual differences in weight, testosterone or whatever. Knowing SST and SSM already,
+                                 the simplest way to calculate SSR is to subtract SSM from SST (SSR = SST− SSM); however,
+                                 telling you to do this provides little insight into what is being calculated and, of course, if
+                                 you’ve messed up the calculations of either SSM or SST (or indeed both!) then SSR will be
+                                 incorrect also.
+                                    We saw in section 7.2.3 that the residual sum of squares is the difference between what
+                                 the model predicts and what was actually observed. In ANOVA, the values predicted
+                                 by the model are the group means (the dashed horizontal lines in Figure 10.3). The top
+                                 left panel shows the residual sum of squared error: it is the sum of the squared distances
+                                 between each point and the dotted horizontal line for the group to which the data point
+                                 belongs.
+                                    We already know that for a given participant, the model predicts the mean of the group
+                                 to which that person belongs. Therefore, SSR is calculated by looking at the difference
+                                 between the score obtained by a person and the mean of the group to which the person
+                                 belongs. In graphical terms the vertical lines in Figure 10.3 represent this sum of squares.
+                                 These distances between each data point and the group mean are squared and then added
+                                 together to give the residual sum of squares, SSR, thus:
+                                            n
+                                   SSR = ∑ ( xik − xk )2                                                                                     (10.6)
+                                           i =1
+
+
+                                   Now, the sum of squares for each group represents the sum of squared differences
+                                 between each participant’s score in that group and the group mean. Therefore, we can
+                                 express SSR as SSR = SSgroup1 + SSgroup2 + SSgroup3 + …. Given that we know the relationship
+                                 between the variance and the sums of squares, we can use the variances for each group in
+                                 the Viagra data to create an equation like we did for the total sum of squares. As such, SSR
+                                 can be expressed as:
+
+                                   SSR = ∑ sk2 (nk − 1)                                                                                      (10.7)
+
+                                 This just means take the variance from each group (sk2) and multiply it by one less than the
+                                 number of people in that group (nk − 1). When you’ve done this for each group, add them
+                                 all up. For the Viagra data, this gives us:
+
+                                   SSR = sgroup1
+                                          2
+                                                 (n1 − 1) + sgroup2
+                                                             2
+                                                                    (n2 − 1) + sgroup3
+                                                                                2
+                                                                                       (n3 − 1)
+                                        = (1.70)(5 − 1) + (1.70)(5 − 1) + (2.50)(5 − 1)
+                                        = (1.70 × 4) + (1.70 × 4) + (2.50 × 4)
+                                        = 6.8 + 6.8 + 10
+                                        = 23.60
+
+                                 The degrees of freedom for SSR (dfR) are the total degrees of freedom minus the degrees
+                                 of freedom for the model (dfR = dfT −dfM = 14 − 2 = 12). Put another way, it’s N − k: the
+                                 total sample size, N, minus the number of groups, k.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 410                                                                                                                     29/02/2012 6:16:35 PM
+

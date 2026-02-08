@@ -1,0 +1,59 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                 363
+
+
+                Table 9.2        Data from spiderWide.dat
+
+                 Participant             Picture (anxiety score)              Real (anxiety score)
+                 1                       30                                   40
+                 2                       35                                   35
+                 3                       45                                   50
+                 4                       40                                   55
+                 5                       50                                   65
+                 6                       35                                   55
+                 7                       55                                   50
+                 8                       25                                   35
+                 9                       30                                   30
+                 10                      45                                   50
+                 11                      40                                   60
+                 12                      50                                   39
+
+
+
+
+                   OK, now let’s imagine that we’d collected these data using the same participants; that is,
+                all participants had their anxiety rated after seeing the real spider, but also after seeing the
+                picture (in counterbalanced order obviously). The data would now be arranged differently
+                in R. Instead of having a coding variable, and a single column with anxiety scores in, we
+                would arrange the data in two columns (one representing the picture condition and one
+                representing the real condition). The data are displayed in Table 9.2 (and spiderWide.dat
+                if you’re having difficulty entering them into R yourself). Note that the anxiety scores are
+                identical to the between-group data (Table 9.1) – it’s just that we’re pretending that they
+                came from the same people rather than different people.
+
+
+
+
+                                                SELF-TEST
+
+                                                ü Enter these data into a dataframe called spiderWide.
+
+
+
+
+                   Figure 9.2 shows the error bar graphs from the two different designs. Remember that
+                the data are exactly the same, all that has changed is whether the design used the same par-
+                ticipants (repeated measures) or different (independent). Now, we discovered in Chapter
+                1 that repeated-measures designs eliminate some extraneous variables (such as age, IQ and
+                so on) and so can give us more sensitivity in the data. Therefore, we would expect our
+                graphs to be different: the repeated-measures graph should reflect the increased sensitivity
+                in the design. Looking at the two error bar graphs, can you spot this difference between
+                the graphs?
+                   I can’t either; and this is the problem. The graphs should not be the same. The moral is:
+                Don’t use error bar graphs when you have repeated measures groups. Or if you do, adjust
+                the data before you plot the graph (Loftus & Masson, 1994).
+
+
+
+
+09-Field_R-4368-Ch-09.indd 363                                                                                     28/02/2012 6:05:09 PM
+

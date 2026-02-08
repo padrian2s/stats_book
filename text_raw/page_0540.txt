@@ -1,0 +1,63 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                              505
+
+
+                be the difference between the lines on the graph for the no-alcohol group (the difference
+                between group means, which is 6.25). If we then do the same for the 4 pints group, we find
+                that the difference between men and women is −21.875. If we plotted these two values as
+                a new graph we’d get a line connecting 6.25 to −21.875 (see the bottom left-hand side of
+                Figure 12.2). This reflects the difference between the effect of gender after no alcohol com-
+                pared to after 4 pints. We know that beta values represent gradients of lines, and in fact b3 in
+                our model is the gradient of this line (this is 6.25 − (−21.875) = 28.125).
+                   Let’s also see what happens if there isn’t an interaction effect: the right-hand side of Figure
+                12.2 shows the same data except that the mean for the females who had 4 pints has been
+                changed to 30. If we calculate the difference between men and women after no alcohol we
+                get the same as before: 6.25. If we calculate the difference between men and women after 4
+                pints we now get 5.625. If we again plot these differences on a new graph, we find a virtually
+                horizontal line. So, when there’s no interaction, the line connecting the effect of gender after no
+                alcohol and after 4 pints is flat and the resulting b3 in our model would be close to 0 (remember
+                that a zero gradient means a flat line). In fact its actual value would be 6.25−5.625 = 0.625.
+
+
+
+                                                SELF-TEST
+
+                                                ü The file GogglesRegression.dat contains the
+                                                  dummy variables used in this example. Just to prove
+                                                  that all of this works, use this file and run a multiple
+                                                  regression on the data.
+
+
+                   The resulting table of coefficients is in Output 12.1. The important thing to note is
+                that the beta value for the interaction (28.125) is the same as we’ve just calculated, which
+                should hopefully convince you that factorial ANOVA is – as is everything, it would seem –
+                just regression dressed up in a different costume.
+                Coefficients:
+                            Estimate Std. Error t value Pr(>|t|)
+                (Intercept)    66.875     3.055 21.890 < 2e-16 ***
+                gender         -6.250     4.320 -1.447     0.159
+                alcohol       -31.250     4.320 -7.233 7.13e-08 ***
+                interaction    28.125     6.110   4.603 8.20e-05 ***
+                ---
+                Output 12.1
+
+                   What I hope to have shown you in this example is how even complex ANOVAs are just
+                forms of regression (a general linear model). You’ll be pleased to know (I’ll be pleased to
+                know for that matter) that this is the last I’m going to say about ANOVA as a general linear
+                model. I hope I’ve given you enough background so that you get a sense of the fact that we
+                can just keep adding independent variables into our model. All that happens is these new
+                variables just get added into a multiple regression equation with an associated beta value
+                (just like the regression chapter). Interaction terms can also be added simply by multiplying
+                the variables that interact. These interaction terms will also have an associated beta value.
+                So, any ANOVA (no matter how complex) is just a form of multiple regression.
+
+
+
+                12.4. Two-way ANOVA: behind the scenes 2
+                Now that we have a good conceptual understanding of factorial ANOVA as an extension
+                of the basic idea of a linear model, we will turn our attention to some of the specific
+
+
+
+
+12-Field_R-4368-Ch-12.indd 505                                                                                        29/02/2012 6:31:22 PM
+

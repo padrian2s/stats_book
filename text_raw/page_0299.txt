@@ -1,0 +1,61 @@
+     264                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 the model. Therefore, the predictors included and the way in which they are entered into
+                                 the model can have a great impact. In an ideal world, predictors should be selected based
+                                 on past research.6 If new predictors are being added to existing models then select these
+                                 new variables based on the substantive theoretical importance of these variables. One thing
+                                 not to do is select hundreds of random predictors, bung them all into a regression analysis
+                                 and hope for the best. In addition to the problem of selecting predictors, there are several
+                                 ways in which variables can be entered into a model. When predictors are all completely
+                                 uncorrelated, the order of variable entry has very little effect on the parameters calculated;
+                                 however, we rarely have uncorrelated predictors and so the method of predictor selection
+                                 is crucial.
+
+
+                                 7.6.4.1. Hierarchical 2
+                                 In hierarchical regression predictors are selected based on past work and the experimenter
+                                 decides in which order to enter the predictors into the model. As a general rule, known
+                                 predictors (from other research) should be entered into the model first in order of their
+                                 importance in predicting the outcome. After known predictors have been entered, the
+                                 experimenter can add any new predictors into the model. New predictors can be entered
+                                 either all in one go, in a stepwise manner, or hierarchically (such that the new predictor
+                                 suspected to be the most important is entered first).
+
+
+                                 7.6.4.2. Forced entry 2
+                                 Forced entry is a method in which all predictors are forced into the model simultane-
+                                 ously. Like hierarchical, this method relies on good theoretical reasons for including the
+                                 chosen predictors, but unlike hierarchical the experimenter makes no decision about the
+                                 order in which variables are entered. Some researchers believe that this method is the only
+                                 appropriate method for theory testing (Studenmund & Cassidy, 1987) because stepwise
+                                 techniques are influenced by random variation in the data and so seldom give replicable
+                                 results if the model is retested.
+
+
+                                 7.6.4.3. Stepwise methods 2
+                                 Stepwise regressions are generally frowned upon by statisticians, and R is not as good at
+                                 running automated stepwise regressions as some other statistics programs we could men-
+                                 tion. However, I’m still going to tell you how to do them, but be aware that if you can’t do
+                                 a stepwise regression in the same way in R that you can in another program, that’s because
+                                 the other program was written 40 years ago when people didn’t know better. In stepwise
+                                 regression decisions about the order in which predictors are entered into the model are
+                                 based on a purely mathematical criterion.
+                                    When you carry out a stepwise regression in R, you need to specify a direction. In
+                                 the forward direction, an initial model is defined that contains only the constant (b0). The
+                                 computer then searches for the predictor (out of the ones available) that best predicts the
+                                 outcome variable – it does this by selecting the predictor that has the highest simple cor-
+                                 relation with the outcome. If this predictor improves the ability of the model to predict
+                                 the outcome, then this predictor is retained in the model and the computer searches for
+
+
+                                 6
+                                  I might cynically qualify this suggestion by proposing that predictors be chosen based on past research that has
+                                 utilized good methodology. If basing such decisions on regression analyses, select predictors based only on past
+                                 research that has used regression appropriately and yielded reliable, generalizable models.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 264                                                                                                                          29/02/2012 5:55:22 PM
+

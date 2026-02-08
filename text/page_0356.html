@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Informatii incomplete si separarea completa</h2>
+  <p>Pagina detaliaza problemele de informatii incomplete (combinatii lipsa ale predictorilor) si separarea completa (cand rezultatul este prezis perfect de predictori).</p>
+
+  <div class="highlight-box">
+    <strong>Informatii incomplete:</strong> Exemplu: fumat x rosii x cancer -- daca lipseste combinatia „nefumator + rosii", modelul nu poate prezice. Semnalul: erori standard enorm de mari.
+  </div>
+  <div class="definition-box">
+    <strong>Separare completa:</strong> Cand un predictor (sau combinatie) prezice perfect rezultatul. Exemplu: greutate separa perfect pisici (< 15 kg) de hoti (> 40 kg). R nu poate estima o panta unica intre extreme -- erorile standard tind spre infinit.
+  </div>
+  <div class="figure-box">
+    <strong>Figura 8.3 si 8.4:</strong> Fig. 8.3 arata suprapunerea greutatilor (adolescenti vs. hoti) -- regresie posibila. Fig. 8.4 arata separarea completa (pisici vs. hoti) -- curba probabilitatii este ambigua intre cele doua grupuri.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Informatiile incomplete si separarea completa sunt „dusmanii" regresiei logistice. Ambele produc erori standard anormal de mari, facand modelul nesigur. Solutia principala: colectati mai multe date sau simplificati modelul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Separarea completa pare paradoxala: un predictor perfect ar trebui sa fie ideal, dar fara date in zona de tranzitie, R nu poate estima curba logistica. Solutii: mai multe date, mai putini predictori, sau metode regularizate (Firth logistic regression).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Inainte de analiza, verificati tabelele de contingenta. Investigati erorile standard > 2-3 ca semnal de alarma. Daca apare separarea completa, raportati problema si incercati un model mai simplu.</p>
+    </div>
+  </div>
+</div>

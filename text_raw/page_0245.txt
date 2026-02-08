@@ -1,0 +1,65 @@
+     210                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                                              Another prominent statistician, Jerzy Neyman, criti-
+                                                                          cized some of Fisher’s most important work in a paper
+                                                                          delivered to the Royal Statistical Society on 28 March
+                                                                          1935 at which Fisher was present. Fisher’s discussion
+                                                                          of the paper at that meeting directly attacked Neyman.
+                                                                          Fisher more or less said that Neyman didn’t know
+                                                                          what he was talking about and didn’t understand the
+                                                                          background material on which his work was based.
+                       JANE SUPERBRAIN 6.1
+                                                                          Relations soured so much that while they both worked
+                    Who said statistics was dull? 1                       at University College London, Neyman openly attacked
+                                                                          many of Fisher’s ideas in lectures to his students. The
+        Students often think that statistics is dull, but back in the     two feuding groups even took afternoon tea (a com-
+        early 1900s it was anything but dull, with various promi-         mon practice in the British academic community of the
+        nent figures entering into feuds on a soap opera scale.           time) in the same room but at different times! The truth
+        One of the most famous was between Karl Pearson and               behind who fuelled these feuds is, perhaps, lost in the
+        Ronald Fisher (whom we met in Chapter 2). It began                mists of time, but Zabell (1992) makes a sterling effort
+        when Pearson published a paper of Fisher’s in his journal         to unearth it.
+        but made comments in his editorial that, to the casual                Basically, then, the founders of modern statisti-
+        reader, belittled Fisher’s work. Two years later Pearson’s        cal methods were a bunch of squabbling children.
+        group published work following on from Fisher’s paper             Nevertheless, these three men were astonishingly gifted
+        without consulting him. The antagonism persisted with             individuals. Fisher, in particular, was a world leader in
+        Fisher turning down a job to work in Pearson’s group and          genetics, biology and medicine as well as possibly the
+        publishing ‘improvements’ on Pearson’s ideas. Pearson             most original mathematical thinker ever (Barnard, 1963;
+        for his part wrote in his own journal about apparent errors       Field, 2005c; Savage, 1976).
+        made by Fisher.
+
+
+
+
+                                  6.3.3.   The significance of the correlation coefficient 3
+                                 Although we can directly interpret the size of a correlation coefficient, we have seen in
+                                 Chapter 2 that scientists like to test hypotheses using probabilities. In the case of a correla-
+                                 tion coefficient we can test the hypothesis that the correlation is different from zero (i.e.,
+                                 different from ‘no relationship’). If we find that our observed coefficient was very unlikely
+                                 to happen if there was no effect in the population, then we can gain confidence that the
+                                 relationship that we have observed is statistically meaningful.
+                                    There are two ways that we can go about testing this hypothesis. The first is to use our
+                                 trusty z-scores that keep cropping up in this book. As we have seen, z-scores are useful
+                                 because we know the probability of a given value of z occurring, if the distribution from
+                                 which it comes is normal. There is one problem with Pearson’s r, which is that it is known
+                                 to have a sampling distribution that is not normally distributed. This is a bit of a nuisance,
+                                 but luckily, thanks to our friend Fisher, we can adjust r so that its sampling distribution is
+                                 normal as follows (Fisher, 1921):
+
+                                           1       1+ r                                                                                 (6.4)
+                                    zr =     log e 
+                                           2        1 − r 
+
+                                   The resulting zr has a standard error of:
+
+                                                 1
+                                    SEzr =                                                                                                (6.5)
+                                                N−3
+
+
+
+
+06-Field_R-4368-Ch-06.indd 210                                                                                                                28/02/2012 6:03:06 PM
+

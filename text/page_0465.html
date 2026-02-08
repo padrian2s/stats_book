@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Metoda Holm in detaliu si filosofia FDR</h2>
+  <p>Pagina explica in detaliu mecanismul pas-cu-pas al metodei Holm si filosofia din spatele ratei de descoperiri false (FDR) a lui Benjamini si Hochberg.</p>
+
+  <div class="highlight-box">
+    <strong>Mecanismul Holm pas cu pas</strong>:
+    1. Ordoneaza p de la cel mai mic la cel mai mare;
+    2. Cea mai mica p: compara cu alpha/k (identic cu Bonferroni);
+    3. Daca semnificativa, treci la urmatoarea: compara cu alpha/(k-1);
+    4. Continua cat timp comparatiile sunt semnificative;
+    5. La prima comparatie nesemnificativa, STOP - toate cele ramase sunt nesemnificative.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formula Benjamini-Hochberg</strong>: p_crit = (j/k) * alpha, unde j este rangul comparatiei (1 = cea mai mica p, k = cea mai mare p). Aceasta formula face ca p_crit sa creasca liniar de la alpha/k la alpha.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Filosofia FDR</strong>:
+    Familywise error: "Daca fac CEL PUTIN o eroare, totul e pierdut" - pesimist;
+    FDR: "Sa estimam CATE erori am facut" - mai realist si optimist;
+    FDR = numar ipoteze respinse gresit / total ipoteze respinse.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Metoda Holm este step-down: incepe strict si devine mai liberala. Se opreste la prima non-semnificatie. BH adopta o perspectiva complet diferita: in loc sa se ingrijoreze de posibilitatea unei singure erori, estimeaza proportia de erori din toate descoperirile. Aceasta abordare este mai rezonabila cand facem multe teste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Proprietatea "step-down" a lui Holm: procedura se opreste la prima non-semnificatie. Aceasta este diferita de BH care evalueaza fiecare comparatie independent. BH cu 6 comparatii: p_crit variaza de la .0083 (j=1) la .05 (j=6), facand comparatiile cu p mari mai usor de declarat semnificative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Alegerea intre Holm si BH depinde de context: in cercetarea clinica (unde erorile au consecinte grave), preferati Holm. In cercetarea exploratorie (unde vreti sa generati ipoteze), preferati BH. In genomica si neuroimagistica cu mii de teste, BH este standard.</p>
+    </div>
+  </div>
+</div>

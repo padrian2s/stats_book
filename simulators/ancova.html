@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="ancova">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANCOVA — Analiza Covariantei</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="ancova"] {
+      --sim-primary: #6366f1;
+      --sim-primary-light: #e0e7ff;
+      --sim-primary-dark: #4f46e5;
+      --sim-gradient: linear-gradient(135deg, #312e81, #6366f1);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .toggle-row { display: flex; gap: 12px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+    .toggle-row label { font-size: 0.875rem; font-weight: 600; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .warning-box { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 0.85rem; color: #92400e; display: none; }
+    .warning-box.visible { display: block; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">ANCOVA &mdash; Analiza Covariantei</h1>
+    <p class="sim-subtitle">Exploreaza cum controlul unei covariate continue modifica mediile de grup si puterea testului statistic</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>ANCOVA combina ANOVA cu regresia liniara. Se controleaza o covariata continua pentru a reduce varianta reziduala si a obtine estimari mai precise ale diferentelor de grup. Aceasta vizualizare arata cum mediile de grup se ajusteaza dupa controlul covariatei si demonstreaza presupunerea omogenitatii pantelor de regresie.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">Media Grup 1: <span class="slider-val" id="mean1-val">20</span></label>
+        <input type="range" id="mean1-slider" min="5" max="40" step="0.5" value="20">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Media Grup 2: <span class="slider-val" id="mean2-val">28</span></label>
+        <input type="range" id="mean2-slider" min="5" max="40" step="0.5" value="28">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Media Grup 3: <span class="slider-val" id="mean3-val">35</span></label>
+        <input type="range" id="mean3-slider" min="5" max="40" step="0.5" value="35">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Corelatia covariata-rezultat (r): <span class="slider-val" id="rcov-val">0.60</span></label>
+        <input type="range" id="rcov-slider" min="0" max="0.95" step="0.05" value="0.60">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Corelatia grup-covariata: <span class="slider-val" id="rgc-val">0.40</span></label>
+        <input type="range" id="rgc-slider" min="-0.8" max="0.8" step="0.05" value="0.40">
+      </div>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="toggle-ancova"> Afiseaza ANCOVA (medii ajustate)</label>
+        <label><input type="checkbox" id="toggle-nonparallel"> Incalca omogenitatea pantelor</label>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-regen">Regenereaza date</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <div id="warning-box" class="warning-box">
+      Atentie: Omogenitatea pantelor de regresie este incalcata! Liniile de regresie nu sunt paralele. Rezultatele ANCOVA pot fi invalide. Verificati interactiunea covariata x grup inainte de a interpreta.
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fcov">--</div>
+        <div class="stat-label">F covariata</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fgroup">--</div>
+        <div class="stat-label">F grup</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta2">--</div>
+        <div class="stat-label">&eta;&sup2; partial (grup)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-adj">--</div>
+        <div class="stat-label">Medii ajustate</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="520"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Grup 1</div>
+        <div class="legend-item"><div class="legend-color" style="background: #3b82f6;"></div> Grup 2</div>
+        <div class="legend-item"><div class="legend-color" style="background: #10b981;"></div> Grup 3</div>
+        <div class="legend-item"><div class="legend-color" style="background: #000; opacity:0.4;"></div> Medie neajustata (romb)</div>
+        <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> Medie ajustata (sageata)</div>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul ANCOVA este pregatit. Ajustati parametrii si activati ANCOVA.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const warningBox = document.getElementById('warning-box');
+
+    const sliders = {
+      mean1: document.getElementById('mean1-slider'),
+      mean2: document.getElementById('mean2-slider'),
+      mean3: document.getElementById('mean3-slider'),
+      rcov: document.getElementById('rcov-slider'),
+      rgc: document.getElementById('rgc-slider')
+    };
+    const vals = {
+      mean1: document.getElementById('mean1-val'),
+      mean2: document.getElementById('mean2-val'),
+      mean3: document.getElementById('mean3-val'),
+      rcov: document.getElementById('rcov-val'),
+      rgc: document.getElementById('rgc-val')
+    };
+    const toggleAncova = document.getElementById('toggle-ancova');
+    const toggleNonParallel = document.getElementById('toggle-nonparallel');
+
+    const COLORS = ['#ef4444', '#3b82f6', '#10b981'];
+    const N_PER_GROUP = 20;
+    let data = []; // [{x, y, group}]
+    let seed = 42;
+
+    function seededRandom() {
+      seed = (seed * 16807 + 0) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+
+    function boxMuller() {
+      let u1 = seededRandom(), u2 = seededRandom();
+      while (u1 === 0) u1 = seededRandom();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+
+    function generateData() {
+      seed = Math.floor(Math.random() * 100000);
+      const m1 = parseFloat(sliders.mean1.value);
+      const m2 = parseFloat(sliders.mean2.value);
+      const m3 = parseFloat(sliders.mean3.value);
+      const rCov = parseFloat(sliders.rcov.value);
+      const rGC = parseFloat(sliders.rgc.value);
+      const groupMeans = [m1, m2, m3];
+      const grandMean = (m1 + m2 + m3) / 3;
+
+      data = [];
+      for (let g = 0; g < 3; g++) {
+        const covOffset = rGC * (groupMeans[g] - grandMean) * 0.5;
+        for (let i = 0; i < N_PER_GROUP; i++) {
+          const xRaw = boxMuller() * 5 + 25 + covOffset;
+          const noise = boxMuller() * 4 * Math.sqrt(1 - rCov * rCov);
+          const yRaw = groupMeans[g] + rCov * (xRaw - 25 - covOffset) * 0.6 + noise;
+          data.push({ x: xRaw, y: yRaw, group: g });
+        }
+      }
+    }
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function linReg(points) {
+      const n = points.length;
+      if (n < 2) return { slope: 0, intercept: 0 };
+      let sx = 0, sy = 0, sxy = 0, sx2 = 0;
+      for (const p of points) { sx += p.x; sy += p.y; sxy += p.x * p.y; sx2 += p.x * p.x; }
+      const denom = n * sx2 - sx * sx;
+      if (Math.abs(denom) < 1e-10) return { slope: 0, intercept: sy / n };
+      const slope = (n * sxy - sx * sy) / denom;
+      const intercept = (sy - slope * sx) / n;
+      return { slope, intercept };
+    }
+
+    function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+
+    function draw() {
+      // Update displays
+      vals.mean1.textContent = parseFloat(sliders.mean1.value).toFixed(1);
+      vals.mean2.textContent = parseFloat(sliders.mean2.value).toFixed(1);
+      vals.mean3.textContent = parseFloat(sliders.mean3.value).toFixed(1);
+      vals.rcov.textContent = parseFloat(sliders.rcov.value).toFixed(2);
+      vals.rgc.textContent = parseFloat(sliders.rgc.value).toFixed(2);
+
+      const showAncova = toggleAncova.checked;
+      const nonParallel = toggleNonParallel.checked;
+
+      // Apply non-parallel slopes if toggled
+      let plotData = data.map(d => ({ ...d }));
+      if (nonParallel) {
+        const slopeAdj = [0.8, 0, -0.6];
+        for (const d of plotData) {
+          d.y += slopeAdj[d.group] * (d.x - 25) * 0.3;
+        }
+        warningBox.classList.add('visible');
+      } else {
+        warningBox.classList.remove('visible');
+      }
+
+      // Compute stats
+      const groups = [[], [], []];
+      for (const d of plotData) groups[d.group].push(d);
+
+      const groupXMeans = groups.map(g => mean(g.map(d => d.x)));
+      const groupYMeans = groups.map(g => mean(g.map(d => d.y)));
+      const grandXMean = mean(plotData.map(d => d.x));
+      const grandYMean = mean(plotData.map(d => d.y));
+
+      // Per-group regressions
+      const regs = groups.map(g => linReg(g));
+
+      // Pooled within-group regression (ANCOVA slope)
+      let ssxy_w = 0, ssx_w = 0;
+      for (let g = 0; g < 3; g++) {
+        for (const d of groups[g]) {
+          ssxy_w += (d.x - groupXMeans[g]) * (d.y - groupYMeans[g]);
+          ssx_w += (d.x - groupXMeans[g]) * (d.x - groupXMeans[g]);
+        }
+      }
+      const bPooled = ssx_w > 0 ? ssxy_w / ssx_w : 0;
+
+      // Adjusted means
+      const adjMeans = groupYMeans.map((ym, g) => ym - bPooled * (groupXMeans[g] - grandXMean));
+
+      // SS calculations for F stats
+      const N = plotData.length;
+      const k = 3;
+
+      // SS_total
+      let ssTotal = 0;
+      for (const d of plotData) ssTotal += (d.y - grandYMean) * (d.y - grandYMean);
+
+      // SS_group (unadjusted)
+      let ssGroup = 0;
+      for (let g = 0; g < 3; g++) ssGroup += groups[g].length * (groupYMeans[g] - grandYMean) * (groupYMeans[g] - grandYMean);
+
+      // SS_within
+      let ssWithin = 0;
+      for (let g = 0; g < 3; g++) for (const d of groups[g]) ssWithin += (d.y - groupYMeans[g]) * (d.y - groupYMeans[g]);
+
+      // ANCOVA: residuals after covariate
+      let ssResidAncova = 0;
+      for (let g = 0; g < 3; g++) {
+        for (const d of groups[g]) {
+          const predicted = adjMeans[g] + bPooled * (d.x - grandXMean);
+          ssResidAncova += (d.y - predicted) * (d.y - predicted);
+        }
+      }
+
+      // SS_covariate
+      let ssCov = ssWithin - ssResidAncova;
+      if (ssCov < 0) ssCov = 0;
+
+      // SS_group_adjusted
+      let ssGroupAdj = 0;
+      for (let g = 0; g < 3; g++) ssGroupAdj += groups[g].length * (adjMeans[g] - grandYMean) * (adjMeans[g] - grandYMean);
+
+      const dfCov = 1;
+      const dfGroup = k - 1;
+      const dfResid = N - k - 1;
+
+      const msCov = ssCov / dfCov;
+      const msGroup = ssGroupAdj / dfGroup;
+      const msResid = ssResidAncova / Math.max(dfResid, 1);
+
+      const fCov = msResid > 0 ? msCov / msResid : 0;
+      const fGroup = msResid > 0 ? msGroup / msResid : 0;
+      const eta2 = ssGroupAdj / (ssGroupAdj + ssResidAncova) || 0;
+
+      document.getElementById('stat-fcov').textContent = fCov.toFixed(2);
+      document.getElementById('stat-fgroup').textContent = fGroup.toFixed(2);
+      document.getElementById('stat-eta2').textContent = eta2.toFixed(3);
+      document.getElementById('stat-adj').textContent = adjMeans.map(m => m.toFixed(1)).join(' | ');
+
+      // Drawing
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 50, left: 60 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Determine ranges
+      const allX = plotData.map(d => d.x);
+      const allY = plotData.map(d => d.y);
+      const xMin = Math.min(...allX) - 2, xMax = Math.max(...allX) + 2;
+      const yMin = Math.min(...allY) - 3, yMax = Math.max(...allY) + 3;
+
+      function toX(v) { return pad.left + (v - xMin) / (xMax - xMin) * plotW; }
+      function toY(v) { return pad.top + plotH - (v - yMin) / (yMax - yMin) * plotH; }
+
+      // Grid
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(yv)); ctx.lineTo(pad.left + plotW, toY(yv)); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH); ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 5; i++) {
+        const xv = xMin + (xMax - xMin) * i / 5;
+        ctx.fillText(xv.toFixed(0), toX(xv), pad.top + plotH + 20);
+      }
+      ctx.fillText('Covariata (X)', pad.left + plotW / 2, pad.top + plotH + 42);
+      ctx.save();
+      ctx.translate(16, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Rezultat (Y)', 0, 0);
+      ctx.restore();
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctx.fillText(yv.toFixed(0), pad.left - 8, toY(yv) + 4);
+      }
+
+      // Data points
+      for (const d of plotData) {
+        ctx.fillStyle = COLORS[d.group];
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.arc(toX(d.x), toY(d.y), 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Regression lines per group
+      for (let g = 0; g < 3; g++) {
+        const reg = nonParallel ? regs[g] : { slope: bPooled, intercept: groupYMeans[g] - bPooled * groupXMeans[g] };
+        ctx.strokeStyle = COLORS[g];
+        ctx.lineWidth = 2;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        const x1 = xMin, x2 = xMax;
+        ctx.moveTo(toX(x1), toY(reg.slope * x1 + reg.intercept));
+        ctx.lineTo(toX(x2), toY(reg.slope * x2 + reg.intercept));
+        ctx.stroke();
+      }
+
+      // Unadjusted means (diamonds)
+      for (let g = 0; g < 3; g++) {
+        const cx = toX(groupXMeans[g]), cy = toY(groupYMeans[g]);
+        ctx.fillStyle = COLORS[g];
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 10);
+        ctx.lineTo(cx + 8, cy);
+        ctx.lineTo(cx, cy + 10);
+        ctx.lineTo(cx - 8, cy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      // ANCOVA adjusted means + arrows
+      if (showAncova) {
+        for (let g = 0; g < 3; g++) {
+          const unadj = groupYMeans[g];
+          const adj = adjMeans[g];
+          const cx = toX(grandXMean);
+          const cyUnadj = toY(unadj);
+          const cyAdj = toY(adj);
+
+          // Arrow
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(toX(groupXMeans[g]), toY(unadj));
+          ctx.lineTo(cx, cyAdj);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Adjusted mean marker (filled circle)
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(cx, cyAdj, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Label
+          ctx.fillStyle = '#92400e';
+          ctx.font = 'bold 11px system-ui';
+          ctx.textAlign = 'left';
+          ctx.fillText('Aj: ' + adj.toFixed(1), cx + 12, cyAdj + 4);
+        }
+
+        // Vertical line at grand X mean
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(grandXMean), pad.top);
+        ctx.lineTo(toX(grandXMean), pad.top + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#92400e';
+        ctx.font = '10px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('X medie globala', toX(grandXMean), pad.top + plotH + 34);
+      }
+
+      // Labels for unadjusted means
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'right';
+      for (let g = 0; g < 3; g++) {
+        ctx.fillStyle = COLORS[g];
+        ctx.fillText('G' + (g + 1) + ': ' + groupYMeans[g].toFixed(1), toX(groupXMeans[g]) - 12, toY(groupYMeans[g]) - 12);
+      }
+    }
+
+    function onSliderChange() {
+      generateData();
+      draw();
+    }
+
+    Object.values(sliders).forEach(s => s.addEventListener('input', onSliderChange));
+    toggleAncova.addEventListener('change', function() {
+      draw();
+      addLog(toggleAncova.checked ? 'ANCOVA activat: se afiseaza mediile ajustate.' : 'ANCOVA dezactivat.');
+    });
+    toggleNonParallel.addEventListener('change', function() {
+      draw();
+      addLog(toggleNonParallel.checked ? 'Omogenitatea pantelor incalcata. Liniile nu mai sunt paralele.' : 'Pantele sunt din nou paralele (omogene).');
+    });
+
+    document.getElementById('btn-regen').addEventListener('click', function() {
+      generateData();
+      draw();
+      addLog('Date regenerate cu parametrii actuali.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      sliders.mean1.value = 20; sliders.mean2.value = 28; sliders.mean3.value = 35;
+      sliders.rcov.value = 0.60; sliders.rgc.value = 0.40;
+      toggleAncova.checked = false;
+      toggleNonParallel.checked = false;
+      generateData();
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    generateData();
+    draw();
+  })();
+  </script>
+</body>
+</html>

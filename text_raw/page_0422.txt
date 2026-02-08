@@ -1,0 +1,61 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                           387
+
+
+                also calculate the difference between their means. I mentioned earlier that on average sam-
+                ple means will be very similar to the population mean: as such, most samples will have very
+                similar means. Therefore, most of the time the difference between sample means from the
+                same population will be zero, or close to zero. However, sometimes one or both of the
+                samples could have a mean very deviant from the population mean and so it is possible
+                to obtain large differences between sample means by chance alone. However, this would
+                happen less frequently.
+                   In fact, if you plotted these differences between sample means as a histogram, you would
+                again have a sampling distribution with all of the properties previously described. The
+                standard deviation of this sampling distribution is called the standard error of differences.
+                A small standard error tells us that most pairs of samples from a population will have very
+                similar means (i.e., the difference between sample means should normally be very small).
+                A large standard error tells us that sample means can deviate quite a lot from the popula-
+                tion mean and so differences between pairs of samples can be quite large by chance alone.
+
+
+
+                  9.6.2.   The dependent t-test equation explained 1
+                In an experiment, a person’s score in condition 1 will be different from their
+                score in condition 2, and this difference could be very large or very small. If          How does the
+                we calculate the differences between each person’s score in each condition           t-test actually work?
+                and add up these differences we would get the total amount of difference.
+                If we then divide this total by the number of participants we get the average
+                difference (thus how much, on average, a person’s score differed in condi-
+                                                                                 –
+                tion 1 compared to condition 2). This average difference is D in equation
+                (9.6) and it is an indicator of the systematic variation in the data (i.e., it
+                represents the experimental effect). We need to compare this systematic vari-
+                ation against some kind of measure of the ‘systematic variation that we could
+                naturally expect to find’. In Chapter 2 we saw that the standard deviation
+                was a measure of the ‘fit’ of the mean to the observed data (i.e., it measures the error in
+                the model when the model is the mean), but it is does not measure the fit of the mean to
+                the population. To do this we need the standard error (see the previous section, where we
+                revised this idea).
+                   The standard error is a measure of the error in the mean as a model of the population.
+                In this context, we know that if we had taken two random samples from a population (and
+                not done anything to these samples) then the means could be different just by chance. The
+                standard error tells us by how much these samples could differ. A small standard error
+                means that sample means should be quite similar, so a big difference between two sample
+                means is unlikely. In contrast, a large standard error tells us that big differences between
+                the means of two random samples are more likely. Therefore it makes sense to compare
+                the average difference between means against the standard error of these differences. This
+                gives us a test statistic that, as I’ve said numerous times in previous chapters, represents
+                model/error. Our model is the average difference between condition means, and we divide
+                by the standard error which represents the error associated with this model (i.e., how simi-
+                lar two random samples are likely to be from this population).
+                   To clarify, imagine that an alien came down and cloned me millions of times. This popu-
+                lation is known as Landy of the Andys (this would be possibly the most dreary and strangely
+                terrifying place I could imagine). Imagine the alien was interested in arachnophobia in this
+                population (because I am petrified of spiders). Everyone in this population (my clones) will
+                be the same as me, and would behave in an identical way to me. If you took two samples
+                from this population and measured their fear of spiders, then the means of these samples
+
+
+
+
+09-Field_R-4368-Ch-09.indd 387                                                                                               28/02/2012 6:05:23 PM
+

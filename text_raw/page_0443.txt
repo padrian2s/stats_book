@@ -1,0 +1,84 @@
+     408                                                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    Before we move on, it is important to understand degrees of freedom, so have a look
+                                 back at Jane Superbrain Box 2.2 to refresh your memory. We saw before that when we
+                                 estimate population values, the degrees of freedom are typically one less than the number
+                                 of scores used to calculate the population value. This is because to get these estimates we
+                                 have to hold something constant in the population (in this case the mean), which leaves
+                                 all but one of the scores free to vary (see Jane Superbrain Box 2.2). For SST, we used the
+                                 entire sample (i.e., 15 scores) to calculate the sums of squares and so the total degrees
+                                 of freedom (dfT) are one less than the total sample size (N – 1). For the Viagra data, this
+                                 value is 14.
+
+
+
+        FIGURE 10.3
+                                          7                                                                            7
+        Graphical
+        representation
+                                          6                                                                            6
+        of the different
+        sums of squares
+                                          5                                                                            5
+        in ANOVA
+        designs                                                                                 dose                                                                      dose
+
+                                 Libido                                                                       Libido
+                                          4                                                       Placebo              4                                                    Placebo
+                                                                                                  Low Dose                                                                  Low Dose
+                                                                                                  High Dose                                                                 High Dose
+                                          3                                                                            3
+
+
+                                          2                                                                            2
+
+
+                                          1                                                                            1
+
+                                              0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                                        0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                           Participant                                                                   Participant
+
+
+
+                                                   SST uses the differences                                                     SSR uses the differences
+                                                  between the observed data                                                    between the observed data
+                                                   and the mean value of Y                                                    and the model (group means)
+
+
+
+
+                                                                                  7
+
+
+                                                                                  6
+
+
+                                                                                  5
+
+                                                                                                                                         dose
+
+                                                                         Libido
+                                                                                  4                                                        Placebo
+                                                                                                                                           Low Dose
+                                                                                                                                           High Dose
+                                                                                  3
+
+
+                                                                                  2
+
+
+                                                                                  1
+
+                                                                                      0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                                                                   Participant
+
+                                                                                          SSM uses the differences
+                                                                                        between the mean value of Y
+                                                                                        and the model (group means)
+
+
+
+
+10-Field_R-4368-Ch-10.indd 408                                                                                                                                                      29/02/2012 6:16:34 PM
+

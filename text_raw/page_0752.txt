@@ -1,0 +1,60 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                  717
+
+
+
+                16.4.4.5. Roy’s largest root 4
+                Roy’s largest root always makes me think of some bearded statistician with a garden spade
+                digging up an enormous parsnip (or similar root vegetable); however, it isn’t a parsnip but,
+                as the name suggests, is the eigenvalue for the first variate. So, in a sense it is the same as
+                the Hotelling–Lawley trace but for the first variate only, that is:
+                      θ = λlargest                                                                                                 (16.9)
+
+                As such, Roy’s largest root represents the proportion of explained variance to unexplained
+                variance (SSM/SSR) for the first discriminant function.4 For the data in this example, the
+                value of Roy’s largest root is simply 0.335 (the eigenvalue for the first variate). So, this
+                value is conceptually the same as the F-ratio in univariate ANOVA. It should be apparent,
+                from what we have learnt about the maximizing properties of these discriminant variates,
+                that Roy’s root represents the maximum possible between-group difference given the data
+                collected. Therefore, this statistic should in many cases be the most powerful.
+
+
+
+                16.5. Practical issues when conducting MANOVA 3
+                There are three main practical issues to be considered before running MANOVA. First of
+                all, as always, we have to consider the assumptions of the test. Next, for the main analysis
+                there are four commonly used ways of assessing the overall significance of a MANOVA, and
+                debate exists about which method is best in terms of power and sample size considerations.
+                Finally, we also need to think about what analysis to do after the MANOVA: like ANOVA,
+                MANOVA is a two-stage test in which an overall (or omnibus) test is first performed before
+                more specific procedures are applied to tease apart group differences. As you will see, there
+                is substantial debate over how best to further analyse and interpret group differences when
+                the overall MANOVA is significant. We will look at these issues in turn.
+
+
+                    16.5.1.   Assumptions and how to check them 3
+                MANOVA has similar assumptions to ANOVA but extended to the multivariate case:
+                      MM   Independence: Observations should be statistically independent.
+                      MM   Random sampling: Data should be randomly sampled from the population of interest
+                           and measured at an interval level.
+                      MM   Multivariate normality: In ANOVA, we assume that our dependent variable is normally
+                           distributed within each group. In the case of MANOVA, we assume that the depen-
+                           dent variables (collectively) have multivariate normality within groups.
+                      MM   Homogeneity of covariance matrices: In ANOVA, it is assumed that the variances in
+                           each group are roughly equal (homogeneity of variance). In MANOVA we must
+                           assume that this is true for each dependent variable, but also that the correlation
+                           between any two dependent variables is the same in all groups. This assumption is
+                           examined by testing whether the population variance–covariance matrices of the dif-
+                           ferent groups in the analysis are equal.5
+
+                4
+                    This statistic is sometimes characterized as λlargest /(1 + λlargest ) but this is not the statistic reported by R.
+                5
+                  For those of you who read about SSCP matrices, if you think about the relationship between sums of squares
+                and variance, and cross-products and correlations, it should be clear that a variance–covariance matrix is basically
+                a standardized form of an SSCP matrix.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 717                                                                                                              29/02/2012 6:33:34 PM
+

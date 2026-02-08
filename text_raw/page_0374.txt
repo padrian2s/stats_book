@@ -1,0 +1,63 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                339
+
+
+                eelData$predicted.probabilities<-fitted(eelModel.1)
+                eelData$standardized.residuals<-rstandard(eelModel.1)
+                eelData$studentized.residuals<-rstudent(eelModel.1)
+                eelData$dfbeta<-dfbeta(eelModel.1)
+                eelData$dffit<-dffits(eelModel.1)
+                eelData $leverage<-hatvalues(eelModel.1)
+
+                   To reiterate a point from the previous chapter, running a regression without checking
+                how well the model fits the data is like buying a new pair of trousers without trying them
+                on – they might look fine on the hanger but get them home and you find you’re Johnny-
+                tight-pants. The trousers do their job (they cover your legs and keep you warm) but they
+                have no real-life value (because they cut off the blood circulation to your legs, which then
+                have to be amputated). Likewise, regression does its job regardless of the data – it will cre-
+                ate a model – but the real-life value of the model may be limited (see section 7.7).
+
+
+                8.6.7.2. Predicted probabilities 2
+                Let’s take a look at the predicted probabilities. We can use the head() function again just to
+                look at the first few cases. Execute:
+                head(eelData[,    c("Cured",                  "Intervention",   "Duration",      "predicted.
+                probabilities")])
+
+                This command uses head() to display the first six cases, and we have selected a subset of
+                variables from the eelData dataframe (see section 3.9.1).
+                      Cured Intervention Duration predicted.probabilities
+                1 Not Cured No Treatment        7               0.4285714
+                2 Not Cured No Treatment        7               0.4285714
+                3 Not Cured No Treatment        6               0.4285714
+                4     Cured No Treatment        8               0.4285714
+                5     Cured Intervention        7               0.7192982
+                6     Cured No Treatment        6               0.4285714
+                Output 8.5
+
+                   Output 8.5 shows the values of the predicted probabilities as well as the initial data. We
+                found from the model that the only significant predictor of being cured was having the
+                intervention. This could have a value of either 1 (have the intervention) or 0 (no interven-
+                tion). If these two values are placed into equation (8.4) with the respective regression coef-
+                ficients, then the two probability values are derived. In fact, we calculated these values as
+                part of equations (8.15) and (8.16), and you should note that the calculated probabilities –
+                P(Cured) in these equations – correspond to the values of the predicted probabilities. These
+                values tells us that when a patient is not treated (Intervention = 0, No Treatment), there
+                is a probability of .429 that they will be cured – basically, about 43% of people get better
+                without any treatment. However, if the patient does have the intervention (Intervention
+                = 1, yes), there is a probability of .719 that they will get better – about 72% of people
+                treated get better. When you consider that a probability of 0 indicates no chance of getting
+                better, and a probability of 1 indicates that the patient will definitely get better, the values
+                obtained provide strong evidence that having the intervention increases your chances of
+                getting better (although the probability of recovery without the intervention is still not
+                bad).
+                   Assuming we are content that the model is accurate and that the intervention has some
+                substantive significance, then we could conclude that our intervention (which, to remind
+                you, was putting an eel up the anus) is the single best predictor of getting better (not being
+                constipated). Furthermore, the duration of the constipation pre-intervention and its inter-
+                action with the intervention did not significantly predict whether a person got better.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 339                                                                                     29/02/2012 6:18:05 PM
+

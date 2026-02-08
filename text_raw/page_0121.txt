@@ -1,0 +1,60 @@
+       86                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                editor. For example, imagine you were interested in sex differences in perceptions of pain
+                                created by hot and cold stimuli. You could place some people’s hands in a bucket of very
+                                cold water for a minute and ask them to rate how painful they thought the experience was
+                                on a scale of 1 to 10. You could then ask them to hold a hot potato and again measure their
+                                perception of pain. Imagine I was a participant. You would have a single row representing
+                                my data, so there would be a different column for my name, my gender, my pain percep-
+                                tion for cold water and my pain perception for a hot potato: Andy, male, 7, 10.
+                                   The column with the information about my gender is a grouping variable (also known as
+                                a factor): I can belong to either the group of males or the group of females, but not both.
+                                As such, this variable is a between-group variable (different entities belong to different
+                                groups). Rather than representing groups with words, R uses numbers and words. This
+                                involves assigning each group a number, and a label that descibes the group. Therefore,
+                                between-group variables are represented by a single column in which the group to which
+                                the person belonged is defined using a number and label (see section 3.5.4.3). For example,
+                                we might decide that if a person is male then we give them the number 0, and if they’re
+                                female we give them the number 1. We then have to tell R that every time it sees a 1 in a
+                                particular column the person is a female, and every time it sees a 0 the person is a male.
+                                Variables that specify to which of several groups a person belongs can be used to split up
+                                data files (so in the pain example you could run an analysis on the male and female partici-
+                                pants separately – see section 5.5.3).
+                                   Finally, the two measures of pain are a repeated measure (all participants were subjected
+                                to hot and cold stimuli). Therefore, levels of this variable (see R’s Souls’ Tip 3.8) can be
+                                entered in separate columns (one for pain perception for a hot stimulus and one for pain
+                                perception for a cold stimulus).
+
+
+
+
+                           R’s Souls’ Tip 3.8            Entering data 1
+
+
+            There is a simple rule for how variables are typically arranged in an R dataframe: data from different things go in
+            different rows of the dataframe, whereas data from the same things go in different columns of the dataframe. As
+            such, each person (or mollusc, goat, organization, or whatever you have measured) is represented in a different
+            row. Data within each person (or mollusc, etc.) go in different columns. So, if you’ve prodded your mollusc, or
+            human, several times with a pencil and measured how much it twitches as an outcome, then each prod will be
+            represented by a column.
+                In experimental research this means that any variable measured with the same participants (a repeated mea-
+            sure) should be represented by several columns (each column representing one level of the repeated-measures
+            variable). However, any variable that defines different groups of things (such as when a between-group design
+            is used and different participants are assigned to different levels of the independent variable) is defined using
+            a single column. This idea will become clearer as you learn about how to carry out specific procedures. (This
+            golden rule is not as golden as it seems at first glance – often data need to be arranged in a different format − but
+            it’s a good place to start and it’s reasonable easy to rearrange a dataframe – see section 3.9.)
+
+
+
+
+                                   Imagine we were interested in looking at the differences between lecturers and students.
+                                We took a random sample of five psychology lecturers from the University of Sussex and
+                                five psychology students and then measured how many friends they had, their weekly
+
+
+
+
+03-Field_R-4368-Ch-03.indd 86                                                                                                                28/02/2012 3:24:38 PM
+

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Exemplu de calcul variabile noi (continuare Sectiunea 3.5.3)</h2>
+  <p>Rezultatul calculului fatherhoodAge: Lars (35), James (35), Kirk (44), Rob (40). Dataframe-ul complet acum contine 4 variabile: Name, Age, childAge, fatherhoodAge.</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.7 - Denumirea variabilelor</strong>: Numiti variabilele semnificativ si concis. Conventii: camelCase (childAnxiety - preferinta autorului), dots (child.anxiety - Google), underscores (child_anxiety - Hadley). Evitati acronimele ambigue.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Organizarea datelor (Sectiunea 3.5.4)</strong>: Formatul wide (lat): fiecare rand = o entitate, fiecare coloana = o variabila. Este formatul standard in SPSS si Excel. Fiecare informatie despre o entitate se introduce pe acelasi rand.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Conventiile de denumire a variabilelor sunt importante pentru lizibilitate si mentenanta codului. Desi exista mai multe conventii, consistenta in cadrul unui proiect este mai importanta decat alegerea unei conventii specifice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formatul wide vs. long: in formatul wide, fiecare masurare are propria coloana. In formatul long (discutat mai tarziu), masurarile repetate sunt stocate in randuri separate. Formatul wide este mai intuitiv, dar formatul long este necesar pentru anumite analize in R.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, pivot_longer() si pivot_wider() convertesc intre formate. Majoritatea functiilor ggplot2 prefera formatul long. Majoritatea testelor statistice de baza functioneaza cu ambele formate.</p>
+    </div>
+  </div>
+</div>

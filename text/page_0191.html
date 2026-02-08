@@ -1,0 +1,29 @@
+<div class="page-content">
+  <h2>Grafice Liniare — Introducere și Datele despre Sughiț</h2>
+
+  <p>Pagina introduce graficele liniare folosind datele despre tratamentul sughițului. Datele sunt în format wide și trebuie restructurate pentru ggplot2.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.26</strong>: Datele Hiccups.dat — design cu măsuri repetate, cu fiecare coloană reprezentând o condiție de tratament diferită.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Problemă de format:</strong> Datele sunt în format wide (o coloană per tratament), dar ggplot2 necesită format long (toate scorurile într-o singură coloană cu o variabilă index). Este necesară restructurarea datelor cu melt() sau stack().
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele liniare sunt ideale pentru vizualizarea schimbărilor în timp sau între condiții ordonate. Exemplul despre sughiț implică mai multe tratamente comparate. Restructurarea datelor din format wide în long este un pas necesar frecvent înainte de vizualizare cu ggplot2.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>ggplot2 necesită mereu datele în format long. Aceasta este o limitare practică importantă. Când datele vin în format wide (frecvent în design-uri cu măsuri repetate), trebuie restructurate cu melt() înainte de vizualizare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Restructurarea datelor este probabil cel mai frecvent pas de pregătire înainte de ggplot2. Folosiți melt() din pachetul reshape sau pivot_longer() din tidyr (versiunea modernă) pentru a converti datele din format wide în long.</p>
+    </div>
+  </div>
+</div>

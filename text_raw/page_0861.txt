@@ -1,0 +1,60 @@
+     826                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   2 These standardized residuals behave like any other (see section 7.7.1.1) in the sense
+                                     that each one is a z-score. This is very useful because it means that just by looking at
+                                     a standardized residual we can assess its significance (see section 1.7.4). As we have
+                                     learnt many times before, if the value lies outside of ±1.96 then it is significant at p <
+                                     .05, if it lies outside ±2.58 then it is significant at p < .01 and if it lies outside ±3.29
+                                     then it is significant at p < .001.
+
+                                   If you included the sresid = TRUE option in the CrossTable() function (which we encour-
+                                 aged you do to) you will find these standardized residuals in each cell in the contingency
+                                 table. In Output 18.2 these residuals are the bottom value within each cell. As such, there
+                                 are four residuals: one for each combination of the type of training and whether the cats
+                                 danced. When food was used as a reward the standardized residual was significant for both
+                                 those that danced (z = 3.57) and those that didn’t dance (z = -2.79) because both values
+                                 are bigger than 1.96 (when you ignore the minus sign). The plus or minus sign tells us
+                                 something about the direction of the effect, as do the counts and expected counts within
+                                 the cells. We can interpret these standardized residuals as follows: when food was used as
+                                 a reward significantly more cats than expected danced, and significantly fewer cats than
+                                 expected did not dance. When affection was used as a reward the standardized residual was
+                                 not significant for both those that danced (z = -1.73) and those that didn’t dance (z = 1.35)
+                                 because they are both smaller than 1.96 (when you ignore the minus sign). This tells us that
+                                 when affection was used as a reward as many cats as expected danced and did not dance.
+                                 In a nutshell, the cells for when food was used as a reward both significantly contribute to
+                                 the overall chi-square statistic. Put another way, the association between the type of reward
+                                 and dancing is mainly driven by when food is a reward.
+
+
+
+                                  18.6.7.   Calculating an effect size 2
+                                 The most common and possibly most useful measure of effect size for categorical data is
+                                 the odds ratio, which we encountered in Chapter 8. Odds ratios are most interpretable
+                                 in 2 × 2 contingency tables and are probably not useful for larger contingency tables.
+                                 However, this isn’t as restrictive as you might think because, as I’ve said more times than I
+                                 care to recall in the GLM chapters, effect sizes are only ever useful when they summarize
+                                 a focused comparison. A 2 × 2 contingency table is the categorical data equivalent of a
+                                 focused comparison!
+                                    The odds ratio in its basic form is simple enough to calculate. If we look at our example,
+                                 we can first calculate the odds that a cat danced given that they had food as a reward. This
+                                 is simply the number of cats that were given food and danced, divided by the number of
+                                 cats given food that didn’t dance:
+
+                                                              number that had food and danced
+                                   oddsdancing after food =
+                                                           number that had food but didn’t dance
+                                                           28
+                                                         =
+                                                           10
+                                                         = 2 .8
+
+                                   Next we calculate the odds that a cat danced given that they had affection as a reward.
+                                 This is simply the number of cats that were given affection and danced, divided by the
+                                 number of cats given affection that didn’t dance:
+
+
+
+
+18-Field_R-4368-Ch-18.indd 826                                                                                                               29/02/2012 6:39:46 PM
+

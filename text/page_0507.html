@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Boxplot-uri Viagra, descriptive si testul Levene</h2>
+  <p>Pagina prezinta Figura 11.4 cu boxplot-urile datelor Viagra, comenzile R pentru descriptive si rezultatele testului Levene pentru omogenitatea variantelor.</p>
+
+  <div class="figure-box">
+    <strong>Figura 11.4 - Boxplot-uri ale datelor Viagra</strong>:
+    Libidoul participantilor creste cu doza; libidoul partenerilor scade cu doza. Variabilitatea scorurilor participantilor este mai mare decat cea a partenerilor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comenzi R pentru descriptive</strong>:
+    by(viagraData$libido, viagraData$dose, stat.desc) - descriptive libido pe grupuri;
+    by(viagraData$partnerLibido, viagraData$dose, stat.desc) - descriptive partnerLibido pe grupuri.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 11.1 - Testul Levene</strong>:
+    leveneTest(viagraData$libido, viagraData$dose, center=median);
+    F(2, 27) = 0.33, p = .72 - foarte nesemnificativ.
+    Concluzie: variantele sunt similare intre grupuri, presupunerea de omogenitate este indeplinita.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Verificare suplimentara variante</strong>: SD-urile sunt 1.79, 1.46, 2.12; variantele sunt 3.20, 2.13, 4.49. Raportul variantelor maxim/minim = 4.49/2.13 = 2.11, sub valoarea critica de ~5 (din Figura 5.8), confirmand omogenitatea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul Levene confirma omogenitatea variantelor (p = .72). Verificarea suplimentara prin raportul variantelor (2.11 < 5) ofera confirmare aditionala. Aceste rezultate permit continuarea cu ANCOVA standard (nu este necesara o versiune robusta din perspectiva variantelor).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testul Levene cu center=median este mai robust decat cel cu center=mean. Un p mare (ca .72) indica variatii nesemnificative intre variante. Regula empirica a raportului variantelor (cea mai mare/cea mai mica < valoarea critica tabelata) este o verificare rapida si intuitiva.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Daca testul Levene ar fi fost semnificativ (p < .05), ar fi trebuit sa se utilizeze o versiune robusta a ANCOVA. Verificarea vizuala a boxplot-urilor (Figura 11.4) completeaza testul formal: casetele ar trebui sa aiba latimi similare daca variantele sunt omogene.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+                 INDEX                                                                                                                            949
+
+
+                 β-level, 57, 913                           cats learning to dance: categorical data:   confidence intervals, 43–9, 46, 211–12
+                 Bale, C. et al, 358                             two categorical variables, 813–28         shown visually, 48–9
+                 bar charts, 149–55, 913–14                 Cattell, R.B., 751, 762                        in small samples, 47
+                    colours, 155                            causality, 13–14, 212                       confirmatory factor analysis (hypothesis
+                    and error bar charts, 151               CBT and OCD: MANOVA, 699–746                      testing), 758–9, 915
+                    for one independent variable, 150–2     central limit theorem, 43, 169, 193, 914    confounding variables, 14, 915
+                    for several independent variables,      central tendency, 21–4                      content validity, 12
+                         152–4                                mean, 23–4                                contextual variables, 856
+                 Bartlett’s test, 770, 775, 914               median, 22–3                              contingency table, 814
+                 Bayesian information criterion (BIC),        mode, 22                                  contingency tables, 915
+                       263, 868, 914                        centre of a distribution, 21–4              continuous variables, 9, 10, 11, 915
+                 Beachy Head suicides: frequency            centring variables, 871–2, 914              Cook, R.D. and Weisberg, S., 269
+                       distributions, 25–6                  Çetinkaya, H. and Domjan, M., 695           Cook, S.A., 909
+                 Beckham, A.S., 828, 854                    Chamorro-Premuzic, T. et al, 242,           Cook’s distance, 269, 915
+                 beer-goggles effect: factorial ANOVA,           244, 302                               Cooper, M. et al, 358
+                       501–45, 914                          changing the score, 190–1                   correlation, 13, 205–44
+                 Bemelman, M. and Hammacher, E.R.,          chartjunk, 914                                 biserial and point-biserial, 229–33,
+                       358                                  chat-up lines: multinomial logistic                  914
+                 Benjamini, Y. and Hochberg, Y., 430,            regression, 347–55                        bivariate, 213–14, 914
+                       431, 447–9                           checking behaviour: factorial ANOVA,           bootstrapping, 202, 226–7
+                 between-group design, 361, 914                  545                                       and causality, 212, 222–3
+                 BIC, 263, 868, 914                         Chen, X.Z. et al, 497                          comparing dependent rs, 239–40
+                 Big Brother                                chi-square distribution, critical values       comparing independent rs, 238–9
+                    hypotheses and data, 4–5, 6, 28              of, 940                                   confidence intervals, 211–12
+                    mixed designs, 652                      chi-square test, 814–16, 818–27, 914           and covariance, 206–8
+                 Biggest Liar competition: correlations,    chick flicks: bar charts, 149–55               data entry, 213
+                       223–7                                chicken impersonations: MANOVA,                effect size, 240
+                 bimodal distribution, 22                        747                                       Kendall’s tau, 215, 225–6, 233
+                 binary logistic regression, 325–41, 914    children and animals: repeated-measures        partial correlation, 213–14, 234–7
+                    in R, 329–30                                 designs, 582                              Pearson’s correlation coefficient, r, 57,
+                    in R Commander, 327–9                   children in class: hierarchical data,                209, 212, 219–23, 233
+                 binary variables, 8, 11, 914                    856–9                                     in R, 216–18, 219–23
+                 biserial and point-biserial correlation,   children and exercise: multilevel linear       in R Commander, 214–16
+                       229–33, 914                               models, 908–9                             reporting, 240–1
+                 bivariate correlation, 213–14, 914         children in superhero costumes: one-           semi-partial correlation, 237–8
+                    in R Commander, 215                          way ANOVA, 429–32, 460                    significance of correlation coefficient,
+                 black Americans and happiness:             children who lie and success: MANOVA,                210–11
+                       categorical data, 828                     747                                       Spearman’s correlation coefficient,
+                 Bland, 808                                 Cliff, N., 760                                       214, 223–5, 233
+                 Board, B.J. and Fritzon, K., 395, 397      coefficient of determination, R2,              standardization, 208–9
+                 Boik, R.J., 553                                 222, 915                               correlational research, 915
+                 Bonferroni                                 Cohen, J., 54, 58, 59, 370, 401             Cortina, J.M., 799
+                    correction, 428–9, 529, 553, 914        Cohen’s d, 57                               cosmetic surgery and quality of life:
+                    HSD test, 431                           Coke as spermicide, 31                            multilevel linear models, 861–2,
+                 Bonferroni, Carlo, 228                       correlational research, 13                      873–92
+                 bootstrapping, 202, 226–7, 298–301, 914      independent and dependent                 coulrophobia: Kruskal-Wallis test,
+                 boredom effects, 18, 914                           variables, 7                              695
+                 boxplots (box-whisker diagrams),             measurement error, 11–12                  counterbalancing, 915
+                       144–8, 914                             ordinal variables, 9                      covariance, 915–16
+                 Box’s test, 718, 914                       Cole, D.A. et al, 698                       covariance ratio, 916
+                 Bray, J.H. and Maxwell, S.E., 719          Collier, R.O. et al, 554                    covariates, 463, 916
+                                                            column vectors, 701                         Cox, D.R. and Snell, D.J., 317, 916
+                 categorical data: two categorical          common variance, 759, 915                   criterion validity, 12, 916
+                      variables, 812–28                     communality, 759–60, 915                    critical values, 52
+                   Fisher’s exact test, 816                 comparing two means                         Cronbach, L.J., 401
+                   likelihood ratio, 816–17, 921              differences, 360–8                        Cronbach’s alpha, 798–800, 916
+                   packages, 813                                 error bar graphs for repeated-         cross-product deviations, 208, 916
+                   Pearson’s chi-square test, 814–16,                  measures designs, 361–8          cross-products, 702
+                         818–27                                     correcting, 364–8                   cross-sectional research, 13, 916
+                   Yates’s continuity correction, 817         grand mean, 364                           cross-validation, 916
+                 categorical variables, 8, 11, 914            t-test, 368–72                            CrossTable() function, 822
+                 cats and dogs learning to dance:           compound symmetry, 551                      CSV (comma-separated values), 98
+                      loglinear analysis, 829–52            Comrey, A.L. and Lee, H.B., 769             cubic trend, 427, 916
+
+
+
+
+25-Field-4368-Index.indd 949                                                                                                             29/02/2012 6:02:08 PM
+

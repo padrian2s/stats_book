@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Asumpțiile regresiei: homoscedasticitate, erori independente, normalitate</h2>
+  <p>Pagina continuă lista asumpțiilor regresiei: homoscedasticitate, erori independente (testul Durbin-Watson), erori distribuite normal, independența observațiilor și liniaritate.</p>
+
+  <div class="definition-box">
+    <strong>Homoscedasticitatea:</strong> Variabilitatea reziduurilor trebuie să fie constantă la toate nivelurile predictorului. Opusul — heteroscedasticitatea — înseamnă variabilitate neuniformă.
+  </div>
+  <div class="definition-box">
+    <strong>Testul Durbin-Watson:</strong> Testează autocorelația erorilor. Valoarea variază între 0 și 4, unde 2 = fără corelație. Sub 1 sau peste 3 = probleme clare. Atenție: depinde de ordinea datelor.
+  </div>
+  <div class="definition-box">
+    <strong>Erori distribuite normal:</strong> Reziduurile trebuie distribuite normal cu media 0. NU înseamnă că predictorii trebuie distribuiți normal — doar reziduurile.
+  </div>
+  <div class="definition-box">
+    <strong>Liniaritate:</strong> Relația modelată trebuie să fie liniară. Modelarea unei relații nelineare cu un model liniar limitează generalizabilitatea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Asumpțiile complete ale regresiei sunt: variabile de tip corect, varianță nenulă, fără multicolinearitate perfectă, fără variabile externe corelate, homoscedasticitate, erori independente, erori normale, independența observațiilor și liniaritate. O confuzie frecventă: normalitatea se referă la reziduuri, NU la predictori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Când asumpțiile sunt îndeplinite, coeficienții sunt „nebiasați" (pe medie, reflectă populația). Dar asta nu garantează că modelul din eșantion este identic cu cel populațional — crește doar probabilitatea. Testul Durbin-Watson este util pentru date seriale (temporale) dar depinde de ordinea datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați fiecare asumpție: (1) Graficul reziduurilor vs. valori prezise pentru homoscedasticitate; (2) Durbin-Watson pentru autocorelație; (3) Histogramă/Q-Q plot pentru normalitatea reziduurilor; (4) Diagrama de dispersie pentru liniaritate. Nu ignorați aceste verificări.</p>
+    </div>
+  </div>
+</div>

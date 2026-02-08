@@ -1,0 +1,79 @@
+      536                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 12.15                                                                       Factor A: Gender
+        Restructuring the
+        data for robust             Gender   Alcohol attractiveness
+        factorial ANOVA             Female    None         65                  Female                                   Male
+                                    Female    None         70
+                                    Female    None         60
+                                    Female    None         60
+                                    Female    None         60
+                                    Female    None         55              Factor B: Alcohol                    Factor B: Alcohol
+                                    Female    None         60
+                                    Female    None         55
+                                    Female   2 Pints       70
+                                    Female   2 Pints       65
+                                    Female   2 Pints       60         None      2 Pints    4 Pints      None           2 Pints        4 Pints
+                                    Female   2 Pints       70
+                                    Female   2 Pints       65         65          70           55         50              45             30
+                                    Female   2 Pints       60         70          65           65         55              60             30
+                                    Female   2 Pints       60
+                                    Female   2 Pints       50         60          60           70         80              85             30
+                                    Female   4 Pints       55         60          70           55         65              65             55
+                                    Female   4 Pints       65         60          65           55         70              70             35
+                                    Female   4 Pints       70         55          60           60         75              70             20
+                                    Female   4 Pints       55
+                                    Female   4 Pints       55         60          60           50         75              80             45
+                                    Female   4 Pints       60         55          50           50         65              60             40
+                                    Female   4 Pints       50
+                                    Female   4 Pints       50
+                                     Male     None         50
+                                     Male     None         55
+                                     Male     None         80
+                                     Male     None         65
+                                     Male     None         70
+                                     Male     None         75
+                                     Male     None         75
+                                     Male     None         65
+                                     Male    2 Pints       45
+                                     Male    2 Pints       60
+                                     Male    2 Pints       85
+                                     Male    2 Pints       65
+                                     Male    2 Pints       70
+                                     Male    2 Pints       70
+                                     Male    2 Pints       80
+                                     Male    2 Pints       60
+                                     Male    4 Pints       30
+                                     Male    4 Pints       30
+                                     Male    4 Pints       30
+                                     Male    4 Pints       55
+                                     Male    4 Pints       35
+                                     Male    4 Pints       20
+                                     Male    4 Pints       45
+                                     Male    4 Pints       40
+
+
+
+                                     Long Format (‘Molten’)                                    Wide Format
+
+
+                                   Having melted the data, we want to cast it in the wide format using cast(). To do this we
+                                 use a formula in the form: variables specifying the rows ~ variables specifying the columns.
+                                 In this case, row tells us in which row to place a score, and we want the alcohol and gender
+                                 variables split across different columns, so we’d use the formula: row ~ gender + alcohol.
+                                 Therefore, we can make a wide dataframe called gogglesWide by executing:
+                                 gogglesWide<-cast(gogglesMelt,              row ~ gender + alcohol)
+
+                                    Note that we have applied this command to the molten data set (gogglesMelt). The result
+                                 is that the data have been transformed from the long format to the wide format. However,
+                                 because we added the variable row to the dataframe, our new dataframe also contains this
+                                 variable, and for the analysis we want only the alcohol and gender variables, therefore, we
+                                 want to remove row. We can do this by executing:
+                                 gogglesWide$row<-NULL
+
+
+
+
+12-Field_R-4368-Ch-12.indd 536                                                                                                                    29/02/2012 6:31:40 PM
+

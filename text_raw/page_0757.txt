@@ -1,0 +1,70 @@
+     722                                                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   If we wanted to enter the data directly into R, we would create a coding variable called
+                                 Group using the gl() function (Chapter 3). This function creates a coding variable based
+                                 on the number of groups you want and how many cases are in each group. You can use
+                                 the labels option to list names for each group. For Group, we want three treatment groups
+                                 each containing 10 participants, so we can specify it as:
+                                 Group<-gl(3, 10, labels = c("CBT", "BT", "NT"))
+
+                                 The numbers in the function tell R that we want three groups of 10 cases, and the labels
+                                 option then specifies the names to attach to these three groups.
+                                   We can create numeric variables containing the number of obsession-related Actions and
+                                 Thoughts in the usual way:
+                                 Actions<-c(5, 5, 4, 4, 5, 3, 7, 6, 6, 4, 4, 4, 1, 1, 4, 6, 5, 5, 2, 5, 4, 5,
+                                 5, 4, 6, 4, 7, 4, 6, 5)
+                                 Thoughts<-c(14, 11, 16, 13, 12, 14, 12, 15, 16, 11, 14, 15, 13, 14, 15, 19,
+                                 13, 18, 14, 17, 13, 15, 14, 14, 13, 20, 13, 16, 14, 18)
+
+                                                Finally, we can merge these variables into a dataframe called ocdData by executing:
+                                 ocdData<-data.frame(Group, Actions, Thoughts)
+
+
+
+
+                                  16.6.5.   Exploring the data 2
+                                 Let’s start by looking at the relationship between thoughts and actions for the different
+                                 conditions. The resulting plot (Figure 16.3) shows no relationship between obsession-
+                                 related thoughts and behaviours in the CBT group, a positive relationship in the BT group
+                                 and a negative relationship in the NT group.
+
+
+
+                                                                                                    SELF-TEST
+
+                                                                                                    ü Use ggplot2 to plot a scatterplot of the number of
+                                                                                                      obsession-related actions (x-axis) against obsession-
+                                                                                                      related thoughts (y-axis) for each treatment group
+                                                                                                      (as separate panels).
+
+
+
+      FIGURE 16.3
+
+
+
+
+                                  Number of Obsession-Related Thoughts
+                                                                                          CBT                            BT                                   NT
+      Scatterplot of                                                     20
+      the relationship
+      between                                                            18
+      obsession-
+      related thoughts                                                   16
+      and actions in
+                                                                         14
+      different treatment
+      conditions
+                                                                         12
+
+                                                                         10
+
+                                                                              1   2   3    4    5    6   7 1     2   3   4    5   6     7 1        2     3      4     5     6      7
+                                                                                                      Number of Obsession-Related Behaviours
+
+
+
+
+16-Field_R-4368-Ch-16.indd 722                                                                                                                                                         29/02/2012 6:33:37 PM
+

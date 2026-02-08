@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Contraste polinomiale: analiza trendurilor</h2>
+  <p>Pagina introduce contrastele polinomiale care testeaza trenduri (tendinte) in date: liniar, quadratic, cubic si quartic.</p>
+
+  <div class="definition-box">
+    <strong>Contraste polinomiale (contr.poly())</strong>: Testeaza daca exista un trend sistematic in mediile grupurilor ordonate. Se aplica doar cand ordinea categoriilor variabilei independente are sens (ex: doze crescatoare).
+  </div>
+
+  <div class="definition-box">
+    <strong>Tipuri de trenduri</strong>:
+    Liniar: crestere/scadere proportionala (minimum 2 grupuri);
+    Quadratic: o schimbare de directie, forma de U sau U inversat (minimum 3 grupuri);
+    Cubic: doua schimbari de directie, forma de S (minimum 4 grupuri);
+    Quartic: trei schimbari de directie (minimum 5 grupuri).
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 10.8</strong>: Grafice ale celor patru tipuri de trenduri pe 5 grupuri: liniar (linie dreapta crescatoare), quadratic (curba cu un varf), cubic (curba S cu doua puncte de inflexiune), quartic (curba cu trei schimbari de directie).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele polinomiale sunt utile cand variabila independenta are o ordine naturala (ex: doze crescatoare, niveluri de experienta). Ele testeaza daca mediile urmeaza un pattern sistematic. Cu datele Viagra (3 grupuri ordonate), putem testa doar trenduri liniare si quadratice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Trendurile sunt ortogonale intre ele (suma produselor codurilor = 0). Numarul maxim de trenduri testabile = k-1 (numarul de grupuri minus 1). Un trend liniar semnificativ inseamna ca mediile cresc/scad proportional. Un trend quadratic semnificativ indica o curba (forma de U). Ambele pot fi semnificative simultan.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi contraste polinomiale cand: (1) categoriile au o ordine naturala; (2) vreti sa stiti FORMA relatiei, nu doar daca exista diferente. In R: contrasts(factor) <- contr.poly(k). Exemplu tipic: relatia doza-raspuns in farmacologie.</p>
+    </div>
+  </div>
+</div>

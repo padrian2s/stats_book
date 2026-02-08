@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Modelul multinivel - Efecte aleatoare si compararea modelelor</h2>
+  <p>Se detaliaza specificarea efectelor aleatoare: random = ~1|Participant/Animal modeleaza faptul ca nivelurile globale ale rezultatului variaza intre participanti. Se compara modelul cu predictor (bushModel) cu modelul de baza (baseline) folosind anova().</p>
+
+  <div class="highlight-box">
+    <strong>Compararea modelelor</strong>: anova(baseline, bushModel) produce: chi-patrat(3) = 12.69, p = .005. Animal este un predictor semnificativ al timpului de greata.
+  </div>
+
+  <div class="definition-box">
+    <strong>AIC si BIC</strong>: Criterii de informatii care evalueaza calitatea modelului. Valori mai mici indica un model mai bun. In Output 13.4, AIC scade de la 165.09 la 158.39 cand se adauga Animal.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Abordarea multinivel testeaza efectul adaugand predictorul la un model de baza si comparand cele doua modele. Rezultatul chi-patrat(3) = 12.69, p = .005 indica ca tipul de animal afecteaza semnificativ timpul de greata - un rezultat mai clar decat cel din ANOVA cu corectii de sfericitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Modelul de baza contine doar interceptul (Retch ~ 1), iar modelul complet adauga predictorul (Retch ~ Animal). Diferenta de 3 grade de libertate corespunde celor 3 contraste codificate pentru Animal.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Compararea modelelor ierarhice este principiul de baza al modelarii multinivel. Intotdeauna comparati modelul cu predictor cu un model fara predictor pentru a testa semnificanta.</p>
+    </div>
+  </div>
+</div>

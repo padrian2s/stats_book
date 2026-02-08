@@ -1,0 +1,75 @@
+     500                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                         MMRepeated-measures (related) factorial design: This is an experiment
+               What is a factorial
+                   design?
+                                         	in which several independent variables or predictors have been measured,
+                                           but the same entities have been used in all conditions. This design is discussed
+                                           in Chapter 13.
+                                         MMMixed design: This is a design in which several independent variables
+                                         	or predictors have been measured; some have been measured with different
+                                           entities, whereas others used the same entities. This design is discussed in
+                                           Chapter 14.
+
+                                             As you might imagine, analysing these types of experiments can get quite com-
+                                          plicated. Fortunately, we can extend the ANOVA model that we encountered
+                                 in the previous two chapters to deal with these more complicated situations. When we
+                                 use ANOVA to analyse a situation in which there are two or more independent variables
+                                 it is sometimes called factorial ANOVA; however, the specific names attached to different
+                                 ANOVAs reflect the experimental design that they are being used to analyse (see Jane
+                                 Superbrain Box 12.1). This section extends the one-way ANOVA model to the factorial
+                                 case (specifically when there are two independent variables). In subsequent chapters we
+                                 will look at repeated-measures designs, factorial repeated-measures designs and finally
+                                 mixed designs.
+
+
+
+
+                                                                              participants. In this case we use the term mixed. When
+                                                                              we name an ANOVA, we are simply telling the reader how
+                                                                              many independent variables we used and how they were
+                                                                              measured. In general terms we could write the name of
+                                                                              an ANOVA as:
+
+                                                                              • (number of independent variables)-way (how these
+                                                                                variables were measured) ANOVA.
+                              JANE SUPERBRAIN 12.1
+                                                                              By remembering this you can understand the name of
+                                     Naming ANOVAs 2                          any ANOVA you come across. Look at these examples
+                                                                              and try to work out how many variables were used and
+                                                                              how they were measured:
+                ANOVAs can be quite confusing because there appear
+                                                                              •   one-way independent ANOVA;
+                to be lots of them. When you read research articles
+                                                                              •   two-way repeated-measures ANOVA;
+                you’ll quite often come across phrases like ‘a two-way
+                                                                              •   two-way mixed ANOVA;
+                independent ANOVA was conducted’, or ‘a three-way
+                                                                              •   three-way independent ANOVA.
+                repeated-measures ANOVA was conducted’. These
+                names may look confusing but they are quite easy if               The answers you should get are:
+                you break them down. All ANOVAs have two things in
+                                                                              • one independent variable measured using different
+                common: they involve some quantity of independent
+                                                                                participants;
+                variables, and these variables can be measured using
+                                                                              • two independent variables both measured using the
+                either the same or different participants. If the same par-
+                                                                                same participants;
+                ticipants are used we typically use the term repeated
+                                                                              • two independent variables: one measured using dif-
+                measures, and if different participants are used we
+                                                                                ferent participants and the other measured using the
+                use the term independent. When there are two or more
+                                                                                same participants;
+                independent variables, it’s possible that some variables
+                                                                              • three independent variables all of which are measured
+                use the same participants whereas others use different
+                                                                                using different participants.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 500                                                                                                              29/02/2012 6:31:19 PM
+

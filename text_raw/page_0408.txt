@@ -1,0 +1,65 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                              373
+
+
+
+
+                                                                           statisticians have stopped using this approach, for two
+                                                                           reasons. First, violating this assumption only matters if
+                                                                           you have unequal group sizes; if you don’t have unequal
+                                                                           group sizes, the assumption is pretty much irrelevant and
+                                                                           can be ignored. Second, the tests of homogeneity of vari-
+                                                                           ance tend to work very well when you have equal group
+                                                                           sizes and large samples (when it doesn’t matter as much
+                                 JANE SUPERBRAIN 9.2                       if you have violated the assumption) and don’t work as
+                                                                           well with unequal group sizes and smaller samples –
+                             What about the assumption of                  which is exactly when it matters.
+                             homogeneity of variance? 2                        Plus, there is an adjustment (called Welch’s t-test)
+                                                                           which is able to correct for violation of this assumption –
+                You might have read about homogeneity of variance as       it’s quite hard to do if you have to do it by hand, but very
+                being an assumption that is made by the independent        easy to do if you have a computer. If you have violated
+                t-test. It is the same assumption that we came across      the assumption, a correction is made – and if you haven’t
+                in regression, as the homoscedasticity assumption, and     violated the assumption, a correction is not made, so you
+                statisticians used to recommend testing for it (using      might as well always do Welch’s t-test and forget about
+                Levene’s test) and if the assumption was violated, use     the assumption. If you’re really interested in this, I like the
+                an adjustment to correct for it. However, more recently    article by Zimmerman (2004).
+
+
+
+
+                If you choose not to think about the t-test and calculating the t-statistic as a form of regres-
+                sion, then you can think of it in terms of two equations that differ depending on whether
+                the samples contain an equal number of people. We can calculate the t-statistic by using a
+                numerical version of equation (9.1); in other words, we are comparing the model or effect
+                against the error. When different participants participate in different conditions, pairs of
+                scores will differ not just because of the experimental manipulation, but also because of
+                other sources of variance (such as individual differences between participants’ motivation,
+                IQ, etc.). Therefore, we make comparisons on a per condition basis (by looking at the
+                overall effect in a condition):
+
+                              ( X 1 − X 2) − (µ1 −µ2 )
+                    t=
+                         estimate of the standard error
+                                                                                                               (9.3)
+
+                Instead of looking at differences between pairs of scores, we now look at differences
+                between the overall means of the two samples and compare them to the differences we
+                would expect to get between the means of the two populations from which the samples
+                come. If the null hypothesis is true then the samples have been drawn from the same popu-
+                lation. Therefore, under the null hypothesis µ1 = µ2 and therefore, µ1 − µ2 = 0. Therefore,
+                under the null hypothesis the equation becomes
+
+                                   ( X 1 − X 2)
+                    t=
+                         estimate of the standard error
+                                                                                                               (9.4)
+
+                   For the independent t-test we are looking at differences between groups and so we divide
+                by the standard deviation of differences between groups. We can apply the logic of sampling
+                distributions to this situation. Now, imagine we took several pairs of samples – each pair con-
+                taining one sample from the two different populations – and compared the means of these
+
+
+
+
+09-Field_R-4368-Ch-09.indd 373                                                                                                  28/02/2012 6:05:17 PM
+

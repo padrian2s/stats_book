@@ -1,0 +1,71 @@
+                 GLOSSARY                                                                                                                           917
+
+
+                 Diagonal: a covariance structure used            groups 0 for this variable); (6) for         represented as a circle, square or
+                    in multilevel models. In this variance        the second dummy variable assign             rectangle at the value of the mean
+                    structure variances are assumed               the value 1 to the second group              (or a bar extending to the value of
+                    to be heterogeneous and all of the            that you want to compare against             the mean). The confidence interval is
+                    covariances are 0.                            the baseline group (assign all other         represented by a line protruding from
+                 Dichotomous: description of a                    groups 0 for this variable); (7) repeat      the mean (upwards, downwards
+                    variable that consists of only two            this process until you run out of            or both) to a short horizontal line
+                    categories (e.g., the variable gender         dummy variables.                             representing the limits of the
+                    is dichotomous because it consists         Durbin–Watson test: tests for serial            confidence interval. Error bars can
+                    of only two categories: male and              correlations between errors in               be drawn using the standard error
+                    female).                                      regression models. Specifically, it          or standard deviation instead of the
+                 Direct oblimin: a method of oblique              tests whether adjacent residuals             95% confidence interval.
+                    rotation.                                     are correlated, which is useful           Error SSCP (E): the error sum of
+                 Discrete variable: a variable that can           in assessing the assumption                  squares and cross-product matrix.
+                    only take on certain values (usually          of independent errors. The test              This is a sum of squares and
+                    whole numbers) on the scale.                  statistic can vary between 0 and             cross-product matrix for the error
+                 Discriminant analysis: also known as             4, with a value of 2 meaning that            in a predictive linear model fitted to
+                    discriminant function analysis. This          the residuals are uncorrelated.              multivariate data. It represents the
+                    analysis identifies and describes             A value greater than 2 indicates             unsystematic variance and is the
+                    the discriminant function variates            a negative correlation between               multivariate equivalent of the residual
+                    of a set of variables and is useful           adjacent residuals, whereas a                sum of squares.
+                    as a follow-up test to MANOVA                 value below 2 indicates a positive        Eta squared (η2): an effect size
+                    as a means of seeing how these                correlation. The size of the Durbin–         measure that is the ratio of the
+                    variates allow groups of cases to be          Watson statistic depends upon the            model sum of squares to the total
+                    discriminated.                                number of predictors in the model            sum of squares. So, in essence,
+                 Discriminant function variate: a linear          and the number of observations.              the coefficient of determination by
+                    combination of variables created              For accuracy, look up the exact              another name. It doesn’t have an
+                    such that the differences between             acceptable values in Durbin and              awful lot going for it: not only is it
+                    group means on the transformed                Watson’s (1951) original paper. As           biased, but it typically measures
+                    variable are maximized. It takes the          a very conservative rule of thumb,           the overall effect of an ANOVA
+                    general form:                                 values less than 1 or greater than           and effect sizes are more easily
+                                                                  3 are definitely cause for concern;          interpreted when they reflect specific
+                   variate1i = b1X1i + b2 X 2i + … + bn X ni      however, values closer to 2 may still        comparisons (e.g., the difference
+                 Discriminant score: a score for an               be problematic depending on the              between two means).
+                    individual case on a particular               sample and model.                         Experimental hypothesis: synonym
+                    discriminant function variate obtained     Ecological validity: evidence that              for alternative hypothesis.
+                    by replacing that case’s scores on            the results of a study, experiment        Experimental research: a form
+                    the measured variables into the               or test can be applied, and allow            of research in which one or
+                    equation that defines the variate in          inferences, to real-world conditions.        more variables is systematically
+                    question.                                  Eel: long, snakelike, scaleless fish that       manipulated to see their effect
+                 Dummy variables: a way of recoding               lacks pelvic fins. From the order            (alone or in combination) on an
+                    a categorical variable with more              Anguilliformes or Apodes, they               outcome variable. This term implies
+                    than two categories into a series             should probably not be inserted into         that data will be able to be used
+                    of variables all of which are                 your anus to cure constipation (or for       to make statements about cause
+                    dichotomous and can take on values            any other reason).                           and effect. Compare with cross-
+                    of only 0 or 1. There are seven basic      Editor window: The editor window in             sectional research and correlational
+                    steps to create such variables: (1)           R is a basic text editor that enables        research.
+                    count the number of groups you                you to collect together commands          Experimentwise error rate: the
+                    want to recode and subtract 1; (2)            into a file rather than executing them       probability of making a Type I error
+                    create as many new variables as               individually through the command             in an experiment involving one or
+                    the value you calculated in step 1            line in the console window.                  more statistical comparisons when
+                    (these are your dummy variables);          Effect size: an objective and (usually)         the null hypothesis is true in each
+                    (3) choose one of your groups as              standardized measure of the                  case.
+                    a baseline (i.e., a group against             magnitude of an observed effect.          Extraction: a term used for the process
+                    which all other groups should be              Measures include Cohen’s d,                  of deciding whether a factor in factor
+                    compared, such as a control group);           Glass’s g and Pearson’s correlations         analysis is statistically important
+                    (4) assign that baseline group values         coefficient, r.                              enough to ‘extract’ from the data
+                    of 0 for all of your dummy variables;      Error bar chart: a graphical                    and interpret. The decision is based
+                    (5) for your first dummy variable,            representation of the mean of a              on the magnitude of the eigenvalue
+                    assign the value 1 to the first group         set of observations that includes            associated with the factor. See
+                    that you want to compare against              the 95% confidence interval of               Kaiser’s criterion, scree plot.
+                    the baseline group (assign all other          the mean. The mean is usually             Fmax: see Hartley’s Fmax.
+
+
+
+
+22-Field-4368-Glossary.indd 917                                                                                                             28/02/2012 3:53:25 PM
+

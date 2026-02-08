@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Tabelul Stats Integrate în ggplot2</h2>
+
+  <p>Pagina prezintă Tabelul 4.3 cu statisticile integrate (stats) disponibile în ggplot2, variabilele lor de ieșire și parametrii utili.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 4.3 — Stats în ggplot2:</strong>
+    <ul>
+      <li><strong>bin:</strong> Grupează datele în clase. Ieșiri: count, density, ncount, ndensity. Parametri: binwidth, breaks, width. Geom asociat: histogram</li>
+      <li><strong>boxplot:</strong> Calculează datele pentru boxplot. Ieșiri: width, ymin, lower, middle, upper, ymax. Geom asociat: boxplot</li>
+      <li><strong>density:</strong> Estimare de densitate. Ieșiri: density, count, scaled. Geom asociat: density</li>
+      <li><strong>qq:</strong> Date pentru Q-Q plot. Ieșiri: sample, theoretical. Geom asociat: point</li>
+      <li><strong>smooth:</strong> Creează un smoother. Ieșiri: y, ymin, ymax, se. Parametri: method (lm, glm, gam, loess), formula, se, level. Geom asociat: smooth</li>
+      <li><strong>summary:</strong> Sumarizează datele. Parametru: fun.y (funcția pentru axa Y, ex. mean). Geom asociat: bar, errorbar, pointrange</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Controlul lățimii binului:</strong>
+    <code>myHistogram + geom_histogram(aes(y = ..count..), binwidth = 0.4)</code>
+    — Setează lățimea fiecărei clase la 0.4 (implicit: intervalul scorurilor / 30).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tabelul 4.3 este o referință esențială pentru înțelegerea mecanismului intern al graficelor ggplot2. Fiecare geom are un stat asociat care realizează calculele necesare. Cunoașterea acestor stats permite personalizarea avansată a graficelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Stat smooth este deosebit de versatil — poate ajusta linii drepte (method = "lm"), modele liniare generalizate (method = "glm"), modele additive generalizate (method = "gam") sau curbe loess (method = "loess"). Parametrul level controlează nivelul intervalului de încredere (implicit 0.95 = 95%).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Stat summary cu fun.y = mean este esențial pentru graficele cu bare de medii. Binwidth-ul histogramei afectează dramatic interpretarea: un binwidth prea mic face histograma zgomotoasă, iar unul prea mare ascunde detalii. Experimentați cu valori diferite pentru a găsi echilibrul optim.</p>
+    </div>
+  </div>
+</div>

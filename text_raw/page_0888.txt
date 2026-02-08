@@ -1,0 +1,59 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                       853
+
+
+
+
+                    R packages used in this chapter
+                      gmodels                                   MASS
+
+
+
+                    R functions used in this chapter
+                      anova()                                   mosaicplot()
+                      c()                                       rep()
+                      cbind()                                   subset()
+                      CrossTable()                              summary()
+                      factor()                                  table()
+                      glm()                                     update()
+                      loglm()                                   xtabs()
+                      lm()
+
+
+
+                    Key terms that I’ve discovered
+                      Chi-square test                           Mosaic plot
+                      Contingency table                         Odds ratio
+                      Fisher’s exact test                       Phi
+                      Loglinear analysis                        Saturated model
+                      McNemar’s test                            Yates’s continuity correction
+
+
+
+                Smart Alex’s tasks 3
+                    MM   Task 1: Certain editors at Sage like to think they’re a bit of a whiz at football (soccer
+                         if you prefer). To see whether they are better than Sussex lecturers and postgradu-
+                         ates we invited various employees of Sage to join in our football matches (oh, sorry, I
+                         mean we invited them down for important meetings about books). Every player was
+                         allowed to play in only one match. Over many matches, we counted the number of
+                         players who scored goals. The data are in the file SageEditorsCan’tPlayFootball.dat.
+                         Do a chi-square test to see whether more publishers or academics scored goals. We
+                         predict that Sussex people will score more than Sage people. 3
+                    MM   Task 2: In 2008 I had a sabbatical in the Netherlands (I have a real soft spot for
+                         Holland). However, living there for three months did enable me to notice certain
+                         cultural differences between Holland and England. The Dutch are famous for travel-
+                         ling by bike; they do it much more than the English. However, I noticed that many
+                         more Dutch people cycle while steering with only one hand. I pointed this out to one
+                         of my friends, Birgit Mayer, and she said that I was being a crazy English fool and
+                         that Dutch people did not cycle one-handed. Several weeks of me pointing at one-
+                         handed cyclists and her pointing at two-handed cyclists ensued. To put it to the test
+                         I counted the number of Dutch and English cyclists who ride with one or two hands
+                         on the handlebars (Handlebars.dat). Can you work out which one of us is right? 1
+                    MM   Task 3: I was interested in whether horoscopes are just a figment of people’s minds.
+                         Therefore, I got 2201 people, made a note of their star sign (this variable, obviously,
+                         has 12 categories: Capricorn, Aquarius, Pisces, Aries, Taurus, Gemini, Cancer, Leo,
+
+
+
+
+18-Field_R-4368-Ch-18.indd 853                                                                                       29/02/2012 6:40:04 PM
+

@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Functia omega_factorial si calculul marimilor de efect focalizate</h2>
+  <p>Se prezinta functia R omega_factorial() si rezultatele ei: omega^2 gen = 0.009 (efect mic), omega^2 alcool = 0.350 (efect mare), omega^2 interactiune = 0.200 (efect mediu-mare). Se introduce si calculul marimilor de efect pentru efectele simple folosind functia mes().</p>
+
+  <div class="highlight-box">
+    <strong>Rezultate omega patrat</strong>: Gen: 0.009 (neglijabil); Alcool: 0.350 (35% din varianta); Interactiune gen x alcool: 0.200 (20% din varianta).
+  </div>
+
+  <div class="definition-box">
+    <strong>Efecte simple (simple effects)</strong>: Compararea a doua grupuri la un nivel specific al celuilalt factor. De exemplu, diferenta barbati-femei separat pentru fiecare nivel de alcool.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functia mes()</strong>: mes(medie1, medie2, sd1, sd2, n1, n2) calculeaza d Cohen si r pentru diferenta dintre doua grupuri specifice.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Este mai util sa cuantificam diferente focalizate (intre doua grupuri specifice) decat efecte globale. Cand exista o interactiune semnificativa, se calculeaza marimi de efect pentru efectele simple la fiecare nivel al celuilalt factor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Omega patrat este preferata fata de eta patrat deoarece este mai putin biasata. Valorile mici (0.01), medii (0.06) si mari (0.14) ale omega patrat pot fi folosite ca ghid de interpretare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand raportati rezultate, includeti atat testul de semnificanta cat si marimea efectului. Functia mes() din pachetul compute.es automatizeaza calculul d Cohen si al corelatiei r.</p>
+    </div>
+  </div>
+</div>

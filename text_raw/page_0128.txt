@@ -1,0 +1,41 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                                               93
+
+
+                It is important that you remember the capital ‘R’ in ‘Rcmdr’ (R’s Souls’ Tip 3.3). Note that
+                when we install it we specify dependencies = TRUE. When a package uses other pack-
+                ages, these are known as dependencies (because the package depends upon them to work).
+                Rcmdr is a windows interface for using lots of different functions, therefore, it relies on
+                a lot of other packages. If we don’t install all of these packages as well, then much of the
+                functionality of Rcmdr will be lost. By setting dependencies = TRUE we install not just
+                Rcmdr but also all of the other packages upon which it relies (because it uses a lot, installing
+                it can take a few minutes).4
+
+
+                                                                                                                                        FIGURE 3.8
+                                                                                                                                        The main
+                                                                                                                                        window of R
+                                                                                                                                        Commander
+
+
+
+
+                   When you have executed library(Rcmdr) you will notice that a new window appears
+                (Figure 3.8). This window has a lot of new menus that you can access to do various things
+                (such as edit data or run basic analyses). These menus offer a windows-based interface for
+                running functions within different packages. We think that as you gain experience with R
+                you will prefer to use commands, but for some commonly used analyses we will show you
+                how to use R Commander to get you started. The menu structure is basically identical on
+                Windows and MacOS.
+
+
+
+                4
+                  If you have installed other packages then it’s possible that Rcmdr has been installed by one of them; nevertheless,
+                it is worth installing it yourself and including the setting dependencies = TRUE to ensure that all of the packages
+                upon which Rcmdr depends are installed also.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 93                                                                                                                 28/02/2012 3:24:41 PM
+

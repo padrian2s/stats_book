@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Grafice de Densitate</h2>
+
+  <p>Pagina introduce graficele de densitate ca alternativă la histograme, arătând cum se creează cu geom_density() în ggplot2.</p>
+
+  <div class="definition-box">
+    <strong>Grafic de densitate:</strong> O alternativă la histogramă care arată distribuția unei variabile ca o curbă netedă. Aria sub curbă este 1. Oferă o vizualizare mai clară a formei distribuției decât histograma.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Crearea graficului de densitate:</strong>
+    <code>density &lt;- ggplot(festivalData, aes(day1))</code>
+    <code>density + geom_density()</code>
+    <code>+ labs(x = "Hygiene (Day 1 of Festival)", y = "Density Estimate")</code>
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.21</strong>: Grafic de densitate al scorurilor de igienă din ziua 1 — arată distribuția netedă a datelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele de densitate folosesc estimarea kernel pentru a crea o curbă netedă care aproximează distribuția datelor. Spre deosebire de histograme, ele nu depind de alegerea binwidth-ului și oferă o vizualizare continuă a distribuției.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Axa Y a graficului de densitate arată densitatea estimată, nu frecvența. Valori mai mari de densitate indică zone cu mai multe observații. Graficele de densitate sunt deosebit de utile pentru compararea distribuțiilor între grupuri (suprapunerea curbelor).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Graficele de densitate sunt preferate histogramelor când vrem să comparăm distribuțiile mai multor grupuri pe un singur grafic. Cu alpha (transparență), putem suprapune mai multe curbe de densitate. Sunt, de asemenea, utile pentru verificarea vizuală a normalității.</p>
+    </div>
+  </div>
+</div>

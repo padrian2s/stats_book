@@ -1,0 +1,62 @@
+     878                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Coefficients:
+                                             Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept) 18.14702    2.90767   6.241 1.65e-09 ***
+                                 Surgery     -1.69723    0.84404 -2.011    0.0453 *
+                                 Base_QoL      0.66504   0.04537 14.659 < 2e-16 ***
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Residual standard error: 6.977 on 273 degrees of freedom
+                                 Multiple R-squared: 0.4411,      Adjusted R-squared: 0.437
+                                 F-statistic: 107.7 on 2 and 273 DF, p-value: < 2.2e-16
+                                 Output 19.4
+
+                                    To sum up, we have seen that when we factor in the pre-surgery quality of life scores,
+                                 which themselves significantly predict post-surgery quality of life scores, surgery seems to
+                                 positively affect quality of life. However, at this stage we have ignored the fact that our
+                                 data have a hierarchical structure. Essentially we have violated the independence assump-
+                                 tion because scores from people who had their surgery at the same clinic are likely to be
+                                 related to each other (and certainly more related than with people at different clinics). We
+                                 have seen that violating the assumption of independence can have some quite drastic con-
+                                 sequences (see section 10.3). However, rather than just panic and gibber about our F-ratio
+                                 being inaccurate, we can model this covariation within clinics explicitly by including the
+                                 hierarchical data structure in our analysis.
+
+
+
+
+                                     19.6.6.   Assessing the need for a multilevel model 3
+                                 The first step in a multilevel analysis such as this is to assess the need to do it in the first
+                                 place. If there is not significant variation across contexts in the first place then doing a mul-
+                                 tilevel model is simply a perverse exercise in mental flagellation. If there is little evidence of
+                                 variation across contexts then save yourself a lot of pain and just do a regression/ANOVA/
+                                 whatever variant of the general linear model that you feel like doing.
+                                    Ascertaining whether there is variation over your contexts is fairly straightforward. First,
+                                 we need to fit a baseline model in which we include only the intercept; next, we fit a model
+                                 that allows intercepts to vary over contexts; finally we compare these two models to see
+                                 whether the fit has improved as a result of allowing intercepts to vary. If it has, we jump
+                                 on the runaway train to multilevel insanity; if it has not, we do a little dance of joy into the
+                                 loving arms of a simpler life.
+                                    In our surgery example then, we first need to get R to fit a baseline model that includes
+                                 only the intercept. This is done using the gls() function (generalized least squares).4
+                                 interceptOnly <-gls(Post_QoL ~ 1, data = surgeryData, method = "ML")
+                                 summary(interceptOnly)
+
+                                 The format of the gls() function is very much like the lm() function that we have encoun-
+                                 tered before. In this example, we have asked R to create an object called interceptOnly, and
+                                 we have specified that Post_QoL is the outcome variable and that it is predicted from (~)
+
+                                 4
+                                   You might wonder why we don’t simply use the lm() command. To compare models we need them to be
+                                 computed in the same way. Multilevel models are estimated using maximum likelihood methods and generalized
+                                 least squares use this method too, so we can compare these models. However, lm() used ordinary least squares
+                                 methods and so can’t be compared to a model estimated using maximum likelihood.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 878                                                                                                                       29/02/2012 6:00:38 PM
+

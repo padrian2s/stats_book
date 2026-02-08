@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Jane Superbrain 9.2 -- Omogenitatea variantelor si ecuatia t independent</h2>
+  <p>Pagina prezinta discutia despre asumptia de omogenitate a variantelor si incepe explicarea ecuatiei t-test-ului independent.</p>
+
+  <div class="highlight-box">
+    <strong>Jane Superbrain 9.2:</strong> Omogenitatea variantelor nu mai este o preocupare practica: (1) conteaza doar cu grupuri inegale, (2) testele de omogenitate functioneaza bine exact cand nu conteaza (grupuri egale, esantioane mari). Solutia: folositi intotdeauna Welch's t-test.
+  </div>
+  <div class="definition-box">
+    <strong>Ecuatia (9.3):</strong> t = [(X1 - X2) - (mu1 - mu2)] / eroare standard. Sub H0: mu1 = mu2, deci mu1 - mu2 = 0.
+  </div>
+  <div class="definition-box">
+    <strong>Ecuatia (9.4) simplificata:</strong> t = (X1 - X2) / eroare standard. Eroarea standard estimeaza cat de mult variaza diferentele intre medii de esantioane doar prin sansa.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Mesajul principal: nu mai testati omogenitatea variantelor cu Levene's test -- folositi direct Welch's t-test (care este default-ul in R). Welch corecteaza automat daca variantele sunt inegale si nu penalizeaza daca sunt egale. Este win-win.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distributia de esantionare a diferentelor: daca am lua toate perechile posibile de esantioane din doua populatii si am calcula diferentele mediilor, aceste diferente ar forma o distributie normala. Eroarea standard a acestei distributii indica cat de mult variaza diferentele prin sansa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, t.test() foloseste Welch's t-test implicit (var.equal = FALSE). Nu schimbati aceasta setare. Zimmerman (2004) ofera justificarea detaliata pentru aceasta abordare.</p>
+    </div>
+  </div>
+</div>

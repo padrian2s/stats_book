@@ -1,0 +1,64 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                                  553
+
+
+
+
+                                   OLIVER TWISTED                             ‘Balls’ says Oliver, ‘are spherical, and I like balls. Maybe I’ll like sphe-
+                                                                              ricity too if only you could explain it to me in more detail.’ Be care-
+                                   Please Sir, can I have some                ful what you wish for, Oliver. In my youth I wrote an article called
+                                   more … sphericity?                         ‘A bluffer’s guide to sphericity’, which I used to cite in this book,
+                                                                              roughly on this page. Occasionally people ask me for it, so I thought
+                                                                              I might as well reproduce it in the additional material for this chapter.
+
+
+
+                   Not only does sphericity create problems for the F in repeated-measures ANOVA, but
+                also it causes some amusing complications for post hoc tests (Jane Superbrain Box 13.1). If
+                you don’t want to worry about what these complications are then the take-home message
+                is that when sphericity is violated, the Bonferroni method seems to be generally the most
+                robust of the univariate techniques, especially in terms of power and control of the Type I
+                error rate. When sphericity is definitely not violated, Tukey’s test can be used.
+
+
+
+                                                                                          procedure but with a separate error term with either n−1
+                                                                                          degrees of freeedom (labelled SEP1) or (n−1)(k−1) degrees
+                                                                                          of freeedom (labelled SEP2); Bonferroni’s procedure (BON);
+                                                                                          and a multivariate approach, the Roy–Bose simultaneous
+                                                                                          confidence interval (SCI). Maxwell (1980) tested these a priori
+                                                                                          procedures, varying the sample size, number of levels of the
+                                                                                          repeated factor and departure from sphericity. He found that
+                                                                                          the multivariate approach was always ‘too conservative for
+                             JANE SUPERBRAIN 13.1
+                                                                                          practical use’ (p. 277), and this was most extreme when n
+                           Sphericity and post hoc tests 3                                (the number of participants) is small relative to k (the num-
+                                                                                          ber of conditions). Tukey’s test inflated the alpha rate unac-
+                The violation of sphericity has implications for mul-                     ceptably with increasing departures from sphericity even
+                tiple comparisons. Boik (1981) provided an estimable                      when a separate error term was used (SEP1 and SEP2). The
+                account of the effects of non-sphericity on post hoc                      Bonferroni method, however, was extremely robust (although
+                tests in repeated-measures designs, and concluded that                    slightly conservative) and controlled alpha levels regardless
+                even very small departures from sphericity produce large                  of the manipulation. Therefore, in terms of Type I error rates,
+                biases in the F-test. He recommends against using these                   the Bonferroni method was best.
+                tests for repeated-measure contrasts. When experimental                       In terms of test power (the Type II error rate) for a small
+                error terms are small, the power to detect relatively strong              sample (n = 8) Maxwell found WSD to be most power-
+                effects can be as low as .05 (when sphericity = .80). Boik                ful under conditions of non-sphericity, but this advantage
+                argues that the situation for multiple comparisons can-                   was severely reduced when n = 15.
+                not be improved and concludes by recommending a                               Keselman and Keselman (1988) extended Maxwell’s
+                multivariate analogue. Mitzel and Games (1981) found                      work within unbalanced designs. They too used Tukey’s
+                that when sphericity does not hold (ε < 1) the pooled                     WSD, a modified WSD (with non-pooled error variance),
+                error term conventionally employed in pairwise compari-                   Bonferroni t-statistics and a multivariate approach, and
+                sons resulted in non-significant differences between two                  found that when unweighted means were used (with
+                means declared significant (i.e., a lenient Type I error                  unbalanced designs) none of the four tests could control
+                rate) or undetected differences (a conservative Type I                    the Type I error rate. When weighted means were used
+                error rate). Mitzel and Games, therefore, recommended                     only the multivariate tests could limit alpha rates, although
+                the use of separate error terms for each comparison.                      Bonferroni t-statistics were considerably better than the two
+                    Maxwell (1980) systematically tested the power and alpha              Tukey methods. In terms of power, Keselman and Keselman
+                levels for five post hoc tests under repeated-measures condi-             (1988) concluded that ‘as the number of repeated treatment
+                tions. The tests assessed were Tukey’s wholly significant dif-            levels increases, BON is substantially more powerful than
+                ference (WSD) test, which uses a pooled error term; Tukey’s               SCI’ (p. 223).
+
+
+
+
+13-Field_R-4368-Ch-13.indd 553                                                                                                                  29/02/2012 5:50:50 PM
+

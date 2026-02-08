@@ -1,0 +1,64 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                 327
+
+
+                   This creates a dataframe called eelData. We can look at the data using the head() func-
+                tion, which shows the first six rows of the dataframe entered into the function:
+
+                head(eelData)
+
+                Cured Intervention     Duration
+                1 Not Cured No Treatment        7
+                2 Not Cured No Treatment        7
+                3 Not Cured No Treatment        6
+                4     Cured No Treatment        8
+                5     Cured Intervention        7
+                6     Cured No Treatment        6
+
+                   Note that we have three variables in different columns. The categorical data have been
+                entered as text. For example, the variable Cured is made up of the phrases Cured and Not
+                Cured. When we read in data that are text strings like this, R helpfully converts them to
+                factors. It doesn’t tell us that it has done this, it just does it.
+                   When we do logistic regression, we want to do it with numbers, not words. In creating
+                the factors R also helpfully assigned some numbers to the variables. There is no end to how
+                helpful R will try to be. The trouble is that the numbers that R has assigned might not be
+                the numbers that we want. In fact, R creates levels of the factor by taking the text strings
+                in alphabetical order and assigning them ascending numerical values. In other words, for
+                Cured we have two categories and R will have ordered these categories alphabetically
+                (i.e., ‘Cured’ and ‘Not Cured’). So, Cured will be the baseline category because it is first.
+                Likewise, for Intervention the categories were Intervention and No Treatment, so given the
+                alphabetic order Intervention will be the baseline category.
+                   However, it makes more sense to code both of these variables the opposite way around.
+                For Cured it would be good if Not Cured was the baseline, or first category, because then we
+                would know that the model coefficients reflect the probability of being cured (which is what
+                we want to know) rather than the probability of not being cured. Similarly, for Intervention
+                it would be useful if No Treatment were the first category (i.e., the baseline). Fortunately, the
+                function relevel() lets us specify the baseline category for a factor. It takes the general form:
+
+                newFactor<-relevel(oldFactor, "baseline category")
+
+                In other words, we can create a factor by specifying an existing factor, and simply writing
+                the name of the baseline category in quotes. For Cured and Intervention, it makes most
+                sense not to create new factors, but just to overwrite the existing ones, therefore, we spe­
+                cify these variables as both the new and old factors; this will simply respecify the baseline
+                category of the existing variables. Execute these commands:
+
+                eelData$Cured<-relevel(eelData$Cured, "Not Cured")
+                eelData$Intervention<-relevel(eelData$Intervention, "No Treatment")
+
+                The variable Cured now has Not Cured as the first level (i.e., the baseline category), and
+                Intervention now has No Treatment as the baseline category. Having set our baseline cat-
+                egories, we can get on with the analysis.
+
+
+
+                  8.6.2.   The main logistic regression analysis 2
+                8.6.2.1. Basic logistic regression analysis using R Commander 2
+                First, import the data, using the Data⇒Import data⇒from text file, clipboard, or URL…
+                menu to set the import options and choose the file eel.dat (see section 3.7.3). As discussed
+                in the previous section, R will import the variables Cured and Intervention as factors
+
+
+
+
+08-Field_R-4368-Ch-08.indd 327                                                                                      29/02/2012 6:18:02 PM
+

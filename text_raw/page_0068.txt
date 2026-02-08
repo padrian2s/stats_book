@@ -1,0 +1,60 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )           33
+
+
+                my penis out at nursery school the teachers and mummy and daddy are going to be quite
+                annoyed’ was a better ‘fit’ of the observed data. Fitting models that accurately reflect the
+                observed data is important to establish whether a theory is true. You’ll be delighted to
+                know that this chapter is all about fitting statistical models (and not about my penis). We
+                edge sneakily away from the frying pan of research methods and trip accidentally into the
+                fires of statistics hell. We begin by discovering what a statistical model is by using the mean
+                as a straightforward example. We then see how we can use the properties of data to go
+                beyond the data we have collected and to draw inferences about the world at large. In a
+                nutshell, then, this chapter lays the foundation for the whole of the rest of the book, so it’s
+                quite important that you read it or nothing that comes later will make any sense. Actually,
+                a lot of what comes later probably won’t make much sense anyway because I’ve written it,
+                but there you go.
+
+
+
+
+                2.2. Building statistical models 1
+                We saw in the previous chapter that scientists are interested in discovering something about
+                a phenomenon that we assume actually exists (a ‘real-world’ phenomenon). These real-
+                world phenomena can be anything from the behaviour of interest rates in the economic
+                market to the behaviour of undergraduates at the end-of-exam party. Whatever the phe-
+                nomenon we desire to explain, we collect data from the real world to test our hypotheses
+                about the phenomenon. Testing these hypotheses involves building statistical
+                models of the phenomenon of interest.
+                  The reason for building statistical models of real-world data is best                   Why do we build
+                explained by an analogy. Imagine an engineer wishes to build a bridge across             statistical models?
+                a river. That engineer would be pretty daft if she just built any old bridge,
+                because the chances are that it would fall down. Instead, an engineer collects
+                data from the real world: she looks at bridges in the real world and sees what
+                materials they are made from, what structures they use and so on (she might
+                even collect data about whether these bridges are damaged!). She then uses
+                this information to construct a model. She builds a scaled-down version of
+                the real-world bridge because it is impractical, not to mention expensive, to
+                build the actual bridge itself. The model may differ from reality in several
+                ways – it will be smaller for a start – but the engineer will try to build a model
+                that best fits the situation of interest based on the data available. Once the
+                model has been built, it can be used to predict things about the real world: for example,
+                the engineer might test whether the bridge can withstand strong winds by placing the
+                model in a wind tunnel. It seems obvious that it is important that the model is an
+                accurate representation of the real world. Social scientists do much the same thing as
+                engineers: they build models of real-world processes in an attempt to predict how these
+                processes operate under certain conditions (see Jane Superbrain Box 2.1 below). We
+                don’t have direct access to the processes, so we collect data that represent the processes
+                and then use these data to build statistical models (we reduce the process to a statisti-
+                cal model). We then use this statistical model to make predictions about the real-world
+                phenomenon. Just like the engineer, we want our models to be as accurate as possible
+                so that we can be confident that the predictions we make are also accurate. However,
+                unlike engineers we don’t have access to the real-world situation and so we can only
+                ever infer things about psychological, societal, biological or economic processes based
+                upon the models we build. If we want our inferences to be accurate then the statisti-
+                cal model we build must represent the data collected (the observed data) as closely as
+
+
+
+
+02-Field_R-4368-Ch-02.indd 33                                                                                                         29/02/2012 3:36:12 PM
+

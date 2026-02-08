@@ -1,0 +1,66 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                             487
+
+
+                (outcome) are in different columns. The functions for robust ANCOVA require us to create
+                four variables, which I have labelled as follows in the functions:
+
+                    MM   covGrp1: This variable contains scores for the covariate (mischief1) for the first
+                         group (in this case the ‘No Cloak’ group of the cloak variable). This is the upper left
+                         block of data in Figure 11.8.
+                    MM   dvGrp1: This variable contains scores for the dependent variable/outcome (mischief2)
+                         for the first group (in this case the ‘No Cloak’ group of the cloak variable). This is the
+                         upper right block of data in Figure 11.8.
+                    MM   covGrp2: This variable contains scores for the covariate (mischief1) for the second
+                         group (in this case the ‘Cloak’ group of the cloak variable). This is the lower left
+                         block of data in Figure 11.8.
+                    MM   dvGrp2: This variable contains scores for the dependent variable/outcome (mischief2)
+                         for the second group (in this case the ‘Cloak’ group of the cloak variable). This is the
+                         lower right block of data in Figure 11.8.
+
+
+
+
+                                                  covGrp1                 Covariate          Outcome     dvGrp1       FIGURE 11.8
+                                                                                                                      Extracting data for
+                                                                                                                      robust ANCOVA
+                                                        Cloak              mischief1         mischief2
+                                            1      No   Cloak                  4                11
+                                            2      No   Cloak                  5                  7
+                                            3      No   Cloak                  8                  8
+                                            4      No   Cloak                  6                  7
+                                            5      No   Cloak                  6                10
+                                            6      No   Cloak                  4                  7
+                                            ...         .....                  .....           .....
+                         Group 1            ...         .....                  .....           .....
+                                            27     No   Cloak                  4                  9
+                                            28     No   Cloak                  4                  9
+                                            29     No   Cloak                  4                11
+                                            30     No   Cloak                  1                  9
+                                            31     No   Cloak                  3                  8
+                                            32     No   Cloak                  3                  6
+                                            33     No   Cloak                  5                12
+                                            34     No   Cloak                  4                10
+                                            35          Cloak                  1                10
+                                            36          Cloak                  7                10
+                                            37          Cloak                  7                  9
+                                            38          Cloak                  6                12
+                                            39          Cloak                  9                11
+                                            ...         .....                  .....           .....
+                         Group 2
+                                            ...         .....                  .....           .....
+                                            75          Cloak                  4                13
+                                            76          Cloak                  7                  9
+                                            77          Cloak                  2                10
+                                            78          Cloak                  3                  8
+                                            79          Cloak                  6                10
+                                            80          Cloak                  0                10
+
+
+
+                                                  covGrp2                                                dvGrp2
+
+
+
+
+11-Field_R-4368-Ch-11.indd 487                                                                                                28/02/2012 3:37:11 PM
+

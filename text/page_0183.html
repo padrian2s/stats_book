@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Interpretarea Detaliată a Boxploturilor</h2>
+
+  <p>Pagina explică în detaliu cum se interpretează componentele unui boxplot: mediana, cutia, mustățile și simetria distribuției. Se arată boxplotul corectat (fără outlierul de 20).</p>
+
+  <div class="highlight-box">
+    <strong>Interpretarea componentelor boxplotului:</strong>
+    <ul>
+      <li><strong>Linia din centrul cutiei:</strong> Mediana — valoarea care împarte datele în două jumătăți egale</li>
+      <li><strong>Cutia:</strong> Intervalul intercuartilic (IQR) — conține 50% din observații</li>
+      <li><strong>Mustățile:</strong> Se extind la 1.5 × IQR. Dacă sunt de lungimi egale, distribuția e simetrică</li>
+      <li><strong>Punctele izolate:</strong> Outlieri — valori dincolo de mustăți</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Simetria distribuției:</strong> Dacă mustățile au lungimi egale, distribuția este simetrică. Dacă o mustață este mult mai lungă decât cealaltă, distribuția este asimetrică (skewed).
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.20</strong>: Boxplot al scorurilor de igienă din ziua 1 DUPĂ eliminarea outlierului de 20. Acum se pot vedea clar câțiva outlieri mai mici la bărbați (puncte deasupra mustății superioare).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Boxplotul este un instrument de vizualizare condensat dar informativ. Dintr-o singură imagine, putem evalua: tendința centrală (mediana), dispersia (IQR), simetria (lungimea mustăților) și outlierii (puncte izolate). Este mai informativ decât un simplu grafic cu bare și barele de eroare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Asimetria mustăților indică distribuția datelor: mustață lungă în sus = distribuție asimetrică pozitiv (coadă pe dreapta), mustață lungă în jos = distribuție asimetrică negativ (coadă pe stânga). Aceasta oferă informații despre normalitate fără teste formale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>După eliminarea outlierului extrem (20), boxplotul arată câțiva outlieri mai mici care nu erau vizibili anterior. Aceasta demonstrează că outlierii extremi pot „ascunde" outlieri mai mici. Este recomandat să re-examinați datele după fiecare corecție.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+     228                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            R’s Souls’ Tip 6.2             Writing functions 3
+
+
+            What happens if there is not a function available in R to do what you want to do? Simple, write your own function.
+            The ability to write your own functions is a very powerful feature of R. With a sufficient grasp of the R environment
+            (and the maths behind whatever you’re trying to do) you can write a function to do virtually anything for you (apart
+            from making coffee). To write a function you need to execute a string of commands that define the function. They
+            take this general format:
+            nameofFunction<-function(inputObject1, inputObject2, etc.)
+            {
+                   a set of commands that do things to the input object(s)
+                   a set of commands that specify the output of the function
+            }
+
+            Basically, you name the function (any name you like, but obviously one that tells you what the function does is
+            helpful). The function() tells R that you’re writing a function, and you need to place within the brackets anything
+            you want as input to the function: this can be any object in R (a model, a dataframe, a numeric value, text, etc.). A
+            function might just accept one object, or there might be many. The names you list in the brackets can be whatever
+            you like, but again it makes sense to label them based on what they are (e.g., if you need to input a dataframe
+            then it makes sense to give the input a label of dataframe so that you remember what it is that the function needs).
+            You then use {} to contain a set of instructions that tell R what to do with the objects that have been input into the
+            function. These are usually some kind of calculations followed by some kind of instruction about what to return
+            from the function (the output).
+                Imagine that R doesn’t have a function for computing the mean and we wanted to write one (this will keep
+            things familiar). We could write this as:
+            meanOfVariable<-function(variable)
+            {
+                   mean<-sum(variable)/length(variable)
+                   cat("Mean = ", mean)
+            }
+
+            Executing this command creates a function called meanOfVariable that expects a variable to be entered into it.
+            The bits in {} tell R what to do with the variable that is entered into the function. The first line computes the mean
+            using the function sum() to add the values in the variable that was entered into the function, and the function
+            length() counts how many scores are in the variable. Therefore, mean<-sum(variable)/length(variable) translates
+            as mean = sum of scores/number of scores (which, of course, is the definition of the mean). The final line uses
+            the cat() function to print the text “Mean =” and the value of mean that we have just computed.
+               Remember the data about the number of friends that statistics lecturers had that we used to explore the mean
+            in Chapter 2 (section 2.4.1). We could enter these data by executing:
+            lecturerFriends = c(1,2,3,3,4)
+
+            Having executed our function, we can use it to find the mean. We simply execute:
+            meanOfVariable(lecturerFriends)
+
+            This tells R that we want to use the function meanOfVariable(), which we have just created, and that the variable
+            we want to apply this function to is lecturerFriends. Executing this command gives us:
+            Mean =        2.6
+
+            In other words, R has printed the text ‘Mean =’ and the value of the mean computed by the function (just as we
+            asked it to). This value is the same as the one we calculated in section 2.4.1, so the function has worked. The
+            beauty of functions is that having executed the commands that define it, we can use this function over and over
+            again within our session (which saves time).
+
+
+
+
+06-Field_R-4368-Ch-06.indd 228                                                                                                                28/02/2012 6:03:21 PM
+

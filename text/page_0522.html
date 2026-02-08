@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Crearea variabilelor pentru ANCOVA robusta si rularea analizei</h2>
+  <p>Pagina demonstreaza codul R pentru crearea celor 4 variabile necesare si rularea functiilor ancova() si ancboot().</p>
+
+  <div class="highlight-box">
+    <strong>Separarea datelor in doua dataframe-uri</strong>:
+    noCloak &lt;- subset(invisibilityData, cloak=="No Cloak");
+    invisCloak &lt;- subset(invisibilityData, cloak=="Cloak").
+  </div>
+
+  <div class="highlight-box">
+    <strong>Crearea celor 4 variabile</strong>:
+    covGrp1 &lt;- invisCloak$mischief1 (covariabila pentru grupul Cloak);
+    dvGrp1 &lt;- invisCloak$mischief2 (VD pentru grupul Cloak);
+    covGrp2 &lt;- noCloak$mischief1 (covariabila pentru grupul No Cloak);
+    dvGrp2 &lt;- noCloak$mischief2 (VD pentru grupul No Cloak).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rularea ANCOVA robuste</strong>:
+    ancova(covGrp1, dvGrp1, covGrp2, dvGrp2) - cu medii trunchiate 20%;
+    ancboot(covGrp1, dvGrp1, covGrp2, dvGrp2, nboot=2000) - cu 2000 esantioane bootstrap.
+    Nota: variabilele trebuie sa fie vectori, NU dataframe-uri (de aceea se extrag cu $).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procesul de pregatire a datelor implica: (1) separarea dataframe-ului in doua subseturi cu subset(), (2) extragerea variabilelor individuale cu operatorul $. Functiile robuste nu accepta dataframe-uri, doar vectori simpli. Aceasta este o limitare a implementarii din pachetul WRS.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferenta cheie intre ancova() si ancboot(): ancova() calculeaza IC analitice; ancboot() calculeaza IC prin bootstrap (mai robuste cu esantioane mici sau distributii non-normale). nboot=2000 specifica 2000 de esantioane bootstrap, mai multe decat default-ul de 599, pentru rezultate mai stabile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Atentie la ordinea variabilelor: covGrp1 si dvGrp1 trebuie sa fie din ACELASI grup. Greseala comuna: inversarea grupurilor. Verificati cu head(invisCloak) si head(noCloak). O metoda alternativa (subset cu select) creeaza dataframe-uri in loc de vectori, ceea ce nu functioneaza cu functiile robuste.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                                    493
+
+
+                statistically significant, these effects are substantive findings. The difference between the
+                high- and low-dose groups (.106) was a fairly small effect.
+                   An alternative is to calculate effect sizes between all combinations of groups, just as we
+                did for ANOVA. We could again use the mes() function from the calculate.es package:
+                mes(meangroup1, meangroup2, sdgroup1, sdgroup2, ngroup1, ngroup2)
+
+                  We know the adjusted means (Output 11.4) and sample sizes, the problem is that we
+                don’t know the adjusted standard deviations. We could either use the unadjusted standard
+                deviations as an approximation, or we could estimate them from the standard errors of
+                the adjusted means (Output 11.4). We discovered in Chapter 2 that the standard error is
+                the standard deviation divided by the square root of the sample size on which the mean is
+                based. If we rearrange this equation we get:
+
+                      s = σx N
+
+                In other words, the standard deviation is the standard error multiplied by the square root
+                of the sample size.8 We already have the standard errors for the adjusted means stored in
+                the variable adjustedMeans$se (see section 11.4.8). If we create a variable, n, containing
+                the three group’s sample sizes by executing:
+                n<-c(9,8,13)
+
+                then we can approximate the standard deviations by multiplying the square root of this vari-
+                able (sqrt(n) in R-speak) by the corresponding standard errors (stored in adjustedMeans$se).
+                Therefore, to print the standard deviations to the console, execute:
+                adjustedMeans$se*sqrt(n)
+
+                You should find that the values are:
+                1.788613 1.755879 1.812267
+
+                  Now we have all the information we need to use the mes() function. For example, if we
+                want to compare the low-dose group with the placebo we would execute:
+                mes(5.988117, 4.151886, 1.755879, 1.788613, 8, 9)
+
+                We have entered the mean of the low-dose group (5.988117), the mean of the placebo
+                group (4.151886), the corresponding standard deviations (1.755879 and 1.788613), and
+                the sample sizes (8 and 9).
+                  Similarly we can get effect sizes for the difference between the high-dose and placebo
+                groups by executing:
+                mes(6.184427, 4.151886, 1.812267, 1.788613, 13, 9)
+
+                Finally, the difference between the high- and low-dose groups can be quantified by
+                executing:
+                mes(6.184427, 5.988117, 1.812267, 1.755879, 13, 8)
+
+                The outputs of these commands are shown in Output 11.12 (I have edited the outputs to
+                show only the effect sizes d and r). The difference between the low-dose and placebo group
+                is a large effect (the adjusted means are about a standard deviation different), d = 1.04, r =
+                .46; the difference between the high-dose and placebo groups is also a large effect (over a
+                standard deviation difference between the adjusted group means), d = 1.13, r = .48; finally,
+
+
+                8
+                    Strictly speaking, this is true only when the sample size is greater than about 30, which is not the case here.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 493                                                                                                        28/02/2012 3:37:15 PM
+

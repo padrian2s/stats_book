@@ -1,0 +1,65 @@
+     626                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 us that the profile of ratings across dates of different attractiveness was different for
+                                 men and women.
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Using ggplot2 and stat.desc, plot a line graph and
+                                                               get the means for the looks × gender interaction.
+
+
+
+
+                                 : Attractive
+                                 : Male
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 88.000    88.033 0.996      2.037       29.757    5.455      0.062
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Male
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 71.000    67.467 2.873      5.876      247.637   15.736      0.233
+                                 -----------------------------------------------------------------------
+                                 : Ugly
+                                 : Male
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 48.500    50.300 1.239      2.535       46.079    6.788      0.135
+                                 -----------------------------------------------------------------------
+                                 : Attractive
+                                 : Female
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 82.500    76.167 3.366      6.885      339.937   18.437      0.242
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Female
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 67.500    68.100 3.330      6.811      332.714   18.240      0.268
+                                 -----------------------------------------------------------------------
+                                 : Ugly
+                                 : Female
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 52.500    61.333 3.458      7.072      358.644   18.938      0.309
+                                 Output 14.8
+
+                                    The means and interaction graph (Figure 14.6 and Output 14.8) shows the meaning
+                                 of this result. The graph shows the average male ratings of dates of different attractive-
+                                 ness ignoring how charismatic the date was (blue line). The women’s scores are shown
+                                 as a black line. The graph clearly shows that male and female ratings are very similar for
+                                 average-looking dates, but men give higher ratings (i.e., they’re really keen to go out with
+                                 these people) than women for attractive dates, but women express more interest in going
+                                 out with ugly people than men do. In general, this interaction seems to suggest that men’s
+                                 interest in dating a person is more influenced by their looks than for females. Although
+                                 both males’ and females’ interest decreases as attractiveness decreases, this decrease is more
+                                 pronounced for men. This interaction can be clarified using the contrasts in Output 14.4.
+                                 However, we wouldn’t normally interpret this interaction because the significant higher-
+                                 order three-way interaction supersedes it.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 626                                                                                                              28/02/2012 3:44:16 PM
+

@@ -1,0 +1,63 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                                  401
+
+
+                two distinct branches of methodology developed in the sciences: correlational research and
+                experimental research. Researchers interested in controlled experiments adopted ANOVA
+                as their procedure of choice, whereas those looking for real-world relationships adopted
+                multiple regression. As we all know, scientists are intelligent, mature and rational people,
+                and so neither group was tempted to slag off the other and claim that their own choice
+                of methodology was far superior to the other (yeah, right!). With the divide in meth-
+                odologies came a chasm between the statistical methods adopted by the two opposing
+                camps (Cronbach, 1957, documents this divide in a lovely article). This divide has lasted
+                many decades, to the extent that now students are generally taught regression and ANOVA
+                in very different contexts and many textbooks teach ANOVA and regression in entirely
+                different ways.
+                   Although many considerably more intelligent people than me have attempted to redress
+                the balance (notably the great Jacob Cohen, 1968), I am passionate about making my own
+                small, feeble-minded attempt to enlighten you (and I set the ball rolling in sections 7.12
+                and 9.4.2). There are several good reasons why I think ANOVA should be taught within
+                the context of regression. First, it provides a familiar context: I wasted many trees trying
+                to explain regression, so why not use this base of knowledge to explain a new concept? (It
+                should make it easier to understand.) Second, the traditional method of teaching ANOVA
+                (known as the variance-ratio method) is fine for simple designs, but becomes impossibly
+                cumbersome in more complex situations (such as analysis of covariance). The regression
+                model extends very logically to these more complex designs without anyone needing to
+                get bogged down in mathematics. Finally, the variance-ratio method becomes extremely
+                unmanageable in unusual circumstances such as when you have unequal sample sizes.3 The
+                regression method makes these situations considerably simpler. Although these reasons are
+                good enough, it is also the case that R very much deals with ANOVA in a regression-y sort
+                of way (known as the general linear model, or GLM).
+                   I have mentioned that ANOVA is a way of comparing the ratio of systematic variance to
+                unsystematic variance in an experimental study. The ratio of these variances is known as
+                the F-ratio. However, any of you who have read Chapter 7 should recognize the F-ratio
+                (see section 7.2.3) as a way to assess how well a regression model can predict an outcome
+                compared to the error within that model. If you haven’t read Chapter 7 (surely not!), have
+                a look before you carry on (it should only take you a couple of weeks to read). How can the
+                F-ratio be used to test differences between means and whether a regression model fits the
+                data? The answer is that when we test differences between means we are fitting a regression
+                model and using F to see how well it fits the data, but the regression model contains only
+                categorical predictors (i.e., grouping variables). So, just as the t-test could be represented
+                by the linear regression equation (see section 9.4.2), ANOVA can be represented by the
+                multiple regression equation in which the number of predictors is one less than the number
+                of categories of the independent variable.
+                   Let’s take an example. There was a lot of controversy, when I wrote the first edition of
+                my SPSS book, surrounding the drug Viagra. Admittedly there’s less controversy now, but
+                the controversy has been replaced by an alarming number of spam emails on the subject (for
+                which I’ll no doubt be grateful in 20 years’ time), so I’m going to stick with the example.
+                Viagra is a sexual stimulant (used to treat impotence) that broke into the black market
+                under the belief that it will make someone a better lover (oddly enough, there was a glut of
+                journalists taking the stuff at the time in the name of ‘investigative journalism’… hmmm!).
+                In the psychology literature, sexual performance issues have been linked to a loss of libido
+                (Hawton, 1989). Suppose we tested this hypothesis by taking three groups of participants
+                and administering one group with a placebo (such as a sugar pill), one group with a low
+                dose of Viagra and one with a high dose. The dependent variable was an objective measure
+
+                3
+                 Having said this, it is well worth the effort in trying to obtain equal sample sizes in your different conditions
+                because unbalanced designs do cause statistical complications (see section 10.3).
+
+
+
+
+10-Field_R-4368-Ch-10.indd 401                                                                                                       29/02/2012 6:16:29 PM
+

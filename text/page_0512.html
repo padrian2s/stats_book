@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Setarea contrastelor ortogonale si rularea ANCOVA cu Tip III</h2>
+  <p>Pagina demonstreaza cum se seteaza contrastele ortogonale pentru Tip III sume de patrate si cum se ruleaza ANCOVA completa in R.</p>
+
+  <div class="highlight-box">
+    <strong>Functia Anova() din pachetul car</strong>:
+    Anova(modelName, type="III") - Tip III sume de patrate;
+    Anova(modelName, type="II") - Tip II sume de patrate (default);
+    Atentie: A MARE in Anova(), nu anova() cu a mic!
+  </div>
+
+  <div class="highlight-box">
+    <strong>Setarea contrastelor ortogonale</strong>:
+    Optiunea 1: Helmert: contrasts(viagraData$dose) &lt;- contr.helmert(3);
+    Optiunea 2: Contraste planificate custom: contrasts(viagraData$dose) &lt;- cbind(c(-2,1,1), c(0,-1,1)).
+    Contrastul 1: Placebo vs. ambele doze (-2,1,1);
+    Contrastul 2: Doza mica vs. Doza mare (0,-1,1).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Codul complet ANCOVA</strong>:
+    contrasts(viagraData$dose) &lt;- cbind(c(-2,1,1), c(0,-1,1));
+    viagraModel &lt;- aov(libido ~ partnerLibido + dose, data=viagraData);
+    Anova(viagraModel, type="III").
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Trei linii de cod sunt suficiente pentru ANCOVA completa: (1) setarea contrastelor ortogonale, (2) crearea modelului cu aov(), (3) afisarea rezultatelor cu Anova(type="III"). Contrastele custom din Capitolul 10 (placebo vs. doze, doza mica vs. doza mare) sunt reutilizate aici.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Contrastele trebuie setate INAINTE de crearea modelului - ordinea este critica. Contrastele custom (-2,1,1) si (0,-1,1) sunt ortogonale: suma produselor este (-2)(0) + (1)(-1) + (1)(1) = 0. Daca nu sunt ortogonale, sumele de patrate Tip III vor fi incorecte.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Alternativa: drop1(modelName, ~., test="F") produce si el Tip III. In practica, verificati ortogonalitatea: inmultiti element cu element codurile celor doua contraste si sumati - rezultatul trebuie sa fie 0. Daca nu aveti ipoteze specifice, contr.helmert() este o optiune simpla si mereu ortogonala.</p>
+    </div>
+  </div>
+</div>

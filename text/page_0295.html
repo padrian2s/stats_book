@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Interpretarea coeficienților b (parametrii modelului)</h2>
+  <p>Pagina explică în detaliu cum se interpretează coeficienții b din Output 7.1: interceptul (b₀ = 134.1) și panta (b₁ = 0.096), inclusiv semnificația lor statistică.</p>
+
+  <div class="highlight-box">
+    <strong>b₀ (Intercept) = 134.1:</strong> Când bugetul de publicitate este 0, modelul prezice vânzări de 134.100 de albume. Este punctul unde linia de regresie intersectează axa Y.
+  </div>
+  <div class="highlight-box">
+    <strong>b₁ (adverts) = 0.096:</strong> Pentru fiecare creștere cu 1 unitate a bugetului publicitar (1.000 £), se prezic 0.096 unități suplimentare de vânzări (96 de albume în plus). Investiția de 1.000 £ produce doar 96 de vânzări suplimentare.
+  </div>
+  <div class="highlight-box">
+    <strong>Semnificația statistică: p < .001 pentru ambii coeficienți</strong>: Atât interceptul cât și panta sunt semnificativ diferite de 0, deci publicitatea contribuie semnificativ la predicția vânzărilor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Coeficientul b₁ = 0.096 este cheia interpretării: pentru fiecare 1.000 £ cheltuiți pe publicitate, se vând 96 de albume în plus. Interceptul de 134.100 albume reprezintă vânzările „de bază" fără publicitate. Ambele valori sunt semnificative statistic (p < .001).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Valoarea b reprezintă schimbarea în variabila rezultat pentru o schimbare de o unitate în predictor. Semnificația statistică (p < .05) confirmă că efectul este real, nu datorat întâmplării. Testul t = b / SE_b — dacă eroarea standard este mică, chiar și un b mic poate fi semnificativ.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Din perspectiva companiei de discuri: investiția în publicitate funcționează (efectul este real), dar randamentul este mic (96 albume per 1.000 £). Trebuie identificați alți factori (difuzare radio, recenzii etc.) pentru a îmbunătăți predicția.</p>
+    </div>
+  </div>
+</div>

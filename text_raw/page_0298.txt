@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                  263
+
+
+                of multiple R2 represent a large correlation between the predicted and observed values
+                of the outcome. A multiple R2 of 1 represents a situation in which the model perfectly
+                predicts the observed data. As such, multiple R2 is a gauge of how well the model predicts
+                the observed data. It follows that the resulting R2 can be interpreted in the same way as in
+                simple regression: it is the amount of variation in the outcome variable that is accounted
+                for by the model.
+
+
+
+                    7.6.3. Parsimony-adjusted measures of fit 2
+                The big problem with R2 is that when you add more variables to the model, it will always
+                go up. If you are deciding which of two models fits the data better, the model with more
+                predictor variables in will always fit better. The Akaike information criterion (AIC)5 is a mea-
+                sure of fit which penalizes the model for having more variables – a little like adjusted R2.
+                The AIC is defined as:
+
+                                 SSE 
+                     AIC = n ln        + 2k
+                                 n 
+
+                in which n is the number of cases in the model, ln is the natural log, SSE is the sum of
+                square errors for the model, and k is the number of predictor variables. We are not going
+                to worry too much about this equation, other than to notice that the final part – the 2k – is
+                the part that does all the work.
+                   Imagine we add a variable to the model; usually this would increase R2, and hence SSE
+                would be reduced. But imagine that this variable does not change the fit of the model
+                at all. What will happen to the AIC? Well, the first part will be the same: n and SSE are
+                unchanged. What will change is k: it will be higher, by one (because we have added a vari-
+                able). Hence, when we add this variable to the model, the AIC will be higher by 2. A larger
+                value of the AIC indicates worse fit, corrected for the number of variables.
+                   There are a couple of strange things about the AIC. One of them is there are no guide-
+                lines for how much larger is ‘a lot’ and how much larger is ‘not very much’: If the AIC is
+                bigger, the fit is worse; if the AIC is smaller, fit is better.
+                   The second thing about the AIC is that it makes sense to compare the AIC only between
+                models of the same data. The AIC doesn’t mean anything on its own: you cannot say that
+                a value of the AIC of 10 is small, or that a value for the AIC of 1000 is large. The only
+                thing you do with the AIC is compare it to other models with the same outcome variable.
+                   R also provides the option of a second measure of parsimony adjusted model fit, called
+                the Bayesian information criterion (BIC), but that is rather beyond the level of this book.
+
+
+
+                    7.6.4. Methods of regression 2
+                If we are interested in constructing a complex model with several predictors, how do we
+                decide which predictors to use? A great deal of care should be taken in selecting predictors
+                for a model because the values of the regression coefficients depend upon the variables in
+
+
+                5
+                 Hirotsugu Akaike (pronounced A-Ka-Ee-Kay) was a Japanese statistician who gave his name to the AIC, which is
+                used in a huge range of different places. You get some idea of this range when you find out that the paper in which
+                the AIC was proposed was published in a journal called IEEE Transactions on Automatic Control.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 263                                                                                                        29/02/2012 5:55:22 PM
+

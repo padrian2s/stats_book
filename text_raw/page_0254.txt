@@ -1,0 +1,44 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                    219
+
+
+
+
+                  6.5.4.   Pearson’s correlation coefficient 1
+                6.5.4.1. Assumptions of Pearson’s r 1
+                Pearson’s (Figure 6.5) correlation coefficient was described in full at the beginning of this
+                chapter. Pearson’s correlation requires only that data are interval (see section 1.5.1.2) for it
+                to be an accurate measure of the linear relationship between two variables. However, if you
+                want to establish whether the correlation coefficient is significant, then more assumptions
+                are required: for the test statistic to be valid the sampling distribution has to be normally
+                distributed and as we saw in Chapter 5 we assume that it is if our sample data are normally
+                distributed (or if we have a large sample). Although typically, to assume that the sampling
+                distribution is normal, we would want both variables to be normally distributed, there is
+                one exception to this rule: one of the variables can be a categorical variable provided there
+                are only two categories (in fact, if you look at section 6.5.7 you’ll see that this is the same
+                as doing a t-test, but I’m jumping the gun a bit). In any case, if your data are non-normal
+                (see Chapter 5) or are not measured at the interval level then you should use a different
+                kind of correlation coefficient or use bootstrapping.
+
+
+                                                                                                                   FIGURE 6.5
+                                                                                                                   Karl Pearson
+
+
+
+
+                6.5.4.2. Computing Pearson’s r using R 1
+                That’s a confusing title. We have already gone through the nuts and bolts of using R
+                Commander and the command line to calculate Pearson’s r. We’re going to use the exam
+                anxiety data to get some hands-on practice.
+
+
+                                                 SELF-TEST
+
+                                                 ü Load the Exam Anxiety.dat file into a dataframe
+                                                   called examData.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 219                                                                                            28/02/2012 6:03:13 PM
+

@@ -1,0 +1,61 @@
+     432                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 different, and when data are not normally distributed. The good news is that most multiple
+                                 comparison procedures perform relatively well under small deviations from normality. The
+                                 bad news is that they perform badly when group sizes are unequal and when population
+                                 variances are different.
+                                    There are a variety of tests designed to deal with these situations, none of which are
+                                 implemented in R. Hochberg’s GT2 is one such test and is worth mentioning because it
+                                 is not implemented in R and is completely different than the Hochberg and Benjamini–
+                                 Hochberg methods that I have already mentioned. Therefore, don’t use the Hochberg
+                                 option in R thinking it can cope with unequal variances: it is a different test.
+                                    Instead of telling you what can’t be done, it might be more helpful to tell you what
+                                 can be done. There are some robust methods that have been implemented in R by Wilcox
+                                 (2005). As with methods for the ANOVA itself, these methods are based on bootstrapping
+                                 or trimmed means and M-estimators (both of which can also include a bootstrap). All of
+                                 these methods are very new and so there is very little on which to base advice on what to do
+                                 for the best. However, all methods have been shown to control the Type I error well when
+                                 applied to some very extreme distributions. If Type I error control is your main concern then
+                                 the bootstrap seems to offer a small advantage, and if power is your concern then there are
+                                 some benefits to methods based on M-estimators (Wilcox, 2003). However, the bottom line
+                                 is that using any of these methods is undoubtedly better than using a non-robust method.
+
+
+
+                                  10.5.3.   Summary of post hoc procedures 2
+                                 The choice of comparison procedure will depend on the exact situation you have and
+                                 whether it is more important for you to keep strict control over the familywise error rate,
+                                 the FDR, or to have greater statistical power. However, some general guidelines can be
+                                 drawn (Toothaker, 1993). When you have equal sample sizes and you are confident that
+                                 your population variances are similar then Tukey has good power and tight control over
+                                 the Type I error rate. Bonferroni is generally conservative, but if you want guaranteed
+                                 control over the Type I error rate then this is the test to use. If there is any doubt over the
+                                 underlying assumptions (e.g., unequal population variances) then use a robust method
+                                 based on a bootstrap, trimmed means, or M-estimators.
+
+
+
+
+                                 CRAMMING SAM’S TIPS                        Post hoc tests
+
+
+
+           •   After an ANOVA you need a further analysis to find out which groups differ.
+           •   When you have no specific hypotheses before the experiment, use post hoc tests.
+           •   When you have equal sample sizes and group variances are similar, use Tukey.
+           •   If you want guaranteed control over the Type I error rate, then use Bonferroni.
+           •   If there is any doubt that group variances are equal, then use a robust method (e.g., bootstrap or trimmed means).
+
+
+
+
+                                 10.6. One-way ANOVA using R 2
+                                 Hopefully you should all have some appreciation for the theory behind ANOVA, so let’s
+                                 put that theory into practice by conducting an ANOVA test on the Viagra data.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 432                                                                                                                       29/02/2012 6:16:57 PM
+

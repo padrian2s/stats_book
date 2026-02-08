@@ -1,0 +1,69 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                                               189
+
+
+                    For the percentage on the R exam, the variances were similar for Duncetown and
+                   
+                    Sussex University students, F(1, 98) = 2.09, ns, but for numeracy scores the variances
+                    were significantly different in the two groups, F(1, 98) = 5.37, p = .023.
+
+
+
+
+                  5.7.3.   Hartley’s Fmax: the variance ratio 1
+                As with the Shapiro–Wilk test (and other tests of normality), when the sample size is
+                large, small differences in group variances can produce a Levene’s test that is significant
+                (because, as we saw in Chapter 1, the power of the test is improved). A useful double
+                check, therefore, is to look at Hartley’s Fmax – also known as the variance ratio (Pearson
+                & Hartley, 1954). This is the ratio of the variances between the group with the biggest
+                variance and the group with the smallest variance. This ratio was compared to critical
+                values in a table published by Hartley. Some of the critical values (for a .05 level of sig-
+                nificance) are shown in Figure 5.8 (see Oliver Twisted); as you can see, the critical values
+                depend on the number of cases per group (well, n − 1 actually), and the number of vari-
+                ances being compared. From this graph you can see that with sample sizes (n) of 10 per
+                group, an Fmax of less than 10 is more or less always going to be non-significant, with
+                15–20 per group the ratio needs to be less than about 5, and with samples of 30–60 the
+                ratio should be below about 2 or 3.
+
+
+
+
+                                                           30
+                                                                                       Number of Variances being Compared                     FIGURE 5.8
+                                                                                                       2 Variances                            Selected critical
+                                                           25                                          3 Variances
+                                                                                                       4 Variances                            values for
+                                                                                                       6 Variances
+                                                                                                       8 Variances                            Hartley’s Fmax test
+                                                           20                                          10 Variances
+
+
+
+
+                                          Critical Value
+                                                           15
+
+
+                                                           10
+
+
+                                                           5
+
+
+                                                           0
+                                                                5   6   7   8     9    10    12   15     20   30      60
+                                                                                      n–1
+
+
+
+
+                                  OLIVER TWISTED                                Oliver thinks that my graph of critical values is stupid. ‘Look at that graph,’
+                                                                                he laughed, ‘it’s the most stupid thing I’ve ever seen since I was at Sussex
+                                  Please Sir, can I have                        Uni and I saw my statistics lecturer, Andy Fie…’. Well, go choke on your
+                                  some more … Hartley’s                         gruel you Dickensian bubo, because the full table of critical values is
+                                  Fmax?                                         in the additional material for this chapter on the companion website.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 189                                                                                                                        29/02/2012 5:54:09 PM
+

@@ -1,0 +1,44 @@
+<div class="page-content">
+  <h2>Interpretarea modelului ANCOVA principal - Output 11.3 si medii ajustate</h2>
+  <p>Pagina prezinta rezultatele principale ale ANCOVA (Output 11.3) si introduce conceptul de medii ajustate cu functia effect().</p>
+
+  <div class="highlight-box">
+    <strong>Output 11.3 - Tabelul ANCOVA (Tip III)</strong>:
+    (Intercept): SS=76.069, df=1, F=25.02, p=.00003***;
+    partnerLibido: SS=15.076, df=1, F=4.96, p=.035*;
+    dose: SS=25.185, df=2, F=4.14, p=.027*;
+    Residuals: SS=79.047, df=26.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: Covariabila (partnerLibido) prezice semnificativ libidoul (p=.035). Mai important, dupa controlul efectului covariabilei, efectul Viagra (dose) este semnificativ (p=.027).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Medii ajustate cu effect()</strong>:
+    adjustedMeans &lt;- effect("dose", viagraModel, se=TRUE);
+    summary(adjustedMeans) - afiseaza mediile ajustate si IC;
+    adjustedMeans$se - afiseaza erorile standard.
+    Mediile ajustate sunt "curatate" de influenta covariabilei.
+  </div>
+
+  <div class="definition-box">
+    <strong>Medii ajustate (marginal means)</strong>: Mediile grupurilor dupa ce efectul covariabilei a fost controlat. Sunt diferite de mediile brute si reprezinta estimarea reala a efectului tratamentului. Trebuie raportate in loc de mediile brute cand se foloseste ANCOVA.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>ANCOVA revela un efect semnificativ al Viagra (p = .027) care nu era vizibil in ANOVA simpla (p = .108, pagina 518). Covariabila (partnerLibido) este si ea semnificativa (p = .035), confirmand ca libidoul partenerului influenteaza libidoul participantului. Mediile ajustate (nu cele brute) trebuie folosite pentru interpretare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferenta critica: mediile brute (3.22, 4.88, 4.85) nu reflecta efectul real al Viagra. Mediile ajustate (calculate cu effect()) elimina influenta covariabilei si ofera o imagine mai curata a efectului tratamentului. Functia effect() din pachetul effects calculeaza automat mediile marginale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cod complet pentru medii ajustate: adjustedMeans &lt;- effect("dose", viagraModel, se=TRUE); summary(adjustedMeans); adjustedMeans$se. "dose" este numele efectului de interes, viagraModel este modelul ANCOVA. se=TRUE include erorile standard in obiectul creat.</p>
+    </div>
+  </div>
+</div>

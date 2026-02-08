@@ -1,0 +1,43 @@
+<div class="page-content">
+  <h2>Crearea Histogramei în ggplot2</h2>
+
+  <p>Pagina arată pas cu pas crearea unei histograme pentru scorurile de igienă de la ziua 1 a festivalului, cu personalizarea binwidth-ului și a etichetelor.</p>
+
+  <div class="highlight-box">
+    <strong>Crearea obiectului grafic:</strong>
+    <code>festivalHistogram &lt;- ggplot(festivalData, aes(day1)) + opts(legend.position = "none")</code>
+    — Definește variabila day1 pe axa X și elimină legenda.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea histogramei:</strong>
+    <code>festivalHistogram + geom_histogram()</code>
+    — Creează histograma cu setările implicite.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Personalizarea:</strong>
+    <code>festivalHistogram + geom_histogram(binwidth = 0.4) + labs(x = "Hygiene (Day 1 of Festival)", y = "Frequency")</code>
+    — Setează lățimea binului la 0.4 și adaugă etichete descriptive.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.18</strong>: Histograma scorurilor de igienă din ziua 1 — distribuție concentrată la scoruri mici (0-4), cu un outlier clar la scorul 20, departe de restul datelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Histograma dezvăluie imediat o problemă majoră: un scor de 20 pe o scală care merge doar de la 0 la 4. Acesta este fie o eroare de introducere a datelor, fie un caz extrem imposibil. Restul datelor sunt concentrate în intervalul 0-4, formând o distribuție concentrată spre dreapta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Parametrul binwidth controlează granularitatea histogramei. Un binwidth de 0.4 creează clase de 0.4 unități. Experimentați cu valori diferite: binwidth mic = mai mult detaliu dar mai mult zgomot, binwidth mare = mai puțin detaliu dar imagine mai clară. opts(legend.position = "none") elimină legenda inutilă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Acest exemplu demonstrează valoarea practică enormă a histogramelor: fără acest grafic, outlierul de 20 ar fi rămas nedetectat și ar fi distorsionat media și deviația standard. Regula: faceți ÎNTOTDEAUNA histograme înainte de a calcula statistici descriptive.</p>
+    </div>
+  </div>
+</div>

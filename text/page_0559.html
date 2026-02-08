@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Contrastele pentru efecte simple si modelul in R</h2>
+  <p>Pagina demonstreaza codificarea contrastelor pentru efecte simple si crearea modelului care le testeaza.</p>
+
+  <div class="highlight-box">
+    <strong>Codurile contrastelor pentru efecte simple</strong>:
+    alcEffect1 &lt;- c(-2, 1, 1, -2, 1, 1) - efectul alcoolului (None vs. doze) identic in ambele sexe;
+    alcEffect2 &lt;- c(0, -1, 1, 0, -1, 1) - efectul dozei (2 vs. 4 pints) identic in ambele sexe;
+    gender_none &lt;- c(-1, 0, 0, 1, 0, 0) - barbati vs. femei DOAR la 0 pints;
+    gender_twoPint &lt;- c(0, -1, 0, 0, 1, 0) - barbati vs. femei DOAR la 2 pints;
+    gender_fourPint &lt;- c(0, 0, -1, 0, 0, 1) - barbati vs. femei DOAR la 4 pints.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Setarea contrastelor si modelul</strong>:
+    simpleEff &lt;- cbind(alcEffect1, alcEffect2, gender_none, gender_twoPint, gender_fourPint);
+    contrasts(gogglesData$simple) &lt;- simpleEff;
+    simpleModel &lt;- aov(attractiveness ~ simple, data=gogglesData);
+    summary.lm(simpleModel).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Efectele simple ale genului testeaza diferenta barbati-femei la FIECARE nivel de alcool separat. Contrastele sunt ortogonale si ofera 5 teste independente. Aceasta analiza raspunde direct la intrebarea: "La care doze de alcool difera semnificativ barbatii de femei in selectia partenerilor?"</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Trucul R pentru efecte simple: se combina factorii intr-un singur factor cu k*m niveluri (6 in cazul nostru) si se seteaza contraste custom care codifica exact comparatiile dorite. Este laborios dar flexibil. Contrastele de gen la fiecare nivel de alcool sunt de forma (0,0,...,-1,...,0,...,1,...0).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Ordinea nivelurilor in factorul "simple" trebuie sa corespunda exact ordinii datelor in dataframe. Verificati cu table(gogglesData$simple) si comparati cu head(gogglesData). Erorile de ordonare duc la rezultate complet eronate.</p>
+    </div>
+  </div>
+</div>

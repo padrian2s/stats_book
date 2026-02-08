@@ -1,0 +1,56 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                             603
+
+
+                         could track their eye movements and record both the movement and the object being
+                         observed (this is the point at which it should be apparent that I’m making it up as I
+                         go along). Over four different nights I plied these poor souls with 1, 2, 3 or 4 pints of
+                         strong lager in a nightclub. Each night I measured how many different women they
+                         eyed up (a woman was categorized as having been eyed up if the man’s eye moved
+                         from her head to her toe and back up again). To validate this measure we also col-
+                         lected the amount of dribble on the man’s chin while looking at a woman. The data
+                         are in the file RovingEye.dat. Analyse them with a one-way ANOVA. 2
+                    MM   Task 4: In the previous chapter we came across the beer-goggles effect, a severe per-
+                         ceptual distortion after imbibing alcohol that makes previously unattractive people
+                         suddenly become the hottest thing since Spicy Gonzalez’s extra-hot Tabasco-marinated
+                         chillies. One minute you’re standing in a zoo admiring the orang-utans, and 2 pints
+                         later you’re wondering why someone would put the adorable Zoë Field in a cage.
+                         Imagine we followed up the fabricated example from the previous chapter to look at
+                         whether the beer-goggles effect is made worse by the fact that it usually occurs in clubs
+                         that have dim lighting. We took a sample of 26 men (because the effect is stronger
+                         in men) and gave them various doses of alcohol over four different weeks (0 pints,
+                         2 pints, 4 pints and 6 pints of lager). This is our first independent variable. Each week
+                         (and, therefore, in each state of drunkenness) participants were asked to select a mate
+                         in a normal club (that had dim lighting) and then select a second mate in a specially
+                         designed club that had bright lighting. As such, the second independent variable was
+                         whether the club had dim or bright lighting. The outcome measure was the attractive-
+                         ness of each mate as assessed by a panel of independent judges. To recap, all partici-
+                         pants took part in all levels of the alcohol consumption variable, and selected mates
+                         in both brightly and dimly lit clubs. The data are in the file BeerGogglesLighting.dat.
+                         Analyse them with a two-way repeated-measures ANOVA. 2
+
+                Answers can be found on the companion website.
+
+
+
+                Further reading
+                Field, A. P. (1998). A bluffer’s guide to sphericity. Newsletter of the Mathematical, Statistical and
+                   Computing Section of the British Psychological Society, 6(1), 13–22. (Available in the additional
+                   material for this chapter.)
+                Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                   might prefer his Fundamental Statistics for the Behavioral Sciences, also in its 6th edition, 2007.)
+                Rosenthal, R., Rosnow, R. L., & Rubin, D. B. (2000). Contrasts and effect sizes in behavioural research:
+                   A correlational approach. (Cambridge: Cambridge University Press. This is quite advanced but
+                   really cannot be bettered for contrasts and effect size estimation.)
+
+
+
+
+                Interesting real research
+                Field, A. P. (2006). The behavioral inhibition system and the verbal information pathway to chil-
+                   dren’s fears. Journal of Abnormal Psychology, 115(4), 742–752.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 603                                                                                             29/02/2012 5:51:15 PM
+

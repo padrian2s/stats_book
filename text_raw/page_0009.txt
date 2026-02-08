@@ -1,0 +1,59 @@
+       viii                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 5		 Exploring assumptions                                                                            166
+                                     5.1.   What will this chapter tell me? 1                                                           166
+                                     5.2.   What are assumptions? 1                                                                     167
+                                     5.3.   Assumptions of parametric data 1                                                            167
+                                     5.4.   Packages used in this chapter 1                                                             169
+                                     5.5.   The assumption of normality 1                                                               169
+                                            5.5.1.     Oh no, it’s that pesky frequency distribution again:
+                                                       checking normality visually 1                                                    169
+                                            5.5.2.     Quantifying normality with numbers 1                                             173
+                                            5.5.3.     Exploring groups of data 1                                                       177
+                                     5.6.   Testing whether a distribution is normal 1                                                  182
+                                            5.6.1.     Doing the Shapiro–Wilk test in R 1                                               182
+                                            5.6.2.     Reporting the Shapiro–Wilk test 1                                                185
+                                     5.7.   Testing for homogeneity of variance 1                                                       185
+                                            5.7.1.     Levene’s test 1                                                                  186
+                                            5.7.2.     Reporting Levene’s test 1                                                        188
+                                            5.7.3.     Hartley’s Fmax: the variance ratio 1                                             189
+                                     5.8.   Correcting problems in the data 2                                                           190
+                                            5.8.1.     Dealing with outliers 2                                                          190
+                                            5.8.2.     Dealing with non-normality and unequal variances 2                               191
+                                            5.8.3.     Transforming the data using R 2                                                  194
+                                            5.8.4.     When it all goes horribly wrong 3                                                201
+                                            What have I discovered about statistics? 1                                                  203
+                                            R packages used in this chapter                                                             204
+                                            R functions used in this chapter                                                            204
+                                            Key terms that I’ve discovered                                                              204
+                                            Smart Alex’s tasks                                                                          204
+                                            Further reading                                                                             204
+
+
+                                 6		 Correlation                                                                                      205
+                                     6.1.   What will this chapter tell me? 1                                                           205
+                                     6.2.   Looking at relationships 1                                                                  206
+                                     6.3.   How do we measure relationships? 1                                                          206
+                                            6.3.1.     A detour into the murky world of covariance 1                                    206
+                                            6.3.2.     Standardization and the correlation coefficient 1                                208
+                                            6.3.3.     The significance of the correlation coefficient 3                                210
+                                            6.3.4.     Confidence intervals for r 3                                                     211
+                                            6.3.5.     A word of warning about interpretation: causality 1                              212
+                                     6.4.   Data entry for correlation analysis 1                                                       213
+                                     6.5.   Bivariate correlation 1                                                                     213
+                                            6.5.1.     Packages for correlation analysis in R 1                                         214
+                                            6.5.2.	General procedure for correlations using R Commander 1                              214
+                                            6.5.3.     General procedure for correlations using R 1                                     216
+                                            6.5.4.     Pearson’s correlation coefficient 1                                              219
+                                            6.5.5.     Spearman’s correlation coefficient 1                                             223
+                                            6.5.6.     Kendall’s tau (non-parametric) 1                                                 225
+                                            6.5.7.     Bootstrapping correlations 3                                                     226
+                                            6.5.8.     Biserial and point-biserial correlations 3                                       229
+
+
+
+
+00-Field_R-4368-Prelims.indd 8                                                                                                            29/02/2012 5:52:38 PM
+

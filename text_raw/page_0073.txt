@@ -1,0 +1,71 @@
+       38                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                simply cancelled each other out. It is clear that we need to avoid the problem of which
+                                direction the error is in and one mathematical way to do this is to square each error,3 that
+                                is multiply each error by itself. So, rather than calculating the sum of errors, we calculate
+                                the sum of squared errors. In this example:
+
+                                sum of squared errors (SS) = ∑(xi − x–)(xi − x–)
+                                		 = (−1.6)2 + (−0.6)2 + (0.4)2 + (0.4)2 + (1.4)2
+                                		
+                                                           = 2.56 + 0.36 + 0.16 + 0.16 + 1.96
+                                		 = 5.20
+
+                                The sum of squared errors (SS) is a good measure of the accuracy of our model. However, it
+                                is fairly obvious that the sum of squared errors is dependent upon the amount of data that
+                                has been collected – the more data points, the higher the SS. To overcome this problem
+                                we calculate the average error by dividing the SS by the number of observations (N). If
+                                we are interested only in the average error for the sample, then we can divide by N alone.
+                                However, we are generally interested in using the error in the sample to estimate the error
+                                in the population and so we divide the SS by the number of observations minus 1 (the rea-
+                                son why is explained in Jane Superbrain Box 2.2). This measure is known as the variance
+                                and is a measure that we will come across a great deal:
+
+
+                                      variance (s 2 ) =
+                                                           SS
+                                                               =
+                                                                 ∑ ( xi − x )2 = 5.20 = 1.3                                                        (2.1)
+                                                          N −1     N −1           4
+
+
+
+                                                                                  where he plays – there is only one position left. Therefore
+                                                                                  there are 14 degrees of freedom; that is, for 14 players
+                                                                                  you have some degree of choice over where they play, but
+                                                                                  for 1 player you have no choice. The degrees of freedom
+                                                                                  are one less than the number of players.
+                                                                                      In statistical terms the degrees of freedom relate to the
+                                                                                  number of observations that are free to vary. If we take
+                                                                                  a sample of four observations from a population, then
+                       JANE SUPERBRAIN 2.2
+                                                                                  these four scores are free to vary in any way (they can be
+                           Degrees of freedom 2                                   any value). However, if we then use this sample of four
+                                                                                  observations to calculate the standard deviation of the
+        Degrees of freedom (df) are a very difficult concept to                   population, we have to use the mean of the sample as
+        explain. I’ll begin with an analogy. Imagine you’re the man-              an estimate of the population’s mean. Thus we hold one
+        ager of a rugby team and you have a team sheet with 15                    parameter constant. Say that the mean of the sample was
+        empty slots relating to the positions on the playing field.               10; then we assume that the population mean is 10 also
+        There is a standard formation in rugby and so each team                   and we keep this value constant. With this parameter fixed,
+        has 15 specific positions that must be held constant for                  can all four scores from our sample vary? The answer is
+        the game to be played. When the first player arrives, you                 no, because to keep the mean constant only three values
+        have the choice of 15 positions in which to place him. You                are free to vary. For example, if the values in the sample
+        place his name in one of the slots and allocate him to a                  were 8, 9, 11, 12 (mean = 10) and we changed three of
+        position (e.g., scrum-half) and, therefore, one position on               these values to 7, 15 and 8, then the final value must be
+        the pitch is now occupied. When the next player arrives,                  10 to keep the mean constant. Therefore, if we hold one
+        you have the choice of 14 positions but you still have the                parameter constant then the degrees of freedom must
+        freedom to choose which position this player is allocated.                be one less than the sample size. This fact explains why
+        However, as more players arrive, you will reach the point                 when we use a sample to estimate the standard deviation
+        at which 14 positions have been filled and the final player               of a population, we have to divide the sums of squares by
+        arrives. With this player you have no freedom to choose                   N − 1 rather than N alone.
+
+
+                                3
+                                    When you multiply a negative number by itself it becomes positive.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 38                                                                                                                          29/02/2012 3:36:15 PM
+

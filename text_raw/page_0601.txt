@@ -1,0 +1,73 @@
+     566                                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+       FIGURE 13.4
+                                                                            12
+       Mean time to retch
+       after eating four
+       different animals
+                                                                            10
+
+
+
+
+                                             Mean Time to Retch (Seconds)
+                                                                             8
+
+
+
+
+                                                                             6
+
+
+
+
+                                                                             4
+
+
+
+
+                                                                             2
+
+
+
+
+                                                                             0
+
+                                                                                 Stick Insect     Kangaroo        Fish Eye         Witchetty Grub
+                                                                                                   Testicle
+                                                                                                    Type of Animal Eaten
+
+
+
+
+                                   We can also look at boxplots for the time taken to retch after eating the different animals.
+
+
+
+                                                                                      SELF-TEST
+
+                                                                                      ü Use ggplot2 to plot boxplots of the time to retch after
+                                                                                        eating each animal (x-axis).
+
+
+
+
+                                    Figure 13.5 shows boxplots for these data. These show a similar profile to the bar chart:
+                                 the median time to retch is highest for the stick insect and lowest for the testicle and eye-
+                                 ball. In addition, we can see that the middle part of the distribution of scores is a little more
+                                 spread out for the fish eye and witchetty grub (the ‘boxes’ are longer) than the testicle and
+                                 stick insect.
+                                    We have previously used the by() function and the stat.desc() function in the pastecs
+                                 package to get descriptive statistics for separate groups (see Chapter 5 for more detail).
+                                 Therefore, if we wanted to explore the effects of the type of animal on retching times, we
+                                 could do so by executing:
+                                 by(longBush$Retch, longBush$Animal, stat.desc)
+                                 longBush$Animal: Stick Insect
+
+
+
+
+13-Field_R-4368-Ch-13.indd 566                                                                                                                                            29/02/2012 5:50:59 PM
+

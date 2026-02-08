@@ -1,0 +1,59 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                     49
+
+
+                   Now, these confidence intervals don’t overlap at all. So, one confidence interval, which
+                is likely to contain the population mean, tells us that the population mean is somewhere
+                between 2 and 16 million, whereas the other confidence interval, which is also likely to
+                contain the population mean, tells us that the population mean is somewhere between 18
+                and 28. This suggests that either our confidence intervals both do contain the population
+                mean, but they come from different populations (and, therefore, so do our samples), or
+                both samples come from the same population but one of the confidence intervals doesn’t
+                contain the population mean. If we’ve used 95% confidence intervals then we know that
+                the second possibility is unlikely (this happens only 5 times in 100 or 5% of the time), so
+                the first explanation is more plausible.
+                   OK, I can hear you all thinking ‘so what if the samples come from a different popula-
+                tion?’ Well, it has a very important implication in experimental research. When we do an
+                experiment, we introduce some form of manipulation between two or more conditions
+                (see section 1.6.2). If we have taken two random samples of people, and we have tested
+                them on some measure (e.g., fear of statistics textbooks), then we expect these people to
+                belong to the same population. If their sample means are so different as to suggest that,
+                in fact, they come from different populations, why might this be? The answer is that our
+                experimental manipulation has induced a difference between the samples.
+                   To reiterate, when an experimental manipulation is successful, we expect to find that our
+                samples have come from different populations. If the manipulation is unsuccessful, then
+                we expect to find that the samples came from the same population (e.g., the sample means
+                should be fairly similar). Now, the 95% confidence interval tells us something about the
+                likely value of the population mean. If we take samples from two populations, then we
+                expect the confidence intervals to be different (in fact, to be sure that the samples were from
+                different populations we would not expect the two confidence intervals to overlap). If we
+                take two samples from the same population, then we expect, if our measure is reliable, the
+                confidence intervals to be very similar (i.e., they should overlap completely with each other).
+                   This is why error bars showing 95% confidence intervals are so useful on graphs, because
+                if the bars of any two means do not overlap then we can infer that these means are from
+                different populations – they are significantly different.
+
+
+
+
+                                       CRAMMING SAM’S TIPS                               Confidence intervals
+
+                                   A confidence interval for the mean is a range of scores constructed such that the population mean will fall within
+                    this range in 95% of samples.
+                       The confidence interval is not an interval within which we are 95% confident that the population mean will fall.
+
+
+
+
+                2.6. Using statistical models to test
+                research questions 1
+                In Chapter 1 we saw that research was a five-stage process:
+
+                    1 Generate a research question through an initial observation (hopefully backed up by
+                      some data).
+                    2 Generate a theory to explain your initial observation.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 49                                                                                                                  29/02/2012 3:36:24 PM
+

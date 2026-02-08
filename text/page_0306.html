@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Cazuri influente: Cook's Distance, leverage și DFBeta</h2>
+  <p>Pagina detaliază statisticile de influență: Cook's distance, leverage (hat values) și DFBeta, cu praguri de interpretare și un exemplu numeric.</p>
+
+  <div class="definition-box">
+    <strong>Cook's distance:</strong> Măsura influenței globale a unui caz asupra modelului. Valori mai mari de 1 sunt problematice (Cook & Weisberg, 1982).
+  </div>
+  <div class="definition-box">
+    <strong>Leverage (hat values):</strong> Măsoară influența valorii observate asupra valorilor prezise. Media: (k+1)/n. Valori suspecte: peste 2(k+1)/n (Hoaglin & Welsch) sau 3(k+1)/n (Stevens). Variază între 0 și 1.
+  </div>
+  <div class="definition-box">
+    <strong>DFBeta:</strong> Diferența dintre un coeficient b estimat cu toate cazurile și estimat fără un anumit caz. Se calculează pentru fiecare caz și fiecare parametru. Valori mari indică influență mare.
+  </div>
+  <div class="definition-box">
+    <strong>DFFit:</strong> Diferența dintre valoarea prezisă pentru un caz cu și fără includerea sa în model. DFFit = 0 pentru cazuri neinfluente.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Statisticile de influență răspund la întrebarea „Ce s-ar întâmpla dacă aș exclude acest caz?" Cook's distance evaluează impactul global, leverage evaluează cât de extremă este poziția cazului pe variabila predictor, iar DFBeta arată cât se schimbă fiecare coeficient specific. Un exemplu numeric cu 30 de cazuri ilustrează aceste concepte.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Exemplul cu 30 de cazuri arată: fără cazul 30, relația este perfectă (b₁ = -1); cu cazul 30, b₁ = -0.9, DFBeta = 0.1. Un caz extrem poate schimba dramatic parametrii modelului. Leverage mare nu implică neapărat influență mare asupra coeficienților — depinde de poziția cazului relativ la model.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați Cook's distance (pragul 1), leverage (pragul 2-3 ori media) și DFBeta pentru fiecare model de regresie. Nu eliminați automat cazurile influente — investigați cauza. Poate fi o eroare de date sau un caz informativ care necesită tratament special.</p>
+    </div>
+  </div>
+</div>

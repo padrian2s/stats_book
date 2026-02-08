@@ -1,0 +1,62 @@
+     340                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 8.6.7.3. Interpreting residuals 2
+                                 Our conclusions so far are fine in themselves, but to be sure that the model is a good one,
+                                 it is important to examine the residuals.
+                                    We saw in the previous chapter that the main purpose of examining residuals in any
+                                 regression is to (1) isolate points for which the model fits poorly, and (2) isolate points
+                                 that exert an undue influence on the model. To assess the former we examine the residuals,
+                                 especially the studentized residuals, standardized residuals and deviance statistics. To assess
+                                 the latter we use influence statistics such as Cook’s distance, DFBeta and leverage statistics.
+                                 These statistics were explained in detail in section 7.7 and their interpretation in logistic
+                                 regression is the same; for more detail consult the previous chapter. To remind you of the
+                                 main ones, Table 8.1 summarizes them.
+                                    If you have saved your residuals in the dataframe then you could look at them by execut-
+                                 ing something like:
+                                 eelData[, c("leverage", "studentized.residuals", "dfbeta")]
+
+                                 This command will print the leverage, studentized residuals and dfbeta values for model.
+
+
+
+
+                            OLIVER TWISTED                         ‘What about the trees?’ protests eco-warrior Oliver. ‘These out-
+                                                                   puts take up so much room, why don’t you put them on the
+                            Please Sir, can I have                 website instead?’ It’s a valid point so I have produced a table of
+                            some more … diagnostics?               the diagnostic statistics for this example, but it’s in the addi-
+                                                                   tional material for this chapter on the companion website.
+
+
+
+
+                                    The basic residual statistics for this example (leverage, studentized residuals and DFBeta
+                                 values) are pretty good: note that all cases have DFBetas less than 1, and leverage statistics
+                                 are very close to the calculated expected value of 0.018. All in all, this means that there are
+                                 no influential cases having an effect on the model. The studentized residuals all have values
+                                 of less than ±2 and so there seems to be very little here to concern us.
+                                    You should note that these residuals are slightly unusual because they are based on a
+                                 single predictor that is categorical. This is why there isn’t a lot of variability in the values of
+
+
+
+                                 Table 8.1   Summary of residual statistics
+
+                                  Name                               Comment
+                                  Leverage                           Lies between 0 (no influence) and 1 (complete influence).
+                                                                     The expected leverage is (k +1)/N, where k is the number of
+                                                                     predictors and N is the sample size. In this case it would be
+                                                                     2/113 = .018
+                                  Studentized residual               Only 5% should lie outside ±1.96, and about 1% should lie
+                                  Standardized residual              outside ±2.58. Cases above 3 are cause for concern and cases
+                                                                     close to 3 warrant inspection
+                                  DFBeta for the constant            Should be less than 1
+                                  DFBeta for the first predictor
+                                  (Intervention)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 340                                                                                                                   29/02/2012 6:18:06 PM
+

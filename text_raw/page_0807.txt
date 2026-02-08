@@ -1,0 +1,58 @@
+     772                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 problem) before proceeding. You may have to try some trial and error to work out which
+                                 variables are creating the problem (it’s not always the two with the highest correlation, it
+                                 could be a larger number of variables with correlations that are not obviously too large).
+
+
+
+                                     17.4.3.   The distribution of data 2
+                                 As well as looking for interrelations, you should ensure that variables have roughly normal
+                                 distributions and are measured at an interval level (which Likert scales are, perhaps wrongly,
+                                 assumed to be). The assumption of normality is most important if you wish to generalize
+                                 the results of your analysis beyond the sample collected. You can do factor analysis on non-
+                                 continuous data; for example, if you had dichotomous variables you should construct the
+                                 correlation matrix from polychoric correlation coefficients (these can be calculated using
+                                 the polychor() function, found in the polycor package, which we used in Chapter 6).7
+
+
+
+                                 17.5. Running the analysis with R Commander 1
+                                 If you look through the menus, you’ll find ‘factor analysis’. The factor analysis that’s avail-
+                                 able in R Commander is a little limited: it does only one kind of extraction (maximum
+                                 likelihood) and, although this is a good method when it works, if often doesn’t work.
+                                 Understanding why it didn’t work and what to do about it is difficult (and the solution is
+                                 often to just use a different sort of extraction). For this reason, we don’t recommend factor
+                                 analysis with R Commander.
+
+
+
+                                 17.6. Running the analysis with R 2
+                                     17.6.1.   Packages used in this chapter 1
+                                 There are several packages we will use in this chapter. You will need the packages corpcor,
+                                 GPArotation (for rotating) and psych (for the factor analysis). If you don’t have these pack-
+                                 ages installed you’ll need to install them and load them.
+                                 install.packages("corpcor");                    install.packages("GPArotation");                             install.
+                                 packages("psych")
+
+                                 Then you need to load the packages by executing these commands:
+                                 library(corpcor); library(GPArotation); library(psych)
+
+
+
+
+                                     17.6.2.   Initial preparation and analysis 2
+                                 To run a factor analysis or a principal components analysis you can either use the raw data,
+                                 or you can calculate a correlation matrix, and use that. If you have a massive number of
+
+                                 7
+                                  Note that there is an h in the polychor function, that’s because we’re calculating polychoric correlations, using a
+                                 package that calculates polychoric and polyserial correlations. (Also note that it’s written by John Fox, author of
+                                 several other packages we use in this book.)
+
+
+
+
+17-Field_R-4368-Ch-17.indd 772                                                                                                                            29/02/2012 5:58:59 PM
+

@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Statistici Descriptive pentru Mai Multe Variabile pe Grupuri</h2>
+
+  <p>Pagina arată cum se obțin statistici descriptive pentru multiple variabile separate pe grupuri, folosind by() cu cbind() sau selecția de coloane.</p>
+
+  <div class="highlight-box">
+    <strong>Mai multe variabile cu by() și describe():</strong>
+    <code>by(cbind(data = rexam$exam, data = rexam$numeracy), rexam$uni, describe)</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Mai multe variabile cu by() și stat.desc():</strong>
+    <code>by(rexam[, c("exam", "numeracy")], rexam$uni, stat.desc, basic = FALSE, norm = TRUE)</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare (Output 5.4):</strong> Rezultatele sunt separate pe Duncetown și Sussex. La Duncetown, media la examen este ~40%, iar la Sussex ~76%. Distribuțiile pe universitate sunt mai simetrice decât distribuția generală.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcția by() cu mai multe variabile necesită fie cbind() (pentru describe), fie selecția de coloane cu [, c()] (pentru stat.desc). Rezultatele separate pe universitate confirmă că bimodalitatea generală dispare la nivel de grup, fiecare universitate având distribuții relativ normale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența mare de medii între universități (40% vs. 76%) explică bimodalitatea generală. Aceasta este o demonstrație clasică a paradoxului Simpson: combinarea datelor din grupuri diferite poate produce pattern-uri care nu există în niciunul dintre grupuri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați întotdeauna dacă datele conțin subgrupuri naturale (gen, universitate, condiție experimentală) și analizați normalitatea separat pe fiecare subgrup. Funcția by() automatizează acest proces elegant, fără a fi necesară crearea de subseturi manuale.</p>
+    </div>
+  </div>
+</div>

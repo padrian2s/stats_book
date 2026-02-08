@@ -1,0 +1,61 @@
+     464                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   MM   Elimination of confounds: In any experiment, there may be unmeasured variables
+                                        that confound the results (i.e., variables other than the experimental manipulation
+                                        that affect the outcome variable). If any variables are known to influence the depen-
+                                        dent variable being measured, then ANCOVA is ideally suited to remove the bias of
+                                        these variables. Once a possible confounding variable has been identified, it can be
+                                        measured and entered into the analysis as a covariate.
+
+                                 There are other reasons for including covariates in ANOVA but because I do not intend to
+                                 describe the computation of ANCOVA in any detail I recommend that the interested reader
+                                 consult my favourite sources on the topic (Stevens, 2002; Wildt & Ahtola, 1978).
+                                    Imagine that the researcher who conducted the Viagra study in the previous chapter
+                                 suddenly realized that the libido of the participants’ sexual partners would affect the par-
+                                 ticipants’ own libido (especially because the measure of libido was behavioural). Therefore,
+                                 they repeated the study on a different set of participants, but this time took a measure
+                                 of the partners’ libido. The partners’ libido was measured in terms of how often they
+                                 tried to initiate sexual contact. In the previous chapter, we saw that this experimental
+                                 scenario could be characterized in terms of equation (10.2). Think back to what we know
+                                 about multiple regression (Chapter 7) and you can hopefully see that this equation can be
+                                 extended to include this covariate as follows:
+
+
+                                   libidoi = b0 + b3covariatei + b2 high i + b1low i + ε i
+                                                                                                                                               (11.1)
+                                   libidoi = b0 + b3partner’s libidoi + b2 high i + b1low i + ε i
+
+
+
+
+                                 11.3. Assumptions and issues in ANCOVA 3
+                                 ANCOVA has the same assumptions as ANOVA except that there are two important addi-
+                                 tional considerations: (1) independence of the covariate and treatment effect, and (2)
+                                 homogeneity of regression slopes.
+
+
+
+                                  11.3.1.   Independence of the covariate and treatment effect 3
+                                 I said in the previous section that one use of ANCOVA is to reduce within-group error vari-
+                                 ance by allowing the covariate to explain some of this error variance. However, for this to
+                                 be true the covariate must be independent of the experimental effect.
+                                    Figure 11.2 shows three different scenarios. Part A shows a basic ANOVA and is similar
+                                 to Figure 10.4; it shows that the experimental effect (in our example, libido) can be parti-
+                                 tioned into two parts that represent the experimental or treatment effect (in this case the
+                                 administration of Viagra) and the error or unexplained variance (i.e., factors that affect
+                                 libido that we haven’t measured). Part B shows the ideal scenario for ANCOVA in which
+                                 the covariate shares its variance only with the bit of libido that is currently unexplained.
+                                 In other words, it is completely independent of the treatment effect (it does not overlap
+                                 with the effect of Viagra at all). This scenario is the only one in which ANCOVA is appro-
+                                 priate. Part C shows a situation in which people often use ANCOVA when they should
+                                 not. In this situation the effect of the covariate overlaps with the experimental effect. In
+                                 other words, the experimental effect is confounded with the effect of the covariate. In this
+                                 situation, the covariate will reduce (statistically speaking) the experimental effect because
+                                 it explains some of the variance that would otherwise be attributable to the experiment.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 464                                                                                                                       28/02/2012 3:36:52 PM
+

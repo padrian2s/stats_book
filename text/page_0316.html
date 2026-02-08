@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Interpretarea regresiei multiple — Output-urile 7.2 și 7.3</h2>
+  <p>Pagina prezintă și interpretează output-urile celor două modele de regresie. Output 7.2 (doar adverts): R² = .335. Output 7.3 (adverts + airplay + attract): R² = .665. Se aplică formula Stein.</p>
+
+  <div class="highlight-box">
+    <strong>Output 7.2 (Model 1 — doar adverts):</strong> R² = 0.335, F(1,198) = 99.59, p < .001. Publicitatea explică 33.5% din variația vânzărilor.
+  </div>
+  <div class="highlight-box">
+    <strong>Output 7.3 (Model 2 — toți predictorii):</strong> R² = 0.665, R² ajustat = 0.660, F(3,196) = 129.5, p < .001. Trei predictori explică 66.5% din variație. Adăugarea airplay și attract explică 33% suplimentar.
+  </div>
+  <div class="highlight-box">
+    <strong>Formula Stein aplicată:</strong> R² ajustat Stein = 0.653, foarte aproape de R² observat (0.665). Diferență de doar 1.2%, indicând o bună generalizabilitate a modelului.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Adăugarea difuzării radio și atractivității dublează puterea explicativă a modelului (de la 33.5% la 66.5%). Formula Stein confirmă că modelul se generalizează bine (shrinkage de doar ~1.2%). R² ajustat (0.660) este apropiat de R² (0.665), indicând că modelul nu este supra-ajustat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R² change = R²_model2 - R²_model1 = 0.665 - 0.335 = 0.330 (33%). Aceasta este contribuția unică a noilor predictori. Shrinkage mic = generalizabilitate bună. Eșantionul de 200 cu 3 predictori este adecvat conform regulilor Green (50 + 8×3 = 74 sau 104 + 3 = 107, ambele sub 200).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Aplicați formula Stein pentru a evalua generalizabilitatea. Raportați atât R² cât și R² ajustat. Dacă diferența este mare (peste 5%), modelul probabil nu se generalizează bine — posibil eșantion prea mic sau prea mulți predictori.</p>
+    </div>
+  </div>
+</div>

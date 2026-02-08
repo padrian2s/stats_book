@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Capitolul 1: Dispersia intr-o distributie (Sectiunea 1.7.3)</h2>
+  <p>Masuri de dispersie: rangul (range) = cel mai mare scor - cel mai mic (252-22=230). Rangul interquartilic = diferenta intre quartila superioara si inferioara, eliminand 25% de la fiecare extrema. Quartilele impart datele ordonate in 4 parti egale.</p>
+
+  <div class="definition-box">
+    <strong>Rangul (range)</strong>: Diferenta dintre cel mai mare si cel mai mic scor. Dezavantaj: afectat puternic de scoruri extreme.
+  </div>
+  <div class="definition-box">
+    <strong>Rangul interquartilic (IQR)</strong>: Rangul mijlocului de 50% din date. Se calculeaza ca diferenta intre quartila superioara (Q3) si quartila inferioara (Q1). Exemplu Facebook: 116-53 = 63.
+  </div>
+  <div class="definition-box">
+    <strong>Quartilele</strong>: Trei valori care impart datele ordonate in 4 parti egale. Q1 = quartila inferioara, Q2 = mediana, Q3 = quartila superioara.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Masurile de dispersie ne spun cat de raspandite sunt scorurile. Rangul este simplu dar instabil (scade de la 230 la 99 fara valoarea extrema 252). Rangul interquartilic este mai robust dar ignora jumatate din date.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Dispersia este la fel de importanta ca tendinta centrala. Doua grupuri pot avea aceeasi medie dar dispersii foarte diferite, ceea ce schimba interpretarea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: range(x) da valorile minima si maxima; IQR(x) calculeaza rangul interquartilic; quantile(x) da quartilele. summary(x) ofera un rezumat complet (min, Q1, mediana, media, Q3, max).</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="repeated-measures">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuri Repetate si Sfericitate</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="repeated-measures"] {
+      --sim-primary: #8b5cf6;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #7c3aed;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #8b5cf6);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .matrix-panel { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; margin-bottom: 16px; }
+    .matrix-panel h4 { margin: 0 0 10px; font-size: 0.9rem; color: #374151; }
+    .cov-matrix { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--font-code); }
+    .cov-matrix td, .cov-matrix th { border: 1px solid #e5e7eb; padding: 6px 10px; text-align: center; }
+    .cov-matrix th { background: var(--sim-primary-light); color: var(--sim-primary-dark); font-weight: 700; }
+    .cov-matrix td { background: #fff; }
+    .traffic-light { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin: 10px 0; }
+    .traffic-light.green { background: #d1fae5; color: #065f46; }
+    .traffic-light.yellow { background: #fef3c7; color: #92400e; }
+    .traffic-light.red { background: #fee2e2; color: #991b1b; }
+    .traffic-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .traffic-light.green .traffic-dot { background: #10b981; }
+    .traffic-light.yellow .traffic-dot { background: #f59e0b; }
+    .traffic-light.red .traffic-dot { background: #ef4444; }
+    .correction-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+    .correction-table td, .correction-table th { border: 1px solid #e5e7eb; padding: 6px 10px; text-align: center; }
+    .correction-table th { background: #f3f4f6; font-weight: 600; color: #374151; }
+    .corr-sliders { margin-top: 10px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Masuri Repetate si Sfericitate</h1>
+    <p class="sim-subtitle">Exploreaza traiectoriile individuale, matricea de varianta-covarianta si corectiile pentru sfericitate</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>In designurile cu masuri repetate, aceiasi participanti sunt masurati in conditii multiple. Presupunerea de sfericitate cere ca variantele diferentelor intre toate perechile de conditii sa fie egale. Cand sfericitatea este incalcata, gradele de libertate trebuie corectate (Greenhouse-Geisser sau Huynh-Feldt) pentru a evita erori de tip I inflatie.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">Numar de conditii (k): <span class="slider-val" id="k-val">4</span></label>
+        <input type="range" id="k-slider" min="3" max="5" step="1" value="4">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Numar de participanti (n): <span class="slider-val" id="n-val">15</span></label>
+        <input type="range" id="n-slider" min="8" max="30" step="1" value="15">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">Efect conditie (diferenta medii): <span class="slider-val" id="effect-val">3.0</span></label>
+        <input type="range" id="effect-slider" min="0" max="10" step="0.5" value="3.0">
+      </div>
+
+      <div class="corr-sliders" id="corr-sliders-container">
+        <!-- Correlation sliders dynamically populated -->
+      </div>
+
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-spherical">Sfericitate satisfacuta</button>
+        <button class="sim-btn sim-btn-primary" id="btn-violated">Sfericitate incalcata</button>
+        <button class="sim-btn sim-btn-primary" id="btn-regen">Regenereaza date</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-w">--</div>
+        <div class="stat-label">Mauchly W</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eps-gg">--</div>
+        <div class="stat-label">&epsilon; GG</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eps-hf">--</div>
+        <div class="stat-label">&epsilon; HF</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-f">--</div>
+        <div class="stat-label">F</div>
+      </div>
+    </div>
+
+    <div id="traffic-light" class="traffic-light green">
+      <div class="traffic-dot"></div>
+      <span id="traffic-text">Sfericitatea este satisfacuta</span>
+    </div>
+
+    <!-- Canvas -->
+    <div class="viz-panel" style="margin-bottom: 16px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="440"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: rgba(139,92,246,0.2);"></div> Traiectorii individuale</div>
+        <div class="legend-item"><div class="legend-color" style="background: #7c3aed;"></div> Media grupului</div>
+      </div>
+    </div>
+
+    <!-- Covariance Matrix -->
+    <div class="matrix-panel">
+      <h4>Matricea de varianta-covarianta</h4>
+      <div id="cov-matrix-container"></div>
+    </div>
+
+    <!-- Correction Table -->
+    <div class="matrix-panel">
+      <h4>Corectii pentru sfericitate</h4>
+      <table class="correction-table">
+        <thead>
+          <tr><th>Sursa</th><th>df necorect</th><th>df GG</th><th>df HF</th><th>F</th><th>p necorect</th><th>p GG</th><th>p HF</th></tr>
+        </thead>
+        <tbody id="correction-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul masuri repetate este pregatit.</div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const corrContainer = document.getElementById('corr-sliders-container');
+
+    const kSlider = document.getElementById('k-slider');
+    const nSlider = document.getElementById('n-slider');
+    const effectSlider = document.getElementById('effect-slider');
+
+    let corrSliders = [];
+    let participants = []; // [{scores: []}]
+    let seed = 123;
+
+    function seededRandom() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function boxMuller() { let u = seededRandom(), v = seededRandom(); while (u === 0) u = seededRandom(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function getK() { return parseInt(kSlider.value); }
+    function getN() { return parseInt(nSlider.value); }
+
+    function buildCorrSliders() {
+      const k = getK();
+      corrContainer.innerHTML = '<label class="control-label" style="margin-bottom:8px;">Corelatii intre conditii:</label>';
+      corrSliders = [];
+      let pairIdx = 0;
+      for (let i = 0; i < k; i++) {
+        for (let j = i + 1; j < k; j++) {
+          const div = document.createElement('div');
+          div.className = 'slider-group';
+          const defVal = 0.5;
+          div.innerHTML = '<label class="control-label" style="font-size:0.8rem;">r(C' + (i+1) + ',C' + (j+1) + '): <span class="slider-val" id="corr-val-' + pairIdx + '">' + defVal.toFixed(2) + '</span></label>' +
+            '<input type="range" id="corr-sl-' + pairIdx + '" min="0.05" max="0.95" step="0.05" value="' + defVal + '" data-i="' + i + '" data-j="' + j + '">';
+          corrContainer.appendChild(div);
+          const sl = div.querySelector('input');
+          const vl = div.querySelector('.slider-val');
+          corrSliders.push({ slider: sl, valEl: vl, i, j });
+          sl.addEventListener('input', function() { vl.textContent = parseFloat(sl.value).toFixed(2); generateAndDraw(); });
+          pairIdx++;
+        }
+      }
+    }
+
+    function getCorrMatrix() {
+      const k = getK();
+      const C = [];
+      for (let i = 0; i < k; i++) { C[i] = []; for (let j = 0; j < k; j++) C[i][j] = i === j ? 1 : 0.5; }
+      for (const cs of corrSliders) {
+        const r = parseFloat(cs.slider.value);
+        C[cs.i][cs.j] = r;
+        C[cs.j][cs.i] = r;
+      }
+      return C;
+    }
+
+    function choleskyDecomp(A) {
+      const n = A.length;
+      const L = Array.from({length: n}, () => new Array(n).fill(0));
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j <= i; j++) {
+          let s = 0;
+          for (let kk = 0; kk < j; kk++) s += L[i][kk] * L[j][kk];
+          if (i === j) {
+            const val = A[i][i] - s;
+            L[i][j] = val > 0 ? Math.sqrt(val) : 0.001;
+          } else {
+            L[i][j] = L[j][j] !== 0 ? (A[i][j] - s) / L[j][j] : 0;
+          }
+        }
+      }
+      return L;
+    }
+
+    function generateData() {
+      seed = Math.floor(Math.random() * 100000);
+      const k = getK();
+      const n = getN();
+      const effect = parseFloat(effectSlider.value);
+      const C = getCorrMatrix();
+      const sigma = 5;
+
+      // Scale correlation matrix to covariance matrix
+      const covMat = C.map(row => row.map(v => v * sigma * sigma));
+      const L = choleskyDecomp(covMat);
+
+      // Condition means
+      const condMeans = [];
+      for (let j = 0; j < k; j++) condMeans[j] = 20 + effect * j;
+
+      participants = [];
+      for (let i = 0; i < n; i++) {
+        const z = [];
+        for (let j = 0; j < k; j++) z[j] = boxMuller();
+        const scores = [];
+        for (let j = 0; j < k; j++) {
+          let val = condMeans[j];
+          for (let m = 0; m <= j; m++) val += L[j][m] * z[m];
+          scores[j] = val;
+        }
+        participants.push({ scores });
+      }
+    }
+
+    function computeStats() {
+      const k = getK();
+      const n = getN();
+      if (participants.length === 0) return null;
+
+      // Condition means
+      const condMeans = [];
+      for (let j = 0; j < k; j++) {
+        let s = 0;
+        for (let i = 0; i < n; i++) s += participants[i].scores[j];
+        condMeans[j] = s / n;
+      }
+      const grandMean = condMeans.reduce((a, b) => a + b, 0) / k;
+
+      // Subject means
+      const subjMeans = participants.map(p => p.scores.reduce((a, b) => a + b, 0) / k);
+
+      // SS_condition
+      let ssCond = 0;
+      for (let j = 0; j < k; j++) ssCond += n * (condMeans[j] - grandMean) * (condMeans[j] - grandMean);
+
+      // SS_subjects
+      let ssSubj = 0;
+      for (let i = 0; i < n; i++) ssSubj += k * (subjMeans[i] - grandMean) * (subjMeans[i] - grandMean);
+
+      // SS_total
+      let ssTotal = 0;
+      for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) ssTotal += (participants[i].scores[j] - grandMean) * (participants[i].scores[j] - grandMean);
+
+      // SS_error = SS_total - SS_cond - SS_subj
+      let ssError = ssTotal - ssCond - ssSubj;
+      if (ssError < 0) ssError = 0.01;
+
+      const dfCond = k - 1;
+      const dfError = (k - 1) * (n - 1);
+      const msCond = ssCond / dfCond;
+      const msError = ssError / dfError;
+      const F = msError > 0 ? msCond / msError : 0;
+
+      // Covariance matrix of conditions
+      const covMat = [];
+      for (let j1 = 0; j1 < k; j1++) {
+        covMat[j1] = [];
+        for (let j2 = 0; j2 < k; j2++) {
+          let s = 0;
+          for (let i = 0; i < n; i++) s += (participants[i].scores[j1] - condMeans[j1]) * (participants[i].scores[j2] - condMeans[j2]);
+          covMat[j1][j2] = s / (n - 1);
+        }
+      }
+
+      // Epsilon GG
+      const meanCov = covMat.flat().reduce((a, b) => a + b, 0) / (k * k);
+      const rowMeans = covMat.map(row => row.reduce((a, b) => a + b, 0) / k);
+      let num = 0, denom1 = 0, denom2 = 0;
+
+      for (let i = 0; i < k; i++) {
+        for (let j = 0; j < k; j++) {
+          const sij = covMat[i][j] - rowMeans[i] - rowMeans[j] + meanCov;
+          num += sij;
+        }
+      }
+      // Properly compute using the formula for epsilon GG
+      // ε = (Σ(s_ii - s_bar))^2 / ((k-1) * Σ(s_ij - s_bar_i - s_bar_j + s_bar)^2)
+      let trS = 0;
+      for (let i = 0; i < k; i++) trS += covMat[i][i];
+      const meanDiag = trS / k;
+
+      let numGG = (trS / k - meanCov) * (trS / k - meanCov) * k * k;
+      let denomGG = 0;
+      for (let i = 0; i < k; i++) {
+        for (let j = 0; j < k; j++) {
+          const centered = covMat[i][j] - rowMeans[i] - rowMeans[j] + meanCov;
+          denomGG += centered * centered;
+        }
+      }
+      denomGG *= (k - 1);
+
+      let epsGG = denomGG > 0 ? numGG / denomGG : 1;
+      epsGG = Math.max(1 / (k - 1), Math.min(1, epsGG));
+
+      // Epsilon HF approximation
+      let epsHF = (n * (k - 1) * epsGG - 2) / ((k - 1) * (n - 1 - (k - 1) * epsGG));
+      epsHF = Math.max(epsGG, Math.min(1, epsHF));
+
+      // Mauchly's W approximation
+      // W = det(centered cov matrix) / (trace/k-1)^(k-1)
+      // For simplicity, approximate using epsilon
+      const W = Math.pow(epsGG, (k - 1));
+
+      // p-values approximation using F distribution (crude)
+      const pUncorrected = fPvalue(F, dfCond, dfError);
+      const dfCondGG = dfCond * epsGG;
+      const dfErrorGG = dfError * epsGG;
+      const pGG = fPvalue(F, dfCondGG, dfErrorGG);
+      const dfCondHF = dfCond * epsHF;
+      const dfErrorHF = dfError * epsHF;
+      const pHF = fPvalue(F, dfCondHF, dfErrorHF);
+
+      return { condMeans, grandMean, F, dfCond, dfError, ssCond, ssError, covMat, W, epsGG, epsHF, pUncorrected, pGG, pHF, dfCondGG, dfErrorGG, dfCondHF, dfErrorHF };
+    }
+
+    // Approximate F distribution p-value
+    function fPvalue(f, df1, df2) {
+      if (f <= 0 || df1 <= 0 || df2 <= 0) return 1;
+      // Use regularized incomplete beta function approximation
+      const x = df2 / (df2 + df1 * f);
+      return betaInc(df2 / 2, df1 / 2, x);
+    }
+
+    function betaInc(a, b, x) {
+      // Continued fraction approximation
+      if (x < 0 || x > 1) return x < 0 ? 0 : 1;
+      if (x === 0 || x === 1) return x === 0 ? 0 : 1;
+      const lbeta = lgamma(a) + lgamma(b) - lgamma(a + b);
+      const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lbeta) / a;
+      // Lentz's algorithm
+      let f = 1, c = 1, d = 1 - (a + b) * x / (a + 1);
+      if (Math.abs(d) < 1e-30) d = 1e-30;
+      d = 1 / d; f = d;
+      for (let m = 1; m <= 200; m++) {
+        let num = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m));
+        d = 1 + num * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + num / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        f *= d * c;
+        num = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1));
+        d = 1 + num * d; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d;
+        c = 1 + num / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+        const delta = d * c; f *= delta;
+        if (Math.abs(delta - 1) < 1e-8) break;
+      }
+      return 1 - front * f;
+    }
+
+    function lgamma(x) {
+      const g = 7;
+      const coef = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+        -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+      if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+      x -= 1;
+      let a = coef[0];
+      for (let i = 1; i < g + 2; i++) a += coef[i] / (x + i);
+      const t = x + g + 0.5;
+      return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+    }
+
+    function draw() {
+      document.getElementById('k-val').textContent = getK();
+      document.getElementById('n-val').textContent = getN();
+      document.getElementById('effect-val').textContent = parseFloat(effectSlider.value).toFixed(1);
+
+      const stats = computeStats();
+      if (!stats) return;
+      const k = getK(), n = getN();
+
+      // Update stats
+      document.getElementById('stat-w').textContent = stats.W.toFixed(3);
+      document.getElementById('stat-eps-gg').textContent = stats.epsGG.toFixed(3);
+      document.getElementById('stat-eps-hf').textContent = stats.epsHF.toFixed(3);
+      document.getElementById('stat-f').textContent = stats.F.toFixed(2);
+
+      // Traffic light
+      const tl = document.getElementById('traffic-light');
+      const tt = document.getElementById('traffic-text');
+      if (stats.epsGG > 0.85) {
+        tl.className = 'traffic-light green'; tt.textContent = 'Sfericitatea este satisfacuta (eps > 0.85)';
+      } else if (stats.epsGG > 0.60) {
+        tl.className = 'traffic-light yellow'; tt.textContent = 'Sfericitatea este partial incalcata (0.60 < eps < 0.85)';
+      } else {
+        tl.className = 'traffic-light red'; tt.textContent = 'Sfericitatea este grav incalcata (eps < 0.60)';
+      }
+
+      // Covariance matrix display
+      let html = '<table class="cov-matrix"><tr><th></th>';
+      for (let j = 0; j < k; j++) html += '<th>C' + (j+1) + '</th>';
+      html += '</tr>';
+      for (let i = 0; i < k; i++) {
+        html += '<tr><th>C' + (i+1) + '</th>';
+        for (let j = 0; j < k; j++) html += '<td>' + stats.covMat[i][j].toFixed(2) + '</td>';
+        html += '</tr>';
+      }
+      html += '</table>';
+      document.getElementById('cov-matrix-container').innerHTML = html;
+
+      // Correction table
+      const tbody = document.getElementById('correction-tbody');
+      tbody.innerHTML = '<tr><td>Conditie</td><td>' + stats.dfCond.toFixed(0) + ', ' + stats.dfError.toFixed(0) +
+        '</td><td>' + stats.dfCondGG.toFixed(2) + ', ' + stats.dfErrorGG.toFixed(2) +
+        '</td><td>' + stats.dfCondHF.toFixed(2) + ', ' + stats.dfErrorHF.toFixed(2) +
+        '</td><td>' + stats.F.toFixed(2) +
+        '</td><td>' + stats.pUncorrected.toFixed(4) +
+        '</td><td>' + stats.pGG.toFixed(4) +
+        '</td><td>' + stats.pHF.toFixed(4) + '</td></tr>';
+
+      // Draw canvas
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 50, left: 55 };
+      const pW = W - pad.left - pad.right;
+      const pH = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      // Y range
+      let yMin = Infinity, yMax = -Infinity;
+      for (const p of participants) for (const s of p.scores) { yMin = Math.min(yMin, s); yMax = Math.max(yMax, s); }
+      const yPad = (yMax - yMin) * 0.15 + 2;
+      yMin -= yPad; yMax += yPad;
+
+      function toX(j) { return pad.left + (j / (k - 1)) * pW; }
+      function toY(v) { return pad.top + pH - (v - yMin) / (yMax - yMin) * pH; }
+
+      // Grid
+      ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(yv)); ctx.lineTo(pad.left + pW, toY(yv)); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top + pH);
+      ctx.lineTo(pad.left + pW, pad.top + pH); ctx.stroke();
+
+      // X labels
+      ctx.fillStyle = '#374151'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+      for (let j = 0; j < k; j++) ctx.fillText('Conditia ' + (j + 1), toX(j), pad.top + pH + 20);
+      ctx.fillText('Conditie', pad.left + pW / 2, pad.top + pH + 42);
+
+      // Y labels
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctx.fillText(yv.toFixed(0), pad.left - 8, toY(yv) + 4);
+      }
+      ctx.save(); ctx.translate(14, pad.top + pH / 2); ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center'; ctx.fillText('Scor', 0, 0); ctx.restore();
+
+      // Individual trajectories (spaghetti)
+      for (const p of participants) {
+        ctx.strokeStyle = 'rgba(139,92,246,0.18)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let j = 0; j < k; j++) {
+          if (j === 0) ctx.moveTo(toX(j), toY(p.scores[j]));
+          else ctx.lineTo(toX(j), toY(p.scores[j]));
+        }
+        ctx.stroke();
+
+        // Dots
+        for (let j = 0; j < k; j++) {
+          ctx.fillStyle = 'rgba(139,92,246,0.25)';
+          ctx.beginPath();
+          ctx.arc(toX(j), toY(p.scores[j]), 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Group means
+      ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let j = 0; j < k; j++) {
+        if (j === 0) ctx.moveTo(toX(j), toY(stats.condMeans[j]));
+        else ctx.lineTo(toX(j), toY(stats.condMeans[j]));
+      }
+      ctx.stroke();
+
+      for (let j = 0; j < k; j++) {
+        ctx.fillStyle = '#7c3aed';
+        ctx.beginPath();
+        ctx.arc(toX(j), toY(stats.condMeans[j]), 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+        // Label
+        ctx.fillStyle = '#4c1d95'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(stats.condMeans[j].toFixed(1), toX(j), toY(stats.condMeans[j]) - 14);
+      }
+    }
+
+    function generateAndDraw() {
+      generateData();
+      draw();
+    }
+
+    kSlider.addEventListener('input', function() {
+      buildCorrSliders();
+      generateAndDraw();
+    });
+    nSlider.addEventListener('input', generateAndDraw);
+    effectSlider.addEventListener('input', generateAndDraw);
+
+    document.getElementById('btn-spherical').addEventListener('click', function() {
+      for (const cs of corrSliders) { cs.slider.value = 0.5; cs.valEl.textContent = '0.50'; }
+      generateAndDraw();
+      addLog('Presetare: corelatii egale (sfericitate satisfacuta).');
+    });
+
+    document.getElementById('btn-violated').addEventListener('click', function() {
+      let idx = 0;
+      for (const cs of corrSliders) {
+        const vals = [0.9, 0.3, 0.15, 0.85, 0.25, 0.8, 0.2, 0.75, 0.35, 0.7];
+        cs.slider.value = vals[idx % vals.length];
+        cs.valEl.textContent = parseFloat(cs.slider.value).toFixed(2);
+        idx++;
+      }
+      generateAndDraw();
+      addLog('Presetare: corelatii inegale (sfericitate incalcata).');
+    });
+
+    document.getElementById('btn-regen').addEventListener('click', function() {
+      generateAndDraw();
+      addLog('Date regenerate.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      kSlider.value = 4; nSlider.value = 15; effectSlider.value = 3;
+      buildCorrSliders();
+      generateAndDraw();
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    buildCorrSliders();
+    generateAndDraw();
+  })();
+  </script>
+</body>
+</html>

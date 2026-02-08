@@ -1,0 +1,59 @@
+     666                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 we’re looking at only one end of the normal distribution, and then applies qnorm to it
+                                 (which gives us the z associated with that value of p). The second command computes r
+                                 using the equation above by dividing z (which we’ve just computed) by the square root
+                                 of N (which we know because it is entered into the function). The final command prints
+                                 to the console the object data.name from the original model (this tells us what the model
+                                 represents) then a text string that tells us what the output shows, and then the value of r
+                                 computed in the previous command.
+                                   For the current example, we could apply this function by executing:
+                                 rFromWilcox(sunModel, 20)
+                                 rFromWilcox(wedModel, 20)
+
+                                 In both cases we enter the model name and the total sample size. The resulting output
+                                 shows us that the r values are −0.25 for Sunday and −0.78 for Wednesday:
+                                 sundayBDI by drug Effect Size, r = -0.2470529
+                                 wedsBDI by drug Effect Size, r = -0.7790076
+
+                                 This represents a small to medium effect for the Sunday data (it is below the .3 criterion
+                                 for a medium effect size) and a huge effect for the Wednesday data (the effect size is well
+                                 above the .5 threshold for a large effect). The Sunday data show how a moderately large
+                                 effect size can still be non-significant in a small sample.
+
+
+
+                                  15.4.7.   Writing the results 1
+                                 For the Wilcoxon rank-sum test, we need to report only the test statistic (which is denoted
+                                 by W) and its significance. Of course, we really ought to include the effect size as well. So,
+                                 we could report something like:
+
+                                    Depression levels in ecstasy users (Mdn = 17.50) did not differ significantly from
+                                     alcohol users (Mdn = 16.00) the day after the drugs were taken, W = 35.5, p = 0.286,
+                                     r = −.25. However, by Wednesday, ecstasy users (Mdn = 33.50) were significantly
+                                     more depressed than alcohol users (Mdn = 7.50), W = 4, p < .001, r = −.78.
+
+                                   Note that I’ve reported the median for each condition – this statistic is more appropriate
+                                 than the mean for non-parametric tests.
+
+
+
+
+                                 CRAMMING SAM’S TIPS                      Some important terms
+
+
+
+           •	The Wilcoxon rank-sum test compares two conditions when different participants take part in each condition and the result-
+              ing data violate any assumption of the independent t-test.
+           • Look at the p-value. If the value is less than .05 then the two groups are significantly different.
+           • You might want to calculate the mean rank.
+           • Report the W-statistic and the significance value. Also report the medians and their corresponding ranges (or draw a
+              boxplot).
+           • You should calculate the effect size and report this too.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 666                                                                                                                     29/02/2012 6:32:33 PM
+

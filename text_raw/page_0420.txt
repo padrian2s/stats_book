@@ -1,0 +1,61 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                    385
+
+
+                We know the value of t and the df from the R output and so we can compute r as follows:
+
+                                ( −1.681)2           2.826
+                    r=                        =            = .34
+                           ( −1.681)2 + 21.39        24.22
+
+                   We can also calculate r (the effect size) using R. The value of t is stored in our model
+                as a variable called statistic[[1]] and the degrees of freedom are stored as parameter[[1]].
+                (Actually statistic and parameter can contain many things and so the ‘[[1]]’ tells R that we
+                want the first value only.) We can access these values just as we would any other variable,
+                we tell R where to find them (i.e., the name of the model, in this case ind.t.test) and then
+                append a dollar sign and the name of the variable. Therefore, we can create a variable t that
+                contains the value of t by executing:
+                t<-ind.t.test$statistic[[1]]
+
+                We can similarly create a variable called df containing the degrees of freedom by
+                executing:
+                df<-ind.t.test$parameter[[1]]
+
+                We can then calculate r by executing:
+                r <- sqrt(t^2/(t^2+df))
+
+                This command is simply the equation above but in R-speak, and it creates a variable called
+                r. If we want to see the value we could execute the variable name, or use the round() func-
+                tion to display it rounded off to, say 3 decimal places:
+                round(r, 3)
+
+                The result is the same as if we calculated by hand (r = .342). If you think back to our bench-
+                marks for effect sizes, this represents a medium effect (it is around .3, the threshold for a
+                medium effect). Therefore, even though the effect was non-significant, it still represented
+                a fairly substantial effect.
+
+
+                9.5.2.9. Reporting the independent t-test 1
+                There is a fairly standard way to report any test statistic: you usually state the finding to which
+                the test relates and then report the test statistic, its degrees of freedom and the probability
+                value of that test statistic. There has also been a recent move (by the American Psychological
+                Association among others) to recommend that an estimate of the effect size is routinely reported.
+                Although effect sizes are still rather sporadically used, I want to get you into good habits so
+                we’ll start thinking about effect sizes now. The R output tells us that the value of t was −1.68,
+                that the number of degrees of freedom on which this was based was 21.39, and that it was
+                not significant at p < .05. We can also see the means for each group. We could write this as:
+
+                    ✓ On average, participants experienced greater anxiety from real spiders (M = 47.00,
+                      SE = 3.18), than from pictures of spiders (M = 40.00, SE = 2.68). This difference was
+                      not significant t(21.39) = −1.68, p > .05; however, it did represent a medium-sized
+                      effect r = .34.
+
+                Note how we’ve reported the means in each group (and standard errors) as before. For
+                the test statistic everything is much the same as before except that I’ve had to report that
+                p was greater than (>) .05 rather than less than (<). Finally, note that I’ve commented on
+                the effect size at the end.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 385                                                                                        28/02/2012 6:05:22 PM
+

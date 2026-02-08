@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Regresia logistica multinomiala -- introducere si exemplul chat-up lines</h2>
+  <p>Pagina introduce regresia logistica multinomiala pentru mai mult de doua categorii de rezultat, cu exemplul liniilor de agatat si succesul lor.</p>
+
+  <div class="definition-box">
+    <strong>Regresia multinomiala:</strong> Extensia regresiei logistice binare pentru rezultate cu 3+ categorii. Descompune analiza in comparatii pereche fata de o categorie de referinta (ex: A vs. C si B vs. C).
+  </div>
+  <div class="highlight-box">
+    <strong>Exemplul chat-up lines:</strong> 1020 participanti. Rezultat (Success): fara raspuns, numar de telefon, plecare impreuna. Predictori: Funny, Sex (continut sexual), Good_Mate (calitati morale), Gender.
+  </div>
+  <div class="highlight-box">
+    <strong>Pregatirea datelor:</strong> chatData &lt;- read.delim("Chat-Up Lines.dat"). Verificati factorii cu is.factor(). Setati referinta: chatData$Gender &lt;- relevel(chatData$Gender, ref = 2). Transformati in format mlogit cu mlogit.data().
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Regresia multinomiala functioneaza ca mai multe regresii logistice binare: compara fiecare categorie cu o referinta. Exemplul testeaza daca umorul si continutul sexual au efecte diferite la barbati vs. femei. Pachetul mlogit necesita date in format lung (o linie per persoana per categorie).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>mlogit.data() transforma datele din format wide in format lung special. Fiecare persoana are cate o linie pentru fiecare categorie posibila a rezultatului, cu TRUE/FALSE. Functia mlogit() este analoga glm() dar cu reflevel pentru categoria de referinta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Alegeti categoria de referinta cu sens teoretic (de obicei „fara efect" sau „control"). Includeti interactiuni daca teoria le prezice. Interpretati coeficientii separat pentru fiecare comparatie pereche.</p>
+    </div>
+  </div>
+</div>

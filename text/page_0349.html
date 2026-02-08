@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ecuatia regresiei logistice -- de la regresie lineara la logistica</h2>
+  <p>Pagina prezinta ecuatiile regresiei logistice, facand paralela cu regresia liniara simpla si multipla. Se introduce ecuatia logistica cu un singur predictor si cu predictori multipli.</p>
+
+  <div class="highlight-box">
+    <strong>Ecuatia regresiei liniare simple:</strong> Yi = b0 + b1X1i + ei (ecuatia 8.1). In regresia multipla: Yi = b0 + b1X1i + b2X2i + ... + bnXni + ei (ecuatia 8.2).
+  </div>
+  <div class="definition-box">
+    <strong>Ecuatia regresiei logistice (un predictor):</strong> P(Y) = 1 / (1 + e^-(b0 + b1X1i)) (ecuatia 8.3). P(Y) este probabilitatea ca Y sa apara, e este baza logaritmului natural.
+  </div>
+  <div class="definition-box">
+    <strong>Ecuatia regresiei logistice (predictori multipli):</strong> P(Y) = 1 / (1 + e^-(b0 + b1X1i + b2X2i + ... + bnXni)) (ecuatia 8.4). Portiunea liniara este identica cu regresia multipla.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Regresia logistica foloseste aceeasi combinatie liniara ca regresia obisnuita, dar o „impacheteaza" intr-o functie logistica care transforma rezultatul intr-o probabilitate (intre 0 si 1). Aceasta rezolva problema ca variabila rezultat este categorica, nu continua.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Esenta: in interiorul ecuatiei logistice se gaseste exact ecuatia regresiei liniare. Diferenta: rezultatul nu mai este o valoare continua Y, ci probabilitatea ca Y sa apara. Functia logistica (1/(1+e^-x)) transforma orice valoare reala in intervalul (0, 1).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi regresia logistica cand variabila dependenta este binara (da/nu, succes/esec, prezent/absent). Interpretarea coeficientilor b este similara regresiei liniare: ei arata cum schimbarea unui predictor afecteaza log-odds-ul rezultatului.</p>
+    </div>
+  </div>
+</div>

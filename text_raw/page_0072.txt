@@ -1,0 +1,74 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                          37
+
+
+
+                    2.4.2.  Assessing the fit of the mean: sums of squares,
+                             variance and standard deviations 1
+                With any statistical model we have to assess the fit (to return to our bridge analogy we need
+                to know how closely our model bridge resembles the real bridge that we want to build).
+                With most statistical models we can determine whether the model is accurate by looking
+                at how different our real data are from the model that we have created. The easiest way
+                to do this is to look at the difference between the data we observed and the model fitted.
+                Figure 2.4 shows the number of friends that each statistics lecturer had, and also the mean
+                number that we calculated earlier on. The line representing the mean can be thought of as
+                our model, and the circles are the observed data. The diagram also has a series of vertical
+                lines that connect each observed value to the mean value. These lines represent the devi-
+                ance between the observed data and our model and can be thought of as the error in the
+                model. We can calculate the magnitude of these deviances by simply subtracting the mean
+                       –) from each of the observed values (x ).2 For example, lecturer 1 had only 1 friend
+                value (x                                       i
+                (a glove puppet of an ostrich called Kevin) and so the difference is x1− –x = 1 − 2.6 = −1.6.
+                You might notice that the deviance is a negative number, and this represents the fact that
+                our model overestimates this lecturer’s popularity: it predicts that he will have 2.6 friends
+                yet in reality he has only 1 friend (bless him!). Now, how can we use these deviances to
+                estimate the accuracy of the model? One possibility is to add up the deviances (this would
+                give us an estimate of the total error). If we were to do this we would find that (don’t be
+                scared of the equations, we will work through them step by step – if you need reminding
+                of what the symbols mean there is a guide at the beginning of the book):
+
+                     total error = sum of deviances
+                                   = ∑ ( xi − x ) = ( −1.6) + ( −0.6) + (0.4) + (0.4) + (1.4) = 0
+
+
+                                                          4
+                                                                                                                                              FIGURE 2.4
+                                                                                                                                              Graph showing
+                                                                                                                                              the difference
+                                                                                                                 +1.4                         between the
+                                                          3
+                                                                                                                                              observed number
+
+
+
+
+                                      Number of Friends
+                                                                                        +0.4       +0.4
+                                                                                                                                              of friends that
+                                                                                                                                              each statistics
+                                                                             −0.6
+                                                          2                                                                                   lecturer had, and
+                                                                  −1.6                                                                        the mean number
+                                                                                                                                              of friends
+                                                          1
+
+
+
+                                                          0
+                                                              1          2             3       4             5
+                                                                                    Lecturer
+
+
+                   So, in effect the result tells us that there is no total error between our model and the
+                observed data, so the mean is a perfect representation of the data. Now, this clearly isn’t
+                true: there were errors but some of them were positive, some were negative and they have
+
+                2
+                  The xi simply refers to the observed score for the ith person (so the i can be replaced with a number that rep-
+                resents a particular individual). For these data: for lecturer 1, xi = x1 = 1; for lecturer 3, xi = x3 = 3; for lecturer 5,
+                xi = x5 = 4.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 37                                                                                                                        29/02/2012 3:36:15 PM
+

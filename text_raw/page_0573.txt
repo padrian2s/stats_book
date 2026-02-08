@@ -1,0 +1,64 @@
+     538                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 $AB.p.value respectively). Remember that factor A was gender and factor B alcohol; there-
+                                 fore, we could conclude that there was no significant main effect of gender, Q = 1.67, p
+                                 = .209, but there was a significant main effect of alcohol, Q = 48.28, p = .001, and a
+                                 significant gender × alcohol interaction, Q = 26.26, p = .001. The bottom of the output
+                                 shows the trimmed means on which these results are based: factor A (gender) is repre-
+                                 sented by rows, and factor B (alcohol) by columns. So, for example, the trimmed mean of
+                                 the attractiveness score for females who drank 2 pints was 63.3.
+                                    The output of pbad2way() (right-hand side of Output 12.8) tells us much the same things
+                                 but we get only p-values and no test statistics: there was no significant main effect of gen-
+                                 der, p = .171, but there was a significant main effect of alcohol, p < .001, and a significant
+                                 gender × alcohol interaction, p < .001.
+
+                                 t2way()                                            pbad2way()
+                                 $Qa    $sig.levelA
+                                 [1] 1.666667 [1] 0.171
+
+                                 $A.p.value            $sig.levelB
+                                 [1] 0.209             [1] 0
+
+                                 $Qb    $sig.levelAB
+                                 [1] 48.2845 [1] 5e-04
+
+                                 $B.p.value
+                                 [1] 0.001
+
+                                 $Qab
+                                 [1] 26.25718
+
+                                 $AB.p.value
+                                 [1] 0.001
+
+                                 $means
+                                      [,1]     [,2]     [,3]
+                                 [1,] 60.0 63.33333 56.66667
+                                 [2,] 67.5 67.50000 35.00000
+                                 Output 12.8
+                                    The post hoc tests for each analysis are conducted using the same command structure.
+                                 That is, we define the number of levels of factor A, then factor B, then indicate the data-
+                                 frame. Therefore, to run post hoc tests based on a 20% trimmed mean, we execute:3
+                                 mcp2atm(2,3, gogglesWide)
+
+                                      To conduct post hoc tests based on an M-estimator we execute:4
+                                 mcp2a(2,3, gogglesWide)
+
+                                    Output 12.9 shows the post hoc tests based on trimmed means (mcp2atm). The main
+                                 effect of gender is tested by $Factor.A$test and $Factor.A$psihat. We have two choices.
+
+                                 3
+                                  Obviously if you changed the level of trim for the main analysis you would need to do the same here. For
+                                 example, for 10% trimmed means:
+                                 t2way(2,3, gogglesWide, tr = .1)
+                                 mcp2atm(2,3, gogglesWide, tr = .1)
+                                 4
+                                     Remember that if you chose the median as your M-estimator then you would need to execute:
+                                 mcp2a(2,3, gogglesWide, est = median)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 538                                                                                                                        29/02/2012 6:31:40 PM
+

@@ -1,0 +1,63 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                   821
+
+
+                                     Dance
+                Training                No Yes Total Count
+                  Affection as Reward 70.4 29.6  100   162
+                  Food as Reward      26.3 73.7  100    38
+
+                       2-sample test for equality of proportions without
+                continuity
+                       correction
+
+                data: .Table
+                X-squared = 25.3557, df = 1, p-value = 4.767e-07
+                alternative hypothesis: two.sided
+                95 percent confidence interval:
+                 0.2838731 0.5972186
+                sample estimates:
+                   prop 1    prop 2
+                0.7037037 0.2631579
+                Output 18.1
+
+
+
+
+                  18.6.4.   Running the analysis using R 1
+                To run a chi-square analysis we can use the CrossTable() function (note the capital letters),
+                in the gmodels package. This function takes two general forms depending on whether or
+                not we’re inputting the raw data or a contingency table. For raw data, the function takes
+                the basic form:
+                CrossTable(predictor, outcome, fisher = TRUE, chisq = TRUE, expected = TRUE,
+                sresid = TRUE, format = "SAS"/"SPSS")
+
+                and for a contingency table:
+                CrossTable(contingencyTable, fisher = TRUE, chisq = TRUE, expected = TRUE,
+                sresid = TRUE, format = "SAS"/"SPSS")
+
+                These commands are identical except for how the variables are specified. In the first case we
+                enter the name of the predictor (in this case Training) and the outcome (in this case Dance)
+                variables and in the second case we enter the name of the contingency table dataframe (in
+                this case catsTable). There are several other options we can ask for: we obtain the chi-square
+                test by adding chisq = TRUE, and the Fisher exact test by adding fisher = TRUE. We can
+                also add expected = TRUE to see the expected values of each cell of the contingency table,
+                which is useful to ensure that the related assumption has been satisfied. We use the sresidu-
+                als option to obtain standardized residuals, which are useful for breaking down a significant
+                effect if we get one, and for these residuals to be displayed we need to include the option
+                format = “SPSS”. These options and some others are described in R’s Souls’ Tip 17.2.
+                   Therefore, to run the chi-square test on our cat data, we could execute:
+                CrossTable(catsData$Training, catsData$Dance, fisher = TRUE, chisq = TRUE,
+                expected = TRUE, sresid = TRUE, format = "SPSS")
+
+                on the raw scores (i.e., the catsData dataframe), or:
+                CrossTable(catsTable, fisher = TRUE, chisq = TRUE, expected = TRUE, sresid =
+                TRUE, format = "SPSS")
+
+                on the contingency table data (i.e., the catsTable dataframe). These options will give us the
+                basic chi-square test (chisq = TRUE), Fisher’s exact test (fisher = TRUE), expected values
+
+
+
+
+18-Field_R-4368-Ch-18.indd 821                                                                                   29/02/2012 6:39:45 PM
+

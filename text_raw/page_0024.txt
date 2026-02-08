@@ -1,0 +1,62 @@
+                PREFACE                                                                                                      xxiii
+
+
+                R is a feast of succulent delights topped off with a baked cheesecake and nothing to pay at
+                the end of it.
+                   It occurred to me that it would be great to have a version of the book that used all of
+                the same theory and examples from the SPSS book but written about R. Genius. Genius
+                except that I knew very little about R. Six months and quite a few late nights later and I
+                know a lot more about R than I did when I started this insane venture. Along the way I have
+                been helped by a very nice guy called Jeremy (a man who likes to put eels in his CD player
+                rather than anywhere else), and an even nicer wife. Both of their contributions have been
+                concealed somewhat by our desire to keep the voice of the book mine, but they have both
+                contributed enormously. (Jeremy’s contributions are particularly easy to spot: if it reads
+                like a statistics genius struggling manfully to coerce the words of a moron into something
+                approximating factual accuracy, then Jeremy wrote it.)
+
+
+                What are you getting for your money?
+                This book takes you on a journey (possibly through a very narrow passage lined with
+                barbed wire) not just of statistics but of the weird and wonderful contents of the world and
+                my brain. In short, it’s full of stupid examples, bad jokes, smut and filth. Aside from the
+                smut, I have been forced reluctantly to include some academic content. Over many editions
+                of the SPSS book many people have emailed me with suggestions, so, in theory, what you
+                currently have in your hands should answer any question anyone has asked me over the
+                past ten years. It won’t, but it should, and I’m sure you can find some new questions to ask.
+                It has some other unusual features:
+
+                     MM   Everything you’ll ever need to know: I want this to be good value for money so the
+                          book guides you from complete ignorance (Chapter 1 tells you the basics of doing
+                          research) to being an expert on multilevel modelling (Chapter 19). Of course no
+                          book that you can actually lift off the floor will contain everything, but I think this
+                          one has a fair crack at taking you from novice to postgraduate level expertise. It’s
+                          pretty good for developing your biceps also.
+
+                     MM   Stupid faces: You’ll notice that the book is riddled with stupid faces, some of them
+                          my own. You can find out more about the pedagogic function of these ‘characters’
+                          in the next section, but even without any useful function they’re still nice to look at.
+
+                     MM   Data sets: There are about 100 data files associated with this book on the companion
+                          website. Not unusual in itself for a statistics book, but my data sets contain more
+                          sperm (not literally) than other books. I’ll let you judge for yourself whether this is
+                          a good thing.
+
+                     MM   My life story: Each chapter is book-ended by a chronological story from my life.
+                          Does this help you to learn about statistics? Probably not, but hopefully it provides
+                          some light relief between chapters.
+
+                     MM   R tips: R does weird things sometimes. In each chapter, there are boxes containing
+                          tips, hints and pitfalls related to R.
+
+                     MM   Self-test questions: Given how much students hate tests, I thought the best way to
+                          commit commercial suicide was to liberally scatter tests throughout each chapter.
+                          These range from simple questions to test what you have just learned to going back
+                          to a technique that you read about several chapters before and applying it in a new
+                          context. All of these questions have answers to them on the companion website. They
+                          are there so that you can check on your progress.
+
+
+
+
+00-Field_R-4368-Prelims.indd 23                                                                                      29/02/2012 5:52:52 PM
+

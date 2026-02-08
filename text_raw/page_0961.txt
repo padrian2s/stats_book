@@ -1,0 +1,74 @@
+      926                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+            differences between data taken                calculate the difference between            variable is entered into the model, all
+            from the same participant (or other           their means. If we plotted these            variables in the model are assessed
+            entity being tested) are equal. This          differences between sample means            to see whether they should be
+            assumption is most commonly                   as a frequency distribution, we would       removed.
+            found in repeated-measures ANOVA              have the sampling distribution of        String variables: variables involving
+            but applies only where there are              differences. The standard deviation         words (i.e., letter strings). Such
+            more than two points of data from             of this sampling distribution is the        variables could include responses to
+            the same participant (see also                standard error of differences. As such      open-ended questions such as ‘how
+            Greenhouse–Geisser correction,                it is a measure of the variability of       much do you like writing glossary
+            Huynh–Feldt correction).                      differences between sample means.           entries?’; the response might be
+         Split-half reliability: a measure of          Standard error of the mean (SE): the           ‘about as much as I like placing my
+            reliability obtained by splitting items       full name of the standard error.            gonads on hot coals’.
+            on a measure into two halves (in           Standardization: the process of             Structure matrix: a matrix in factor
+            some random fashion) and obtaining            converting a variable into a standard       analysis containing the correlation
+            a score from each half of the scale.          unit of measurement. The unit of            coefficients for each variable on
+            The correlation between the two               measurement typically used is               each factor in the data. When
+            scores, corrected to take account of          standard deviation units (see also          orthogonal rotation is used this is
+            the fact the correlations are based           z-scores). Standardization allows us        the same as the pattern matrix, but
+            on only half of the items, is used as         to compare data when different units        when oblique rotation is used these
+            a measure of reliability. There are two       of measurement have been used (we           matrices are different.
+            popular ways to do this. Spearman             could compare weight measured            Studentized deleted residual: a
+            (1910) and Brown (1910) developed             in kilograms to height measured in          measure of the influence of a
+            a formula that takes no account of            inches).                                    particular case of data. This is a
+            the standard deviation of items:           Standardized: see standardization.             standardized version of the deleted
+                      2 r12                            Standardized DFBeta: a standardized            residual.
+             rs =                                         version of DFBeta. These                 Studentized residuals: a variation on
+               h     1+ r12                               standardized values are easier to           standardized residuals. Studentized
+             in which r12 is the correlation between      use than DFBeta because universal           residuals are the unstandardized
+             the two halves of the scale. Flanagan        cut-off points can be applied.              residual divided by an estimate of its
+             (1937) and Rulon (1939), however,            Stevens (2002) suggests looking at          standard deviation that varies point
+             proposed a measure that does                 cases with absolute values greater          by point. These residuals have the
+             account for item variance:                   than 2.                                     same properties as the standardized
+                                                       Standardized DFFit: a standardized             residuals but usually provide a more
+                     4 r12 × s1 × s2                      version of DFFit.                           precise estimate of the error variance
+             rsh =
+                              sT2                      Standardized residuals: the residuals          of a specific case.
+                                                          of a model expressed in standard         Sum of squared errors: another name
+            in which s1 and s2 are the standard           deviation units. Standardized               for the sum of squares.
+            deviations of each half of the scale,         residuals with an absolute value         Sum of squares (SS): an estimate
+                    2
+            and ST is the variance of the whole           greater than 3.29 (actually, we             of total variability (spread) of a set
+            test. See Cortina (1993) for more             usually just use 3) are cause for           of data. First the deviance for each
+            detail.                                       concern because in an average               score is calculated, and then this
+         Square matrix: a matrix that has an              sample a value this high is unlikely        value is squared. The SS is the sum
+            equal number of columns and rows.             to happen by chance; if more                of these squared deviances.
+         Standard deviation: an estimate of the           than 1% of our observations have         Sum of squares and cross-products
+            average variability (spread) of a set         standardized residuals with an              matrix (SSCP matrix): a square
+            of data measured in the same units            absolute value greater than 2.58            matrix in which the diagonal
+            of measurement as the original data.          (we usually just say 2.5), there            elements represent the sum of
+            It is the square root of the variance.        is evidence that the level of error         squares for a particular variable, and
+         Standard error: the standard deviation           within our model is unacceptable            the off-diagonal elements represent
+            of the sampling distribution of a             (the model is a fairly poor fit of the      the cross-products between pairs
+            statistic. For a given statistic (e.g.,       sample data); and if more than 5%           of variables. The SSCP matrix is
+            the mean) it tells us how much                of observations have standardized           basically the same as the variance–
+            variability there is in this statistic        residuals with an absolute                  covariance matrix, except the SSCP
+            across samples from the same                  value greater than 1.96 (or 2 for           matrix expresses variability and
+            population. Large values, therefore,          convenience), then there is also            between-variable relationships as
+            indicate that a statistic from a given        evidence that the model is a poor           total values, whereas the variance–
+            sample may not be an accurate                 representation of the actual data.          covariance matrix expresses them as
+            reflection of the population from          Stepwise regression: a method                  average values.
+            which the sample came.                        of multiple regression in which          Suppressor effects: when a predictor
+         Standard error of differences: if we             variables are entered into the model        has a significant effect but only when
+            were to take several pairs of samples         based on a statistical criterion (the       another variable is held constant.
+            from a population and calculate               semi-partial correlation with the        Systematic variation: variation due
+            their means, then we could also               outcome variable). Once a new               to some genuine effect (be that
+
+
+
+
+22-Field-4368-Glossary.indd 926                                                                                                                   28/02/2012 3:53:27 PM
+

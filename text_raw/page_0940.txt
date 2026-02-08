@@ -1,0 +1,60 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                                   905
+
+
+
+                  19.7.10.   Further analysis 4
+                It’s worth pointing out that I’ve kept this growth curve analysis simple to give you the
+                basic tools. In the example I allowed only the linear term to have a random intercept and
+                slopes, but given that we discovered that a second-order polynomial described the change
+                in responses, we could redo the analysis and allow random intercepts and slopes for the
+                second-order polynomial also. To do these we would just have to specify these terms in the
+                random part of the model. If we were to do this it would make sense to add the random
+                components one at a time and test whether they have a significant impact on the model by
+                comparing the log-likelihood values or other fit indices.
+                   Also, the polynomials I have described are not the only ones that can be used. You could
+                test for a logarithmic trend over time, or even an exponential one.
+
+
+
+
+                                     CRAMMING SAM’S TIPS                           Growth models
+
+
+
+                     • Growth models are multilevel models in which changes in an outcome over time are modelled using potential growth patterns.
+                     • These growth patterns can be linear, quadratic, cubic, logarithmic, exponential, or anything you like really.
+                     • The hierarchy in the data is that time points are nested within people (or other entities). As such, it’s a way of analysing
+                       repeated-measures data that have a hierarchical structure.
+                     • The anova() function can be used to compare the overall fit of hierarchical models. The resulting change in the log-likelihood
+                       and the significance of this change can be used to ascertain if the fit has been improved (a significant change equates to a
+                       significant improvement). The AIC and BIC can also be compared across models (but not significance tested).
+                     • The fixed effects tell you whether the growth functions that you have entered into the model significantly predict the outcome.
+                       If the p-value is less than .05 then the effect is significant.
+                     • The intervals() function can be used to get confidence intervals for model parameters. These intervals can tell us how much
+                       intercepts and slopes varied over our level 1 variable, and whether this variance is significant (if the interval does not cross
+                       zero, it is significant).
+                     • An autoregressive covariance structure, AR(1), is often assumed in time course data such as that in growth models.
+
+
+
+
+                                   L a b c o a t L e n i ’ s Real Research 19.1                         A fertile gesture 3
+
+
+                    Miller, G., Tybur, J. M., & Jordan, D. B. (2007). Evolution and Human Behavior, 28, 375–381.
+
+                    Most female mammals experience a phase of ‘estrus’ during which they are more sexually receptive, procep-
+                    tive, selective and attractive. As such, the evolutionary benefit to this phase is believed to be to attract mates
+                    of superior genetic stock. However, some people have argued that this important phase became uniquely lost
+                    or hidden in human females. Testing these evolutionary ideas is exceptionally difficult, but Geoffrey Miller and
+                    his colleagues came up with an incredibly elegant piece of research that did just that. They reasoned that if the
+                    ‘hidden-estrus’ theory is incorrect then men should find women most attractive during the fertile phase of their
+                    menstrual cycle compared to the pre-fertile (menstrual) and post-fertile (luteal) phase.
+
+                                                                                                                                        (Continued)
+
+
+
+
+19-Field_R-4368-Ch-19.indd 905                                                                                                                 29/02/2012 6:00:49 PM
+

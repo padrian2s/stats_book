@@ -1,0 +1,59 @@
+     700                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Table 16.1   Data from OCD.dat
+
+                                                            DV 1: Actions                                 DV 2: Thoughts
+                                  Group:        CBT (1)          BT (2)           NT (3)   CBT (1)               BT (2)               NT (3)
+                                                 5                4                4       14                   14                   13
+                                                 5                4                5       11                   15                   15
+                                                 4                1                5       16                   13                   14
+                                                 4                1                4       13                   14                   14
+                                                 5                4                6       12                   15                   13
+                                                 3                6                4       14                   19                   20
+                                                 7                5                7       12                   13                   13
+                                                 6                5                4       15                   18                   16
+                                                 6                2                6       16                   14                   14
+                                                 4                5                5       11                   17                   18
+
+                                  X              4.90             3.70             5.00    13.40                15.20                15.00
+
+                                  s              1.20             1.77             1.05     1.90                  2.10                 2.36
+                                  s2
+                                                 1.43             3.12             1.11     3.60                  4.40                 5.56
+
+                                                        X grand(Actions) = 4.53                    X grand(Thoughts) = 14.53
+                                                         2                                          2
+                                                        sgrand(Actions) = 2.1195                   sgrand(Thoughts) = 4.8780
+
+
+
+
+                                   The data are in Table 16.1 and can be found in the file OCD.dat. Participants belonged
+                                 to group 1 (CBT), group 2 (BT) or group 3 (NT), and within these groups all participants
+                                 had both actions and thoughts measured.
+
+
+
+                                 16.4. Theory of MANOVA 3
+                                 The theory of MANOVA is very complex to understand without knowing matrix algebra,
+                                 and frankly matrix algebra is way beyond the scope of this book (those with maths brains
+                                 can consult Namboodiri, 1984; Stevens, 2002). However, I intend to give a flavour of the
+                                 conceptual basis of MANOVA, using matrices, without requiring you to understand exactly
+                                 how those matrices are used. Those interested in the exact underlying theory of MANOVA
+                                 should read Bray and Maxwell’s (1985) superb monograph.
+
+
+
+                                  16.4.1.   Introduction to matrices 3
+                                 A matrix is simply a collection of numbers arranged in columns and rows. In fact, through-
+                                 out this book you have been using matrices: every dataframe you have created is a matrix
+                                 but with names for each column. In dataframes we have numbers arranged in columns and
+                                 rows and this is a matrix. A matrix can have many columns and many rows and we usually
+                                 specify the dimensions of the matrix using numbers. So, a 2 × 3 matrix is a matrix with
+
+
+
+
+16-Field_R-4368-Ch-16.indd 700                                                                                                                   29/02/2012 6:33:25 PM
+

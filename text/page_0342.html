@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Interpretarea detaliată a coeficienților dummy — Mediile pe grupuri</h2>
+  <p>Pagina interpretează fiecare coeficient dummy ca diferență între mediile grupurilor. Se arată calculul explicit al diferențelor și semnificația lor.</p>
+
+  <div class="highlight-box">
+    <strong>Mediile pe grupuri (Output 7.12):</strong> Crusty: -0.966; Indie Kid: -0.964; Metaller: -0.526; No Musical Affiliation: -0.554. Coeficientul b = diferența față de bază.
+  </div>
+  <div class="highlight-box">
+    <strong>Verificarea:</strong> Crusty vs. NMA: (-0.966) - (-0.554) = -0.412 = b din output. Indie vs. NMA: (-0.964) - (-0.554) = -0.410. Metaller vs. NMA: (-0.526) - (-0.554) = 0.028.
+  </div>
+  <div class="highlight-box">
+    <strong>Concluzii:</strong> Crusties și indie kids devin semnificativ mai „puțin igienici" decât cei fără afiliere muzicală. Metalliștii nu diferă semnificativ de cei fără afiliere.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Coeficienții b sunt exact diferențele dintre mediile grupurilor. Crusties (b = -0.412) și indie kids (b = -0.410) au o scădere semnificativ mai mare a igienei comparativ cu grupul de referință. Metalliștii (b = 0.028, nesemnificativ) nu diferă de grupul de referință.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testul t al fiecărui coeficient dummy este echivalent cu un test t independent care compară două medii de grup. Aceasta demonstrează legătura fundamentală dintre regresie și testele t — sunt cazuri speciale ale aceluiași cadru general (modelul liniar general).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți tapply(variabila, factor, mean, na.rm=TRUE) pentru a calcula mediile pe grupuri și a verifica interpretarea. Codarea dummy face legătura între regresie și ANOVA — aceleași rezultate pot fi obținute prin ambele metode.</p>
+    </div>
+  </div>
+</div>

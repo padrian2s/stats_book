@@ -1,0 +1,58 @@
+     502                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 (none and 4 pints). As such, we have two predictor variables, each with two levels. All of
+                                 the general linear models we’ve considered in this book take the general form of:
+
+                                   outcomei = (mod el) + errori
+
+                                 For example, when we encountered multiple regression in Chapter 7 we saw that this
+                                 model was written as (see equation (7.9)):
+
+                                   Yi = (b0 + b1 X1i + b2 X 2 i + … + bn X ni ) + ε i
+
+                                 Also, when we came across one-way ANOVA, we adapted this regression model to concep-
+                                 tualize our Viagra example, as (see equation (10.2)):
+
+                                   libidoi = (b0 + b2 high i + b1low i ) + ε i
+
+                                 In this model, the high and low variables were dummy variables (i.e., variables that can
+                                 take only values of 0 or 1). In our current example, we have two variables: gender (male or
+                                 female) and alcohol (none and 4 pints). We can code each of these with zeros and ones; for
+                                 example, we could code gender as male = 0, female = 1, and we could code the alcohol
+                                 variable as 0 = none, 1 = 4 pints. We could then directly copy the model we had in one-
+                                 way ANOVA:
+                                   attractiveness i = (b0 + b1genderi + b2 alcoholi ) + ε i
+
+                                 However, this model does not consider the interaction between gender and alcohol. If we
+                                 want to include this term too, then the model simply extends to become (first expressed
+                                 generally and then in terms of this specific example):
+
+                                   attractiveness i = (b0 + b1 Ai + b2 Bi + b3 ABi ) + ε i
+                                   attractiveness i = (b0 + b1genderi + b2 alcoholi + b3 interaction i ) + ε i
+                                                                                                                                            (12.1)
+
+                                 The question is: how do we code the interaction term? The interaction term represents the
+                                 combined effect of alcohol and gender; to get any interaction term in regression you simply
+                                 multiply the variables involved. This is why you see interaction terms written as gender ×
+                                 alcohol, because in regression terms the interaction variable literally is the two variables
+                                 multiplied by each other. Table 12.2 shows the resulting variables for the regression (note
+                                 that the interaction variable is simply the value of the gender dummy variable multiplied
+                                 by the value of the alcohol dummy variable). So, for example, a male receiving 4 pints of
+                                 alcohol would have a value of 0 for the gender variable, 1 for the alcohol variable and 0
+                                 for the interaction variable. The group means for the various combinations of gender and
+                                 alcohol are also included because they’ll come in useful in due course.
+
+                                 Table 12.2   Coding scheme for factorial ANOVA
+
+                                  Gender       Alcohol         Dummy (Gender)           Dummy (Alcohol)           Interaction             Mean
+                                  Male         None                      0                     0                          0              66.875
+                                  Male         4 Pints                   0                     1                          0              35.625
+                                  Female       None                      1                     0                          0              60.625
+                                  Female       4 Pints                   1                     1                          1              57.500
+
+
+
+
+12-Field_R-4368-Ch-12.indd 502                                                                                                                    29/02/2012 6:31:20 PM
+

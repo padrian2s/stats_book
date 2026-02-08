@@ -1,0 +1,62 @@
+     404                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 We know that the intercept is equal to the mean of the base category and that for the low-
+                                 dose group the predicted value should be the mean libido for a low dose. Therefore the
+                                 model can be reduced to:
+
+                                   libidoi = b0 + b1
+                                      X low = X placebo + b1
+                                        b1 = X low − X placebo
+
+                                 Hence, b1 represents the difference between the means of the low-dose group and the
+                                 placebo group. This form of dummy variable coding is the simplest form, but as we will
+                                 see later, there are other ways in which variables can be coded to test specific hypotheses.
+                                 These alternative coding schemes are known as contrasts (see section 10.4.2). The idea
+                                 behind contrasts is that you code the dummy variables in such a way that the b-values rep-
+                                 resent differences between groups that you are interested in testing.
+
+
+                                                                 SELF-TEST
+
+                                                                 ü To illustrate exactly what is going on I have created a
+                                                                   file called dummy.dat. This file contains the Viagra
+                                                                   data but with two additional variables (dummy1
+                                                                   and dummy2) that specify to which group a data
+                                                                   point belongs (as in Table 10.2). Access this file
+                                                                   and run multiple regression analysis using libido
+                                                                   as the outcome and dummy1 and dummy2
+                                                                   as the predictors. If you’re stuck on how to run
+                                                                   the regression then read Chapter 7 again (these
+                                                                   chapters are ordered for a reason).
+
+
+
+                                    The resulting analysis is shown in Output 10.1. It might be a good idea to remind your-
+                                 self of the group means from Table 10.1. The first thing to notice is that, just as in the
+                                 regression chapter, an ANOVA has been used to test the overall fit of the model. This test
+                                 is significant, F(2, 12) = 5.12, p < .05. Given that our model represents the group differ-
+                                 ences, this ANOVA tells us that using group means to predict scores is significantly better
+                                 than using the overall mean: in other words, the group means are significantly different.
+                                    In terms of the regression coefficients, bs, the constant is equal to the mean of the base
+                                 category (the placebo group). The regression coefficient for the first dummy variable (b2)
+                                 is equal to the difference between the means of the high-dose group and the placebo group
+                                 (5.0 − 2.2 = 2.8). Finally, the regression coefficient for the second dummy variable (b1) is
+                                 equal to the difference between the means of the low-dose group and the placebo group
+                                 (3.2 − 2.2 = 1). This analysis demonstrates how the regression model represents the three-
+                                 group situation. We can see from the significance values of the t-tests that the difference
+                                 between the high-dose group and the placebo group (b2) is significant because p < .05.
+                                 The difference between the low-dose and the placebo group is not, however, significant
+                                 (p = .282).
+                                 Coefficients:
+                                             Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)   2.2000     0.6272   3.508 0.00432 **
+                                 dummy1        2.8000     0.8869   3.157 0.00827 **
+                                 dummy2        1.0000     0.8869   1.127 0.28158
+                                 ---
+
+
+
+
+10-Field_R-4368-Ch-10.indd 404                                                                                                                     29/02/2012 6:16:32 PM
+

@@ -1,0 +1,72 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                             207
+
+
+                Table 6.1        Adverts watched and toffee purchases
+                 Participant:                                             1          2         3      4          5           Mean     s
+                 Adverts watched                                          5          4          4         6          8         5.4   1.67
+                 Packets bought                                           8          9         10     13         15           11.0   2.92
+
+
+
+                person bought during the next week. The data are in Table 6.1 as well as the mean and
+                standard deviation (s) of each variable.
+                   If there were a relationship between these two variables, then as one variable deviates
+                from its mean, the other variable should deviate from its mean in the same or the directly
+                opposite way. Figure 6.2 shows the data for each participant (light blue circles represent the
+                number of packets bought and dark blue circles represent the number of adverts watched);
+                the grey line is the average number of packets bought and the blue line is the average num-
+                ber of adverts watched. The vertical lines represent the differences (remember that these
+                differences are called deviations) between the observed values and the mean of the relevant
+                variable. The first thing to notice about Figure 6.2 is that there is a very similar pattern of
+                deviations for both variables. For the first three participants the observed values are below
+                the mean for both variables, for the last two people the observed values are above the mean
+                for both variables. This pattern is indicative of a potential relationship between the two
+                variables (because it seems that if a person’s score is below the mean for one variable then
+                their score for the other will also be below the mean).
+                   So, how do we calculate the exact similarity between the patterns of differences of the
+                two variables displayed in Figure 6.2? One possibility is to calculate the total amount of
+                deviation but we would have the same problem as in the single variable case: the positive
+                and negative deviations would cancel out (see section 2.4.1). Also, by simply adding the
+                deviations, we would gain little insight into the relationship between the variables. Now, in
+                the single variable case, we squared the deviations to eliminate the problem of positive and
+                negative deviations cancelling out each other. When there are two variables, rather than
+                squaring each deviation, we can multiply the deviation for one variable by the correspond-
+                ing deviation for the second variable. If both deviations are positive or negative then this
+                will give us a positive value (indicative of the deviations being in the same direction), but
+
+
+                                                                                                                                            FIGURE 6.2
+                                                                 14                                                                         Graphical display
+                                                                                                                                            of the differences
+                                                                                                                     +4
+                                                                 12                                       +2                                between the
+
+
+
+
+                                     Number of Adverts/Packets
+                                                                                                                         Packets            observed data and
+                                                                                     −2         −1                                          the means of two
+                                                                 10        −3
+                                                                                                                                            variables
+                                                                 8
+                                                                                                                 +2.6
+                                                                 6                                        +0.6
+                                                                                                                         Adverts
+                                                                          −0.4
+                                                                                     −1.4      −1.4
+                                                                 4
+
+
+                                                                 2
+
+
+                                                                 0
+                                                                      1          2             3      4          5
+                                                                                            Person
+
+
+
+
+06-Field_R-4368-Ch-06.indd 207                                                                                                                     28/02/2012 6:03:03 PM
+

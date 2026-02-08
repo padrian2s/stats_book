@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Mediile pătratelor și testul F în regresie</h2>
+  <p>Pagina explică modul în care se calculează raportul F prin împărțirea sumelor pătratelor la gradele de libertate pentru a obține mediile pătratelor (mean squares), și cum se interpretează testul F.</p>
+
+  <div class="highlight-box">
+    <strong>F = MSM / MSR</strong>: Raportul F compară media pătratelor modelului (MSM) cu media pătratelor reziduurilor (MSR). Un F mare (mai mare decât 1) indică un model bun. Gradele de libertate: pentru MSM = numărul de variabile din model; pentru MSR = N - numărul de parametri estimați.
+  </div>
+  <div class="definition-box">
+    <strong>Evaluarea predictorilor individuali (secțiunea 7.2.4):</strong> Fiecare coeficient b din model este testat individual cu un test t. Un coeficient b = 0 ar însemna că predictorul nu contribuie la predicție (linia este plată). Testul t verifică dacă b este semnificativ diferit de 0.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>MSM și MSR sunt versiuni „ajustate" ale sumelor pătratelor, ținând cont de câte valori au fost adunate (gradele de libertate). F = MSM/MSR. Un model bun are F mare: explicația e mai mare decât eroarea. Pentru evaluarea fiecărui predictor individual, se folosește testul t, care compară b cu 0.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distincția între testul F (modelul global) și testul t (fiecare predictor) este esențială. F-ul vă spune dacă modelul în ansamblu prezice bine; testul t vă spune dacă un predictor specific contribuie semnificativ. Un b = 0 înseamnă „nicio schimbare în rezultat când predictorul se schimbă" — linia este plată.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>În practică, verificați mai întâi testul F global. Dacă F nu este semnificativ, întregul model este inutil. Dacă F este semnificativ, examinați fiecare predictor cu testul t pentru a vedea care contribuie efectiv la predicție.</p>
+    </div>
+  </div>
+</div>

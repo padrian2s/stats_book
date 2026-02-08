@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Coeficienți standardizați (beta) și funcția lm.beta()</h2>
+  <p>Pagina introduce coeficienții standardizați (beta) obținuți cu lm.beta() din pachetul QuantPsyc. Aceștia permit compararea directă a importanței predictorilor.</p>
+
+  <div class="highlight-box">
+    <strong>Coeficienții standardizați:</strong> adverts: β = 0.511; airplay: β = 0.512; attract: β = 0.192. Publicitatea și airplay au importanță aproape identică; atractivitatea este mai puțin importantă.
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretarea beta:</strong> β indică câte deviații standard se schimbă rezultatul pentru o schimbare de o deviație standard în predictor. Exemplu: β = 0.511 (adverts) → o creștere de 1 SD în publicitate (485.655£) produce creștere de 0.511 SD în vânzări (41.240 albume).
+  </div>
+  <div class="highlight-box">
+    <strong>Cod R:</strong> lm.beta(albumSales.3) — returnează coeficienții standardizați pentru model.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Coeficienții standardizați rezolvă problema comparabilității: fiind în unități de deviație standard, pot fi comparați direct. Airplay (β = 0.512) și adverts (β = 0.511) au impact aproape identic, în timp ce attract (β = 0.192) are impact mult mai mic. Aceasta contrazice impresia din b-urile nestandardizate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>β standardizat este coeficientul b multiplicat cu raportul deviațiilor standard ale predictorului și rezultatului. Valorile absolute mai mari indică predictori mai importanți. β poate varia între -1 și 1 (aproximativ). Funcția lm.beta() calculează automat aceste valori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Raportați întotdeauna atât b-urile nestandardizate (pentru interpretare practică) cât și beta standardizate (pentru importanța relativă). Folosiți beta pentru a răspunde „Care predictor contează cel mai mult?" și b nestandardizat pentru „Cât de mult se schimbă rezultatul concret?"</p>
+    </div>
+  </div>
+</div>

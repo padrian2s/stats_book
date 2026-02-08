@@ -1,0 +1,39 @@
+     748                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                       general analysis to determine whether there are overall group differences along these
+                                       five measures; (2) look at the scale-by-scale analyses of group differences produced
+                                       in the output and interpret the results accordingly; (3) select contrasts that test the
+                                       hypothesis that second and third years will score higher than first years on all scales;
+                                       (4) select tests that compare all groups to each other and briefly compare these results
+                                       with the contrasts; and (5) carry out a separate analysis in which you test whether a
+                                       combination of the measures can successfully discriminate the groups (comment only
+                                       briefly on this analysis). Include only those scales that revealed group differences
+                                       for the contrasts. How do the results help you to explain the findings of your initial
+                                       analysis? The data are in the file psychology.dat. 4
+
+                                 Answers can be found on the companion website.
+
+
+
+                                 Further reading
+                                 Bray, J. H., & Maxwell, S. E. (1985). Multivariate analysis of variance. Sage University Paper Series
+                                    on Quantitative Applications in the social Sciences, 07-054. Newbury Park, CA: Sage. (This
+                                    monograph on MANOVA is superb: I cannot recommend anything better.)
+                                 Huberty, C. J., & Morris, J. D. (1989). Multivariate analysis versus multiple univariate analysis.
+                                    Psychological Bulletin, 105(2), 302–308.
+
+
+
+
+                                 Interesting real research
+                                 Marzillier, S. L., & Davey, G. C. L. (2005). Anxiety and disgust: Evidence
+                                                                              ��������������������������������������������������������
+                                                                                                             for a unidirectional rela-
+                                   tionship. Cognition and Emotion, 19(5), 729–750.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 748                                                                                                                   29/02/2012 6:33:52 PM
+

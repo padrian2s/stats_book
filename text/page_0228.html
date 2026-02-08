@@ -1,0 +1,29 @@
+<div class="page-content">
+  <h2>Reguli pentru Transformarea Datelor</h2>
+  <p>Pagina discută regulile și limitările transformărilor de date, inclusiv consistența transformărilor între variabile.</p>
+  <div class="highlight-box">
+    <strong>Reguli pentru transformări:</strong>
+    <ul>
+      <li>Încercați transformările în ordinea agresivității: rădăcină pătrată → logaritm → reciprocă</li>
+      <li>Dacă prima nu funcționează, încercați-o pe următoarea</li>
+      <li>Aplicați ACEEAȘI transformare tuturor variabilelor dacă comparați diferențe între ele</li>
+      <li>Verificați normalitatea DUPĂ transformare</li>
+      <li>Transformarea poate crea probleme noi (de ex., o distribuție simetrică poate deveni asimetrică)</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Transformările nu sunt o soluție magică — ele pot rezolva o problemă dar pot crea alta. O distribuție ușor simetrică poate deveni asimetrică negativ după transformare logaritmică. Este esențial să verificați rezultatul și să evaluați dacă beneficiile depășesc costurile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Consistența transformărilor este crucială: dacă transformați variabila dependentă, trebuie să transformați toate variabilele dependente la fel. Altfel, comparațiile nu sunt valide deoarece variabilele sunt pe scale diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>O alternativă modernă la transformări este utilizarea testelor robuste sau a bootstrap-ului, care nu necesită normalitate. Aceste metode sunt din ce în ce mai acceptate și mai ușor de implementat în R.</p>
+    </div>
+  </div>
+</div>

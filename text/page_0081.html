@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Intervalele de incredere - vizualizare (Sectiunea 2.5.2, Figura 2.8)</h2>
+  <p>Figura 2.8 prezinta intervalele de incredere ale numarului de spermatozoizi la prepelitele japoneze pentru 50 de esantioane diferite. Majoritatea intervalelor contin media adevarata a populatiei, dar cateva nu.</p>
+
+  <div class="figure-box">
+    <strong>Figura 2.8</strong>: 50 de esantioane cu intervalele lor de incredere (axa orizontala = numar de spermatozoizi in milioane, axa verticala = numarul esantionului). Cateva intervale nu contin media adevarata, ilustrand faptul ca 5% din CI de 95% nu vor contine valoarea reala.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formulele CI</strong>: Limita inferioara = X-bara - (1.96 x SE); Limita superioara = X-bara + (1.96 x SE). Media este intotdeauna in centrul intervalului de incredere.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Daca media reprezinta bine media adevarata, CI va fi ingust. Un CI larg indica ca media esantionului poate fi departe de media adevarata. CI-urile apar frecvent in toata cartea si sunt esentiale pentru interpretarea rezultatelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Se foloseste eroarea standard (nu deviatia standard) in calculul CI deoarece ne intereseaza variabilitatea mediilor esantioanelor, nu variabilitatea observatiilor individuale. CI-ul este centrat pe media esantionului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, functia t.test(x)$conf.int returneaza direct CI de 95%. Graficele cu error bars (bare de eroare) afiseaza de obicei CI de 95%, nu deviatia standard.</p>
+    </div>
+  </div>
+</div>

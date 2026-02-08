@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="nonparametric-tests">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste Non-Parametrice — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="nonparametric-tests"] {
+      --sim-primary: #8b5cf6;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #7c3aed;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #8b5cf6);
+    }
+    .tab-bar { display: flex; gap: 0; background: #fff; border-radius: 8px 8px 0 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow-x: auto; }
+    .tab-btn { flex: 1; padding: 12px 16px; border: none; background: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #6b7280; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; font-family: inherit; }
+    .tab-btn:hover { color: #1f2937; background: #f9fafb; }
+    .tab-btn.active { border-bottom-color: var(--sim-primary); color: var(--sim-primary-dark); background: #fff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .data-col label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; color: #374151; }
+    .data-col textarea { width: 100%; min-height: 80px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; resize: vertical; box-sizing: border-box; }
+    .data-col textarea:focus { outline: none; border-color: var(--sim-primary); box-shadow: 0 0 0 3px var(--sim-primary-light); }
+    .rank-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 12px 0; }
+    .rank-table th { background: var(--sim-primary); color: #fff; padding: 8px 10px; text-align: center; font-weight: 600; }
+    .rank-table td { padding: 6px 10px; border-bottom: 1px solid #e5e7eb; text-align: center; color: #374151; }
+    .rank-table tr:nth-child(even) td { background: #f9fafb; }
+    .rank-table .grp-a { background: rgba(59,130,246,0.08); }
+    .rank-table .grp-b { background: rgba(239,68,68,0.08); }
+    .rank-table .grp-c { background: rgba(16,185,129,0.08); }
+    .result-box { background: #f9fafb; border-radius: 8px; padding: 16px; margin: 12px 0; border-left: 3px solid var(--sim-primary); }
+    .result-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: #111827; }
+    .result-line { font-size: 0.88rem; color: #374151; margin: 4px 0; font-family: var(--font-code); }
+    .result-line .val { font-weight: 700; color: var(--sim-primary-dark); }
+    .result-line .sig { font-weight: 700; }
+    .sig-yes { color: #dc2626; }
+    .sig-no { color: #059669; }
+    .compare-box { background: #fffbeb; border-radius: 8px; padding: 16px; margin: 12px 0; border-left: 3px solid #f59e0b; }
+    .compare-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: #92400e; }
+    .guidance-box { background: #ede9fe; border-radius: 8px; padding: 16px; margin: 12px 0; }
+    .guidance-box h4 { margin: 0 0 6px; font-size: 0.9rem; color: #5b21b6; }
+    .guidance-box p { margin: 0; font-size: 0.85rem; color: #4c1d95; line-height: 1.6; }
+    .data-col-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Teste Non-Parametrice</h1>
+    <p class="sim-subtitle">Exploreaza alternativele non-parametrice la testele clasice: Mann-Whitney U, Wilcoxon, Kruskal-Wallis si Friedman</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Testele non-parametrice nu presupun o distributie normala a datelor. Sunt ideale pentru esantioane mici, date ordinale sau distributii asimetrice. Acest simulator compara fiecare test non-parametric cu echivalentul sau parametric.</p>
+    </div>
+
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-item"><div class="stat-value" id="stat-test">--</div><div class="stat-label">Statistica Test</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-z">--</div><div class="stat-label">z / H / &#967;&#178;</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-p">--</div><div class="stat-label">p-value</div></div>
+      <div class="stat-item"><div class="stat-value" id="stat-dec">--</div><div class="stat-label">Decizie (&#945;=0.05)</div></div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="mann-whitney">Mann-Whitney U</button>
+      <button class="tab-btn" data-tab="wilcoxon">Wilcoxon Signed-Rank</button>
+      <button class="tab-btn" data-tab="kruskal">Kruskal-Wallis</button>
+      <button class="tab-btn" data-tab="friedman">Friedman</button>
+    </div>
+
+    <div class="controls-panel" style="border-radius: 0 0 8px 8px; margin-bottom: 24px;">
+
+      <!-- TAB 1: Mann-Whitney U -->
+      <div class="tab-content active" id="tab-mann-whitney">
+        <div class="data-grid">
+          <div class="data-col">
+            <label>Grupul A (cate o valoare pe rand):</label>
+            <textarea id="mw-group-a">12
+15
+18
+14
+16
+11</textarea>
+          </div>
+          <div class="data-col">
+            <label>Grupul B (cate o valoare pe rand):</label>
+            <textarea id="mw-group-b">22
+25
+19
+23
+21
+20</textarea>
+          </div>
+        </div>
+        <div class="sim-btn-group">
+          <button class="sim-btn sim-btn-primary" id="mw-calc">Calculeaza Mann-Whitney U</button>
+          <button class="sim-btn sim-btn-secondary" id="mw-gen">Genereaza date aleatorii</button>
+        </div>
+        <div id="mw-results"></div>
+        <div class="guidance-box">
+          <h4>Cand folosim Mann-Whitney U?</h4>
+          <p>Cand comparam doua grupuri independente si datele nu sunt normal distribuite, sau sunt ordinale. Este alternativa non-parametrica la testul t independent.</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: Wilcoxon Signed-Rank -->
+      <div class="tab-content" id="tab-wilcoxon">
+        <div class="data-grid">
+          <div class="data-col">
+            <label>Inainte (pre-test):</label>
+            <textarea id="wil-before">45
+52
+38
+60
+42
+55
+48</textarea>
+          </div>
+          <div class="data-col">
+            <label>Dupa (post-test):</label>
+            <textarea id="wil-after">50
+58
+40
+65
+48
+58
+55</textarea>
+          </div>
+        </div>
+        <div class="sim-btn-group">
+          <button class="sim-btn sim-btn-primary" id="wil-calc">Calculeaza Wilcoxon</button>
+          <button class="sim-btn sim-btn-secondary" id="wil-gen">Genereaza date aleatorii</button>
+        </div>
+        <div id="wil-results"></div>
+        <div class="guidance-box">
+          <h4>Cand folosim Wilcoxon Signed-Rank?</h4>
+          <p>Cand avem masuratori pereche (acelasi subiect, doua conditii) si nu putem presupune normalitate. Este alternativa non-parametrica la testul t pentru esantioane pereche.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: Kruskal-Wallis -->
+      <div class="tab-content" id="tab-kruskal">
+        <div class="data-col-3">
+          <div class="data-col">
+            <label>Grupul 1:</label>
+            <textarea id="kw-g1">12
+14
+16
+13
+15</textarea>
+          </div>
+          <div class="data-col">
+            <label>Grupul 2:</label>
+            <textarea id="kw-g2">20
+22
+19
+21
+18</textarea>
+          </div>
+          <div class="data-col">
+            <label>Grupul 3:</label>
+            <textarea id="kw-g3">25
+28
+30
+27
+26</textarea>
+          </div>
+        </div>
+        <div class="sim-btn-group">
+          <button class="sim-btn sim-btn-primary" id="kw-calc">Calculeaza Kruskal-Wallis</button>
+          <button class="sim-btn sim-btn-secondary" id="kw-gen">Genereaza date aleatorii</button>
+        </div>
+        <div id="kw-results"></div>
+        <div class="guidance-box">
+          <h4>Cand folosim Kruskal-Wallis?</h4>
+          <p>Cand comparam trei sau mai multe grupuri independente si nu putem presupune normalitate sau omogenitatea variantelor. Este alternativa non-parametrica la ANOVA unifactoriala.</p>
+        </div>
+      </div>
+
+      <!-- TAB 4: Friedman -->
+      <div class="tab-content" id="tab-friedman">
+        <div class="data-col-3">
+          <div class="data-col">
+            <label>Conditia 1:</label>
+            <textarea id="fr-c1">5
+3
+6
+4
+7
+2</textarea>
+          </div>
+          <div class="data-col">
+            <label>Conditia 2:</label>
+            <textarea id="fr-c2">8
+6
+9
+7
+10
+5</textarea>
+          </div>
+          <div class="data-col">
+            <label>Conditia 3:</label>
+            <textarea id="fr-c3">10
+9
+12
+8
+11
+7</textarea>
+          </div>
+        </div>
+        <div class="sim-btn-group">
+          <button class="sim-btn sim-btn-primary" id="fr-calc">Calculeaza Friedman</button>
+          <button class="sim-btn sim-btn-secondary" id="fr-gen">Genereaza date aleatorii</button>
+        </div>
+        <div id="fr-results"></div>
+        <div class="guidance-box">
+          <h4>Cand folosim Friedman?</h4>
+          <p>Cand avem masuratori repetate pe aceleasi subiecte in 3+ conditii si datele nu sunt normal distribuite. Este alternativa non-parametrica la ANOVA cu masuratori repetate.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="420"></canvas>
+    </div>
+
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Selectati un tab si introduceti datele.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    // --- Utility functions ---
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0,8);
+      const e = document.createElement('div');
+      e.className = 'log-entry';
+      e.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(e);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function parseCol(id) {
+      return document.getElementById(id).value.trim().split(/\n+/).map(Number).filter(v => !isNaN(v));
+    }
+
+    function randNorm(mu, sd) {
+      let u = 0, v = 0;
+      while(u === 0) u = Math.random();
+      while(v === 0) v = Math.random();
+      return mu + sd * Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+    }
+
+    function fillTextarea(id, arr) {
+      document.getElementById(id).value = arr.map(v => v.toFixed(0)).join('\n');
+    }
+
+    function assignRanks(values) {
+      const indexed = values.map((v,i) => ({v, i}));
+      indexed.sort((a,b) => a.v - b.v);
+      const ranks = new Array(values.length);
+      let i = 0;
+      while(i < indexed.length) {
+        let j = i;
+        while(j < indexed.length && indexed[j].v === indexed[i].v) j++;
+        const avgRank = (i + 1 + j) / 2;
+        for(let k = i; k < j; k++) ranks[indexed[k].i] = avgRank;
+        i = j;
+      }
+      return ranks;
+    }
+
+    function normalCDF(z) {
+      const a1=0.254829592, a2=-0.284496736, a3=1.421413741, a4=-1.453152027, a5=1.061405429, p=0.3275911;
+      const sign = z < 0 ? -1 : 1;
+      const x = Math.abs(z);
+      const t = 1/(1+p*x);
+      const y = 1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+      return 0.5*(1+sign*y);
+    }
+
+    function pFromZ(z) { return 2*(1-normalCDF(Math.abs(z))); }
+
+    function chiSqCDF(x, k) {
+      if(x <= 0) return 0;
+      const half_k = k/2;
+      function lowerGamma(s, x) {
+        let sum = 0, term = 1/s;
+        for(let n = 1; n < 200; n++) { term *= x/(s+n); sum += term; }
+        return (Math.pow(x,s)*Math.exp(-x))*(1/s + sum);
+      }
+      function gamma(s) {
+        if(s === 1) return 1;
+        if(s === 0.5) return Math.sqrt(Math.PI);
+        return (s-1)*gamma(s-1);
+      }
+      return lowerGamma(half_k, x/2) / gamma(half_k);
+    }
+
+    function pFromChiSq(chi2, df) {
+      return Math.max(0, 1 - chiSqCDF(chi2, df));
+    }
+
+    function updateStats(testVal, testLabel, zOrH, zLabel, p) {
+      document.getElementById('stat-test').textContent = testVal;
+      document.getElementById('stat-z').textContent = zOrH;
+      document.getElementById('stat-p').textContent = p.toFixed(4);
+      document.getElementById('stat-dec').textContent = p < 0.05 ? 'Respingem H0' : 'Pastram H0';
+      document.getElementById('stat-dec').style.color = p < 0.05 ? '#dc2626' : '#059669';
+    }
+
+    // --- Tab switching ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        addLog('Tab schimbat: ' + this.textContent);
+      });
+    });
+
+    // --- Drawing helpers ---
+    function drawRankViz(allData, labels, colors) {
+      const W = canvas.width, H = canvas.height;
+      const pad = {top:40, right:40, bottom:50, left:60};
+      const pW = W - pad.left - pad.right;
+      const pH = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      // Combine all values with group info
+      const combined = [];
+      allData.forEach((grp, gi) => grp.forEach(v => combined.push({v, gi})));
+      combined.sort((a,b) => a.v - b.v);
+
+      const n = combined.length;
+      if(n === 0) return;
+
+      const minV = combined[0].v;
+      const maxV = combined[n-1].v;
+      const range = maxV - minV || 1;
+
+      // Draw axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + pH);
+      ctx.lineTo(pad.left + pW, pad.top + pH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + pH);
+      ctx.stroke();
+
+      // Title
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Vizualizarea rangurilor', W/2, 20);
+
+      // Draw each value as a positioned dot with rank
+      const dotR = Math.min(14, pW / (n * 2.5));
+      combined.forEach((item, idx) => {
+        const rank = idx + 1;
+        const x = pad.left + (idx + 0.5) / n * pW;
+        const yNorm = (item.v - minV) / range;
+        const y = pad.top + pH - yNorm * pH * 0.85 - pH * 0.05;
+
+        ctx.fillStyle = colors[item.gi];
+        ctx.beginPath();
+        ctx.arc(x, y, dotR, 0, 2*Math.PI);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold ' + Math.max(9, dotR - 2) + 'px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(rank, x, y);
+
+        // Value label below
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '10px system-ui';
+        ctx.textBaseline = 'top';
+        ctx.fillText(item.v.toFixed(1), x, y + dotR + 3);
+      });
+
+      // Legend
+      const legY = pad.top + pH + 25;
+      let legX = pad.left;
+      labels.forEach((lbl, i) => {
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(legX, legY, 12, 12);
+        ctx.fillStyle = '#374151';
+        ctx.font = '12px system-ui';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, legX + 16, legY + 6);
+        legX += ctx.measureText(lbl).width + 36;
+      });
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(18, pad.top + pH/2);
+      ctx.rotate(-Math.PI/2);
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Valoare', 0, 0);
+      ctx.restore();
+
+      // X-axis label
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('Rang (de la cel mai mic la cel mai mare)', W/2, H - 5);
+    }
+
+    // =================== MANN-WHITNEY U ===================
+    function calcMW() {
+      const a = parseCol('mw-group-a');
+      const b = parseCol('mw-group-b');
+      if(a.length < 2 || b.length < 2) { addLog('Eroare: Fiecare grup trebuie sa aiba cel putin 2 valori.'); return; }
+
+      const all = a.concat(b);
+      const ranks = assignRanks(all);
+      const n1 = a.length, n2 = b.length;
+      const R1 = ranks.slice(0, n1).reduce((s,v) => s+v, 0);
+      const R2 = ranks.slice(n1).reduce((s,v) => s+v, 0);
+      const U1 = n1*n2 + n1*(n1+1)/2 - R1;
+      const U2 = n1*n2 + n2*(n2+1)/2 - R2;
+      const U = Math.min(U1, U2);
+      const muU = n1*n2/2;
+      const sigU = Math.sqrt(n1*n2*(n1+n2+1)/12);
+      const z = (U - muU) / sigU;
+      const p = pFromZ(z);
+
+      // Parametric comparison: independent t-test
+      const meanA = a.reduce((s,v)=>s+v,0)/n1;
+      const meanB = b.reduce((s,v)=>s+v,0)/n2;
+      const varA = a.reduce((s,v)=>s+(v-meanA)**2,0)/(n1-1);
+      const varB = b.reduce((s,v)=>s+(v-meanB)**2,0)/(n2-1);
+      const sp = Math.sqrt(((n1-1)*varA + (n2-1)*varB) / (n1+n2-2));
+      const tVal = (meanA - meanB) / (sp * Math.sqrt(1/n1 + 1/n2));
+
+      updateStats('U = ' + U.toFixed(1), 'U', z.toFixed(3), 'z', p);
+
+      // Build rank table
+      let html = '<div class="result-box"><h4>Procesul de clasificare (Ranking)</h4>';
+      html += '<table class="rank-table"><tr><th>Valoare</th><th>Grup</th><th>Rang</th></tr>';
+      const indexed = all.map((v,i) => ({v, g: i < n1 ? 'A' : 'B', rank: ranks[i]}));
+      indexed.sort((a,b) => a.v - b.v);
+      indexed.forEach(item => {
+        const cls = item.g === 'A' ? 'grp-a' : 'grp-b';
+        html += '<tr class="' + cls + '"><td>' + item.v + '</td><td>Grup ' + item.g + '</td><td>' + item.rank.toFixed(1) + '</td></tr>';
+      });
+      html += '</table>';
+      html += '<div class="result-line">Suma rangurilor Grup A (R1): <span class="val">' + R1.toFixed(1) + '</span></div>';
+      html += '<div class="result-line">Suma rangurilor Grup B (R2): <span class="val">' + R2.toFixed(1) + '</span></div>';
+      html += '</div>';
+
+      html += '<div class="result-box"><h4>Rezultate Mann-Whitney U</h4>';
+      html += '<div class="result-line">U = <span class="val">' + U.toFixed(2) + '</span></div>';
+      html += '<div class="result-line">z = <span class="val">' + z.toFixed(4) + '</span></div>';
+      html += '<div class="result-line">p = <span class="val ' + (p<0.05?'sig-yes':'sig-no') + '">' + p.toFixed(4) + '</span> ' + (p<0.05?'(semnificativ)':'(nesemnificativ)') + '</div>';
+      html += '</div>';
+
+      html += '<div class="compare-box"><h4>Comparatie cu testul t independent</h4>';
+      html += '<div class="result-line">t = <span class="val">' + tVal.toFixed(4) + '</span>, df = ' + (n1+n2-2) + '</div>';
+      html += '<div class="result-line">Media A = ' + meanA.toFixed(2) + ', Media B = ' + meanB.toFixed(2) + '</div>';
+      html += '<p style="font-size:0.82rem;color:#92400e;margin:8px 0 0;">Testul t presupune normalitate si variante egale. Mann-Whitney U nu necesita aceste presupuneri.</p>';
+      html += '</div>';
+
+      document.getElementById('mw-results').innerHTML = html;
+      drawRankViz([a, b], ['Grup A', 'Grup B'], ['#3b82f6', '#ef4444']);
+      addLog('Mann-Whitney U calculat: U=' + U.toFixed(2) + ', z=' + z.toFixed(4) + ', p=' + p.toFixed(4));
+    }
+
+    document.getElementById('mw-calc').addEventListener('click', calcMW);
+    document.getElementById('mw-gen').addEventListener('click', function() {
+      const a = Array.from({length: 8}, () => Math.round(randNorm(20, 5)));
+      const b = Array.from({length: 8}, () => Math.round(randNorm(28, 5)));
+      fillTextarea('mw-group-a', a);
+      fillTextarea('mw-group-b', b);
+      addLog('Date aleatorii generate pentru Mann-Whitney U.');
+    });
+
+    // =================== WILCOXON SIGNED-RANK ===================
+    function calcWilcoxon() {
+      const before = parseCol('wil-before');
+      const after = parseCol('wil-after');
+      if(before.length < 3 || before.length !== after.length) {
+        addLog('Eroare: Coloanele trebuie sa aiba acelasi numar de valori (minim 3).'); return;
+      }
+
+      const n = before.length;
+      const diffs = before.map((v,i) => after[i] - v);
+      const nonZero = diffs.map((d,i) => ({d, i})).filter(x => x.d !== 0);
+      const absDiffs = nonZero.map(x => Math.abs(x.d));
+      const ranks = assignRanks(absDiffs);
+
+      let Tplus = 0, Tminus = 0;
+      nonZero.forEach((x, i) => {
+        if(x.d > 0) Tplus += ranks[i];
+        else Tminus += ranks[i];
+      });
+
+      const nn = nonZero.length;
+      const T = Math.min(Tplus, Tminus);
+      const muT = nn*(nn+1)/4;
+      const sigT = Math.sqrt(nn*(nn+1)*(2*nn+1)/24);
+      const z = sigT > 0 ? (T - muT) / sigT : 0;
+      const p = pFromZ(z);
+
+      // Parametric comparison: paired t-test
+      const meanD = diffs.reduce((s,v)=>s+v,0)/n;
+      const sdD = Math.sqrt(diffs.reduce((s,v)=>s+(v-meanD)**2,0)/(n-1));
+      const tVal = meanD / (sdD / Math.sqrt(n));
+
+      updateStats('T = ' + T.toFixed(1), 'T', z.toFixed(3), 'z', p);
+
+      let html = '<div class="result-box"><h4>Diferente si ranguri</h4>';
+      html += '<table class="rank-table"><tr><th>Subiect</th><th>Inainte</th><th>Dupa</th><th>Diferenta</th><th>|Diferenta|</th><th>Rang</th><th>Semn</th></tr>';
+      diffs.forEach((d, i) => {
+        const nzIdx = nonZero.findIndex(x => x.i === i);
+        const rank = nzIdx >= 0 ? ranks[nzIdx].toFixed(1) : '-';
+        const sign = d > 0 ? '+' : d < 0 ? '-' : '0';
+        html += '<tr><td>' + (i+1) + '</td><td>' + before[i] + '</td><td>' + after[i] + '</td><td>' + d.toFixed(1) + '</td><td>' + Math.abs(d).toFixed(1) + '</td><td>' + rank + '</td><td>' + sign + '</td></tr>';
+      });
+      html += '</table>';
+      html += '<div class="result-line">T+ = <span class="val">' + Tplus.toFixed(1) + '</span>, T- = <span class="val">' + Tminus.toFixed(1) + '</span></div>';
+      html += '</div>';
+
+      html += '<div class="result-box"><h4>Rezultate Wilcoxon Signed-Rank</h4>';
+      html += '<div class="result-line">T = <span class="val">' + T.toFixed(2) + '</span> (min(T+, T-))</div>';
+      html += '<div class="result-line">z = <span class="val">' + z.toFixed(4) + '</span></div>';
+      html += '<div class="result-line">p = <span class="val ' + (p<0.05?'sig-yes':'sig-no') + '">' + p.toFixed(4) + '</span> ' + (p<0.05?'(semnificativ)':'(nesemnificativ)') + '</div>';
+      html += '</div>';
+
+      html += '<div class="compare-box"><h4>Comparatie cu testul t pereche</h4>';
+      html += '<div class="result-line">t = <span class="val">' + tVal.toFixed(4) + '</span>, df = ' + (n-1) + '</div>';
+      html += '<div class="result-line">Media diferentelor = ' + meanD.toFixed(2) + ', SD = ' + sdD.toFixed(2) + '</div>';
+      html += '<p style="font-size:0.82rem;color:#92400e;margin:8px 0 0;">Testul t pereche presupune ca diferentele sunt normal distribuite. Wilcoxon foloseste doar ranguri.</p>';
+      html += '</div>';
+
+      document.getElementById('wil-results').innerHTML = html;
+      drawRankViz([before, after], ['Inainte', 'Dupa'], ['#6366f1', '#f59e0b']);
+      addLog('Wilcoxon calculat: T=' + T.toFixed(2) + ', z=' + z.toFixed(4) + ', p=' + p.toFixed(4));
+    }
+
+    document.getElementById('wil-calc').addEventListener('click', calcWilcoxon);
+    document.getElementById('wil-gen').addEventListener('click', function() {
+      const base = Array.from({length: 8}, () => Math.round(randNorm(50, 10)));
+      const after = base.map(v => Math.round(v + randNorm(5, 4)));
+      fillTextarea('wil-before', base);
+      fillTextarea('wil-after', after);
+      addLog('Date aleatorii generate pentru Wilcoxon.');
+    });
+
+    // =================== KRUSKAL-WALLIS ===================
+    function calcKW() {
+      const g1 = parseCol('kw-g1');
+      const g2 = parseCol('kw-g2');
+      const g3 = parseCol('kw-g3');
+      if(g1.length < 2 || g2.length < 2 || g3.length < 2) { addLog('Eroare: Fiecare grup trebuie sa aiba cel putin 2 valori.'); return; }
+
+      const groups = [g1, g2, g3];
+      const all = g1.concat(g2, g3);
+      const N = all.length;
+      const ranks = assignRanks(all);
+
+      let offset = 0;
+      const groupRanks = groups.map(g => {
+        const r = ranks.slice(offset, offset + g.length);
+        offset += g.length;
+        return r;
+      });
+
+      const Ri = groupRanks.map(r => r.reduce((s,v)=>s+v,0));
+      const ni = groups.map(g => g.length);
+
+      let H = (12 / (N*(N+1))) * Ri.reduce((s, r, i) => s + r*r/ni[i], 0) - 3*(N+1);
+      const df = groups.length - 1;
+      const p = pFromChiSq(H, df);
+
+      // Parametric comparison: one-way ANOVA F
+      const grandMean = all.reduce((s,v)=>s+v,0)/N;
+      const groupMeans = groups.map(g => g.reduce((s,v)=>s+v,0)/g.length);
+      const SSB = groups.reduce((s,g,i) => s + g.length * (groupMeans[i]-grandMean)**2, 0);
+      const SSW = groups.reduce((s,g,i) => s + g.reduce((ss,v) => ss + (v-groupMeans[i])**2, 0), 0);
+      const F = (SSB/df) / (SSW/(N-groups.length));
+
+      updateStats('H = ' + H.toFixed(2), 'H', H.toFixed(3), 'H', p);
+
+      let html = '<div class="result-box"><h4>Clasament combinat</h4>';
+      html += '<table class="rank-table"><tr><th>Valoare</th><th>Grup</th><th>Rang</th></tr>';
+      const indexed = all.map((v,i) => {
+        let gi = 0; let off = 0;
+        for(let g = 0; g < groups.length; g++) { if(i < off + groups[g].length) { gi = g; break; } off += groups[g].length; }
+        return {v, gi: gi+1, rank: ranks[i]};
+      });
+      indexed.sort((a,b) => a.v - b.v);
+      const gCls = ['grp-a', 'grp-b', 'grp-c'];
+      indexed.forEach(item => {
+        html += '<tr class="' + gCls[item.gi-1] + '"><td>' + item.v + '</td><td>Grup ' + item.gi + '</td><td>' + item.rank.toFixed(1) + '</td></tr>';
+      });
+      html += '</table>';
+      Ri.forEach((r, i) => {
+        html += '<div class="result-line">Suma rangurilor Grup ' + (i+1) + ': <span class="val">' + r.toFixed(1) + '</span> (n=' + ni[i] + ')</div>';
+      });
+      html += '</div>';
+
+      html += '<div class="result-box"><h4>Rezultate Kruskal-Wallis</h4>';
+      html += '<div class="result-line">H = <span class="val">' + H.toFixed(4) + '</span></div>';
+      html += '<div class="result-line">df = <span class="val">' + df + '</span></div>';
+      html += '<div class="result-line">p = <span class="val ' + (p<0.05?'sig-yes':'sig-no') + '">' + p.toFixed(4) + '</span> ' + (p<0.05?'(semnificativ)':'(nesemnificativ)') + '</div>';
+      html += '</div>';
+
+      html += '<div class="compare-box"><h4>Comparatie cu ANOVA unifactoriala</h4>';
+      html += '<div class="result-line">F = <span class="val">' + F.toFixed(4) + '</span>, df = (' + df + ', ' + (N-groups.length) + ')</div>';
+      html += '<div class="result-line">Medii: ' + groupMeans.map((m,i) => 'G' + (i+1) + '=' + m.toFixed(2)).join(', ') + '</div>';
+      html += '<p style="font-size:0.82rem;color:#92400e;margin:8px 0 0;">ANOVA presupune normalitate si omogenitate a variantelor. Kruskal-Wallis foloseste doar ranguri.</p>';
+      html += '</div>';
+
+      document.getElementById('kw-results').innerHTML = html;
+      drawRankViz(groups, ['Grup 1', 'Grup 2', 'Grup 3'], ['#3b82f6', '#ef4444', '#10b981']);
+      addLog('Kruskal-Wallis calculat: H=' + H.toFixed(4) + ', df=' + df + ', p=' + p.toFixed(4));
+    }
+
+    document.getElementById('kw-calc').addEventListener('click', calcKW);
+    document.getElementById('kw-gen').addEventListener('click', function() {
+      const g1 = Array.from({length: 6}, () => Math.round(randNorm(15, 4)));
+      const g2 = Array.from({length: 6}, () => Math.round(randNorm(22, 4)));
+      const g3 = Array.from({length: 6}, () => Math.round(randNorm(30, 4)));
+      fillTextarea('kw-g1', g1); fillTextarea('kw-g2', g2); fillTextarea('kw-g3', g3);
+      addLog('Date aleatorii generate pentru Kruskal-Wallis.');
+    });
+
+    // =================== FRIEDMAN ===================
+    function calcFriedman() {
+      const c1 = parseCol('fr-c1');
+      const c2 = parseCol('fr-c2');
+      const c3 = parseCol('fr-c3');
+      const n = Math.min(c1.length, c2.length, c3.length);
+      if(n < 3) { addLog('Eroare: Trebuie cel putin 3 subiecti.'); return; }
+
+      const k = 3;
+      const conditions = [c1.slice(0,n), c2.slice(0,n), c3.slice(0,n)];
+
+      // Rank within each subject
+      const subjRanks = [];
+      for(let i = 0; i < n; i++) {
+        const vals = conditions.map(c => c[i]);
+        const r = assignRanks(vals);
+        subjRanks.push(r);
+      }
+
+      // Sum of ranks per condition
+      const Rj = [];
+      for(let j = 0; j < k; j++) {
+        Rj.push(subjRanks.reduce((s, r) => s + r[j], 0));
+      }
+
+      const chi2 = (12 / (n*k*(k+1))) * Rj.reduce((s,r) => s + r*r, 0) - 3*n*(k+1);
+      const df = k - 1;
+      const p = pFromChiSq(chi2, df);
+
+      updateStats('\u03C7\u00B2 = ' + chi2.toFixed(2), '\u03C7\u00B2', chi2.toFixed(3), '\u03C7\u00B2', p);
+
+      let html = '<div class="result-box"><h4>Ranguri intra-subiect</h4>';
+      html += '<table class="rank-table"><tr><th>Subiect</th><th>C1 (val)</th><th>C2 (val)</th><th>C3 (val)</th><th>Rang C1</th><th>Rang C2</th><th>Rang C3</th></tr>';
+      for(let i = 0; i < n; i++) {
+        html += '<tr><td>' + (i+1) + '</td>';
+        conditions.forEach(c => { html += '<td>' + c[i] + '</td>'; });
+        subjRanks[i].forEach(r => { html += '<td>' + r.toFixed(1) + '</td>'; });
+        html += '</tr>';
+      }
+      html += '<tr style="font-weight:700;background:#f3f4f6;"><td>Suma</td><td></td><td></td><td></td>';
+      Rj.forEach(r => { html += '<td>' + r.toFixed(1) + '</td>'; });
+      html += '</tr></table></div>';
+
+      html += '<div class="result-box"><h4>Rezultate Friedman</h4>';
+      html += '<div class="result-line">\u03C7\u00B2 = <span class="val">' + chi2.toFixed(4) + '</span></div>';
+      html += '<div class="result-line">df = <span class="val">' + df + '</span></div>';
+      html += '<div class="result-line">p = <span class="val ' + (p<0.05?'sig-yes':'sig-no') + '">' + p.toFixed(4) + '</span> ' + (p<0.05?'(semnificativ)':'(nesemnificativ)') + '</div>';
+      html += '</div>';
+
+      document.getElementById('fr-results').innerHTML = html;
+
+      // Draw within-subject rank visualization
+      const W = canvas.width, H2 = canvas.height;
+      const pad = {top:40, right:40, bottom:50, left:60};
+      const pW = W - pad.left - pad.right;
+      const pH = H2 - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H2);
+
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Ranguri medii per conditie', W/2, 20);
+
+      const meanRanks = Rj.map(r => r / n);
+      const maxR = k;
+      const barW = pW / (k * 2);
+      const colors = ['#3b82f6', '#f59e0b', '#10b981'];
+      const labels = ['Conditia 1', 'Conditia 2', 'Conditia 3'];
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + pH);
+      ctx.lineTo(pad.left + pW, pad.top + pH);
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + pH);
+      ctx.stroke();
+
+      meanRanks.forEach((mr, i) => {
+        const x = pad.left + (i + 0.5) * (pW / k) - barW / 2;
+        const barH = (mr / maxR) * pH * 0.85;
+        const y = pad.top + pH - barH;
+
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(x, y, barW, barH);
+
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 14px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(mr.toFixed(2), x + barW/2, y + barH/2);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '12px system-ui';
+        ctx.textBaseline = 'top';
+        ctx.fillText(labels[i], x + barW/2, pad.top + pH + 8);
+      });
+
+      ctx.save();
+      ctx.translate(18, pad.top + pH/2);
+      ctx.rotate(-Math.PI/2);
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Rang mediu', 0, 0);
+      ctx.restore();
+
+      addLog('Friedman calculat: \u03C7\u00B2=' + chi2.toFixed(4) + ', df=' + df + ', p=' + p.toFixed(4));
+    }
+
+    document.getElementById('fr-calc').addEventListener('click', calcFriedman);
+    document.getElementById('fr-gen').addEventListener('click', function() {
+      const c1 = Array.from({length: 8}, () => Math.round(randNorm(5, 2)));
+      const c2 = Array.from({length: 8}, () => Math.round(randNorm(8, 2)));
+      const c3 = Array.from({length: 8}, () => Math.round(randNorm(11, 2)));
+      fillTextarea('fr-c1', c1); fillTextarea('fr-c2', c2); fillTextarea('fr-c3', c3);
+      addLog('Date aleatorii generate pentru Friedman.');
+    });
+
+    // Initial calculation
+    calcMW();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+     220                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   Let’s look at a sample of this dataframe:
+                                      Code Revise Exam Anxiety Gender
+                                 1       1      4   40 86.298    Male
+                                 2       2     11   65 88.716 Female
+                                 3       3     27   80 70.178    Male
+                                 4       4     53   80 61.312    Male
+                                 5       5      4   40 89.522    Male
+                                 6       6     22   70 60.506 Female
+                                 7       7     16   20 81.462 Female
+                                 8       8     21   55 75.820 Female
+                                 9       9     25   50 69.372 Female
+                                 10     10     18   40 82.268 Female
+
+                                 The first issue we have is that some of the variables are not numeric (Gender) and others
+                                 are not meaningful numerically (code). We have two choices here. The first is to make a
+                                 new dataframe by selecting only the variables of interest) – we discovered how to do this
+                                 in section 3.9.1. The second is to specify this subset within the cor() command itself. If we
+                                 choose the first method then we should execute:
+                                 examData2 <- examData[, c("Exam", "Anxiety", "Revise")]
+                                 cor(examData2)
+
+                                 The first line creates a dataframe (examData2) that contains all of the cases, but only the
+                                 variables Exam, Anxiety and Revise. The second command creates a table of Pearson cor-
+                                 relations between these three variables (note that Pearson is the default so we don’t need to
+                                 specify it and because there are no missing cases we do not need the use command).
+                                    Alternatively, we could specify the subset of variables in the examData dataframe as part
+                                 of the cor() function:
+                                 cor(examData[, c("Exam", "Anxiety", "Revise")])
+
+                                 The end result is the same, so it’s purely down to preference. With the first method it is a
+                                 little easier to see what’s going on, but as you gain confidence and experience you might
+                                 find that you prefer to save time and use the second method.
+                                               Exam    Anxiety    Revise
+                                 Exam     1.0000000 -0.4409934 0.3967207
+                                 Anxiety -0.4409934 1.0000000 -0.7092493
+                                 Revise   0.3967207 -0.7092493 1.0000000
+                                 Output 6.1: Output for a Pearson’s correlation
+
+                                    Output 6.1 provides a matrix of the correlation coefficients for the three variables.
+                                 Each variable is perfectly correlated with itself (obviously) and so r = 1 along the diago-
+                                 nal of the table. Exam performance is negatively related to exam anxiety with a Pearson
+                                 correlation coefficient of r = −.441. This is a reasonably big effect. Exam performance
+                                 is positively related to the amount of time spent revising, with a coefficient of r = .397,
+                                 which is also a reasonably big effect. Finally, exam anxiety appears to be negatively related
+                                 to the time spent revising, r = −.709, which is a substantial effect size. In psychologi-
+                                 cal terms, this all means that as anxiety about an exam increases, the percentage mark
+                                 obtained in that exam decreases. Conversely, as the amount of time revising increases, the
+                                 percentage obtained in the exam increases. Finally, as revision time increases, the student’s
+                                 anxiety about the exam decreases. So there is a complex interrelationship between the
+                                 three variables.
+                                    Correlation coefficients are effect sizes, so we can interpret these values without really
+                                 needing to worry about p-values (and as I have tried to drum into you, because p-values
+                                 are related to sample size, there is a lot to be said for not obsessing about them). However,
+                                 if you are the type of person who obsesses about p-values, then you can use the rcorr()
+
+
+
+
+06-Field_R-4368-Ch-06.indd 220                                                                                                             28/02/2012 6:03:14 PM
+

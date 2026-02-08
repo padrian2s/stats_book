@@ -1,0 +1,43 @@
+<div class="page-content">
+  <h2>Rezumatul Cramming Sam si contraste non-ortogonale</h2>
+  <p>Pagina ofera un rezumat complet al contrastelor planificate prin Cramming Sam si introduce conceptul de contraste non-ortogonale.</p>
+
+  <div class="highlight-box">
+    <strong>Cramming Sam - Rezumat contraste planificate</strong>:
+    1. Dupa ANOVA, analize suplimentare sunt necesare;
+    2. Cu ipoteze specifice a priori: contraste planificate;
+    3. Fiecare contrast compara doua "bucati" de varianta;
+    4. Primul contrast: experimental vs. control;
+    5. Apoi subdivizati bucatile cu mai multe grupuri;
+    6. Numarul de contraste = k - 1;
+    7. Ponderile: numarul de grupuri din chunk-ul opus;
+    8. Un chunk are ponderi pozitive, celalalt negative.
+  </div>
+
+  <div class="definition-box">
+    <strong>Contraste non-ortogonale</strong>: Comparatii care sunt intr-o anumita masura corelate (legate intre ele). Apar cand un grup izolat intr-un contrast este reutilizat in alt contrast. Produsul ponderilor NU are suma zero. Necesita un nivel de semnificatie mai conservator.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Tabelul 10.5 - Exemplu non-ortogonal</strong>:
+    Contrast 1: Experimental vs. Placebo (acelasi ca inainte);
+    Contrast 2: Doza mare vs. Placebo (placebo reutilizat!);
+    Produsul ponderilor: 0 + 0 + 1 = 3 (NU zero -> non-ortogonal!).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele non-ortogonale nu sunt gresite, dar necesita precautie suplimentara. Deoarece comparatiile sunt corelate, valorile p rezultate sunt si ele corelate. Trebuie folosit un nivel de semnificatie mai strict (corectia Bonferroni) pentru a compensa aceasta corelatie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ortogonal = independent = produsul ponderilor sumeaza la zero. Non-ortogonal = corelat = produsul ponderilor NU sumeaza la zero. Contrastele non-ortogonale incalca regula 1 (un grup izolat este reutilizat). Cand sunt non-ortogonale, testele t pe coeficienti nu mai sunt independente si rata de eroare familywise nu mai este controlata automat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Preferati contrastele ortogonale ori de cate ori este posibil. Daca ipotezele va forteaza sa folositi contraste non-ortogonale, aplicati corectia Bonferroni (impartiti alpha la numarul de contraste). Verificati intotdeauna ortogonalitatea prin calculul produselor ponderilor.</p>
+    </div>
+  </div>
+</div>

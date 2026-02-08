@@ -1,0 +1,61 @@
+     598                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 13.7.5.3. Alcohol vs. water, positive vs. neutral imagery 2
+                                 The third interaction term looks at whether the effect of positive imagery (compared
+                                 to neutral) is comparable in alcoholic drinks (i.e., wine and beer combined) relative to
+                                 water. This contrast is non-significant. This result tells us that the increased liking found
+                                 when positive imagery is used (compared to neutral) is similar for both alcoholic drinks
+                                 and water. The bottom left panel of Figure 13.10 shows the means being compared. The
+                                 distance between the lines, which represents the effect of positive imagery compared to
+                                 neutral, is roughly the same for beer as it is for wine. This finding suggests that positive
+                                 imagery has a similar effect in increasing attitudes (compared to neutral imagery) in both
+                                 alcoholic and non-alcoholic drinks, b = 0.45, t(114) = 0.93, p = .353.
+
+
+                                 13.7.5.4. Beer vs. wine, positive vs. neutral imagery 2
+                                 The final interaction term looks at whether the effect of positive imagery compared to
+                                 neutral is comparable in beer and wine. This contrast is not significant. This result tells us
+                                 that the increased liking found when positive imagery is used (compared to neutral) is com-
+                                 parable in beer and wine. The bottom right panel of Figure 13.10 shows the means being
+                                 compared. Note that the distance between the lines (i.e., the effect of positive imagery
+                                 compared to neutral) is roughly the same for beer as it is for wine. In summary, the effect of
+                                 positive imagery (compared to neutral) in increasing attitudes to beer was not significantly
+                                 different to that for wine, b = −0.66, t(114) = −0.80, p = .426.
+
+
+                                 13.7.5.5. Limitations of these contrasts 2
+                                 These contrasts, by their nature, tell us nothing about the differences between water
+                                 and beer and wine separately, or the effect of negative imagery compared to, say, neutral
+                                 imagery alone. If you need more comparisons, you could run post hoc tests (as explained
+                                 earlier in the chapter).
+                                   Although it may seem tiresome to spend so long interpreting an analysis so thoroughly,
+                                 you are well advised to take such a systematic approach if you want to truly understand the
+
+
+
+                                 CRAMMING SAM’S TIPS                        Two-way repeated-measures ANOVA
+
+
+
+           • Two-way repeated-measures ANOVA compares several means when there are two independent variables, and the same
+             participants have been used in all experimental conditions.
+           • We recommend treating your data as a multilevel model (i.e., repeated-measures regression). However, if you don’t then
+             test the assumption of sphericity when you have three or more repeated-measures conditions. Test for sphericity using
+             Mauchly’s test. If the p-value is less than .05 then the assumption is violated. If the significance of Mauchly’s test is greater
+             than .05 then the assumption of sphericity has been met. You should test this assumption for all effects (in a two-way ANOVA
+             this means you test it for the effect of both variables and the interaction term).
+           • In a two-way ANOVA you will have three effects: a main effect of each variable and the interaction between the two. For each
+             effect, if the assumption of sphericity has been met then use the p-value for the main ANOVA. If the assumption was violated
+             then read the p-value corrected using either the Greenhouse–Geisser (p[GG]) or Huynh–Feldt (p[HF]) estimate of sphericity
+             (read this chapter to find out the relative merits of the two procedures). If the p-value is less than .05 then the means of the
+             groups are significantly different.
+           • Break down the main effects and interaction terms using contrasts and post hoc tests; again look to the p-values to discover
+             if your comparisons are significant (they will be if the significance value is less than .05).
+
+
+
+
+13-Field_R-4368-Ch-13.indd 598                                                                                                                          29/02/2012 5:51:13 PM
+

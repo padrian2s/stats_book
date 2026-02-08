@@ -1,0 +1,63 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                   795
+
+
+
+
+                                                 SELF-TEST
+
+                                                 ü Can you think of another way of obtaining the
+                                                   structure matrix (the correlations between factors
+                                                   and items) now you’ve learned about factor scores?
+
+
+
+
+                  17.6.6.   Summary 2
+                To sum up, the analyses revealed four underlying scales in our questionnaire that may,
+                or may not, relate to genuine sub-components of R anxiety. It also seems as though an
+                obliquely rotated solution was preferred due to the interrelationships between factors. The
+                use of factor analysis is purely exploratory; it should be used only to guide future hypothe-
+                ses, or to inform researchers about patterns within data sets. A great many decisions are left
+                to the researcher using factor analysis, and I urge you to make informed decisions, rather
+                than basing decisions on the outcomes you would like to get. In section 17.9 we consider
+                whether or not our scale is reliable.
+
+
+
+                17.7. How to report factor analysis 1
+                As with any analysis, when reporting factor analysis we need to provide our readers with
+                enough information to make an informed opinion about our data. As a bare minimum we
+                should be very clear about our criteria for extracting factors and the method of rotation
+                used. We must also produce a table of the rotated factor loadings of all items and flag (in
+                bold) values above a criterion level (I would personally choose .40, but I discussed the
+                various criteria you could use in section 17.3.9.2). You should also report the percentage
+                of variance that each factor explains and possibly the eigenvalue too. Table 17.1 shows an
+                example of such a table for the RAQ data; note that I have also reported the sample size
+                in the title.
+                   In my opinion, a table of factor loadings and a description of the analysis are a bare mini-
+                mum, though. You could consider (if it’s not too large) including the table of correlations
+                from which someone could reproduce your analysis (should they want to). You could also
+                consider including some information on sample size adequacy.
+                   For this example we might write something like this:
+
+                     A principal components analysis (PCA) was conducted on the 23 items with orthog-
+                      onal rotation (varimax). The Kaiser–Meyer–Olkin measure verified the sampling
+                      adequacy for the analysis KMO = .93 (‘superb’ according to Kaiser, 1974), and all
+                      KMO values for individual items were > .77, which is well above the acceptable
+                      limit of .5. Bartlett’s test of sphericity, χ² (253) = 19,334, p < .001, indicated that
+                      correlations between items were sufficiently large for PCA. An initial analysis was
+                      run to obtain eigenvalues for each component in the data. Four components had
+                      eigenvalues over Kaiser’s criterion of 1 and in combination explained 50.32% of the
+                      variance. The scree plot was slightly ambiguous and showed inflexions that would
+                      justify retaining both two and four components. Given the large sample size, and
+                      the convergence of the scree plot and Kaiser’s criterion on four components, four
+                      components were retained in the final analysis. Table 17.1 shows the factor loadings
+                      after rotation. The items that cluster on the same components suggest that compo-
+                      nent 1 represents a fear of computers, component 2 a fear of statistics, component
+                      3 a fear of maths and component 4 peer evaluation concerns.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 795                                                                                    29/02/2012 5:59:07 PM
+

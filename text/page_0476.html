@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>ANOVA robusta cu functiile Wilcox</h2>
+  <p>Pagina introduce functiile robuste pentru ANOVA one-way: t1way() (media trunchiata), med1way() (mediana) si conversiunea datelor in format larg cu unstack().</p>
+
+  <div class="highlight-box">
+    <strong>Conversiunea la format larg</strong>: viagraWide <- unstack(viagraData, libido ~ dose). Creeaza un dataframe cu o coloana pentru fiecare grup (Placebo, Low.Dose, High.Dose).
+  </div>
+
+  <div class="definition-box">
+    <strong>t1way()</strong>: ANOVA robusta bazata pe media trunchiata. Format: t1way(dataFrame, tr = .2, grp = c(x,y,...,z)). tr = proportia de trunchiere (implicit 20%). grp = grupurile de analizat.
+  </div>
+
+  <div class="definition-box">
+    <strong>med1way()</strong>: ANOVA robusta bazata pe mediane in loc de medii.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultate robuste (Output 10.7)</strong>:
+    t1way: F_t(2, 7.94) = 4.32, p = .054 (nesemnificativ);
+    med1way: F_m = 4.78, p = .07 (nesemnificativ).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Functiile robuste Wilcox necesita date in format larg (fiecare grup = o coloana), nu in formatul lung standard R. Functia unstack() face aceasta conversiune. Atat t1way() cat si med1way() indica rezultate nesemnificative, contrastant cu ANOVA standard care a gasit un efect semnificativ.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Media trunchiata la 20% elimina cele mai extreme 20% din fiecare cap al distributiei inainte de a calcula media. Aceasta reduce influenta outlier-ilor. Mediana este si mai robusta dar pierde informatie. Rezultatele robuste nesemnificative sugereaza ca efectul gasit de ANOVA standard ar putea fi fragil.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand ANOVA standard si metodele robuste dau rezultate diferite, raportati ambele si discutati discrepanta. Aceasta discrepanta poate indica ca efectul este sensibil la outlier-i sau la presupunerile distributionale.</p>
+    </div>
+  </div>
+</div>

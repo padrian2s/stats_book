@@ -1,0 +1,62 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                                        851
+
+
+                  The results and interpretation for cats are in Output 18.3 and for dogs the output is
+                shown in Output 18.15. For dogs there is still a significant relationship between the types
+                of training and whether they danced but it is weaker (the chi-square is 3.93 compared to
+                25.4 in the cats).7 This reflects the fact that dogs are more likely to dance if given affection
+                than if given food, the opposite of cats.
+
+
+
+                18.11. Effect sizes in loglinear analysis 2
+                As with Pearson’s chi-square, one of the most elegant ways to report your effects is in terms
+                of odds ratios. Odds ratios are easiest to understand for 2 × 2 contingency tables and so if
+                you have significant higher-order interactions, or your variables have more than two cat-
+                egories, it is worth trying to break these effects down into logical 2 × 2 tables and calculat-
+                ing odds ratios that reflect the nature of the interaction. So, for example, in this example
+                we could calculate odds ratios for dogs and cats separately. We have the odds ratios for
+                cats already (section 18.6.7), and for dogs we would get 0.35 as reported in Output 18.15.
+
+
+
+
+                                                  SELF-TEST
+
+                                                  ü Calculate the odds ratio for dogs by hand.
+
+
+
+
+                  This tells us that if a dog was trained with food the odds of their dancing were 0.35
+                times the odds if they were rewarded with affection (i.e., they were less likely to dance).
+                Another way to say this is that the odds of their dancing were 1/0.35 = 2.90 times lower if
+                they were trained with food instead of affection. Compare this to cats where the odds of
+                dancing were 6.58 higher if they were trained with food rather than affection. As you can
+                see, comparing the odds ratios for dogs and cats is an extremely elegant way to present the
+                three-way interaction term in the model.
+
+
+
+                18.12. Reporting the results
+                of loglinear analysis 2
+                When reporting loglinear analysis you need to report the likelihood ratio statistic for the
+                final model, usually denoted just by χ2. For any terms that are significant you should report
+                the chi-square change. For this example we could report:
+
+                     The three-way loglinear analysis produced a final model that retained all effects. The
+                      likelihood ratio of this model was χ2 (0) = 0, p = 1. This indicated that the highest
+                      order interaction (the Animal × Training × Dance interaction) was significant, χ2 (1) =
+                      20.31, p < .001. To break down this effect, separate chi-square tests on the Training
+                      and Dance variables were performed separately for dogs and cats. For cats, there was
+
+
+                7
+                 The chi-square statistic depends on the sample size, so really you need to calculate effect sizes and compare them
+                to make this kind of statement (unless you had equal numbers of dogs and cats).
+
+
+
+
+18-Field_R-4368-Ch-18.indd 851                                                                                                        29/02/2012 6:40:02 PM
+

@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Funcția stat_summary() pentru Grafice cu Bare</h2>
+
+  <p>Pagina prezintă Tabelul 4.4 cu opțiunile funcției stat_summary() pentru crearea graficelor cu medii, intervale de încredere și alte statistici.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 4.4 — Opțiunile stat_summary():</strong>
+    <ul>
+      <li><code>fun.y = mean</code> + <code>geom = "bar"</code> — Plotează media ca bară</li>
+      <li><code>fun.y = median</code> + <code>geom = "bar"</code> — Plotează mediana ca bară</li>
+      <li><code>fun.data = mean_cl_normal()</code> + <code>geom = "errorbar"</code> — Intervale de încredere 95% (presupunând normalitate)</li>
+      <li><code>fun.data = mean_cl_boot()</code> + <code>geom = "errorbar"</code> — Intervale de încredere 95% prin bootstrap</li>
+      <li><code>fun.data = mean_sdl()</code> + <code>geom = "errorbar"</code> — Media și deviația standard</li>
+      <li><code>fun.data = median_hilow()</code> + <code>geom = "pointrange"</code> — Mediana și cuartilele</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>stat_summary():</strong> O funcție puternică din ggplot2 care calculează și afișează statistici sumare direct din datele brute, fără a fi nevoie de calcule prealabile.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>stat_summary() este una dintre cele mai utile funcții din ggplot2. În loc să calculăm manual mediile și intervalele de încredere, le putem genera direct din datele brute. Funcțiile mean_cl_normal și mean_cl_boot calculează intervalele de încredere, diferind prin presupunerea de normalitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența dintre fun.y (returnează o singură valoare) și fun.data (returnează mai multe valori) este importantă. fun.y = mean returnează doar media. fun.data = mean_cl_normal returnează media, limita inferioară și limita superioară a intervalului de încredere.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Bootstrap (mean_cl_boot) este preferat când nu sunteți siguri că datele sunt distribuite normal. Acesta reșantionează datele de 1000 de ori pentru a estima intervalul de încredere empiric. Pentru date normale, mean_cl_normal este mai eficient computațional.</p>
+    </div>
+  </div>
+</div>

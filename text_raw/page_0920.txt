@@ -1,0 +1,67 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                         885
+
+
+                tells R that the model now allows the effect of Surgery (i.e., the slope) to vary across clinics.
+                As when we specified the main model, the intercept is implied in this, so the change will give
+                us both random intercepts over clinics, but also random slopes for the variable Surgery.6
+                addRandomSlope<-lme(Post_QoL ~ Surgery + Base_QoL, data = surgeryData, random
+                = ~Surgery|Clinic, method = "ML")
+                summary(addRandomSlope)
+                anova(randomInterceptSurgeryQoL,addRandomSlope)
+
+                The code above creates a new object called addRandomSlope, which is the same model as
+                before but with a random slope added for the effect of Surgery. We then ask for a summary
+                of this new model as we have done before, we then compare this new model to the previ-
+                ous one, using the anova() function, which we have used before. Output 19.11 shows the
+                results of this model comparison. By allowing the effect of Surgery to vary across clinics we
+                have reduced the BIC from 1865.59 to 1837.97, and the −2LL has changed significantly,7
+                χ2 (2) = 38.87, p < .0001. In short, adding random slopes to the model has significantly
+                improved its fit, which means there is significant variability in the effect of surgery across
+                clinics.
+                   Across this model and the previous one, we can conclude from the −2LL as we built up
+                the models that the intercepts, χ2 (1) = 64.65, p < .0001, and slopes, χ2 (2) = 38.87, p <
+                .0001, for the relationship between surgery and quality of life (when controlling for base-
+                line quality of life) vary significantly across the different clinics.
+
+                Model df     AIC      BIC    logLik   Test L.Ratio p-value
+                1 5 1847.490 1865.592 -918.7450
+                2 7 1812.624 1837.966 -899.3119 1 vs 2 38.86626 <.0001
+                Output 19.11
+
+                   Output 19.12 shows the summary of the model that contains both random slopes and
+                intercepts. The regression parameter for the effect of Surgery is now b = −0.65, which is
+                still not significant, t(264) = −0.31, p > .05. Baseline quality of life is still highly significant,
+                b = 0.31, t(264) = 5.80, p < .001. The standard deviation of the intercepts is 6.13, and the
+                effect of Surgery has a standard deviation of 6.20 (which we can square to find the vari-
+                ance, which is 38.41). The slopes and intercepts are highly correlated also (r = −.97).
+
+                Linear mixed-effects model fit by maximum likelihood
+                 Data: surgeryData
+                       AIC      BIC    logLik
+                  1812.624 1837.967 -899.3119
+
+                Random effects:
+                 Formula: ~Surgery | Clinic
+                 Structure: General positive-definite, Log-Cholesky parametrization
+                            StdDev   Corr
+                (Intercept) 6.132655 (Intr)
+                Surgery     6.197489 -0.965
+                Residual    5.912335
+
+                6
+                 It would be pretty unusual to want random slopes but not intercepts, because variability in the effect of a variable
+                across contexts will tend to create variability in the intercepts across contexts too. However, should you want to
+                have a model with random slopes but not intercepts you simply change the random effect to ~0 + Surgery|Clinic;
+                the 0 gets rid of the intercept.
+                7
+                  The observant among you will notice that even though we have added only one new term to the model (the
+                random slope of surgery across clinics), the degrees of freedom have increased by 2 rather than 1. That’s odd isn’t
+                it? Actually, it’s not and it happens because by including random slopes we actually add two parameters to the
+                model: the estimate of the variance of the effect of surgery across clinics, and also an estimate of the covariance
+                between slopes and intercepts (i.e., the extent to which intercepts and slopes are dependent on each other).
+
+
+
+
+19-Field_R-4368-Ch-19.indd 885                                                                                                          29/02/2012 6:00:39 PM
+

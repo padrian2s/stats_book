@@ -1,0 +1,37 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                     311
+
+
+                        were treated in an exploratory fashion. The data are in the file ChildAggression.dat.
+                        Analyse them with multiple regression. 2
+                   Answers can be found on the companion website.
+
+
+
+                Further reading
+                Bowerman, B. L., & O’Connell, R. T. (1990). Linear statistical models: An applied approach (2nd
+                   ed.). Belmont, CA: Duxbury. (This text is only for the mathematically minded or postgraduate
+                   students but provides an extremely thorough exposition of regression analysis.)
+                Hardy, M. A. (1993). Regression with dummy variables. Sage University Paper Series on Quantitative
+                   Applications in the Social Sciences, 07-093. Newbury Park, CA: Sage.
+                Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                   might prefer his Fundamental Statistics for the Behavioral Sciences, also in its 6th edition, 2007.
+                   Both are excellent introductions to the mathematics behind regression analysis.)
+                Miles, J. N. V. & Shevlin, M. (2001). Applying regression and correlation: A guide for students and
+                   researchers. London: Sage. (This is an extremely readable text that covers regression in loads of
+                   detail but with minimum pain – highly recommended.)
+                Stevens, J. (2002). Applied multivariate statistics for the social sciences (4th ed.). Hillsdale, NJ:
+                   Erlbaum. Chapter 3.
+
+
+
+
+                Interesting real research
+                Chamorro-Premuzic, T., Furnham, A., Christopher, A. N., Garwood, J., & Martin, N. (2008). Birds
+                  of a feather: Students’ preferences for lecturers’ personalities as predicted by their own personal-
+                  ity and learning approaches. Personality and Individual Differences, 44, 965–976.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 311                                                                                           29/02/2012 5:55:40 PM
+

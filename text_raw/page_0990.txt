@@ -1,0 +1,74 @@
+                 INDEX                                                                                                                             955
+
+
+                 scatterplots, 136–41, 925                   statistical models cont.                     text messaging
+                    grouped, 140–1                              linear, 35                                   line graphs, 159–61
+                    with regression line, 138–40                simple models, 36–41                         mixed designs, 651–2
+                    simple, 136–8                               testing research questions, 49–59         theories
+                 Schützwohl, A., 643, 652                    statistical power, 58–9, 667                    defined, 927
+                 scree plots, 762–4, 925                     statistical significance, 51, 52                generating, 4–7
+                 second-order autoregressive (AR(2))         stepwise regression, 264–5, 926              third-variable problem, 14, 212
+                       models, 898                           Stevens, J.P., 270, 554, 572, 698, 711,      three-way ANOVA see mixed designs
+                 semi-partial correlation, 237–8, 925              760, 767                                     (speed dating/social network
+                 Shapiro-Wilk test, 175, 182–5, 660, 925     straight lines, 247–8                              friends)
+                    reporting, 185                           string variables, 926                        Tinsley, H.E.A. and Tinsley, D.J., 758
+                 Shee, J.C., 120                             structure matrices, 926                      tolerance statistic, 276, 927
+                 shrinkage, 925                              Stuart, E.W. et al, 583                      total sum of squares, 250, 407–8, 927
+                 Siegel, S. and Castellan, N.J., 681         studentized residuals, 269, 926              transformations, 927
+                 significant results, 54                     students’ knowledge of psychology:           treatment contrasts, 927
+                 simple effects analysis, 525, 527–8, 925          MANOVA, 747–8                          trend analysis, 427–8
+                 simple regression, 246–60                   Student’s t-distribution, 269                trimmed mean, 201, 927
+                    assessing individual predictors, 252–3   subliminat messages: Wilcoxon signed-        Tufte, E.R., 118, 161
+                    goodness of fit, 249–52                        rank test, 694                         Tukey’s post hoc test, 431, 449–51,
+                    interpreting, 257–8                      sum of squared differences, 248, 249               529, 553
+                    lines, 138–40, 246–7                     sum of squared errors, 38, 926               Twisk, J.W.R., 871, 879
+                    method of least squares, 247, 248–9      sum of squares and cross-products            two-way ANOVA see factorial ANOVA
+                    model parameters, 259                          (SSCP) matrices, 702, 926              Type I and Type II errors, 56–7, 667, 927
+                    overall fit of the object model, 258–9   sums of squares, 249–51, 702, 926
+                    packages, 253                               Types I, II and III, 475–7                Umpierre, S.A. et al, 31
+                    in R, 255–7                              suppressor effects, 265, 321, 926            unique variance, 759, 927
+                       misssing data, 257                    systematic variation, 16–17, 18, 53, 926–7   univariate tests, 697, 927
+                    in R Commander, 254–5                                                                 unstructured covariance structure,
+                    straight lines, 247–8                    t-statistic, 252, 373, 375, 927                   869, 927
+                    using the model, 260                     t-test, 252, 368–72, 399, 400, 920           unsystematic variation, 16–17, 53, 927
+                    see also mulitple regression                assumptions, 372, 373
+                 singularity, 770, 925                             of homogeneity of variance, 373        validity, 12, 927
+                 skew, 174, 176, 925                            dependent                                 variables, 4, 7–11, 927
+                 skewed distributions, 20                          assumptions, 390                         binary, 8, 11
+                 soft drinks to cure hangovers:                    effect size, 393                         categorical, 8, 11
+                       ANCOVA, 496–7                               entering data, 389                       continuous, 9, 10, 11
+                 Spearman’s correlation coefficient, 214,          equation, 387–8                          dependent and independent, 7, 8
+                       223–5, 233, 925                             output, 391                              discrete, 10
+                 speed dating (attractiveness): mixed              in R, 388–94                             interval, 9–10, 11
+                       designs, 605–42                             in R Commander, 389–90                   nominal, 8, 11
+                 sperm counts and soya                             reporting, 394                           ordinal, 9, 11
+                    Jonckheere-Tepstra test, 684–6                 robust methods, 392–3                    predictor and outcome, 7, 8
+                    Kruskal-Wallis test, 675–84                    standard error, 386–7                    in R
+                    one-way ANOVA, 460                          dependent and independent, 368–9               string and numeric, 81
+                 sphericity, 551–4, 570–1, 925–6                independent, 372–86                         ratio, 10, 11
+                    and F-test, 552–3                              effect size, 384–5                     variance components covariance
+                    Mauchly’s test, 552                            exploring data, 378–9                       structure, 869, 927
+                    measurement of, 551–2                          from means, SDs and Ns, 376            variance inflation factor (VIF), 276, 928
+                    and post hoc tests, 553                        output, 382                            variance ratio, 189, 190, 928
+                    violations of, 553, 554                        procedure, 376–7                       variance sum law, 374, 928
+                 SPSS, 64, 97                                      in R, 376, 377, 379–81                 variance-covariance matrices, 927–8
+                 square matrices, 701, 926                         in R Commander, 377–8                  variates, 711, 750
+                 square root transformation: sqrt(), 192,          reporting, 385                         variation
+                       196, 197, 200                               robust procedures (Wilcox), 382–4        systematic/unsystematic, 16–17, 53
+                 squared multiple correlation (SMC), 760        as linear model, 370–2                    varimax rotation, 788–90, 928
+                 stalking: ANCOVA, 496                          output, 371–2                             Viagra and libido
+                 standard deviation, 39, 40, 209, 926           packages, 396                               ANCOVA, 464–84
+                 standard error, 42–3, 44, 253, 926             rationale, 369–70                           fixed and random effects, 862–3
+                 standard error of differences, 387, 926        repeated-measures design, 394–5             one-way ANOVA, 401–26, 432–58
+                 standardization, 208–9, 926                 Tabachnick, B.G. and Fidell, L.,
+                 standardized residuals, 268, 926                  718, 769                               Wald statistic, 317, 319, 928
+                 statistical models                          teaching styles: one-way ANOVA, 459–60       Welch’s F, 414, 928
+                    assessing fit of the mean, 37–40         tertium quid, 14, 212, 927                   Welch’s t-test, 373, 382, 928
+                    building, 33–6                           test statistics, 53–5, 927                   Wickham, Hadley, 121, 126
+                    expressing mean as model, 40–1           test-retest reliability, 12, 927             Widaman, K.F., 760
+
+
+
+
+25-Field-4368-Index.indd 955                                                                                                              29/02/2012 6:02:08 PM
+

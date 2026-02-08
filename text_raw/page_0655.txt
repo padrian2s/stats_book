@@ -1,0 +1,63 @@
+     620                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Remember that in R an interaction is written using a colon, so the looks × personality
+                                 interaction can be specified as looks:personality.
+                                    We can add these interactions one at a time using the update command. Each time we
+                                 create a new model that contains all of the terms from the previous model but adds in an
+                                 interaction:
+                                 looks_gender<-update(genderM, .~. + looks:gender)
+                                 personality_gender<-update(looks_gender, .~. + personality:gender)
+                                 looks_personality<-update(personality_gender, .~. + looks:personality)
+
+                                 Note that the model called looks_gender is created by taking the genderM model (which
+                                 contains all of the main effects) and adding the looks × gender interaction to it. Similarly,
+                                 the personality_gender model is created by taking the looks_gender model and adding the
+                                 personality × gender interaction to it. Hopefully you get the gist.
+                                   We also need to include the interaction of all three variables, which would be written in
+                                 R as looks:personality:gender. Again, we do this with the update command. We take the
+                                 model with all of the main effects and two-way interactions (looks_personality) and add in
+                                 the three-way interaction:
+                                 speedDateModel<-update(looks_personality, .~. + looks:personality:gender)
+
+                                 Executing this command creates a model called speedDateModel, which contains all main
+                                 effects and interactions. This is the final model.
+                                    To compare these models we can list them in the order in which we want them compared
+                                 in the anova() function:
+                                 anova(baseline, looksM, personalityM, genderM, looks_gender, personality_
+                                 gender, looks_personality, speedDateModel)
+
+                                 Executing the above command produces Output 14.3, which first compares the effect of
+                                 looks to the baseline (i.e., no predictors). By adding looks as a predictor we increase the
+                                 degrees of freedom by 2 (the two contrasts that we used to code this variable) and signifi-
+                                 cantly improve the model. In other words, the attractiveness of the date had a significant
+                                 effect on ratings, χ2(2) = 68.30, p < .0001. Next, we see the effect of adding the main effect
+                                 of personality into the model (compared to the previous model that contained only the
+                                 effect of looks). Again the degrees of freedom are increased by 2 (the two contrasts used to
+                                 code this variable) and the fit of the model is significantly improved; the personality of the
+                                 date had a significant effect on attitudes, χ2(2) = 138.76, p < .0001. The next model tells
+                                 us whether adding gender improved the fit of the model; it did not, indicating that gender
+                                 did not have a significant overall effect on ratings χ2(1) = 0.002, p = .966. This effect adds
+                                 only 1 degree of freedom because it was coded with a single contrast.
+                                                       Model df      AIC      BIC    logLik   Test  L.Ratio p-value
+                                 baseline                  1 5 1575.766 1591.730 -782.8829
+                                 looksM                    2 7 1511.468 1533.819 -748.7343 1 vs 2 68.29719 <.0001
+                                 personalityM              3 9 1376.704 1405.441 -679.3520 2 vs 3 138.76442 <.0001
+                                 genderM                   4 10 1378.702 1410.632 -679.3511 3 vs 4  0.00180 0.9662
+                                 looks_gender              5 12 1343.161 1381.477 -659.5808 4 vs 5 39.54079 <.0001
+                                 personality_gender        6 14 1289.198 1333.899 -630.5988 5 vs 6 57.96394 <.0001
+                                 looks_personality         7 18 1220.057 1277.530 -592.0283 6 vs 7 77.14102 <.0001
+                                 speedDateModel            8 22 1148.462 1218.707 -552.2309 7 vs 8 79.59473 <.0001
+
+                                 Output 14.3
+
+                                   The next model (looks_gender) shows that the looks × gender interaction is also sig-
+                                 nificant, χ2(2) = 39.54, p < .0001. This interaction adds 2 degrees of freedom (because
+                                 looks is coded with two contrasts and gender only one, so we get 2 × 1 = 2 df). This sig-
+                                 nificant interaction means that although the ratings were affected by whether the date was
+
+
+
+
+14-Field_R-4368-Ch-14.indd 620                                                                                                              28/02/2012 3:44:07 PM
+

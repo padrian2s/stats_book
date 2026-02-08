@@ -1,0 +1,62 @@
+     418                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+        FIGURE 10.7
+                                                                     SSM
+        Partitioning
+                                                     Variance Explained by the Experiment
+        variance                                        Four Groups: E1, E2, C1 and C2
+        for planned
+        comparisons
+        in a four-group
+        experiment using
+        two control
+        groups
+                                                 Experimental Groups              Control Group                   Contrast 1
+                                                      E1 and E2                    C1 and C2
+
+
+
+
+                                                                                                                  Contrast 2
+                                                E1                  E2
+
+
+
+
+                                                                                                                  Contrast 3
+                                                                                C1             C2
+
+
+
+
+                                                contrast 2. Contrast 2 necessarily had to involve comparing two experimental
+                   What does a planned
+                    contrast tell me?
+                                                groups against a third, and the experimental groups chosen to be combined
+                                                must be separated in the final comparison. As a final point, you’ll notice that
+                                                in Figures 10.6 and 10.7, once a group has been singled out in a comparison,
+                                                it is never used in any subsequent contrasts.
+                                                   When we carry out a planned contrast we compare ‘chunks’ of variance,
+                                                and these chunks often consist of several groups. It is perhaps confusing to
+                                                understand exactly what these contrasts tell us. Well, when you design a
+                                                contrast that compares several groups to one other group, you are compar-
+                                                ing the means of the groups in one chunk with the mean of the group in
+                                 the other chunk. As an example, for the Viagra data I suggested that an appropriate first
+                                 contrast would be to compare the two dose groups with the placebo group. The means of
+                                 the groups are 2.20 (placebo), 3.20 (low dose) and 5.00 (high dose) and so the first com-
+                                 parison, which compared the two experimental groups to the placebo, is comparing 2.20
+                                 (the mean of the placebo group) to the average of the other two groups ((3.20 + 5.00)/2
+                                 = 4.10). If this first contrast turns out to be significant, then we can conclude that 4.10
+                                 is significantly greater than 2.20, which in terms of the experiment tells us that the aver-
+                                 age of the experimental groups is significantly different from the average of the controls.
+                                 You can probably see that logically this means that, if the standard errors are the same,
+                                 the experimental group with the highest mean (the high-dose group) will be significantly
+                                 different from the mean of the placebo group. However, the experimental group with the
+                                 lower mean (the low-dose group) might not necessarily differ from the placebo group;
+
+
+
+
+10-Field_R-4368-Ch-10.indd 418                                                                                                               29/02/2012 6:16:40 PM
+

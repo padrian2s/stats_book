@@ -1,0 +1,57 @@
+     114                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  Key terms that I’ve discovered
+                                   Console window                             Numeric variable
+                                   CRAN                                       Package
+                                   Dataframe                                  Object
+                                   Date variable                              Quartz window
+                                   Editor window                              script
+                                   Factor                                     String variable
+                                   Function                                   Wide format data
+                                   Graphics window                            Working directory
+                                   Long format data                           Workspace
+                                   Matrix
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: Smart Alex’s first task for this chapter is to save the data that you’ve entered
+                                       in this chapter. Save it somewhere on the hard drive of your computer (or a USB
+                                       stick if you’re not working on your own computer). Give it a sensible title and save
+                                       it somewhere easy to find (perhaps create a folder called ‘My Data Files’ where you
+                                       can save all of your files when working through this book).
+                                  MM   Task 2: Your second task is to enter the data below. These data show the score (out
+                                       of 20) for 20 different students, some of whom are male and some female, and some
+                                       of whom were taught using positive reinforcement (being nice) and others who were
+                                       taught using punishment (electric shock). Just to make it hard, the data should not be
+                                       entered in the same way that they are laid out below:
+
+                                                          Male                                            Female
+                                         Electric Shock          Being Nice           Electric Shock                    Being Nice
+                                                15                     10                     6                                 12
+                                                14                      9                     7                                 10
+                                                20                      8                     5                                  7
+                                                13                      8                     4                                  8
+                                                13                      7                     8                                 13
+
+
+                                  MM   Task 3: Research has looked at emotional reactions to infidelity and found that men
+                                       get homicidal and suicidal and women feel undesirable and insecure (Shackelford,
+                                       LeBlanc, & Drass, 2000). Let’s imagine we did some similar research: we took some
+                                       men and women and got their partners to tell them they had slept with someone else.
+                                       We then took each person to two shooting galleries and each time gave them a gun
+                                       and 100 bullets. In one gallery was a human-shaped target with a picture of their own
+                                       face on it, and in the other was a target with their partner’s face on it. They were left
+                                       alone with each target for 5 minutes and the number of bullets used was measured.
+                                       The data are below; enter them into R and save them as Infidelity.csv (clue: they are
+                                       not entered in the format in the table!).
+
+
+
+
+03-Field_R-4368-Ch-03.indd 114                                                                                                                 28/02/2012 3:26:07 PM
+

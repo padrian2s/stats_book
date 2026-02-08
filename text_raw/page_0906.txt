@@ -1,0 +1,62 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                  871
+
+
+                the better. As more levels are introduced into the model, more parameters need to be esti-
+                mated and the larger the sample sizes need to be. Kreft and de Leeuw conclude that if you
+                are looking for cross-level interactions then you should aim to have more than 20 contexts
+                (groups) in the higher-level variable, and that group sizes ‘should not be too small’. They
+                conclude by saying that there are so many factors involved in multilevel analysis that it is
+                impossible to produce any meaningful rules of thumb.
+                   Twisk (2006) agrees that the number of contexts relative to individuals within those
+                contexts is important. He also points out that standard sample size and power calculations
+                can be used but then ‘corrected’ for the multilevel component of the analysis (by factoring,
+                among other things, the intraclass correlation). However, there are two corrections that he
+                discusses that yield very different sample sizes! He recommends using sample size calcula-
+                tions with caution.
+
+
+
+                  19.5.3.   Centring variables 4
+                Centring refers to the process of transforming a variable into deviations                     What is centring
+                around a fixed point. This fixed point can be any value that you choose,               and do I need to do it?
+
+                but typically we use the grand mean. We have already come across a form
+                of centring way back in Chapter 1, when we discovered how to compute
+                z-scores. When we calculate a z­-score we take each score and subtract from
+                it the mean of all scores (this centres the values at 0), and then divide by the
+                standard deviation (this changes the units of measurement to standard devia-
+                tions). When we centre a variable around the mean we simply subtract the
+                mean from all of the scores: this centres the variables around 0.
+                   There are two forms of centring that are typically used in multilevel modelling: grand
+                mean centring and group mean centring. Grand mean centring means that for a given vari-
+                able we take each score and subtract from it the mean of all scores (for that variable).
+                Group mean centring means that for a given variable we take each score and subtract
+                from it the mean of the scores (for that variable) within a given group. In both cases it
+                is usually only level 1 predictors that are centred (in our cosmetic surgery example this
+                would be predictors such as age, BDI and pre-surgery quality of life). If group mean
+                centring is used then a level 1 variable is typically centred around means of a level 2
+                variable (in our cosmetic surgery data this would mean that, for example, the age of a
+                person would be centred around the mean age for the clinic at which the person had
+                their surgery).
+                   Centring can be used in ordinary multiple regression too, and because this form of
+                regression is already familiar to you I’d like to begin by looking at the effects of centring in
+                regression. In multiple regression the intercept represents the value of the outcome when
+                all of the predictors take a value of 0. There are some predictors for which a value of 0
+                makes little sense. For example, if you were using heart rate as a predictor variable then a
+                value of 0 would be meaningless (no one will have a heart rate of 0 unless they are dead).
+                As such, the intercept in this case has no real-world use: why would you want to know the
+                value of the outcome when heart rate was 0 given than no alive person would even have
+                a heart rate that low? Centring heart rate around its mean changes the meaning of the
+                intercept. The intercept becomes the value of the outcome when heart rate is its average
+                value. In more general terms, if all predictors are centred around their mean then the inter-
+                cept is the value of the outcome when all predictors are the value of their mean. Centring
+                can, therefore, be a useful tool for interpretation when a value of 0 for the predictor is
+                meaningless.
+                   The effect of centring in multilevel models, however, is much more complicated. There
+                are some excellent reviews that look in detail at the effects of centring on multilevel models
+
+
+
+
+19-Field_R-4368-Ch-19.indd 871                                                                                                   29/02/2012 6:00:30 PM
+

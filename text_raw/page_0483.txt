@@ -1,0 +1,61 @@
+     448                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   MM   predictor is the name of your grouping variable (in this case it will be dose
+                                        (viagraData$dose).
+                                   MM   paired is a logical statement that by default is FALSE but can be set to TRUE (the
+                                        capital letters matter). This specifies whether you want paired t-tests or not. For these
+                                        data we have independent groups so we do not want paired t-tests and the default of
+                                        FALSE is fine, but we’ll revisit this option in Chapter 13.
+                                   MM   p.adjust.method is a string that specifies which correction you would like to apply to
+                                        your p-values. You can replace “method” in the command above with “bonferroni”,
+                                        “holm”, “hochberg”, “hommel”, “BH” (which produces the Benjamini–Hochberg
+                                        method), “BY” (which produces the more recent Benjamini–Yekutieli method), “fdr”
+                                        (the general false discovery rate method), and “none” (you don’t correct the p-value
+                                        at all, you just do lots of t-tests – not advisable).
+
+                                 As such, we can obtain Bonferroni and Benjamini–Hochberg post hoc tests for the current
+                                 data by executing these two commands:
+                                 pairwise.t.test(viagraData$libido,             viagraData$dose,               p.adjust.method                   =
+                                 "bonferroni")
+
+                                 pairwise.t.test(viagraData$libido, viagraData$dose, p.adjust.method = "BH")
+
+                                 Both commands specify libido as the outcome variable, and dose as the grouping vari-
+                                 able, but they differ in the method that is set for correcting the p-values. The results can
+                                 be seen in Output 10.11. Both methods produce a grid of p-values for all combinations of
+                                 the groups. First of all, let’s look at the Bonferroni corrected values: the placebo group is
+                                 compared to the low-dose group and reveals a non-significant difference (.845 is greater
+                                 than .05), but when compared to the high-dose group there is a significant difference (.025
+                                 is less than .05).
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Our planned comparison showed that any dose of
+                                                               Viagra produced a significant increase in libido, yet
+                                                               the post hoc tests indicate that a low dose does not.
+                                                               Why is there this contradiction?
+
+
+
+
+                                    In section 10.4.2, I explained that the first planned comparison would compare the
+                                 experimental groups to the placebo group. Specifically, it would compare the average of
+                                 the two group means of the experimental groups ((3.2 + 5.0)/2 = 4.1) to the mean of
+                                 the placebo group (2.2). So, it was assessing whether the difference between these values
+                                 (4.1 − 2.2 = 1.9) was significant. In the post hoc tests, when the low dose is compared
+                                 to the placebo, the contrast is testing whether the difference between the means of these
+                                 two groups is significant. The difference in this case is only 1, compared to a difference
+                                 of 1.9 for the planned comparison. This explanation illustrates how it is possible to have
+                                 apparently contradictory results from planned contrasts and post hoc comparisons. More
+                                 important, it illustrates how careful we must be in interpreting planned contrasts.
+                                    The final comparison is the low-dose group compared to the high-dose group, which
+                                 is not significant (because 0.196 is greater than .05). This result contradicts the planned
+
+
+
+
+10-Field_R-4368-Ch-10.indd 448                                                                                                                 29/02/2012 6:17:05 PM
+

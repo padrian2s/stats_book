@@ -1,0 +1,62 @@
+     246                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 competition.2 Suddenly other 8-year-olds across the land (well, a ballroom in Wales) wor-
+                                 shipped me (I made lots of friends after the competition). I had tasted success, it tasted
+                                 like praline chocolate, and so I wanted to enter the competition in the second week of
+                                 our holiday. To ensure success, I needed to know why I had won in the first week. One
+                                 way to do this would have been to collect data and to use these data to predict people’s
+                                 evaluations of children’s performances in the contest from certain variables: the age of
+                                 the performer, what type of performance they gave (singing, telling a joke, magic tricks),
+                                 and maybe how cute they looked. A regression analysis on these data would enable us
+                                 to predict future evaluations (success in next week’s competition) based on values of
+                                 the predictor variables. If, for example, singing was an important factor in getting a
+                                 good audience evaluation, then I could sing again the following week; however, if jokers
+                                 tended to do better then I could switch to a comedy routine. When I was 8 I wasn’t the
+                                 sad geek that I am today, so I didn’t know about regression analysis (nor did I wish to
+                                 know); however, my dad thought that success was due to the winning combination of a
+                                 cherub-looking 8-year-old singing songs that can be interpreted in a filthy way. He wrote
+                                 me a song to sing in the competition about the keyboard player in the Holimarine Band
+                                 ‘messing about with his organ’, and first place was mine again. There’s no accounting
+                                 for taste.
+
+
+
+                                 7.2. An introduction to regression 1
+                                             In the previous chapter we looked at how to measure relationships between
+           How do I fit a straight           two variables. These correlations can be very useful, but we can take this pro-
+             line to my data?                cess a step further and predict one variable from another. A simple example
+                                             might be to try to predict levels of stress from the amount of time until you
+                                             have to give a talk. You’d expect this to be a negative relationship (the smaller
+                                             the amount of time until the talk, the larger the anxiety). We could then extend
+                                             this basic relationship to answer a question such as ‘if there’s 10 minutes to go
+                                             until someone has to give a talk, how anxious will they be?’ This is the essence
+                                             of regression analysis: we fit a model to our data and use it to predict values
+                                             of the dependent variable (DV) from one or more independent variables (IVs).
+                                 Regression analysis is a way of predicting an outcome variable from one predictor variable
+                                 (simple regression) or several predictor variables (multiple regression). This tool is incred-
+                                 ibly useful because it allows us to go a step beyond the data that we collected.
+                                    In section 2.4.3 I introduced you to the idea that we can predict any data using the fol-
+                                 lowing general equation:
+
+                                     outcomei = (model) + errori                                                                                   (7.1)
+
+                                 This just means that the outcome we’re trying to predict for a particular person can be
+                                 predicted by whatever model we fit to the data plus some kind of error. In regression, the
+                                 model we fit is linear, which means that we summarize a data set with a straight line (think
+                                 back to Jane Superbrain Box 2.1). As such, the word ‘model’ in the equation above simply
+                                 gets replaced by ‘things’ that define the line that we fit to the data (see the next section).
+                                    With any data set there are several lines that could be used to summarize the general
+                                 trend, and so we need a way to decide which of many possible lines to choose. For the sake
+
+
+                                 2
+                                   I have a very grainy video of this performance recorded by my dad’s friend on a video camera the size of a
+                                 medium-sized dog that had to be accompanied at all times by a battery pack the size and weight of a tank. Maybe
+                                 I’ll put it up on the companion website …
+
+
+
+
+07-Field_R-4368-Ch-07.indd 246                                                                                                                         29/02/2012 5:55:14 PM
+

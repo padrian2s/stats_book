@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Output 12.1 - Regresia confirma ANOVA factoriala si absenta interactiunii</h2>
+  <p>Pagina prezinta Output 12.1 (regresia pe variabilele dummy) si demonstreaza vizual ce inseamna absenta interactiunii.</p>
+
+  <div class="highlight-box">
+    <strong>Output 12.1 - Coeficientii regresiei</strong>:
+    (Intercept): b=66.875, SE=3.055, t=21.89, p&lt;.001***;
+    gender: b=-6.250, SE=4.320, t=-1.45, p=.159 (NS);
+    alcohol: b=-31.250, SE=4.320, t=-7.23, p&lt;.001***;
+    interaction: b=28.125, SE=6.110, t=4.60, p&lt;.001***.
+    Confirma exact valorile calculate manual.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cand NU exista interactiune (Figura 12.2 dreapta)</strong>:
+    Daca media femeilor cu 4 pints ar fi fost 30 (in loc de 57.5):
+    Diferenta barbati-femei fara alcool = 6.25;
+    Diferenta barbati-femei cu 4 pints = 5.625;
+    b3 = 6.25 - 5.625 = 0.625 (aproape 0 = linie plata).
+    Linii paralele in graficul de interactiune = fara interactiune.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Concluzia conceptuala</strong>: Orice ANOVA (indiferent de complexitate) este o forma de regresie multipla. Variabile independente noi se adauga in ecuatia de regresie cu valorile b asociate. Interactiunile se adauga prin inmultirea variabilelor dummy. Aceasta este ultima demonstratie a ANOVA ca GLM.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output 12.1 confirma echivalenta perfecta intre ANOVA factoriala si regresia multipla cu variabile dummy. Interactiunea este semnificativa (p<.001), ceea ce inseamna ca efectul alcoolului difera intre barbati si femei. Absenta interactiunii produce linii paralele si un b3 aproape de 0.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Aceasta este ultima sectiune care demonstreaza explicit ANOVA ca GLM. Mesajul central: ANOVA, ANCOVA si regresia sunt toate forme ale aceluiasi model liniar general. Diferentele sunt doar in tipul predictorilor: categoriali (ANOVA), continui (regresie), sau amestecati (ANCOVA).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Fisierul GogglesRegression.dat contine variabilele dummy pre-codate pentru verificare. In practica, R creeaza automat variabilele dummy - nu trebuie create manual. Acest exercitiu este doar pentru intelegerea conceptuala.</p>
+    </div>
+  </div>
+</div>

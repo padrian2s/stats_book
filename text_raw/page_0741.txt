@@ -1,0 +1,58 @@
+     706                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Table 16.2    Calculation of the total cross-product
+
+                                                                                 Actions                 Thoughts
+                                                                                 -X grand(Actions)       -X grand(Thoughts)
+                                  Group         Actions       Thoughts                  (D1)                     (D2)                       D1 × D2
+
+                                  CBT              5            14                     0.47                    -0.53                        -0.25
+                                                   5            11                     0.47                    -3.53                        -1.66
+                                                   4            16                    -0.53                      1.47                       -0.78
+                                                   4            13                    -0.53                    -1.53                          0.81
+                                                   5            12                     0.47                    -2.53                        -1.19
+                                                   3            14                    -1.53                    -0.53                          0.81
+                                                   7            12                     2.47                    -2.53                        -6.25
+                                                   6            15                     1.47                      0.47                         0.69
+                                                   6            16                     1.47                      1.47                         2.16
+                                                   4            11                    -0.53                    -3.53                          1.87
+                                  BT               4            14                    -0.53                    -0.53                          0.28
+                                                   4            15                    -0.53                      0.47                       -0.25
+                                                   1            13                    -3.53                    -1.53                          5.40
+                                                   1            14                    -3.53                    -0.53                          1.87
+                                                   4            15                    -0.53                      0.47                       -0.25
+                                                   6            19                     1.47                      4.47                         6.57
+                                                   5            13                     0.47                    -1.53                        -0.72
+                                                   5            18                     0.47                      3.47                         1.63
+                                                   2            14                    -2.53                    -0.53                          1.34
+                                                   5            17                     0.47                      2.47                         1.16
+                                  NT               4            13                   −0.53                     -1.53                          0.81
+                                                   5            15                     0.47                      0.47                         0.22
+                                                   5            14                     0.47                   −0.53                        −0.25
+                                                   4            14                    -0.53                    -0.53                          0.28
+                                                   6            13                     1.47                   −1.53                         -2.25
+                                                   4            20                    -0.53                      5.47                       -2.90
+                                                   7            13                     2.47                    -1.53                        -3.78
+                                                   4            16                    -0.53                      1.47                      −0.78
+                                                   6            14                     1.47                    -0.53                        -0.78
+                                                   5            18                     0.47                      3.47                         1.63
+
+                                  X grand          4.53         14.53                                         CPT = ∑ N ( D1 × D2 ) = −5.47
+
+
+
+
+                                 group (as was done with the sum of squares). This principle is illustrated in the following
+                                 equation and Table 16.3:
+
+                                               Σ n ( xgrp (Actions) − X grand (Actions) ) ( xgrp (Thoughts) − X grand (Thoughts) )
+                                               k
+                                   CPM =                                                                                                              (16.2)
+                                              grp =1
+
+
+
+
+16-Field_R-4368-Ch-16.indd 706                                                                                                                              29/02/2012 6:33:28 PM
+

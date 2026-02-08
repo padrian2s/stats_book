@@ -1,0 +1,60 @@
+     682                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                    The left-hand side of this inequality is just the difference between the mean rank of the
+                                 two groups being compared, but ignoring the sign of the difference (so the two vertical
+                                 lines that enclose the difference between mean ranks just indicate that if the difference
+                                 is negative then we ignore the negative sign and treat it as positive). For the rest of the
+                                 expression, k is the number of groups (in the soya example, 4), N is the total sample size
+                                 (in this case 80), nu is the number of people in the first group that’s being compared (we
+                                 have equal group sizes in the soya example so it will be 20 regardless of which groups we
+                                 compare), and nv is the number of people in the second group being compared (again this
+                                 will be 20 regardless of which groups we compare because we have equal group sizes in the
+                                 soya example). The only other thing we need to know is zα/k(k −1), and to get this value we
+                                 need to decide a level for α, which is the level of significance at which we want to work.
+                                 You should know by now that in the social sciences we traditionally work at a .05 level
+                                 of significance, so α will be .05. We then calculate k(k −1), which for these data will be
+                                 4(4 − 1) = 12. Therefore, α/k(k − 1) = .05/12 = .00417. So, zα/k(k − 1) just means ‘the value
+                                 of z for which only α/k(k − 1) other values of z are bigger’ (or in this case ‘the value of z
+                                 for which only .00417 other values of z are bigger’). In practical terms this means we go to
+                                 the table in the Appendix, look at the column labelled Smaller Portion and find the number
+                                 .00417 (or the nearest value to this, which, if you look at the table, is .00415), and we then
+                                 look in the same row at the column labelled z. In this case, you should find that the value
+                                 of z is 2.64. The next thing to do is to calculate the right-hand side of inequality (15.2):
+
+                                                                        N( N + 1)  1  1
+                                   criticaldifference = zα / k( k −1)                + 
+                                                                           12      nu nv 
+                                                                   80(80 + 1)  1   1
+                                                        = 2.64                   + 
+                                                                      12         20 20 
+                                                        = 2.64 540(0.1)
+                                                        = 2.64 54
+                                                        = 19.40
+
+                                   For this example, because the sample sizes across groups are equal, this critical difference
+                                 can be used for all comparisons. However, when sample sizes differ across groups, the criti-
+                                 cal difference will have to be calculated for each comparison individually. The next step is
+                                 simply to calculate all of the differences between the mean ranks of all of the groups (the
+                                 mean ranks can be found in Output 15.11), as in Table 15.4.
+                                   Inequality (15.2) basically means that if the difference between mean ranks is bigger than
+                                 or equal to the critical difference for that comparison, then that difference is significant.
+                                 In this case, because we have only one critical difference, it means that if any difference is
+
+
+                                 Table 15.4   Differences between mean ranks for the soya data
+                                                                           –                –             – –                     – –
+                                  Comparison                               Ru               Rv            Ru – Rv                Ru – Rv
+                                  No Meals − 1 Meal                      46.35             44.15            2.20                     2.20
+                                  No Meals − 4 Meals                     46.35             44.15            2.20                     2.20
+                                  No Meals − 7 Meals                     46.35             27.35           19.00                   19.00
+                                  1 Meal − 4 Meals                       44.15             44.15            0.00                     0.00
+                                  1 Meal − 7 Meals                       44.15             27.35           16.80                   16.80
+                                  4 Meals − 7 Meals                      44.15             27.35           16.80                   16.80
+
+
+
+
+15-Field_R-4368-Ch-15.indd 682                                                                                                                  29/02/2012 6:32:48 PM
+

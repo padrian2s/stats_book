@@ -1,0 +1,65 @@
+     902                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    Looking at the summary of the final model, the fixed effects (Output 19.22) and the con-
+                                 fidence intervals (Output 19.23) tell us that the linear, b = 1.55 (0.61, 2.48), t(320) = 3.24,
+                                 p < .01, and quadratic, b = −1.33 (−2.15, −0.50), t(320) = −3.15, p < .01, both significantly
+                                 described the pattern of the data over time; however, the cubic trend was not significant,
+                                 b = 0.17 (−0.01, 0.35), t(320) = 1.84, p > .05. This confirms what we already know from
+                                 comparing the fit of successive models. The trend in the data is best described by a second-
+                                 order polynomial, or a quadratic trend. This reflects the initial increase in life satisfaction
+                                 6 months after finding a new partner but a subsequent reduction in life satisfaction at 12
+                                 and 18 months after the start of the relationship (Figure 19.11). It’s worth remembering
+                                 that this quadratic trend is only an approximation: if it were completely accurate then we
+                                 would predict from the model that couples who had been together for 10 years would have
+                                 negative life satisfaction, which is impossible given the scale we used to measure it.
+
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: restructuredData
+                                        AIC      BIC     logLik
+                                   1816.162 1852.902 -899.0808
+
+                                 Random effects:
+                                  Formula: ~Time | Person
+                                  Structure: General positive-definite, Log-Cholesky parametrization
+                                             StdDev    Corr
+                                 (Intercept) 1.8826725 (Intr)
+                                 Time        0.4051351 -0.346
+                                 Residual    1.4572374
+
+                                 Correlation Structure: AR(1)
+                                  Formula: ~Time | Person
+                                  Parameter estimate(s):
+                                       Phi
+                                 0.1326346
+                                 Fixed effects: Life_Satisfaction ~ Time + I(Time^2) + I(Time^3)
+                                                  Value Std.Error DF   t-value p-value
+                                 (Intercept) 6.634783 0.2230273 320 29.748744 0.0000
+                                 Time          1.546635 0.4772221 320 3.240913 0.0013
+                                 I(Time^2)   -1.326426 0.4209411 320 -3.151098 0.0018
+                                 I(Time^3)     0.171096 0.0929297 320 1.841131 0.0665
+                                  Correlation:
+                                           (Intr) Time    I(T^2)
+                                 Time      -0.278
+                                 I(Time^2) 0.139 -0.951
+                                 I(Time^3) -0.098 0.896 -0.987
+
+                                 Standardized Within-Group Residuals:
+                                         Min          Q1         Med         Q3                           Max
+                                 -2.58597365 -0.54411056 -0.04373592 0.50525444                    2.78413461
+
+                                 Number of Observations: 438
+                                 Number of Groups: 115
+                                 Output 19.22
+
+                                   The outputs for the final model also tell us about the random parameters in the model.
+                                 First of all, the standard deviation of the random intercepts was 1.88 (1.49, 2.39). The
+                                 fact that the 95% confidence interval doesn’t cross zero suggests that we were correct to
+                                 assume that life satisfaction at baseline varied significantly across people. Also, the variance
+                                 of slope of time varied significantly across people, SD = 0.41 (0.17, 0.96). The confidence
+
+
+
+
+19-Field_R-4368-Ch-19.indd 902                                                                                                               29/02/2012 6:00:46 PM
+

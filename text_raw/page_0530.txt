@@ -1,0 +1,59 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                   495
+
+
+                    MM   Planned contrasts revealed that taking a high or low dose of Viagra significantly
+                         increased libido compared to taking a placebo, t(26) = 2.79, p < .01, r = .48; there
+                         was no significant difference between the high and low doses of Viagra, t(26) = 0.54,
+                         p = .59, r = .11.
+
+                   Post hoc tests could be reported as follows (see Output 11.6):
+
+                    MM   Tukey post hoc tests revealed that the covariate adjusted mean of the high-dose group
+                         was significantly greater than that of the placebo (difference = 2.22, t = 2.77, p < .05,
+                         d = 1.13). However, there was no significant difference between the low-dose and pla-
+                         cebo groups (difference = 1.79, t = 2.10, p = .11, d = 1.04) and between the low-dose
+                         and high-dose groups (difference = 0.44, t = 0.54, p = .85, d = 0.11). Despite the lack
+                         of significance between the low-dose and placebo groups, the effect size was quite large.
+
+
+
+
+                What have I discovered about statistics? 2
+                This chapter has shown you how the general linear model that was described in Chapter
+                10 can be extended to include additional variables. The advantages of doing so are that
+                we can remove the variance in our outcome that is attributable to factors other than our
+                experimental manipulation. This gives us tighter experimental control, and may also
+                help us to explain some of our error variance, and, therefore, give us a purer measure
+                of the experimental manipulation. We didn’t go into too much theory about ANCOVA,
+                we just looked conceptually at how the regression model can be expanded to include
+                these additional variables (covariates). Instead we jumped straight into an example,
+                which was to look at the effect of Viagra on libido (as in Chapter 10) but including
+                partner’s libido as a covariate. I explained how to do the analysis using R and interpret
+                the results. We also looked at an additional assumption that has to be considered when
+                doing ANCOVA: the assumption of homogeneity of regression slopes. This just means
+                that the relationship between the covariate and the outcome variable should be the same
+                in all of your experimental groups. We finished off by looking at some very state-of-the-
+                art robust versions of ANCOVA for when our data are up to mischief; we also learnt
+                that this would be more likely if they possessed an invisibility cloak. The moral here is
+                never to give your data set an invisibility cloak.
+                   Having seen Iron Maiden in all of their glory, I was inspired. Although I had briefly
+                been deflected from my destiny by the shock of grammar school, I was back on track. I
+                had to form a band. There was just one issue: no one else played a musical instrument.
+                The solution was easy: through several months of covert subliminal persuasion I con-
+                vinced my two best friends (both called Mark, oddly enough) that they wanted nothing
+                more than to start learning the drums and bass guitar. A power trio was in the making!
+
+
+
+
+                    R packages used in this chapter
+                    car                                                      multcomp
+                    compute.es                                               pastecs
+                    effects                                                  WRS
+                    ggplot2
+
+
+
+
+11-Field_R-4368-Ch-11.indd 495                                                                                       28/02/2012 3:37:16 PM
+

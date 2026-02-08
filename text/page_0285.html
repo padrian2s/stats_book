@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Cât de bun este modelul meu? (R² și suma pătratelor)</h2>
+  <p>Pagina explică modul în care evaluăm calitatea unui model de regresie prin compararea cu modelul cel mai simplu posibil: media. Se introduc conceptele de sumă totală a pătratelor (SST), sumă reziduală a pătratelor (SSR) și sumă a pătratelor modelului (SSM).</p>
+
+  <div class="definition-box">
+    <strong>SST (Suma totală a pătratelor):</strong> Diferența totală dintre valorile observate și medie, ridicată la pătrat și însumată. Reprezintă variabilitatea totală din date.
+  </div>
+  <div class="definition-box">
+    <strong>SSR (Suma reziduală a pătratelor):</strong> Diferența dintre valorile observate și valorile prezise de modelul de regresie. Reprezintă eroarea rămasă după aplicarea modelului.
+  </div>
+  <div class="definition-box">
+    <strong>SSM (Suma pătratelor modelului):</strong> SST minus SSR — arată cât de mult s-a îmbunătățit predicția prin utilizarea modelului de regresie în locul mediei simple.
+  </div>
+  <div class="highlight-box">
+    <strong>R² = SSM / SST</strong>: Proporția variabilității din variabila rezultat care este explicată de model. Se exprimă ca procent prin înmulțire cu 100. De exemplu, R² = 0.335 înseamnă că modelul explică 33.5% din variație.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Această pagină introduce ideea centrală a evaluării calității unui model de regresie. Media este cel mai simplu model posibil (linia plată care prezice aceeași valoare indiferent de predictor). Regresia construiește un model mai sofisticat. R² măsoară cât de mult mai bine este modelul de regresie comparativ cu media simplă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Logica este elegantă: SST = cât de mult variază datele; SSR = cât de mult greșește modelul nostru; SSM = SST - SSR = cât de mult explică modelul. R² este raportul SSM/SST — cât din variabilitatea totală este „capturată" de model. Un R² aproape de 1 = model excelent; aproape de 0 = modelul nu explică aproape nimic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Când construiți un model predictiv (de exemplu, vânzări în funcție de publicitate), R² vă spune cât de util este predictorul. Un R² de 0.335 sugerează că publicitatea explică o treime din variație — util, dar insuficient pentru a prezice cu precizie. Trebuie căutați și alți predictori.</p>
+    </div>
+  </div>
+</div>

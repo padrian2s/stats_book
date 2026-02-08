@@ -1,0 +1,65 @@
+     890                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 of Reason from this analysis (because we are analysing the physical reason group separately
+                                 from the group who wanted to change their appearance). As such, you need to fit the
+                                 model in the previous section, but separately for those who had cosmetic surgery and those
+                                 who had surgery for a physical reason.
+                                   Fortunately, this is fairly easy to do because lme() has a subset option that enables you
+                                 to select a variable that specifies which rows of the data file that you want to use. First we
+                                 need to create a variable that returns ‘True’ if the person had surgery for physical reasons
+                                 and ‘False’ for those who had cosmetic surgery:
+
+                                 physicalSubset<- surgeryData$Reason==1
+
+                                 This function simply creates a variable called physicalSubset that will be set to TRUE only if
+                                 the variable Reason is equal to 1. In our data set people who have a ‘1’ for Reason are those
+                                 who had surgery for a physical reason, so we are asking R to set physicalSubset to TRUE if
+                                 the person had surgery for a physical reason. (Remember that surgeryData$Reason means
+                                 ‘the variable called Reason in the data set called surgeryData’, and that in R ‘==’ means
+                                 ‘equal to’.) We also create another variable called cosmeticSubset that returns TRUE for
+                                 any people who had cosmetic surgery. We create this variable in much the same way (but
+                                 now we specify that the variable Reason must be equal to 0, because in our data set 0 rep-
+                                 resents people who had cosmetic surgery):
+
+                                 cosmeticSubset<-surgeryData$Reason==0
+
+                                 Next, we create two new models that contain Base_QoL and Surgery as predictors and
+                                 have random slopes and intercepts. The first one is for people who had surgery for a
+                                 physical reason, so we set the subset option to be physicalSubset, which specifies all of the
+                                 people who had surgery for this reason:
+
+                                 physicalModel<-lme(Post_QoL ~ Surgery + Base_QoL, data = surgeryData, random =
+                                 ~Surgery|Clinic, subset= physicalSubset, method = "ML")
+
+                                 This creates a model (called physicalModel). Note that I have used subset = physicalSubset,
+                                 which uses the variable physicalSubset to determine whether or not to include a particular
+                                 case of data. By doing this our resulting model will include only those who had surgery
+                                 for a physical reason. Similarly, we can use the variable cosmeticSubset to create another
+                                 model that is fit using only those who had cosmetic surgery:
+                                 cosmeticModel<-lme(Post_QoL ~ Surgery + Base_QoL, data = surgeryData, random =
+                                 ~Surgery|Clinic, subset= cosmeticSubset, method = "ML")
+
+                                 We can get a summary of these models in the usual way:
+                                 summary(physicalModel)
+                                 summary(cosmeticModel)
+
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: surgeryData
+                                   Subset: physicalSubset
+                                        AIC      BIC    logLik
+                                   1172.560 1194.832 -579.2798
+
+                                 Random effects:
+                                  Formula: ~Surgery | Clinic
+                                  Structure: General positive-definite, Log-Cholesky parametrization
+                                             StdDev   Corr
+                                 (Intercept) 5.773827 (Intr)
+                                 Surgery     5.804865 -0.948
+                                 Residual    5.798764
+
+
+
+
+19-Field_R-4368-Ch-19.indd 890                                                                                                              29/02/2012 6:00:40 PM
+

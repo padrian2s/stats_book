@@ -1,0 +1,29 @@
+<div class="page-content">
+  <h2>Transformarea Logaritmică în R</h2>
+  <p>Pagina arată implementarea practică a transformării logaritmice și necesitatea adăugării unei constante pentru valori zero sau negative.</p>
+  <div class="highlight-box">
+    <strong>Transformarea logaritmică:</strong>
+    <code>dlf$logday1 &lt;- log(dlf$day1)</code>
+    — Aplică logaritmul natural pe scorurile de igienă din ziua 1.
+  </div>
+  <div class="highlight-box">
+    <strong>Adăugarea unei constante (dacă există zerouri):</strong>
+    <code>dlf$logday1 &lt;- log(dlf$day1 + 1)</code>
+    — Adaugă 1 înainte de logaritm pentru a evita log(0) = -Inf.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Transformarea logaritmică este cea mai comună metodă de reducere a asimetriei pozitive. Funcția log() din R calculează logaritmul natural. Dacă datele conțin zerouri, trebuie adăugată o constantă (de obicei 1) înainte de transformare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>log(0) = -Inf (minus infinit) și log(negativ) = NaN (Not a Number). Ambele sunt problematice. Adăugarea constantei 1 evită aceste probleme: log(0+1) = log(1) = 0, ceea ce este o valoare validă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>După transformare, verificați din nou normalitatea cu histograme și testul Shapiro-Wilk. Dacă transformarea logaritmică nu este suficientă, încercați rădăcina pătrată sau transformarea reciprocă. Păstrați întotdeauna variabilele originale.</p>
+    </div>
+  </div>
+</div>

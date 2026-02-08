@@ -1,0 +1,77 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                                                         637
+
+
+
+                                                           Female                                           Male                                         FIGURE 14.14
+                                                                                                                                                         Graph displaying
+                                        100
+                                                                                                                                                         looks ×
+                                                                                                                                                         personality ×
+                                                                                                                                                         gender interaction
+                                         80
+                                                                                                                                                         1: attractive vs.
+                                                                                                                                                         average, high
+                                                                                                                                                         charisma vs.
+
+
+
+
+                  Mean Rating of Date
+                                         60                                                                                        Charisma              some charisma,
+                                                                                                                                      Charismatic
+                                                                                                                                                         males vs. females
+                                                                                                                                      Average Charisma
+                                         40
+
+
+
+
+                                         20
+
+
+
+
+                                          0
+
+                                              Attractive            Average Looks              Attractive          Average Looks
+                                                                                Attractiveness
+
+
+
+
+                this pattern of results is the same in males and females, and this is reflected in the non-
+                significance of this contrast.
+
+
+                14.6.9.2. Looks × personality × gender interaction 2: ugly vs.
+                average, high charisma vs. some charisma, males vs. females 3
+                The second contrast for this interaction term compares interest in ugly compared to average-
+                looking dates, when high charisma is compared to average charisma, in men compared to
+                women. The interaction graph in Figure 14.15 shows that the patterns are different for men
+                and women. This is reflected by the fact that the contrast is significant, b = −18.5, t(108)
+                = −3.85, p < .001. To unpick this we need to look at the graph. First, let’s look at the men.
+                For men, as attractiveness goes down, so does interest when the date has high charisma and
+                when they have average charisma. In fact the lines are parallel. So, regardless of charisma,
+                there is a similar reduction in interest as attractiveness declines. For women the picture is
+                quite different. When charisma is high, there is no decline in interest as attractiveness falls
+                (the black line is flat); however, when charisma is average, the attractiveness of the date does
+                matter and interest is lower in an ugly date than in an average-looking date. Another way to
+                look at it is that for dates with average charisma, the reduction in interest as attractiveness
+                goes down is about the same in men and women (the light blue lines have the same slope).
+                However, for dates who have high charisma, the decrease in interest if these dates are ugly
+                rather than average looking is much more dramatic in men than women (the black line is
+                much steeper for men than it is for women). This is what the significant contrast tells us.
+
+
+
+                14.6.9.3. Looks × personality × gender interaction 3:
+                attractive vs. average, dullard vs. some charisma,
+                male vs. female 3
+                The third contrast for this interaction term compares interest in attractive compared to
+                average-looking dates, when dullards are compared to average charisma, in men compared
+
+
+
+
+14-Field_R-4368-Ch-14.indd 637                                                                                                                                  28/02/2012 3:44:25 PM
+

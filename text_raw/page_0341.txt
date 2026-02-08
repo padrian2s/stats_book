@@ -1,0 +1,62 @@
+     306                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   The fact that we have set contrasts for the variable music means that the three dummy
+                                 variables will be entered into the model in a single step. This is one reason why setting
+                                 contrasts is a useful way to handle categorical predictors (but see R’s Souls’ Tip 7.4).
+
+
+
+
+                            R’s Souls’ Tip 7.4              A small confession 2
+
+
+            Before we move on, I have a small confession to make. R will actually dummy-code your data for you. When you
+            put a variable as a predictor into a regression, R looks to see what kind of variable it is. Most variables in R are
+            considered ‘numeric’. But some variables are considered to be ‘factors’ – a factor is a variable that R knows to
+            be categorical. I mentioned that when we loaded the data R would intelligently create the variable music as a
+            factor. If you enter a string variable or a factor into a regression equation, R knows that it is categorical, and so will
+            dummy-code it for you. So, you can skip all the dummy coding nonsense and simply execute:
+            lm(change ~ music, data = gfr)
+
+                So why didn’t I tell you that to start with? There are three reasons. First, to interpret the results you need to
+            understand what R is doing. Second, we often want to decide what category is going to be the reference cat-
+            egory when we create the dummy variables, based on the meaning of the data. R doesn’t know what the data
+            mean (it’s not that clever), so it chooses the first group to be the reference (in this case it would have chosen
+            crusty, which was not what we want). Finally, and I know I keep going on about this, if we set our contrasts manu-
+            ally we can give them helpful names.
+
+
+
+                                 Call:
+                                 lm(formula = change ~ music, data = gfr)
+
+                                 Residuals:
+                                      Min       1Q        Median            3Q           Max
+                                 -1.82569 -0.50489       0.05593       0.42430       1.59431
+
+                                 Coefficients:
+                                                   Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)       -0.55431    0.09036 -6.134 1.15e-08 ***
+                                 musiccrusty_v_NMA -0.41152    0.16703 -2.464    0.0152 *
+                                 musicindie_v_NMA -0.40998     0.20492 -2.001    0.0477 *
+                                 musicmetal_v_NMA   0.02838    0.16033   0.177   0.8598
+                                 ---
+                                 Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+                                 Residual standard error: 0.6882 on 119 degrees of freedom
+                                   (687 observations deleted due to missingness)
+                                 Multiple R-squared: 0.07617,     Adjusted R-squared: 0.05288
+                                 F-statistic: 3.27 on 3 and 119 DF, p-value: 0.02369
+                                 Output 7.11
+
+                                   Output 7.11 shows the summary of the regression model (it also shows the command
+                                 that you run to get the model). This shows that by entering the three dummy variables we
+                                 can explain 7.6% of the variance in the change in hygiene scores (R2 expressed as a percent-
+                                 age). In other words, 7.6% of the variance in the change in hygiene can be explained by
+
+
+
+
+07-Field_R-4368-Ch-07.indd 306                                                                                                                   29/02/2012 5:55:37 PM
+

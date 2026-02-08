@@ -1,0 +1,61 @@
+     494                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 the difference between the high- and low-dose groups is a very small effect (the adjusted
+                                 means are about a tenth of standard deviation different), d = 0.11, r = .05.
+                                 Low Dose vs. Placebo:
+                                 $MeanDifference
+                                         d     var.d         g     var.g
+                                 1.0354225 0.2676435 0.9827739 0.2411175
+
+                                 $Correlation
+                                          r      var.r
+                                 0.45912390 0.03277639
+
+                                 High Dose vs. Placebo:
+
+                                 $MeanDifference
+                                         d     var.d         g     var.g
+                                 1.1274090 0.2169217 1.0845960 0.2007595
+
+                                 $Correlation
+                                          r      var.r
+                                 0.48480943 0.02347250
+
+                                 High Dose vs. Low Dose:
+
+                                 $MeanDifference
+                                         d     var.d         g     var.g
+                                 0.1095664 0.2022089 0.1051837 0.1863557
+
+                                 $Correlation
+                                          r      var.r
+                                 0.05313258 0.04728373
+                                 Output 11.12
+
+
+
+
+                                 11.7. Reporting results 2
+                                 Reporting ANCOVA is much the same as reporting ANOVA, except we now have to report
+                                 the effect of the covariate as well. For the covariate and the experimental effect we give
+                                 details of the F-ratio and the degrees of freedom from which it was calculated. In both
+                                 cases, the F-ratio was derived from dividing the mean squares for the effect by the mean
+                                 squares for the residual. Therefore, the degrees of freedom used to assess the F-ratio are
+                                 the degrees of freedom for the effect of the model (dfM = 1 for the covariate and 2 for the
+                                 experimental effect) and the degrees of freedom for the residuals of the model (dfR = 26 for
+                                 both the covariate and the experimental effect) – see Output 11.3. Therefore, the correct
+                                 way to report the main findings would be:
+
+                                   MM   The covariate, partner’s libido, was significantly related to the participant’s libido,
+                                        F(1, 26) = 4.96, p < .05, r = .40. There was also a significant effect of the dose of
+                                        Viagra on levels of libido after controlling for the effect of partner’s libido, F(2, 26)
+                                        = 4.14, p < .05, partial η2 = .24.
+
+                                   We can also report some contrasts (see Output 11.5):
+
+
+
+
+11-Field_R-4368-Ch-11.indd 494                                                                                                                28/02/2012 3:37:15 PM
+

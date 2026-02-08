@@ -1,0 +1,50 @@
+<div class="page-content">
+  <h2>Analiza efectelor simple in R - Codurile contrastelor si rezultate</h2>
+  <p>Pagina continua R's Souls' Tip 12.2 cu codurile concrete ale contrastelor si interpretarea rezultatelor efectelor simple.</p>
+
+  <div class="highlight-box">
+    <strong>Codurile contrastelor</strong> (ordinea grupurilor: F_None, F_2pints, F_4pints, M_None, M_2pints, M_4pints):
+    alcEffect1 &lt;- c(-2, 1, 1, -2, 1, 1) - fara alcool vs. cu alcool;
+    alcEffect2 &lt;- c(0, -1, 1, 0, -1, 1) - 2 pints vs. 4 pints;
+    gender_none &lt;- c(-1, 0, 0, 1, 0, 0) - efect simplu gen la 0 alcool;
+    gender_twoPint &lt;- c(0, -1, 0, 0, 1, 0) - efect simplu gen la 2 pints;
+    gender_fourPint &lt;- c(0, 0, -1, 0, 0, 1) - efect simplu gen la 4 pints.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Implementarea in R</strong>:
+    simpleEff &lt;- cbind(alcEffect1, alcEffect2, gender_none, gender_twoPint, gender_fourPint);
+    contrasts(gogglesData$simple) &lt;- simpleEff;
+    simpleEffectModel &lt;- aov(attractiveness ~ simple, data = gogglesData);
+    summary.lm(simpleEffectModel).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultatele efectelor simple</strong>:
+    gender_none: b=3.125, t=1.372, p=.177 (NS - fara diferenta intre genuri la 0 alcool);
+    gender_twoPint: b=2.188, t=0.960, p=.342 (NS - fara diferenta intre genuri la 2 pints);
+    gender_fourPint: b=-10.938, t=-4.801, p=.00002 (*** - diferenta foarte semnificativa intre genuri la 4 pints).
+    Efectele alcoolului: alcEffect1: p=.006 (**); alcEffect2: p=.0000014 (***).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sectiunea 12.5.11 - Post hoc tests</strong>:
+    Variabila alcool are 3 niveluri, deci se pot face teste post hoc. ATENTIE: efectul principal al alcoolului nu trebuie interpretat din cauza interactiunii semnificative. Testele post hoc sunt prezentate doar in scop ilustrativ.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Rezultatele efectelor simple confirma interpretarea interactiunii: nu exista diferente semnificative intre barbati si femei cand nu beau alcool (p=.177) sau cand beau 2 pints (p=.342), dar diferenta devine foarte semnificativa la 4 pints (p&lt;.001). Aceasta este esenta efectului beer-goggles: barbatii isi coboara standardele dramatic la 4 pints, femeile nu.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Efectele simple descompun interactiunea in comparatii interpretabile: "care este efectul genului la fiecare nivel de alcool?" Contrastele ortogonale permit testarea simultana a tuturor comparatiilor, cu eroarea standard comuna. Coeficientul negativ (-10.938) pentru gender_fourPint indica ca barbatii aleg parteneri mai putin atractivi decat femeile la 4 pints.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>cbind() combina vectorii de contrast intr-o matrice. contrasts() atribuie aceasta matrice factorului. summary.lm() (nu summary()) afiseaza coeficientii individuali ai contrastelor. Este esential sa se respecte ordinea grupurilor din dataframe la definirea codurilor de contrast.</p>
+    </div>
+  </div>
+</div>

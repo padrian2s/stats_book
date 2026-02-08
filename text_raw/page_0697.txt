@@ -1,0 +1,50 @@
+     662                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 15.4
+        The non-parametric
+        tests menu in R
+        Commander and
+        the dialog box for
+        the Wilcoxon test
+        for independent
+        samples
+
+
+
+
+                                    The Wilcoxon test offers two main different ways to calculate a p-value. The first option
+                                 is the default. The default depends on the sample size and the presence of ties. If the sample
+                                 size is 40 or fewer, then the default will be to do an exact test, as long as there are no ties.
+                                 If the sample is larger than 40, the default will be to use a normal approximation with
+                                 continuity correction. You can override this default if you like, but remember that if you
+                                 have ties the exact test won’t work, and if you have a large sample the exact test may not
+                                 finish before your funeral.
+                                    You should probably leave the default option of a two-sided test as it is (although if you
+                                 have predicted a direction of the effect you could choose to test whether or not the differ-
+                                 ence will be bigger (Difference > 0) or smaller (Difference < 0) than zero. When you have
+                                 selected your variables, click on        to run the analysis. The output will be discussed in
+                                 due course.
+
+
+
+                                  15.4.4.   Running the analysis using R 1
+                                 The function for the Wilcoxon test is called wilcox.test() and works in a very similar way to
+                                 the t.test() function (see section 9.5.2). That is, there are two different ways that you can
+                                 use this function and it depends on whether your group data are in a single column or if
+                                 they are in two different columns.
+                                   If you have the data for different groups stored in a single column, then the wilcox.test()
+                                 function is used like the lm() function (in other words, like a regression):
+                                 newModel<-wilcox.test(outcome ~ predictor, data = dataFrame, paired = FALSE/
+                                 TRUE)
+
+                                 in which:
+
+                                   MM   newModel is an object created that contains information about the model. We can get
+                                        summary statistics for this model by executing the name of the model.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 662                                                                                                               29/02/2012 6:32:32 PM
+

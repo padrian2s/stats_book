@@ -1,0 +1,92 @@
+       20                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 1.3                                               2500
+        A ‘normal’
+        distribution (the                                        2250
+
+        curve shows the                                          2000
+        idealized shape)
+                                                                 1750
+
+                                                                 1500
+
+
+                                                     Frequency   1250
+
+                                                                 1000
+
+                                                                  750
+
+                                                                  500
+
+                                                                  250
+
+                                                                   0
+                                                                                           Score
+
+
+
+
+                                   There are two main ways in which a distribution can deviate from normal: (1) lack of
+                                symmetry (called skew) and (2) pointyness (called kurtosis). Skewed distributions are not
+                                symmetrical and instead the most frequent scores (the tall bars on the graph) are clustered
+                                at one end of the scale. So, the typical pattern is a cluster of frequent scores at one end
+                                of the scale and the frequency of scores tailing off towards the other end of the scale. A
+                                skewed distribution can be either positively skewed (the frequent scores are clustered at
+                                the lower end and the tail points towards the higher or more positive scores) or negatively
+                                skewed (the frequent scores are clustered at the higher end and the tail points towards the
+                                lower or more negative scores). Figure 1.4 shows examples of these distributions.
+
+
+
+
+                                                                                1500
+                   1500
+                                                                                1400
+                   1400
+                                                                                1300
+                   1300
+                                                                                1200
+                   1200
+                                                                                1100
+                   1100
+                                                                                1000
+                   1000
+                                                                                     900
+
+
+                                                                         Frequency
+                        900
+
+
+            Frequency
+                                                                                     800
+                        800
+                                                                                     700
+                        700
+                                                                                     600
+                        600
+                                                                                     500
+                        500
+
+                        400                                                          400
+
+                        300                                                          300
+
+                        200                                                          200
+
+                        100                                                          100
+
+                          0                                                           0
+                                       Score                                                                  Score
+
+
+
+        FIGURE 1.4   A positively (left-hand figure) and negatively (right-hand figure) skewed distribution
+
+
+
+
+01-Field_R-4368-Ch-01.indd 20                                                                                                                       28/02/2012 3:23:06 PM
+

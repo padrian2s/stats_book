@@ -1,0 +1,67 @@
+     564                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 option, and columns that identify the scores themselves using the measured option. In this case
+                                 our scores are split over four columns (stick_insect, kangaroo_testicle, fish_eye, witchetty_grub),
+                                 so these are our measured variables, and participant tells us from whom the scores originate, so
+                                 this is our id variable. We can create a new dataframe (called longBush) by executing:
+                                 longBush<-melt(bushData, id = "participant", measured = c("stick_insect",
+                                 "kangaroo_testicle", "fish_eye", "witchetty_grub"))
+
+                                   This dataframe contains three columns: the first identifies the participant, the second
+                                 identifies the type of food, and the third contains the scores (time to retch). By default,
+                                 these columns will be named participant, variable, and value, which are not the most help-
+                                 ful of labels. Let’s rename these columns so that we actually know what they represent by
+                                 executing:
+                                 names(longBush)<-c("Participant", "Animal", "Retch")
+
+                                     Finally, let’s convert the Animal variable to a factor with suitable labels by executing:
+                                 longBush$Animal<-factor(longBush$Animal, labels = c("Stick Insect", "Kangaroo
+                                 Testicle", "Fish Eye", "Witchetty Grub"))
+
+                                 The data now look like this:4
+                                      Participant            Animal Retch
+                                 1             P1      Stick Insect     8
+                                 9             P1 Kangaroo Testicle     7
+                                 17            P1          Fish Eye     1
+                                 25            P1    Witchetty Grub     6
+                                 2             P2      Stick Insect     9
+                                 10            P2 Kangaroo Testicle     5
+                                 18            P2          Fish Eye     2
+                                 26            P2    Witchetty Grub     5
+                                 3             P3      Stick Insect     6
+                                 11            P3 Kangaroo Testicle     2
+                                 19            P3          Fish Eye     3
+                                 27            P3    Witchetty Grub     8
+                                 4             P4      Stick Insect     5
+                                 12            P4 Kangaroo Testicle     3
+                                 20            P4          Fish Eye     1
+                                 28            P4    Witchetty Grub     9
+                                 5             P5      Stick Insect     8
+                                 13            P5 Kangaroo Testicle     4
+                                 21            P5          Fish Eye     5
+                                 29            P5    Witchetty Grub     8
+                                 6             P6      Stick Insect     7
+                                 14            P6 Kangaroo Testicle     5
+                                 22            P6          Fish Eye     6
+                                 30            P6    Witchetty Grub     7
+                                 7             P7      Stick Insect    10
+                                 15            P7 Kangaroo Testicle     2
+                                 23            P7          Fish Eye     7
+                                 31            P7    Witchetty Grub     2
+                                 8             P8      Stick Insect    12
+                                 16            P8 Kangaroo Testicle     6
+                                 24            P8          Fish Eye     8
+                                 32            P8    Witchetty Grub     1
+
+
+                                 4
+                                  To make it clearer that there are four observations for each person I have sorted the data by participant by
+                                 executing:
+                                 longBush<-longBush[order(longBush$Participant),]
+
+
+
+
+13-Field_R-4368-Ch-13.indd 564                                                                                                                        29/02/2012 5:50:56 PM
+

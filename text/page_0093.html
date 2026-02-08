@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Marimea efectului (Sectiunea 2.6.4)</h2>
+  <p>Marimea efectului (effect size) este o masura obiectiva si standardizata a magnitudinii unui efect. Rezolva problema ca semnificatia statistica nu indica importanta practica a efectului. Masuri comune: Cohen's d, coeficientul de corelatie r, odds ratio.</p>
+
+  <div class="definition-box">
+    <strong>Marimea efectului</strong>: O masura standardizata a magnitudinii unui efect observat, care permite compararea intre studii diferite, indiferent de variabilele masurate sau scalele de masurare folosite.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ghidul lui Cohen pentru r</strong>: r = .10 (efect mic, explica 1% din varianta); r = .30 (efect mediu, explica 9% din varianta); r = .50 (efect mare, explica 25% din varianta). r nu este o scala liniara - r = .6 nu este de doua ori r = .3.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>APA recomanda raportarea marimilor de efect in toate publicatiile. Coeficientul r este preferat de autor deoarece este limitat intre 0 (niciun efect) si 1 (efect perfect). Marimile de efect din esantion estimeaza marimea efectului in populatie, la fel cum media esantionului estimeaza media populatiei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Meta-analiza combina marimile de efect din studii diferite pentru a obtine estimari mai bune ale efectului in populatie. Ghidurile lui Cohen (mic/mediu/mare) sunt orientative - contextul cercetarii determina importanta practica a unui efect.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, pachetul 'effectsize' calculeaza diverse masuri. Cohen's d: cohen.d() din pachetul effsize. Pentru corelatii, cor.test() returneaza direct r. Raportati marimea efectului alaturi de valoarea p.</p>
+    </div>
+  </div>
+</div>

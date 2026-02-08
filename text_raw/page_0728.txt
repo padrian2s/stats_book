@@ -1,0 +1,58 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                       693
+
+
+
+
+                What have I discovered about statistics? 1
+                This chapter has dealt with an alternative approach to violations of parametric assump-
+                tions, which is to use tests based on ranking the data. We started with the Wilcoxon
+                rank-sum test, which is used for comparing two independent groups. This test allowed
+                us to look in some detail at the process of ranking data. We then moved on to look at the
+                Wilcoxon signed-rank test, which is used to compare two related conditions. We moved
+                onto more complex situations in which there are several conditions (the Kruskal–Wallis
+                test for independent conditions and Friedman’s ANOVA for related conditions). For
+                each of these tests we looked at the theory of the test (although these sections could
+                be ignored) and then focused on how to conduct them using R, how to interpret the
+                results and how to report the results of the test. In the process we discovered that drugs
+                make you depressed, soya reduces your sperm count, and my lifestyle is not conducive
+                to losing weight.
+                   We also discovered that my teaching career got off to an inauspicious start. As it
+                turned out, one of the reasons why the class did not have a clue what I was talking
+                about was that I hadn’t been shown their course handouts and I was trying to teach them
+                ANOVA using completely different equations than their lecturer (there are many ways
+                to compute an ANOVA). The other reason was that I was a rubbish teacher. This event
+                did change my life, though, because the experience was so awful that I did everything in
+                my power to make sure that it didn’t happen again. After years of experimentation I can
+                now pass on the secret of avoiding students telling you how awful your ANOVA classes
+                are: the more penis jokes you tell, the less likely you are to be emotionally crushed by
+                dissatisfied students.
+
+
+
+
+                    R packages used in this chapter
+                      clinfun                                    pgirmess
+                      ggplot2                                    Rcmdr
+                      pastecs
+
+
+
+                    R functions used in this chapter
+                      as.matrix()                                mean()
+                      as.numeric()                               min()
+                      by()                                       na.omit()
+                      data.frame()                               qnorm()
+                      friedmanmc()                               rank()
+                      friedman.test()                            rFromWilcox()
+                      gl()                                       sqrt()
+                      kruskalmc()                                stat.desc()
+                      kruskal.test()                             subset()
+                      length()                                   sum()
+                      leveneTest()                               wilcox.test()
+                      jonckheere.test()
+
+
+
+
+15-Field_R-4368-Ch-15.indd 693                                                                               29/02/2012 6:32:55 PM
+

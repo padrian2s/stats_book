@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Output 11.9 - Testul omogeneitatii pantelor si introducerea ANCOVA robusta</h2>
+  <p>Pagina prezinta rezultatele testului de omogenitate a pantelor de regresie (Output 11.9) si introduce metodele robuste de ANCOVA.</p>
+
+  <div class="highlight-box">
+    <strong>Output 11.9 - Testul omogeneitatii pantelor</strong>:
+    (Intercept): SS=53.542, df=1, F=21.92, p=.00009***;
+    partnerLibido: SS=17.182, df=1, F=7.03, p=.014*;
+    dose: SS=36.558, df=2, F=7.48, p=.003**;
+    partnerLibido:dose: SS=20.427, df=2, F=4.18, p=.028* (SEMNIFICATIV!);
+    Residuals: SS=58.621, df=24.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: Interactiunea partnerLibido:dose este semnificativa (p=.028), ceea ce inseamna ca presupunerea de omogenitate a pantelor de regresie este INCALCATA. Relatia dintre libidoul partenerului si libidoul participantului difera intre grupurile de doza. Acest rezultat confirma ce am vazut vizual in Figura 11.3.
+  </div>
+
+  <div class="highlight-box">
+    <strong>ANCOVA robusta - Functii Wilcox (pachetul WRS)</strong>:
+    ancova(covGrp1, dvGrp1, covGrp2, dvGrp2, tr=.2) - cu medii trunchiate;
+    ancboot(covGrp1, dvGrp1, covGrp2, dvGrp2, tr=.2, nboot=599) - cu bootstrap.
+    Avantaj: nu presupune omogenitatea pantelor si nu necesita distributii normale.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul formal confirma incalcarea omogeneitatii pantelor (p=.028). Aceasta pune sub semnul intrebarii ANCOVA principala. Metodele robuste (ancova() si ancboot()) sunt o alternativa care nu presupune omogenitatea pantelor: ele compara medii trunchiate la 5 puncte diferite ale covariabilei unde pantele sunt similare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Principiul ANCOVA robuste: in loc sa presupuna o relatie constanta covariabila-VD, gaseste 5 puncte pe covariabila unde pantele sunt comparabile si compara mediile trunchiate acolo. Aceasta ofera o imagine mai nuantata a diferentelor dintre grupuri la diferite niveluri ale covariabilei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Comanda update() simplifica adaugarea interactiunii: hoRS &lt;- update(viagraModel, .~. + partnerLibido:dose). Nota: pentru testul omogeneitatii pantelor, Tip II si Tip III dau rezultate identice deoarece interactiunea este efectul de ordin cel mai inalt.</p>
+    </div>
+  </div>
+</div>

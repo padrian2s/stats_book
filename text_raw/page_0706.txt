@@ -1,0 +1,55 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                 671
+
+
+                                                                                                                FIGURE 15.6
+                                                                                                                Dialog box for
+                                                                                                                the Wilcoxon
+                                                                                                                signed-rank test
+
+
+
+
+                   Pick the two variables that you would like to compare: in our case, there are only two
+                to select from, so choose one in the left-hand box, and the other in the right-hand box (it
+                doesn’t matter which way around you do it).
+                   You can choose a p-value calculation method. As with the rank-sum test (section 15.4.3),
+                you can leave this as the default, in which case R will use the exact method to calculate
+                the p-value if your sample size is less than 40, and the normal approximation if larger than
+                40. You can choose the exact method, which is often better than the normal approxima-
+                tion, but cannot be used if you have ties in the data, and can be slow if your sample size is
+                large. If you choose the normal approximation method, you can do this with or without
+                the continuity correction. If you choose the default, the continuity correction will be used.
+                We will select the normal approximation (we have ties, so we cannot use the exact method
+                anyway) and we will choose not to use the continuity correction.
+                   You can leave the default option of a two-sided test as it is (although if you have pre-
+                dicted a direction of the effect you could choose to test whether or not the difference will
+                be bigger (Difference > 0) or smaller (Difference < 0) than zero. When you have selected
+                your variables, click on        to run the analysis. The output will be discussed very soon.
+
+
+
+                  15.5.3.   Running the analysis using R 1
+                We want to run our analysis on the alcohol and ecstasy groups separately; therefore, our
+                first job is to split the dataframe into two.
+
+
+
+                                                 SELF-TEST
+
+                                                 ü Use the subset() function to create separate
+                                                   dataframes for the different drugs called alcoholData
+                                                   and ecstasyData.
+
+
+
+
+                  If you completed the self-test then you should now have two dataframes called alcohol
+                Data and ecstasyData. We can again use the wilcox.test() function, but this time because
+                our data are stored in different columns (wedsBDI and sundayBDI) we need to enter the
+                names of the two variables we want to compare rather than a formula, and we need to
+
+
+
+
+15-Field_R-4368-Ch-15.indd 671                                                                                         29/02/2012 6:32:39 PM
+

@@ -1,0 +1,62 @@
+     102                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 on      to open a standard dialog box that enables you to navigate to the file you want to
+                                 open, select it, and then click on     .
+
+
+
+                                  3.7.4.   Things that can go wrong 1
+                                 You can come across problems when importing data into R. One common problem is if you
+                                 have used spaces in your variable names. Programs like SPSS don’t allow you to do this, but
+                                 in Excel there are no such restrictions. One way to save yourself a lot of potential misery
+                                 is just never to use variable names with spaces. Notice, for example, that for the variable
+                                 birth_date I used an underscore (or ‘hard space’) to denote the space between the words;
+                                 other people prefer to use a period (i.e., birth.date). Whatever you choose, avoiding spaces
+                                 can prevent many import problems.
+                                    Another common problem is if you forget to replace missing values with ‘NA’ in the data
+                                 file (see section 3.5.5). If you get an error when trying to import, double-check that you
+                                 have put ‘NA’ and not left missing values as blank.
+                                    Finally, R imports variables with text in them intelligently: if different rows have the
+                                 same text strings in them, R assumes that the variable is a factor and creates a factor
+                                 variable with levels corresponding to the text strings. It orders these levels alphabetically.
+                                 However, you might want the factor levels in a different order, in which case you need to
+                                 reorder them – see R’s Souls’ Tip 3.13.
+
+
+
+
+                          R’s Souls’ Tip 3.13 Changing the order of groups in a factor variable 1
+
+            Imagine we imported a variable, job, that contained information about which of three jobs a person had in a
+            hospital: “Porter”, “Nurse”, “Surgeon”. R will order the levels alphabetically, so the resulting factor levels will be:
+
+            1. Nurse
+            2. Porter
+            3. Surgeon
+
+            However, you might want them to be ordered differently. For example, perhaps you consider a porter to be a
+            baseline against which you want to compare nurses and surgeons. It might be useful to have porter as the first
+            level rather than the second.
+               We can reorder the factor levels by executing:
+            variableName<-factor(variableName, levels = levels(variableName)[c(2, 1, 3)])
+
+            in which variableName is the name of the variable. For our job variable, this command would, therefore, be:
+            job<-factor(job, levels = levels(job)[c(2, 1, 3)])
+
+               This command uses the factor() function to reorder the levels of the job variable. It re-creates the job variable
+            based on itself, but then uses the levels() function to reorder the groups. We put the order of the levels that we’d like in
+            the c() function, so in this case we have asked for the levels to be ordered 2, 1, 3, which means that the current sec-
+            ond group (porter) will become the first group, the current first group (nurse) will become the second group and the
+            current third group (surgeon) stays as the third group. Having executed this command, our groups will be ordered:
+
+            1. Porter
+            2. Nurse
+            3. Surgeon
+
+
+
+
+03-Field_R-4368-Ch-03.indd 102                                                                                                                     28/02/2012 3:24:56 PM
+

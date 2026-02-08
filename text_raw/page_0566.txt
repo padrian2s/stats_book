@@ -1,0 +1,74 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                                                              531
+
+
+                                                 Residuals vs Fitted                                                              Normal Q-Q                  FIGURE 12.11
+                            20                                                                                                                                Plots of the beer-
+                                       44                                                                                                                44
+                                                                          35                                                                        35
+                                                                                                                2                                             goggles model
+
+
+
+
+                                                                                      Standardized residuals
+                            10
+                                                                                                                1
+
+
+
+                Residuals
+                             0
+                                                                                                                0
+
+                            −10                                                                                −1
+
+
+                            −20                                                                                −2
+                                                                          33
+                                                                                                                     33
+
+                                  35        40    45     50    55   60    65                                         −2        −1       0       1       2
+                                                     Fitted values                                                            Theoretical Quantiles
+                                            aov(attractiveness ~ gender +                                                 aov(attractiveness ~ gender +
+                                              alcohol + gender:alcohol)                                                     alcohol + gender:alcohol)
+
+
+
+
+                                                   CRAMMING SAM’S TIPS                                              Two-way independent ANOVA
+
+
+                            • Two-way independent ANOVA compares several means when there are two independent variables and different participants
+                              have been used in all experimental conditions. For example, if you wanted to know whether different teaching methods
+                              worked better for different subjects, you could take students from four courses (Psychology, Geography, Management and
+                              Statistics) and assign them to either lecture-based or book-based teaching. The two variables are course and method of
+                              teaching. The outcome might be the end of year mark (as a percentage).
+                            • Test for homogeneity of variance using Levene’s test. If the p-value is less than .05 then the assumption is violated.
+                            • A ‘main effect’ is the effect of a variable in isolation, whereas an ‘interaction’ represents the combined effect of two or more
+                              variables.
+                            • In the main analysis you’ll get a summary table containing a main effect of each predictor variable and an effect of the inter-
+                              action between the two variables; if the p-value is less than .05 then the effect is significant. For main effects consult post
+                              hoc tests to see which groups differ, and for the interaction look at contrasts, an interaction graph or conduct simple effects
+                              analysis. If the interaction effect is significant it makes little sense to interpret or do further analysis on the main effects.
+                            • For post hoc tests, look at the p-value of each test to discover if your comparisons are significant (they will be if the signifi-
+                              cance value is less than .05).
+                            • Test the same assumptions as for one-way independent ANOVA (see Chapter 10).
+
+
+
+                women’s. Imagine we’d got the profile of results shown in Figure 12.12; do you think we
+                would’ve still got a significant interaction effect?
+                   This profile of data probably would also give rise to a significant interaction term
+                because, although the attractiveness of men and women’s dates is similar after no alcohol
+                and 4 pints of alcohol, there is a big difference after 2 pints. This reflects a scenario in
+                which the beer-goggles effect is equally big in men and women after 4 pints (and doesn’t
+                exist after no alcohol) but kicks in quicker for men: the attractiveness of their dates plum-
+                mets after 2 pints, whereas women maintain their standards until 4 pints (at which point
+                they’d happily date an unwashed skunk). Let’s try another example. Is there a significant
+                interaction in Figure 12.13?
+
+
+
+
+12-Field_R-4368-Ch-12.indd 531                                                                                                                                        29/02/2012 6:31:39 PM
+

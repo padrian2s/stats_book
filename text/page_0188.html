@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Grafic cu Bare Grupat și Bare de Eroare</h2>
+
+  <p>Pagina arată cum se creează un grafic cu bare grupat (pe gen) cu bare de eroare, combinând mai multe straturi stat_summary().</p>
+
+  <div class="highlight-box">
+    <strong>Comanda completă pentru graficul grupat:</strong>
+    <code>bar + stat_summary(fun.y = mean, geom = "bar", position = "dodge") + stat_summary(fun.data = mean_cl_normal, geom = "errorbar", position = position_dodge(width = 0.90), width = 0.2) + labs(x = "Film", y = "Mean Arousal", fill = "Gender")</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Elemente cheie:</strong>
+    <ul>
+      <li><code>position = "dodge"</code> — Plasează barele bărbaților și femeilor una lângă alta</li>
+      <li><code>position_dodge(width = 0.90)</code> — Aliniază barele de eroare cu barele corespunzătoare</li>
+      <li><code>width = 0.2</code> — Setează lățimea barelor de eroare</li>
+      <li><code>labs(fill = "Gender")</code> — Etichetează legenda</li>
+    </ul>
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.24</strong>: Grafic cu bare al mediei excitabilității, grupat pe gen, cu intervale de încredere 95%.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficul grupat combină trei straturi stat_summary(): unul pentru bare (medii), unul pentru barele de eroare (intervale de încredere) și etichetele. Position = "dodge" este esențial pentru graficele grupate — plasează sub-barele una lângă alta în loc de a le stivui.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>position_dodge(width = 0.90) în barele de eroare trebuie să corespundă lățimii barelor pentru aliniere corectă. Intervalele de încredere 95% (mean_cl_normal) sunt preferabile deviației standard deoarece permit inferența vizuală: dacă intervalele nu se suprapun, diferența este probabil semnificativă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Acest tip de grafic este standardul de aur în prezentarea rezultatelor experimentale cu design factorial. Barele de eroare (IC 95%) oferă informații atât despre variabilitate, cât și despre semnificația statistică vizuală. Labs(fill = "Gender") setează titlul legendei.</p>
+    </div>
+  </div>
+</div>

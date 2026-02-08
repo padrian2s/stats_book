@@ -1,0 +1,43 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                           95
+
+
+
+
+                  3.6.2.   Creating coding variables with R Commander 1
+                The variable job represents different groups of people so we need to convert this variable
+                to a factor or coding variable. We saw how to do this in section 3.5.4.3 using the factor()
+                function. We can do the same in R Commander by selecting the Data⇒Manage variables
+                in active data set⇒Convert numeric variables to factors… menu. This activates a dialog
+                box with a list of the variables in your data set on the left (Figure 3.10). Select the variable
+                that you want to convert (in this case job). If you want to create the coding variable as a
+                new variable in your dataframe then type a name for this new variable in the space labelled
+                New variable name or prefix for multiple variables: otherwise leave this space blank (as
+                I have in the figure) and it will overwrite the existing variable. If you want to type some
+                labels for the levels of your coding variable (generally I would recommend that you do)
+                then select                and click on         . A new dialog box will open with spaces in
+                which you can type the labels associated with each level of your coding variables. As you
+                can see, in Figure 3.10 I have typed in ‘Lecturer’ and ‘Student’ next to the numbers that
+                represent them in the variable job. When you have added these levels click on               and
+                job will be converted to a factor.
+
+
+                                                                                                                   FIGURE 3.10
+                                                                                                                   Creating a coding
+                                                                                                                   variable using R
+                                                                                                                   Commander
+
+
+
+
+                3.7. Using other software to enter and edit data 1
+                Although you can enter data directly into R, if you have a large complicated data set then
+                the chances are that you’ll want to use a different piece of software that has a spreadsheet
+                style window into which you can enter data. We will assume in this section that you are
+                going to use Microsoft Excel, because it is widely available and, therefore, it’s more likely
+                that you have it on your computer than specialist packages such as SPSS and SAS. If you
+
+
+
+
+03-Field_R-4368-Ch-03.indd 95                                                                                             28/02/2012 3:24:46 PM
+

@@ -1,0 +1,61 @@
+     192                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 5.1    Data transformations and their uses
+                                  Data Transformation                                                                             Can Correct For
+                                  Log transformation (log(Xi)): Taking the logarithm of a set of numbers            Positive skew,
+                                  squashes the right tail of the distribution. As such it’s a good way to reduce    unequal variances
+                                  positive skew. However, you can’t take the log of zero or negative numbers,
+                                  so if your data tend to zero or produce negative numbers you need to add a
+                                  constant to all of the data before you do the transformation. For example, if you
+                                  have zeros in the data then do log(Xi + 1), or if you have negative numbers add
+                                  whatever value makes the smallest number in the data set positive.
+                                  Square root transformation (√Xi): Taking the square root of large                               Positive skew,
+                                  values has more of an effect than taking the square root of small values.                       unequal variances
+                                  Consequently, taking the square root of each of your scores will bring any
+                                  large scores closer to the centre – rather like the log transformation. As
+                                  such, this can be a useful way to reduce positive skew; however, you still
+                                  have the same problem with negative numbers (negative numbers don’t
+                                  have a square root).
+                                  Reciprocal transformation (1/Xi): Dividing 1 by each score also reduces                         Positive skew,
+                                  the impact of large scores. The transformed variable will have a lower                          unequal variances
+                                  limit of 0 (very large numbers will become close to 0). One thing to bear
+                                  in mind with this transformation is that it reverses the scores: scores that
+                                  were originally large in the data set become small (close to zero) after
+                                  the transformation, but scores that were originally small become big after
+                                  the transformation. For example, imagine two scores of 1 and 10; after
+                                  the transformation they become 1/1 = 1 and 1/10 = 0.1: the small score
+                                  becomes bigger than the large score after the transformation. However, you
+                                  can avoid this by reversing the scores before the transformation, by finding
+                                  the highest score and changing each score to the highest score minus the
+                                  score you’re looking at. So, you do a transformation 1/(XHighest−Xi).
+                                  Reverse score transformations: Any one of the above transformations                             Negative skew
+                                  can be used to correct negatively skewed data, but first you have to reverse
+                                  the scores. To do this, subtract each score from the highest score obtained,
+                                  or the highest score + 1 (depending on whether you want your lowest
+                                  score to be 0 or 1). If you do this, don’t forget to reverse the scores back
+                                  afterwards, or to remember that the interpretation of the variable is reversed:
+                                  big scores have become small and small scores have become big!
+
+
+
+                                   There are various transformations that you can do to the data that are helpful in correct-
+                                 ing various problems.10 However, whether these transformations are necessary or useful is
+                                 quite a complex issue (see Jane Superbrain Box 5.1). Nevertheless, because they are used by
+                                 researchers Table 5.1 shows some common transformations and their uses.
+
+
+                                 5.8.2.2. Choosing a transformation 2
+                                 Given that there are many transformations that you can do, how can you decide which one
+                                 is best? The simple answer is trial and error: try one out and see if it helps and if it doesn’t
+
+                                 10
+                                   You’ll notice in this section that I keep writing Xi. We saw in Chapter 1 that this refers to the observed score for
+                                 the ith person (so, the i could be replaced with the name of a particular person, thus for Graham, Xi = XGraham =
+                                 Graham’s score, and for Carol, Xi = XCarol = Carol’s score).
+
+
+
+
+05-Field_R-4368-Ch-05.indd 192                                                                                                                             29/02/2012 5:54:10 PM
+

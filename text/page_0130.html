@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Utilizarea Excel pentru introducerea datelor (Sectiunea 3.7)</h2>
+  <p>Excel (sau OpenOffice) este recomandat pentru introducerea datelor mari, care sunt apoi exportate in format CSV sau tab-delimited si importate in R. Formatul wide se aplica: un rand per entitate, o coloana per variabila.</p>
+
+  <div class="figure-box">
+    <strong>Figura 3.11</strong>: Introducerea datelor in Excel in format wide si exportul intr-un format compatibil R (CSV sau tab-delimited) prin Save As.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>In Excel, variabilele de grup pot fi introduse ca numere (1, 2) sau ca text ("Lecturer", "Student"). Daca sunt numere, trebuie convertite la factori in R dupa import. Daca sunt text, R le poate trata automat ca factori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formate de export compatibile R: CSV (Comma Separated Values) si Text (Tab delimited). Ambele sunt fisiere text simple pe care R le poate citi direct. Alegeti CSV pentru compatibilitate maxima.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In Excel: File > Save As > selectati "CSV (Comma delimited)" sau "Text (Tab delimited)". In Google Sheets: File > Download > CSV. Apoi in R: read.csv("fisier.csv", header = TRUE).</p>
+    </div>
+  </div>
+</div>

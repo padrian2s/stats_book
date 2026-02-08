@@ -1,0 +1,64 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                           199
+
+
+
+
+                                      R ’ s S o u l s ’ T i p 5 .4     Careful with missing data 3
+
+
+                      If you have any missing data in your variables, you need to be careful when using functions such as rowMeans(),
+                      to get the answer that you want. The problem is what you do when you have some missing values. Here’s a prob-
+                      lem: I have 2 oranges and 3 apples. How many fruits do I have? Obviously, I have a total of 5 fruits.
+                          You have 2 oranges, and we don’t know how many apples – this value is missing. How many fruits do you
+                      have? We could say that you have 2. Or we could say that we don’t know: the answer is missing. If you add apples
+                      and oranges in R, most functions will tell you that the answer is NA (unknown).
+                      apples <- 2
+                      oranges <- NA
+                      apples + oranges
+
+                      [1] NA
+
+                      The rowSums and rowMeans functions will allow you to choose what to do with missing data, by using the na.rm
+                      option, which asks ‘should missing values (na) be removed (rm)?’
+                         To obtain the mean hygiene score across three days, removing anyone with any missing values, we would use:
+                      dlf$meanHygiene <- rowMeans(cbind(dlf$day1, dlf$day2, dlf$day3))
+
+                      But a lot of people would be missing. If we wanted to use everyone who had at least one score for the three days,
+                      we would add na.rm=TRUE:
+                      dlf$meanHygiene <- rowMeans(cbind(dlf$day1, dlf$day2, dlf$day3), na.rm = TRUE)
+
+                      But what would we do if we had 100 days of hygiene scores? And if we didn’t mind if people were missing one or
+                      two scores, but we didn’t want to calculate a mean for people who only had one score? Well, we’d use the is.na()
+                      function first, to count the number of missing variables.
+                      dlf$daysMissing <- rowSums (cbind (is.na(dlf$day1),
+                                                         is.na(dlf$day2),
+                                                         is.na(dlf$day3)))
+
+                      (It’s OK to break a command across rows like that, and sometimes it makes it easier to see that you didn’t make
+                      a mistake.) Then we can use the ifelse() function to calculate values only for those people who have a score on
+                      at least two days:
+                      dlf$meanHygiene <- ifelse(dlf$daysMissing < 2, NA,
+                                                rowMeans(cbind( dlf$day1,
+                                                                dlf$day2,
+                                                                dlf$day3),
+                                                         na.rm=TRUE))
+
+                      Notice how I’ve used spacing so it’s clear which arguments go with which function? That makes it (slightly) easier
+                      to avoid making mistakes.11
+
+
+
+
+                5.8.3.6. The effect of transformations 2
+                Figure 5.9 shows the distributions for days 1 and 2 of the festival after the three different
+                transformations. Compare these to the untransformed distributions in Figure 5.2. Now,
+                you can see that all three transformations have cleaned up the hygiene scores for day 2:
+
+                11
+                     It still took me three tries to get this right.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 199                                                                                                    29/02/2012 5:54:15 PM
+

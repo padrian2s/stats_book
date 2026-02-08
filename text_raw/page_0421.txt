@@ -1,0 +1,61 @@
+     386                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                        The independent t-test
+
+
+
+           • The independent t-test compares two means, when those means have come from different groups of entities; for example,
+             if you have used different participants in each of two experimental conditions.
+           • Look at the value labelled p-value. If the value is less than .05 then the means of the two groups are significantly different.
+           • Look at the values of the means to tell you how the groups differ.
+           • Report the t-statistic, the degrees of freedom and the p-value. Also report the means and their corresponding standard errors
+             (or draw an error bar chart).
+           • Calculate and report the effect size.
+
+
+
+
+                                 9.6. The dependent t-test 1
+                                 As with the independent t-test, the dependent t-test is a numeric version of equation (9.1):
+
+                                        D −µ D
+                                   t=                                                                                                             (9.6)
+                                        sD / N
+
+                                                                                                             –
+                                 Equation (9.6) compares the mean difference between our samples (D) to the difference
+                                 that we would expect to find between population means (µD), and then takes into account
+                                 the standard error of the differences (sD / N ). If the null hypothesis is true, then we expect
+                                 there to be no difference between the population means (hence µD = 0).
+
+
+
+                                  9.6.1.   Sampling distributions and the standard error 1
+                                 In equation (9.1) I referred to the lower half of the equation as the standard error of dif-
+                                 ferences. The standard error was introduced in section 2.5.1 and is simply the standard
+                                 deviation of the sampling distribution. Have a look back at this section now to refresh your
+                                 memory about sampling distributions and the standard error. Sampling distributions have
+                                 several properties that are important. For one thing, if the population is normally distrib-
+                                 uted then so is the sampling distribution; in fact, if the samples contain more than about 50
+                                 scores the sampling distribution should be normally distributed. The mean of the sampling
+                                 distribution is equal to the mean of the population, so the average of all possible sample
+                                 means should be the same as the population mean. This property makes sense because if a
+                                 sample is representative of the population then you would expect its mean to be equal to
+                                 that of the population. However, sometimes samples are unrepresentative and their means
+                                 differ from the population mean. On average, though, a sample mean will be very close to
+                                 the population mean and only rarely will the sample mean be substantially different from
+                                 that of the population. A final property of a sampling distribution is that its standard devia-
+                                 tion is equal to the standard deviation of the population divided by the square root of the
+                                 number of observations in the sample. As I mentioned before, this standard deviation is
+                                 known as the standard error.
+                                    We can extend this idea to look at the differences between sample means. If you were to
+                                 take several pairs of samples from a population and calculate their means, then you could
+
+
+
+
+09-Field_R-4368-Ch-09.indd 386                                                                                                                        28/02/2012 6:05:23 PM
+

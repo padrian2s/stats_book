@@ -1,0 +1,58 @@
+     396                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                   R packages used in this chapter
+                                     ggplot2                                  Rcmdr
+                                     pastecs                                  WRS
+
+
+
+                                   R functions used in this chapter
+                                     bootdpci()                               round()
+                                     by()                                     sandwich()
+                                     data.frame()                             sd()
+                                     head()                                   sqrt()
+                                     length()                                 stat.desc()
+                                     lm()                                     summary()
+                                     mean()                                   t.test()
+                                     names()                                  ydbt()
+                                     paste()                                  yuen()
+                                     pb2gen()                                 yuenbt()
+                                     return()                                 yuend()
+
+
+
+                                   Key terms that I’ve discovered
+                                     Dependent t-test                         Standard error of differences
+                                     Grand mean                               Variance sum law
+                                     Independent t-test                       Welch’s t-test
+
+
+
+
+                                 Smart Alex’s tasks
+                                 These scenarios are taken from Field and Hole (2003). In each case analyse the data in R.
+
+                                   MM   Task 1: One of my pet hates is ‘pop psychology’ books. Along with banishing Freud
+                                        from all bookshops, it is my avowed ambition to rid the world of these rancid putre-
+                                        faction-ridden wastes of trees. Not only do they give psychology a very bad name by
+                                        stating the bloody obvious and charging people for the privilege, but they are also
+                                        considerably less enjoyable to look at than the trees killed to produce them (admit-
+                                        tedly the same could be said for the turgid tripe that I produce in the name of educa-
+                                        tion, but let’s not go there just for now). Anyway, as part of my plan to rid the world
+                                        of popular psychology I did a little experiment. I took two groups of people who
+                                        were in relationships and randomly assigned them to one of two conditions. One
+                                        group read the famous popular psychology book Women Are from Bras, Men Are from
+                                        Penis, whereas another group read Marie Claire. I tested only 10 people in each of
+                                        these groups, and the dependent variable was an objective measure of their happiness
+                                        with their relationship after reading the book. I didn’t make any specific prediction
+                                        about which reading material would improve relationship happiness. The data are in
+                                        the file Penis.dat. Analyse them with the appropriate t-test. 1
+
+
+
+
+09-Field_R-4368-Ch-09.indd 396                                                                                                               28/02/2012 6:05:28 PM
+

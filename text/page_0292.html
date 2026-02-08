@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Funcția lm() pentru regresie liniară în R</h2>
+  <p>Pagina explică funcția lm() (linear model) din R, sintaxa formulei de regresie cu tilde (~), și opțiunile pentru specificarea modelului.</p>
+
+  <div class="highlight-box">
+    <strong>Sintaxa lm():</strong> newModel &lt;- lm(outcome ~ predictor(s), data = dataFrame, na.action = an action). Tilda (~) înseamnă „prezis din". Obiectul creat conține toate informațiile despre model.
+  </div>
+  <div class="highlight-box">
+    <strong>Două moduri de a specifica variabilele:</strong> (1) albumSales.1 &lt;- lm(album1$sales ~ album1$adverts) sau (2) albumSales.1 &lt;- lm(sales ~ adverts, data = album1). A doua metodă este preferată pentru claritate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcția lm() este funcția centrală pentru regresie în R. Formula outcome ~ predictor folosește tilda (~) care se citește „prezis din". Rezultatul se salvează într-un obiect care poate fi examinat cu summary(). Parametrul data= specifică setul de date, iar na.action= controlează tratarea valorilor lipsă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formula de tip Y ~ X este o convenție fundamentală în R folosită nu doar pentru regresie, ci și pentru ANOVA, modele mixte și multe alte analize. Înțelegerea acestei sintaxe este esențială pentru restul cărții. Semnul ~ nu înseamnă „egal", ci „are o relație cu" sau „este prezis de".</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți metoda cu data = dataFrame pentru claritate. Rezultatul lm() se stochează într-un obiect — examinați-l cu summary() pentru statistici complete. Funcția lm() este baza pentru multe analize din restul cărții.</p>
+    </div>
+  </div>
+</div>

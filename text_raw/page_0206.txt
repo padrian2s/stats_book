@@ -1,0 +1,67 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                             171
+
+
+                distribution of known mean and standard deviation. The rest of the command specifies the
+                mean as being the mean of the day1 variable after removing any missing values (mean =
+                mean (dlf$day1, na.rm = TRUE)), and the standard deviation as being that of day1 (), sd =
+                sd(dlf$day1, na.rm = TRUE)). We also set the line colour as black and the line width as 1.3
+
+
+                                                    SELF-TEST
+
+                                                    ü Add normal curves to the histograms that you drew
+                                                      for day2 and day3.
+
+
+
+                    There is another useful graph that we can inspect to see if a distribution is normal called a
+                Q-Q plot (quantile–quantile plot; a quantile is the proportion of cases we find below a certain
+                value). This graph plots the cumulative values we have in our data against the cumulative
+                probability of a particular distribution (in this case we would specify a normal distribu-
+                tion). What this means is that the data are ranked and sorted. Each value is compared to
+                the expected value that the score should have in a normal distribution and they are plotted
+                against one another. If the data are normally distributed then the actual scores will have the
+                same distribution as the score we expect from a normal distribution, and you’ll get a lovely
+                straight diagonal line. If values fall on the diagonal of the plot then the variable is normally
+                distributed, but deviations from the diagonal show deviations from normality.
+                   To draw a Q-Q plot using the ggplot2 package, we can use the qplot() function in con-
+                junction with the qq statistic. Execute the following code:
+                qqplot.day1 <- qplot(sample = dlf$day1, stat="qq")
+
+                qqplot.day1
+
+                (Note that by default ggplot2 assumes you want to compare your distribution with a nor-
+                mal distribution – you can change that if you want to, but it’s so rare that we’re not going
+                to worry about it here.)
+
+
+                                                    SELF-TEST
+
+                                                    ü Create Q-Q plots for the variables day2 and day3.
+
+
+
+
+                   Figure 5.2 shows the histograms (from the self-test task) and the corresponding Q-Q
+                plots. The first thing to note is that the data from day 1 look a lot more healthy since we’ve
+                removed the data point that was mistyped back in section 4.7. In fact the distribution is
+                amazingly normal looking: it is nicely symmetrical and doesn’t seem too pointy or flat –
+                these are good things! This is echoed by the Q-Q plot: note that the data points all fall very
+                close to the ‘ideal’ diagonal line.
+                3
+                 I have built up the histogram and normal plot in two stages because I think it makes it easier to understand what
+                you’re doing, but you could build the plot in a single command:
+
+                hist.day1 <- ggplot(dlf, aes(day1)) + opts(legend.position = "none") + geom_
+                histogram(aes(y = ..density..), colour = "black", fill = "white") + labs(x =
+                "Hygiene score on day 1", y = "Density") + stat_function(fun = dnorm, args =
+                list(mean = mean(dlf$day1, na.rm = TRUE), sd = sd(dlf$day1, na.rm = TRUE)), colour
+                = "black", size = 1)
+
+                hist.day1
+
+
+
+
+05-Field_R-4368-Ch-05.indd 171                                                                                                       29/02/2012 5:53:59 PM
+

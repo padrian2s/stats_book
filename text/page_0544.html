@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Interactiunea (SSAxB) si SSR - Calculul</h2>
+  <p>Pagina demonstreaza calculul interactiunii prin scadere si calculul variantei reziduale (SSR).</p>
+
+  <div class="highlight-box">
+    <strong>Calculul SSAxB (interactiune)</strong>:
+    SSAxB = SSM - SSA - SSB = 5479.167 - 168.75 - 3332.292 = 1978.125.
+    df_AxB = df_M - df_A - df_B = 5 - 1 - 2 = 2.
+    Alternativ: df_AxB = df_A * df_B = 1 * 2 = 2.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul SSR (varianta reziduala)</strong>:
+    SSR = suma(varianta_k * (n_k - 1)) pentru fiecare celula.
+    SSR = 24.55*7 + 106.7*7 + 42.86*7 + 156.7*7 + 50*7 + 117.41*7 = 171.85 + 746.9 + 300 + 1096.9 + 350 + 821.87 = 3487.52.
+    df_R = suma(n_k - 1) = 6 * 7 = 42.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Verificare</strong>: SSA + SSB + SSAxB + SSR = 168.75 + 3332.29 + 1978.13 + 3487.52 = 8966.69 (= SST, cu erori de rotunjire). Descompunerea este completa.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Interactiunea se calculeaza cel mai simplu prin scadere: SSAxB = SSM - SSA - SSB. Aceasta metoda evita calculele complexe. SSR se calculeaza identic cu one-way ANOVA: suma variantelor intra-celula ponderate. Verificarea: suma tuturor componentelor trebuie sa fie egala cu SST.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distributia variantei: SSA=168.75 (1.9%), SSB=3332.29 (37.2%), SSAxB=1978.13 (22.1%), SSR=3487.52 (38.9%). Alcoolul explica cea mai mare parte, urmat de interactiune. Genul singur explica putin. SSR mare (39%) indica variabilitate individuala substantiala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>df pentru interactiune pot fi calculate in doua moduri: prin scadere (df_M - df_A - df_B) sau prin inmultire (df_A * df_B). Ambele metode dau acelasi rezultat. Formula de inmultire este utila ca verificare rapida.</p>
+    </div>
+  </div>
+</div>

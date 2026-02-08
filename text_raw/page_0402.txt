@@ -1,0 +1,61 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                                 367
+
+
+
+
+                                 R ’ s S o u l s ’ T i p 9 .1 How to impress your friends 3
+
+
+                    The process we went through to adjust the scores for the fact they were from a repeated-measures design
+                    could be wrapped up in a function (see R’s Souls’ Tip 6.2). This would enable us to apply the function to a
+                    dataframe, which would be useful if we wanted to adjust lots of pairs of variables. The function would look
+                    like this:
+
+
+                    rmMeanAdjust<-function(dataframe)
+                    {
+                           varNames<-names(dataframe)
+                           pMean<-(dataframe[,1] + dataframe[,2])/2
+                           grandmean<-mean(c(dataframe[,1], dataframe[,2]))
+                           adj<-grandmean-pMean
+                           varA_adj<-dataframe[,1] + adj
+                           varB_adj<-dataframe[,2] + adj
+                           output<-data.frame(varA_adj, varB_adj)
+                           names(output)<-c(paste(varNames[1], "Adj", sep = "_"), paste(varNames[2],
+                    "_Adj", sep = "_"))
+                           return(output)
+                    }
+
+                    Executing these commands creates a function called rmMeanAdjust which takes a dataframe as input, and out-
+                    puts a dataframe containing the adjusted scores. Let’s look at the contents of the function:
+
+                        • varNames<-names(dataframe) gets the names of the variables in the dataframe entered into the function
+                          and stores them in varNames.
+                        • pMean<-(dataframe[,1] + dataframe[,2])/2 computes pMean by adding the first and second columns of
+                          the dataframe and diving by 2.
+                        • grandmean<-mean(c(dataframe[,1], dataframe[,2])) computes the grand mean by merging the first two
+                          columns of the dataframe and computing the mean.
+                        • adj<-grandmean-pMean calculates the adjustment for each row of the dataframe by subtracting pMean
+                          from grandmean.
+                        • varA_adj<-dataframe[,1] + adj creates a new variable (varA_adj) that is the first column of the dataframe
+                          plus the adjustment factor.
+                        • varB_adj<-dataframe[,2] + adj creates a new variable (varB_adj) that is the second column of the dataframe
+                          plus the adjustment factor.
+                        • output<-data.frame(varA_adj, varB_adj) binds varA_adj and varB_adj together in a dataframe named
+                          output.
+                        • names(output)<-c(paste(varNames[1], “adj”, sep = “_”), paste(varNames[2], “_adj”, sep = “_”)) renames
+                          the columns of the dataframe as the name of the original variable in the original dataframe plus “_adj”. So,
+                          a variable called picture becomes picture_adj.
+                        • return(output) returns the dataframe of adjusted values.
+
+                        We can now use this function on a dataframe (remember that it will adjust the first two columns of the dataframe
+                    so we’re assuming that we’re entering a column dataframe with the scores for the two repeated-measures condi-
+                    tions in each column). We apply the function to the original dataframe spiderWide (the one that contained only
+                    picture and real) by executing:
+                    rmMeanAdjust(spiderWide)
+
+
+
+
+09-Field_R-4368-Ch-09.indd 367                                                                                                    28/02/2012 6:05:12 PM
+

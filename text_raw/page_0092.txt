@@ -1,0 +1,60 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )           57
+
+
+                that on five occasions we would obtain a test statistic large enough to make us think that
+                there was a genuine effect in the population even though there isn’t. The opposite is a Type
+                II error, which occurs when we believe that there is no effect in the population when, in real-
+                ity, there is. This would occur when we obtain a small test statistic (perhaps because there is
+                a lot of natural variation between our samples). In an ideal world, we want the probability
+                of this error to be very small (if there is an effect in the population then it’s important that
+                we can detect it). Cohen (1992) suggests that the maximum acceptable probability of a Type
+                II error would be .2 (or 20%) – this is called the β-level. That would mean that if we took
+                100 samples of data from a population in which an effect exists, we would fail to detect that
+                effect in 20 of those samples (so we’d miss 1 in 5 genuine effects).
+                    There is obviously a trade-off between these two errors: if we lower the probability of
+                accepting an effect as genuine (i.e., make α smaller) then we increase the probability that
+                we’ll reject an effect that does genuinely exist (because we’ve been so strict about the level
+                at which we’ll accept that an effect is genuine). The exact relationship between the Type I
+                and Type II error is not straightforward because they are based on different assumptions:
+                to make a Type I error there has to be no effect in the population, whereas to make a Type
+                II error the opposite is true (there has to be an effect that we’ve missed). So, although we
+                know that as the probability of making a Type I error decreases, the probability of mak-
+                ing a Type II error increases, the exact nature of the relationship is usually left for the
+                researcher to make an educated guess (Howell, 2006, gives a great explanation of the
+                trade-off between errors).
+
+
+
+                  2.6.4. Effect sizes 2
+                The framework for testing whether effects are genuine that I’ve just presented has a few
+                problems, most of which have been briefly explained in Jane Superbrain Box 2.6. The
+                first problem we encountered was knowing how important an effect is: just because a test
+                statistic is significant doesn’t mean that the effect it measures is meaningful or important.
+                The solution to this criticism is to measure the size of the effect that we’re testing in a stan-
+                dardized way. When we measure the size of an effect (be that an experimental manipula-
+                tion or the strength of a relationship between variables) it is known as an effect size. An
+                effect size is simply an objective and (usually) standardized measure of the magnitude of
+                observed effect. The fact that the measure is standardized just means that we can compare
+                effect sizes across different studies that have measured different variables, or have used
+                different scales of measurement (so an effect size based on speed in milliseconds could be
+                compared to an effect size based on heart rates). Such is the utility of effect size estimates
+                that the American Psychological Association is now recommending that all psy-
+                chologists report these effect sizes in the results of any published work. So, it’s a
+                habit well worth getting into.                                                                Can we measure how
+                   Many measures of effect size have been proposed, the most common of which                 important an effect is?
+                are Cohen’s d, Pearson’s correlation coefficient r (Chapter 6) and the odds ratio
+                (Chapter 18). Many of you will be familiar with the correlation coefficient as
+                a measure of the strength of relationship between two variables (see Chapter 6
+                if you’re not); however, it is also a very versatile measure of the strength of an
+                experimental effect. It’s a bit difficult to reconcile how the humble correlation
+                coefficient can also be used in this way; however, this is only because students are
+                typically taught about it within the context of non-experimental research. I don’t
+                want to get into it now, but as you read through Chapters 6, 9 and 10 it will (I
+                hope!) become clear what I mean. Personally, I prefer Pearson’s correlation coef-
+                ficient, r, as an effect size measure because it is constrained to lie between 0 (no
+
+
+
+
+02-Field_R-4368-Ch-02.indd 57                                                                                                         29/02/2012 3:36:30 PM
+

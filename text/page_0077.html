@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Eroarea standard (Sectiunea 2.5.1)</h2>
+  <p>Eroarea standard (SE) = deviatia standard a mediilor esantioanelor. Daca am lua mai multe esantioane din aceeasi populatie, fiecare ar avea o medie usor diferita. SE masoara cat de mult variaza aceste medii. SE mica = esantionul nostru e probabil reprezentativ.</p>
+
+  <div class="figure-box">
+    <strong>Figura 2.7</strong>: Ilustrarea erorii standard: din populatia cu miu=3, se extrag 9 esantioane cu medii diferite (1, 2, 2, 3, 3, 3, 4, 4, 5). Distributia acestor medii = distributia de esantionare.
+  </div>
+
+  <div class="definition-box">
+    <strong>Eroarea standard (SE)</strong>: Deviatia standard a distributiei de esantionare (a mediilor esantioanelor). Formula: SE = s / radacina(N). Masoara cat de bine esantionul reprezinta populatia.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Distinctia cruciala: deviatia standard masoara cat de bine media reprezinta ESANTIONUL. Eroarea standard masoara cat de bine media esantionului reprezinta POPULATIA. Ambele sunt importante dar raspund la intrebari diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Teorema limitei centrale: pentru esantioane mari (N>30), distributia de esantionare este normala, cu media egala cu media populatiei si SD = s/radacina(N). SE scade pe masura ce N creste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, eroarea standard se calculeaza manual: se = sd(x)/sqrt(length(x)). Nu exista o functie predefinita pentru SE in R de baza.</p>
+    </div>
+  </div>
+</div>

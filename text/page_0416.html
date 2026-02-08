@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Output-ul metodelor robuste (Output 9.4) si calcularea effect size-ului</h2>
+  <p>Pagina prezinta Output 9.4 consolidat si introduce calcularea effect size-ului r din t si df.</p>
+
+  <div class="highlight-box">
+    <strong>Output 9.4:</strong> yuen(): CI [-4.43, 17.93], p = .216, dif = 6.75, t = 1.296, df = 13.91. yuenbt(): CI [-5.40, 17.87], t = 1.19. pb2gen(): CI [-2.25, 20.00], p = .16. Toate nesemnificative.
+  </div>
+  <div class="definition-box">
+    <strong>Effect size r:</strong> r = sqrt(t² / (t² + df)). Formula converteste t si df direct in r. Nu necesita date brute.
+  </div>
+  <div class="highlight-box">
+    <strong>Calcul spider:</strong> r = sqrt((-1.681)² / ((-1.681)² + 21.39)) = sqrt(2.826/24.22) = .34 -- efect mediu (aproape de pragul .30).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Toate metodele robuste confirma rezultatul nesemnificativ. Cu toate acestea, effect size-ul r = .34 indica un efect mediu. Aceasta discrepanta (efect mediu dar nesemnificativ) sugereaza lipsa de putere statistica -- esantionul de 12 per grup este prea mic pentru a detecta un efect de aceasta marime.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Praguri Cohen pentru r: .10 = mic, .30 = mediu, .50 = mare. Un efect mediu nesemnificativ NU inseamna ca efectul nu exista -- inseamna ca nu avem suficienta putere pentru a-l detecta. Semnificatia statistica depinde de N, effect size-ul nu.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati INTOTDEAUNA effect size-ul, chiar si cand testul este nesemnificativ. Un efect mediu nesemnificativ justifica un studiu de replicare cu esantion mai mare. Folositi formula r = sqrt(t²/(t²+df)) pentru orice t-test.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Boxploturi și Detectarea Outlierilor — Jane Superbrain Box 4.1</h2>
+
+  <p>Pagina introduce boxploturile (diagrame cutie-mustăți), explică conceptul de outlier mai detaliat prin exemplul Amazon și arată cum se creează un boxplot în ggplot2.</p>
+
+  <div class="definition-box">
+    <strong>Boxplot (diagrama cutie-mustăți):</strong> Grafic care arată mediana (linia din centrul cutiei), intervalul intercuartilic IQR (cutia = 50% din date), și whiskers-urile (mustățile = 1.5 × IQR). Punctele în afara whiskers-urilor sunt outlieri.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Jane Superbrain Box 4.1 — Ce este un outlier?</strong>
+    Exemplu cu ratingurile Amazon ale primei cărți a autorului: scoruri de 2, 5, 4, 5, 5, 5, 5. Media cu outlierul (2) = 4.43. Media fără outlier = 4.83. Un singur scor a schimbat ratingul afișat de la 5 la 4.5 stele.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Crearea boxplotului:</strong>
+    <code>festivalBoxplot &lt;- ggplot(festivalData, aes(gender, day1))</code>
+    <code>festivalBoxplot + geom_boxplot() + labs(x = "Gender", y = "Hygiene (Day 1 of Festival)")</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sortarea datelor pentru identificarea outlierilor:</strong>
+    <code>festivalData &lt;- festivalData[order(festivalData$day1),]</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Boxplotul este un instrument excelent de vizualizare pentru compararea distribuțiilor între grupuri. Spre deosebire de histograme (care arată distribuția unei singure variabile), boxploturile permit compararea simultană a mai multor grupuri. În acest exemplu, comparăm igiena bărbaților și femeilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Componentele boxplotului: (1) Mediana — linia din centrul cutiei, (2) Cutia — de la cuartila 1 la cuartila 3, conținând 50% din date, (3) Mustățile — se extind la 1.5 × IQR, (4) Puncte izolate — outlieri dincolo de mustăți. Exemplul Amazon arată cum un singur outlier poate schimba semnificativ media.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pentru a crea un boxplot grupat, puneți variabila categorială (gender) pe axa X și variabila continuă (day1) pe axa Y. Funcția order() sortează datele pentru a identifica rapid care observații sunt outlieri. Boxploturile sunt deosebit de utile pentru verificarea presupunerilor testelor statistice (normalitate, omogenitatea varianțelor).</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                        861
+
+
+                and used the lme() function that we discuss in this chapter, because we used it to analyse
+                repeated-measures designs. In these repeated-measures designs can be thought of as a two-
+                level hierarchy in which scores (level 1) are nested within participants (level 2).
+
+
+
+                  19.3.1.   An example 2
+                Throughout the first part of the chapter we will use an example to illustrate some of the
+                concepts in multilevel models. Cosmetic surgery is on the increase at the moment. In the
+                USA, there was a 1600% increase in cosmetic surgical and non-surgical treatments between
+                1992 and 2002, and in 2004, 65,000 people in the UK underwent privately and publicly
+                funded operations (Kellett, Clarke, & McGill, 2008). With the increasing popularity of this
+                surgery, many people are starting to question the motives of those who want to go under
+                the knife. There are two main reasons to have cosmetic surgery: (1) to help a physical prob-
+                lem such as having breast reduction surgery to relieve backache; and (2) to change your
+                external appearance, for example by having a face lift. Related to this second point, there
+                is even some case for arguing that cosmetic surgery could be performed as a psychological
+                intervention: to improve self-esteem (Cook, Rosser, & Salmon, 2006; Kellett et al., 2008).
+                The main example for this chapter looks at the effects of cosmetic surgery on quality of life.
+                The variables in the data file are (Cosmetic Surgery.dat):
+
+                    MM   Post_QoL: This is a measure of quality of life after the cosmetic surgery. This is our
+                         outcome variable.
+                    MM   Base_QoL: We need to adjust our outcome for quality of life before the surgery.
+                    MM   Surgery: This variable is a dummy variable that specifies whether the person has
+                         undergone cosmetic surgery (1) or whether they are on the waiting list (0), which
+                         acts as our control group.
+                    MM   Surgery_Text: This variable is the same as above but specifies group membership as
+                         text (we will use this variable when we create graphs but not for the main analysis).
+                    MM   Clinic: This variable specifies which of 10 clinics the person attended to have their
+                         surgery.
+                    MM   Age: This variable tells us the person’s age in years.
+                    MM   BDI: It is becoming increasingly apparent that people volunteering for cosmetic sur-
+                         gery (especially when the surgery is purely for vanity) might have very different per-
+                         sonality profiles than the general public (Cook, Rossera, Toone, James, & Salmon,
+                         2006). In particular, these people might have low self-esteem or be depressed. When
+                         looking at quality of life it is important to assess natural levels of depression, and this
+                         variable used the Beck Depression Inventory (BDI) to do just that.
+                    MM   Reason: This dummy variable specifies whether the person had/is waiting to have
+                         surgery purely to change their appearance (0), or because of a physical reason (1).
+                    MM   Reason_Text: This variable is the same as above but contains text to define each
+                         group rather than a number.
+                    MM   Gender: This variable simply specifies whether the person was a man (1) or a woman (0).
+
+                When conducting hierarchical models we generally work up from a very simple model
+                to more complicated models, and we will take that approach in this chapter. In doing so
+                I hope to illustrate multilevel modelling by attaching it to frameworks that you already
+                understand, such as ANOVA and ANCOVA.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 861                                                                                         29/02/2012 6:00:25 PM
+

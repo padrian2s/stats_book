@@ -1,0 +1,46 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                              203
+
+
+                                                                                                               FIGURE 5.10
+                                                                                                               The absolute
+                                                                                                               legend that is Rand
+                                                                                                               Wilcox, who is the
+                                                                                                               man you almost
+                                                                                                               certainly ought to
+                                                                                                               thank if you want
+                                                                                                               to do a robust test
+                                                                                                               in R
+
+
+
+
+                What have I discovered about statistics? 1
+                ‘You promised us swans,’ I hear you cry, ‘and all we got was normality this, homosome-
+                thingorother that, transform this, it’s all a waste of time that. Where were the bloody
+                swans?!’ Well, the Queen owns them all so I wasn’t allowed to have them. Nevertheless,
+                this chapter did negotiate Dante’s eighth circle of hell (Malebolge), where data of deliber-
+                ate and knowing evil dwell. That is, data that don’t conform to all of those pesky assump-
+                tions that make statistical tests work properly. We began by seeing what assumptions
+                need to be met for parametric tests to work, but we mainly focused on the assumptions
+                of normality and homogeneity of variance. To look for normality we rediscovered the
+                joys of frequency distributions, but also encountered some other graphs that tell us about
+                deviations from normality (Q-Q plots). We saw how we can use skew and kurtosis values
+                to assess normality and that there are statistical tests that we can use (the Shapiro–Wilk
+                test). While negotiating these evildoers, we discovered what homogeneity of variance is,
+                and how to test it with Levene’s test and Hartley’s Fmax. Finally, we discovered redemp-
+                tion for our data. We saw we can cure their sins, make them good, with transformations
+                (and on the way we discovered some of the uses of the by() function and the transforma-
+                tion functions). Sadly, we also saw that some data are destined always to be evil.
+                   We also discovered that I had started to read. However, reading was not my true pas-
+                sion; it was music. One of my earliest memories is of listening to my dad’s rock and soul
+                records (back in the days of vinyl) while waiting for my older brother to come home
+                from school, so I must have been about 3 at the time. The first record I asked my parents
+                to buy me was ‘Take on the World’ by Judas Priest, which I’d heard on Top of the Pops (a
+                now defunct UK TV show) and liked. This record came out in 1978 when I was 5. Some
+                people think that this sort of music corrupts young minds. Let’s see if it did …
+
+
+
+
+05-Field_R-4368-Ch-05.indd 203                                                                                        29/02/2012 5:54:17 PM
+

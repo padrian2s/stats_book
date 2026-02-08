@@ -1,0 +1,59 @@
+      552                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 circularity (or local sphericity) because two of the variances of differences are very similar.
+                                 Therefore, the sphericity assumption has been met for any multiple comparisons involving
+                                 these conditions (for a discussion of local circularity see Rouanet & Lépine, 1970). The
+                                 deviation from sphericity in the data in Table 13.1 does not seem too severe (all variances
+                                 are roughly equal), but can we assess whether a deviation is severe enough to warrant action?
+
+                                 Table 13.1 Hypothetical data to illustrate the calculation of the variance of the differences
+                                 between conditions
+
+                                  Group A            Group B         Group C            A−B                A−C                     B−C
+                                  10                    12                8             -2                   2                        4
+                                  15                    15               12               0                  3                        3
+                                  25                    30               20             -5                   5                      10
+                                  35                    30               28               5                  7                        2
+                                  30                    27               20               3                10                         7
+                                                                     Variance:          15.7               10.3                     10.7
+
+
+
+
+                                  13.2.3.  Assessing the severity of departures from
+                                            sphericity 2
+                                 Sphericity can be assessed using a test known as Mauchly’s test, which tests the hypothesis
+                                 that the variances of the differences between conditions are equal. Therefore, if Mauchly’s
+                                 test statistic is significant (i.e., has a probability value less than .05) we should conclude
+                                 that there are significant differences between the variances of differences and, therefore,
+                                 the condition of sphericity is not met. If, however, Mauchly’s test statistic is non-significant
+                                 (i.e., p > .05) then it is reasonable to conclude that the variances of differences are not sig-
+                                 nificantly different (i.e., they are roughly equal). So, in short, if Mauchly’s test is significant
+                                 then we must be wary of the resulting F-ratios. However, like any significance test, it is
+                                 dependent on sample size: in big samples small deviations from sphericity can be signifi-
+                                 cant, and in small samples large violations can be non-significant.
+
+
+
+                                  13.2.4.  What is the effect of violating the assumption
+                                            of sphericity? 3
+                                 Rouanet and Lépine (1970) provided a detailed account of the validity of the F-ratio
+                                 under violations of the sphericity assumption. They argued that there are two different
+                                 F-ratios that can be used to assess treatment comparisons, labelled F′ and F″, respectively.
+                                 F′ refers to an F-ratio derived from the mean squares of the comparison in question and
+                                 the specific error term for the comparison of interest – this is the F-ratio normally used. F″
+                                 is derived not from the specific error mean square but from the total error mean squares
+                                 for all repeated-measures comparisons. Rouanet and Lépine (1970) showed that for F″
+                                 to be valid, overall sphericity must hold (i.e., the whole data set must be spherical), but
+                                 for F′ to be valid, sphericity must hold for the specific comparison in question (see also
+                                 Mendoza, Toothaker, & Crain, 1976). F′ is the statistic generally used, and the effect of
+                                 violating sphericity is a loss of power (compared to when F″ is used) and a test statistic
+                                 (F-ratio) that simply cannot be compared to tabulated values of the F-distribution (see
+                                 Oliver Twisted).
+
+
+
+
+13-Field_R-4368-Ch-13.indd 552                                                                                                                 29/02/2012 5:50:48 PM
+

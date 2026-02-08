@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Calcularea variabilelor noi si operatori (Sectiunea 3.5.3)</h2>
+  <p>Variabile noi pot fi calculate din variabile existente folosind operatori aritmetici si logici. Tabelul 3.5 listeaza operatorii principali: +, -, *, /, ^ (putere), &lt;, &lt;=, >, >=, == (egal), != (diferit), !, | (sau), &amp; (si).</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 3.5 - Operatori R</strong>: Aritmetici: + (adunare), - (scadere), * (inmultire), / (impartire), ^ (putere). Comparatie: &lt; (mai mic), > (mai mare), == (egal), != (diferit). Logici: ! (nu), | (sau), &amp; (si).
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.6 - Semnul egal</strong>: In R, == inseamna "egal cu" (pentru comparatii), nu =. O cauza comuna de erori este folosirea lui = in loc de == in conditii. Verificati daca ati folosit operatorul corect.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exemplu: metallica$fatherhoodAge &lt;- metallica$Age - metallica$childAge calculeaza varsta la care fiecare membru a devenit tata. Operatiile se aplica element cu element: fiecare varsta minus fiecare childAge corespunzator.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R aplica operatiile vectorizat: scaderea a doua vectori se face element cu element. Nu trebuie sa folositi bucle (for loops) pentru operatii simple pe vectori. Aceasta este o caracteristica puternica a R.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, mutate() creeaza variabile noi: metallica %>% mutate(fatherhoodAge = Age - childAge). Operatorii logici sunt esentiali pentru filtrare: filter(Age > 46) selecteaza randurile unde Age > 46.</p>
+    </div>
+  </div>
+</div>

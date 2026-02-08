@@ -1,0 +1,18 @@
+<div class="page-content">
+  <h2>Corelația Punct-Biserială în R — Exemplul cu Pisicile</h2>
+  <p>Pagina arată cum se calculează corelația punct-biserială în R folosind datele despre pisici (pbcorr.csv) — relația dintre gen și timpul petrecut departe de casă.</p>
+  <div class="highlight-box">
+    <strong>Încărcarea datelor:</strong>
+    <code>catData = read.csv("pbcorr.csv", header = TRUE)</code> — folosim read.csv() pentru fișiere CSV.
+  </div>
+  <div class="highlight-box">
+    <strong>Structura datelor:</strong>
+    Variabilele includ: time (timpul departe de casă), gender (0 sau 1) și recode (codarea inversă a genului). Datele arată 60 de pisici cu măsurători ale timpului petrecut în afara casei.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Exemplul cu pisicile demonstrează perfect corelația punct-biserială: genul pisicii (mascul/femelă) este o variabilă natural dichotomă, iar timpul petrecut departe de casă este continuu. Datele sunt citite cu read.csv() (nu read.delim()) deoarece formatul este CSV.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Variabila „recode" din date arată un punct important: codificarea 0/1 a variabilei dichotome afectează semnul corelației! Dacă inversăm codarea (de la gender la recode), semnul corelației se inversează. De aceea, pentru corelația punct-biserială, interpretăm doar magnitudinea (și R²), nu semnul.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Atenție la funcția corectă de citire: read.csv() pentru fișiere .csv (separate cu virgulă), read.delim() pentru fișiere .dat sau .txt (separate cu tab). Confuzia între aceste funcții este o eroare frecventă la începători.</p></div>
+  </div>
+</div>

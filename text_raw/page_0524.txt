@@ -1,0 +1,62 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                489
+
+
+                in the TEST column (and is just the difference divided by the standard error). The confi-
+                dence interval of the difference between trimmed means is included (these are corrected
+                to control for the fact that we have done five tests). Note that the confidence intervals
+                are the first things to be different in the two outputs: this is because in the output from
+                ancboot() these confidence intervals are based on bootstrapping. Finally, we are told a
+                p-value for the test of the difference between trimmed means. If this value is less that
+                .05 we conclude that there is a significant difference between the trimmed means when
+                adjusting for the covariate.
+
+                [1] "NOTE: Confidence intervals are adjusted to control the probability"
+                [1] "of at least one Type I error."
+                [1] "But p-values are not"
+                $output
+                 X n1 n2 DIF     TEST    se     ci.low   ci.hi p.value crit.val
+                 2 21 17 1.4056 1.8882 0.74441 -0.673383 3.4846 0.072261 2.79278
+                 4 31 26 1.7336 3.1302 0.55382 0.226996 3.2401 0.003720 2.72031
+                 5 32 26 1.0125 1.6767 0.60388 -0.639430 2.6644 0.104360 2.73551
+                 6 29 24 1.1711 2.3109 0.50675 -0.205854 2.5480 0.027304 2.71716
+                 7 24 17 1.3750 2.6145 0.52591 -0.079079 2.8291 0.015021 2.76490
+                Output 11.10
+
+                [1] "Note: confidence intervals are adjusted to control FWE"
+                [1] "But p-values are not adjusted to control FWE"
+                [1] "Taking bootstrap samples. Please wait."
+                $output
+                     X n1 n2      DIF     TEST      ci.low    ci.hi p.value
+                [1,] 2 21 17 1.405594 1.888193 -0.63118033 3.442369 0.0800
+                [2,] 4 31 26 1.733553 3.130180 0.21825768 3.248848 0.0050
+                [3,] 5 32 26 1.012500 1.676646 -0.63977784 2.664778 0.1140
+                [4,] 6 29 24 1.171053 2.310930 -0.21544474 2.557550 0.0270
+                [5,] 7 24 17 1.375000 2.614530 -0.06392599 2.813926 0.0115
+
+                $crit
+                [1] 2.736084
+                Output 11.11
+                   Outputs 11.10 and 11.11 show significant differences between trimmed means for four
+                of the five design points. In other words, in most cases the groups differ significantly in
+                their mean level of mischief after the intervention (adjusted for baseline levels of mischie-
+                vousness). We didn’t get a significant difference for values of the covariate around 5 (the
+                middle of the five design points tested), which seems to suggest that having an invisibility
+                cloak increased mischievousness in those who were ordinarily not very mischievous (base-
+                line scores around 2 and 4) or ordinarily highly mischievous (baseline scores around 6 and
+                7), but not in the ‘averagely mischievous’ person.
+                   The robust ANCOVA function also produces a plot (Figure 11.9) of the covariate plot-
+                ted against the outcome variable. Two regression splines are fitted (one for each group)
+                but note that these are not straight lines (i.e., the slopes are not assumed to be linear). We
+                can use this graph to help interpret the results by looking at the spread of data points for
+                the two groups at each of the design points in the robust analysis (i.e., values of x = 2, 4,
+                5, 6, 7). Notice that the circles are usually higher than the crosses. The one exception is
+                when X = 5, where there is a cross at the highest point and a circle at the lowest point. This
+                probably explains why we found no significant group differences at this design point in
+                the robust analysis (it is the one point where it is not obvious that the circles are generally
+                higher than the crosses).
+
+
+
+
+11-Field_R-4368-Ch-11.indd 489                                                                                    28/02/2012 3:37:11 PM
+

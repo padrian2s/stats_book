@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ecuatia t-test-ului independent si varianta ponderata</h2>
+  <p>Pagina prezinta ecuatiile matematice ale t-test-ului independent, inclusiv varianta ponderata (pooled variance) pentru grupuri de dimensiuni inegale.</p>
+
+  <div class="highlight-box">
+    <strong>Ecuatia t pentru grupuri egale (9.5):</strong> t = (X1 - X2) / sqrt(s1²/N1 + s2²/N2). Diferenta mediilor impartita la eroarea standard a diferentei.
+  </div>
+  <div class="definition-box">
+    <strong>Varianta ponderata (pooled variance):</strong> sp² = ((n1-1)*s1² + (n2-1)*s2²) / (n1 + n2 - 2). Pondereaza variantele dupa dimensiunea fiecarui grup (gradele de libertate).
+  </div>
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 9.2:</strong> Functia ttestfromMeans() calculeaza t din medii, abateri standard si dimensiuni de grup -- nu necesita date brute.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul este raportul efect/eroare: diferenta mediilor (efect) impartita la eroarea standard a diferentei (eroare). Varianta ponderata asigura ca grupurile mai mari au mai multa influenta. Ecuatia poate fi calculata si fara date brute, doar din statistici descriptive.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Eroarea standard a diferentei deriva din legea sumei variantelor: varianta diferentei = suma variantelor. Pentru grupuri inegale, pooled variance pondereaza dupa df = n-1. Gradele de libertate: df = n1 + n2 - 2.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica, R calculeaza totul automat cu t.test(). Functia ttestfromMeans() este utila cand aveti doar statistici descriptive (de ex. dintr-un articol). Intelegerea ecuatiei ajuta la interpretarea rezultatelor.</p>
+    </div>
+  </div>
+</div>

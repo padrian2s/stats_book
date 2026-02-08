@@ -1,0 +1,59 @@
+     870                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                         Multilevel models
+
+
+
+           • Multilevel models should be used to analyse data that have a hierarchical structure. For example, you might measure depres-
+             sion after psychotherapy. In your sample, patients will see different therapists within different clinics. This is a three-level
+             hierarchy with depression scores from patients (level 1), nested within therapists (level 2) who are themselves nested within
+             clinics (level 3).
+           • Hierarchical models are just like regression, except that you can allow parameters to vary (this is called a random effect). In
+             ordinary regression, parameters generally are a fixed value estimated from the sample (a fixed effect).
+           • If we estimate a linear model within each context (the therapist or clinic, to use the example above) rather than the sample as
+             whole, then we can assume that the intercepts of these models vary (a random intercepts model), or that the slopes of these
+             models differ (a random slopes model) or that both vary.
+           • We can compare different models (assuming that they differ in only one additional parameter) by looking at the difference in
+             the -2LL. Usually we would do this when we have changed only one parameter (added one new thing to the model).
+           • For any model we have to assume a covariance structure. For random intercepts models the default of variance components
+             is fine, but when slopes are random an unstructured covariance structure is often assumed. When data are measured over
+             time an autoregressive structure (AR(1)) is often assumed.
+
+
+
+
+                                 19.5. Some practical issues 3
+                                  19.5.1.   Assumptions 3
+                                 Multilevel linear models are an extension of regression, so all of the assumptions for regres-
+                                 sion apply to multilevel models (see section 7.7.2). There is a caveat, though, which is that
+                                 the assumptions of independence and independent errors can sometimes be solved by a
+                                 multilevel model because the purpose of this model is to factor in the correlations between
+                                 cases caused by higher-level variables. As such, if a lack of independence is being caused
+                                 by a level 2 or level 3 variable then a multilevel model should make this problem go away
+                                 (although not always). As such, try to check the usual assumptions in the usual way.
+                                    There are two additional assumptions in multilevel models that relate to the random
+                                 coefficients. These coefficients are assumed to be normally distributed around the overall
+                                 model. So, in a random intercepts model the intercepts in the different contexts are assumed
+                                 to be normally distributed around the overall model. Similarly, in a random slopes model,
+                                 the slopes of the models in different contexts are assumed to be normally distributed.
+                                    Also it’s worth mentioning that multicollinearity can be a particular problem in mul-
+                                 tilevel models if you have interactions that cross levels in the data hierarchy (cross-level
+                                 interactions). However, centring predictors can help matters enormously (Kreft & de
+                                 Leeuw, 1998), and we will see how to centre predictors in section 19.5.3.
+
+
+
+                                  19.5.2.   Sample size and power 3
+                                 As you might well imagine, the situation with power and sample size is very complex
+                                 indeed. One complexity is that we are trying to make decisions about our power to detect
+                                 both fixed and random effects coefficients. Kreft and de Leeuw (1998) do a tremendous
+                                 job of making sense of things for us. Essentially, the take-home message is the more data,
+
+
+
+
+19-Field_R-4368-Ch-19.indd 870                                                                                                                         29/02/2012 6:00:30 PM
+

@@ -1,0 +1,64 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                         543
+
+
+                   This creates a function called omega_factorial.5 First, we tell R that we want to be able
+                to input n, a, b, SSa, SSb, SSab, and SSr into the function (these are specified in brackets).
+                This means that to use the function we have to input these values in brackets in the cor-
+                rect order. The rest of the function uses these values to compute the various values of ω2.
+                The first four commands take the sums of squares and convert them to mean squares by
+                dividing by the degrees of freedom (rather than have you input the degrees of freedom
+                by hand, we calculate them from a and b, the number of levels of the two independent
+                variables). The next four lines calculate the variance estimates in the equations above; for
+                example, varA computes σ∧ 2α by writing out the equation above in R-speak (because of how
+                I have labelled everything in the function you should be able to compare directly the com-
+                mand in the function with the equation above). The final three lines print some text (in
+                speech marks) that describes which ω2 we’re calculating followed by each variance estimate
+                                                              ∧2         ∧
+                divided by the total variance estimate (i.e., σ effect / σ 2total ).
+                   Having executed this function we can use it to calculate ω2 in the current data by using
+                the values of n (8 people per group), a (levels of gender = 2), b (levels of alcohol = 3) and
+                the four sums of squares from Output 12.4:
+                omega_factorial(8, 2, 3, 169, 3332, 1978, 3488)
+
+                    Executing this command will print the following to the console:
+                [1] "Omega-Squared A: 0.00949745068429"
+                [1] "Omega-Squared B: 0.34982188991376"
+                [1] "Omega-Squared AB: 0.200209417472152"
+                                                                   2
+                For the main effect of gender we get ω gender = 0.009; for the main effect of alcohol we get
+                 ω 2alcohol = 0.350; and for the interaction ω 2gender × alcohol = 0.200 .
+                    I have mentioned several times that it is perhaps more useful to quantify focused differ-
+                ences (i.e., between two things) than overall effects. In the case of a factorial ANOVA when
+                there is a significant interaction, we might compute effect sizes for the simple effects (sec-
+                tion 12.5.10). In other words, compute the differences between means for one indepen-
+                dent variable at different levels of the other independent variable. In the current example,
+                we might compute effect sizes for the effect of gender at different levels of alcohol. We
+                could again use the mes() function from the calculate.es package:
+                mes(meanmales, meanfemales, sdmales, sdfemales, nmales, nfemales)
+
+                We have all the information we need to use the mes() function in Output 12.2. For example,
+                if we want to compare men and women who drank no alcohol we would execute:
+                mes(66.875, 60.625, 10.3293963, 4.95515604, 8, 8)
+
+                We have entered the mean of the men who drank no alcohol (66.875), the mean of women
+                who drank no alcohol (60.625), the corresponding standard deviations (10.329 and 4.955),
+                and the sample sizes (both 8).
+                  Similarly we can get effect sizes for the difference between men and women who drank
+                2 pints by executing:
+                mes(66.875, 62.5, 12.5178444, 6.5465367, 8, 8)
+
+                  Finally, the difference between men and women who drank 4 pints can be quantified by
+                executing:
+                mes(35.625, 57.5, 10.8356225, 7.0710678, 8, 8)
+
+                   The (edited) outputs of these commands are shown in Output 12.11. The difference in
+                attractiveness scores between males and females who drank no alcohol is a medium effect
+                5
+                 If you install the package DSUR, which we produced for this book, you can use this function without executing
+                these commands.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 543                                                                                                   29/02/2012 6:31:43 PM
+

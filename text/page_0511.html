@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Jane Superbrain 11.1 (continuare) si alegerea contrastelor pentru ANCOVA</h2>
+  <p>Pagina continua discutia despre tipurile de sume de patrate si introduce problema alegerii contrastelor ortogonale pentru ANCOVA cu Tip III.</p>
+
+  <div class="highlight-box">
+    <strong>Tip II - Avantaje si dezavantaje</strong>:
+    Avantaje: mai puternic pentru efecte principale; nu este afectat de codarea contrastelor; evalueaza efectele principale ignorand interactiunile.
+    Dezavantaje: daca interactiunea exista, varianta din interactiune este atribuita efectelor principale, ducand la interpretari eronate.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Tip III - Avantaje si dezavantaje</strong>:
+    Avantaje: efecte principale corecte chiar si in prezenta interactiunii; preferat cu grupuri inegale.
+    Dezavantaje: functioneaza corect DOAR cu contraste ortogonale; poate incuraja interpretarea efectelor principale cand interactiunea este semnificativa (ceea ce e problematic conceptual).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ordinea predictorilor cu Tip I</strong>: Pentru ANCOVA cu Tip I, se intra covariabila PRIMA si VI a doua:
+    viagraModel &lt;- aov(libido ~ partnerLibido + dose, data=viagraData).
+    Aceasta asigura ca efectul dose este evaluat dupa ce partnerLibido a absorbit varianta sa.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Dezbaterea Tip II vs. Tip III se reduce la: Tip II este mai puternic dar presupune absenta interactiunii; Tip III este mai general dar necesita contraste ortogonale. In practica, Tip III este cel mai frecvent utilizat (default in SPSS, SAS). Pentru ANCOVA cu Tip I, covariabila trebuie sa intre prima in model.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Legatura critica: Tip III necesita contraste ortogonale. R foloseste default codarea dummy (non-ortogonala). Deci, pentru Tip III corect, trebuie schimbate contrastele inainte de a crea modelul. Contrastele Helmert sau contrastele custom ortogonale sunt optiuni valide.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Sfat practic simplificat: (1) daca nu asteptati interactiune si vreti efecte principale, folositi Tip II; (2) daca aveti grupuri inegale sau vreti flexibilitate, folositi Tip III cu contraste ortogonale; (3) evitati Tip I pentru testarea ipotezelor.</p>
+    </div>
+  </div>
+</div>

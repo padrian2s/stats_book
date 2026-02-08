@@ -1,0 +1,57 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                          831
+
+
+                Therefore, b0 in the model represents the log of the observed value when all of the catego-
+                ries are zero. As such it’s the log of the observed value of the base category (in this case cats
+                that got food and danced).
+                   Now, let’s see what happens when we look at cats that had affection as a reward and
+                danced. In this case, the Training variable is 1 and the Dance variable and the interaction are
+                still 0. Also, our outcome now changes to be the observed value for cats that received affection
+                and danced (from Table 18.1 we can see the value is 48). Therefore, the equation becomes:
+
+                    ln(OAffection,Yes ) = b0 + (b1 × 1) + (b2 × 0) + (b3 × 0)
+                    ln(OAffection,Yes ) = b0 + b1
+                                    b1 = ln(OAffection,Yes ) − b0
+
+
+                Remembering that b0 is the expected value for cats that had food and danced, we get:
+
+                    b1 = ln(OAffection,Yes ) − ln(OFood,Yes )
+                       = ln(48) − ln(28)
+                       = 3.871 − 3.332
+                       = 0.539
+
+                The important thing is that b1 is the difference between the log of the observed frequency
+                for cats that received affection and danced, and the log of the observed values for cats that
+                received food and danced. Put another way, within the group of cats that danced it rep-
+                resents the difference between those trained using food and those trained using affection.
+                   Now, let’s see what happens when we look at cats that had food as a reward and did not
+                dance. In this case, the Training variable is 0, the Dance variable is 1 and the interaction is again
+                0. Our outcome now changes to be the observed frequency for cats that received food but did
+                not dance (from Table 18.1 we can see the value is 10). Therefore, the equation becomes:
+
+                    ln(OFood,No ) = b0 + (b1 × 0) + (b2 × 1) + (b3 × 0)
+                    ln(OFood,No ) = b0 + b2
+                                 b2 = ln(OFood,No ) − b0
+
+                Remembering that b0 is the expected value for cats that had food and danced, we get:
+
+                    b2 = ln(OFood,No ) − ln(OFood,Yes )
+                       = ln(10) − ln(28)
+                       = 2.303 − 3.332
+                        = −1.029
+
+                The important thing is that b2 is the difference between the log of the observed frequency
+                for cats that received food and danced, and the log of the observed frequency for cats that
+                received food and didn’t dance. Put another way, within the group of cats that received food
+                as a reward it represents the difference between cats that didn’t dance and those that did.
+                   Finally, we can look at cats that had affection and danced. In this case, the Training and
+                Dance variables are both 1 and the interaction (which is the value of Training multiplied by
+                the value of Dance) is also 1. We can also replace b0, b1, and b2, with what we now know
+                they represent. The outcome is the log of the observed frequency for cats that received
+
+
+
+
+18-Field_R-4368-Ch-18.indd 831                                                                                          29/02/2012 6:39:49 PM
+

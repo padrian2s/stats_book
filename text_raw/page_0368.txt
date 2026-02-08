@@ -1,0 +1,63 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                                         333
+
+
+                   The crucial statistic is the z-statistic which has a normal distribution and tells us whether
+                the b coefficient for that predictor is significantly different from zero.6 If the coefficient is
+                significantly different from zero then we can assume that the predictor is making a signifi-
+                cant contribution to the prediction of the outcome (Y). We came across the z-statistic in
+                section 8.3.4 and saw that it should be used cautiously because when the regression coef-
+                ficient (b) is large, the standard error tends to become inflated, resulting in the z-statistic
+                being underestimated (see Menard, 1995). However, for these data it seems to indicate that
+                having the intervention (or not) is a significant predictor of whether the patient is cured
+                (note that the significance of the z-statistic is less than .05). We could say that Intervention
+                was a significant predictor of being cured, b = 1.23, z = 3.07, p < .002.
+                   In section 8.3.3 we saw that we could calculate an analogue of R using equation (8.7).
+                For these data, the z-statistic and its df can be read from the R output (3.074 and 1, respec-
+                tively), and the null model deviance was 154.08. Therefore, R can be calculated as:
+
+                              3.0742 − 2 × 1                                                                                     (8.14)
+                      R=                     = 0.22
+                                 154.08
+                                                                                         2
+                In the same section we saw that Hosmer and Lemeshow’s measure ( RL ) is calculated by
+                dividing the model chi-square by the original −2LL. In this example the model chi-square
+                after Intervention has been entered into the model is 9.93 (calculated as modelChi above),
+                and the original −2LL (before any variables were entered) was 154.08 (the deviance.null).
+                So, RL2 = 9.93/154.08 = .06, which is different from the value we would get by squaring
+                the value of R given above (R2 = .222 = 0.05).
+                   We can get R to do this calculation for us by executing:
+                R2.hl<-modelChi/eelModel.1$null.deviance
+                R2.hl
+
+                [1] 0.06442071
+
+                The first command simply takes the value of the model chi-square (which we have already
+                calculated as modelChi, and divides it by the −2LL for the original model (eelModel.1$null.
+                deviance)). This is a direct analogue of the equation given earlier in the chapter. The second
+                command displays the value, which is .064.
+                   We also saw two other measures of R2 that were described in section 8.3.3, Cox and
+                Snell’s and Nagelkerke’s. There are functions available in R to calculate these, but they’re a
+                bit of a pain to find and use. It’s easy enough, however, to write commands in R to calculate
+                them. We can write the equation for the Cox and Snell statistic as:
+                R.cs <- 1 - exp ((eelModel.1$deviance - eelModel.1$null.deviance) /113)
+                R.cs
+                [1] 0.08409487
+                The first command uses the −2LL for the model (eelModel.1$deviance) and the null model
+                (eelModel.1$null.deviance) and divides the difference by the sample size (in this case 113,
+                but you will need to change this value for other data sets). The second command will dis-
+                play the result: a value of .084. We can use this value to calculate Nagelkerke’s estimate
+                also. Again, we just write out the equation in R-speak:
+                R.n <- R.cs /(1-(exp(-(eelModel.1$null.deviance/113))))
+                R.n
+                [1] 0.112992
+                The first command uses the value we just calculated, R.cs, and adjusts it using the −2LL for
+                the null model (eelModel.1$null.deviance) and the sample size (which, again you’ll need to
+
+                6
+                    You might also come across a Wald statistic – this is the square of the z-statistic and is distributed as chi-square.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 333                                                                                                              29/02/2012 6:18:04 PM
+

@@ -1,0 +1,59 @@
+     518                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   The final thing to do at this stage is to compute Levene’s test (see Chapter 5 and section
+                                 10.3.1). We can again use the leveneTest() function from the car package here. If we want
+                                 to do a Levene’s test to see whether the variance in attractiveness differs across different
+                                 gender and alcohol groups seperately, we can simply execute:
+                                 leveneTest(gogglesData$attractiveness, gogglesData$gender, center = median)
+                                 leveneTest(gogglesData$attractiveness, gogglesData$alcohol, center =
+                                 median)
+
+                                    However, as with the descriptive statistics, we’re primarily interested in the interaction
+                                 of these variables, so we would ideally like to know whether the variances differ across
+                                 all six groups (not just the two gender groups and three alcohol groups). To do this, we
+                                 can add the interaction() option to the leveneTest() function, which will compute Levene’s
+                                 test across any combination of groups for the variables specified within interaction(). In
+                                 this case, we want to know whether the variances differ across all six groups that result
+                                 from the combination of gender and alcohol (i.e., female_none, female_2 pints, female_4
+                                 pints, male_none, male_2 pints, male_4 pints). Therefore, we specify both variables within
+                                 interaction(), that is, interaction(gogglesData$alcohol, gogglesData$gender). The resulting
+                                 command that we need to execute is therefore:
+                                 leveneTest(gogglesData$attractiveness,              interaction(gogglesData$alcohol,
+                                 gogglesData$gender), center = median)
+
+                                   Output 12.3 shows the results of Levene’s test. We have encountered Levene’s test
+                                 numerous times before, so you should know that it tests whether there are any significant
+                                 differences between group variances and so a non-significant result like the one we have
+                                 here, F(5, 42) = 1.425, p = .235, is indicative of the assumption being met.
+                                 Levene’s Test for Homogeneity of Variance
+                                       Df F value Pr(>F)
+                                 group 5 1.4252 0.2351
+                                       42
+                                 Output 12.3
+
+
+
+
+                                  12.5.6.   Choosing contrasts 2
+                                 We saw in Chapter 10 that it’s useful to follow up ANOVA with contrasts that break
+                                 down the main effects and tell us where the differences between groups lie. For one-way
+                                 ANOVA, we entered codes that define the contrasts we want to do. We can follow the
+                                 same procedure for factorial ANOVA except that we have to define contrasts for all of the
+                                 independent variables. One very important consideration here is that if we want to look at
+                                 Type III sums of squares (see Jane Superbrain Box 11.1) then we must use an orthogonal
+                                 contrast for these sums of squares to be computed correctly.
+                                    We encountered an orthogonal contrast in Table 10.6: the Helmert contrast. This con-
+                                 trast will give you what you want in many different situations; however, if it doesn’t and
+                                 you want to define your own contrasts then this can be done in the same way as we dis-
+                                 cussed in Chapter 10 (see Oliver Twisted).
+                                    The effect of gender has only two levels, so we could code an orthogonal contrast as
+                                 simply −1 (females) and 1 (males). Remember that when we code contrasts anything with
+                                 a positive sign is compared to anything with a negative sign, so this contrast will compare
+                                 males to females.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 518                                                                                                             29/02/2012 6:31:32 PM
+

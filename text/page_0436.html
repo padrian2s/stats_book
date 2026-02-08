@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>ANOVA ca regresie - Contextul istoric si exemplul Viagra</h2>
+  <p>Pagina explica relatia fundamentala dintre ANOVA si regresie: ANOVA este de fapt un caz special al regresiei cu predictori categorici. Se introduce exemplul Viagra care va fi folosit in restul capitolului.</p>
+
+  <div class="definition-box">
+    <strong>ANOVA ca regresie</strong>: ANOVA este un caz special al regresiei in care predictorii sunt variabile categorice (grupuri). F-ratio din ANOVA este identic cu F-ratio din regresie - ambele testeaza cat de bine se potriveste modelul la date comparativ cu eroarea.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Contextul istoric</strong>: Cercetarea experimentala a adoptat ANOVA, cercetarea corelatională a adoptat regresia. Aceasta separare (documentata de Cronbach, 1957) a creat o prăpastie artificiala intre cele doua metode care sunt matematic echivalente.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplul Viagra</strong>: 3 grupuri de participanti: placebo, doza mica si doza mare de Viagra. Variabila dependenta: libido (masurat obiectiv pe parcursul unei saptamani). Scopul: testarea daca Viagra afecteaza libidoul.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta pagina face o conexiune cruciala: ANOVA si regresia sunt aceeasi metoda, doar ca aplicate in contexte diferite. ANOVA foloseste predictori categorici (grupuri), regresia foloseste predictori continui. R trateaza ANOVA in stilul modelului liniar general (GLM), ceea ce unifica cele doua abordari.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Jacob Cohen (1968) a incercat sa unifice cele doua traditii statistice. ANOVA poate fi scrisa ca ecuatie de regresie multipla cu variabile dummy. Numarul de variabile dummy necesare este intotdeauna cu 1 mai mic decat numarul de grupuri. R abordeaza ANOVA prin modelul liniar general (GLM).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Intelegerea ca ANOVA = regresie cu predictori categorici va ajuta enorm in capitolele urmatoare (ANCOVA, ANOVA factoriala). Avantajele abordarii prin regresie: (1) familiar din capitolele anterioare, (2) se extinde usor la design-uri complexe, (3) gestioneaza mai bine esantioane inegale.</p>
+    </div>
+  </div>
+</div>

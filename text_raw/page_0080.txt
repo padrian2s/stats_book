@@ -1,0 +1,67 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )           45
+
+
+                does falls within these limits. However, what if we’d set smaller limits, what if we’d said we
+                think the true value falls between 16 and 18 million (again, note that 17 million is in the
+                middle)? In this case the interval does not contain the true value of the mean. Let’s now
+                imagine that you were particularly fixated with Japanese quail sperm, and you repeated the
+                experiment 50 times using different samples. Each time you did the experiment again you
+                constructed an interval around the sample mean as I’ve just described. Figure 2.8 shows
+                this scenario: the circles represent the mean for each sample with the lines sticking out of
+                them representing the intervals for these means. The true value of the mean (the mean in
+                the population) is 15 million and is shown by a vertical line. The first thing to note is that
+                the sample means are different from the true mean (this is because of sampling variation as
+                described in the previous section). Second, although most of the intervals do contain the
+                true mean (they cross the vertical line, meaning that the value of 15 million spermatozoa
+                falls somewhere between the lower and upper boundaries), a few do not.
+                   Up until now I’ve avoided the issue of how we might calculate the
+                intervals. The crucial thing with confidence intervals is to construct
+                                                                                                   What is a confidence
+                them in such a way that they tell us something useful. Therefore, we                     interval?
+                calculate them so that they have certain properties: in particular, they
+                tell us the likelihood that they contain the true value of the thing we’re
+                trying to estimate (in this case, the mean).
+                   Typically we look at 95% confidence intervals, and sometimes 99%
+                confidence intervals, but they all have a similar interpretation: they are
+                limits constructed such that for a certain percentage of the time (be that
+                95% or 99%) the true value of the population mean will fall within
+                these limits. So, when you see a 95% confidence interval for a mean,
+                think of it like this: if we’d collected 100 samples, calculated the mean
+                and then calculated a confidence interval for that mean (a bit like in Figure 2.8) then for
+                95 of these samples, the confidence intervals we constructed would contain the true value
+                of the mean in the population.
+                   To calculate the confidence interval, we need to know the limits within which 95% of
+                means will fall. How do we calculate these limits? Remember back in section 1.7.4 that I
+                said that 1.96 was an important value of z (a score from a normal distribution with a mean
+                of 0 and standard deviation of 1) because 95% of z-scores fall between −1.96 and 1.96.
+                This means that if our sample means were normally distributed with a mean of 0 and a
+                standard error of 1, then the limits of our confidence interval would be −1.96 and +1.96.
+                Luckily we know from the central limit theorem that in large samples (above about 30) the
+                sampling distribution will be normally distributed (see section 2.5.1). It’s a pity then that
+                our mean and standard deviation are unlikely to be 0 and 1; except not really because, as
+                you might remember, we can convert scores so that they do have a mean of 0 and standard
+                deviation of 1 (z-scores) using equation (1.2):
+
+                          X−X
+                    z=
+                           s
+
+                If we know that our limits are −1.96 and 1.96 in z-scores, then to find out the correspond-
+                ing scores in our raw data we can replace z in the equation (because there are two values,
+                we get two equations):
+
+                                X−X                                               X−X
+                    1.96 =                                           − 1.96 =
+                                 s                                                 s
+
+                We rearrange these equations to discover the value of X:
+                                   –                                                                           –
+                   1.96 × s = X - X                                                           -1.96 × s = X - X
+                                –                                                                           –
+                   (1.96 × s) + X = X                                                         (-1.96 × s) + X = X
+
+
+
+
+02-Field_R-4368-Ch-02.indd 45                                                                                                         29/02/2012 3:36:22 PM
+

@@ -1,0 +1,68 @@
+     492                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+                                                             SSDose                                                    SSPartner Libido
+                                              2
+                                     partial ηDose =                                          2
+                                                                                     partial ηPartner Libido =
+                                                        SSDose + SSResidual                                      SSPartner Libido + SSResidual
+                                                          25.19                                                      15.08
+                                                    =                                                          =
+                                                      25.19 + 79.05                                              15.08 + 79.05
+                                                       25.19                                                     15.08
+                                                    =                                                         =
+                                                      104.24                                                     94.13
+                                                    = .24                                                     = .16
+
+                                 These values show that dose explained a bigger proportion of the variance not attributable
+                                 to other variables than partnerLibido.
+                                   As with ANOVA, you can also use omega squared (ω2). However, as we saw in section
+                                 10.7, this measure can be calculated only when we have equal numbers of participants in
+                                 each group (which is not the case in this example). So, we’re a bit stumped.
+                                   However, all is not lost because, as I’ve said many times already, the overall effect size is
+                                 not nearly as interesting as the effect size for more focused comparisons. If we think about
+                                 the planned contrasts that we did, we can use the same equation as in section 9.6.3.8:
+
+
+                                                        t2
+                                      rContrast =
+                                                    t 2 + 26
+
+                                 Remember that in section 10.7 we wrote a function to compute this for us called rcon-
+                                 trast(), which you should be able to use if you have the package associated with this book,
+                                 DSUR, loaded – see section 3.4.5). All we need are the values of t and df.
+                                    Output 11.5 gives us the value of t for the covariate (2.227) and our contrasts compar-
+                                 ing different groups.7 The degrees of freedom can be calculated as in normal regression
+                                 (see section 7.2.4) as N − p − 1, in which N is the total sample size (in this case 30), and p
+                                 is the number of predictors (in this case 3, the two contrast variables and the covariate).
+                                 Therefore, the degrees of freedom are 26.
+                                    Therefore, first, create a variable (I’ve called it t) containing the three values of t from
+                                 Output 11.5, and another called df that is the value of the degrees of freedom:
+                                 t<-c(2.227, 2.785, 0.541)
+                                 df<-26
+
+                                 We can print the corresponding effect sizes for the three t-values to the console by placing
+                                 these variables t and df into the rcontrast() function and executing:
+                                 rcontrast(t, df)
+
+                                 Having executed this command R will print the resulting values to the console:
+                                      effect_size    r
+                                 1           r = 0.400
+                                 2           r = 0.479
+                                 3           r = 0.106
+
+                                 If you think back to our benchmarks for effect sizes, the effect of the covariate (.400) and
+                                 the difference between the combined dose groups and the placebo (.479) both represent
+                                 medium to large effect sizes (they’re both between .4 and .5). Therefore, as well as being
+
+
+                                 7
+                                  We should use a slightly more elaborate procedure when groups are unequal. It’s a bit beyond the
+                                 scope of this book, but Rosnow, Rosenthal, and Rubin (2000) give a very clear account.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 492                                                                                                                  28/02/2012 3:37:14 PM
+

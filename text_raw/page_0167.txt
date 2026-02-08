@@ -1,0 +1,44 @@
+     132                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+        FIGURE 4.9
+        Saving a graph
+        manually
+
+
+
+
+                                 Here filename should be a text string that defines where you want to save the plot and the
+                                 filename you want to use. The function automatically determines the format to which you
+                                 want to export from the file extension that you put in the filename, so:
+                                 ggsave("Outlier Amazon.png")
+
+                                 will export as a png file, whereas
+                                 ggsave("Outlier Amazon.tiff")
+
+                                 will export as a tiff file. In the above examples I have specified only a filename, and these
+                                 files will, therefore be saved in the current working directory (see section 3.4.4). You can,
+                                 however, use a text string that defines an exact location, or create an object containing the
+                                 file location that is then passed into the ggsave() function (see R’s Souls’ Tip 4.1). There are
+                                 several other options you can specify, but mostly the defaults are fine. However, sometimes
+                                 you might want to export to a specific size, and this can be done by defining the width and
+                                 height of the image in inches: thus
+                                 ggsave("Outlier Amazon.tiff", width = 2, height = 2)
+
+                                 should save a tiff file that is 2 inches wide by 2 inches high.
+
+
+
+                                  4.4.8. Putting it all together: a quick tutorial 2
+                                 We have covered an enormous amount of ground in a short time, and have still only
+                                 scratched the surface of what can be done with ggplot2. Also, we haven’t actually plotted
+                                 anything yet! In this section we will do a quick tutorial in which we put into practice vari-
+                                 ous things that we have discussed in this chapter to give you some concrete experience of
+                                 using ggplot2 and to illustrate how some of the basic functionality the package works.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 132                                                                                                                  28/02/2012 8:06:13 PM
+

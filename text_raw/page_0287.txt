@@ -1,0 +1,59 @@
+     252                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 the mean squares or MS). To work out the mean sums of squares we divide by the degrees
+                                 of freedom (this is comparable to calculating the variance from the sums of squares – see
+                                 section 2.4.2). For SSM the degrees of freedom are simply the number of variables in the
+                                 model, and for SSR they are the number of observations minus the number of parameters
+                                 being estimated (i.e., the number of beta coefficients including the constant). The result is
+                                 the mean squares for the model (MSM) and the residual mean squares (MSR). At this stage
+                                 it isn’t essential that you understand how the mean squares are derived (it is explained in
+                                 Chapter 10). However, it is important that you understand that the F-ratio (equation (7.5))
+                                 is a measure of how much the model has improved the prediction of the outcome com-
+                                 pared to the level of inaccuracy of the model.
+
+                                          MSM
+                                     F=                                                                                                    (7.5)
+                                          MSR
+
+                                 If a model is good, then we expect the improvement in prediction due to the model to be
+                                 large (so MSM will be large) and the difference between the model and the observed data to
+                                 be small (so MSR will be small). In short, a good model should have a large F-ratio (greater
+                                 than 1 at least) because the top of equation (7.5) will be bigger than the bottom. The exact
+                                 magnitude of this F-ratio can be assessed using critical values for the corresponding degrees
+                                 of freedom (as in the Appendix).
+
+
+
+                                  7.2.4. Assessing individual predictors 1
+                                 We’ve seen that the predictor in a regression model has a coefficient (b1), which in simple
+                                 regression represents the gradient of the regression line. The value of b represents the
+                                 change in the outcome resulting from a unit change in the predictor. If the model was
+                                 useless at predicting the outcome, then if the value of the predictor changes, what might
+                                 we expect the change in the outcome to be? Well, if the model is very bad then we would
+                                 expect the change in the outcome to be zero. Think back to Figure 7.4 (see the panel
+                                 representing SST) in which we saw that using the mean was a very bad way of predict-
+                                 ing the outcome. In fact, the line representing the mean is flat, which means that as the
+                                 predictor variable changes, the value of the outcome does not change (because for each
+                                 level of the predictor variable, we predict that the outcome will equal the mean value).
+                                 The important point here is that a bad model (such as the mean) will have regression
+                                 coefficients of 0 for the predictors. A regression coefficient of 0 means: (1) a unit change
+                                 in the predictor variable results in no change in the predicted value of the outcome (the
+                                 predicted value of the outcome does not change at all); and (2) the gradient of the regres-
+                                 sion line is 0, meaning that the regression line is flat. Hopefully, you’ll see that it logically
+                                 follows that if a variable significantly predicts an outcome, then it should have a b-value
+                                 significantly different from zero. This hypothesis is tested using a t-test (see Chapter 9).
+                                 The t-statistic tests the null hypothesis that the value of b is 0: therefore, if it is significant
+                                 we gain confidence in the hypothesis that the b-value is significantly different from 0 and
+                                 that the predictor variable contributes significantly to our ability to estimate values of
+                                 the outcome.
+                                    Like F, the t-statistic is also based on the ratio of explained variance against unex-
+                                 plained variance or error. Well, actually, what we’re interested in here is not so much
+                                 variance but whether the b we have is big compared to the amount of error in that
+                                 estimate. To estimate how much error we could expect to find in b we use the standard
+
+
+
+
+07-Field_R-4368-Ch-07.indd 252                                                                                                                 29/02/2012 5:55:17 PM
+

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Functia glm() pentru regresia logistica in R</h2>
+  <p>Pagina prezinta functia glm() -- analogul functiei lm() pentru modele liniare generalizate, cu specificarea familiei binomiale pentru regresia logistica.</p>
+
+  <div class="highlight-box">
+    <strong>Sintaxa glm():</strong> newModel &lt;- glm(outcome ~ predictor(s), data = dataFrame, family = binomial(), na.action = o_actiune). family = binomial() specifica regresia logistica.
+  </div>
+  <div class="highlight-box">
+    <strong>Crearea modelelor:</strong> eelModel.1 &lt;- glm(Cured ~ Intervention, data = eelData, family = binomial()); eelModel.2 &lt;- glm(Cured ~ Intervention + Duration, data = eelData, family = binomial()).
+  </div>
+  <div class="highlight-box">
+    <strong>Nota despre family:</strong> Gaussian = regresie liniara obisnuita. Binomial = regresie logistica. Link function implicit: logit. Alternativa: probit (binomial(link = "probit")).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>glm() este extensia naturala a lm(): aceeasi sintaxa de formula, dar cu parametrul family care specifica distributia. Pentru regresia logistica, family = binomial() (cu link logit implicit). Aceasta unificre sintactica face tranzitia de la regresia liniara la cea logistica foarte naturala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>GLM (Generalized Linear Model) generalizeaza modelul liniar la alte distributii: binomiala (logistica), Poisson (date de numarare), gamma, etc. family determina distributia asumata a erorilor, link function transforma relatia in una liniara.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi glm() exact ca lm(), adaugand doar family = binomial(). Interpretati cu summary(). Comparati modele cu anova(model1, model2). Valorile implicite ale R sunt in general corecte pentru regresia logistica.</p>
+    </div>
+  </div>
+</div>

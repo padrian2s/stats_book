@@ -1,0 +1,50 @@
+      xxii                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                     My third, final and most important aim is make the learning process fun. I have a sticky
+                                  history with maths because I used to be terrible at it:
+
+
+
+
+                                  Above is an extract of my school report at the age of 11. The ‘27=’ in the report is to say
+                                  that I came equal 27th with another student out of a class of 29. That’s almost bottom of
+                                  the class. The 43 is my exam mark as a percentage. Oh dear. Four years later (at 15) this
+                                  was my school report:
+
+
+
+
+                                  What led to this remarkable change? It was having a good teacher: my brother, Paul. In
+                                  fact I owe my life as an academic to Paul’s ability to do what my maths teachers couldn’t:
+                                  teach me stuff in an engaging way. To this day he still pops up in times of need to teach
+                                  me things (many tutorials in computer programming spring to mind). Anyway, the reason
+                                  he’s a great teacher is because he’s able to make things interesting and relevant to me. He
+                                  got the ‘good teaching’ genes in the family, but they’re wasted because he doesn’t teach for
+                                  a living; they’re a little less wasted though because his approach inspires my lectures and
+                                  books. One thing that I have learnt is that people appreciate the human touch, and so I
+                                  tried to inject a lot of my own personality and sense of humour (or lack of) into Discovering
+                                  Statistics Using … books. Many of the examples in this book, although inspired by some of
+                                  the craziness that you find in the real world, are designed to reflect topics that play on the
+                                  minds of the average student (i.e., sex, drugs, rock and roll, celebrity, people doing crazy
+                                  stuff). There are also some examples that are there just because they made me laugh. So,
+                                  the examples are light-hearted (some have said ‘smutty’ but I prefer ‘light-hearted’) and by
+                                  the end, for better or worse, I think you will have some idea of what goes on in my head
+                                  on a daily basis. I apologize to those who think it’s crass, hate it, or think that I’m under-
+                                  mining the seriousness of science, but, come on, what’s not funny about a man putting an
+                                  eel up his anus?
+                                     Did I succeed in these aims? Maybe I did, maybe I didn’t, but the SPSS book on which
+                                  this R book is based has certainly been popular and I enjoy the rare luxury of having many
+                                  complete strangers emailing me to tell me how wonderful I am. (Admittedly, occassionally
+                                  people email to tell me that they think I’m a pile of gibbon excrement but you have to take
+                                  the rough with the smooth.) It also won the British Psychological Society book award in
+                                  2007. I must have done something right. However, Discovering Statistics Using SPSS has
+                                  one very large flaw: not everybody uses SPSS. Some people use R. R has one fairly big
+                                  advantage over other statistical packages in that it is free. That’s right, it’s free. Completely
+                                  and utterly free. People say that there’s no such thing as a free lunch, but they’re wrong:
+
+
+
+
+00-Field_R-4368-Prelims.indd 22                                                                                                                29/02/2012 5:52:52 PM
+

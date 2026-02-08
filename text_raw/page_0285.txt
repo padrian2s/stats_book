@@ -1,0 +1,64 @@
+     250                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                              many albums will we sell if we spend £100,000 on advertising?’ If I didn’t
+                     How do I tell if my
+                      model is good?          have an accurate model of the relationship between album sales and advertis-
+                                              ing, what would my best guess be? Well, probably the best answer I could give
+                                              would be the mean number of album sales (say, 200,000) because on average
+                                              that’s how many albums we expect to sell. This response might well satisfy a
+                                              brainless record company executive (who didn’t offer my band a recording
+                                              contract). However, what if he had asked ‘How many albums will we sell if we
+                                              spend £1 on advertising?’ Again, in the absence of any accurate information,
+                                              my best guess would be to give the average number of sales (200,000). There
+                                 is a problem: whatever amount of money is spent on advertising I always predict the same
+                                 levels of sales. As such, the mean is a model of ‘no relationship’ at all between the variables.
+                                 It should be pretty clear then that the mean is fairly useless as a model of a relationship
+                                 between two variables – but it is the simplest model available.
+                                    So, as a basic strategy for predicting the outcome, we might choose to use the mean, because
+                                 on average it will be a fairly good guess of an outcome. Using the mean as a model, we can cal-
+                                 culate the difference between the observed values, and the values predicted by the mean (equa-
+                                 tion (7.3)). We saw in section 2.4.1 that we square all of these differences to give us the sum
+                                 of squared differences. This sum of squared differences is known as the total sum of squares
+                                 (denoted SST) because it is the total amount of differences present when the most basic model
+                                 is applied to the data. This value represents how good the mean is as a model of the observed
+                                 data. Now, if we fit the more sophisticated model to the data, such as a line of best fit, we can
+                                 again work out the differences between this new model and the observed data (again using
+                                 equation (7.3)). In the previous section we saw that the method of least squares finds the best
+                                 possible line to describe a set of data by minimizing the difference between the model fitted
+                                 to the data and the data themselves. However, even with this optimal model there is still some
+                                 inaccuracy, which is represented by the differences between each observed data point and the
+                                 value predicted by the regression line. As before, these differences are squared before they are
+                                 added up so that the directions of the differences do not cancel out. The result is known as the
+                                 sum of squared residuals or residual sum of squares (SSR). This value represents the degree of
+                                 inaccuracy when the best model is fitted to the data. We can use these two values to calculate
+                                 how much better the regression line (the line of best fit) is than just using the mean as a model
+                                 (i.e., how much better is the best possible model than the worst model?). The improvement
+                                 in prediction resulting from using the regression model rather than the mean is obtained by
+                                 calculating the difference between SST and SSR. This difference shows us the reduction in the
+                                 inaccuracy of the model resulting from fitting the regression model to the data. This improve-
+                                 ment is the model sum of squares (SSM). Figure 7.4 shows each sum of squares graphically.
+                                    If the value of SSM is large then the regression model is very different from using the
+                                 mean to predict the outcome variable. This implies that the regression model has made a big
+                                 improvement to how well the outcome variable can be predicted. However, if SSM is small
+                                 then using the regression model is little better than using the mean (i.e., the regression model
+                                 is no better than taking our ‘best guess’). A useful measure arising from these sums of squares
+                                 is the proportion of improvement due to the model. This is easily calculated by dividing the
+                                 sum of squares for the model by the total sum of squares. The resulting value is called R2 and
+                                 to express this value as a percentage you should multiply it by 100. R2 represents the amount
+                                 of variance in the outcome explained by the model (SSM) relative to how much variation
+                                 there was to explain in the first place (SST). Therefore, as a percentage, it represents the per-
+                                 centage of the variation in the outcome that can be explained by the model:
+
+                                           SSM
+                                    R2 =                                                                                                  (7.4)
+                                           SST
+
+                                 This R2 is the same as the one we met in Chapter 6 (section 6.5.4.3) and you might have
+                                 noticed that it is interpreted in the same way. Therefore, in simple regression we can take
+
+
+
+
+07-Field_R-4368-Ch-07.indd 250                                                                                                                29/02/2012 5:55:16 PM
+

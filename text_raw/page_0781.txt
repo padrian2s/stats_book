@@ -1,0 +1,45 @@
+     746                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                                 wriggled through. As I scuttled around on my hands and knees tapping the walls, a little
+                                 ginger (and sooty) face popped out from the fireplace with a look as if to say ‘have you
+                                 lost something?’ (see Figure 16.9). Yep, freaked out by the whole moving experience, he
+                                 had done the only sensible thing and hidden up the chimney! Cats, you gotta love ’em.
+
+      FIGURE 16.9
+      Fuzzy hiding up a
+      fireplace
+
+
+
+
+                                 R packages used in this chapter
+                                  car                                    pastecs
+                                  ggplot2                                reshape
+                                  mvnormtest                             WRS
+                                  mvoutlier
+
+
+
+                                 R functions used in this chapter
+                                  aov()                                  lm()
+                                  aq.plot()                              manova()
+                                  by()                                   melt()
+                                  c()                                    mshapiro.test()
+                                  cast()                                 mulrank()
+                                  cbind()                                names()
+                                  cmanova()                              plot()
+                                  contrasts()                            predict()
+                                  cov()                                  stat.desc()
+                                  factor()                               summary()
+                                  ggplot()                               summary.aov()
+                                  gl()                                   summary.lm()
+                                  lda()                                  t()
+
+
+
+
+16-Field_R-4368-Ch-16.indd 746                                                                                                          29/02/2012 6:33:51 PM
+

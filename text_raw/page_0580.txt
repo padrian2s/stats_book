@@ -1,0 +1,54 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                             545
+
+
+                         dates was significantly lower after 4 pints than both after 2 pints and no alcohol
+                         (both ps < .001). The attractiveness of dates after 2 pints and no alcohol were not
+                         significantly different.
+                    ✓ There was a non-significant main effect of gender on the attractiveness of selected
+                      mates, F(1, 42) = 2.03, p = .161, ω2 = .009.
+                    ✓ There was a significant interaction effect between the amount of alcohol consumed
+                      and the gender of the person selecting a mate, on the attractiveness of the partner
+                      selected, F(2, 42) = 11.91, p < .001, ω2= .20. This indicates that male and female
+                      genders were affected differently by alcohol. Specifically, the attractiveness of part-
+                      ners was similar in males (M = 66.88, SD = 10.33) and females (M = 60.63, SD =
+                      4.96) after no alcohol, d = 0.77; the attractiveness of partners was also similar in
+                      males (M = 66.88, SD = 12.52) and females (M = 62.50, SD = 6.55) after 2 pints,
+                      d = 0.44; however, attractiveness of partners selected by males (M = 35.63, SD =
+                      10.84) was significantly lower than those selected by females (M = 57.50, SD =
+                      7.07) after 4 pints, d = −2.39.
+
+
+
+
+                                  L a b c o a t L e n i ’ s Real Research 12.1 Don’t forget your
+                                                                                              2 toothbrush?
+
+                    Davey, G. C. L., et al. (2003). Journal of Behavior Therapy & Experimental Psychiatry, 34, 141–160.
+
+                    We have all experienced that feeling after we have left the house of wondering whether we locked the door, or
+                    closed the window, or whether we remembered to remove the bodies from the fridge in case the police turn
+                    up. This behaviour is normal; however, people with obsessive compulsive disorder (OCD) tend to check things
+                    excessively. They might, for example, check whether they have locked the door so often that it takes them an hour
+                    to leave their house. It is a very debilitating problem.
+                        One theory of this checking behaviour in OCD suggests that it is caused by a combination of the mood you
+                    are in (positive or negative) interacting with the rules you use to decide when to stop a task (do you continue until
+                    you feel like stopping, or until you have done the task as best as you can?). Davey, Startup, Zara, MacDonald,
+                    and Field (2003) tested this hypothesis by inducing a negative, positive or no mood in different people and then
+                    asking them to imagine that they were going on holiday and to generate as many things as they could that they
+                    should check before they went away. Within each mood group, half of the participants were instructed to gener-
+                    ate as many items as they could (known as an ‘as many as can’ stop rule), whereas the remainder were asked
+                    to generate items for as long as they felt like continuing the task (known as a ‘feel like continuing’ stop rule). The
+                    data are in the file Davey2003.dat.
+                        Davey et al. hypothesized that people in negative moods, using an ‘as many as can’ stop rule, would generate
+                    more items than those using a ‘feel like continuing’ stop rule. Conversely, people in a positive mood would gener-
+                    ate more items when using a ‘feel like continuing’ stop rule compared to an ‘as many as can’ stop rule. Finally,
+                              in neutral moods, the stop rule used shouldn’t affect the number of items generated. Draw an error bar
+                              chart of the data and then conduct the appropriate analysis to test Davey et al.’s hypotheses.
+                                  Answers are in the additional material on the companion website (or look at pages 148–149 in the
+                              original article).
+
+
+
+
+12-Field_R-4368-Ch-12.indd 545                                                                                                      29/02/2012 6:31:44 PM
+

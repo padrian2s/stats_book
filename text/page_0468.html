@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>ANOVA one-way in R: Pachete si procedura generala</h2>
+  <p>Pagina introduce implementarea practica a ANOVA in R, incepand cu pachetele necesare si procedura generala de analiza.</p>
+
+  <div class="highlight-box">
+    <strong>Pachete R necesare</strong>: car (testul Levene), compute.es (marimea efectului), ggplot2 (grafice), multcomp (teste post hoc), pastecs (statistici descriptive), WRS (teste robuste).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Procedura generala pentru ANOVA one-way</strong>:
+    1. Introduceti datele;
+    2. Explorati datele (grafice, descriptive, presupuneri, testul Levene);
+    3. Calculati ANOVA de baza (sau versiunea robusta daca presupunerile sunt incalcate);
+    4. Calculati contraste planificate sau teste post hoc.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procedura ANOVA in R urmeaza o logica clara in 4 pasi: introducerea datelor, explorarea lor (inclusiv verificarea presupunerilor), analiza principala si analizele de follow-up. Rezultatele explorarii determina daca folosim ANOVA standard sau o versiune robusta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Explorarea datelor inainte de analiza este esentiala: graficele pot revela pattern-uri, outlier-i sau incalcari ale presupunerilor care ar trebui abordate. Testul Levene verifica homogenitatea variantelor. Alegerea intre contraste planificate si teste post hoc depinde de existenta ipotezelor a priori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Instalati toate pachetele cu install.packages() si incarcati-le cu library(). In R Commander, ANOVA poate fi facuta prin meniuri, dar comenzile ofera mai multa flexibilitate. Datele trebuie sa fie in format lung (o coloana pentru scor, una pentru grup).</p>
+    </div>
+  </div>
+</div>

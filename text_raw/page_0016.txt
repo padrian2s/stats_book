@@ -1,0 +1,58 @@
+                CONTENTS                                                                                             xv
+
+
+                                  Further reading                                                      603
+                                  Interesting real research                                            603
+
+
+                14 Mixed designs (GLM 5)                                                               604
+                         14.1.    What will this chapter tell me? 1                                    604
+                         14.2.    Mixed designs 2                                                      605
+                         14.3.    What do men and women look for in a partner? 2                       606
+                         14.4.    Entering and exploring your data 2                                   606
+                                  14.4.1. Packages for mixed designs in R 1                            606
+                                  14.4.2. General procedure for mixed designs 1                        608
+                                  14.4.3. Entering the data 2                                          608
+                                  14.4.4. Exploring the data 2                                         610
+                         14.5.    Mixed ANOVA 2                                                        613
+                         14.6.    Mixed designs as a GLM 3                                             617
+                                  14.6.1. Setting contrasts 2                                          617
+                                  14.6.2. Building the model 2                                         619
+                                  14.6.3. The main effect of gender 2                                  622
+                                  14.6.4. The main effect of looks 2                                   623
+                                  14.6.5. The main effect of personality 2                             624
+                                  14.6.6. The interaction between gender and looks 2                   625
+                                  14.6.7. The interaction between gender and personality 2             628
+                                  14.6.8. The interaction between looks and personality 2              630
+                                  14.6.9.	The interaction between looks, personality and gender 3     635
+                                  14.6.10. Conclusions 3                                               639
+                         14.7.    Calculating effect sizes 3                                           640
+                         14.8.    Reporting the results of mixed ANOVA 2                               641
+                         14.9.    Robust analysis for mixed designs 3                                  643
+                                  What have I discovered about statistics? 2                           650
+                                  R packages used in this chapter                                      650
+                                  R functions used in this chapter                                     651
+                                  Key terms that I’ve discovered                                       651
+                                  Smart Alex’s tasks                                                   651
+                                  Further reading                                                      652
+                                  Interesting real research                                            652
+
+
+                15 Non-parametric tests                                                                653
+                         15.1.    What will this chapter tell me? 1                                    653
+                         15.2.    When to use non-parametric tests 1                                   654
+                         15.3.    Packages used in this chapter 1                                      655
+                         15.4.    Comparing two independent conditions: the Wilcoxon rank-sum test 1   655
+                                  15.4.1. Theory of the Wilcoxon rank-sum test 2                       655
+                                  15.4.2. Inputting data and provisional analysis 1                    659
+                                  15.4.3. Running the analysis using R Commander 1                     661
+                                  15.4.4. Running the analysis using R 1                               662
+                                  15.4.5. Output from the Wilcoxon rank-sum test 1                     664
+                                  15.4.6. Calculating an effect size 2                                 664
+                                  15.4.7. Writing the results 1                                        666
+
+
+
+
+00-Field_R-4368-Prelims.indd 15                                                                              29/02/2012 5:52:45 PM
+

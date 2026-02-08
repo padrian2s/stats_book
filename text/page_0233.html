@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Transformarea Reciprocă și Alte Transformări</h2>
+  <p>Pagina arată implementarea transformării reciproce în R și discută necesitatea adăugării unei constante.</p>
+  <div class="highlight-box">
+    <strong>Transformarea reciprocă:</strong>
+    <code>dlf$recday1 &lt;- 1/(dlf$day1 + 1)</code>
+    — Calculează inversul fiecărui scor. Constanta +1 evită împărțirea la zero.
+  </div>
+  <div class="highlight-box">
+    <strong>Transformarea cu rădăcină pătrată:</strong>
+    <code>dlf$sqrtday1 &lt;- sqrt(dlf$day1)</code>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Transformarea reciprocă (1/X) este cea mai agresivă transformare standard. Ea inversează ordinea valorilor: cele mai mari devin cele mai mici. Constanta +1 este necesară deoarece 1/0 este nedefinit. Rădăcina pătrată este intermediară ca agresivitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ordinea de agresivitate a transformărilor: rădăcină pătrată (cea mai blândă) → logaritm (moderată) → reciprocă (cea mai agresivă). Alegeți cea mai blândă transformare care rezolvă problema. Transformarea reciprocă inversează ordinea, ceea ce poate complica interpretarea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Dacă datele au asimetrie ușoară, sqrt() poate fi suficientă. Pentru asimetrie moderată, log(). Pentru asimetrie severă, 1/X. Verificați mereu normalitatea după transformare și documentați transformarea aplicată în metodologia studiului.</p>
+    </div>
+  </div>
+</div>

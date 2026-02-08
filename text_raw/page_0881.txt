@@ -1,0 +1,63 @@
+     846                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                        b a×c
+                                        c a×d
+                                        d b×c
+                                        e b×d
+                                        f c×d
+                                     3 Three-way interactions:
+                                       a a×b×c
+                                       b a×b×d
+                                       c a×c×d
+                                       d b×c×d
+                                     4 Four-way interaction:
+                                       a a×b×c×d
+
+                                   The principle is the same however many effects you have: you start with the saturated
+                                 model, and remove effects until the model becomes significant (i.e., significantly deviates
+                                 from the original data). When the model is significant, you go back to the last model that
+                                 was not significant and interpret it (because it will be the best fit you can achieve given the
+                                 available predictor variables).
+                                   First of all we need to generate our contingency table using xtabs(), and we can do this
+                                 by executing:
+                                 CatDogContingencyTable<-xtabs(~ Animal + Training + Dance, data = catsDogs)
+
+                                 This takes the original dataframe (catsDogs) and creates a contingency table based on
+                                 the variables Animal, Training and Dance. The resulting contingency table is stored as
+                                 CatDogContingencyTable, which is what we’ll use in the loglinear analysis; it looks like
+                                 this:
+                                 , , Dance = No
+
+                                        Training
+                                 Animal Affection as Reward Food as Reward
+                                    Cat                 114             10
+                                    Dog                   7             14
+
+                                 , , Dance = Yes
+
+                                        Training
+                                 Animal Affection as Reward Food as Reward
+                                    Cat                  48             28
+                                    Dog                  29             20
+
+                                   We start by estimating the saturated model, which we know will fit the data perfectly
+                                 with a chi-square equal to zero. We’ll call the model caturated because I feel the need for a
+                                 rubbish cat-related pun. We can create this model in the same way as before:5
+                                 caturated<-loglm(~ Animal*Training*Dance, data = CatDogContingencyTable)
+                                 summary(caturated)
+
+                                 The first command creates the model called caturated based on all main effects and inter-
+                                 actions in the contingency table called CatDogContingencyTable. The second command
+
+
+                                 5
+                                  I’ve chosen to specify the model as ~Animal*Training*Dance because this will automatically include all of the main
+                                 effects and lower-order interactions, and is less typing than ~ Animal + Training + Dance + Animal:Training +
+                                 Animal:Dance + Dance:Training + Dance:Training:Animal
+
+
+
+
+18-Field_R-4368-Ch-18.indd 846                                                                                                                           29/02/2012 6:39:58 PM
+

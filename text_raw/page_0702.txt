@@ -1,0 +1,60 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                             667
+
+
+
+
+                                                                              a non-parametric test on the same data, and those data
+                                                                              meet the appropriate assumptions, then the parametric
+                                                                              test will have greater power to detect the effect than the
+                                                                              non-parametric test.
+                                                                                  The problem is that to define the power of a test we
+                                                                              need to be sure that it controls the Type I error rate (the
+                                                                              number of times a test will find a significant effect when
+                                                                              in reality there is no effect to find – see section 2.6.2). We
+                             JANE SUPERBRAIN 15.2
+                                                                              saw in Chapter 2 that this error rate is normally set at 5%.
+                  Non-parametric tests and statistical power 2                We know that when the sampling distribution is normally
+                                                                              distributed then the Type I error rate of tests based on
+                Ranking the data is a useful way around the distribu-         this distribution is indeed 5%, and so we can work out
+                tional assumptions of parametric tests, but there is a        the power. However, when data are not normal the Type I
+                price to pay: by ranking the data we lose some informa-       error rate of tests based on this distribution won’t be 5%
+                tion about the magnitude of differences between scores.       (in fact we don’t know what it is for sure as it will depend
+                Consequently, non-parametric tests can be less power-         on the shape of the distribution) and so we have no way
+                ful than their parametric counterparts. Statistical power     of calculating power (because power is linked to the Type
+                (section 2.6.5) refers to the ability of a test to find an    I error rate – see section 2.6.5). So, although you often
+                effect that genuinely exists. So, by saying that non-para-    hear (in the first edition of my SPSS book, for example!)
+                metric tests are less powerful, we mean that if there is a    of non-parametric tests having an increased chance of
+                genuine effect in our data then a parametric test is more     a Type II error (i.e., more chance of accepting that there
+                likely to detect it than a non-parametric one. However,       is no difference between groups when, in reality, a differ-
+                this statement is true only if the assumptions of the para-   ence exists), this is true only if the sampling distribution is
+                metric test are met. So, if we use a parametric test and      normally distributed.
+
+
+
+
+                15.5. Comparing two related conditions: the
+                Wilcoxon signed-rank test 1
+                The Wilcoxon signed-rank test (Wilcoxon, 1945), not to be confused with the rank-sum
+                test in the previous section, is used in situations in which there are two sets of scores to
+                compare, but these scores come from the same participants. As such, think of it as the non-
+                parametric equivalent of the dependent t-test.
+                   Imagine the experimenter in the previous section was now interested in the change in
+                depression levels, within people, for each of the two drugs. We now want to compare
+                the BDI scores on Sunday to those on Wednesday. When testing the differences between
+                related scores, we assume normality of the differences (see Chapter 9). Let’s first test this
+                assumption.
+
+
+
+                                                 SELF-TEST
+
+                                                 ü Compute the change in BDI scores from Sunday to
+                                                   Wednesday and then compute normality tests for
+                                                   this change score separately for the alcohol and
+                                                   ecstasy groups.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 667                                                                                                     29/02/2012 6:32:35 PM
+

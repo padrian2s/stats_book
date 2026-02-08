@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>ANOVA factoriala robusta - Introducere si restructurarea datelor</h2>
+  <p>Sectiunea 12.7 prezinta proceduri robuste pentru ANOVA factoriala, folosind pachetul WRS. Functiile principale sunt: t2way() pentru medii trunchiate, mcp2atm() pentru teste post hoc, pbad2way() pentru M-estimatori cu bootstrap, si mcp2a() pentru teste post hoc aferente. Datele trebuie transformate din format lung in format larg.</p>
+
+  <div class="definition-box">
+    <strong>t2way()</strong>: Efectueaza o ANOVA independenta cu doi factori pe medii trunchiate, oferind o alternativa robusta la ANOVA clasica.
+  </div>
+  <div class="definition-box">
+    <strong>pbad2way()</strong>: ANOVA cu doi factori folosind M-estimatori (mediana sau mom) si bootstrap, utila cand datele contin valori extreme.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Format lung vs. format larg</strong>: Functiile robuste necesita date in format larg (fiecare combinatie de factori intr-o coloana separata), spre deosebire de formatul lung standard din R.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Pentru a folosi metodele robuste, trebuie mai intai sa transformam datele. Se adauga o variabila 'row' pentru a identifica pozitia fiecarui scor, apoi se folosesc functiile melt() si cast() pentru restructurare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Metodele robuste sunt importante cand presupunerile ANOVA clasice (normalitate, homogenitate a variantelor) sunt incalcate. Mediile trunchiate elimina un procent din valorile extreme, iar M-estimatorii ofera masuri de locatie rezistente la outlieri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi rep(1:n, k) pentru a crea variabila de identificare a randurilor, unde n este numarul de participanti per grup si k este numarul de grupuri. Apoi melt() si cast() pentru restructurare.</p>
+    </div>
+  </div>
+</div>

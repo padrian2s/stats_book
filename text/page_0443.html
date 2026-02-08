@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Gradele de libertate si reprezentarea grafica a sumelor de patrate</h2>
+  <p>Pagina explica gradele de libertate pentru SS_T si prezinta in detaliu Figura 10.3 cu cele trei componente ale variatiei in ANOVA.</p>
+
+  <div class="definition-box">
+    <strong>Grade de libertate totale (df_T)</strong>: df_T = N - 1 = 15 - 1 = 14. Cand estimam valori ale populatiei, gradele de libertate sunt de obicei cu 1 mai putin decat numarul de scoruri, deoarece un scor este "fixat" de media populatiei.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 10.3 (detaliu)</strong>: Trei panouri care arata vizual:
+    (1) SS_T - distantele de la fiecare punct la media generala Y (linia solida);
+    (2) SS_R - distantele de la fiecare punct la media grupului sau (liniile intrerupte);
+    (3) SS_M - distantele de la mediile grupurilor (liniile intrerupte) la media generala (linia solida).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Figura 10.3 este esentiala pentru intelegerea ANOVA. Fiecare panou arata o componenta diferita a variatiei: SS_T arata toata variabilitatea din date, SS_R arata variabilitatea care ramane neexplicata (eroarea), iar SS_M arata variabilitatea pe care o explica modelul (diferentele dintre grupuri). Relatia fundamentala este SS_T = SS_M + SS_R.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Gradele de libertate sunt un concept important dar dificil. In esenta, ele reflecta cate "informatii independente" avem disponibile. Cu 15 observatii si media fixata, avem 14 grade de libertate totale. Aceasta este o extensie a conceptului introdus in sectiunea 2.2 (Jane Superbrain Box 2.2).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand verificati un tabel ANOVA, asigurati-va ca df_T = df_M + df_R si SS_T = SS_M + SS_R. Aceste relatii trebuie sa se verifice intotdeauna si sunt un mod bun de a detecta erori de calcul.</p>
+    </div>
+  </div>
+</div>

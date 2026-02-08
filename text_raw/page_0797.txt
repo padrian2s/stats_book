@@ -1,0 +1,61 @@
+     762                                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                     17.3.8.   Factor extraction: eigenvalues and the scree plot 2
+                                                Not all factors are retained in an analysis, and there is debate over the
+                    How many factors            criterion used to decide whether a factor is statistically important. I
+                    should I extract?           mentioned above that the eigenvalues associated with a variate indicate
+                                                the substantive importance of that factor. Therefore, it seems logical
+                                                that we should retain only factors with large eigenvalues. Retaining fac-
+                                                tors is known as factor extraction. How do we decide whether or not an
+                                                eigenvalue is large enough to represent a meaningful factor? Well, one
+                                                technique advocated by Cattell (1966b) is to plot a graph of each eigen-
+                                                value (Y-axis) against the factor with which it is associated (X-axis).
+                                                This graph is known as a scree plot (because it looks like a rock face
+                                                with a pile of debris, or scree, at the bottom). I mentioned earlier that
+                                 it is possible to obtain as many factors as there are variables and that each has an
+                                 associated eigenvalue. By graphing the eigenvalues, the relative importance of each
+                                 factor becomes apparent. Typically there will be a few factors with quite high eigen-
+                                 values, and many factors with relatively low eigenvalues, and so this graph has a very
+                                 characteristic shape: there is a sharp descent in the curve followed by a tailing off
+                                 (see Figure 17.4). Cattell (1966b) argued that the cut-off point for selecting factors
+                                 should be at the point of inflexion of this curve. The point of inflexion is where the
+                                 slope of the line changes dramatically: so, in Figure 17.4, imagine drawing a straight
+                                 line that summarizes the vertical part of the plot and another that summarizes the
+                                 horizontal part (the blue dashed lines); then the point of inflexion is the data point
+                                 at which these two lines meet. In both examples in Figure 17.4 the point of inflex-
+                                 ion occurs at the third data point (factor); therefore, we would extract two factors.
+                                 Thus, you retain (or extract) only factors to the left of the point of inflexion (and do
+                                 not include the factor at the point of inflexion itself).5 With a sample of more than
+                                 200 participants, the scree plot provides a fairly reliable criterion for factor selection
+                                 (Stevens, 2002).
+                                    Although scree plots are very useful, factor selection should not be based on this cri-
+                                 terion alone. Kaiser (1960) recommended retaining all factors with eigenvalues greater
+                                 than 1. This criterion is based on the idea that the eigenvalues represent the amount of
+                                 variation explained by a factor and that an eigenvalue of 1 represents a substantial amount
+                                 of variation. Jolliffe (1972, 1986) reports that Kaiser’s criterion is too strict and suggests
+                                 the third option of retaining all factors with eigenvalues greater than .7. The difference
+                                 between how many factors are retained using Kaiser’s methods compared to Jolliffe’s can
+                                 be dramatic.
+                                    You might well wonder how the methods compare. Generally speaking, Kaiser’s cri-
+                                 terion overestimates the number of factors to retain (see Jane Superbrain Box 17.2)
+                                 but there is some evidence that it is accurate when the number of variables is less than
+                                 30 and the resulting communalities (after extraction) are all greater than .7. Kaiser’s
+                                 criterion can also be accurate when the sample size exceeds 250 and the average com-
+                                 munality is greater than or equal to .6. In any other circumstances you are best advised
+                                 to use a scree plot provided the sample size is greater than 200 (see Stevens, 2002, for
+                                 more detail).
+
+                                 5
+                                   Actually, in his original paper, Cattell advised including the factor at the point of inflexion as well because it is
+                                 ‘desirable to include at least one common error factor as a “garbage can”’. The idea is that the point of inflexion
+                                 represents an error factor. However, in practice this garbage can factor is rarely retained; also Thurstone argued
+                                 that it is better to retain too few than too many factors, so most people do not retain the factor at the point of
+                                 inflexion.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 762                                                                                                                              29/02/2012 5:58:54 PM
+

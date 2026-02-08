@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Explorarea Datelor pe Grupuri — Funcțiile by() și subset()</h2>
+
+  <p>Pagina introduce analiza statisticilor descriptive separate pe grupuri, folosind funcțiile by() și subset(). Folosește un nou set de date despre rezultatele la examenul R.</p>
+
+  <div class="definition-box">
+    <strong>Funcția by():</strong> Aplică o funcție pe subseturi ale datelor definite de o variabilă de grupare. Permite obținerea de statistici descriptive separate pentru fiecare grup.
+  </div>
+
+  <div class="definition-box">
+    <strong>Funcția subset():</strong> Extrage un subgrup specific din date pe baza unei condiții. Exemplu: doar studenții de la o universitate specifică.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Noul set de date:</strong> Date despre rezultatele la examenul R la două universități (Duncetown și Sussex), cu variabile de rezultat (exam, computer, lectures, numeracy) și o variabilă de grupare (uni).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Analiza pe grupuri este esențială deoarece normalitatea trebuie verificată în cadrul fiecărui grup, nu pe datele combinate. Distribuția generală poate fi non-normală chiar dacă fiecare grup individual este normal (și invers). Funcțiile by() și subset() sunt instrumente cheie pentru această analiză.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>by() este echivalentul R al funcției „Split File" din SPSS. Aplică o funcție (de exemplu, describe sau stat.desc) separat pe fiecare subgrup definit de o variabilă. Subset() este mai simplu — returnează doar un subgrup pe care îl puteți analiza independent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Înainte de un t-test sau ANOVA, verificați normalitatea separat în fiecare grup. O distribuție bimodală la nivel general poate fi compusă din două distribuții normale ale subgrupurilor. Funcția by() automatizează acest proces.</p>
+    </div>
+  </div>
+</div>

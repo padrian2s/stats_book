@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Histogramele și Q-Q plot-urile reziduurilor — Exemple normale vs. anormale</h2>
+  <p>Pagina prezintă Figura 7.17 cu histograme și Q-Q plot-uri comparative: distribuție normală a reziduurilor (stânga) vs. distribuție anormală (dreapta). Se finalizează evaluarea modelului de vânzări.</p>
+
+  <div class="figure-box">
+    <strong>Figura 7.17 — Comparație vizuală:</strong> Stânga: histogramă simetrică, Q-Q plot cu puncte pe linie — reziduuri normale. Dreapta: histogramă asimetrică (skewed), Q-Q plot cu puncte deviate de la linie la extreme — reziduuri non-normale.
+  </div>
+  <div class="highlight-box">
+    <strong>Concluzia pentru modelul de vânzări:</strong> Modelul pare fiabil: diagnosticele nu relevă probleme majore, asumpțiile sunt îndeplinite, R² ajustat apropiat de R². Publicitatea și airplay sunt predictori la fel de importanți (β ≈ 0.51), atractivitatea este mai puțin importantă (β ≈ 0.19).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Histograma reziduurilor trebuie să arate ca o curbă de clopot (normală). Q-Q plot-ul trebuie să arate puncte aliniate pe diagonală. Exemple de deviații: asimetrie (skewness) produce o histogramă oblică și puncte deviate la capetele Q-Q plot-ului. Modelul de vânzări trece toate verificările.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Atenție la eșantioane mici: distribuțiile pot arăta non-normal chiar și când sunt normale (variabilitate de eșantionare). Q-Q plot-ul este mai sensibil decât histograma pentru detectarea devierilor la extreme. Concluzia finală integrează toate verificările: outlieri, influență, asumpții.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Raportați concluziile diagnosticelor sumar: „Reziduurile erau distribuite aproximativ normal (histogramă și Q-Q plot satisfăcătoare), homoscedasticitatea a fost confirmată (graficul reziduuri vs. fitted), și modelul nu a fost influențat excesiv de cazuri individuale (Cook's distance < 1)."</p>
+    </div>
+  </div>
+</div>

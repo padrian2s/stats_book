@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Comentarii finale despre diagnostice și asumpțiile regresiei</h2>
+  <p>Pagina subliniază că diagnosticele sunt instrumente de evaluare, nu justificări pentru ștergerea datelor. Se introduce secțiunea despre generalizarea modelului și se listează asumpțiile regresiei.</p>
+
+  <div class="highlight-box">
+    <strong>Principiu important (Stevens, 2002):</strong> Dacă un caz este un outlier semnificativ pe Y, dar Cook's distance este sub 1, nu trebuie eliminat — nu are efect mare asupra regresiei. Totuși, merită studiat pentru a înțelege de ce nu se potrivește modelului.
+  </div>
+  <div class="definition-box">
+    <strong>Asumpțiile regresiei (lista):</strong> (1) Variabile de tip corect (predictori cantitativi/categoriali, rezultat continuu); (2) Variabilitate nenulă a predictorilor; (3) Absența multicolinearității perfecte; (4) Predictorii necorelați cu variabile externe omise.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Diagnosticele nu justifică manipularea datelor. Nu eliminați cazuri doar pentru a obține rezultate dorite (ex: transformarea unui b nesemnificativ în semnificativ). Generalizarea necesită verificarea asumpțiilor. Primele patru asumpții se referă la tipurile de variabile și relațiile dintre predictori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Generalizarea este scopul principal: vrem ca modelul să funcționeze nu doar pe eșantionul nostru, ci și pe populație. Asumpțiile sunt condițiile care permit această generalizare. Dacă asumpțiile sunt îndeplinite, parametrii sunt „nebiasați" — pe medie, modelul din eșantion reflectă cel din populație.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Raportați rezultatele diagnosticelor în lucrări. Explicați ce ați făcut cu cazurile influente și de ce. Transparența metodologică este esențială pentru credibilitatea cercetării.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Testul t pentru coeficienții de regresie și eroarea standard</h2>
+  <p>Pagina detaliază modul în care testul t evaluează semnificația coeficienților b individuali. Se explică rolul erorii standard și formula testului t pentru regresie.</p>
+
+  <div class="highlight-box">
+    <strong>Formula testului t: t = b_observat / SE_b</strong>: Testul t împarte valoarea observată a coeficientului b la eroarea sa standard. Dacă eroarea standard este mică, chiar și o valoare mică a lui b poate fi semnificativă, deoarece b este reprezentativ pentru majoritatea eșantioanelor posibile.
+  </div>
+  <div class="definition-box">
+    <strong>Eroarea standard a lui b:</strong> Măsoară cât de mult ar varia valorile b între diferite eșantioane. O eroare standard mică înseamnă că b este stabil și consistent între eșantioane.
+  </div>
+  <div class="highlight-box">
+    <strong>Gradele de libertate: N - p - 1</strong>: În regresie, gradele de libertate sunt dimensiunea eșantionului minus numărul de predictori minus 1. În regresia simplă cu un singur predictor: df = N - 2.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul t verifică dacă un coeficient de regresie este semnificativ diferit de zero. Formula este simplă: t = b / SE_b. Eroarea standard reflectă variabilitatea estimării b între eșantioane diferite. Dacă p < .05, predictorul contribuie semnificativ la model.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Intuiția este: b reprezintă efectul predictorului, iar SE_b reprezintă incertitudinea. Un raport mare (t mare) înseamnă că efectul este mare relativ la incertitudine. Distribuția t depinde de gradele de libertate, care sunt legate de dimensiunea eșantionului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Întotdeauna verificați atât valoarea lui b (mărimea efectului), cât și semnificația sa (valoarea p). Un b foarte mic dar semnificativ statistic poate fi irelevant practic. Un b mare dar nesemnificativ poate indica eșantion prea mic.</p>
+    </div>
+  </div>
+</div>

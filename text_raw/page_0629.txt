@@ -1,0 +1,61 @@
+     594                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 interaction is likely to reflect the fact that negative imagery has a different effect than both
+                                 positive and neutral imagery (because it decreases ratings rather than increasing them).
+                                 This interaction is completely in line with the experimental predictions. To verify the
+                                 interpretation of the interaction effect, we can look at some post hoc tests or the contrasts
+                                 (we’ll get to those later).
+                                   To get post hoc tests for the interaction term we need to use a variable that combines
+                                 imagery and drink into a single coding variable. Fortunately we already have such a vari-
+                                 able in the data set; it’s called groups and it was created when we converted our original
+                                 data set from wide format to long. We can use this variable in the pairwise.t.test() function
+                                 to get comparisons between all nine groups that the interaction term encompasses. The
+                                 format of this option is exactly the same as we used earlier in the chapter, and we execute:
+                                 pairwise.t.test(longAttitude$attitude, longAttitude$groups, paired = TRUE,
+                                 p.adjust.method = "bonferroni")
+
+                                    Output 13.14 shows the results of the post hoc tests. We can see (in bold in the output)
+                                 that for beer there are significant differences between positive imagery and both negative
+                                 (p = .002) and neutral (p = .020), but not between negative and neutral (p = 1.00); for wine,
+                                 there are significant differences between positive imagery and both negative (p < .001) and
+                                 neutral (p < .001), and between negative and neutral (p < .001); and for water, there are
+                                 significant differences between positive imagery and both negative (p < .001) and neutral
+                                 (p < .001), and between negative and neutral (p < .001). These findings support our earlier
+                                 conclusion that beer is unusual in that negative imagery does appear to reduce attitudes
+                                 compared to neutral imagery.
+                                         Pairwise comparisons using paired t tests
+
+                                 data:    longAttitude$attitude and longAttitude$groups
+
+                                          beerpos beerneg beerneut winepos wineneg wineneut waterpos waterneg
+                                 beerneg   0.00217 -       -        -       -       -        -         -
+                                 beerneut 0.01982 1.00000 -         -       -       -        -         -
+                                 winepos   1.00000 0.01105 0.00310 -        -       -        -         -
+                                 wineneg   5.6e-08 0.00265 2.0e-07 1.9e-10 -        -        -         -
+                                 wineneut 0.39905 1.00000 1.00000 2.2e-05 2.3e-07 -          -         -
+                                 waterpos 1.00000 0.47584 1.00000 0.07300 1.3e-09 0.10547 -            -
+                                 waterneg 2.9e-06 0.18860 0.00010 3.2e-10 1.00000 1.1e-07 4.9e-11 -
+                                 waterneut 0.00212 1.00000 0.74838 4.3e-10 0.00041 8.1e-05 9.0e-07 0.00068
+
+                                 P value adjustment method: bonferroni
+                                 Output 13.14
+
+
+
+
+                                  13.7.5.   Factorial repeated-measures designs as a GLM 3
+                                 Earlier in the chapter we used lme(), which looks at repeated-measures data in a linear
+                                 model. I have already outlined various advantages to this method. It is a simple matter to
+                                 extend what we have already learnt to a situation that includes more than one predictor
+                                 or independent variable. All we do is extend the model to include each predictor and any
+                                 interactions. We saw earlier that if we want to look at individual effects then we should
+                                 build up the model from a baseline that includes no predictors other than the intercept.
+                                 baseline<-lme(attitude ~ 1, random = ~1|participant/drink/imagery, data =
+                                 longAttitude, method = "ML")
+
+
+
+
+13-Field_R-4368-Ch-13.indd 594                                                                                                               29/02/2012 5:51:12 PM
+

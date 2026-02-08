@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Exemplu de regresie cu variabile dummy - Output si interpretare</h2>
+  <p>Pagina demonstreaza practic cum arata output-ul regresiei cu variabile dummy pe datele Viagra si confirma interpretarea coeficientilor.</p>
+
+  <div class="highlight-box">
+    <strong>Output 10.1 - Coeficienti</strong>:
+    (Intercept) = 2.200 (media placebo), SE = 0.627, t = 3.508, p = .004**;
+    dummy1 (high) = 2.800 (5.0 - 2.2), SE = 0.887, t = 3.157, p = .008**;
+    dummy2 (low) = 1.000 (3.2 - 2.2), SE = 0.887, t = 1.127, p = .282.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Testul F al modelului</strong>: F(2, 12) = 5.12, p < .05. Modelul bazat pe mediile grupurilor este semnificativ mai bun decat utilizarea mediei mari.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: Diferenta doza mare vs. placebo este semnificativa (p = .008); diferenta doza mica vs. placebo NU este semnificativa (p = .282).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output-ul confirma teoria: interceptul (2.200) este exact media grupului placebo. Coeficientul dummy1 (2.800) este exact diferenta 5.0 - 2.2 dintre doza mare si placebo. Coeficientul dummy2 (1.000) este exact diferenta 3.2 - 2.2 dintre doza mica si placebo. Testul F general este semnificativ, indicand ca grupurile difera in ansamblu.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Output-ul regresiei cu variabile dummy ne ofera informatii pe care ANOVA clasica nu le da direct: testul t pentru fiecare coeficient ne spune daca diferenta specifica fata de grupul de baza este semnificativa. R^2 = 0.46 inseamna ca modelul (grupurile) explica 46% din varianta libidoului. Design-ul se extinde la 4 sau mai multe grupuri cu variabile dummy suplimentare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, puteti rula aceasta analiza cu lm(libido ~ dose, data=viagra). R va crea automat variabilele dummy. Verificati ce nivel este ales ca baza cu levels(factor). Aceasta abordare prin regresie este exact ceea ce R face "in spate" cand rulati o ANOVA.</p>
+    </div>
+  </div>
+</div>

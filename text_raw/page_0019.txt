@@ -1,0 +1,58 @@
+     xviii                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                              17.6.3. Factor extraction using R 2                                                       778
+                                              17.6.4. Rotation 2                                                                        788
+                                              17.6.5. Factor scores 2                                                                   793
+                                              17.6.6. Summary 2                                                                         795
+                                      17.7.   How to report factor analysis 1                                                           795
+                                      17.8.   Reliability analysis 2                                                                    797
+                                              17.8.1. Measures of reliability 3                                                         797
+                                              17.8.2.	Interpreting Cronbach’s α (some cautionary tales …) 2                            799
+                                              17.8.3. Reliability analysis with R Commander                                             800
+                                              17.8.4. Reliability analysis using R 2                                                    800
+                                              17.8.5. Interpreting the output 2                                                         801
+                                      17.9.   Reporting reliability analysis 2                                                          806
+                                              What have I discovered about statistics? 2                                                807
+                                              R packages used in this chapter                                                           807
+                                              R functions used in this chapter                                                          808
+                                              Key terms that I’ve discovered                                                            808
+                                              Smart Alex’s tasks                                                                        808
+                                              Further reading                                                                           810
+                                              Interesting real research                                                                 811
+
+
+                                  18 Categorical data                                                                                 812
+                                      18.1.   What will this chapter tell me? 1                                                         812
+                                      18.2.   Packages used in this chapter 1                                                           813
+                                      18.3.   Analysing categorical data 1                                                              813
+                                      18.4.   Theory of analysing categorical data 1                                                    814
+                                              18.4.1. Pearson’s chi-square test 1                                                       814
+                                              18.4.2. Fisher’s exact test 1                                                             816
+                                              18.4.3. The likelihood ratio 2                                                            816
+                                              18.4.4. Yates’s correction 2                                                              817
+                                      18.5.   Assumptions of the chi-square test 1                                                      818
+                                      18.6.   Doing the chi-square test using R 1                                                       818
+                                              18.6.1. Entering data: raw scores 1                                                       818
+                                              18.6.2. Entering data: the contingency table 1                                            819
+                                              18.6.3. Running the analysis with R Commander 1                                           820
+                                              18.6.4. Running the analysis using R 1                                                    821
+                                              18.6.5. Output from the CrossTable() function 1                                           822
+                                              18.6.6. Breaking down a significant chi-square test with
+                                                         standardized residuals 2                                                       825
+                                              18.6.7. Calculating an effect size 2                                                      826
+                                              18.6.8. Reporting the results of chi-square 1                                             827
+                                      18.7.   Several categorical variables: loglinear analysis 3                                       829
+                                              18.7.1. Chi-square as regression 4                                                        829
+                                              18.7.2. Loglinear analysis 3                                                              835
+                                      18.8.   Assumptions in loglinear analysis 2                                                       837
+                                      18.9.   Loglinear analysis using R 2                                                              838
+                                              18.9.1. Initial considerations 2                                                          838
+                                              18.9.2. Loglinear analysis as a chi-square test 2                                         840
+                                              18.9.3. Output from loglinear analysis as a chi-square test 2                             843
+
+
+
+
+00-Field_R-4368-Prelims.indd 18                                                                                                           29/02/2012 5:52:48 PM
+

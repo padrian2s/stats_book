@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Verificarea multicolinearității — VIF și toleranță (Output 7.9)</h2>
+  <p>Pagina prezintă Output 7.9 cu valorile VIF, toleranță și VIF mediu pentru modelul de vânzări de albume, confirmând absența multicolinearității.</p>
+
+  <div class="highlight-box">
+    <strong>Output 7.9:</strong> VIF: adverts = 1.015, airplay = 1.043, attract = 1.038. Toleranță: adverts = 0.986, airplay = 0.959, attract = 0.963. VIF mediu = 1.032. Toate valorile sunt excelente — nicio problemă de multicolinearitate.
+  </div>
+  <div class="highlight-box">
+    <strong>Praguri de referință:</strong> VIF > 10 → problemă; VIF mediu mult peste 1 → posibilă distorsiune; Toleranță < 0.1 → problemă serioasă; Toleranță < 0.2 → potențial problematică.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Toate valorile VIF sunt aproape de 1 (idealul), iar toleranțele sunt aproape de 1. VIF-ul mediu de 1.032 confirmă absența multicolinearității. Predictorii din acest model sunt aproape independenți unii de alții — o situație ideală pentru regresie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>VIF = 1 înseamnă zero corelație cu ceilalți predictori. VIF = 10 înseamnă că 90% din variabilitatea unui predictor este explicată de ceilalți. Formula: mean(vif(model)) calculează media VIF-urilor — un indicator global al multicolinearității.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați VIF pentru FIECARE model de regresie multiplă. Dacă VIF > 10: eliminați predictorul sau combinați predictorii corelați. Dacă VIF mediu > 2: modelul poate fi distorsionat. Documentați valorile VIF în raportul de analiză.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Importul datelor in R (Sectiunea 3.7.1)</h2>
+  <p>Importul datelor din fisiere externe: read.csv() pentru CSV, read.delim() pentru tab-delimited. Formatul general: dataframe &lt;- read.csv("fisier.csv", header = TRUE). Setati directorul de lucru pentru a evita caile lungi.</p>
+
+  <div class="highlight-box">
+    <strong>Functii de import</strong>: read.csv("fisier.csv", header = TRUE) - importa CSV. read.delim("fisier.dat", header = TRUE) - importa tab-delimited. header = TRUE indica ca prima linie contine numele variabilelor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.11 - Formate CSV si tab-delimited</strong>: CSV separa valorile cu virgula; tab-delimited le separa cu tab. Ambele sunt text simplu, fara formatare speciala. Sunt compatibile cu aproape orice software statistic.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Dupa import, datele si variabila job sunt numere (1 si 2), nu factor. Trebuie convertita manual cu factor(). Datele importate apar in formatul in care au fost salvate - verificati cu str() dupa import.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferenta dintre CSV si tab-delimited este doar separatorul. read.csv() presupune virgula, read.delim() presupune tab. Argumentul sep poate fi specificat manual in read.table() pentru alte separatoare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse: read_csv() (nota: underscore, nu punct) este mai rapid si mai inteligent decat read.csv(). Detecteaza automat tipurile de coloane si nu converteste string-urile in factori implicit.</p>
+    </div>
+  </div>
+</div>

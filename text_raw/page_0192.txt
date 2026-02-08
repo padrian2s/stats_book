@@ -1,0 +1,42 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                          157
+
+
+                                                                                                                FIGURE 4.27
+                                                                                                                The hiccups data
+                                                                                                                in long format
+
+
+
+
+                  Just as we did for our bar charts, we are going to use stat_summary() to create the mean
+                values within each treatment condition. Therefore, as with the bar chart, we create a layer
+                using stat_summary() and add this to the plot:
+                line + stat_summary(fun.y = mean, geom = "point")
+
+                   Note that this command is exactly the same as for a bar chart, except that we have
+                chosen the point geom rather than a bar. At the moment we have a plot with a symbol
+                representing each group mean. If we want to connect these symbols with a line then we use
+                stat_summary() again, we again specify fun.y to be the mean, but this time choose the line
+                geom. To make the line display we also need to set an aesthetic of group = 1; this is because
+                we are joining summary points (i.e., points that summarize a group) rather than individual
+                data points. Therefore, we specify the line as:
+                + stat_summary(fun.y = mean, geom = "line", aes(group = 1))
+
+                The above command will add a solid black line connecting the group means. Let’s imagine
+                we want this line to be blue, rather than black, and dashed rather than solid, we can simply
+                add these aesthetics into the above command as follows:
+                + stat_summary(fun.y = mean, geom = "line", aes(group = 1), colour = "Blue",
+                linetype = “dashed”)
+
+                  Now let’s add an error bar to each group mean. We can do this by adding another layer
+                using stat_summary(). When we plotted an error bar on the bar chart we used a normal
+                error bar, so this time let’s add an error bar based on bootstrapping. We set the function
+                for the data to be mean_cl_boot (fun.data = mean_cl_boot) – see Table 4.4 – and set the
+                geom to be errorbar (you could use pointrange as we did for the bar chart if you prefer):
+                + stat_summary(fun.data = mean_cl_boot, geom = "errorbar")
+
+
+
+
+04-Field_R-4368-Ch-04.indd 157                                                                                         28/02/2012 8:06:35 PM
+

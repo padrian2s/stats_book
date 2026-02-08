@@ -1,0 +1,43 @@
+     358                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                       variance in condom use. (1) Interpret all important parts of the R output. (2) How
+                                       reliable is the final model? (3) What are the probabilities that participants 12, 53 and
+                                       75 will use a condom? (4) A female who used a condom in her previous encounter
+                                       with her new partner scores 2 on all variables except perceived risk (for which she
+                                       scores 6). Use the model to estimate the probability that she will use a condom in her
+                                       next encounter. Data are in the file condom.dat. 3
+                                   Answers can be found on the companion website.
+
+
+
+                                 Further reading
+                                 Hutcheson, G., & Sofroniou, N. (1999). The multivariate social scientist. London: Sage. Chapter 4.
+                                 Menard, S. (1995). Applied logistic regression analysis. Sage University Paper Series on Quantitative
+                                   Applications in the Social Sciences, 07-106. Thousand Oaks, CA: Sage. (This is a fairly advanced
+                                   text, but great nevertheless. Unfortunately, few basic-level texts include logistic regression so
+                                   you’ll have to rely on what I’ve written!)
+                                 Miles, J. & Shevlin, M. (2001). Applying regression and correlation: A guide for students and research-
+                                   ers. London: Sage. (Chapter 6 is a nice introduction to logistic regression.)
+
+
+
+
+                                 Interesting real research
+                                 Bale, C., Morrison, R., & Caryl, P. G. (2006). Chat-up lines as male sexual displays. Personality and
+                                    Individual Differences, 40(4), 655–664.
+                                 Bemelman, M., & Hammacher, E. R. (2005). Rectal impalement by pirate ship: A case report. Injury
+                                    Extra, 36, 508–510.
+                                 Cooper, M., O’Donnell, D., Caryl, P. G., Morrison, R., & Bale, C. (2007). Chat-up lines as male
+                                    displays: Effects of content, sex, and personality. Personality and Individual Differences, 43(5),
+                                    1075–1085.
+                                 Lacourse, E., Claes, M., & Villeneuve, M. (2001). Heavy metal music and adolescent suicidal risk.
+                                    Journal of Youth and Adolescence, 30(3), 321–332.
+                                 Lo, S. F., Wong, S. H., Leung, L. S., Law, I. C., & Yip, A. W. C. (2004). Traumatic rectal perforation
+                                    by an eel. Surgery, 135(1), 110–111.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 358                                                                                                                    29/02/2012 6:18:21 PM
+

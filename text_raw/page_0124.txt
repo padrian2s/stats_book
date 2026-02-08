@@ -1,0 +1,63 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                  89
+
+
+
+                3.5.4.3.   Creating coding variables/factors 1
+                A coding variable (also known as a grouping variable or factor) is a variable that uses num-
+                bers to represent different groups of data. As such, it is a numeric variable, but these num-
+                bers represent names (i.e., it is a nominal variable). These groups of data could be levels
+                of a treatment variable in an experiment, different groups of people (men or women, an
+                experimental group or a control group, ethnic groups, etc.), different geographic locations,
+                different organizations, etc.
+                   In experiments, coding variables represent independent variables that have been mea-
+                sured between groups (i.e., different participants were assigned to different groups). If you
+                were to run an experiment with one group of participants in an experimental condition
+                and a different group of participants in a control group, you might assign the experimental
+                group a code of 1 and the control group a code of 0. When you come to put the data into
+                R you would create a variable (which you might call group) and type in the value 1 for
+                any participants in the experimental group, and 0 for any participant in the control group.
+                These codes tell R that all of the cases that have been assigned the value 1 should be treated
+                as belonging to the same group, and likewise for the cases assigned the value 0. In situations
+                other than experiments, you might simply use codes to distinguish naturally occurring
+                groups of people (e.g., you might give students a code of 1 and lecturers a code of 0). These
+                codes are completely arbitrary; for the sake of convention people typically use 0, 1, 2, 3,
+                etc., but in practice you could have a code of 495 if you were feeling particularly arbitrary.
+                   We have a coding variable in our data: the one describing whether a person was a lec-
+                turer or student. To create this coding variable, we follow the steps for creating a normal
+                variable, but we also have to tell R that the variable is a coding variable/factor and which
+                numeric codes have been assigned to which groups.
+                   First, we can enter the data and then worry about turning these data into a coding vari-
+                able. In our data we have five lecturers (who we will code with 1) and five students (who
+                we will code with 2). As such, we need to enter a series of 1s and 2s into our new variable,
+                which we’ll call job. The way the data are laid out in Table 3.6 we have the five lecturers
+                followed by the five students, so we can enter the data as:
+                job<-c(1,1,1,1,1,2,2,2,2,2)
+
+                In situations like this, in which all cases in the same group are grouped together in the
+                data file, we could do the same thing more quickly using the rep() function. This function
+                takes the general form of rep(number to repeat, how many repetitions). As such, rep(1,
+                5) will repeat the number 1 five times. Therefore, we could generate our job variable as
+                follows:
+                job<-c(rep(1, 5),rep(2, 5))
+
+                Whichever method you use the end results is the same:
+                job
+
+                [1] 1 1 1 1 1 2 2 2 2 2
+
+                  To turn this variable into a factor, we use the factor() function. This function takes the
+                general form:
+                factor(variable, levels = c(x,y, … z), labels = c("label1", "label2", …
+                "label3"))
+
+                This looks a bit scary, but it’s not too bad really. Let’s break it down: factor(variableName)
+                is all you really need to create the factor – in our case factor(job) would do the trick.
+                However, we need to tell R which values we have used to denote different groups and
+                we do this with levels = c(1,2,3,4, …); as usual we use the c() function to list the values
+                we have used. If we have used a regular series such as 1, 2, 3, 4 we can abbreviate this
+
+
+
+
+03-Field_R-4368-Ch-03.indd 89                                                                                    28/02/2012 3:24:38 PM
+

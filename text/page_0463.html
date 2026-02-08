@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Teste post hoc - Introducere si corectia Bonferroni</h2>
+  <p>Pagina introduce testele post hoc - comparatii perechi intre toate grupurile, cu controlul ratei de eroare familywise. Se explica corectia Bonferroni.</p>
+
+  <div class="definition-box">
+    <strong>Teste post hoc</strong>: Comparatii perechi intre toate combinatiile de grupuri, realizate fara ipoteze a priori. Controleaza rata de eroare familywise prin corectarea nivelului de semnificatie.
+  </div>
+
+  <div class="definition-box">
+    <strong>Corectia Bonferroni</strong>: Cel mai simplu mod de a controla rata de eroare familywise. p_crit = alpha / k, unde k = numarul de comparatii. Cu 6 comparatii: p_crit = .05/6 = .0083.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplul Superhero</strong>: 4 grupuri de costume (Spiderman, Superman, Hulk, Ninja Turtles), variabila dependenta = severitatea leziunii (0-100). Cu 4 grupuri: 6 comparatii perechi posibile. p_crit Bonferroni = .05/6 = .0083.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultate cu Bonferroni (Tabelul 10.7)</strong>:
+    NT vs. Superman: p = .0000, semnificativ* (< .0083);
+    Superman vs. Hulk: p = .0014, semnificativ* (< .0083);
+    Celelalte 4 comparatii: nesemnificative (p > .0083).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testele post hoc sunt necesare cand nu avem ipoteze specifice si vrem sa exploram toate diferentele posibile. Corectia Bonferroni este cea mai simpla dar si cea mai conservatoare: imparte alpha la numarul de comparatii. Dezavantajul: pierderea de putere statistica (risc crescut de a rata diferente reale).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Trade-off fundamental: controlul ratei de eroare de tip I (gasite false) vs. puterea statistica (detectarea diferentelor reale). Bonferroni controleaza strict eroarea de tip I dar creste riscul de eroare de tip II. Exista variante imbunatatite (Holm, Hochberg, Hommel) care sunt mai putin conservative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi corectia Bonferroni cand aveti putine comparatii. Cu multe comparatii, devine prea conservatoare si riscati sa ratati diferente reale. In R: pairwise.t.test(x, g, p.adjust.method="bonferroni").</p>
+    </div>
+  </div>
+</div>

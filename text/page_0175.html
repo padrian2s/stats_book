@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Scatterplot Grupat pe Gen</h2>
+
+  <p>Pagina arată cum se creează un scatterplot cu linii de regresie separate pentru bărbați și femei, demonstrând esteticile bazate pe variabile la nivel de grafic.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.15</strong>: Scatterplot simplu cu linia de regresie roșie adăugată — relație negativă clară între anxietate și performanță.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.16</strong>: Două variante ale intervalului de încredere: stânga — fără interval (se = F), dreapta — cu interval albastru transparent (fill = "Blue", alpha = 0.1).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Crearea scatterplotului grupat:</strong>
+    <code>scatter &lt;- ggplot(examData, aes(Anxiety, Exam, colour = Gender))</code>
+    — Adăugarea „colour = Gender" la nivel de grafic face ca toate geom-urile să diferențieze bărbații de femei prin culori.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Intervaluri de încredere colorate pe gen:</strong>
+    <code>scatter + geom_point() + geom_smooth(method = "lm", aes(fill = Gender), alpha = 0.1)</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Adăugarea variabilei Gender ca estetică la nivel de grafic produce automat puncte și linii de regresie separate pentru fiecare gen. Estetica fill în geom_smooth colorează intervalele de încredere diferit pe gen. Alpha = 0.1 le face suficient de transparente pentru a nu acoperi punctele.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența dintre colour (care colorează linii și contururi) și fill (care colorează interioare) este crucială aici. colour = Gender în ggplot() afectează punctele și liniile, iar fill = Gender în geom_smooth() afectează banda intervalului de încredere.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Scatterploturile grupate sunt esențiale pentru a verifica dacă relația dintre două variabile este consistentă între subgrupuri. Linii de regresie cu pante diferite sugerează o interacțiune — adică relația diferă între grupuri. Aceasta poate fi testată formal cu analiza de moderare.</p>
+    </div>
+  </div>
+</div>

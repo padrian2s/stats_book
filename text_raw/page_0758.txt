@@ -1,0 +1,79 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                      723
+
+
+
+                  Let’s look now at the mean number of obsession-related thoughts and behaviours across
+                the three groups.
+
+
+
+                                                          SELF-TEST
+
+                                                          ü Use ggplot2 to plot a bar graph (with error bars)
+                                                            of the treatment group on the x-axis and different-
+                                                            coloured bars to represent the mean number of
+                                                            obsession-related thoughts and behaviours.
+
+
+
+
+                  Figure 16.4 shows the resulting plot. For actions, BT appears to reduce the number of
+                obsessive behaviours compared to CBT and NT. For thoughts, CBT reduces the number of
+                obsessive thoughts compared to BT and NT.
+
+
+
+                                               20                                                                                       FIGURE 16.4
+                                               18
+                                                                                                                                        Error bar chart
+                                                                                                                                        showing the
+                                               16
+
+
+
+
+                  Number of Thoughts/Actions
+                                                                                                                                        mean numbers of
+                                               14
+                                                                                                                                        obsession-related
+                                               12
+                                                                                                                      Outcome Measure   thoughts and
+                                               10                                                                          Actions      actions across the
+                                               8                                                                           Thoughts     different treatment
+                                               6                                                                                        conditions
+                                               4
+
+                                               2
+
+                                               0
+
+                                                    CBT                   BT                         NT
+                                                                    Treatment Group
+
+
+
+
+                  Finally, we can also look at boxplots to see the distribution of scores for the number of
+                obsession-related thoughts and actions across the different treatment groups.
+
+
+
+                                                          SELF-TEST
+
+                                                          ü Use ggplot2 to plot boxplots of treatment group
+                                                            on the x-axis and obsession-related thoughts and
+                                                            actions displayed on the y-axis (in different colours).
+
+
+
+                Figure 16.5 shows the resulting graph. It is fairly clear that the range and distribution
+                of scores are reasonably similar across groups and across measures (all of the boxes and
+                whiskers are a similar vertical length. The only noteworthy point really is that there is some
+                evidence of an outlier in the no-treatment group (for Thoughts) and, in the same group,
+                scores for Actions seem like they might be a little skewed (there is no lower tail).
+
+
+
+
+16-Field_R-4368-Ch-16.indd 723                                                                                                                  29/02/2012 6:33:41 PM
+

@@ -1,0 +1,82 @@
+     864                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+       FIGURE 19.6                   10
+       Data sets showing
+       an overall model
+       (dashed line) and                  8
+       the models for
+       separate contexts
+       within the data                    6
+
+       (i.e., groups of          Libido                                                                     Random Intercept,
+       cases)                                                                                                 Fixed Slope
+                                          4
+
+                                                                                    Dose of Viagra
+                                                                                      Placebo
+                                          2                                           Low Dose
+                                                                                      High Dose
+                                                                                      Fit line for Total
+                                          0
+                                              0   2   4          6         8             10     12
+                                                          Partner’s Libido
+
+
+
+
+                                     10                           Dose of Viagra
+                                                                    Placebo
+                                                                    Low Dose
+                                                                    High Dose
+                                          8                         Fit line for Total
+
+
+
+                                          6
+
+                                 Libido
+                                                                                                               Fixed Intercept,
+                                          4
+                                                                                                               Random Slope
+
+
+                                          2
+
+
+
+                                          0
+                                              0   2   4          6         8         10         12
+                                                          Partner’s Libido
+
+
+
+
+                                     10
+
+
+
+                                          8
+
+
+
+                                          6
+
+                                 Libido                                                                     Random Intercept,
+                                                                                                             Random Slope
+                                          4
+
+                                                                                  Dose of Viagra
+                                                                                    Placebo
+                                          2                                         Low Dose
+                                                                                    High Dose
+                                                                                    Fit line for Total
+                                          0
+                                              0   2   4          6         8         10         12
+                                                          Partner’s Libido
+
+
+
+
+19-Field_R-4368-Ch-19.indd 864                                                                                                                        29/02/2012 6:00:26 PM
+

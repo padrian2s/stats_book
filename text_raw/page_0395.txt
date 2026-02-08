@@ -1,0 +1,62 @@
+     360                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 me banned,2 but the show went on. It was a huge success (I want to reiterate my earlier
+                                 point that 10-year-olds are very easily impressed). My classmates carried me around the
+                                 playground on their shoulders. I was a hero. Around this time I had a childhood sweetheart
+                                 called Clair Sparks. Actually, we had been sweethearts since before my new-found rock
+                                 legend status. I don’t think the guitar playing and singing impressed her much, but she
+                                 rode a motorbike (really, a little child’s one) which impressed me quite a lot; I was utterly
+                                 convinced that we would one day get married and live happily ever after. I was utterly
+                                 convinced, that is, until she ran off with Simon Hudson. Being 10, she probably literally
+                                 did run off with him – across the playground. To make this important decision of which
+                                 boyfriend to have, Clair had needed to compare two men (Andy and Simon) to see which
+                                 one was better; sometimes in science we want to do the same thing, to compare one man
+                                 against another to see if there is evidence that one is different from the other. Sorry, did
+                                 I write ‘man’? I forgot the ‘e’: this chapter is about the process of comparing two means,
+                                 not men.
+
+
+
+                                 9.2. Packages used in this chapter 1
+                                 There are several packages we will use in this chapter. You will need the packages pastecs
+                                 (for descriptive statistics), ggplot2 (for graphs), WRS (for robust methods) and of course
+                                 Rcmdr (R Commander) if you’re going to use that rather than commands (see section 3.6).
+                                 If you don’t have these packages installed you’ll need to install them by executing:
+                                 install.packages("ggplot2"); install.packages("pastecs"); install.packages
+                                 ("WRS")
+
+                                 Then you need to load the packages by executing these commands:
+                                 library(ggplot2); library(pastecs); library(WRS)
+
+
+
+
+                                 9.3. Looking at differences 1
+                                 Rather than looking at relationships between variables, researchers are sometimes inter-
+                                 ested in looking at differences between groups of people. In particular, in experimental
+                                 research we often want to manipulate what happens to people so that we can make causal
+                                 inferences. For example, if we take two groups of people and randomly assign one group
+                                 a programme of dieting pills and the other group a programme of sugar pills (which they
+                                 think will help them lose weight) then if the people who take the dieting pills lose more
+                                 weight than those on the sugar pills we can infer that the diet pills caused the weight loss.
+                                 This is a powerful research tool because it goes one step beyond merely observing vari-
+                                 ables and looking for relationships (as in correlation and regression).3 This chapter is the
+                                 first of many that look at this kind of research scenario, and we start with the simplest
+                                 scenario: when we have two groups, or, to be more specific, when we want to compare
+                                 two means. As we have seen (Chapter 1), there are two different ways of collecting data:
+
+                                 2
+                                  Seriously! Can you imagine a headmaster banning a 10-year-old from assembly? By this time I had an electric
+                                 guitar and he used to play hymns on an acoustic guitar; I can assume only that he somehow lost all perspective
+                                 on the situation and decided that a 10-year-old blasting out some Quo in a squeaky little voice was subversive or
+                                 something.
+                                 3
+                                  People sometimes get confused and think that certain statistical procedures allow causal inferences and others
+                                 don’t. This isn’t true (see Jane Superbrain Box 1.4).
+
+
+
+
+09-Field_R-4368-Ch-09.indd 360                                                                                                                          28/02/2012 6:05:03 PM
+

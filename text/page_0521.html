@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Boxplot-uri invizibilitate si pregatirea datelor pentru ANCOVA robusta</h2>
+  <p>Pagina prezinta boxplot-urile datelor de invizibilitate (Figura 11.7) si explica structura datelor necesara pentru functiile robuste.</p>
+
+  <div class="figure-box">
+    <strong>Figura 11.7 - Boxplot-uri date invizibilitate</strong>:
+    Baseline (sapt. 1-3): niveluri similare de comportament neconform in ambele grupuri;
+    Post-interventie (sapt. 4-6): crestere in ambele grupuri, dar mai mare si mai variabila in grupul cu mantale.
+    Variabilitatea scorurilor este mai mare pentru participantii cu mantale de invizibilitate.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Structura datelor pentru ANCOVA robusta</strong>:
+    Necesita 4 variabile separate:
+    covGrp1: covariabila (mischief1) pentru grupul 1 (Cloak);
+    dvGrp1: VD (mischief2) pentru grupul 1 (Cloak);
+    covGrp2: covariabila (mischief1) pentru grupul 2 (No Cloak);
+    dvGrp2: VD (mischief2) pentru grupul 2 (No Cloak).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Figura 11.8 - Structura datelor</strong>: Datele sunt in format lung (stacked): primele 34 randuri sunt No Cloak, randurile 35-80 sunt Cloak. Fiecare rand are: cloak, mischief1 (covariabila), mischief2 (VD). Trebuie separate in 4 vectori pentru functiile robuste.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Boxplot-urile confirma ca nivelurile de baza sunt similare intre grupuri (important pentru ANCOVA), dar post-interventie grupul cu mantale arata valori mai mari si mai variabile. Pregatirea datelor pentru ANCOVA robusta este mai laborioasa decat pentru ANCOVA clasica: trebuie create 4 vectori separati in loc de un singur dataframe.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Similaritatea la baseline confirma ca covariabila (mischief1) este independenta de tratament (cloak) - presupunerea esentiala a ANCOVA. Cresterea in ambele grupuri la post-test (nu doar in grupul cu mantale) indica un efect al "anonimitatii" - si grupul fara mantale stia ca camerele erau oprite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati vizual similaritatea la baseline prin boxplot-uri. Daca baseline-ul difera mult intre grupuri, ANCOVA poate fi problematica (non-independenta covariabila-tratament). Pregatirea datelor in format specific pentru functii este o cerinta frecventa in R, nu doar pentru ANCOVA robusta.</p>
+    </div>
+  </div>
+</div>

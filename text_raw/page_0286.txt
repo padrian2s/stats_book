@@ -1,0 +1,71 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                              251
+
+
+
+                     18                                                               18                                                   FIGURE 7.4
+                                                                                                                                           Diagram showing
+                     16                                                               16
+                                                                                                                                           from where the
+                     14                                                               14                                                   regression sums
+                                                                                                                                           of squares derive
+                     12                                                               12
+                 Y                                                            Y
+                     10                                                               10
+
+                       8                                                              8
+
+                       6                                                              6
+
+                       4                                                              4
+
+                           1     2   3    4        5        6   7   8                          1       2       3   4       5   6   7   8
+                                               x                                                                       x
+
+                                  SST uses the differences                                              SSR uses the differences
+                                 between the observed data                                             between the observed data
+                                  and the mean value of Y                                                and the regression line
+
+
+
+
+                                                       18
+
+                                                       16
+
+                                                       14
+
+                                                       12
+                                               Y
+                                                       10
+
+                                                       8
+
+                                                       6
+
+                                                       4
+
+                                                            1   2    3    4       5        6       7       8
+                                                                              x
+                                                                  SSM uses the differences
+                                                                between the mean value of Y
+                                                                   and the regression line
+
+
+
+
+                the square root of this value to obtain Pearson’s correlation coefficient. As such, the cor-
+                relation coefficient provides us with a good estimate of the overall fit of the regression
+                model, and R2 provides us with a good gauge of the substantive size of the relationship.
+                   A second use of the sums of squares in assessing the model is through the F-test. I
+                mentioned way back in Chapter 2 that test statistics (like F) are usually the amount of
+                systematic variance divided by the amount of unsystematic variance, or, put another way,
+                the model compared against the error in the model. This is true here: F is based upon the
+                ratio of the improvement due to the model (SSM) and the difference between the model
+                and the observed data (SSR). Actually, because the sums of squares depend on the number
+                of differences that we have added up, we use the average sums of squares (referred to as
+
+
+
+
+07-Field_R-4368-Ch-07.indd 251                                                                                                                    29/02/2012 5:55:16 PM
+

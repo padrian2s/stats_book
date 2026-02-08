@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Grafice de diagnostic de calitate publicație cu ggplot2</h2>
+  <p>Pagina prezintă R's Souls' Tip 7.3 despre crearea graficelor de diagnostic de calitate publicație folosind ggplot2. Se arată cum se accesează valorile prezise și se creează histograme, Q-Q plot-uri și scatterplot-uri.</p>
+
+  <div class="highlight-box">
+    <strong>Accesarea valorilor prezise:</strong> album2$fitted &lt;- albumSales.3$fitted.values — salvează valorile prezise de model în dataframe.
+  </div>
+  <div class="highlight-box">
+    <strong>Trei grafice ggplot2:</strong> (1) Histogramă a reziduurilor studentizate cu curbă normală suprapusă; (2) Q-Q plot al reziduurilor; (3) Scatterplot reziduuri studentizate vs. valori prezise cu linia de regresie. Toate folosesc funcții ggplot2 (geom_histogram, qplot cu stat="qq", geom_point + geom_smooth).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Obiectul creat de lm() conține variabile interne accesibile cu $, inclusiv fitted.values (predicții) și residuals. ggplot2 produce grafice de calitate publicație care sunt mai estetice decât plot() de bază. Cele trei grafice verifică normalitatea (histogramă, Q-Q) și homoscedasticitatea (scatter).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R folosește polimorfism: funcțiile summary(), plot() etc. se comportă diferit în funcție de tipul obiectului. Pentru un model lm(), plot() generează automat grafice diagnostice relevante. ggplot2 oferă control fin asupra aspectului graficelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pentru publicații, folosiți ggplot2 în loc de plot() de bază. Salvați graficele cu ggsave(). Suprapuneți curba normală pe histograma reziduurilor pentru o comparație vizuală directă cu distribuția așteptată.</p>
+    </div>
+  </div>
+</div>

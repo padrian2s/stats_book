@@ -1,0 +1,65 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                      789
+
+
+                Standardized loadings based upon correlation matrix
+                      RC3   RC1    RC4   RC2   h2   u2
+                Q01 0.24 0.50 0.36 0.06 0.43 0.57
+                Q02 -0.01 -0.34 0.07 0.54 0.41 0.59
+                Q03 -0.20 -0.57 -0.18 0.37 0.53 0.47
+                Q04 0.32 0.52 0.31 0.04 0.47 0.53
+                Q05 0.32 0.43 0.24 0.01 0.34 0.66
+                Q06 0.80 -0.01 0.10 -0.07 0.65 0.35
+                Q07 0.64 0.33 0.16 -0.08 0.55 0.45
+                …
+                                 RC3 RC1 RC4 RC2
+                SS loadings     3.73 3.34 2.55 1.95
+                Output 17.8
+
+                   The resulting matrix is in Output 17.9. Compare this matrix to the unrotated solution
+                (Output 17.5). Before rotation, most variables loaded highly on the first factor and the
+                remaining factors didn’t really get a look in. However, the rotation of the factor struc-
+                ture has clarified things considerably: there are four factors and variables load very highly
+                onto only one factor (with the exception of one question). The suppression of loadings less
+                than .3 and ordering variables by loading size also make interpretation considerably easier
+                (because you don’t have to scan the matrix to identify substantive loadings).
+                   The next step is to look at the content of questions that load onto the same factor to try
+                to identify common themes. If the mathematical factor produced by the analysis represents
+                some real-world construct then common themes among highly loading questions can help
+                us identify what the construct might be. The questions that load highly on factor 1 are
+                Q6 (I have little experience of computers) with the highest loading of .80, Q18 (R always
+                crashes when I try to use it), Q13 (I worry I will cause irreparable damage …), Q7 (All
+                computers hate me), Q14 (Computers have minds of their own …), Q10 (Computers are
+                only for games), and Q15 (Computers are out to get me) with the lowest loading of .46.
+                All these items seem to relate to using computers or R. Therefore we might label this factor
+                fear of computers.
+                   Looking at factor 2, we have Q20 (Everybody looks at me when I use R), with a loading
+                of .68, Q21 (I wake up under my duvet …), Q3 (Standard deviations excite me),10 Q12
+                (People try to tell you that R makes statistics easier …), Q4 (I dream that Pearson is attack-
+                ing me), Q16 (I weep openly at the mention of central tendency), Q1 (Statistics makes me
+                cry) and Q5 (I don’t understand statistics), with the lowest loading of .52 – this item also
+                loads moderately on some of the other factors. The questions that load highly on factor 2
+                all seem to relate to different aspects of statistics; therefore, we might label this factor fear
+                of statistics.
+                Principal Components Analysis
+                Call: principal(r = raqData, nfactors = 4, rotate = "varimax")
+                Standardized loadings based upon correlation matrix
+                    item   RC3   RC1   RC4    RC2   h2   u2
+                Q06    6 0.80                     0.65 0.35
+                Q18   18 0.68 0.33                0.60 0.40
+                Q13   13 0.65                     0.54 0.46
+                Q07    7 0.64 0.33                0.55 0.45
+                Q14   14 0.58 0.36                0.49 0.51
+                Q10   10 0.55                     0.33 0.67
+                Q15   15 0.46                     0.38 0.62
+                Q20   20        0.68              0.48 0.52
+                Q21   21        0.66              0.55 0.45
+
+                10
+                  Note that this variable has a negative loading – this means that a high score on the factor is associated with a
+                lower score on this item.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 789                                                                                                       29/02/2012 5:59:02 PM
+

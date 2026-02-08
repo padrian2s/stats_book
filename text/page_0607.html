@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Specificarea modelului multinivel cu lme()</h2>
+  <p>Se detaliaza specificarea modelului cu lme(). Modelul de baza (fara efecte aleatoare) ar fi: Retch ~ Animal. Adaugarea efectelor aleatoare cu random = ~1|Participant permite modelarea variatiei intre participanti. Se prezinta si metoda alternativa cu aov() si Error().</p>
+
+  <div class="highlight-box">
+    <strong>Model cu efecte aleatoare</strong>: bushModel &lt;- lme(Retch ~ Animal, random = ~1|Participant, data = longBush, method = "ML"). Termenul ~1|Participant specifica un intercept aleator pentru fiecare participant.
+  </div>
+
+  <div class="definition-box">
+    <strong>random = ~1|Participant</strong>: Specifica ca fiecare participant poate avea un nivel de baza diferit (intercept aleator). Aceasta modeleaza faptul ca unele persoane sunt, in general, mai sensibile decat altele.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Modelul multinivel trateaza ANOVA ca o regresie cu variabila categorica (Animal) ca predictor si un intercept aleator pentru fiecare participant. Aceasta abordare este echivalenta matematic cu ANOVA dar mai flexibila si fara restrictia sfericatii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Nota de subsol importanta: se poate folosi si aov() cu Error(Participant/Animal), dar aceasta abordare necesita tot presupunerea de sfericitate si nu ofera corectii. De aceea lme() este preferata.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Formula ~1|Participant este cel mai simplu efect aleator - un intercept aleator. Pentru modele mai complexe, se pot adauga si pante aleatoare (~Animal|Participant), dar aceasta depaseste scopul acestui capitol.</p>
+    </div>
+  </div>
+</div>

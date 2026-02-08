@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Transformări ale Datelor — Tabelul 5.1</h2>
+  <p>Pagina prezintă Tabelul 5.1 cu principalele transformări de date și utilizările lor.</p>
+  <div class="highlight-box">
+    <strong>Tabelul 5.1 — Transformări ale datelor:</strong>
+    <ul>
+      <li><strong>Transformarea logaritmică — log(Xi):</strong> Reduce asimetria pozitivă și egalizeaza varianțele. Nu funcționează cu zero sau valori negative (adăugați o constantă)</li>
+      <li><strong>Rădăcina pătrată — sqrt(Xi):</strong> Reduce asimetria pozitivă. Mai puțin agresivă decât log. Nu funcționează cu valori negative</li>
+      <li><strong>Transformarea reciprocă — 1/Xi:</strong> Reduce asimetria pozitivă. Cea mai agresivă transformare. Nu funcționează cu zero (adăugați o constantă). Inversează ordinea datelor</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Transformările reduc asimetria prin „comprimarea" valorilor mari. Logaritmul comprimă cel mai mult, rădăcina pătrată moderat, iar reciproca cel mai agresiv. Alegerea depinde de severitatea asimetriei: încercați mai întâi rădăcina pătrată, apoi log, apoi reciproca.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Transformarea reciprocă (1/X) inversează ordinea: valorile mari devin mici și invers. Aceasta poate complica interpretarea. Adăugarea unei constante înainte de transformare rezolvă problemele cu zero și valori negative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Regulă: aplicați aceeași transformare TUTUROR variabilelor din analiză. Nu puteți aplica log pe o variabilă și rădăcină pătrată pe alta. Verificați normalitatea DUPĂ transformare cu histograme și Shapiro-Wilk.</p>
+    </div>
+  </div>
+</div>

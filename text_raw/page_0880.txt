@@ -1,0 +1,64 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                           845
+
+
+                                                           Cats: Saturated Model                                  FIGURE 18.5
+                                                                                   Food as                        Mosaic plot of
+                                                    Affection as Reward            Reward                         the fitted values
+                                                                                                                  for the Cat Model
+                                                                                                        >4
+                                                                                                                  without the
+                                                                                                                  interaction term
+                                                                                                            2:4
+
+
+                                         No                                                                 0:2
+
+
+                                                                                                        −2:0
+
+                                 Dance
+                                                                                                        −4:−2
+
+
+                                                                                                        <−4
+
+
+
+                                         Yes                                                 Standardized
+
+                                                                                             Residuals:
+
+                                                               Training
+
+
+
+
+                  18.9.4.   Loglinear analysis 2
+                Usually when we do a loglinear analysis we have more than two variables – we can do it
+                with two (as we’ve seen), but there’s no point, because a chi-square test does the job for us
+                and it’s easier and less confusing. When we have more than two variables, we have more
+                possible effects than before. Recall that if we have two variables, then we have the main
+                effects: Training + Dance, and the interaction effect (Training × Dance). With three vari-
+                ables, we have:
+
+                    1 Main effects: Training + Dance + Animal
+                    2 Two-way interactions: Because we have three variables, there are three two-way
+                      interactions:
+                      a Training × Dance
+                      b Dance × Animal
+                      c Training × Animal
+                    3 Three-way interaction: Training × Dance × Animal
+
+                  You can see that as the number of variables increases, the number of effects increases
+                even more. With four variables (which I’ll call a, b, c and d because I have no imagination
+                whatsoever), we have:
+                    1 Main effects:
+                      a a+b+c+d
+                    2 Two-way interactions:
+                      a a×b
+
+
+
+
+18-Field_R-4368-Ch-18.indd 845                                                                                           29/02/2012 6:39:58 PM
+

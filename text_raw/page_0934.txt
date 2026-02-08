@@ -1,0 +1,61 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                899
+
+
+
+
+                  19.7.8.   Comparing models 3
+                So far we have created five models: (1) a baseline model predicting life satisfaction from
+                only the intercept (interceptOnly); (2) a model with random intercepts across people (ran­
+                domIntercept); (3) a model with time as a predictor of life satisfaction and random inter-
+                cepts across people (timeRI); (4) a model with time as a predictor, a random effect of time
+                over people and random intercepts (timeRS); and (5) a model with time as a predictor,
+                random effects of time across people, a random effect of intercepts across people, and a
+                first-order autoregressive covariance structure (ARModel). Let’s now look at how these
+                models fit the data. Each time we have added only one new component to the model so
+                we can compare them with the log-likelihood as we did in the previous example. We can
+                compare all five models by executing:
+                anova(intercept, randomIntercept, timeRI, timeRS, ARModel)
+
+                                 Model df AIC      BIC     logLik  Test   L.Ratio p-value
+                intercept          1 2 2064.053 2072.217 -1030.026
+                randomInt          2 3 1991.396 2003.642 -992.698 1 vs 2 74.657 <.0001
+                timeRI             3 4 1871.728 1888.057 -931.864 2 vs 3 121.667 <.0001
+                timeRS             4 6 1874.626 1899.120 -931.313 3 vs 4   1.102 0.5763
+                ARModel            5 7 1872.891 1901.466 -929.445 4 vs 5   3.736 0.0533
+                Output 19.18
+
+                   The resulting output, in Output 19.18, shows that adding a random intercept signifi-
+                cantly improved the fit of the model, χ2(1) = 74.66, p < .0001. Similarly, adding the fixed
+                effect of time to the model significantly improved the fit compared to the previous model,
+                χ2 (1) = 121.67, p < .0001. However, adding a random slope for the effect of time across
+                participants did not significantly improve the model, χ2 (2) = 1.10, p = .576. Finally, adding
+                a first-order autoregressive covariance structure did more or less significantly improve the
+                model, χ2 (1) = 3.74, p = .053. Note that for each model the degrees of freedom change by
+                1 because we have added only a single parameter;10 this change in degrees of freedom is
+                used for the log-likelihood test.
+                   We can take a quick look at the final model, and the confidence intervals for the param-
+                eter estimates within it by using:
+                Summary(ARModel); intervals(ARModel)
+
+                Output 19.19 shows the resulting model summary and Output 19.20 shows the 95% con-
+                fidence intervals. The effect of time, b = −0.87 (−1.03, −0.71), t(322) = −10.97, p < .001,
+                was highly significant, indicating that life satisfaction significantly changed over the 18
+                month period (see Figure 19.11). In addition, the standard deviation of intercepts was
+                1.62 (1.31, 2.02), and for the effect of time across people (slopes) was 0.05 (0.00, 41.83).
+                Neither of the confidence intervals crosses zero, implying that this variance in slopes and
+                intercepts was significant. Note that in the case of the slopes, this finding contradicts the
+                results of the log-likelihood statistic, which implied that adding random slopes did not
+                significantly improve the model (Output 19.18). The approximate confidence interval for
+                slopes is very wide and not symmetrical, which implies that we might be wise to give more
+                weight to the log-likelihood.
+
+
+                10
+                  The exception is the model where we add random slopes. See earlier for an explanation of why the change in
+                degrees of freedom is 2 in this case.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 899                                                                                                 29/02/2012 6:00:46 PM
+

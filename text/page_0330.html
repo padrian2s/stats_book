@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Grafice de diagnostic — Exemple de reziduuri vs. valori prezise și Q-Q plot</h2>
+  <p>Pagina prezintă exemplele vizuale detaliate din Figura 7.15 și Q-Q plot-ul pentru verificarea normalității reziduurilor (Figura 7.17).</p>
+
+  <div class="figure-box">
+    <strong>Q-Q plot (al doilea grafic din plot()):</strong> Punctele trebuie să se alinieze pe linia diagonală. Pentru datele de vânzări, punctele sunt foarte aproape de linie — reziduurile sunt distribuite normal. Un exemplu de Q-Q plot cu date anormale arată puncte deviate la extreme (indicând asimetrie — skewness).
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare Q-Q plot:</strong> Puncte pe linie = normalitate confirmată. Puncte deviate la capete = cozi groase sau asimetrie. Puncte deviate sistematic = distribuție diferită de normala.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Q-Q plot-ul compară distribuția observată a reziduurilor cu distribuția normală teoretică. Linia dreaptă reprezintă normalitatea perfectă. Abaterile sistematice (curburi, devieri la extreme) indică violări ale normalității. Pentru modelul de vânzări de albume, normalitatea este confirmată.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Q-Q (Quantile-Quantile) plot-ul este mai informativ decât histograma pentru evaluarea normalității. Abaterile la extreme (cozile distribuției) sunt cele mai importante — acolo sunt și cele mai vizibile în Q-Q plot. Normalitatea reziduurilor (nu a variabilelor!) este asumpția critică.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Examinați Q-Q plot-ul pentru fiecare model. Devierile ușoare sunt acceptabile cu eșantioane mari (teorema limită centrală). Devierile severe pot necesita transformări ale variabilelor sau metode robuste (bootstrapping).</p>
+    </div>
+  </div>
+</div>

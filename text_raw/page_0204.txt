@@ -1,0 +1,59 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                         169
+
+
+
+                5.4. Packages used in this chapter 1
+                Some useful packages for exploring data are car, ggplot2 (for graphs), pastecs (for descrip-
+                tive statistics) and psych. Of course, if you plan to use R Commander then you need the
+                Rcmdr package installed too (see section 3.6). If you do not have these packages installed,
+                you can install them by executing the following commands:
+                install.packages("car"); install.packages("ggplot2");
+
+                install.packages("pastecs"); install.packages("psych")
+
+                You then need to load these packages by executing the commands:
+                library(car);              library(ggplot2);       library(pastecs);       library(psych);
+                library(Rcmdr)
+
+
+
+
+                5.5. The assumption of normality 1
+                We encountered the normal distribution back in Chapter 1, we know what it looks like
+                and we (hopefully) understand it. You’d think then that this assumption would be easy to
+                understand – it just means that our data are normally distributed, right? Actually, no. In
+                many statistical tests (e.g., the t-test) we assume that the sampling distribution is normally
+                distributed. This is a problem because we don’t have access to this distribution – we can’t
+                simply look at its shape and see whether it is normally distributed. However, we know
+                from the central limit theorem (section 2.5.1) that if the sample data are approximately
+                normal then the sampling distribution will be also. Therefore, people tend to look at their
+                sample data to see if they are normally distributed. If so, then they have a little party to
+                celebrate and assume that the sampling distribution (which is what actually matters) is also.
+                We also know from the central limit theorem that in big samples the sampling distribu-
+                tion tends to be normal anyway – regardless of the shape of the data we actually collected
+                (and remember that the sampling distribution will tend to be normal regardless of the
+                population distribution in samples of 30 or more). As our sample gets bigger, then, we
+                can be more confident that the sampling distribution is normally distributed (but see Jane
+                Superbrain Box 5.1).
+                   The assumption of normality is also important in research using regression (or general
+                linear models). General linear models, as we will see in Chapter 7, assume that errors in the
+                model (basically, the deviations we encountered in section 2.4.2) are normally distributed.
+                   In both cases it might be useful to test for normality, and that’s what this section is
+                dedicated to explaining. Essentially, we can look for normality visually, look at values that
+                quantify aspects of a distribution (i.e., skew and kurtosis) and compare the distribution we
+                have to a normal distribution to see if it is different.
+
+
+
+                  5.5.1.  Oh no, it’s that pesky frequency distribution again:
+                           checking normality visually 1
+                We discovered in section 1.7.1 that frequency distributions are a useful way to look at
+                the shape of a distribution. In addition, we discovered how to plot these graphs in sec-
+                tion 4.4.8. Therefore, we are already equipped to look for normality in our sample using
+                a graph. Let’s return to the Download Festival data from Chapter 4. Remember that a
+
+
+
+
+05-Field_R-4368-Ch-05.indd 169                                                                                   29/02/2012 5:53:56 PM
+

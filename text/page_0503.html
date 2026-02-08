@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Procedura generala ANCOVA in R si introducerea datelor</h2>
+  <p>Pagina prezinta procedura in 6 pasi pentru ANCOVA si incepe introducerea datelor exemplului Viagra cu covariabila.</p>
+
+  <div class="highlight-box">
+    <strong>Procedura generala ANCOVA in R (6 pasi)</strong>:
+    1. Introduceti datele;
+    2. Explorati datele (grafice, descriptive, testul Levene);
+    3. Verificati independenta covariabilei de variabila independenta (ANOVA pe covariabila);
+    4. Rulati ANCOVA (sau versiunea robusta daca presupunerile sunt incalcate);
+    5. Calculati contraste planificate sau teste post hoc;
+    6. Verificati omogenitatea pantelor de regresie (interactiunea covariabila*VI).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 3 - Verificare critica</strong>: Rulati o ANOVA cu covariabila ca VD si VI ca predictor. Daca rezultatul este semnificativ, "ati intrat intr-o prapastie fara fund din care nu exista scapare" - ANCOVA nu este adecvata.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Introducerea datelor</strong>: viagraData &lt;- read.delim("ViagraCovariate.dat", header = TRUE). Fisierul contine trei coloane: dose, libido, partnerLibido. 30 de participanti: 9 placebo, 8 doza mica, 13 doza mare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procedura ANCOVA adauga doi pasi fata de ANOVA: verificarea independentei covariabilei (pasul 3) si verificarea omogeneitatii pantelor de regresie (pasul 6). Acesti pasi suplimentari reflecta presupunerile specifice ANCOVA. Datele exemplului extind studiul Viagra cu o noua variabila: libidoul partenerului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ordinea pasilor este importanta: verificarea presupunerilor (pasii 2-3) se face INAINTE de analiza principala (pasul 4). Daca pasul 3 esueaza (covariabila nu este independenta), intreaga analiza ANCOVA este compromisa. Pasul 6 (omogenitatea pantelor) se face DUPA analiza principala ca o verificare suplimentara.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Datele pot fi incarcate din fisier (read.delim) sau introduse manual in R. Numarul inegal de participanti pe grup (9, 8, 13) este o situatie reala frecventa care necesita atentie la alegerea tipului de sume de patrate (Tip I vs. Tip III).</p>
+    </div>
+  </div>
+</div>

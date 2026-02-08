@@ -1,0 +1,60 @@
+       36                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                2.3. Populations and samples 1
+                                As researchers, we are interested in finding results that apply to an entire population of
+                                people or things. For example, psychologists want to discover processes that occur in all
+                                humans, biologists might be interested in processes that occur in all cells, economists want
+                                to build models that apply to all salaries, and so on. A population can be very general (all
+                                human beings) or very narrow (all male ginger cats called Bob). Usually, scientists strive to
+                                infer things about general populations rather than narrow ones. For example, it’s not very
+                                interesting to conclude that psychology students with brown hair who own a pet hamster
+                                named George recover more quickly from sports injuries if the injury is massaged (unless,
+                                like René Koning,1 you happen to be a psychology student with brown hair who has a pet
+                                hamster named George). However, if we can conclude that everyone’s sports injuries are
+                                aided by massage this finding has a much wider impact.
+                                   Scientists rarely, if ever, have access to every member of a population. Psychologists can-
+                                not collect data from every human being and ecologists cannot observe every male ginger
+                                cat called Bob. Therefore, we collect data from a small subset of the population (known as
+                                a sample) and use these data to infer things about the population as a whole. The bridge-
+                                building engineer cannot make a full-size model of the bridge she wants to build and so
+                                she builds a small-scale model and tests this model under various conditions. From the
+                                results obtained from the small-scale model the engineer infers things about how the full-
+                                sized bridge will respond. The small-scale model may respond differently than a full-sized
+                                version of the bridge, but the larger the model, the more likely it is to behave in the same
+                                way as the full-size bridge. This metaphor can be extended to scientists. We never have
+                                access to the entire population (the real-size bridge) and so we collect smaller samples
+                                (the scaled-down bridge) and use the behaviour within the sample to infer things about
+                                the behaviour in the population. The bigger the sample, the more likely it is to reflect the
+                                whole population. If we take several random samples from the population, each of these
+                                samples will give us slightly different results. However, on average, large samples should
+                                be fairly similar.
+
+
+
+                                2.4. Simple statistical models 1
+                                    2.4.1.   The mean: a very simple statistical model 1
+                                One of the simplest models used in statistics is the mean, which we encountered in sec-
+                                tion 1.7.2.3. In Chapter 1 we briefly mentioned that the mean was a statistical model of
+                                the data because it is a hypothetical value that doesn’t have to be a value that is actually
+                                observed in the data. For example, if we took five statistics lecturers and measured the
+                                number of friends that they had, we might find the following data: 1, 2, 3, 3 and 4. If we
+                                take the mean number of friends, this can be calculated by adding the values we obtained,
+                                and dividing by the number of values measured: (1 + 2 + 3 + 3 + 4)/5 = 2.6. Now, we
+                                know that it is impossible to have 2.6 friends (unless you chop someone up with a chain-
+                                saw and befriend their arm, which frankly is probably not beyond your average statistics
+                                lecturer) so the mean value is a hypothetical value. As such, the mean is a model created to
+                                summarize our data.
+
+
+                                1
+                                  A brown-haired psychology student with a hamster called Sjors (Dutch for George, apparently) who, after
+                                reading one of my web resources, emailed me to weaken my foolish belief that this is an obscure combination of
+                                possibilities.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 36                                                                                                                        29/02/2012 3:36:14 PM
+

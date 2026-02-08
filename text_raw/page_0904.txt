@@ -1,0 +1,70 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                           869
+
+
+                different covariance structures. We will look at four of the commonest covariance struc-
+                tures to give you a feel for what they are and when they should be used. In each case I use
+                a representation of the variance–covariance matrix to illustrate. With all of these matrices
+                you could imagine that the rows and columns represents four different clinics in our cos-
+                metic surgery data:
+
+
+
+                  1          0       0    0                         Variance components: This covariance structure is very simple
+                  0                                                  and assumes that all random effects are independent (this is
+                              1       0    0
+                                                                    why all of the covariances in the matrix are 0). Variances of
+                  0          0       1    0                         random effects are assumed to be the same (hence why they are
+                   0        0       0    1                        1 in the matrix) and sum to the variance of the outcome vari-
+                                                                      able. This covariance structure is sometimes called the inde-
+                                                                      pendence model.
+
+                   σ 12                                              Diagonal: This variance structure is like variance components
+                                   0        0           0
+                                                                    except that variances are assumed to be heterogeneous (this is
+                   0             σ 22      0           0            why the diagonal of the matrix is made up of different vari-
+                                                                    ance terms). This structure again assumes that variances are
+                   0              0       σ 23         0
+                                                                      independent and, therefore, that all of the covariances are 0.
+                   0             0        0          σ 2 
+                                                         4
+
+
+                                                                      AR(1): This stands for first-order autoregressive structure. In
+                  1              ρ        ρ2      ρ3 
+                                                                    layman’s terms this means that the relationship between vari-
+                  ρ              1        ρ       ρ2                ances changes in a systematic way. If you imagine the rows and
+                   2                                                columns of the matrix to be points in time, then it assumes
+                  ρ              ρ        1       ρ
+                                                                      that the correlation between repeated measurements is highest
+                   ρ 3      ρ2                   1 
+                                           ρ                          at adjacent time points. So, in the first column, the correlation
+                                                                      between time points 1 and 2 is ρ; let’s assume that this value is
+                                                                      .3. As we move to time point 3, the correlation between time
+                                                                      point 1 and 3 is ρ2, or .09. In other words, it has decreased:
+                                                                      scores at time point 1 are more related to scores at time 2
+                                                                      than they are to scores at time 3. At time 4, the correlation
+                                                                      goes down again to ρ3 or .027. So, the correlations between
+                                                                      time points next to each other are assumed to be ρ, scores
+                                                                      two intervals apart are assumed to have correlations of ρ2, and
+                                                                      scores three intervals apart are assumed to have correlations of
+                                                                      ρ3. So the correlation between scores gets smaller over time.
+                                                                      Variances are assumed to be homogeneous, but there is a ver-
+                                                                      sion of this covariance structure where variance can be het-
+                                                                      erogeneous. This structure is often used for repeated-measures
+                                                                      data (especially when measurements are taken over time such
+                                                                      as in growth models).
+
+                   σ 12                                              Unstructured: This covariance structure is completely general.
+                                   σ 21        σ 31          σ 41 
+                                                                    Covariances are assumed to be completely unpredictable: they
+                   σ 21            σ 22       σ 32          σ 42    do not conform to a systematic pattern.
+                                                                 
+                   σ 31           σ 32         σ 23         σ 43 
+                   σ             σ 42        σ 43          σ 2 
+                         41                                     4
+
+
+
+
+19-Field_R-4368-Ch-19.indd 869                                                                                                            29/02/2012 6:00:30 PM
+

@@ -1,0 +1,65 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                                 361
+
+
+                we can either expose different people to different experimental manipulations (between-
+                group or independent design), or take a single group of people and expose them to dif-
+                ferent experimental manipulations at different points in time (repeated-measures design).
+                Sometimes people are tempted to compare artificially created groups by, for example,
+                dividing people into groups based on a median score; however, this is generally a bad idea
+                (see Jane Superbrain Box 9.1).
+
+
+
+
+                                                                                 (40%) and Birgit (0%). If we split these four people at
+                                                                                 the median (50%) then we’re saying that Jip and Kiki
+                                                                                 are the same (they get a score of 1 = phobic) and
+                                                                                 Peter and Birgit are the same (they both get a score of
+                                                                                 0 = not phobic). In reality, Kiki and Peter are the most
+                                                                                 similar of the four people, but they have been put in
+                                                                                 different groups. So, median splits change the origi-
+                                 JANE SUPERBRAIN 9.1                             nal information quite dramatically (Peter and Kiki are
+                                                                                 originally very similar but become very different after
+                       Are median splits the devil’s work? 2                     the split, Jip and Kiki are relatively dissimilar originally
+                                                                                 but become identical after the split).
+                                                                              2. Effect sizes get smaller: if you correlate two continu-
+                Often in research papers you see that people have ana-           ous variables then the effect size will be larger than
+                lysed their data using a ‘median split’. In our spider pho-      if you correlate the same variables after one of them
+                bia example, this means that you measure scores on a             has been dichotomized. Effect sizes also get smaller
+                spider phobia questionnaire and calculate the median.            in ANOVA and regression.
+                You then classify anyone with a score above the median        3. There is an increased chance of finding spurious effects.
+                as a ‘phobic’, and those below the median as ‘non-pho-
+                                                                                 So, if your supervisor has just told you to do a median
+                bic’. In doing this you ‘dichotomize’ a continuous vari-
+                                                                              split, have a good think about whether it is the right thing
+                able. This practice is quite common, but is it sensible?
+                                                                              to do (and read MacCallum et al.’s paper). One of the
+                   MacCallum, Zhang, Preacher, and Rucker (2002)
+                                                                              rare situations in which dichotomizing a continuous vari-
+                wrote a splendid paper pointing out various problems on
+                                                                              able is justified, according to MacCallum et al., is when
+                turning a perfectly decent continuous variable into a cat-
+                                                                              there is a clear theoretical rationale for distinct categories
+                egorical variable:
+                                                                              of people based on a meaningful break point (i.e., not the
+                1. Imagine there are four people: Peter, Birgit, Jip and      median); for example, phobic versus not phobic based
+                   Kiki. We measure how scared of spiders they are as         on diagnosis by a trained clinician would be a legitimate
+                   a percentage and get Jip (100%), Kiki (60%), Peter         dichotomization of anxiety.
+
+
+
+
+                  9.3.1.  A problem with error bar graphs of repeated-measures
+                           designs 1
+                We saw in Chapter 4 that it is important to visualize group differences using error bars.
+                We’re now going to look at a problem that occurs when we graph repeated-measures
+                error bars. To do this, we’re going to look at an example that I use throughout this chap-
+                ter (not because I am too lazy to think up different data sets, but because it allows me to
+                illustrate various things). The example relates to whether arachnophobia (fear of spiders)
+                is specific to real spiders or whether pictures of spiders can evoke similar levels of anxiety.
+
+
+
+
+09-Field_R-4368-Ch-09.indd 361                                                                                                     28/02/2012 6:05:04 PM
+

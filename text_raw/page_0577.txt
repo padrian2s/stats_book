@@ -1,0 +1,66 @@
+     542                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 12.8. Calculating effect sizes 3
+                                 As we saw in previous chapters (e.g., section11.6), we can use omega squared (ω2) as an
+                                 effect size measure. The calculation of ω2 becomes somewhat more cumbersome in facto-
+                                 rial designs (‘somewhat’ being one of my characteristic understatements!). Howell (2006),
+                                 as ever, does a wonderful job of explaining the complexities of it all (and has a nice table
+                                 summarizing the various components for a variety of situations). Condensing all of this
+                                 down, I’ll just say that we need to first compute a variance component for each of the
+                                 effects (the two main effects and the interaction term) and the error, and then use these to
+                                 calculate effect sizes for each. If we call the first main effect A, the second main effect B and
+                                 the interaction effect A × B, then the variance components for each of these are based on
+                                 the mean squares of each effect and the sample sizes on which they’re based:
+
+                                    ∧2      ( a − 1)(MS A − MSR )
+                                    σ α=
+                                                       nab
+                                             (b − 1)(MSB − MSR )
+                                    σ∧ 2β =
+                                                      nab
+                                               ( a − 1)(b − 1)(MS A × B − MSR )
+                                    σ∧ 2αβ =
+                                                              nab
+
+                                 In these equations, a is the number of levels of the first independent variable, b is the number
+                                 of levels of the second independent variable and n is the number of people per condition.
+                                    We also need to estimate the total variability, and this is just the sum of these other vari-
+                                 ables plus the residual mean squares:
+                                    ∧       ∧       ∧    ∧
+                                   σ 2total = σ 2α + σ 2β + σ 2αβ + MS R
+
+                                   The effect size is then the variance estimate for the effect in which you’re interested
+                                 divided by the total variance estimate:
+                                                ∧
+                                     2        σ2
+                                   ω effect = ∧effect
+                                              σ 2total
+
+                                 We can write a function in R to compute the effect sizes for us (see R’s Souls’ Tip 6.2). This
+                                 process might seem like a faff, but remember that once you have the function written, you
+                                 can use it again and again. Output 12.4 gives us the sums of squares for each effect and the
+                                 interaction, so it would be nice to be able to enter these values to get the resulting omega
+                                 squared. We can write and execute this function:
+
+                                 omega_factorial<-function(n, a, b, SSa, SSb, SSab, SSr)
+                                 {
+                                        MSa<-SSa/(a-1)
+                                        MSb<-SSb/(b-1)
+                                        MSab<-SSab/((a-1)*(b-1))
+                                        MSr<-SSr/(a*b*(n-1))
+                                        varA<-((a-1)*(MSa-MSr))/(n*a*b)
+                                        varB<-((b-1)*(MSb-MSr))/(n*a*b)
+                                        varAB<-((a-1)*(b-1)*(MSab-MSr))/(n*a*b)
+                                        varTotal<-varA + varB + varAB + MSr
+                                        print(paste("Omega-Squared A: ", varA/varTotal))
+                                        print(paste("Omega-Squared B: ", varB/varTotal))
+                                        print(paste("Omega-Squared AB: ", varAB/varTotal))
+                                        }
+
+
+
+
+12-Field_R-4368-Ch-12.indd 542                                                                                                                29/02/2012 6:31:42 PM
+

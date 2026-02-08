@@ -1,0 +1,71 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                    591
+
+
+                                                                                                                          FIGURE 13.7
+                                                         40                                                               Error bar graph of
+                                                                                                                          the main effect of
+                                                                                                                          drink
+                                                         30
+
+
+                                                         20
+
+
+
+
+                                         Mean Attitude
+                                                         10
+
+
+                                                          0
+
+
+                                                 −10
+
+
+                                                 −20
+
+
+                                                              Beer            Wine                Water
+                                                                         Type of Drink
+
+
+                   Output 13.12 shows the means for the main effect of drink.8 Figure 13.7 uses this infor-
+                mation to display the means for each condition. It is clear from this graph that beer and
+                wine were rated higher than water (with beer being rated most highly). To see the nature
+                of this effect we could look at the post hoc tests (see below) and the contrasts. However,
+                because we have a significant interaction effect it does not make sense (despite the fact that
+                Type III sums of squares make you think that it does) to interpret this main effect because
+                it is superseded by the interaction with imagery.
+                longAttitude$drink: Beer
+                median    mean    SE.mean   CI.mean.0.95    var     std.dev    coef.var
+                12.50    11.83      1.97       3.95       233.46     15.28       1.29
+                -----------------------------------------------------------------------
+                longAttitude$drink: Wine
+                median    mean    SE.mean   CI.mean.0.95    var     std.dev    coef.var
+                12.00     8.33      2.17        4.33      281.51     16.78       2.01
+                -----------------------------------------------------------------------
+                longAttitude$drink: Water
+                median    mean    SE.mean   CI.mean.0.95    var     std.dev    coef.var
+                3.50      3.52      1.67        3.34      166.69     12.91       3.67
+                Output 13.12
+
+
+                13.7.4.2. The effect of imagery 2
+                Output 13.11 also indicates that the effect of the type of imagery used in the advert had a
+                significant influence on participants’ ratings of the stimuli. Again, we must look at one of
+                the corrected significance values because sphericity was violated (see above). Both of the
+
+                8
+                 These means are obtained by taking the average of the means in Output 13.10 for a given condition. For
+                example, the mean for the beer condition (ignoring imagery) is
+
+                                   X Beer + Sexy +X Beer + Corpse+X Beer + Neutral           21.05+4.45+10.00
+                        X Beer =                                                         =                    =11.83.
+                                                              3                                      3
+
+
+
+
+13-Field_R-4368-Ch-13.indd 591                                                                                                    29/02/2012 5:51:08 PM
+

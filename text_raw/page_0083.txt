@@ -1,0 +1,66 @@
+       48                                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                2.5.2.4. Showing confidence intervals visually 2
+                                            Confidence intervals provide us with very important information about the
+               What’s an error bar?         mean, and, therefore, you often see them displayed on graphs. (We will discover
+                                            more about how to create these graphs in Chapter 4.) The confidence interval
+                                            is usually displayed using something called an error bar, which just looks like
+                                            the letter ‘I’. An error bar can represent the standard deviation, or the standard
+                                            error, but more often than not it shows the 95% confidence interval of the
+                                            mean. So, often when you see a graph showing the mean, perhaps displayed as
+                                            a bar or a symbol (section 4.9), it is often accompanied by this funny I-shaped
+                                            bar. Why is it useful to see the confidence interval visually?
+                                               We have seen that the 95% confidence interval is an interval constructed such
+                                            that in 95% of samples the true value of the population mean will fall within its
+                                limits. We know that it is possible that any two samples could have slightly different means
+                                (and the standard error tells us a little about how different we can expect sample means
+                                to be). Now, the confidence interval tells us the limits within which the population mean
+                                is likely to fall (the size of the confidence interval will depend on the size of the standard
+                                error). By comparing the confidence intervals of different means we can start to get some
+                                idea about whether the means came from the same population or different populations.
+                                   Taking our previous example of quail sperm, imagine we had a sample of quail and
+                                the mean sperm release had been 9 million sperm with a confidence interval of 2 to 16.
+                                Therefore, we know that the population mean is probably between 2 and 16 million sperm.
+                                What if we now took a second sample of quail and found the confidence interval ranged
+                                from 4 to 15? This interval overlaps a lot with our first sample:
+
+
+
+
+                                          Sample Number
+                                                          2
+
+
+                                                          1
+
+                                                              0   2   4   6   8   10   12   14   16   18   20     22    24     26     28     30
+                                                                                       Sperm (Millions)
+
+
+
+                                  The fact that the confidence intervals overlap in this way tells us that these means could
+                                plausibly come from the same population: in both cases the intervals are likely to contain
+                                the true value of the mean (because they are constructed such that in 95% of studies they
+                                will), and both intervals overlap considerably, so they contain many similar values. What if
+                                the confidence interval for our second sample ranges from 18 to 28? If we compared this
+                                to our first sample we’d get:
+
+
+
+
+                                          Sample Number
+                                                          2
+
+
+                                                          1
+
+                                                              0   2   4   6   8   10   12   14   16   18   20     22    24     26     28     30
+                                                                                       Sperm (Millions)
+
+
+
+
+02-Field_R-4368-Ch-02.indd 48                                                                                                                                29/02/2012 3:36:24 PM
+

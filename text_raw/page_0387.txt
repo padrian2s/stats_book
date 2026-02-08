@@ -1,0 +1,62 @@
+      352                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   The resulting output is a bit horrible, and we can make it nicer by asking R to print the
+                                 variable as a dataframe by enclosing the above command in the data.frame() function:
+                                 data.frame(exp(chatModel$coefficients))
+
+                                 The resulting odds ratios are shown in Output 8.11.
+                                                                                         exp.chatModel.coefficients.
+                                 altGet Phone Number                                               0.16812128
+                                 altGo Home with Person                                            0.01375498
+                                 altGet Phone Number:Good_Mate                                     1.14092570
+                                 altGo Home with Person:Good_Mate                                  1.13885057
+                                 altGet Phone Number:Funny                                         1.14957104
+                                 altGo Home with Person:Funny                                      1.37500360
+                                 altGet Phone Number:GenderFemale                                  0.19277659
+                                 altGo Home with Person:GenderFemale                               0.00360163
+                                 altGet Phone Number:Sex                                           1.31811957
+                                 altGo Home with Person:Sex                                        1.51783194
+                                 altGet Phone Number:GenderFemale:Sex                              0.70586855
+                                 altGo Home with Person:GenderFemale:Sex                           0.62086652
+                                 altGet Phone Number:Funny:GenderFemale                            1.63630634
+                                 altGo Home with Person:Funny:GenderFemale                         3.22974620
+                                 Output 8.11
+
+                                   Now let’s look at the individual parameter estimates from Outputs 8.10 and 8.11. Note
+                                 that each predictor has two parameters associated with it. This is because these param-
+                                 eters compare pairs of outcome categories. We specified No response/walk off as our
+                                 reference category; therefore, the parts of the table outputs labelled Get Phone Number
+                                 are comparing this category against the No response/walk off category. Similarly, the
+                                 parts labelled Go home with person are comparing this category against the No response/
+                                 walk off category.
+                                   We can get confidence intervals for these coefficients using the confint() function (and
+                                 again we exponentiate to make these confidence intervals for the odds ratios). Execute:
+                                 exp(confint(chatModel))
+
+                                 The resulting confidence intervals are shown in Output 8.12.
+                                                                                  2.5 %     97.5 %
+                                 altGet Phone Number                       0.0452388315 0.62478988
+                                 altGo Home with Person                    0.0021734046 0.08705211
+                                 altGet Phone Number:Good_Mate             1.0268939646 1.26762012
+                                 altGo Home with Person:Good_Mate          0.9668821194 1.34140512
+                                 altGet Phone Number:Funny                 0.9263950895 1.42651186
+                                 altGo Home with Person:Funny              1.0755891423 1.75776681
+                                 altGet Phone Number:GenderFemale          0.0404843865 0.91795423
+                                 altGo Home with Person:GenderFemale       0.0002664414 0.04868514
+                                 altGet Phone Number:Sex                   1.1066999501 1.56992797
+                                 altGo Home with Person:Sex                1.1948318258 1.92814902
+                                 altGet Phone Number:GenderFemale:Sex      0.5735912484 0.86865066
+                                 altGo Home with Person:GenderFemale:Sex   0.4506952417 0.85529022
+                                 altGet Phone Number:Funny:GenderFemale    1.2436632929 2.15291265
+                                 altGo Home with Person:Funny:GenderFemale 2.1856202907 4.77267737
+                                 Output 8.12
+                                    Let’s look at the effects one by one; because we are just comparing two catego-
+                                 ries the interpretation is the same as for binary logistic regression (so if you don’t
+                                 understand my conclusions reread the start of this chapter). First let’s look at the parts
+
+
+
+
+08-Field_R-4368-Ch-08.indd 352                                                                                                            29/02/2012 6:18:17 PM
+

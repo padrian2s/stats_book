@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Codarea contrastelor în R — contr.treatment() și metoda manuală</h2>
+  <p>Pagina arată cum se setează contrastele dummy în R folosind contr.treatment() și metoda manuală cu nume descriptive. Se prezintă datele festivalului Glastonbury.</p>
+
+  <div class="highlight-box">
+    <strong>Metoda automată:</strong> contrasts(gfr$music) &lt;- contr.treatment(4, base = 4). Setează 4 grupuri cu grupul 4 (No Musical Affiliation) ca bază. Contrastele primesc nume generice (1, 2, 3).
+  </div>
+  <div class="highlight-box">
+    <strong>Metoda manuală (preferată):</strong> crusty_v_NMA &lt;- c(1,0,0,0); indie_v_NMA &lt;- c(0,1,0,0); metal_v_NMA &lt;- c(0,0,1,0). Apoi: contrasts(gfr$music) &lt;- cbind(crusty_v_NMA, indie_v_NMA, metal_v_NMA). Dă nume informative contrastelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R tratează automat variabilele text ca factori cu niveluri alfabetice. Funcția contrasts() setează schema de codare. Metoda manuală cu cbind() este preferabilă deoarece contrastele primesc nume descriptive (ex: crusty_v_NMA în loc de „1"), făcând output-ul mai ușor de interpretat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R ordonează nivelurile factorilor alfabetic: Crusty (1), Indie Kid (2), Metaller (3), No Musical Affiliation (4). Ordinea contează pentru codare: vectorii c() trebuie listați în ordinea nivelurilor. Funcția contrasts() modifică factorul permanent — nu trebuie re-executată decât dacă schimbați schema.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Întotdeauna numiți contrastele descriptiv. „crusty_v_NMA" este mult mai informativ decât „contrast1" în output-ul regresiei. Funcția contr.treatment() va fi refolosită extensiv în capitolul ANOVA (Cap. 10). Verificați contrastele setate cu print(gfr$music).</p>
+    </div>
+  </div>
+</div>

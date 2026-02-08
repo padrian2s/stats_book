@@ -1,0 +1,65 @@
+     648                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 of factor A (two in this case as explained above) and factor B (two in this case). Therefore,
+                                 we can do a robust two-way factorial ANOVA based on trimmed means by executing:
+                                 tsplit(2, 2, profileData)
+
+                                      The functions sppba(), sppbb(), sppbi() all have the same format:
+                                 sppba(levels of factor A, levels of factor B, data, est = mom, nboot = 2000)
+
+                                 The main differences are an option to control the number of bootstrap samples (nboot),
+                                 and an option est = to control the M-estimator that you want to use. You can use est =
+                                 median (to use the median) or est = mom (to use a method based on identifying and remov-
+                                 ing outliers). In smaller samples you might find that est = mom throws up an error message,
+                                 in which case switch to est = median. The default number of bootstrap samples is 599; let’s
+                                 increase that to 2000 and run the analysis by executing:5
+                                 sppba(2, 2, profileData, est = mom, nboot = 2000)
+                                 sppbb(2, 2, profileData, est = mom, nboot = 2000)
+                                 sppbi(2, 2, profileData, est = mom, nboot = 2000)
+
+                                     tsplit()                                sppba(), sppbb(), sppbi()
+                                     $Qa                                     sppba
+                                     [1] 10.78843
+                                                                             $p.value
+                                     $Qa.siglevel                            [1] 0.001
+                                                 [,1]
+                                     [1,] 0.002795259                        $psihat
+                                                                             [1] -1.464194
+                                     $Qb
+                                     [1] 92.12093                            $con
+                                                                                    [,1]
+                                     $Qb.siglevel                            [1,]      1
+                                                  [,1]                       [2,]     -1
+                                     [1,] 2.618876e-10
+                                                                             sppbb
+                                     $Qab
+                                     [1] 8.167141                            $p.value
+                                                                             [1] 0.0004997501
+                                     $Qab.siglevel
+                                                 [,1]                        $center
+                                     [1,] 0.008003836                        [1] -3.171429
+
+                                                                             sppbi
+
+                                                                             $p.value
+                                                                             [1] 0.015
+
+                                                                             $psihat
+                                                                             [1] 1.4375
+
+                                                                             $con
+                                                                                    [,1]
+                                                                             [1,]      1
+                                                                             [2,]     -1
+                                 Output 14.11
+
+                                 5
+                                     If you want to compare medians then execute:
+                                 sppba(2, 2, profileData, est = median, nboot = 2000)
+
+
+
+
+14-Field_R-4368-Ch-14.indd 648                                                                                                                    28/02/2012 3:44:32 PM
+

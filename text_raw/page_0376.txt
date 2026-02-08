@@ -1,0 +1,56 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                                           341
+
+
+                the residuals. Also, if substantial outliers or influential cases had been isolated, you are not
+                justified in eliminating these cases to make the model fit better. Instead these cases should
+                be inspected closely to try to isolate a good reason why they were unusual. It might simply
+                be an error in inputting data, or it could be that the case was one which had a special reason
+                for being unusual: for example, there were other medical complications that might contrib-
+                ute to the constipation that were noted during the patient’s assessment. In such a case, you
+                may have good reason to exclude the case and duly note the reasons why.
+
+
+
+
+                                       CRAMMING SAM’S TIPS                           Diagnostic statistics
+
+                                  You need to look for cases that might be influencing the logistic regression model:
+
+                    • Look at standardized residuals and check that no more than 5% of cases have absolute values above 2, and that no more
+                      than about 1% have absolute values above 2.5. Any case with a value above about 3 could be an outlier.
+                    • Calculate the average leverage (the number of predictors plus 1, divided by the sample size) and then look for values greater
+                      than twice or three times this average value.
+                    • Look for absolute values of DFBeta greater than 1.
+
+
+
+
+                  8.6.8.   Calculating the effect size 2
+                We’ve already seen that we can use the odds ratio (see section 8.3.6) as an effect size
+                measure.
+
+
+
+                8.7. How to report logistic regression 2
+                My personal view is that you should report logistic regression much the same as linear
+                regression (see section 7.11). I’d be inclined to tabulate the results, unless it’s a very
+                simple model. As a bare minimum, report the beta values and their standard errors
+                and significance value and some general statistics about the model (such as the R2 and
+                goodness-of-fit statistics). I’d also highly recommend reporting the odds ratio and its
+                confidence interval. If you include the constant, readers of your work can construct the
+                full regression model if they need to. You might also consider reporting the variables
+                that were not significant predictors because this can be as valuable as knowing about
+                which predictors were significant.
+                   For the example in this chapter we might produce a table like that in Table 8.2. Hopefully
+                you can work out from where the values came by looking back through the chapter so
+                far. As with multiple regression, I’ve rounded off to 2 decimal places throughout; for the
+                R2 and p-values, in line with APA convention, there is no zero before the decimal point
+                (because these values cannot exceed 1) but for all other values less than 1 the zero is pres-
+                ent; the significance of the variable is denoted by an asterisk with a footnote to indicate the
+                significance level being used.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 341                                                                                                               29/02/2012 6:18:06 PM
+

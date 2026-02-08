@@ -1,0 +1,46 @@
+<div class="page-content">
+  <h2>Personalizarea Geom-urilor și Etichetele Axelor</h2>
+
+  <p>Pagina continuă cu exemple de personalizare a geom-urilor (forme, culori specifice), adăugarea etichetelor de axe și introducerea secțiunii despre stats și geom-uri.</p>
+
+  <div class="highlight-box">
+    <strong>Combinarea esteticilor într-un geom:</strong>
+    <code>myGraph + geom_point(shape = 17, colour = "Blue")</code>
+    — Creează puncte sub formă de triunghi albastru.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea etichetelor:</strong>
+    <code>myGraph + geom_bar() + geom_point() + labels(x = "Text", y = "Text")</code>
+    — Adaugă etichete personalizate pentru axele X și Y.
+  </div>
+
+  <div class="definition-box">
+    <strong>Stats (Statistici integrate):</strong> Funcții interne ale ggplot2 care calculează valorile necesare pentru un geom. De exemplu, geom_histogram folosește stat_bin pentru a grupa datele în clase, iar geom_boxplot folosește stat_boxplot pentru a calcula cuartilele.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Controlul histogramei prin stats:</strong>
+    <ul>
+      <li><code>myHistogram + geom_histogram()</code> — implicit folosește count pe axa Y</li>
+      <li><code>myHistogram + geom_histogram(aes(y = ..count..))</code> — echivalent explicit</li>
+      <li><code>myHistogram + geom_histogram(aes(y = ..density..))</code> — densitate în loc de frecvență</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Stats sunt motorul din spatele geom-urilor — ele calculează automat valorile necesare pentru vizualizare. Cele mai multe stats funcționează transparent, dar le putem modifica comportamentul. De exemplu, putem face ca o histogramă să afișeze densitatea în loc de frecvența absolută.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sintaxa ..variabila.. (cu puncte duble) indică o variabilă calculată de stat, nu o variabilă din date. De exemplu, ..count.. este numărul de observații din fiecare bin, iar ..density.. este densitatea estimată. Această notație specială diferențiază variabilele statistice de cele din dataframe.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Afișarea densității (..density..) în loc de frecvenței (..count..) este utilă când vrem să suprapunem o curbă de distribuție normală peste histogramă. Densitatea normalizează valorile astfel încât aria sub curbă este 1, permițând compararea cu distribuții teoretice.</p>
+    </div>
+  </div>
+</div>

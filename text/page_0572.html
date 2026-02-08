@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Functia t2way() si pbad2way() - ANOVA robusta cu doi factori</h2>
+  <p>Se explica ordinea coloanelor in formatul larg si cum aceasta afecteaza specificarea analizei. Ierarhia variabilelor independente determina care este factorul A si care este factorul B. Functia t2way() necesita numarul de niveluri ale fiecarui factor si dataframe-ul.</p>
+
+  <div class="highlight-box">
+    <strong>Sintaxa t2way()</strong>: t2way(niveluri_A, niveluri_B, date, tr = .2, alpha = .05) - nivelul de trunchiere implicit este 20%, iar alpha implicit este .05.
+  </div>
+  <div class="highlight-box">
+    <strong>Sintaxa pbad2way()</strong>: pbad2way(niveluri_A, niveluri_B, date, est = mom, nboot = 2000) - foloseste M-estimatori cu 2000 de esantioane bootstrap.
+  </div>
+
+  <div class="definition-box">
+    <strong>Ordinea coloanelor</strong>: Daca coloanele sunt F_None, F_2Pints, F_4Pints, M_None, M_2Pints, M_4Pints, atunci genul este factorul A (2 niveluri) si alcoolul este factorul B (3 niveluri), rezultand un design 2x3.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Ordinea coloanelor in formatul larg este cruciala pentru specificarea corecta a analizei. Factorul A este cel care imparte mai intai coloanele, iar factorul B subdivide in continuare. Functiile t2way() si pbad2way() ofera alternative robuste la ANOVA clasica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>M-estimatorii (mom sau median) sunt masuri de locatie rezistente la valori extreme. Optiunea 'mom' identifica si elimina outlierii, iar 'median' foloseste mediana. Pentru esantioane mici, 'median' poate fi mai stabila.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna ordinea coloanelor inainte de a rula analiza robusta. Daca obtineti o eroare cu est = mom, treceti la est = median.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Utilizarea modelelor statistice pentru testarea ipotezelor (Sectiunea 2.6)</h2>
+  <p>Statistica inferentiala ne ajuta sa confirmam sau sa respingem predictiile noastre. Potrivim un model statistic la date care reprezinta ipoteza alternativa si vedem cat de bine se potriveste (cat de multa varianta explica). Calculam probabilitatea ca modelul sa se potriveasca daca nu ar exista efect (ipoteza nula).</p>
+
+  <div class="highlight-box">
+    <strong>Experimentul ceaiului (Fisher, 1925)</strong>: O femeie pretindea ca poate spune daca laptele sau ceaiul a fost turnat primul. Cu 2 cani: 50% sansa de ghicire. Cu 6 cani: doar 5% sansa de ghicire. Fisher a propus pragul de 95% incredere (p &lt; .05) pentru semnificatia statistica.
+  </div>
+
+  <div class="definition-box">
+    <strong>Semnificatie statistica</strong>: Un rezultat este semnificativ statistic cand probabilitatea de a-l obtine doar din intamplare este mai mica de 5% (p &lt; .05). Fisher a propus ca 95% incredere este un prag util pentru acceptarea unui rezultat ca autentic.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testarea ipotezelor combina modelele statistice cu probabilitatea. Daca modelul se potriveste bine datelor (explica multa varianta), concluzionam ca efectul este real. Pragul de p &lt; .05 inseamna ca acceptam un rezultat ca autentic doar cand sansa de a-l obtine din intamplare este sub 5%.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ipotezele trebuie generate INAINTE de colectarea datelor (Jane Superbrain Box 2.4). Schimbarea ipotezelor dupa colectarea datelor este o forma de inselaciune in cercetare care creste riscul de rezultate nereproductibile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Inregistrati ipotezele inainte de colectare (pre-registration). In R, functiile de testare (t.test, cor.test etc.) returneaza automat valorile p. Comparati p cu pragul ales (de obicei .05).</p>
+    </div>
+  </div>
+</div>

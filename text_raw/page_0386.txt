@@ -1,0 +1,66 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                               351
+
+
+                nr method
+                6 iterations, 0h:0m:0s
+                g’(-H)^-1g = 0.00121
+                successive fonction values within tolerance limits
+
+                Coefficients :
+                                                           Estimate Std. Error t-value Pr(>|t|)
+                altGet Phone Number                       -1.783070   0.669772 -2.6622 0.0077631 **
+                altGo Home with Person                    -4.286354   0.941398 -4.5532 5.284e-06 ***
+                altGet Phone Number:Good_Mate              0.131840   0.053726 2.4539 0.0141306 *
+                altGo Home with Person:Good_Mate           0.130019   0.083521 1.5567 0.1195351
+                altGet Phone Number:Funny                  0.139389   0.110126 1.2657 0.2056135
+                altGo Home with Person:Funny               0.318456   0.125302 2.5415 0.0110376 *
+                altGet Phone Number:GenderFemale          -1.646223   0.796247 -2.0675 0.0386891 *
+                altGo Home with Person:GenderFemale       -5.626369   1.328589 -4.2348 2.287e-05 ***
+                altGet Phone Number:Sex                    0.276206   0.089197 3.0966 0.0019577 **
+                altGo Home with Person:Sex                 0.417283   0.122083 3.4180 0.0006307 ***
+                altGet Phone Number:GenderFemale:Sex      -0.348326   0.105875 -3.2900 0.0010020 **
+                altGo Home with Person:GenderFemale:Sex   -0.476639   0.163434 -2.9164 0.0035409 **
+                altGet Phone Number:Funny:GenderFemale     0.492441   0.139992 3.5176 0.0004354 ***
+                altGo Home with Person:Funny:GenderFemale 1.172404    0.199240 5.8844 3.996e-09 ***
+                ---
+                Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+                Log-Likelihood: -868.74
+                McFadden R^2: 0.13816
+                Likelihood ratio test : chisq = 278.52 (p.value=< 2.22e-16)
+
+                Output 8.10
+
+                   Output 8.10 shows the model parameters. There’s a lot of information scattered about
+                in there to look at. We get a log-likelihood ratio of the overall model. Remember that
+                the log-likelihood is a measure of how much unexplained variability there is in the data;
+                therefore, the difference or change in log-likelihood indicates how much new variance has
+                been explained by the model. The chi-square test tests the decrease in unexplained vari-
+                ance from the baseline model (if you ran that model you would find the log-likelihood
+                was −1008.00)10 to the final model (−868.74), which is a difference of 139.26. We need
+                to multiply this by 2 to get the chi-square test (because we want to compare the −2LL so
+                we multiply by 2), which gives 278.52. This change is significant, which means that our
+                final model explains a significant amount of the original variability (in other words, it’s a
+                better fit than the original model). Just above the likelihood ratio test we are also given a
+                McFadden R2, a measure of effect size.
+                   To help with the interpretation we can exponentiate the coefficients, using the exp() func-
+                tion, as we did with the logistic coefficients. These coefficients are stored in a variable called
+                coefficients attached to the model, so we can access them using chatModel$coefficients. To
+                see the exponentiated versions of them, we could execute:
+                exp(chatModel$coefficients)
+
+
+
+
+                10
+                  If you like, try this out by executing (note that all of the main effects and predictors are removed from the
+                formula, so this represents a model including only the intercept):
+
+                chatBase<-mlogit(Success ~ 1, data = mlChat, reflevel = 3)
+                summary(chatBase)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 351                                                                                                    29/02/2012 6:18:17 PM
+

@@ -1,0 +1,64 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                         537
+
+
+                which basically zaps the variable row into oblivion. If you look at the dataframe you’ll see
+                a lovely wide format set of data:
+                gogglesWide
+
+                F_None           F_2 Pints         F_4 Pints       M_None   M_2 Pints       M_4 Pints
+                65                 70                  55            50         45              30
+                70                 65                  65            55         60              30
+                60                 60                  70            80         85              30
+                60                 70                  55            65         65              55
+                60                 65                  55            70         70              35
+                55                 60                  60            75         70              20
+                60                 60                  50            75         80              45
+                55                 50                  50            65         60              40
+
+                   It’s important to note the order of the columns because this affects how we specify the
+                robust analysis. In this case, the hierarchy of the independent variables is gender followed
+                by alcohol. In other words, we have taken the six groups and first divided them into male
+                and female, then within the male and female groups we have subdivided according to the
+                amount of alcohol they drank. We would say that gender is factor A and alcohol factor B. If
+                this idea is not clear then Figure 12.15 might help you to visualize it. As such, the order of
+                the columns reflects a 2 × 3 design (2 levels of gender divided up into 3 levels of alcohol).
+                If the columns were ordered as F_None, M_None, F 2 Pints, M 2 Pints, F 4 Pints, M 4
+                Pints, then we would have a 3 × 2 design (3 levels of alcohol each divided up into 2 levels
+                of gender). In this case factor A would be alcohol and factor B gender.
+                   The function t2way() takes the general form:
+                t2way(levels of factor A, levels of factor B, data, tr = .2, alpha = .05)
+
+                As with other functions we’ve encountered, the level of trimming is by default 20% (tr =
+                .2) but can be changed by including the tr = option. Also the default alpha level is .05 but
+                can be changed by including the alpha = option. Assuming we are happy with the default
+                level of trimming, we need only specify the dataframe (gogglesWide) and the levels of factor
+                A (2 in this case as explained above) and factor B (3 in this case). Therefore, we can do a
+                robust two-way factorial ANOVA based on trimmed means by executing:
+                t2way(2,3, gogglesWide)
+
+                The function pbad2way() has a similar format:
+                pbad2way(levels of factor A, levels of factor B, data, est = mom, nboot =
+                2000)
+
+                The main differences are an option to control the number of bootstrap samples (nboot),
+                although the default of 2000 is fine, and an option est to control the M-estimator that you
+                want to use. You can use est = median (to use the median) or est = mom (to use a method
+                based on identifying and removing outliers). In smaller samples you might find that est =
+                mom throws up an error message, in which case switch to est = median. If we’re happy
+                with 2000 bootstrap samples and using mom rather than median then we can run the
+                analysis for the current data by executing:2
+                pbad2way(2,3, gogglesWide)
+
+                   The output of both of these commands is shown in Output 12.8. For t2way() (left-hand
+                side of Output 12.8) we are given a test statistic for factor A ($Qa), factor B ($Qb) and
+                their interaction ($Qab) as well as the corresponding p-value ($A.p.value, $B.p.value, and
+
+                2
+                    If you want to compare medians then execute:
+                pbad2way(2,3, gogglesWide, est = median)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 537                                                                                   29/02/2012 6:31:40 PM
+

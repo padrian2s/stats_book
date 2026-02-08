@@ -1,0 +1,62 @@
+     610                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 121             P01   Male att_none                     97       Dullard Attractive
+                                 141             P01   Male av_none                      48       Dullard    Average
+                                 161             P01   Male ug_none                      47       Dullard       Ugly
+                                 …               …        …      …           …       …
+                                 20              P20 Female att_high                     95 Charismatic Attractive
+                                 40              P20 Female av_high                      93 Charismatic    Average
+                                 60              P20 Female ug_high                      96 Charismatic       Ugly
+                                 80              P20 Female att_some                     79     Average Attractive
+                                 100             P20 Female av_some                      66     Average    Average
+                                 120             P20 Female ug_some                      46     Average       Ugly
+                                 140             P20 Female att_none                     52     Dullard Attractive
+                                 160             P20 Female av_none                      39     Dullard    Average
+                                 180             P20 Female ug_none                      47     Dullard       Ugly
+
+                                   Notice that each participant (identified by the participant variable) has a value indicating
+                                 their gender and then nine scores (distinguished by the variables looks and personality). In
+                                 the reformatted data the nine scores within each participant are now represented by nine
+                                 different rows rather than nine columns as they were before.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Using what you learnt earlier in the chapter and the
+                                                              commands that we have just used to create looks
+                                                              and personality, can you work out how to enter the
+                                                              data into R directly?
+
+
+
+
+                                  14.4.4.   Exploring the data 2
+                                 As ever, we’ll look at some graphs first. To save space we’ll look just at the boxplots at this
+                                 stage.
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Use ggplot2 to plot boxplots of the rating of the
+                                                               dates according to their level of attractiveness
+                                                               (x-axis), and level of charisma (different colours) for
+                                                               men and women (different plots).
+
+
+
+
+                                   The resulting plot (Figure 14.2) shows that the pattern of scores for average-looking
+                                 dates was quite similar for males and females (their ratings decreased as the dates varied
+                                 from charismatic to dullards). For attractive dates, males and females gave similar ratings
+                                 except for when the date was dull (when males’ ratings remained high but females’ ratings
+                                 dropped). For ugly dates, again the ratings were similar for men and women, except that
+                                 women rated the charismatic dates higher than males did.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 610                                                                                                                 28/02/2012 3:44:03 PM
+

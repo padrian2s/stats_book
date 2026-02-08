@@ -1,0 +1,65 @@
+     848                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The resulting Output 18.11 shows the difference between these models. We’re interested
+                                 in the part called Delta: delta is Greek letter ∆, which is the equivalent of D, and is often
+                                 used in statistics to mean ‘difference’.6 The anova() function calculates the difference in the
+                                 likelihoods for the two models, which is 20.30 – 0 = 20.30, and the difference in df, which
+                                 is 1 – 0 = 1. You can see that this is a useful function, because it has done some literally
+                                 brain-melting sums for us: I did warn you we were being lazy.
+                                    In the column labelled P(> Delta(Dev) we see the p-value of the difference between the
+                                 models. This value is less than .001 and, therefore, highly significant. This significant result
+                                 tells us that removing the three-way interaction has made the model a significantly worse
+                                 fit to the data. In other words, the three-way interaction is a significant factor in making
+                                 the model a good fit. It also means that for interpretation purposes we need to stick with
+                                 the saturated model. We should now stop and conclude that the three-way interaction is
+                                 significant, and interpret the effect.
+                                 LR tests for hierarchical log-linear models
+
+                                 Model 1:
+                                  . ~ Training + Animal + Dance
+                                 Model 2:
+                                  ~Animal * Training * Dance
+
+                                           Deviance df Delta(Dev) Delta(df) P(> Delta(Dev)
+                                 Model 1   20.30491 1
+                                 Model 2    0.00000 0    20.30491         1          1e-05
+                                 Saturated 0.00000 0      0.00000         0          1e+00
+                                 Output 18.11
+
+                                   For illustrative purposes let’s pretend that we don’t need to stop, and carry on. Let’s
+                                 create models that systematically remove the two-way interactions:
+                                 trainingDance<-update(threeWay, .~. -Training:Dance)
+                                 animalDance<-update(threeWay, .~. -Animal:Dance)
+                                 animalTraining<-update(threeWay, .~. -Animal:Training)
+
+                                 The first command creates a model called trainingDance that takes that threeWay model
+                                 and removes the Training × Dance interaction (i.e., it does not include either this inter-
+                                 action or the three-way interaction). The second does the same but removes the Animal
+                                 × Dance interaction. The final command again takes the threeWay model but this time
+                                 removes the Training × Animal interaction. We can compare all of these models to the
+                                 model without the three-way interaction using the anova() function:
+                                 anova(threeWay, trainingDance)
+                                 anova(threeWay, animalDance)
+                                 anova(threeWay, animalTraining)
+
+                                   Output 18.12 shows the result of the first comparison, which shows us the effect of
+                                 removing the Training × Dance interaction: the likelihood ratio difference (or delta) is 8.6
+                                 (28.9 − 20.3) with 2 – 1 = 1 degrees of freedom. This difference is significant, at p = .003,
+                                 and therefore we cannot remove the Training × Dance interaction from the model without
+                                 the fit getting worse (in other words, this interaction is significant too).
+                                           Deviance df Delta(Dev) Delta(df) P(> Delta(Dev)
+                                 Model 1   28.91551 2
+                                 Model 2   20.30491 1    8.610596         1        0.00334
+                                 Saturated 0.00000 0 20.304911            1        0.00001
+                                 Output 18.12
+
+                                 6
+                                  Sometimes people say ‘What’s the delta?’ when they mean ‘What’s the difference?’ If you ever meet anyone who
+                                 says this, you’ll know what they mean (and you’ll know that they are a pretentious prig).
+
+
+
+
+18-Field_R-4368-Ch-18.indd 848                                                                                                                        29/02/2012 6:39:58 PM
+

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Interpretarea corectiilor de sfericitate si ajustarea gradelor de libertate</h2>
+  <p>Jane Superbrain Box 13.3 explica cum functioneaza corectiile: gradele de libertate sunt multiplicate cu estimarea epsilon, nu valoarea F. Se prezinta si dilema cand GG si HF dau rezultate diferite. Stevens recomanda media celor doua estimari.</p>
+
+  <div class="highlight-box">
+    <strong>Ajustarea df</strong>: df_model corectate = 3 * 0.533 = 1.599; df_eroare corectate = 21 * 0.533 = 11.19. F-ratio ramane 3.79 dar este testat cu df-urile corectate.
+  </div>
+
+  <div class="definition-box">
+    <strong>Media corectiilor</strong>: Cand GG si HF dau concluzii diferite, Stevens recomanda media estimarilor. In acest caz, media p-urilor = (.063 + .048)/2 = .056, sugerand nesemnificativitate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Corectiile de sfericitate modifica gradele de libertate, nu F-ratio. Cu grade de libertate mai mici, valoarea critica a lui F creste, facand mai dificila obtinerea semnificatiei. Aceasta este logica din spatele corectiilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pragul de .05 este arbitrar. O diferenta de .015 intre cele doua corectii duce la concluzii opuse, ceea ce subliniaza importanta raportarii marimii efectului si a intervalelor de incredere.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati intotdeauna estimarea epsilon impreuna cu rezultatele. Daca folositi corectia GG, scrieti: F(1.60, 11.19) = 3.79, p = .063. Includeti si marimea efectului pentru o interpretare completa.</p>
+    </div>
+  </div>
+</div>

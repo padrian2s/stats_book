@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Pachetele R si exemplul de regresie logistica binara -- datele Eel</h2>
+  <p>Pagina introduce pachetele necesare (car, mlogit) si exemplul practic: poate un anghila vindeca constipatia? Datele contin: Cured, Intervention, Duration.</p>
+
+  <div class="highlight-box">
+    <strong>Pachete R:</strong> car (recodificare variabile, VIF), mlogit (regresie logistica multinomiala). install.packages("car"); install.packages("mlogit"); library(car); library(mlogit).
+  </div>
+  <div class="highlight-box">
+    <strong>Datele Eel.dat:</strong> Variabile: Cured (vindecat / nevindecat), Intervention (interventie / fara tratament), Duration (zile de constipatie). Exemplu de regresie logistica binara cu variabila rezultat dicotomica.
+  </div>
+  <div class="highlight-box">
+    <strong>Pregatirea datelor:</strong> eelData &lt;- read.delim("eel.dat", header = TRUE). R importa variabilele text ca factori. Verificati nivelurile factorilor si recodificati cu relevel() daca este necesar.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exemplul practic foloseste date cu doua conditii (interventie vs. control) si un predictor continuu (durata). Pachetele car si mlogit extind functionalitatea de baza a R pentru diagnostice si regresie multinomiala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R ordoneaza automat nivelurile factorilor alfabetic. Aceasta poate produce o categorie de referinta neintuitiva. relevel() permite schimbarea categoriei de baza, ceea ce afecteaza interpretarea coeficientilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna nivelurile factorilor cu levels() inainte de analiza. Setati categoria de referinta logica: de obicei „control", „absent" sau „nu". Folositi: eelData$Cured &lt;- relevel(eelData$Cured, "Not Cured").</p>
+    </div>
+  </div>
+</div>

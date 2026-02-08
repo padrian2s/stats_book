@@ -1,0 +1,65 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                            211
+
+
+                For our advert example, our r = .87 becomes 1.33 with a standard error of .71.
+                  We can then transform this adjusted r into a z-score just as we have done for raw scores,
+                and for skewness and kurtosis values in previous chapters. If we want a z-score that rep-
+                resents the size of the correlation relative to a particular value, then we simply compute
+                a z-score using the value that we want to test against and the standard error. Normally
+                we want to see whether the correlation is different from 0, in which case we can subtract
+                0 from the observed value of r and divide by the standard error (in other words, we just
+                divide zr by its standard error):
+
+                            zr
+                     z=                                                                                  (6.6)
+                           SEzr
+
+
+                For our advert data this gives us 1.33/.71 = 1.87. We can look up this value of z (1.87)
+                in the table for the normal distribution in the Appendix and get the one-tailed probability
+                from the column labelled ‘Smaller Portion’. In this case the value is .0307. To get the two-
+                tailed probability we simply multiply the one-tailed probability value by 2, which gives us
+                .0614. As such the correlation is significant, p < .05, one-tailed, but not two-tailed.
+                   In fact, the hypothesis that the correlation coefficient is different from 0 is usually (R,
+                for example, does this) tested not using a z-score, but using a t-statistic with N − 2 degrees
+                of freedom, which can be directly obtained from r:
+
+                           r N −2
+                    tr =                                                                                 (6.7)
+                                 1 − r2
+
+                You might wonder then why I told you about z-scores, then. Partly it was to keep the dis-
+                cussion framed in concepts with which you are already familiar (we don’t encounter the
+                t-test properly for a few chapters), but also it is useful background information for the next
+                section.
+
+
+
+                  6.3.4.   Confidence intervals for r 3
+                Confidence intervals tell us something about the likely value (in this case of the correlation)
+                in the population. To understand how confidence intervals are computed for r, we need to
+                take advantage of what we learnt in the previous section about converting r to zr (to make
+                the sampling distribution normal), and using the associated standard errors. We can then
+                construct a confidence interval in the usual way. For a 95% confidence interval we have
+                (see section 2.5.2.1):
+
+
+                   lower boundary of confidence interval = X − (1.96 × SE)
+
+
+                   upper boundary of confidence interval = X + (1.96 × SE)
+
+
+                In the case of our transformed correlation coefficients these equations become:
+
+
+                   lower boundary of confidence interval = zr − (1.96 × SEzr )
+
+
+                   upper boundary of confidence interval = zr + (1.96 × SEzr )
+
+
+
+
+06-Field_R-4368-Ch-06.indd 211                                                                                    28/02/2012 6:03:07 PM
+

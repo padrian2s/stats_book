@@ -1,0 +1,66 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                                               35
+
+
+
+
+                                                                                                                  a straight (left) or curved (right) line. These graphs illus-
+                                                                                                                  trate how we can fit different types of models to the
+                                                                                                                  same data. In this case we can use a straight line to
+                                                                                                                  represent our data and it shows that the more chap-
+                                                                                                                  ters a person reads, the less their spiritual enrichment.
+                                                                                                                  However, we can also use a curved line to summarize
+                                                                                                                  the data and this shows that when most, or all, of the
+                                                                                                                  chapters have been read, spiritual enrichment seems
+                                                  JANE SUPERBRAIN 2.1
+                                                                                                                  to increase slightly (presumably because once the
+                                              Types of statistical models 1                                       book is read everything suddenly makes sense – yeah,
+                                                                                                                  as if!). Neither of the two types of model is necessarily
+                 As behavioural and social scientists, most of the models                                         correct, but it will be the case that one model fits the
+                 that we use to describe data tend to be linear models.                                           data better than another and this is why when we use
+                 For example, analysis of variance (ANOVA) and regres-                                            statistical models it is important for us to assess how
+                 sion are identical systems based on linear models                                                well a given model fits the data.
+                 (Cohen, 1968), yet they have different names and, in                                                 It’s possible that many scientific disciplines are pro-
+                 psychology at least, are used largely in different contexts                                      gressing in a biased way because most of the models
+                 due to historical divisions in methodology (Cronbach,                                            that we tend to fit are linear (mainly because books like
+                 1957).                                                                                           this tend to ignore more complex curvilinear models). This
+                     A linear model is simply a model that is based upon                                          could create a bias because most published scientific
+                 a straight line; this means that we are usually trying to                                        studies are ones with statistically significant results and
+                 summarize our observed data in terms of a straight                                               there may be cases where a linear model has been a
+                 line. Suppose we measured how many chapters of this                                              poor fit to the data (and hence the paper was not pub-
+                 book a person had read, and then measured their spiri-                                           lished), yet a non-linear model would have fitted the data
+                 tual enrichment. We could represent these hypotheti-                                             well. This is why it is useful to plot your data first: plots tell
+                 cal data in the form of a scatterplot in which each dot                                          you a great deal about what models should be applied
+                 represents an individual’s score on both variables (see                                          to data. If your plot seems to suggest a non-linear model
+                 section 4.5). Figure 2.3 shows two versions of such a                                            then investigate this possibility (which is easy for me to
+                 graph summarizing the pattern of these data with either                                          say when I don’t include such techniques in this book!).
+
+
+
+
+                                                                                                                                                                 FIGURE 2.3
+                                         50                                                              50                                                      A scatterplot of
+                                                                                                                                                                 the same data
+
+
+
+
+                   Spirtual Enrichment                                             Spirtual Enrichment
+                                         40                                                              40
+                                                                                                                                                                 with a linear
+                                                                                                                                                                 model fitted
+                                         30                                                              30
+                                                                                                                                                                 (left), and with a
+                                                                                                                                                                 non-linear model
+                                         20                                                              20
+                                                                                                                                                                 fitted (right)
+                                         10                                                              10
+
+                                         0                                                                0
+                                              0      2     4      6     8     10                              0      2        4       6        8       10
+                                                    Number of Chapters Read                                        Number of Chapters Read
+
+
+
+
+02-Field_R-4368-Ch-02.indd 35                                                                                                                                            29/02/2012 3:36:14 PM
+

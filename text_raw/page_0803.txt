@@ -1,0 +1,68 @@
+     768                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+       FIGURE 17.6               SD = Strongly Disagree, D = Disagree, N = Neither, A = Agree, SA = Strongly Agree
+       The R anxiety                                                                                SD         D          N          A        SA
+       questionnaire
+                                  1   Statistics make me cry                                                                               
+       (RAQ)
+                                      My friends will think I’m stupid for not being able to
+                                  2                                                                                                        
+                                      cope with R
+                                  3   Standard deviations excite me                                                                        
+                                      I dream that Pearson is attacking me with correlation
+                                  4                                                                                                        
+                                      coefficients
+                                  5   I don’t understand statistics                                                                        
+                                  6   I have little experience of computers                                                                
+                                  7   All computers hate me                                                                                
+                                  8   I have never been good at mathematics                                                                
+                                  9   My friends are better at statistics than me                                                          
+                                 10   Computers are useful only for playing games                                                          
+                                 11   I did badly at mathematics at school                                                                 
+                                      People try to tell you that R makes statistics easier to
+                                 12                                                                                                        
+                                      understand but it doesn’t
+                                      I worry that I will cause irreparable damage because of my
+                                 13                                                                                                        
+                                      incompetence with computers
+                                      Computers have minds of their own and deliberately go
+                                 14                                                                                                        
+                                      wrong whenever I use them
+                                 15   Computers are out to get me                                                                          
+                                 16   I weep openly at the mention of central tendency                                                     
+                                 17   I slip into a coma whenever I see an equation                                                        
+                                 18   R always crashes when I try to use it                                                                
+                                 19   Everybody looks at me when I use R                                                                   
+                                 20   I can’t sleep for thoughts of eigenvectors                                                           
+                                      I wake up under my duvet thinking that I am trapped under a
+                                 21                                                                                                        
+                                      normal distribution
+                                 22   My friends are better at R than I am                                                                 
+                                 23   If I am good at statistics people will think I am a nerd                                             
+
+
+
+
+                                 that you intend to measure. I have noticed that a lot of students become very stressed
+                                 about R. Therefore I wanted to design a questionnaire to measure a trait that I termed ‘R
+                                 anxiety’. I decided to devise a questionnaire to measure various aspects of students’ anxi-
+                                 ety towards learning R. I generated questions based on interviews with anxious and non-
+                                 anxious students and came up with 23 possible questions to include. Each question was a
+                                 statement followed by a five-point Likert scale ranging from ‘strongly disagree’ through
+                                 ‘neither agree nor disagree’ to ‘strongly agree’. The questionnaire is printed in Figure 17.6.
+                                    The questionnaire was designed to predict how anxious a given individual would be
+                                 about learning how to use R. What’s more, I wanted to know whether anxiety about R
+                                 could be broken down into specific forms of anxiety. In other words, what latent variables
+                                 contribute to anxiety about R? With a little help from a few lecturer friends I collected
+                                 2571 completed questionnaires (at this point it should become apparent that this example
+                                 is fictitious). The data are stored in the file RAQ.dat. Load this file into R and have a look
+                                 at the data. We know that in R, cases (or people’s data) are typically stored in rows and
+                                 variables are stored in columns and so this layout is consistent with past chapters. The sec-
+                                 ond thing to notice is that there are 23 variables labelled Q01 to Q23.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 768                                                                                                                     29/02/2012 5:58:57 PM
+

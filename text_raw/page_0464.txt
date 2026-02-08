@@ -1,0 +1,77 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                              429
+
+
+                   Let’s look at this method, and some variations, using an example. Some research has sug-
+                gested that children wearing superhero costumes might be more likely to harm themselves
+                because of the unrealistic impression of invincibility that these costumes could create.
+                For example, there are case studies of children reporting to hospital with severe injuries
+                because of falling from windows or trying ‘to initiate flight without having planned for
+                landing strategies’ (Davies, Surridge, Hole, & Munro-Davies, 2007). Having spent a lot
+                of my childhood dressed in various costumes, I can relate to the imagined power that it
+                bestows upon you; even now, I have been known to dress up as Fisher by donning a beard
+                and glasses and trailing a goat around on a lead in the hope that it might make me more
+                knowledgeable about statistics.
+                   Imagine that we wanted to see whether different types of superhero costumes led to
+                more severe injuries. We measured the severity of injury on a scale from 0 to 100 (0 = not
+                at all injured, 100 = dead), and made a note of the type of costume a child was wearing.
+                Let’s also entertain the possibility that children fell (probably because of trying to fly) into
+                four groups: Spiderman, Superman, the Hulk, and Teenage Mutant Ninja Turtles (let’s face
+                it, who wouldn’t want to dress up as a ninja turtle?). These entirely fabricated data are in
+                Superhero.dat. There is a task at the end of the chapter to analyse these data, but for now,
+                let’s look at comparing all of these groups; we would end up with the six comparisons
+                in Table 10.7. The table shows the unadjusted p-value that you get for each comparison.
+                The critical value of pcrit based on a Bonferroni correction for each comparison is the Type
+                I error rate divided by the number of comparisons, α/k = .05/6 = .0083. If the observed
+                p is smaller than the critical value then the comparison is significant (at α = .05). In this
+                case, there is a significant difference between ninja turtle and Superman costumes (because
+                .0000 is less than .0083) and between Superman and Hulk costumes (because .0014 is
+                smaller than .0083). In all other cases p is bigger than the critical value so the difference is
+                not significant.
+
+
+                Table 10.7 Critical values for p based on variations on Bonferroni (* indicates that a comparison
+                is significant)
+
+                                                      Bonferroni                        Holm            Benjamini–Hochberg
+
+                                           p
+                                                                 α
+                                                         pcrit = –
+                                                                 k           j
+                                                                                                α
+                                                                                        pcrit = –
+                                                                                                j         j
+                                                                                                                       ( )
+                                                                                                                        j
+                                                                                                                pcrit= – α
+                                                                                                                       k
+
+                    NT–Super             .0000        .0083          *      6       .0083           *    1     .0083         *
+
+                    Super–Hulk           .0014        .0083          *      5       .0100           *    2     .0167         *
+
+                    Spider–Super         .0127        .0083                 4       .0125                3     .0250         *
+
+                    NT–Spider            .0252        .0083                 3       .0167                4     .0333         *
+
+                    NT–Hulk              .1704        .0083                 2       .0250                5     .0417
+
+                    Spider–Hulk          .3431        .0083                 1       .0500                6     .0500
+
+
+
+                  There are various improvements that have been made to the Bonferroni correction over
+                the years and the general principle behind them is easy to understand so it’s worth explain-
+                ing. In an attempt to make the Bonferroni correction less conservative (i.e., to make it
+                better at detecting differences that actually exist), authors such as Hommel, Hochberg
+                and Holm5 have suggested stepped approaches (Hochberg, 1988; Holm, 1979; Hommel,
+
+                5
+                 Their names all begin with ‘Ho’, which I find a strange coincidence. If your surname begins with ‘Ho’ too,
+                beware: a life in multiple comparison research could await you.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 429                                                                                                   29/02/2012 6:16:55 PM
+

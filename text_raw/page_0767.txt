@@ -1,0 +1,63 @@
+     732                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Why might the univariate tests be non-significant
+                                                               when the multivariate tests were significant?
+
+
+
+                                    The reason for the anomaly in these data is simple: the multivariate test takes account
+                                 of the correlation between dependent variables, and so for these data it has more power
+                                 to detect group differences. With this knowledge in mind, the univariate tests are not par-
+                                 ticularly useful for interpretation, because the groups differ along a combination of the
+                                 dependent variables. To see how the dependent variables interact we need to carry out a
+                                 discriminant function analysis, which will be described in due course.
+
+
+
+                                  16.6.9.   Contrasts 3
+                                 I need to begin this section by reminding you that because the univariate ANOVAs were
+                                 both non-significant we should not interpret these contrasts. However, purely to give you
+                                 an example to follow for when your main analysis is significant, we’ll look at the contrasts.
+                                 The contrasts are not part of the MANOVA model, and so to generate the output for them
+                                 you have to create separate linear models for each outcome measure. This is basically the
+                                 same as doing a one-way ANOVA on each outcome measure. So, for Thoughts and Actions
+                                 we could create the following models using the aov() function (see Chapter 10):
+                                 actionModel<-lm(Actions ~ Group, data = ocdData)
+                                 thoughtsModel<-lm(Thoughts ~ Group, data = ocdData)
+
+                                 The first command creates a model, actionModel, based on predicting the variable Actions
+                                 from Group (Actions ~ Group) and the second command does much the same but predict-
+                                 ing Thoughts. We can get the contrast parameters by using summary.lm(), just as we did
+                                 in Chapter 10:
+                                 summary.lm(actionModel)
+                                 summary.lm(thoughtsModel)
+
+                                 In section 16.6.6 I suggested carrying out a contrast that compares each of the therapy groups
+                                 to the no-treatment control group. The results of these contrasts are shown in Output 16.7
+                                 (for Actions) and Output 16.8 (for Thoughts). The contrasts will be labelled helpfully if,
+                                 like I did, you set the contrasts manually and give them sensible names. The main thing to
+                                 notice (from the values of Pr(>|t|)) is that when we compare CBT to NT there are no sig-
+                                 nificant differences in thoughts (p = .104) or behaviours (p = .872), because both values are
+                                 above the .05 threshold. However, comparing BT to NT, there is no significant difference in
+                                 thoughts (p = .835) but there is a significant difference in behaviours between the groups (p
+                                 = .044, which is less than .05). This is a little unexpected because the univariate ANOVA for
+                                 behaviours was non-significant and so we would not expect there to be group differences.
+                                 Coefficients:
+                                                    Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)          5.0000     0.4346 11.504 6.47e-12 ***
+                                 GroupCBT_vs_NT      -0.1000     0.6146 -0.163    0.8720
+                                 GroupBT_vs_NT       -1.3000     0.6146 -2.115    0.0438 *
+                                 ---
+                                 Signif. codes:       0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                                 Output 16.7
+
+
+
+
+16-Field_R-4368-Ch-16.indd 732                                                                                                               29/02/2012 6:33:45 PM
+

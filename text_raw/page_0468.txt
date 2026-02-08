@@ -1,0 +1,56 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                  433
+
+
+
+                  10.6.1.   Packages for one-way ANOVA in R 1
+                There are several packages that we will use in this chapter. If you’re using R Commander
+                (see the next section) then you don’t need to worry: it will load everything it needs auto-
+                matically. If you’re using commands (which we recommend), you will need the packages
+                car (for Levene’s test), compute.es (for effect sizes) ggplot2 (for graphs), multcomp (for
+                post hoc tests), pastecs (for descriptive statistics), and WRS (for robust tests). If you do not
+                have these packages installed (some should be installed from previous chapters), you can
+                install them by executing the following commands:
+                install.packages("compute.es"); install.packages("car"); install.packages
+                ("ggplot2"); install.packages("multcomp"); install.packages("pastecs"); install.
+                packages("WRS", repos="http://R-Forge.R-project.org")
+
+                You then need to load these packages by executing these commands:
+                library(compute.es); library(car);                          library(ggplot2);   library(multcomp);
+                library(pastecs); library(WRS)
+
+
+
+
+                  10.6.2.   General procedure for one-way ANOVA 1
+                To conduct one-way ANOVA you should follow this general procedure:
+
+                    1 Enter data: obviously you need to enter your data.
+                    2 Explore your data: as with any analysis, it’s a good idea to begin by graphing your data
+                      and computing some descriptive statistics. You should also check distributional assump-
+                      tions and use Levene’s test to check for homogeneity of variance (see Chapter 5).
+                    3 Compute the basic ANOVA: you can then run the main analysis of variance.
+                      Depending on what you found in the previous step, you might need to run a robust
+                      version of the test.
+                    4 Compute contrasts or post hoc tests: having conducted the main ANOVA you can fol-
+                      low it up with either contrasts or post hoc tests. Again, the exact methods you choose
+                      will depend upon what you unearth in step 2.
+
+                   We will work through these steps in turn.
+
+
+
+
+                  10.6.3.   Entering data 1
+                As with the independent t-test, we need to enter the data into R using a coding variable to
+                specify to which of the three groups the data belong. So, the data must be entered in two
+                columns (one called dose which specifies how much Viagra the participant was given and
+                one called libido which indicates the person’s libido over the following week). The data
+                are in the file Viagra.dat, but I recommend entering them by hand to gain practice in data
+                entry. I have coded the grouping variable so that 1 = placebo, 2 = low dose and 3 = high
+                dose (see section 3.5.4.3).
+
+
+
+
+10-Field_R-4368-Ch-10.indd 433                                                                                       29/02/2012 6:16:58 PM
+

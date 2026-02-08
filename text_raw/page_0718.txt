@@ -1,0 +1,62 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                               683
+
+
+
+                bigger than 19.40, then it is significant. As you can see, all differences are below this value,
+                so we would have to conclude that none of the groups were significantly different.
+                  We can do all of these calculations using the kruskalmc() function from the pgirmess
+                package. You use this function in exactly the same way as the kruskal.test function, so for
+                the current example, we can do the post hoc tests by executing:
+                kruskalmc(Sperm ~ Soya, data = soyaData)
+
+                Output 15.12 shows the output of the function and, as you can see, it lists all of the pos-
+                sible pairs of groups, along with the critical difference that we calculated above, and the
+                absolute difference between mean ranks that we calculated in Table 15.4. Conveniently,
+                there is also a column labelled difference that tells us whether the observed difference
+                is greater than the critical difference (TRUE) or not (FALSE). In other words, it tells us
+                whether or not the difference is significant. In the current example, none of the differences
+                are bigger than the critical difference; hence they all say FALSE, which means that the dif-
+                ferences are all non-significant.
+                Multiple comparison test after Kruskal-Wallis
+                p.value: 0.05
+                Comparisons
+                                            obs.dif critical.dif difference
+                No Soya Meals-1 Soya Meal       2.2     19.38715      FALSE
+                No Soya Meals-4 Soya Meals      2.2     19.38715      FALSE
+                No Soya Meals-7 Soya Meals     19.0     19.38715      FALSE
+                1 Soya Meal-4 Soya Meals        0.0     19.38715      FALSE
+                1 Soya Meal-7 Soya Meals       16.8     19.38715      FALSE
+                4 Soya Meals-7 Soya Meals      16.8     19.38715      FALSE
+                Output 15.12
+
+                   One of the problems with comparing every group against all others is that we have to be
+                quite strict about accepting a difference as significant, otherwise we will inflate the Type I
+                error rate (section 10.2.1). To reduce this problem we could use more focused comparisons.
+                   In this example, we have a control group that had no soya meals. As such, a nice succinct
+                set of comparisons would be to compare each group against the control:
+
+                    MM   Test 1: one soya meal per week compared to no soya meals
+                    MM   Test 2: four soya meals per week compared to no soya meals
+                    MM   Test 3: seven soya meals per week compared to no soya meals
+
+                This results in three tests, rather than six, so these tests can be less strict than if we compare
+                all groups. Fortunately, we can implement this analysis using the kruskalmc() function by
+                using the cont option. This option takes the form of cont = ‘one-tailed’ or ‘two-tailed’
+                and, if included, will compare all levels against the first. Therefore, the only complication
+                is that we need to make sure that the no-soya group is the first level of the Soya factor.
+                Fortunately, we thought ahead and made the no-soya group the first level when we loaded/
+                entered the data into R; however, in other situations you can reorder factor levels if
+                necessary (see R’s Souls’ Tip 3.13). Therefore, to compare each group to the no-soya group
+                (using a two-tailed test) we simply execute:
+                kruskalmc(Sperm ~ Soya, data = soyaData, cont = 'two-tailed')
+
+                Note that the command is exactly the same as before, except that we have added cont =
+                ‘two-tailed’ to it, which will make it compare all groups to the first group only.
+                  Output 15.13 shows the results of this test. Note that we have only three tests now and
+                consequently our critical difference has decreased (the observed differences between the
+
+
+
+
+15-Field_R-4368-Ch-15.indd 683                                                                                       29/02/2012 6:32:48 PM
+

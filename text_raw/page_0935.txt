@@ -1,0 +1,64 @@
+     900                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: restructuredData
+                                        AIC      BIC     logLik
+                                   1872.891 1901.466 -929.4453
+
+                                 Random effects:
+                                  Formula: ~Time | Person
+                                  Structure: General positive-definite, Log-Cholesky parametrization
+                                             StdDev     Corr
+                                 (Intercept) 1.62767553 (Intr)
+                                 Time        0.04782877 -0.062
+                                 Residual    1.74812486
+
+                                 Correlation Structure: AR(1)
+                                  Formula: ~Time | Person
+                                  Parameter estimate(s):
+                                       Phi
+                                 0.2147812
+                                 Fixed effects: Life_Satisfaction ~ Time
+                                                 Value Std.Error DF      t-value p-value
+                                 (Intercept) 7.131470 0.21260192 322 33.54377          0
+                                 Time        -0.870087 0.07929275 322 -10.97310        0
+                                  Correlation:
+                                      (Intr)
+                                 Time -0.527
+
+                                 Standardized Within-Group Residuals:
+                                         Min          Q1         Med        Q3             Max
+                                 -2.08400991 -0.62083911 0.06392492 0.59512953      2.49161500
+
+                                 Number of Observations: 438
+                                 Number of Groups: 115
+                                 Output 19.19
+
+                                 Approximate 95% confidence intervals
+
+                                  Fixed effects:
+                                                 lower       est.      upper
+                                 (Intercept) 6.714162 7.1314700 7.5487782
+                                 Time        -1.025728 -0.8700874 -0.7144467
+                                 attr(,"label")
+                                 [1] "Fixed effects:"
+
+                                  Random Effects:
+                                   Level: Person
+                                                               lower        est.     upper
+                                 sd((Intercept))        1.314720e+00 1.62767553 2.0151263
+                                 sd(Time)               5.468419e-05 0.04782877 41.8327717
+                                 cor((Intercept),Time) -6.937502e-01 -0.06192455 0.6237635
+
+                                  Correlation structure:
+                                           lower      est.    upper
+                                 Phi 0.002025179 0.2147812 0.408935
+                                 attr(,"label")
+                                 [1] "Correlation structure:"
+
+
+
+
+19-Field_R-4368-Ch-19.indd 900                                                                                                29/02/2012 6:00:46 PM
+

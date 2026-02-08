@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Tabelul Esteticilor Opționale în ggplot2</h2>
+
+  <p>Pagina conține Tabelul 4.2 cu specificarea detaliată a esteticilor opționale: tipul liniei, dimensiunea, forma punctelor, culoarea și transparența.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 4.2 — Estetici opționale:</strong>
+    <ul>
+      <li><strong>Linetype:</strong> 1 = linie continuă (implicit), 2 = liniuțe, 3 = puncte, 4 = punct-liniuță, 5 = liniuță lungă, 6 = punct și liniuță lungă</li>
+      <li><strong>Size:</strong> valoare în mm (implicit 0.5). Valori mai mari = linii/puncte/text mai mari</li>
+      <li><strong>Shape:</strong> valori 0-25 pentru forme predefinite (0 = pătrat gol, 1 = cerc gol, 2 = triunghi gol, 15/16/17 = forme pline). Alternativ, un caracter între ghilimele (shape = "A")</li>
+      <li><strong>Colour:</strong> nume standard (colour = "Red") sau cod hexazecimal (colour = "#3366FF")</li>
+      <li><strong>Alpha:</strong> transparență de la 0 (complet transparent) la 1 (complet opac). Exemplu: alpha("Red", 0.5)</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Regula importantă:</strong> Esteticile specifice (valori fixe) pot fi setate doar la nivel de geom/strat. Esteticile bazate pe variabile pot fi setate atât la nivel de grafic, cât și la nivel de strat.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tabelul 4.2 este o referință practică esențială. Culorile pot fi specificate prin nume (simplu dar limitat) sau prin coduri hexazecimale (flexibil dar necesită cunoașterea sistemului RRGGBB). Transparența (alpha) este deosebit de utilă pentru grafice cu multe puncte suprapuse.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formele (shapes) 0-14 sunt goale (hollow), iar 15-25 sunt pline (filled). Formele pline acceptă estetica „fill" pentru culoarea de umplere, în timp ce formele goale folosesc doar „colour" pentru contur. Codurile hexazecimale RRGGBB permit milioane de culori diferite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pentru publicații în alb-negru, folosiți forme diferite (shape) și tipuri de linii (linetype) în loc de culori pentru a diferenția grupurile. Transparența (alpha) este esențială pentru scatterploturi dense — setați alpha = 0.3 sau 0.5 pentru a vedea zonele cu suprapunere mare de puncte.</p>
+    </div>
+  </div>
+</div>

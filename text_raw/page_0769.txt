@@ -1,0 +1,77 @@
+     734                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    The robust functions need the data to be in wide format rather than long (see Chapter 3).
+                                 Figure 16.7 shows the existing data format and how we need it to look (wide). Essentially we
+                                 want levels of the independent variable (Group) and outcome measures (Thoughts and Actions)
+                                 to be represented in different columns. The outcome measures are already spread across dif-
+                                 ferent columns (Thoughts and Actions), but the treatment group is differentiated by different
+                                 rows of data (rows 1–10 are those in a CBT group, rows 11–20 are the BT group, and so on).
+                                 Therefore, we need to take the rows representing people who were in the BT and NT groups
+                                 and shift them into columns alongside the columns currently labelled Thoughts and Actions.
+                                    We can do this restructuring using the melt() and cast() functions from the reshape pack-
+                                 age. To get the restructuring to work, we need to add a variable to our dataframe that
+                                 identifies the rows in the wide format. Notice in Figure 16.7 that the data are made up of
+                                 six chunks that represent the three treatment groups and the two outcome measures. We
+                                 want to move the chunks that are currently stacked on top of each other so that they are
+                                 beside each other (Figure 16.7). To do this, R needs to know what row a particular score
+                                 will end up in when we move each block of scores from the stacks into the columns. The
+                                 easiest approach is simply to create a variable (called row) that identifies within each chunk
+                                 the row number of a given score. In other words, it will be a value telling us whether the
+                                 score is the first, second, third, etc. score within the chunk. At the moment, the chunks are
+                                 stacked on top of each other, so we want a variable that is the sequence of numbers 1 to
+                                 10 repeated for the three different treatment groups (because they all contain 10 rows of
+                                 data). We can add this variable to the dataframe by executing:
+                                 ocdData$row<-rep(1:10, 3)
+
+                                 Executing this command creates a variable row in the dataframe ocdData, that is the numbers
+                                 1 to 10 repeated three times. The structure of the data will be the same as before – it’s just
+                                 that we have a new variable called row that identifies the scores within each treatment group.
+
+       FIGURE 16.7                                                                        Factor A: Treatment Group
+       Restructuring
+       the OCD data for
+                                       Group Actions Thoughts
+       robust MANOVA
+                                  1      CBT         5        14
+                                  2      CBT         5        11           C BT                        BT                          NT
+                                  3      CBT         4        16
+                                  4      CBT         4        13     Actions   Thoughts      Actions        Thoughts     Actions        Thoughts
+                                  5      CBT         5        12       5          14            4             14             4            13
+                                  6      CBT         3        14
+                                  7      CBT         7        12
+                                                                       5          11            4             15             5            15
+                                  8      CBT         6        15       4          16            1             13             5            14
+                                  9      CBT         6        16       4          13            1             14             4            14
+                                  10     CBT         4        11       5          12            4             15             6            13
+                                  11     BT          4        14       3          14            6             19             4            20
+                                  12     BT          4        15       7          12            5             13             7            13
+                                  13     BT          1        13       6          15            5             18             4            16
+                                  14     BT          1        14       6          16            2             14             6            14
+                                  15     BT          4        15       4          11            5             17             5            18
+                                  16     BT          6        19
+                                  17     BT          5        13
+                                  18     BT          5        18
+                                  19     BT          2        14
+                                  20     BT          5        17
+                                  21     NT          4        13
+                                  22     NT          5        15
+                                  23     NT          5        14
+                                  24     NT          4        14
+                                  25     NT          6        13
+                                  26     NT          4        20
+                                  27     NT          7        13
+                                  28     NT          4        16
+                                  29     NT          6        14
+                                  30     NT          5        18
+
+
+
+
+                                              Original Data                                   Restructured Data
+
+
+
+
+16-Field_R-4368-Ch-16.indd 734                                                                                                                     29/02/2012 6:33:47 PM
+

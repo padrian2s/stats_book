@@ -1,0 +1,71 @@
+     516                                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                                 12.5.5.   Exploring the data 2
+                                 As ever, we’ll look at some graphs first. Let’s start with the means across the different
+                                 conditions.
+
+
+
+                                                                               SELF-TEST
+
+                                                                               ü Use ggplot2 to plot a line graph (with error bars)
+                                                                                 of the attractiveness of the date with alcohol
+                                                                                 consumption on the x-axis and different-coloured
+                                                                                 lines to represent males and females.
+
+
+
+                                 The resulting plot (shown later in the chapter in Figure 12.8) is what is known as an inter-
+                                 action graph. These graphs are useful for interpreting significant interaction effects (should
+                                 the analysis throw one up).
+                                   We can also look at boxplots for attractiveness scores for men and women at each level
+                                 of alcohol consumption.
+
+
+
+                                                                               SELF-TEST
+
+                                                                               ü Use ggplot2 to plot boxplots of the attractiveness of
+                                                                                 the date at each level of alcohol consumption on the
+                                                                                 x-axis and different panels to represent males and
+                                                                                 females.
+
+
+
+                                 Figure 12.5 shows boxplots for these data. For females, the median score (the horizontal
+                                 line in the middle of each box) does not change much across the doses of alcohol, and also
+                                 the spread of their scores is relatively narrow; however, for males, the spread of scores is
+                                 wider than for females, and the median attractiveness seems to fall dramatically after 4 pints.
+
+
+        FIGURE 12.5                                                           Female                                             Male
+        Boxplots of the
+                                                                  80
+        beer-goggles data
+
+
+
+
+                                 Mean Attactiveness of Date (%)
+                                                                  70
+
+                                                                  60
+
+                                                                  50
+
+                                                                  40
+
+                                                                  30
+
+                                                                  20
+
+                                                                       None   2 Pints       4 Pints          None              2 Pints               4 Pints
+                                                                                              Alcohol Consumption
+
+
+
+
+12-Field_R-4368-Ch-12.indd 516                                                                                                                                   29/02/2012 6:31:31 PM
+

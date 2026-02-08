@@ -1,0 +1,59 @@
+     190                                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                             Homogeneity of variance
+
+
+
+            ·	Homogeneity of variance is the assumption that the spread of scores is roughly equal in different groups of cases, or more
+               generally that the spread of scores is roughly equal at different points on the predictor variable.
+            · When comparing groups, this assumption can be tested with Levene’s test.
+            · If Levene’s test is significant (Pr (>F) in the R output is less than .05) then the variances are significantly different in different
+               groups.
+            · Otherwise, homogeneity of variance can be assumed.
+            · The variance ratio is the largest group variance divided by the smallest. This value needs to be smaller than the critical values
+               in Figure 5.8.
+            · Warning: In large samples Levene’s test can be significant even when group variances are not very different. Therefore, it
+               should be interpreted in conjunction with the variance ratio.
+
+
+
+
+                                 5.8. Correcting problems in the data 2
+                                 The previous section showed us various ways to explore our data; we saw how to look for
+                                 problems with our distribution of scores and how to detect heterogeneity of variance. In
+                                 Chapter 4 we also discovered how to spot outliers in the data. The next question is what
+                                 to do about these problems.
+
+
+
+
+                                  5.8.1.   Dealing with outliers 2
+                                 If you detect outliers in the data there are several options for reducing the impact of these
+                                 values. However, before you do any of these things, it’s worth checking that the data have
+                                 been entered correctly for the problem cases. If the data are correct then the three main
+                                 options you have are:
+                                   1 Remove the case: This entails deleting the data from the person who contributed the
+                                     outlier. However, this should be done only if you have good reason to believe that
+                                     this case is not from the population that you intended to sample. For example, if
+                                     you were investigating factors that affected how much cats purr and one cat didn’t
+                                     purr at all, this would likely be an outlier (all cats purr). Upon inspection, if you dis-
+                                     covered that this cat was actually a dog wearing a cat costume (hence why it didn’t
+                                     purr), then you’d have grounds to exclude this case because it comes from a different
+                                     population (dogs who like to dress as cats) than your target population (cats).
+                                   2 Transform the data: Outliers tend to skew the distribution and, as we will see in the
+                                     next section, this skew (and, therefore, the impact of the outliers) can sometimes be
+                                     reduced by applying transformations to the data.
+                                   3 Change the score: If transformation fails, then you can consider replacing the score.
+                                     This on the face of it may seem like cheating (you’re changing the data from what
+                                     was actually corrected); however, if the score you’re changing is very unrepresenta-
+                                     tive and biases your statistical model anyway then changing the score is the lesser of
+                                     two evils! There are several options for how to change the score:
+
+
+
+
+05-Field_R-4368-Ch-05.indd 190                                                                                                                              29/02/2012 5:54:09 PM
+

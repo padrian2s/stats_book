@@ -1,0 +1,61 @@
+     832                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 affection but didn’t dance (this expected value is 114 – see Table 18.1). Therefore, the equa-
+                                 tion becomes (I’ve used the shorthand of A for affection, F for food, Y for yes, and N for no):
+
+                                   ln(OA,N ) = b0 + (b1 × 1) + (b2 × 1) + (b3 × 1)
+                                   ln(OA,N ) = b0 + b1 + b2 + b3
+                                   ln(OA,N ) = ln(OF,Y ) + (ln(OA,Y ) − ln(OF,Y )) + (ln(OF,N ) − ln(OF,Y )) + b3
+                                   ln(OA,N ) = ln(OA,Y ) + ln(OF,N ) − ln(OF,Y ) + b3
+                                          b3 = ln(OA,N ) − ln(OF,N ) + ln(OF,Y ) − ln(OA,Y )
+                                             = ln(114) − ln(10) + ln(28) − ln(48)
+                                             = 1.895
+
+                                 So, b3 in the model really compares the difference between affection and food when the
+                                 cats didn’t dance to the difference between food and affection when the cats did dance.
+                                 Put another way, it compares the effect of Training when cats didn’t dance to the effect of
+                                 Training when they did dance.
+                                   The final model is therefore:
+
+                                   ln(Oij ) = 3.332 + 0.539Training − 1.029Dance + 1.895Interaction + ln(εij )
+
+
+                                 The important thing to note here is that everything is exactly the same as factorial ANOVA
+                                 except that we dealt with log-transformed values (in fact compare this section to section
+                                 12.3 to see just how similar everything is). In case you still don’t believe me that this works
+                                 as a general linear model, I’ve prepared a file called CatRegression.dat, which contains the
+                                 two variables Dance (0 = no, 1 = yes) and Training (0 = food, 1 = affection) and the inter-
+                                 action (Interaction). There is also a variable called Observed that contains the observed
+                                 frequencies in Table 18.1 for each combination of Dance and Training. Finally, there is a
+                                 variable called LnObserved, which is the natural logarithm of these observed frequencies
+                                 (remember that throughout this section we’ve dealt with the log observed values).
+
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Run a multiple regression analysis using
+                                                               CatRegression.dat with LnObserved as the
+                                                               outcome, and Training, Dance and Interaction as
+                                                               your three predictors.
+
+
+
+                                    Output 18.4 shows the resulting coefficients table from this regression. The important
+                                 thing to note is that the constant, b0, is 3.332 as calculated above, the beta value for type
+                                 of training, b1, is 0.539 and for dance, b2, is -1.030, both of which are within rounding
+                                 error of what was calculated above. Also the coefficient for the interaction, b3, is 1.895 as
+                                 predicted. There is one interesting point, though: all of the standard errors are zero (or
+                                 very, very close to zero), or, put differently, there is no error at all in this model (which is
+                                 also why there are no significance tests). This is because the various combinations of coding
+                                 variables completely explain the observed values. This is known as a saturated model, and I
+                                 will return to this point later, so bear it in mind. For the time being, I hope this convinces
+                                 you that chi-square can be conceptualized as a linear model.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 832                                                                                                                  29/02/2012 6:39:52 PM
+

@@ -1,0 +1,61 @@
+       56                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                           the difference is positive or negative. Assuming there is a positive difference or
+               Why do you need             relationship (reading this book makes you want to kill me), then to detect this
+                  two tails?
+                                           difference we have to take account of the fact that the mean for readers is bigger
+                                           than for non-readers (and so derive a positive test statistic). However, if we’ve
+                                           predicted incorrectly and actually reading this book makes readers want to kill
+                                           me less then the test statistic will actually be negative.
+                                              What are the consequences of this? Well, if at the .05 level we needed to get a
+                                           test statistic bigger than say 10 and the one we get is actually −12, then we would
+                                           reject the hypothesis even though a difference does exist. To avoid this we can
+                                           look at both ends (or tails) of the distribution of possible test statistics. This means
+                                           we will catch both positive and negative test statistics. However, doing this has a
+                                           price because to keep our criterion probability of .05 we have to split this prob-
+                                           ability across the two tails: so we have .025 at the positive end of the distribution
+                                and .025 at the negative end. Figure 2.10 shows this situation – the tinted areas are the areas
+                                above the test statistic needed at a .025 level of significance. Combine the probabilities (i.e.,
+                                add the two tinted areas together) at both ends and we get .05, our criterion value. Now if
+                                we have made a prediction, then we put all our eggs in one basket and look only at one end
+                                of the distribution (either the positive or the negative end, depending on the direction of the
+                                prediction we make). So, in Figure 2.10, rather than having two small tinted areas at either
+                                end of the distribution that show the significant values, we have a bigger area (the lined
+                                area) at only one end of the distribution that shows significant values. Consequently, we can
+                                just look for the value of the test statistic that would occur by chance with a probability of
+                                .05. In Figure 2.10, the lined area is the area above the positive test statistic needed at a .05
+                                level of significance. Note on the graph that the value that begins the area for the .05 level
+                                of significance (the lined area) is smaller than the value that begins the area for the .025 level
+                                of significance (the tinted area). This means that if we make a specific prediction then we
+                                need a smaller test statistic to find a significant result (because we are looking in only one
+                                tail of the distribution), but if our prediction happens to be in the wrong direction then we’ll
+                                miss out on detecting the effect that does exist. In this context it’s important to remember
+                                what I said in Jane Superbrain Box 2.4: you can’t place a bet or change your bet when the
+                                tournament is over. If you didn’t make a prediction of direction before you collected the
+                                data, you are too late to predict the direction and claim the advantages of a one-tailed test.
+
+
+
+                                 2.6.3.   Type I and Type II errors 1
+                                We have seen that we use test statistics to tell us about the true state of the world (to a cer-
+                                tain degree of confidence). Specifically, we’re trying to see whether there is an effect in our
+                                population. There are two possibilities in the real world: there is, in reality, an effect in the
+                                population, or there is, in reality, no effect in the population. We have no way of knowing
+                                which of these possibilities is true; however, we can look at test statistics and their associated
+                                probability to tell us which of the two is more likely. Obviously, it is important that we’re as
+                                accurate as possible, which is why Fisher originally said that we should be very conservative
+                                and only believe that a result is genuine when we are 95% confident that it is – or when
+                                there is only a 5% chance that the results could occur if there was not an effect (the null
+                                hypothesis is true). However, even if we’re 95% confident there is still a small chance that
+                                we get it wrong. In fact there are two mistakes we can make: a Type I and a Type II error. A
+                                Type I error occurs when we believe that there is a genuine effect in our population, when in
+                                fact there isn’t. If we use Fisher’s criterion then the probability of this error is .05 (or 5%)
+                                when there is no effect in the population – this value is known as the α-level. Assuming there
+                                is no effect in our population, if we replicated our data collection 100 times we could expect
+
+
+
+
+02-Field_R-4368-Ch-02.indd 56                                                                                                                 29/02/2012 3:36:30 PM
+

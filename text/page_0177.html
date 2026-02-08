@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Histograme — Detectarea Problemelor în Date</h2>
+
+  <p>Pagina introduce histogramele ca instrument de detectare a problemelor în date și prezintă exemplul practic al studiului despre igiena la festivalul Download.</p>
+
+  <div class="highlight-box">
+    <strong>Exerciții de auto-testare:</strong> Crearea de grafice cu datele Facebook — linie colorată pe tip de rating, strat cu puncte, etichete pe axe.
+  </div>
+
+  <div class="definition-box">
+    <strong>Histogramă:</strong> Un grafic care arată distribuția de frecvență a unei variabile — câte observații cad în fiecare interval (bin) al variabilei.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplul practic:</strong> Un biolog a măsurat igiena a 810 participanți la festivalul Download pe parcursul a 3 zile. Scor de igienă: 0 (miros extrem de neplăcut) la 4 (miros de trandafiri proaspeți).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Încărcarea datelor:</strong>
+    <code>festivalData &lt;- read.delim("DownloadFestival.dat", header = TRUE)</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Histogramele sunt instrumente fundamentale pentru examinarea distribuției unei singure variabile. Ele pot dezvălui: forma distribuției (normală, asimetrică), prezența outlierilor, și potențiale erori de introducere a datelor. Exemplul festivalului Download va demonstra toate aceste utilizări.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Histogramele au fost introduse în Capitolul 1 ca concept. Acum învățăm să le creăm în R. Exemplul este ales strategic: datele au un outlier evident (un scor de 20 pe o scală de 0-4) și o distribuție care probabil deviază de la normalitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Crearea histogramelor ar trebui să fie primul pas în orice analiză. Ele pot identifica: (1) erori de introducere a datelor (valori imposibile), (2) outlieri (valori extreme dar posibile), (3) distribuții non-normale care necesită transformări sau teste nonparametrice.</p>
+    </div>
+  </div>
+</div>

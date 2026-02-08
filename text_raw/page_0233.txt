@@ -1,0 +1,64 @@
+     198                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 we try to divide 1 by 0 then we’ll get an error message (you can’t divide by 0). As such
+                                 we need to add a constant to our variable just as we did for the log transformation. Any
+                                 constant will do, but 1 is a convenient number for these data. We could use a name such as
+                                 recday1, and to create this variable we would execute:
+                                 dlf$recday1 <- 1/(dlf$day1 + 1)
+
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Repeat this process for day2 and day3. Plot
+                                                              histograms of the transformed scores for all three
+                                                              days.
+
+
+
+
+                                 5.8.3.5. The ifelse() function in R 2
+                                 The ifelse() function is used to create a new variable, or change an old variable, depending
+                                 on some other values. This function takes the general form:
+                                 ifelse(a conditional argument, what happens if the argument is TRUE, what
+                                 happens if the argument if FALSE)
+
+                                 This function needs three arguments: a conditional argument to test, what to do if the test
+                                 is true, and what to do if the test is false. Let’s use the original data where there was an
+                                 outlier in the day1 hygiene score. We can detect this outlier because we know that the high-
+                                 est score possible on the scale was 4. Therefore, we could set our conditional argument to
+                                 be dlf$day1 > 4, which means we’re saying ‘if the value of day1 is greater than 4 then …’.
+                                 The rest of the function tells it what to do, for example, we might want to set it to missing
+                                 (NA) if the score is over 4, but keep it as the old score if the score is not over 4. In which
+                                 case we could execute this command:
+                                 dlf$day1NoOutlier <- ifelse(dlf$day1 > 4, NA, dlf$day1)
+
+                                 This command creates a new variable called day1NoOutlier which takes the value NA if
+                                 day1 is greater than 4, but is the value of day1 if day1 is less than 4:
+
+
+
+                                                                                  If yes, then the
+                                                                                 new variable is set
+                                                                                  to NA (Missing)
+
+
+
+
+                                            dlf$day1NoOutlier <–ifelse(dlf$day1 > 5, NA, dlf$day1)
+
+
+
+
+                                                                                             If no, then the new
+                                                                       Test is day1          variable is set to be
+                                                                      greater than 5?          the value of the
+                                                                                                 old variable
+
+
+
+
+05-Field_R-4368-Ch-05.indd 198                                                                                                              29/02/2012 5:54:14 PM
+

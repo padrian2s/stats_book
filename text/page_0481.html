@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Rezultatele contrastelor planificate si analiza de trend</h2>
+  <p>Pagina prezinta Output 10.9 cu rezultatele contrastelor planificate si incepe explicarea analizei de trend cu contr.poly().</p>
+
+  <div class="highlight-box">
+    <strong>Output 10.9 - Contraste planificate</strong>:
+    (Intercept) = 3.4667 (media mare), p < .001***;
+    dose1 (Contrast 1: experimental vs. control) = 0.6333, t(12) = 2.474, p = .029*;
+    dose2 (Contrast 2: high vs. low) = 0.9000, t(12) = 2.029, p = .065.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea cu teste unilaterale</strong>:
+    Contrast 1: p unilateral = .029/2 = .015 - Viagra creste semnificativ libidoul fata de placebo;
+    Contrast 2: p unilateral = .065/2 = .033 - Doza mare creste semnificativ libidoul fata de doza mica.
+    Ambele semnificative cu test unilateral!
+  </div>
+
+  <div class="highlight-box">
+    <strong>Analiza de trend</strong>:
+    contrasts(viagraData$dose) <- contr.poly(3);
+    viagraTrend <- aov(libido ~ dose, data = viagraData);
+    summary.lm(viagraTrend) - pentru a vedea trendurile.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele planificate reveleaza ca: (1) grupurile experimentale au libidou semnificativ mai mare decat placebo; (2) doza mare creste libidoul mai mult decat doza mica (semnificativ doar cu test unilateral). Aceasta subliniaza importanta ipotezelor directionale formulate a priori. Analiza de trend va testa daca exista un trend liniar sau quadratic in date.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Contrastele sunt raportate ca teste t cu gradele de libertate reziduale ale ANOVA. Testele unilaterale sunt permise cand avem ipoteze directionale formulate inainte de colectarea datelor. Fara ipoteze directionale, contrast 2 ar fi nesemnificativ (p bilateral = .065). Aceasta arata puterea formularii ipotezelor a priori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportare: "Contrastele planificate au aratat ca Viagra creste semnificativ libidoul comparativ cu placebo, t(12) = 2.47, p < .05, si ca doza mare creste semnificativ libidoul comparativ cu doza mica, t(12) = 2.03, p < .05 (unilateral)."</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="page-content">
+  <h2>Pearson în R — Pregătirea Datelor și Selecția Variabilelor</h2>
+  <p>Pagina arată cum se pregătesc datele pentru corelația Pearson în R: examinarea dataframe-ului, excluderea variabilelor non-numerice și selectarea variabilelor de interes.</p>
+  <div class="highlight-box">
+    <strong>Exemplu de date (Exam Anxiety):</strong>
+    Dataframe-ul conține: Code (ID participant), Revise (ore de studiu), Exam (nota %), Anxiety (scor anxietate) și Gender. Variabilele Code și Gender nu sunt utile numeric pentru corelație.
+  </div>
+  <div class="highlight-box">
+    <strong>Două metode de selecție a variabilelor:</strong>
+    <ul>
+      <li>Crearea unui nou dataframe cu variabilele de interes (secțiunea 3.9.1)</li>
+      <li>Specificarea subsetului direct în comanda cor()</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Un pas practic esențial: înainte de a calcula corelații, trebuie să verificați tipul fiecărei variabile. Variabilele categoriale (Gender) și identificatorii (Code) nu au sens în corelația Pearson. Includerea lor accidentală poate produce erori sau rezultate fără sens.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Selecția variabilelor în R se face prin indexare: examData[, c("Exam", "Anxiety", "Revise")] selectează doar coloanele specificate. Aceasta este o abilitate fundamentală în R care se aplică nu doar la corelații, ci la orice analiză statistică.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Creați un dataframe separat cu variabilele numerice de interes: examData2 <- examData[, c("Exam", "Anxiety", "Revise")]. Acest pas simplu previne erori și face codul mai clar. Folosiți str() pentru a verifica tipurile variabilelor.</p></div>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                                     181
+
+
+                hist.numeracy.duncetown <- ggplot(dunceData, aes(numeracy)) + opts(legend.
+                position = "none") + geom_histogram(aes(y = ..density..), fill = "white",
+                colour = "black", binwidth = 1) + labs(x = "Numeracy Score", y = "Density")
+                +   stat_function(fun=dnorm,   args=list(mean  =   mean(dunceData$numeracy,
+                na.rm = TRUE), sd = sd(dunceData$numeracy, na.rm = TRUE)), colour = "blue",
+                size=1)
+                hist.numeracy.duncetown
+
+                Compare this code with that in section 5.5.1; note that it is exactly the same, but we have
+                used the dunceData dataframe instead of using the whole data set.7 We could create the
+                same plot for the Sussex University students by simply using sussexData in place of dunce-
+                Data in the command.
+                  We could repeat these commands for the exam scores by replacing ‘numeracy’ with
+                ‘exam’ throughout the commands above (this will have the effect of plotting exam scores
+                rather than numeracy scores). Figure 5.4 shows the histograms of exam scores and numer-
+                acy split according to the university attended. The first interesting thing to note is that for
+
+
+                                           Duncetown University                                        Sussex University              FIGURE 5.4
+                                                                                                                                      Distributions
+                          0.005                                                                                                       of exam and
+                                                                                      0.06                                            numeracy scores
+                          0.004                                                                                                       for Duncetown
+                                                                                      0.05                                            University and
+                          0.003                                                                                                       Sussex University
+                                                                                      0.04
+
+                Density                                                     Density
+                                                                                                                                      students
+                                                                                      0.03
+                          0.002
+                                                                                      0.02
+                          0.001
+                                                                                      0.01
+
+                          0.000                                                       0.00
+                                      20       30     40   50    60                              60        70     80    90      100
+                                           First Year Exam Score                                      First Year Exam Score
+
+
+
+
+                           0.20                                                       0.15
+
+
+                           0.15
+
+
+                Density                                                     Density
+                                                                                      0.10
+
+                           0.10
+
+                                                                                      0.05
+                           0.05
+
+
+                           0.00                                                       0.00
+                                  0        2      4     6       8     10                     0   2      4   6    8   10    12   14
+                                               Numeracy Score                                           Numeracy Score
+
+
+                7
+                 Note that I have included ‘binwidth = 1’ (see Chapter 4) for the numeracy scores because it makes the result-
+                ing plot look better; for the other variables this option can be excluded because the default bin width produces
+                nice-looking plots.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 181                                                                                                               29/02/2012 5:54:04 PM
+

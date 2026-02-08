@@ -1,0 +1,61 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                            697
+
+
+                he seemingly vanishes and reappears at will: I go to find clothes in my wardrobe and notice
+                a ginger face peering out at me, I put my pants in the laundry basket and he looks up at me
+                from a pile of smelly socks, I go to have a bath and he’s sitting in it, and I shut the bedroom
+                door yet wake up to find him asleep next to me. His best vanishing act was a few years
+                ago when I moved house. He’d been locked up in his travel basket (which he hates) during
+                the move, so once we were in our new house I thought I’d let him out as soon as possible.
+                I found a quiet room, checked the doors and windows to make sure he couldn’t escape,
+                opened the basket, gave him a cuddle and left him to get to know his new house. When I
+                returned five minutes later, he was gone. The door had been shut, the windows closed and
+                the walls were solid (I checked). He had literally vanished into thin air and he didn’t even
+                leave behind his smile. Before his dramatic disappearance, Fuzzy had stopped my suicidal
+                tendencies, and there is lots of research showing that having a pet is good for your mental
+                health. If you wanted to test this you could compare people with pets against those without
+                to see if they had better mental health. However, the term mental health covers a wide range
+                of concepts, including (to name a few) anxiety, depression, general distress and psychosis.
+                As such, we have four outcome measures and all the tests we have encountered allow us to
+                look at one. Fear not, when we want to compare groups on several outcome variables we
+                can extend ANOVA to become MANOVA. That’s what this chapter is all about.
+
+
+
+                16.2. When to use MANOVA 2
+                Over Chapters 9–14, we have seen how the general linear model (GLM) can be
+                used to detect group differences on a single dependent variable. However, there               What is MANOVA?
+
+                may be circumstances in which we are interested in several dependent variables,
+                and in these cases the simple ANOVA model is inadequate. Instead, we can use an
+                extension of this technique known as multivariate analysis of variance (or MANOVA).
+                MANOVA can be thought of as ANOVA for situations in which there are several
+                dependent variables. The principles of ANOVA extend to MANOVA in that we
+                can use MANOVA when there is only one independent variable or when there are
+                several, we can look at interactions between independent variables, and we can
+                even do contrasts to see which groups differ from each other. ANOVA can be used
+                only in situations in which there is one dependent variable (or outcome) and so is known as
+                a univariate test (univariate quite obviously means ‘one variable’); MANOVA is designed to
+                look at several dependent variables (outcomes) simultaneously and so is a multivariate test
+                (multivariate means ‘many variables’). This chapter will explain some basics about MANOVA
+                for those of you who want to skip the fairly tedious theory sections and just get on with the
+                test. However, for those who want to know more there is a fairly lengthy theory section to
+                try to explain the workings of MANOVA. We then look at an example using R and see how
+                the output from MANOVA can be interpreted. This leads us to look at another statistical test
+                known as discriminant function analysis.
+
+
+
+                16.3. Introduction: similarities to
+                and differences from ANOVA 2
+                If we have collected data about several dependent variables then we could simply conduct a
+                separate ANOVA for each dependent variable (and if you read research articles you’ll find
+                that it is not unusual for researchers to do this). Think back to Chapter 10, and you should
+                remember that a similar question was posed regarding why ANOVA was used in prefer-
+                ence to multiple t-tests. The reason why MANOVA is used instead of multiple ANOVAs is
+
+
+
+
+16-Field_R-4368-Ch-16.indd 697                                                                                        29/02/2012 6:33:23 PM
+

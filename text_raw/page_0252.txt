@@ -1,0 +1,61 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                            217
+
+
+                    MM   method enables you to specify whether you want “pearson”, “spearman” or “kend-
+                         all” correlations (note that all are written in lower case). If you want more than one
+                         type you can specify a list using the c() function; for example, c(“pearson”, “spear-
+                         man”) would produce both types of correlation coefficients.
+
+                If we stick with our exam anxiety data, then we could get Pearson correlations between all
+                variables by specifying the dataframe (examData):
+                cor(examData, use = "complete.obs", method = "pearson")
+
+                If we want a single correlation between a pair of variables (e.g., Exam and Anxiety) then
+                we’d specify both variables instead of the dataframe:
+                cor(examData$Exam, examData$Anxiety, use = "complete.obs", method = "pearson")
+
+                We can get a different type of correlation (e.g., Kendall’s tau) by changing the method
+                command:
+                cor(examData$Exam, examData$Anxiety, use = "complete.obs", method = "kendall")
+
+                We can also change how we deal with missing values, for example, by asking for pairwise
+                exclusion:
+                cor(examData$Exam,               examData$Anxiety,      use     =    "pairwise.complete.obs",
+                method = "kendall")
+
+
+
+
+                                 R ’ s S o u l s ’ T i p 6 .1    Exclude cases pairwise or listwise? 1
+
+
+                    As we discover various functions in this book, many of them have options that determine how missing data are
+                    handled. Sometimes we can decide to exclude cases ‘pairwise’ or ‘listwise’. Listwise means that if a case has
+                    a missing value for any variable, then they are excluded from the whole analysis. So, for example, in our exam
+                    anxiety data if one of our students had reported their anxiety and we knew their exam performance but we didn’t
+                    have data about their revision time, then their data would not be used to calculate any of the correlations: they
+                    would be completely excluded from the analysis. Another option is to exclude cases on a pairwise basis, which
+                    means that if a participant has a score missing for a particular variable or analysis, then their data are excluded
+                    only from calculations involving the variable for which they have no score. For our student about whom we don’t
+                    have any revision data, this means that their data would be excluded when calculating the correlation between
+                    exam scores and revision time, and when calculating the correlation between exam anxiety and revision time;
+                    however, the student’s scores would be included when calculating the correlation between exam anxiety and
+                    exam performance because for this pair of variables we have both of their scores.
+
+
+
+                   The function rcorr() is fairly similar to cor(). It takes the general form:
+                rcorr(x,y, type = "correlation type")
+
+                in which:
+
+                    MM   x is a numeric variable or matrix.
+                    MM   y is another numeric variable (does not need to be specified if x above is a matrix).
+                    MM   type enables you to specify whether you want “pearson” or “spearman” correlations.
+                         If you want both you can specify a list as c(“pearson”, “spearman”).
+
+
+
+
+06-Field_R-4368-Ch-06.indd 217                                                                                                   28/02/2012 6:03:11 PM
+

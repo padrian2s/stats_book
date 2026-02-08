@@ -1,0 +1,62 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                              261
+
+
+
+                7.6. Multiple regression: the basics 2
+                To summarize what we have learnt so far, in simple linear regression the out-
+                                                                                                                 What is the difference
+                come variable Y is predicted using the equation of a straight line (equation (7.2)).
+                                                                                                                 between simple and
+                Given that we have collected several values of Y and X, the unknown parameters                   multiple regression?
+                in the equation can be calculated. They are calculated by fitting a model to the
+                data (in this case a straight line) for which the sum of the squared differences
+                between the line and the actual data points is minimized. This method is called
+                the method of least squares. Multiple regression is a logical extension of these
+                principles to situations in which there are several predictors. Again, we still use
+                our basic equation:
+
+                    outcomei = (model) + errori
+
+                but this time the model is slightly more complex. It is basically the same as for simple
+                regression except that for every extra predictor you include, you have to add a coefficient;
+                so, each predictor variable has its own coefficient, and the outcome variable is predicted
+                from a combination of all the variables multiplied by their respective coefficients plus a
+                residual term (see equation (7.9) – the brackets aren’t necessary, they’re just to make the
+                connection to the general equation above):
+
+
+                    Yi = (b0 + b1 X1i + b2 X 2 i + … + bn X ni ) + ε i                                       (7.9)
+
+                Y is the outcome variable, b1 is the coefficient of the first predictor (X1), b2 is the coefficient
+                of the second predictor (X2), bn is the coefficient of the nth predictor (Xni), and εi is the dif-
+                ference between the predicted and the observed value of Y for the ith participant. In this
+                case, the model fitted is more complicated, but the basic principle is the same as simple
+                regression. That is, we seek to find the linear combination of predictors that correlate
+                maximally with the outcome variable. Therefore, when we refer to the regression model in
+                multiple regression, we are talking about a model in the form of equation (7.9).
+
+
+
+                  7.6.1. An example of a multiple regression model 2
+                Imagine that our recording company executive was interested in extending his model of
+                album sales to incorporate another variable. We know already that advertising accounts for
+                33% of variation in album sales, but a much larger 67% remains unexplained. The record
+                executive could measure a new predictor in an attempt to explain some of the unexplained
+                variation in album sales. He decides to measure the number of times the album is played
+                on Radio 1 (the UK’s biggest national radio station) during the week prior to release. The
+                existing model that we derived using R (see equation (7.7)) can now be extended to include
+                this new variable (airplay):
+
+                   Album Salesi = (b0 + b1 advertising budgeti + b2 airplayi) + ei                          (7.10)
+
+                The new model is based on equation (7.9) and includes a b-value for both predictors (and,
+                of course, the constant). If we calculate the b-values, we could make predictions about
+                album sales based not only on the amount spent on advertising but also in terms of radio
+                play. There are only two predictors in this model and so we could display this model
+                graphically in three dimensions (Figure 7.8).
+
+
+
+
+07-Field_R-4368-Ch-07.indd 261                                                                                                 29/02/2012 5:55:20 PM
+

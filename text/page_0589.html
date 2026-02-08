@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Corectii pentru incalcarea sfericatii</h2>
+  <p>Sectiunea 13.2.5 prezinta trei solutii pentru incalcarea sfericatii: corectiile Greenhouse-Geisser si Huynh-Feldt (aplicate gradelor de libertate), testele multivariate (MANOVA) si modelele multinivel (lme()). Se recomanda abordarea multinivel ca fiind cea mai eleganta.</p>
+
+  <div class="definition-box">
+    <strong>Corectia Greenhouse-Geisser (epsilon hat)</strong>: Un factor de corectie care variaza intre 1/(k-1) si 1. Se aplica gradelor de libertate ale F-ratio. Este mai conservatoare - poate rata efecte reale.
+  </div>
+  <div class="definition-box">
+    <strong>Corectia Huynh-Feldt (epsilon tilde)</strong>: O corectie mai putin conservatoare decat Greenhouse-Geisser. Poate supraestima sfericitatea.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Regula practica Girden (1992)</strong>: Daca epsilon > .75, folositi Huynh-Feldt. Daca epsilon < .75 sau nu stiti nimic despre sfericitate, folositi Greenhouse-Geisser.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Corectiile de sfericitate ajusteaza gradele de libertate, nu valoarea F. Cu cat epsilon este mai aproape de 1, cu atat datele sunt mai sferice. Alternativele la corectii sunt testele multivariate (care nu necesita sfericitate) si modelele multinivel (care modeleaza explicit dependenta).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cele trei optiuni cand sfericitatea este incalcata: (1) corectii ale gradelor de libertate (GG sau HF), (2) teste multivariate (MANOVA), (3) modele multinivel (lme()). Autorul recomanda modelele multinivel ca fiind cea mai buna solutie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica moderna, modelele multinivel (mixed-effects models) sunt preferate deoarece elimina complet problema sfericatii si sunt mai flexibile. Daca folositi ANOVA clasica, aplicati intotdeauna corectia corespunzatoare.</p>
+    </div>
+  </div>
+</div>

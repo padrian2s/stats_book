@@ -1,0 +1,62 @@
+     194                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  5.8.3.   Transforming the data using R 2
+
+                                 5.8.3.1. Computing new variables 2
+
+                                 Transformations are very easy using R. We use one of two general commands:
+
+                                 newVariable <- function(oldVariable)
+
+                                 in which function is the function we will use to transform the variable. Or possibly:
+
+                                 newVariable <- arithmetic with oldVariable(s)
+
+                                 Let’s first look at some of the simple arithmetic functions:
+
+
+
+
+                                  +      Addition: We can add two variables together, or add a constant to our variables. For
+                                         example, with our hygiene data, ‘day1 + day2’ creates a column in which each row
+                                         contains the hygiene score from the column labelled day1 added to the score from the
+                                         column labelled day2 (e.g., for participant 1: 2.65 + 1.35 = 4). In R we would execute:
+                                         dlf$day1PlusDay2 <- dlf$day1 + dlf$day2
+                                         which creates a new variable day1PlusDay2 in the dlt dataframe based on adding the
+                                         variables day1 and day2.
+
+                                  -      Subtraction: We can subtract one variable from another. For example, we could
+                                         subtract the day 1 hygiene score from the day 2 hygiene score. This creates a new
+                                         variable in our dataframe in which each row contains the score from the column
+                                         labelled day1 subtracted from the score from the column labelled day2 (e.g., for
+                                         participant 1: 1.35 − 2.65 = −1.30). Therefore, this person’s hygiene went down by
+                                         1.30 (on our 5-point scale) from day 1 to day 2 of the festival. In R we would execute:
+                                         dlf$day2MinusDay1 <- dlf$day2 - dlf$day1
+                                         which creates a new variable day2MinusDay1 in the dlf dataframe based on subtracting
+                                         the variable day1 from day2.
+
+                                  *      Multiply: We can multiply two variables together, or we can multiply a variable by any
+                                         number. In R, we would execute:
+                                         dlf$day2Times5 <- dlf$day1 * 5
+                                         which creates a new variable day2Times5 in the dlf dataframe based on multiplying
+                                         day1 by 5.
+
+                                  **  Exponentiation: Exponentiation is used to raise the preceding term by the power
+                                  OR^ of the succeeding term. So ‘day1**2’ or ‘day1^2’ (it doesn’t matter which you use)
+                                      creates a column that contains the scores in the day1 column raised to the power of
+                                      2 (i.e., the square of each number in the day1 column: for participant 1, 2.652 =7.02).
+                                      Likewise, ‘day1**3’ creates a column with values of day1 cubed. In R, we would
+                                      execute either:
+                                         dlf$day2Squared <- dlf$day2 ** 2
+                                         or
+                                         dlf$day2Squared <- dlf$day2 ^ 2
+                                         both of which create a new variable day2Squared in the dlf dataframe based on
+                                         squaring values of day2.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 194                                                                                                                 29/02/2012 5:54:11 PM
+

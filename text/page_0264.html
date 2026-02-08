@@ -1,0 +1,19 @@
+<div class="page-content">
+  <h2>Corelația Biserială și Punct-Biserială — Variabile Dichotome</h2>
+  <p>Pagina introduce corelațiile biserială și punct-biserială, utilizate când una dintre variabile este dichotomă (categorială cu exact 2 categorii).</p>
+  <div class="definition-box">
+    <strong>Corelația punct-biserială (rpb):</strong> Se folosește când variabila dichotomă este o categorizare naturală (ex. sarcină: da/nu). Este identică matematic cu corelația Pearson când variabila dichotomă este codată 0/1.
+  </div>
+  <div class="definition-box">
+    <strong>Corelația biserială (rb):</strong> Se folosește când variabila dichotomă rezultă din dichotomizarea unei variabile continue (ex. trecut/picat la un examen — în realitate notele sunt continue).
+  </div>
+  <div class="highlight-box">
+    <strong>Diferența conceptuală:</strong> Punct-biserială = variabilă discret dichotomă; Biserială = variabilă continuu dichotomizată. Calculul statistic este diferit, dar ambele măsoară relația dintre o variabilă continuă și una binară.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Când una dintre variabile are doar două categorii, avem nevoie de corelații speciale. Cheia este natura variabilei dichotome: dacă este natural discretă (sarcină, gen biologic), folosim punct-biserială; dacă este o variabilă continuă tăiată artificial în două (trecut/picat), folosim biserială. În practică, punct-biserială este mult mai frecventă.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Corelația punct-biserială este identică cu Pearson când variabila dichotomă este codată 0/1. Aceasta înseamnă că nu aveți nevoie de o funcție separată — pur și simplu rulați cor.test() pe cele două variabile. Corelația biserială este de obicei mai mare decât punct-biserială pentru aceleași date.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Utilizări frecvente: relația dintre gen și performanță, dintre tratament (da/nu) și rezultat, dintre diagnostic (prezent/absent) și o variabilă continuă. Pentru punct-biserială, codați variabila dichotomă ca 0 și 1 și folosiți cor.test() standard.</p></div>
+  </div>
+</div>

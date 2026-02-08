@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Rezultatele ANCOVA robuste - Output-urile 11.10 si 11.11</h2>
+  <p>Pagina prezinta si interpreteaza rezultatele ambelor functii robuste: ancova() (Output 11.10) si ancboot() (Output 11.11).</p>
+
+  <div class="highlight-box">
+    <strong>Output 11.10 - ancova() rezultate</strong>:
+    5 puncte de design (X=2,4,5,6,7) cu medii trunchiate comparate:
+    X=2: DIF=1.41, p=.072 (NS); X=4: DIF=1.73, p=.004**;
+    X=5: DIF=1.01, p=.104 (NS); X=6: DIF=1.17, p=.027*;
+    X=7: DIF=1.38, p=.015*.
+    IC sunt ajustate pentru controlul erorii de tip I familywise.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 11.11 - ancboot() rezultate</strong>:
+    Aceleasi 5 puncte de design, rezultate similare cu IC bootstrap:
+    X=2: p=.080 (NS); X=4: p=.005**; X=5: p=.114 (NS);
+    X=6: p=.027*; X=7: p=.012*.
+    Concluzie: 3 din 5 puncte de design arata diferente semnificative.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: Mantaua de invizibilitate creste comportamentul neconform la persoanele cu nivel de baza scazut (X=4) sau ridicat (X=6,7) de comportament neconform, dar NU la persoanele cu nivel mediu (X=5) sau foarte scazut (X=2).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>ANCOVA robusta revela un pattern nuantat: efectul mantalei de invizibilitate depinde de nivelul de baza al comportamentului neconform. Persoanele cu nivel mediu de baza (X=5) nu sunt afectate, dar cele cu nivel sub-mediu (X=4) sau supra-mediu (X=6,7) arata cresteri semnificative. Aceasta informatie nu ar fi disponibila dintr-o ANCOVA clasica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Coloanele output-ului: X=valoarea covariabilei, n1/n2=dimensiunile esantioanelor la acel punct, DIF=diferenta mediilor trunchiate, TEST=statistica testului (DIF/se), ci.low/ci.hi=IC ajustate, p.value=semnificatia. IC sunt ajustate familywise, dar p-values NU sunt ajustate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportare: "ANCOVA robusta (bootstrap, 2000 esantioane) a aratat diferente semnificative intre grupurile cu si fara mantale la 3 din 5 puncte de design ale covariabilei..." Se pot raporta valorile DIF si p pentru fiecare punct de design. Graficul generat automat (Figura 11.9) ajuta la interpretare vizuala.</p>
+    </div>
+  </div>
+</div>

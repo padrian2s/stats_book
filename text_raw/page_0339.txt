@@ -1,0 +1,63 @@
+     304                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 dummy variable, we could look at the ‘crusty’ group, and to do this we give anyone that
+                                 was a crusty a code of 1, and everyone else a code of 0. For our second dummy variable,
+                                 we could look at the ‘metaller’ group, and to do this we give anyone that was a metaller
+                                 a code of 1, and everyone else a code of 0. We have one dummy variable left and this will
+                                 have to look at our final category: ‘indie kid’; we give anyone who was an indie kid a code
+                                 of 1, and everyone else a code of 0. The resulting coding scheme is shown in Table 7.3. The
+                                 thing to note is that each group has a code of 1 on only one of the dummy variables (except
+                                 the base category that is always coded as 0).
+
+
+                                 Table 7.3    Dummy coding for the Glastonbury Festival data
+
+                                                        Dummy Variable 1          Dummy Variable 2               Dummy Variable 3
+                                  Crusty                           1                         0                                  0
+                                  Indie Kid                        0                         1                                  0
+                                  Metaller                         0                         0                                  1
+                                  No Affiliation                   0                         0                                  0
+
+
+
+                                   This being R, there are several ways to code dummy variables. We’re going to have a
+                                 look at the contrasts() function, because we will use it time and time again later in the book.
+                                 First let’s load the data by executing:
+                                 gfr<-read.delim(file="GlastonburyFestivalRegression.dat", header = TRUE)
+
+                                 This creates a dataframe called gfr (because we didn’t want to have to keep typing
+                                 glastonburyFestivalRegression). These data look like this (the first 10 cases only):
+
+                                      ticknumb                  music day1 day2 day3 change
+                                 1        2111               Metaller 2.65 1.35 1.61 -1.04
+                                 2        2229                 Crusty 0.97 1.41 0.29 -0.68
+                                 3        2338 No Musical Affiliation 0.84   NA   NA     NA
+                                 4        2384                 Crusty 3.03   NA   NA     NA
+                                 5        2401 No Musical Affiliation 0.88 0.08   NA     NA
+                                 6        2405                 Crusty 0.85   NA   NA     NA
+                                 7        2467              Indie Kid 1.56   NA   NA     NA
+                                 8        2478              Indie Kid 3.02   NA   NA     NA
+                                 9        2490                 Crusty 2.29   NA   NA     NA
+                                 10       2504 No Musical Affiliation 1.11 0.44 0.55 -0.56
+
+                                    Note that the variable music contains text; therefore, R has intelligently decided to cre-
+                                 ate this variable as a factor, and treat the levels in alphabetical order (level 1 = crusty, level 2
+                                 = indie kid, 3 = metaller, and 4 = no musical affiliation). We can use the contrast() function
+                                 on this variable to set contrasts because it is a factor. There are several built-in contrasts
+                                 that we can set (these are described in Chapter 10, Table 10.6, when we get into this topic
+                                 in more detail). For now, all I’ll say is that in a situation in which we want to compare all
+                                 groups to a baseline we can execute this command:
+                                 contrasts(gfr$music)<-contr.treatment(4, base = 4)
+
+                                 The contrasts(gfr$music) simply sets the contrast for the variable music in the gfr dataframe.
+                                 The contr.treatment() function sets a contrast based on comparing all groups to a baseline
+                                 (a.k.a. treatment) condition. This function takes the general form:
+                                 contr.treatment(number of groups, base = number representing the baseline
+                                 group)
+
+
+
+
+07-Field_R-4368-Ch-07.indd 304                                                                                                                  29/02/2012 5:55:36 PM
+

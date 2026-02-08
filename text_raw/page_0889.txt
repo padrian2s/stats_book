@@ -1,0 +1,55 @@
+     854                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                         Virgo, Libra, Scorpio and Sagittarius) and whether they believed in horoscopes (this
+                                         variable has two categories: believer or unbeliever). I then sent them a horoscope in
+                                         the post of what would happen over the next month: everybody, regardless of their
+                                         star sign, received the same horoscope, which read ‘August is an exciting month for
+                                         you. You will make friends with a tramp in the first week of the month and cook him
+                                         a cheese omelette. Curiosity is your greatest virtue, and in the second week, you’ll
+                                         discover knowledge of a subject that you previously thought was boring, statistics
+                                         perhaps. You might purchase a book around this time that guides you towards this
+                                         knowledge. Your new wisdom leads to a change in career around the third week, when
+                                         you ditch your current job and become an accountant. By the final week you find
+                                         yourself free from the constraints of having friends, your boy/girlfriend has left you
+                                         for a Russian ballet dancer with a glass eye, and you now spend your weekends doing
+                                         loglinear analysis by hand with a pigeon called Hephzibah for company.’ At the end of
+                                         August I interviewed all of these people and I classified the horoscope as having come
+                                         true, or not, based on how closely their lives had matched the fictitious horoscope.
+                                         The data are in the file Horoscope.dat. Conduct a loglinear analysis to see whether
+                                         there is a relationship between the person’s star sign, whether they believe in horo-
+                                         scopes and whether the horoscope came true. 3
+                                    MM   Task 4: On my statistics course students have weekly classes in a computer labora-
+                                         tory. Postgraduate tutors run these classes but I often pop in to help out. I’ve noticed
+                                         in these sessions that many students are studying Facebook rather more than they are
+                                         studying the very interesting statistics assignments that I have set them. I wanted to
+                                         see the impact that this behaviour had on their exam performance. I collected data
+                                         from all 260 students on my course. First I checked their Attendance and classified
+                                         them as having attended either more or less than 50% of their lab classes. Next, I clas-
+                                         sified them as being either someone who looked at Facebook during their lab class,
+                                         or someone who never did. Lastly, after the Research Methods in Psychology exam,
+                                         I classified them as having either passed or failed (Exam). The data are in Facebook.
+                                         dat. Do a loglinear analysis on the data to see if there is an association between study-
+                                         ing Facebook and failing your exam. 3
+
+                                 Answers can be found on the companion website.
+
+
+
+                                 Further reading
+                                 Hutcheson, G., & Sofroniou, N. (1999). The multivariate social scientist. London: Sage.
+                                 Tabachnick, B. G. & Fidell, L. S. (2007). Using multivariate statistics (4th ed.). Boston: Allyn &
+                                    Bacon. (Chapter 16 is a fantastic account of loglinear analysis.)
+
+
+
+
+                                 Interesting real research
+                                 Beckham, A. S. (1929). Is the Negro happy? A psychological analysis. Journal of Abnormal and Social
+                                    Psychology, 24, 186–190.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 854                                                                                                                 29/02/2012 6:40:05 PM
+

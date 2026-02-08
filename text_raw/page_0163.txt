@@ -1,0 +1,60 @@
+     128                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Note that because we’ve set a specific value we have not used the aes() function to set the
+                                 colour. If we wanted our points to be blue triangles then we could simply add the shape
+                                 command into the geom specification too:
+                                 myGraph + geom_point(shape = 17, colour =" "Blue")
+
+                                 We can also add a layer containing things other than geoms. For example, axis labels can
+                                 be added by using the labels() function:
+                                 myGraph + geom_bar() + geom_point() + labels(x = "Text", y = "Text")
+
+                                 in which you replace the word “Text” (again keep the quotations) with the label that you
+                                 want. You can also apply themes, faceting and options in a similar manner (see sections
+                                 4.4.6 and 4.10).
+
+
+
+                                  4.4.5. Stats and geoms 3
+                                 We have already encountered various geoms that map onto common plots used in research:
+                                 geom_histogram, geom_boxplot, geom_smooth, geom_bar etc. (see Table 4.1). At face value
+                                 it seems as though these geoms require you to generate the data necessary to plot them. For
+                                 example, the boxplot geom requires that you tell it the minimum and maximum values of
+                                 the box and the whiskers as well as the median. Similarly, the errorbar geom requires you
+                                 to feed in the minimum and maximum values of the bars. Entering the values that the geom
+                                 needs is certainly an option, but more often than not you’ll want to just create plots directly
+                                 from the raw data without having to faff about computing summary statistics. Luckily,
+                                 ggplot2 has some built-in functions called ‘stats’ that can be either used by a geom to get
+                                 the necessary values to plot, or used directly to create visual elements on a layer of a plot.
+                                    Table 4.3 shows a selection of stats that geoms use to generate plots. I have focused only
+                                 on the stats that will actually be used in this book, but there are others (for a full list see
+                                 http://had.co.nz/ggplot2/). Mostly, these stats work behind the scenes: a geom uses them
+                                 without you knowing about it. However, it’s worth knowing about them because they
+                                 enable you to adjust the properties of a plot. For example, imagine we want to plot a his-
+                                 togram, we can set up our plot object (myHistogram) as:
+                                 myHistogram <- ggplot(myData, aes(variable))
+
+                                 which has been defined as plotting the variable called variable from the dataframe myData.
+                                 As we saw in the previous section, if we want a histogram, then we simply add a layer to
+                                 the plot using the histogram geom:
+                                 myHistogram + geom_histogram()
+
+                                 That’s it: a histogram will magically appear. However, behind the scenes the histogram
+                                 geom is using the bin stat to generate the necessary data (i.e., to bin the data). We could get
+                                 exactly the same histogram by writing:
+                                 myHistogram + geom_histogram(aes(y = ..count..))
+
+                                 The aes(y = ..count..) is simply telling geom_histogram to set the y-axis to be the count
+                                 output variable from the bin stat, which geom_histogram will do by default. As we can see
+                                 from Table 4.3, there are other variables we could use though. Let’s say we wanted our
+                                 histogram to show the density rather than the count. Then we can’t rely on the defaults
+                                 and we would have to specify that geom_histogram plots the density output variable from
+                                 the bin stat on the y-axis:
+                                 myHistogram + geom_histogram(aes(y = ..density..))
+
+
+
+
+04-Field_R-4368-Ch-04.indd 128                                                                                                              28/02/2012 8:06:12 PM
+

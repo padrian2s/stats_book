@@ -1,0 +1,60 @@
+     758                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            OLIVER TWISTED                          ‘The Matrix …’, enthuses Oliver, ‘… that was a good film. I want to
+                                                                    dress in black and glide through the air as though time has stood
+                            Please Sir, can I have                  still. Maybe the matrix of factor scores is as cool as the film.’ I think
+                            some more … matrix                      you might be disappointed, Oliver, but we’ll give it a shot. The matrix
+                            algebra?                                calculations of factor scores are detailed in the additional material for
+                                                                    this chapter on the companion website. Be afraid, be very afraid …
+
+
+
+
+                                 17.3.3.2. Uses of factor scores 2
+                                 There are several uses of factor scores. First, if the purpose of the factor analysis is to
+                                 reduce a large set of data into a smaller subset of measurement variables, then the factor
+                                 scores tell us an individual’s score on this subset of measures. Therefore, any further ana­
+                                 lysis can be carried out on the factor scores rather than the original data. For example, we
+                                 could carry out a t-test to see whether females are significantly more sociable than males
+                                 using the factor scores for sociability. A second use is in overcoming collinearity problems
+                                 in regression. If, following a multiple regression analysis, we have identified sources of
+                                 multicollinearity then the interpretation of the analysis is questioned (see section 7.7.2.3).
+                                 In this situation, we can carry out a principal components analysis on the predictor vari-
+                                 ables to reduce them down to a subset of uncorrelated factors. The variables causing the
+                                 multicollinearity will combine to form a factor. If we then rerun the regression but using
+                                 the factor scores as predictor variables then the problem of multicollinearity should vanish
+                                 (because the variables are now combined into a single factor).
+                                    By now, you should have some grasp of the concept of what a factor is, how it is repre-
+                                 sented graphically, how it is represented algebraically, and how we can calculate composite
+                                 scores representing an individual’s ‘performance’ on a single factor. I have deliberately
+                                 restricted the discussion to a conceptual level, without delving into how we actually find
+                                 these mythical beasts known as factors. This section will look at how we find factors.
+                                 Specifically, we will examine different types of method, look at the maths behind one
+                                 method (principal components), investigate the criteria for determining whether factors
+                                 are important, and discover how to improve the interpretation of a given solution.
+
+
+
+                                     17.3.4.   Choosing a method 2
+                                 The first thing you need to know is that there are several methods for unearthing fac-
+                                 tors in your data. The method you chose will depend on what you hope to do with the
+                                 analysis. Tinsley and Tinsley (1987) give an excellent account of the different methods
+                                 available. There are two things to consider: whether you want to generalize the findings
+                                 from your sample to a population and whether you are exploring your data or testing
+                                 a specific hypothesis. This chapter describes techniques for exploring data using factor
+                                 analysis. Testing hypotheses about the structures of latent variables and their relationships
+                                 to each other requires considerable complexity and can be done with packages such as sem
+                                 or Lavaan in R.2 Those interested in hypothesis testing techniques (known as confirmatory
+
+                                 2
+                                  The sem package is the more straightforward, but is slightly less capable of handling unusual situations than
+                                 Lavaan (sem was written by John Fox, who also wrote R Commander).
+
+
+
+
+17-Field_R-4368-Ch-17.indd 758                                                                                                                        29/02/2012 5:58:53 PM
+

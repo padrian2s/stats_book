@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Contraste ortogonale si ecuatia de regresie cu contraste</h2>
+  <p>Pagina explica cum ponderile contrastelor devin codari pentru variabilele dummy in ecuatia de regresie si introduce conceptul de ortogonalitate.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 10.4 - Contraste ortogonale</strong>:
+    Placebo: Contrast1 = -2, Contrast2 = 0, Produs = 0;
+    Doza mica: Contrast1 = 1, Contrast2 = -1, Produs = -1;
+    Doza mare: Contrast1 = 1, Contrast2 = 1, Produs = 1;
+    Total ponderi: 0, 0; Total produse: 0 (confirma ortogonalitatea!).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ecuatia de regresie cu contraste</strong>: libido_i = b0 + b1*contrast1_i + b2*contrast2_i.
+    Unde: b0 = media mare (grand mean); b1 = contrast experimental vs. control; b2 = contrast doza mare vs. doza mica.
+  </div>
+
+  <div class="definition-box">
+    <strong>Contraste ortogonale</strong>: Contraste independente unde suma produselor ponderilor este zero. Cand contrastele sunt ortogonale, testele t asociate sunt independente si valorile p nu sunt corelate, deci nu este nevoie de corectii suplimentare ale ratei de eroare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Ortogonalitatea inseamna independenta statistica a contrastelor. Se verifica inmultind ponderile celor doua contraste pentru fiecare grup si adunand produsele - daca suma = 0, contrastele sunt ortogonale. Cand sunt ortogonale, b0 devine media mare (nu media grupului de baza ca in codarea dummy standard).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferenta fata de codarea dummy clasica: in codarea cu contraste, b0 = media mare (grand mean), nu media grupului de baza. Fiecare b reprezinta o fractiune a diferentei testate de contrast, nu diferenta completa. Ortogonalitatea permite interpretarea independenta a fiecarui contrast fara corectii multiple.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna ortogonalitatea inainte de a interpreta contrastele: inmultiti ponderile si verificati ca suma produselor = 0. Daca regulile din sectiunea anterioara sunt urmate corect, ortogonalitatea este garantata automat.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Metode robuste suplimentare si marimea efectului pentru testul t dependent</h2>
+  <p>Pagina continua cu metoda bootstrap pentru medii dependente (ydbt) si introduce functia bootdpci() bazata pe M-estimatori. Apoi se trece la calculul marimii efectului (effect size) pentru testul t dependent.</p>
+
+  <div class="definition-box">
+    <strong>bootdpci()</strong>: Functie robusta care combina bootstrap-ul cu un M-estimator (in loc de media trunchiata) pentru compararea mediilor dependente.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultat ydbt()</strong>: Y_t = 6.75, CI: [-1.63, 15.13], p = .105 - NU semnificativ (intervalul contine zero).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rezultat bootdpci()</strong>: psi = 7.5, CI: [0.50, 13.13], p = .037 - SEMNIFICATIV (intervalul NU contine zero si p < .05).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Marimea efectului (r)</strong>: r = 0.598 - efect foarte mare (peste pragul de .5). Formula: r = sqrt(t^2 / (t^2 + df)).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Metodele robuste ofera rezultate diferite: media trunchiata cu bootstrap (ydbt) nu gaseste efect semnificativ, dar M-estimatorul cu bootstrap (bootdpci) gaseste un efect semnificativ. Marimea efectului r = .598 indica un efect mare, ceea ce inseamna ca diferenta este nu doar semnificativa statistic, ci si importanta practic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Metodele robuste pot da rezultate diferite intre ele - aceasta nu inseamna ca una este gresita, ci ca fiecare trateaza datele diferit. Marimea efectului a crescut de la r = .598 fata de analiza cu grupuri independente, ilustrand puterea mai mare a design-urilor cu masuratori repetate. Nota de subsol: formula poate supraestima marimea efectului din cauza corelatiei dintre conditii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati intotdeauna marimea efectului alaturi de semnificatia statistica. Un rezultat semnificativ statistic nu este neaparat important practic, si invers. Folositi r = sqrt(t^2/(t^2+df)) pentru a calcula marimea efectului din output-ul testului t.</p>
+    </div>
+  </div>
+</div>

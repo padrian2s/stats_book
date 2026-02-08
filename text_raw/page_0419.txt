@@ -1,0 +1,62 @@
+     384                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 yuen() output                    yuenbt() output                  pb2gen() output
+                                 $ci                              $ci                              $ci
+                                 [1] -4.429 17.929                [1]-5.399 17.869                 [1] -2.25 20.00
+
+                                 $p.value                         $test.stat                       $p.value
+                                 [1] 0.2161433                    [1] 1.193625                     [1] 0.16
+
+                                 $dif                             $p.value                         $sq.se
+                                 [1] 6.75                         [1] NA                           [1] 21.96355
+
+                                 $se
+                                 [1] 5.209309
+
+                                 $teststat
+                                 [1] 1.295757
+
+                                 $crit
+                                 [1] 2.146035
+
+                                 $df
+                                 [1] 13.91372
+
+                                 Output 9.4
+
+                                   A final method is to use a bootstrap and an M-estimator (rather than trimmed mean) by
+                                 applying pb2gen() function. This function has the general form:
+                                 pb2gen(spiderWide$real, spiderWide$picture, alpha=.05, nboot=2000, est =
+                                 mom)
+
+                                 which is the same as yuenbt() except that we can chose an estimator (the default of mom is
+                                 fine). As such, for a bootstrap test of independent M-estimators we execute:
+                                 pb2gen(spiderWide$real, spiderWide$picture, nboot=2000)
+
+                                 If you execute the pb2gen() function with the default settings you will see Output 9.4,
+                                 which shows that based on this robust test there is not a significant difference (because
+                                 the confidence interval crosses zero) in anxiety scores across the two spider groups, p =
+                                 .16. In short, all three robust methods suggest that the type of spider stimulus does not
+                                 affect anxiety.
+
+
+                                 9.5.2.8. Calculating the effect size 2
+                                 Even though our t-statistic is not statistically significant, this doesn’t necessarily mean that
+                                 our effect is unimportant in practical terms. To discover whether the effect is substantive
+                                 we need to use what we know about effect sizes (see section 2.6.4). I’m going to stick with
+                                 the effect size r because it’s widely understood and frequently used. Converting a t-value
+                                 into an r-value is actually really easy; we can use the following equation (e.g. Rosenthal,
+                                 1991; Rosnow & Rosenthal, 2005):
+
+
+                                           t2
+                                   r=
+                                         t + df
+                                          2
+
+
+
+
+09-Field_R-4368-Ch-09.indd 384                                                                                                               28/02/2012 6:05:22 PM
+

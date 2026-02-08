@@ -1,0 +1,57 @@
+     690                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                                      Start       Month1       Month2
+                                 median        69.225000000 6.857500e+01 72.25000000
+                                 mean          78.053000000 7.746300e+01 77.06700000
+                                 SE.mean        6.397375860 5.886269e+00   5.09347536
+                                 CI.mean.0.95 14.471869624 1.331567e+01 11.52224176
+                                 var          409.264178889 3.464817e+02 259.43491222
+                                 std.dev       20.230278764 1.861402e+01 16.10698334
+                                 coef.var       0.259186434 2.402956e-01   0.20899974
+                                 skewness       1.054846022 1.329796e+00   1.01105333
+                                 skew.2SE       0.767671126 9.677677e-01   0.73580071
+                                 kurtosis      -0.514513976 1.196569e-01   0.25546331
+                                 kurt.2SE      -0.192810362 4.484056e-02   0.09573301
+                                 normtest.W     0.784370035 6.849797e-01   0.87721476
+                                 normtest.p     0.009357858 5.796060e-04   0.12120786
+                                 Output 15.15
+
+
+
+
+                                  15.7.3.   Doing Friedman’s ANOVA in R Commander 1
+                                 As always, import the data, using Data⇒Import data⇒from text file, clipboard, or URL…
+                                 (see section 3.7.3), click on      and choose the file Diet.dat. To run Friedman’s ANOVA,
+                                 select Statistics⇒Nonparametric tests⇒Friedman rank-sum test… to activate the dialog box
+                                 in Figure 15.10. Once the dialog box is activated, select the three variables that represent
+                                 the dependent variable at the different levels of the independent variable from the list. This
+                                 is very straightforward: we have only three variables, so select them all and click on       .
+
+
+       FIGURE 15.10
+       Dialog box for
+       Friedman’s ANOVA
+
+
+
+
+                                  15.7.4.   Friedman’s ANOVA using R 1
+                                 We can do Friedman’s ANOVA using the friedman.test() function. This function is a bit of
+                                 a prima donna because, in order to work, it demands that (1) you give it a matrix rather
+                                 than a dataframe, because it thinks dataframes smell of rotting brains, and (2) it wants all
+                                 of the variables of interest in one data set, and there mustn’t be any additional variables. To
+                                 combat the first issue we need to convert our dataframe into a matrix by putting it into the
+                                 as.matrix() function (see section 3.9.3). As for the second, in the current example our data-
+                                 frame does contain only the variables of interest. However, for other analyses you can use
+                                 what you learnt in section 3.9 to extract only the data that you need for the Friedman test.
+                                    The other complication is that the function gets confused by missing data. Again, we
+                                 have a complete data set in this example so we don’t need to do anything, but if you have
+                                 missing data you need to delete any cases that don’t have a complete set of scores. We can
+                                 do this easily using the na.omit() function. If we put our dataframe name into that function
+
+
+
+
+15-Field_R-4368-Ch-15.indd 690                                                                                                              29/02/2012 6:32:54 PM
+

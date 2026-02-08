@@ -1,0 +1,65 @@
+     130                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  4.4.6.   Avoiding overplotting 2
+                                 Plots can become cluttered or unclear because (1) there is too much data to present in a
+                                 single plot, and (2) data on a plot overlap. There are several positioning tools in ggplot2
+                                 that help us to overcome these problems. The first is a position adjustment, defined very
+                                 simply as:
+                                 position = "x"
+
+                                 in which x is one of five words:
+
+                                   MM   dodge: positions objects so that there is no overlap at the side.
+                                   MM   stack and fill: positions objects so that they are stacked. The stack instruction stacks
+                                        objects in front of each other such that the largest object is at the back and smallest
+                                        at the front. The fill instruction stacks objects on top of one other (to make up stacks
+                                        of equal height that are partitioned by the stacking variable).
+                                   MM   identity: no position adjustment.
+                                   MM   jitter: adds a random offset to objects so that they don’t overlap.
+
+                                    Another useful tool for avoiding overplotting is faceting, which basically means splitting
+                                 a plot into subgroups. There are two ways to do this. The first is to produce a grid that splits
+                                 the data displayed by the plot by combinations of other variables. This is achieved using
+                                 facet_grid(). The second way is to split the data displayed by the plot by a single variable
+                                 either as a long ribbon of individual graphs, or to wrap the ribbon onto the next line after
+                                 a certain number of plots such that a grid is formed. This is achieved using facet_wrap().
+                                    Figure 4.8 shows the differences between facet_grid() and facet_wrap() using a con-
+                                 crete example. Social networking sites such as Facebook offer an unusual opportunity to
+                                 carefully manage your self-presentation to others (i.e., do you want to appear to be cool
+                                 when in fact you write statistics books, appear attractive when you have huge pustules all
+                                 over your face, fashionable when you wear 1980s heavy metal band t-shirts and so on).
+
+
+        FIGURE 4.8
+        The difference                                 Male        Female
+        between
+        facet_grid() and                                Male       Female
+        facet_wrap()                     Introvert                              Cool       Glam         Attractive         Fashion
+                                                     Introverts   Introverts
+
+
+
+                                                       Male        Female
+                                        Extrovert
+                                                     Extroverts   Extroverts
+
+
+                                                                                           Cool             Glam
+
+
+
+
+                                                                                         Attractive       Fashion
+
+
+
+
+                                                          facet_grid()                        facet_wrap()
+
+
+
+
+04-Field_R-4368-Ch-04.indd 130                                                                                                                 28/02/2012 8:06:13 PM
+

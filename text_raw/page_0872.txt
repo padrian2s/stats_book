@@ -1,0 +1,63 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                                    837
+
+
+                model then we move on to lower-order interactions. Therefore, we look at the Animal ×
+                Training, Animal × Dance and Training × Dance interactions in turn and construct models
+                in which these terms are not present. For each model we again calculate expected values
+                and compare them to the observed data using a likelihood ratio statistic.3 Again, if any one
+                of these models does result in a significant change in the likelihood ratio then the term is
+                retained and we won’t move on to look at any main effects involved in that interaction
+                (so if the Animal × Training interaction is significant it won’t look at the main effects
+                of Animal or Training). However, if the likelihood ratio is unchanged then the analysis
+                removes the offending interaction term and moves on to look at main effects.
+                   I mentioned that the likelihood ratio statistic (see section 18.4.3) is used to assess each
+                model. From the equation it should be clear how this equation can be adapted to fit any
+                model: the observed values are the same throughout, and the model frequencies are sim-
+                ply the expected frequencies from the model being tested. For the saturated model, this
+                statistic will always be 0 (because the observed and model frequencies are the same so the
+                ratio of observed to model frequencies will be 1, and ln(1) = 0), but as we’ve seen, in other
+                cases it will provide a measure of how well the model fits the observed frequencies. To test
+                whether a new model has changed the likelihood ratio, all we need do is to take the likeli-
+                hood ratio for a model and subtract from it the likelihood statistic for the previous model
+                (provided the models are hierarchically structured):
+
+                       2           2                  2
+                    Lχ change = Lχ current model − Lχ previous model                                                   (18.5)
+
+                   I’ve tried in this section to give you a flavour of how loglinear analysis works, without
+                actually getting too much into the nitty-gritty of the calculations. I’ve tried to show you
+                how we can conceptualize a chi-square analysis as a linear model and then relied on what
+                I’ve previously told you about ANOVA to hope that you can extrapolate these conceptual
+                ideas to understand roughly what’s going on. The curious among you might want to know
+                exactly how everything is calculated and to these people I have two things to say: ‘I don’t
+                know’ and ‘I know a really good place where you can buy a straitjacket’. If you’re that
+                interested then Tabachnick and Fidell (2007) have, as ever, written a wonderfully detailed
+                and lucid chapter on the subject, which frankly puts this feeble attempt to shame. Still,
+                assuming you’re happy to live in relative ignorance, we’ll now have a look at how to do a
+                loglinear analysis.
+
+
+
+                18.8. Assumptions in loglinear analysis 2
+                Loglinear analysis is an extension of the chi-square test and so has similar assumptions;
+                that is, an entity should fall into only one cell of the contingency table (i.e., cells of the
+                table must be independent) and the expected frequencies should be large enough for a reli-
+                able analysis. In loglinear analysis with more than two variables it’s all right to have up to
+                20% of cells with expected frequencies less than 5; however, all cells must have expected
+                frequencies greater than 1. If this assumption is broken the result is a radical reduction in
+                test power – so dramatic in fact that it may not be worth bothering with the analysis at all.
+                Remedies for problems with expected frequencies are: (1) collapse the data across one of
+                the variables (preferably the one you least expect to have an effect!); (2) collapse levels of
+                one of the variables; (3) collect more data; or (4) accept the loss of power.
+
+
+                3
+                 It’s worth mentioning that for every model, the computation of expected values differs, and as the designs get
+                more complex, the computation gets increasingly tedious and incomprehensible (at least to me); however, you
+                don’t need to know the calculations to get a feel for what is going on.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 837                                                                                                    29/02/2012 6:39:55 PM
+

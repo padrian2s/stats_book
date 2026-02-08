@@ -1,0 +1,62 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                        551
+
+
+                is important to control for individual differences in tolerance to alcohol, and this can be
+                achieved by testing the same people in all conditions of the experiment: participants could
+                be given a questionnaire assessing their enjoyment of the party after they had consumed 1
+                pint, 2 pints, 3 pints and 4 pints of lager.
+                   We saw in Chapter 1 that this type of design has several advantages; however, there is
+                a big disadvantage if you’re going to use ANOVA to analyse your data. In Chapter 10 we
+                saw that the accuracy of the F-test in ANOVA depends upon the assumption that scores in
+                different conditions are independent (see section 10.3). When repeated measures are used
+                this assumption is violated: scores taken under different experimental conditions are likely
+                to be related because they come from the same participants. As such, the conventional
+                F-test will lack accuracy. The relationship between scores in different treatment conditions
+                means that an additional assumption has to be made and, put simplistically, we assume
+                that the relationship between pairs of experimental conditions is similar (i.e., the level of
+                dependence between experimental conditions is roughly equal). This assumption is called
+                the assumption of sphericity, which, trust me, is a pain in the neck to try to pronounce
+                when you’re giving statistics lectures at 9 a.m.
+
+
+
+                  13.2.1.   The assumption of sphericity 2
+                The assumption of sphericity can be likened to the assumption of homogeneity of variance
+                in between-group ANOVA. Sphericity (denoted by ε and sometimes referred to as circular-
+                ity) is a more general condition of compound symmetry. Compound symmetry
+                holds true when both the variances across conditions are equal (this is the same
+                as the homogeneity of variance assumption in between-group designs) and the                What is sphericity?
+                covariances between pairs of conditions are equal. So, we assume that the varia-
+                tion within experimental conditions is fairly similar and that no two conditions
+                are any more dependent than any other two. Although compound symmetry has
+                been shown to be a sufficient condition for ANOVA using repeated-measures
+                data, it is not a necessary condition. Sphericity is a less restrictive form of com-
+                pound symmetry (in fact, much of the early research into repeated-measures
+                ANOVA confused compound symmetry with sphericity). Sphericity refers to the
+                equality of variances of the differences between treatment levels. So, if you were
+                to take each pair of treatment levels, and calculate the differences between each pair of
+                scores, then it is necessary that these differences have approximately equal variances. As
+                such, you need at least three conditions for sphericity to be an issue.
+
+
+
+                  13.2.2.   How is sphericity measured? 2
+                If we were going to check the assumption of sphericity by hand, which incidentally only a
+                complete lunatic would do, then we could start by calculating the differences between pairs
+                of scores in all combinations of the treatment levels. Once this has been done, we could
+                calculate the variance of these differences. Table 13.1 shows data from an experiment with
+                three conditions. The differences between pairs of scores are computed for each partici-
+                pant and the variance for each set of differences is calculated. We saw above that sphericity
+                is met when these variances are roughly equal. For these data, sphericity will hold when:
+
+                                                    VarianceA–B ≈ VarianceA–C ≈ VarianceB–C
+
+                  In these data there is some deviation from sphericity because the variance of the differ-
+                ences between conditions A and B (15.7) is greater than the variance of the differences
+                between A and C (10.3) and between B and C (10.7). However, these data have local
+
+
+
+
+13-Field_R-4368-Ch-13.indd 551                                                                                        29/02/2012 5:50:48 PM
+

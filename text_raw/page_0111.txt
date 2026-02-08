@@ -1,0 +1,50 @@
+       76                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 3.6
+        Executing
+        commands from
+        the R editor
+        window
+
+
+
+
+                                   Figure 3.6 shows how to execute commands from the editor window. Assuming you
+                                have written some commands, all you need to do is to place the cursor in the line contain-
+                                ing the command that you want to execute, or if you want to execute many commands in
+                                one go then highlight a block of commands by dragging over them while holding down the
+                                left mouse button. Once your commands are highlighted, you can execute them in one of
+                                several ways.
+                                   In Windows, you have a plethora of choices: you can (1) click on ; (2) click the right
+                                mouse button while in the editor window to activate a menu, then click with the left mouse
+                                button on the top option which is to run the command (see Figure 3.6); (3) go through
+                                the main menus by selecting Edit⇒Run line or selection; or (4) press and hold down the
+                                Ctrl key, and while holding it down press and release the letter R on the keyboard (this
+                                is by far the quickest option). In the book we notate pressing a key while another is held
+                                down as ‘hold + press’, for example Ctrl + R means press the R key while holding down
+                                the Ctrl key.
+                                   In MacOS you can run the highlighted commands, or the current line, through the
+                                menus by selecting Edit⇒Execute, but as with Windows the keyboard shortcut is much
+                                quicker: press and hold down the cmd key (), and while holding it down press and release
+                                the return key (↵). In case you skipped the previous paragraph, we will notate pressing a
+                                key while another is held down as ‘hold + press’, for example  + ↵ means press the ↵
+                                key while holding down the .
+                                   You’ll notice that the commands appear in the console window as they are executed,
+                                along with any consequences of those commands (for example, if one of your commands
+                                asks to view an object the contents will be printed in the console just the same as if you had
+                                typed the command directly into the console).
+
+
+
+                                 3.4.3.   The R workspace 1
+                                As you work on a given data set or analysis, you will create many objects, all of which are
+                                stored in memory. The collection of objects and things you have created in a session is
+                                known as your workspace. When you quit R it will ask you if you want to save your current
+                                workspace. If you choose to save the workspace then you are saving the contents of the
+
+
+
+
+03-Field_R-4368-Ch-03.indd 76                                                                                                              28/02/2012 3:24:34 PM
+

@@ -1,0 +1,59 @@
+     816                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 This statistic can then be checked against a distribution with known properties. All we
+                                 need to know is the degrees of freedom and these are calculated as (r − 1)(c − 1) in which
+                                 r is the number of rows and c is the number of columns. Another way to think of it is the
+                                 number of levels of each variable minus one multiplied. In this case we get df = (2 − 1)
+                                 (2 − 1) = 1. If you were doing the test by hand, you would find a critical value for the chi-
+                                 square distribution with df = 1 and if the observed value was bigger than this critical value
+                                 you would say that there was a significant relationship between the two variables. These
+                                 critical values are produced in the Appendix, and for df = 1 the critical values are 3.84 (p =
+                                 .05) and 6.63 (p = .01), and so because the observed chi-square is bigger than these values
+                                 it is significant at p < .01. However, if you use R, it will simply produce an estimate of the
+                                 precise probability of obtaining a chi-square statistic at least as big as (in this case) 25.35 if
+                                 there were no association in the population between the variables.
+
+
+
+                                  18.4.2.   Fisher’s exact test 1
+                                 There is one problem with the chi-square test, which is that the sampling distribution of
+                                 the test statistic has an approximate chi-square distribution. The larger the sample is, the
+                                 better this approximation becomes, and in large samples the approximation is good enough
+                                 to not worry about the fact that it is an approximation. However, in small samples the
+                                 approximation is not good enough, making significance tests of the chi-square distribution
+                                 inaccurate. This is why you often read that to use the chi-square test the expected frequen-
+                                 cies in each cell must be greater than 5 (see section 18.5). When the expected frequencies
+                                 are greater than 5, the sampling distribution is probably close enough to a perfect chi-
+                                 square distribution for us not to worry. However, when the expected frequencies are too
+                                 low, it probably means that the sample size is too small and that the sampling distribution
+                                 of the test statistic is too deviant from a chi-square distribution to be of any use.
+                                    Fisher came up with a method for computing the exact probability of the chi-square sta-
+                                 tistic that is accurate when sample sizes are small. This method is called Fisher’s exact test
+                                 (Fisher, 1922) even though it’s not so much a test as a way of computing the exact probabil-
+                                 ity of the chi-square statistic. This procedure is normally used on 2 × 2 contingency tables
+                                 (i.e., two variables each with two options) and with small samples. However, it can be used
+                                 on larger contingency tables and with large samples, but on larger contingency tables it
+                                 becomes computationally intensive and you might find R taking a long time to give you an
+                                 answer. In large samples there is really no point because it was designed to overcome the
+                                 problem of small samples, so you don’t need to use it when samples are large.
+
+
+
+                                  18.4.3.   The likelihood ratio 2
+                                 An alternative to Pearson’s chi-square is the likelihood ratio statistic, which is based on
+                                 maximum-likelihood theory. The general idea behind this theory is that you collect some
+                                 data and create a model for which the probability of obtaining the observed set of data is
+                                 maximized, then you compare this model to the probability of obtaining those data under
+                                 the null hypothesis. The resulting statistic is, therefore, based on comparing observed fre-
+                                 quencies with those predicted by the model:
+
+                                                              observed ij 
+                                    Lχ 2 = 2∑ observed ij ln                                                                          (18.2)
+                                                              modelij 
+
+
+
+
+18-Field_R-4368-Ch-18.indd 816                                                                                                                29/02/2012 6:39:41 PM
+

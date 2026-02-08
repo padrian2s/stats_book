@@ -1,0 +1,62 @@
+     344                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   The results are shown in Output 8.6. These values indicate that there is a problem of
+                                 collinearity: a VIF over 10 is usually considered problematic (see section 7.7.2.4 for more
+                                 details). The result of this analysis is pretty clear-cut: there is collinearity between state
+                                 anxiety and previous experience of taking penalties, and this dependency results in the
+                                 model becoming biased.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Using what you learned in Chapter 6, carry out a
+                                                              Pearson correlation between all of the variables
+                                                              in this analysis. Can you work out why we have a
+                                                              problem with collinearity?
+
+
+
+
+                                   If you have identified collinearity then, unfortunately, there’s not much that you can
+                                 do about it. One obvious solution is to omit one of the variables (so for example, we
+                                 might stick with the model from block 1 that ignored state anxiety). The problem with
+                                 this should be obvious: there is no way of knowing which variable to omit. The result-
+                                 ing theoretical conclusions are meaningless because, statistically speaking, any of the
+                                 collinear variables could be omitted. There are no statistical grounds for omitting one
+                                 variable over another. Even if a predictor is removed, Bowerman and O’Connell (1990)
+                                 recommend that another equally important predictor that does not have such strong
+                                 multicollinearity replace it. They also suggest collecting more data to see whether the
+                                 multicollinearity can be lessened. Another possibility when there are several predictors
+                                 involved in the multicollinearity is to run a factor analysis on these predictors and to
+                                 use the resulting factor scores as a predictor (see Chapter 17). The safest (although
+                                 unsatisfactory) remedy is to acknowledge the unreliability of the model. So, if we were
+                                 to report the analysis of which factors predict penalty success, we might acknowledge
+                                 that previous experience significantly predicted penalty success in the first model, but
+                                 propose that this experience might affect penalty taking by increasing state anxiety.
+                                 This statement would be highly speculative because the correlation between Anxious
+                                 and Previous tells us nothing of the direction of causality, but it would acknowledge the
+                                 inexplicable link between the two predictors. I’m sure that many of you may find the
+                                 lack of remedy for collinearity grossly unsatisfying – unfortunately statistics is frustrat-
+                                 ing sometimes!
+
+
+
+                                  8.8.2.   Testing for linearity of the logit 3
+                                 In this example we have three continuous variables, therefore we have to check that each
+                                 one is linearly related to the log of the outcome variable (Scored). I mentioned earlier in
+                                 this chapter that to test this assumption we need to run the logistic regression but include
+                                 predictors that are the interaction between each predictor and the log of itself (Hosmer
+                                 & Lemeshow, 1989). We need to create the interaction terms of each of the variables
+                                 with its log, using the log() function (section 5.8.3.2). First, let’s do the PSWQ variable;
+                                 well call the interaction of PSWQ with its log logPSWQInt, and we create this variable by
+                                 executing:
+
+                                 penaltyData$logPSWQInt <- log(penaltyData$PSWQ)*penaltyData$PSWQ
+
+
+
+
+08-Field_R-4368-Ch-08.indd 344                                                                                                              29/02/2012 6:18:09 PM
+

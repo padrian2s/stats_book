@@ -1,0 +1,34 @@
+<div class="page-content">
+  <h2>Grafice diagnostice ANCOVA si remarci finale</h2>
+  <p>Pagina prezinta graficele diagnostice ale modelului ANCOVA (Figura 11.6) si discuta implicatiile practice ale rezultatelor.</p>
+
+  <div class="figure-box">
+    <strong>Figura 11.6 - Grafice diagnostice ANCOVA</strong>:
+    Graficul 1 (Residuals vs. Fitted): Arata o forma de palnie (funnelling), sugerand heteroscedasticitate (varianta neegala a reziduurilor). Problemele sunt vizibile la observatiile 18, 19, 29.
+    Graficul 2 (Normal Q-Q): Punctele se abat de la diagonala, sugerand ca reziduurile nu sunt perfect normal distribuite. Observatiile 18, 19 sunt problematice.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea graficelor</strong>: Graficul Residuals vs. Fitted cu forma de palnie indica heteroscedasticitate. Graficul Q-Q cu puncte care se abat de la diagonala indica non-normalitate. Ambele sugereaza ca o versiune robusta a ANCOVA ar fi mai potrivita.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Remarci finale</strong>: ANCOVA exerseaza un control experimental mai strict prin controlul variabilelor confuzoare. Fara covariabila (partnerLibido), ANOVA simpla nu detecteaza efectul Viagra (p=.108). Cu covariabila, ANCOVA detecteaza efectul (p=.027).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele diagnostice revela probleme potentiale cu modelul: heteroscedasticitate si non-normalitate. Aceste probleme sugereaza ca o versiune robusta a ANCOVA ar fi mai potrivita. Totusi, rezultatele principale raman valide: ANCOVA a descoperit un efect semnificativ al Viagra care era mascat in ANOVA simpla.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Graficele diagnostice sunt aceleasi ca in regresia din Capitolul 7: Residuals vs. Fitted (omogenitatea variantei), Q-Q plot (normalitatea reziduurilor). Daca presupunerile sunt incalcate vizual, se recomanda teste robuste. Diferenta cheie: ANOVA simpla p=.108 vs. ANCOVA p=.027 - covariabila a redus varianta de eroare suficient pentru a revela efectul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Comanda plot(viagraModel) genereaza graficele diagnostice. Se examineaza primele doua grafice in principal. Daca apar probleme severe, se recurge la ANCOVA robusta (descrisa mai tarziu in capitol). In acest exemplu, problemele sunt moderate si concluzia ramane valida.</p>
+    </div>
+  </div>
+</div>

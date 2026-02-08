@@ -1,0 +1,54 @@
+       64                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 3.2
+        Users download
+        R and install
+        packages
+        (uploaded by
+        statisticians
+        around the
+        world) to their
+        own computer
+        via their nearest
+        CRAN
+
+
+
+
+                                   Figure 3.2 shows schematically what we have just learnt. At the centre of the diagram is
+                                the CRAN: a repository of the base R software and hundreds of packages. People with big
+                                brains from all over the world write new packages and upload them into the CRAN for
+                                others to use. The CRAN itself is mirrored at different places across the globe (which just
+                                means there are multiple copies of it). As a user of R you download the software, and install
+                                any packages that you want to use via your nearest CRAN.
+                                   The idea of needing to install ‘packages’ into a piece of software to get it to do something
+                                for you might seem odd. However, whether you realize it or not many programs work in
+                                this way (just less obviously so). For example, the statistical package SPSS has a base ver-
+                                sion, but also has many modules (for example, the bootstrapping module, advanced sta-
+                                tistics, exact tests and so on). If you have not paid for these modules then certain options
+                                will be unavailable to you. Many students do not realize that SPSS has this modular format
+                                because they use it at a university and the university has paid for all of the modules that
+                                they need. Similarly, in Microsoft Excel you need to load the data analysis add-in before
+                                you can use certain facilities. R is not unusual in having a modular system, and in being
+                                modular it has enormous flexibility: as new statistical techniques are developed, contribu-
+                                tors can react quickly to produce a package for R; a commercial organization would likely
+                                take much longer to include this new technique.
+
+
+
+                                 3.2.2.   Pros and cons of R 1
+                                The main advantages of using R are that it is free, and it is a versatile and dynamic envi-
+                                ronment. Its open source format and the ability of statisticians to contribute packages to
+                                the CRAN mean that there are many things that you can do that cannot be done in com-
+                                mercially available packages. In addition, it is a rapidly expanding tool and can respond
+                                quickly to new developments in data analysis. These advantages make R an extremely
+                                powerful tool.
+                                   The downside to R is mainly ease of use. The ethos of R is to work with a command line
+                                rather than a graphical user interface (GUI). In layman’s terms this means typing instructions
+
+
+
+
+03-Field_R-4368-Ch-03.indd 64                                                                                                              28/02/2012 3:24:28 PM
+

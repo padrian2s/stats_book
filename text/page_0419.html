@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ecuatia t-test-ului dependent explicata</h2>
+  <p>Pagina explica in detaliu ecuatia t-test-ului dependent, logica din spatele ei si analogia cu clonele.</p>
+
+  <div class="highlight-box">
+    <strong>Media diferentelor (D_barat):</strong> Calculam diferenta intre scorurile fiecarui participant in cele doua conditii, apoi calculam media acestor diferente. Reprezinta variatia sistematica (efectul experimental).
+  </div>
+  <div class="highlight-box">
+    <strong>Eroarea standard a diferentelor:</strong> Masoara cat de mult variaza diferentele intre perechi de esantioane din aceeasi populatie doar prin sansa. O SE mica = diferentele naturale sunt mici, deci o diferenta observata mare este semnificativa.
+  </div>
+  <div class="highlight-box">
+    <strong>Analogia clonelor:</strong> Intr-o populatie de clone identice, diferentele intre esantioane ar fi zero (SE = 0). Orice diferenta, oricat de mica, ar fi semnificativa. In realitate, SE > 0 reflecta variabilitatea naturala.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul dependent compara variatia sistematica (media diferentelor) cu variatia nesistematica (eroarea standard a diferentelor). Daca media diferentelor este mult mai mare decat SE, manipularea experimentala a avut probabil un efect real. t > 1 sugereaza un efect; t < 1 sugereaza ca variabilitatea individuala depaseste efectul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Standardizarea: impartirea la SE face doua lucruri: (1) face t comparabil indiferent de scala de masurare, (2) pune diferenta observata in contextul variabilitatii naturale. sigma_D = s_D / sqrt(N) -- eroarea standard scade cu sqrt(N).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Calculati si inspectati diferentele individuale inainte de test: diff &lt;- spiderWide$real - spiderWide$picture. Verificati daca diferentele sunt relativ consistente intre participanti sau daca exista participanti cu diferente anomale.</p>
+    </div>
+  </div>
+</div>

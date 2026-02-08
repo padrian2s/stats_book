@@ -1,0 +1,71 @@
+     522                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 12.6
+        Graph showing
+        the main effect of                                               80
+        alcohol
+                                                                         70
+
+
+
+
+                                        Mean Attactiveness of Date (%)
+                                                                         60
+
+
+                                                                         50
+
+
+                                                                         40
+
+
+                                                                         30
+
+
+                                                                         20
+
+
+                                                                         10
+
+
+                                                                          0
+
+                                                                              None          2 Pints                4 Pints
+                                                                                     Alcohol Consumption
+
+
+
+
+                               women (ignoring how much alcohol had been consumed) reveals the meaning of this main
+                               effect. Figure 12.7 plots the means in Output 12.2 that we calculated in section 12.4.2.1.
+                               This graph shows that the average attractiveness of the partners of male and female partici-
+                               pants was fairly similar (the means are different by only 4%). Therefore, this non-significant
+                               effect reflects the fact that the mean attractiveness was similar. We can conclude from this
+                               that, other things being equal, men and women chose equally attractive partners.
+                                           Finally, Output 12.4 tells us about the interaction between the effect of
+                How do I interpret
+                                        gender   and the effect of alcohol. The F-value is highly significant (because the p-value
+                  interactions?         is less than .05). What this actually means is that the effect of alcohol on mate selec-
+                                        tion was different for male participants than it was for females. In the presence of
+                                        this significant interaction it makes no sense to interpret the main effects. Figure 12.8
+                                        shows the plot that we produced earlier as a self-test task; this graph tells us some-
+                                        thing about the nature of this interaction effect.
+                                           Figure 12.8 shows that for women, alcohol has very little effect: the attractive-
+                                        ness of their selected partners is quite stable across the three conditions (as shown
+                                        by the near-horizontal line). However, for the men, the attractiveness of their part-
+                               ners is stable when only a small amount has been drunk, but rapidly declines when 4 pints
+                               have been drunk. Non-parallel lines usually indicate a significant interaction effect. In this
+                               particular graph the lines actually cross, which indicates a fairly large interaction between
+                               independent variables. The lines tell us that alcohol has little effect on mate selection until
+                               4 pints have been drunk and that the effect of alcohol is prevalent only in male participants.
+                               In short, the results show that women maintain high standards in their mate selection
+                               regardless of alcohol, whereas men have a few beers and then try to get off with anything
+                               on legs. One interesting point that these data demonstrate is that we earlier concluded that
+                               alcohol significantly affected how attractive a mate was selected (the alcohol main effect);
+
+
+
+
+12-Field_R-4368-Ch-12.indd 522                                                                                                                          29/02/2012 6:31:35 PM
+

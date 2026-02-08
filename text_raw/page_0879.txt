@@ -1,0 +1,69 @@
+     844                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 18.4                                                    Cats: Saturated Model
+        Mosaic plot                                                                            Food as
+        summarizing the                                        Affection as Reward             Reward
+        Cat Saturated
+                                                                                                                             >4
+        Model
+
+                                                                                                                                 2:4
+
+
+                                                     No                                                                          0:2
+
+
+                                                                                                                             −2:0
+
+                                             Dance
+                                                                                                                             −4:−2
+
+
+                                                                                                                             <−4
+
+
+
+                                                     Yes                                                          Standardized
+
+                                                                                                                  Residuals:
+
+                                                                          Training
+
+
+
+
+                                    Ultimately, we’re trying to find the most parsimonious model that does not deviate sig-
+                                 nificantly from the data; in this case this is the saturated model, because the other model is
+                                 significant (and hence a poor fit of the data). Therefore, we interpret the saturated model.
+                                    Figure 18.4 shows the mosaic plot, which summarizes the saturated model for us. The size
+                                 of each rectangle represents the number of cats. The colour and the boundary of each rect-
+                                 angle tells us about the residuals. A blue residual with a solid boundary means the residual is
+                                 positive, a red rectangle (on your screen, but dark grey in Figure 18.4) or a dashed boundary
+                                 means the residual is negative. A rectangle gets coloured only if the standardized residual
+                                 is higher than 2, or lower than −2. Recall that a standardized residual is significant if it is
+                                 (approximately) higher than 2, or lower than −2, so the coloured rectangles are significant.
+                                    What the graph shows is that more cats than we would have expected (given the null
+                                 hypothesis) failed to dance when given affection, as shown by the large rectangle on the
+                                 top left with the solid boundary, but that the residual (i.e., the difference between the num-
+                                 ber we found and the number we expect, given the null hypothesis) was not significant:
+                                 because the rectangle is white. Similarly, fewer cats than we expected danced, when given
+                                 affection as a reward, as shown by the rectangle on the bottom left. We know it’s fewer,
+                                 because it has a dashed boundary, and we know it’s not significant, because it’s white.
+                                    When it comes to those cats that were rewarded with food, a different story emerges.
+                                 Fewer cats failed to dance when rewarded with food than we would have expected. We can
+                                 see this from the light grey rectangle (pink on your screen) on the top right. We know that
+                                 it’s fewer, because of the dashed boundary, and it is coloured, so it is significant.
+                                    Similarly, more cats danced when rewarded with food than we would have expected,
+                                 given the null hypothesis. We can see this, because the lower right rectangle has a solid
+                                 boundary, and because it is shaded blue, we know that the residual is positive.
+                                    Figure 18.5 shows the mosaic plot of the fitted values for the model without the interac-
+                                 tion term: here all the residuals are zero (they are all white boxes with solid boundaries).
+                                 The plot shows that it doesn’t matter what sort of training the cat had, the same proportion
+                                 danced in both groups.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 844                                                                                                               29/02/2012 6:39:57 PM
+

@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Analiza efectelor simple in R - Crearea variabilei combinate</h2>
+  <p>Pagina prezinta R's Souls' Tip 12.2 - cum se implementeaza analiza efectelor simple in R, incepand cu crearea unei variabile combinate.</p>
+
+  <div class="highlight-box">
+    <strong>Problema</strong>: Efectele simple nu sunt usor de realizat in R. Trebuie sa cream o variabila noua care combina factorii intr-un singur factor cu 6 niveluri (2 genuri x 3 niveluri de alcool).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 1 - Crearea variabilei combinate</strong>:
+    gogglesData$simple &lt;- gl(6, 8) creeaza 6 grupuri a cate 8 observatii.
+    gogglesData$simple &lt;- factor(gogglesData$simple, levels = c(1:6), labels = c("F_None", "F_2pints", "F_4pints", "M_None", "M_2pints", "M_4pints")) adauga etichete descriptive.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Structura datelor rezultate</strong>:
+    Variabila "simple" codifica simultan genul si alcoolul: F_None (femei fara alcool), F_2pints (femei 2 pints), F_4pints (femei 4 pints), M_None (barbati fara alcool), M_2pints (barbati 2 pints), M_4pints (barbati 4 pints).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 2 - Planificarea contrastelor</strong>:
+    Figura 12.10 arata descompunerea in 5 contrasturi ortogonale pentru efectele simple ale genului:
+    1. Contrast 1: fara alcool vs. cu alcool (2 sau 4 pints);
+    2. Contrast 2: 2 pints vs. 4 pints;
+    3. Contrast 3: efectul simplu al genului FARA alcool (F_None vs. M_None);
+    4. Contrast 4: efectul simplu al genului la 2 PINTS (F_2pints vs. M_2pints);
+    5. Contrast 5: efectul simplu al genului la 4 PINTS (F_4pints vs. M_4pints).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Analiza efectelor simple in R necesita un truc: combinarea celor doi factori intr-o singura variabila cu 6 niveluri. Functia gl(6, 8) genereaza automat 6 grupuri de cate 8 observatii. Apoi se definesc contrasturi ortogonale care descompun varianta in efecte simple ale genului la fiecare nivel de alcool.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Strategia este sa transformam un design 2x3 intr-un design one-way cu 6 grupuri, apoi sa folosim contrasturi planificate pentru a testa exact intrebarile care ne intereseaza. Cele 5 contrasturi respecta regulile ortogonalitatii din Capitolul 10. Contrastele 3-5 sunt efectele simple propriu-zise.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Functia gl(n, k) genereaza un factor cu n niveluri, fiecare nivel avand k repetitii. Este utila pentru crearea rapida a variabilelor de grupare. Etichetarea cu factor() face datele mai usor de interpretat decat codurile numerice implicite.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="effect-size">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marimea Efectului — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="effect-size"] {
+      --sim-primary: #7c3aed;
+      --sim-primary-light: #ede9fe;
+      --sim-primary-dark: #6d28d9;
+      --sim-gradient: linear-gradient(135deg, #4c1d95, #7c3aed);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code, monospace); }
+    .benchmark-zones { display: flex; gap: 0; margin: 10px 0; border-radius: 6px; overflow: hidden; height: 28px; }
+    .zone { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: #fff; position: relative; }
+    .zone-marker { position: absolute; top: -2px; width: 3px; height: 32px; background: #1f2937; border-radius: 2px; z-index: 2; transition: left 0.3s; }
+    .interpret-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 16px; }
+    .interpret-table th { background: var(--sim-primary); color: #fff; padding: 8px 12px; text-align: left; font-weight: 600; }
+    .interpret-table th:first-child { border-radius: 6px 0 0 0; }
+    .interpret-table th:last-child { border-radius: 0 6px 0 0; }
+    .interpret-table td { padding: 8px 12px; border-bottom: 1px solid #e5e7eb; color: #374151; }
+    .interpret-table tr:last-child td { border-bottom: none; }
+    .interpret-table tr.active-row { background: var(--sim-primary-light); font-weight: 600; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .overlap-viz { text-align: center; margin: 8px 0; font-size: 0.95rem; color: #4b5563; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Marimea Efectului</h1>
+    <p class="sim-subtitle">Vizualizeaza Cohen's d, suprapunerea distributiilor si conversiile intre diferite masuri ale marimii efectului</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Marimea efectului cuantifica magnitudinea diferentei intre doua grupuri, independent de dimensiunea esantionului. Ajustati Cohen's d pentru a vedea cum doua distributii se separa, cat de mult se suprapun, si ce inseamna acest lucru in practica.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Cohen's d: <span class="slider-val" id="d-val">0.5</span>
+        </label>
+        <input type="range" id="d-slider" min="0" max="3" step="0.05" value="0.5">
+      </div>
+      <div class="benchmark-zones">
+        <div class="zone" style="background: #86efac;">Neglijabil</div>
+        <div class="zone" style="background: #fbbf24;">Mic (0.2)</div>
+        <div class="zone" style="background: #f97316;">Mediu (0.5)</div>
+        <div class="zone" style="background: #ef4444;">Mare (0.8)</div>
+        <div class="zone" style="background: #991b1b;">F. mare (&gt;1.2)</div>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" data-d="0">d = 0</button>
+        <button class="sim-btn sim-btn-primary" data-d="0.2">d = 0.2 (mic)</button>
+        <button class="sim-btn sim-btn-primary" data-d="0.5">d = 0.5 (mediu)</button>
+        <button class="sim-btn sim-btn-primary" data-d="0.8">d = 0.8 (mare)</button>
+        <button class="sim-btn sim-btn-secondary" data-d="1.5">d = 1.5</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-d">0.50</div>
+        <div class="stat-label">Cohen's d</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-r">0.24</div>
+        <div class="stat-label">r</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta2">0.06</div>
+        <div class="stat-label">&#951;&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-omega2">0.06</div>
+        <div class="stat-label">&#969;&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-overlap">80.0%</div>
+        <div class="stat-label">Suprapunere %</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-u3">69.1%</div>
+        <div class="stat-label">U3</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="440"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #3b82f6;"></div> Grup control</div>
+        <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Grup tratament</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(139,92,246,0.3);"></div> Suprapunere</div>
+      </div>
+    </div>
+
+    <!-- Interpretation table -->
+    <div class="controls-panel">
+      <h3 style="margin: 0 0 12px; font-size: 1rem; color: #111827;">Ghid de interpretare</h3>
+      <table class="interpret-table" id="interpret-table">
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Cohen's d</th>
+            <th>r</th>
+            <th>&#951;&sup2;</th>
+            <th>Suprapunere</th>
+            <th>U3</th>
+            <th>Interpretare</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-range="0-0.2">
+            <td style="font-weight:700; color:#16a34a;">Neglijabil</td>
+            <td>&lt; 0.2</td><td>&lt; 0.10</td><td>&lt; 0.01</td>
+            <td>&gt; 92%</td><td>&lt; 58%</td>
+            <td>Diferenta aproape imperceptibila</td>
+          </tr>
+          <tr data-range="0.2-0.5">
+            <td style="font-weight:700; color:#eab308;">Mic</td>
+            <td>0.2 - 0.5</td><td>0.10 - 0.24</td><td>0.01 - 0.06</td>
+            <td>80 - 92%</td><td>58 - 69%</td>
+            <td>Diferenta vizibila doar cu atentie</td>
+          </tr>
+          <tr data-range="0.5-0.8">
+            <td style="font-weight:700; color:#f97316;">Mediu</td>
+            <td>0.5 - 0.8</td><td>0.24 - 0.37</td><td>0.06 - 0.14</td>
+            <td>67 - 80%</td><td>69 - 79%</td>
+            <td>Diferenta observabila cu ochiul liber</td>
+          </tr>
+          <tr data-range="0.8-1.2">
+            <td style="font-weight:700; color:#ef4444;">Mare</td>
+            <td>0.8 - 1.2</td><td>0.37 - 0.51</td><td>0.14 - 0.26</td>
+            <td>53 - 67%</td><td>79 - 88%</td>
+            <td>Diferenta clara si importanta</td>
+          </tr>
+          <tr data-range="1.2-9">
+            <td style="font-weight:700; color:#991b1b;">Foarte mare</td>
+            <td>&gt; 1.2</td><td>&gt; 0.51</td><td>&gt; 0.26</td>
+            <td>&lt; 53%</td><td>&gt; 88%</td>
+            <td>Diferenta masiva, evidenta</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati Cohen's d pentru a explora marimea efectului.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const dSlider = document.getElementById('d-slider');
+    const logPanel = document.getElementById('log-panel');
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function erf(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x) {
+      return 0.5 * (1 + erf(x / Math.sqrt(2)));
+    }
+
+    function computeOverlap(d) {
+      // OVL = 2 * Phi(-|d|/2)
+      return 2 * normalCDF(-Math.abs(d) / 2);
+    }
+
+    function dToR(d) {
+      return d / Math.sqrt(d * d + 4);
+    }
+
+    function dToEta2(d) {
+      return d * d / (d * d + 4);
+    }
+
+    function dToOmega2(d) {
+      // Approximation: omega^2 ~ (d^2 - 1/n) / (d^2 + (4/d^2) + 1) simplified
+      // Using common formula: omega^2 = d^2 / (d^2 + 4 + 1/n), with large n approx:
+      return d * d / (d * d + 4.04);
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function highlightRow(d) {
+      const rows = document.querySelectorAll('#interpret-table tbody tr');
+      rows.forEach(row => {
+        row.classList.remove('active-row');
+        const range = row.dataset.range.split('-').map(Number);
+        if (d >= range[0] && d < range[1]) {
+          row.classList.add('active-row');
+        }
+      });
+    }
+
+    function getLabel(d) {
+      if (d < 0.2) return 'neglijabil';
+      if (d < 0.5) return 'mic';
+      if (d < 0.8) return 'mediu';
+      if (d < 1.2) return 'mare';
+      return 'foarte mare';
+    }
+
+    function draw() {
+      const d = parseFloat(dSlider.value);
+      const sigma = 1;
+      const mu1 = 0;
+      const mu2 = d;
+
+      // Update displays
+      document.getElementById('d-val').textContent = d.toFixed(2);
+      document.getElementById('stat-d').textContent = d.toFixed(2);
+
+      const r = dToR(d);
+      const eta2 = dToEta2(d);
+      const omega2 = dToOmega2(d);
+      const overlap = computeOverlap(d);
+      const u3 = normalCDF(d);
+
+      document.getElementById('stat-r').textContent = r.toFixed(2);
+      document.getElementById('stat-eta2').textContent = eta2.toFixed(3);
+      document.getElementById('stat-omega2').textContent = omega2.toFixed(3);
+      document.getElementById('stat-overlap').textContent = (overlap * 100).toFixed(1) + '%';
+      document.getElementById('stat-u3').textContent = (u3 * 100).toFixed(1) + '%';
+
+      highlightRow(d);
+
+      // Canvas
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 60, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const xMin = Math.min(mu1, mu2) - 4 * sigma;
+      const xMax = Math.max(mu1, mu2) + 4 * sigma;
+      const yMax = normalPDF(0, 0, sigma) * 1.2;
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      // Draw overlap region
+      ctx.fillStyle = 'rgba(139, 92, 246, 0.2)';
+      ctx.beginPath();
+      const overlapStart = Math.max(mu1 - 4, mu2 - 4);
+      const overlapEnd = Math.min(mu1 + 4, mu2 + 4);
+      ctx.moveTo(toX(xMin), toY(0));
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y1 = normalPDF(x, mu1, sigma);
+        const y2 = normalPDF(x, mu2, sigma);
+        ctx.lineTo(toX(x), toY(Math.min(y1, y2)));
+      }
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Fill control
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.12)';
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        ctx.lineTo(toX(x), toY(normalPDF(x, mu1, sigma)));
+      }
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Fill treatment
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.12)';
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0));
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        ctx.lineTo(toX(x), toY(normalPDF(x, mu2, sigma)));
+      }
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw control curve
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = normalPDF(x, mu1, sigma);
+        if (px === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // Draw treatment curve
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = normalPDF(x, mu2, sigma);
+        if (px === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // Mean lines
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#3b82f6';
+      ctx.beginPath();
+      ctx.moveTo(toX(mu1), toY(0));
+      ctx.lineTo(toX(mu1), toY(normalPDF(mu1, mu1, sigma)));
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(toX(mu2), toY(0));
+      ctx.lineTo(toX(mu2), toY(normalPDF(mu2, mu2, sigma)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Labels
+      ctx.font = 'bold 12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillText('Control (\u03BC\u2081=' + mu1.toFixed(1) + ')', toX(mu1), pad.top - 8);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('Tratament (\u03BC\u2082=' + mu2.toFixed(2) + ')', toX(mu2), pad.top - 8);
+
+      // d arrow
+      if (d > 0.1) {
+        const arrowY = toY(normalPDF(mu1, mu1, sigma) * 0.5);
+        ctx.strokeStyle = '#1f2937';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(toX(mu1), arrowY);
+        ctx.lineTo(toX(mu2), arrowY);
+        ctx.stroke();
+        // Arrowhead
+        ctx.fillStyle = '#1f2937';
+        ctx.beginPath();
+        ctx.moveTo(toX(mu2), arrowY);
+        ctx.lineTo(toX(mu2) - 8, arrowY - 5);
+        ctx.lineTo(toX(mu2) - 8, arrowY + 5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = 'bold 13px system-ui';
+        ctx.fillStyle = '#1f2937';
+        ctx.textAlign = 'center';
+        ctx.fillText('d = ' + d.toFixed(2), (toX(mu1) + toX(mu2)) / 2, arrowY - 10);
+      }
+
+      // Overlap label
+      ctx.font = '12px system-ui';
+      ctx.fillStyle = '#6d28d9';
+      ctx.textAlign = 'center';
+      const midX = (mu1 + mu2) / 2;
+      ctx.fillText('Suprapunere: ' + (overlap * 100).toFixed(1) + '%', toX(midX), toY(normalPDF(midX, mu1, sigma) * 0.3));
+
+      // U3 label
+      ctx.fillStyle = '#991b1b';
+      ctx.font = '11px system-ui';
+      ctx.fillText('U3: ' + (u3 * 100).toFixed(1) + '% din tratament > media control', toX((mu1 + mu2) / 2), pad.top + plotH + 48);
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      const tickStep = (xMax - xMin) / 10;
+      for (let i = 0; i <= 10; i++) {
+        const xVal = xMin + i * tickStep;
+        ctx.fillText(xVal.toFixed(1), toX(xVal), pad.top + plotH + 16);
+        ctx.beginPath();
+        ctx.moveTo(toX(xVal), pad.top + plotH);
+        ctx.lineTo(toX(xVal), pad.top + plotH + 4);
+        ctx.stroke();
+      }
+      ctx.fillText('Valoare', pad.left + plotW / 2, pad.top + plotH + 32);
+    }
+
+    dSlider.addEventListener('input', draw);
+
+    document.querySelectorAll('[data-d]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const d = parseFloat(this.dataset.d);
+        dSlider.value = d;
+        draw();
+        addLog("Cohen's d setat la " + d.toFixed(2) + " (" + getLabel(d) + ").");
+      });
+    });
+
+    function getLabel(d) {
+      if (d < 0.2) return 'neglijabil';
+      if (d < 0.5) return 'mic';
+      if (d < 0.8) return 'mediu';
+      if (d < 1.2) return 'mare';
+      return 'foarte mare';
+    }
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

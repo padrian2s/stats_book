@@ -1,0 +1,62 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                          863
+
+
+                in the three conditions that we had (placebo, low dose and high dose) and we can generalize
+                our findings only to the situation of a placebo, low dose and high dose. However, if we were
+                to say that the three doses were only a sample of possible doses (maybe we could have tried
+                a very high dose), then it is a random effect and we can generalize beyond just placebos, low
+                doses and high doses. All of the effects in this book so far we have treated as fixed effects.
+                The vast majority of academic research that you read will treat variables as fixed effects.
+                   People also talk about fixed variables and random variables. A fixed variable is one that is
+                not supposed to change over time (e.g., for most people their gender is a fixed variable – it
+                never changes), whereas a random one varies over time (e.g., your weight is likely to fluctu-
+                ate over time).
+                   In the context of multilevel models we need to make a distinction between fixed coeffi-
+                cients and random coefficients. In the regressions, ANOVAs and ANCOVAs throughout this
+                book we have assumed that the regression parameters are fixed. We have seen numerous
+                times that a linear model is characterized by two things: the intercept, b0, and the slope, b1:
+
+                    Yi = b0 + b1 X1i + εi
+
+
+                Note that the outcome (Y), the predictor (X) and the error (ε) all vary as a function of i,
+                which normally represents a particular case of data. In other words, it represents the level
+                1 variable. If, for example, we wanted to predict Sam’s score, we could replace the is with
+                her name:
+
+                    YSam = b0 + b1 X1,Sam + εSam
+
+                  This is just some basic revision. Now, when we do a regression like this we assume that
+                the bs are fixed and we estimate them from the data. In other words, we’re assuming that
+                the model holds true across the entire sample and that for every case of data in the sample
+                we can predict a score using the same values of the gradient and intercept. However, we
+                can also conceptualize these parameters as being random.2 If we say that a parameter is
+                random then we assume not that it is a fixed value, but that its value can vary. Up until
+                now we have thought of regression models as having fixed intercepts and fixed slopes, but
+                this opens up three new possibilities for us that are shown in Figure 19.6. This figure uses
+                the data from our ANCOVA example in Chapter 11 and shows the relationship between
+                a person’s libido and that of their partner overall (the dashed line) and separately for the
+                three groups in the study (a placebo group, a group that had a low dose of Viagra and a
+                group that had a high dose).
+
+
+                19.3.2.1. The random intercept model 3
+                The simplest way to introduce random parameters into the model is to assume that the
+                intercepts vary across contexts (or groups) – because the intercepts vary, we call them ran-
+                dom intercepts. For our libido data this is like assuming that the relationship between libido
+                and partner’s libido is the same in the placebo, low- and high-dose groups (i.e., the slope is
+                the same), but that the models for each group are in different locations (i.e., the intercepts
+                are different). This is shown in the top panel of Figure 19.6, in which the models within
+                the different contexts (colours) have the same shape (slope) but are located in different
+                geometric space (they have different intercepts).
+
+                2
+                 In a sense ‘random’ isn’t an intuitive term for us non-statisticians because it implies that values are plucked out
+                of thin air (randomly selected). However, this is not the case – they are carefully estimated just as fixed parameters
+                are.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 863                                                                                                           29/02/2012 6:00:26 PM
+

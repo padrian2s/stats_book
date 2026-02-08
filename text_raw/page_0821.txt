@@ -1,0 +1,69 @@
+     786                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The result is 91. If we want to know this as a proportion of the total number of residuals
+                                 we can simply execute:
+
+                                 sum(large.resid)/nrow(residuals)
+
+                                 Executing this command will return the number of large residuals (sum(large.resid)) divided
+                                 by the total number of residuals: nrows() tells us how many items (i.e., residuals) there are
+                                 in total. This will return a value of 0.3596, or 36%. There are no hard and fast rules about
+                                 what proportion of residuals should be below 0.05; however, if more than 50% are greater
+                                 than 0.05 you probably have grounds for concern. For our data, we have 36% so we need
+                                 not worry.
+                                    Another way to look at the residuals is to look at their mean. Rather than looking at the
+                                 mean, we should square the residuals, find the mean, and then find the square root. This
+                                 is the root-mean-square residual. Again, this is easy to calculate from our residuals object.
+                                 We can execute:
+
+                                 sqrt(mean(residuals^2))
+
+                                 This command squares each item in the residuals object (residuals^2), then uses the mean()
+                                 function to compute the mean of these squared residuals. The sqrt() function is then used
+                                 to compute the square root of that mean. The resulting value is 0.055, that’s our mean
+                                 residual. A little lower would have been nice, but this is not dreadful. If this were much
+                                 higher (say 0.08) we might want to consider extracting more factors.
+                                   Finally, it’s worth looking at the distributions of the residuals – we expect the residuals
+                                 to be approximately normally distributed – if there are any serious outliers, even if the
+                                 other values are all good, we should probably look further into that. We can again use our
+                                 residuals object to plot a quick histogram using the hist() function:
+
+                                 hist(residuals)
+
+                                 Figure 17.8 shows the histogram of the residuals. They do seem approximately normal and
+                                 there are no outliers. We could wrap these commands up in a nice function called residual.
+                                 stats () so that we can use it again in other factor analyses (R’s Souls’ Tip 17.3).
+
+
+
+
+       FIGURE 17.8                                                                 Histogram of residuals
+       Histogram of the
+       model residuals                                           80
+
+
+
+                                                                 60
+
+
+
+
+                                                     Frequency
+                                                                 40
+
+
+
+                                                                 20
+
+
+
+                                                                  0
+                                                                      −0.20 −0.15 −0.10 −0.05 0.00   0.05    0.10     0.15
+                                                                                         residuals
+
+
+
+
+17-Field_R-4368-Ch-17.indd 786                                                                                                                           29/02/2012 5:59:02 PM
+

@@ -1,0 +1,72 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                            23
+
+
+                   This works very nicely when we have an odd number of scores (as in this example) but
+                when we have an even number of scores there won’t be a middle value. Let’s imagine that
+                we decided that because the highest score was so big (more than twice as large as the next
+                biggest number), we would ignore it. (For one thing, this person is far too popular and we
+                hate them.) We have only 10 scores now. As before, we should rank-order these scores:
+                22, 40, 53, 57, 93, 98, 103, 108, 116, 121. We then calculate the position of the middle
+                score, but this time it is (n + 1)/2 = 11/2 = 5.5. This means that the median is halfway
+                between the fifth and sixth scores. To get the median we add these two scores and divide
+                by 2. In this example, the fifth score in the ordered list was 93 and the sixth score was 98.
+                We add these together (93 + 98 = 191) and then divide this value by 2 (191/2 = 95.5).
+                The median number of friends was, therefore, 95.5.
+                   The median is relatively unaffected by extreme scores at either end of the distribution:
+                the median changed only from 98 to 95.5 when we removed the extreme score of 252. The
+                median is also relatively unaffected by skewed distributions and can be used with ordinal,
+                interval and ratio data (it cannot, however, be used with nominal data because these data
+                have no numerical order).
+
+
+                1.7.2.3. The mean 1
+                The mean is the measure of central tendency that you are most likely to have heard of
+                because it is simply the average score and the media are full of average scores.14 To calculate
+                the mean we simply add up all of the scores and then divide by the total number of scores
+                we have. We can write this in equation form as:
+
+                                n
+
+                                ∑x   i
+                                                                                                                           (1.1)
+                     X = i =1
+                            n
+
+                This may look complicated, but the top half of the equation simply means ‘add up all of
+                the scores’ (the xi just means ‘the score of a particular person’; we could replace the letter i
+                with each person’s name instead), and the bottom bit means divide this total by the number
+                of scores you have got (n). Let’s calculate the mean for the Facebook data. First, we add
+                up all of the scores:
+
+                      n
+
+                     ∑ x = 22 + 40 + 53 + 57 + 93 + 98 + 103 + 108 + 116 + 121 + 253
+                     i =1
+                            i
+
+
+                                = 1063
+
+                We then divide by the number of scores (in this case 11):
+                                n
+
+                                ∑x       i
+                                                 1063
+                     X = i =1                =        = 96.64
+                            n                     11
+
+                The mean is 96.64 friends, which is not a value we observed in our actual data (it would
+                be ridiculous to talk of having 0.64 of a friend). In this sense the mean is a statistical model –
+                more on this in the next chapter.
+
+
+                14
+                  I’m writing this on 15 February 2008, and to prove my point the BBC website is running a headline about how
+                PayPal estimates that Britons will spend an average of £71.25 each on Valentine’s Day gifts, but uSwitch.com said
+                that the average spend would be £22.69!
+
+
+
+
+01-Field_R-4368-Ch-01.indd 23                                                                                                       28/02/2012 3:23:08 PM
+

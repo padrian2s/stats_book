@@ -1,0 +1,60 @@
+     376                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            R ’ s S o u l s ’ T i p 9 . 2 Computing t from means, SD s and N s 3
+
+            You can compute a t-test in R from only the two group means, the two group standard deviations and the two
+            group sizes. First we’ll calculate: x1 (mean of group 1), x2 (mean of group 2), sd1 (standard deviation of group
+            1), sd2 (standard deviation of group 2), n1 (sample size of group 1) and n2 (sample size of group 2).
+            x1 <- mean(spiderLong[spiderLong$Group=="Real Spider",]$Anxiety)
+            x2 <- mean(spiderLong[spiderLong$Group=="Picture",]$Anxiety)
+            sd1 <- sd(spiderLong[spiderLong$Group=="Real Spider",]$Anxiety)
+            sd2 <- sd(spiderLong[spiderLong$Group=="Picture",]$Anxiety)
+            n1 <- length(spiderLong[spiderLong$Group=="Real Spider",]$Anxiety)
+            n2 <- length(spiderLong[spiderLong$Group=="Picture",]$Anxiety)
+
+            Now we can calculate the t-test by writing and executing a function (see R’s Souls’ Tip 6.2):
+            ttestfromMeans<-function(x1, x2, sd1, sd2, n1, n2)
+            {
+                   df<-n1 + n2 - 2
+                   poolvar<-(((n1-1)*sd1^2)+((n2-1)*sd2^2))/df
+                   t<-(x1-x2)/sqrt(poolvar*((1/n1)+(1/n2)))
+                   sig<-2*(1-(pt(abs(t),df)))
+                   paste("t(df = ", df, ") = ", t, ", p = ", sig, sep = "")
+            }
+
+            Executing these commands creates a function called ttestfromMeans which takes the means, standard devia-
+            tions and sample sizes of the two groups, and outputs the resulting t-test to compare those two means. Let’s look
+            at the contents of the function:
+
+                • df<-n1 + n2 - 2 computes the degrees of freedom.
+                • poolvar<-(((n1-1)*sd1^2)+((n2-1)*sd2^2))/df computes the pooled variance estimate, sp2
+                • t <-(x1-x2)/sqrt(poolvar*((1/n1)+(1/n2))) computes the t-statistic.
+                • sig<-2*(1-(pt(abs(t),df))) calculates the p-value.
+                • paste("t(df = ", df, ") = ", t, ", p = ", sig, sep = "") pastes together some text and the values of t, df and
+                  the p-value to print to the console.
+               We can now use this function on the means, standard deviations and sample sizes that we computed earlier
+            by executing:
+            ttestfromMeans(x1, x2, sd1, sd2, n1, n2)
+
+            The result is the same as if we’d computed it from the raw data (see Output 9.3):
+            [1] "t(df = 22) = 1.68134561495341, p = 0.106839192382597"
+
+
+
+
+                                 9.5.2.1. General procedure for the independent t-test 1
+                                 To conduct an independent t-test you should follow this general procedure:
+
+                                   1 Enter data.
+                                   2 Explore your data: as with any analysis, it’s a good idea to begin by graphing your
+                                     data and computing some descriptive statistics. You should also check distributional
+                                     assumptions (see Chapter 5).
+
+
+
+
+09-Field_R-4368-Ch-09.indd 376                                                                                                               28/02/2012 6:05:19 PM
+

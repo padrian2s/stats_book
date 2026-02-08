@@ -1,0 +1,64 @@
+     740                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Call:
+                                 lda(Group ~ Actions + Thoughts, data = ocdData, na.action = "na.omit")
+
+                                 Prior probabilities of groups:
+                                       CBT        BT        NT
+                                 0.3333333 0.3333333 0.3333333
+
+                                 Group means:
+                                     Actions Thoughts
+                                 CBT     4.9     13.4
+                                 BT      3.7     15.2
+                                 NT      5.0     15.0
+
+                                 Coefficients of linear discriminants:
+                                                 LD1        LD2
+                                 Actions   0.6030047 -0.4249451
+                                 Thoughts -0.3352478 -0.3392631
+
+                                 Proportion of trace:
+                                    LD1    LD2
+                                 0.8219 0.1781
+                                 Output 16.10
+
+                                    Output 16.10 shows us first the prior probabilities, which are .33 for each group; these
+                                 are the group sample size divided by the total sample size (i.e., 10/30 = .33), and because
+                                 the sample sizes of the three groups are equal, the prior probabilities are the same for each
+                                 group too (R’s Souls’ Tip 16.2). Next we are given the group means, which we have already
+                                 computed before running the main analysis so are not particularly interesting to revisit.
+                                    The main part of the output tells us the coefficients of the linear discriminants, which
+                                 in plain English are the values of b in equation (16.4). You’ll notice that these values cor-
+                                 respond to the values in the eigenvectors derived in section 16.4.4.1 and used in equation
+                                 (16.5). Given that the variates can be expressed in terms of a linear regression equation (see
+                                 equation (16.4)), the coefficients of the linear discriminants are equivalent to the unstand-
+                                 ardized betas in regression. Hence, the coefficients tell us the relative contribution of each
+                                 variable to the variates. If we look at variate 1 first, thoughts and behaviours have the
+                                 opposite effect (behaviour has a positive relationship with this variate, whereas thoughts
+                                 have a negative relationship). The first variate, then, could be seen as one that differenti-
+                                 ates thoughts and behaviours (it affects thoughts and behaviours in the opposite way). Both
+                                 thoughts and behaviours have a strong relationship with the second variate. This tells us
+                                 that this variate represents something that affects thoughts and behaviours in a similar way.
+                                 Remembering that ultimately these variates are used to differentiate groups, we could say
+                                 that the first variate differentiates groups by some factor that affects thoughts and behav-
+                                 iours differently, whereas the second variate differentiates groups on some dimension that
+                                 affects thoughts and behaviours in the same way.
+                                    Finally the proportion of trace shows us that the first variate accounts for 82.2% of vari-
+                                 ance compared to the second variate, which accounts for only 17.8%. These proportions
+                                 are the eigenvalues for each variate (i.e., the values of the diagonal elements of the matrix
+                                 HE−1) expressed as a proportion.
+
+                                 $x
+                                             LD1         LD2
+                                 1     0.4602010 -0.01736741
+                                 2     1.4659443 1.00042182
+                                 3    -0.8132992 -0.27094845
+                                 4     0.1924441 0.74684078
+
+
+
+
+16-Field_R-4368-Ch-16.indd 740                                                                                                              29/02/2012 6:33:48 PM
+

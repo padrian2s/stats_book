@@ -1,0 +1,63 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                                   687
+
+
+
+
+                                    L a b c o a t L e n i ’ s Real Research 15.2                   Eggs-traordinary! 1
+
+
+                      Çetinkaya, H., & Domjan, M. (2006). Journal of Comparative Psychology, 120(4), 427–432.
+
+                      There seems to be a lot of sperm in this book (not literally, I hope) – it’s possible that I have a mild obsession. We
+                      saw in Labcoat Leni’s Real Research 15.1 that male quail fertilized more eggs if they had been trained to be able
+                      to predict when a mating opportunity would arise. However, some quail develop fetishes. Really. In the previous
+                      example the type of compartment acted as a predictor of an opportunity to mate, but in studies where a terrycloth
+                      object acts as a sign that a mate will shortly become available, some quail start to direct their sexual behaviour
+                      towards the terrycloth object. (I may regret this anology, but, in human terms, if you imagine that every time you
+                      were going to have sex with your boyfriend you gave him a green towel a few moments before seducing him, then
+                      after enough seductions he would start rubbing his crotch against any green towel he saw. If you’ve ever won-
+                      dered why you boyfriend rubs his crotch on green towels, then I hope this explanation has been enlightening.)
+                      In evolutionary terms, this fetishistic behaviour seems counterproductive because sexual behaviour becomes
+                      directed towards something that cannot provide reproductive success. However, perhaps this behaviour serves
+                      to prepare the organism for the ‘real’ mating behaviour.
+                          Hakan Çetinkaya and Mike Domjan conducted a brilliant study in which they sexually conditioned male quail
+                      (Çetinkaya & Domjan, 2006). All quail experienced the terrycloth stimulus and an opportunity to mate, but for
+                      some the terrycloth stimulus immediately preceded the mating opportunity (paired group) whereas others expe-
+                      rienced it 2 hours after the mating opportunity (this was the control group because the terrycloth stimulus did not
+                      predict a mating opportunity). In the paired group, quail were classified as fetishistic or not depending on whether
+                      they engaged in sexual behaviour with the terrycloth object.
+                          During a test trial the quail mated with a female and the researchers measured the percentage of eggs ferti-
+                      lized, the time spent near the terrycloth object, the latency to initiate copulation, and copulatory efficiency. If this
+                      fetishistic behaviour provides an evolutionary advantage then we would expect the fetishistic quail to fertilize more
+                      eggs, initiate copulation faster and be more efficient in their copulations.
+                          The data from this study are in the file Cetinkaya & Domjan (2006).dat. Labcoat Leni wants you to carry out
+                                   a Kruskal–Wallis test to see whether fetishist quail produced a higher percentage of fertilized eggs and
+                                   initiated sex more quickly.
+                                        Answers are in the additional material on the companion website (or look at pages 429–430 in the
+                                   original article).
+
+
+
+                of ANOVA exist, there is another alternative to the repeated-measures case: Friedman’s ANOVA
+                (Friedman, 1937). As such, it is used for testing differences between conditions when there
+                are more than two conditions and the same participants have been used in all conditions (each
+                case contributes several scores to the data). If you have violated some assumption of paramet-
+                ric tests then this test can be a useful way around the problem.
+                   Young people (women especially) can become obsessed with body weight and diets, and,
+                because the media are insistent on ramming ridiculous images of stick-thin celebrities down
+                our throats (should that be ‘into our eyes’?) and brainwashing us into believing that these ema-
+                ciated corpses are actually attractive, we all end up terribly depressed that we’re not perfect
+                (because we don’t have a couple of slugs stuck to our faces instead of lips). Then corporate
+                parasites jump on our vulnerability by making loads of money on diets that will help us attain
+                the body beautiful. Well, not wishing to miss out on this great opportunity to exploit people’s
+                insecurities, I came up with my own diet called the Andikins diet.12 The principle is that you
+                follow my lifestyle: you eat no meat, drink lots of Darjeeling tea, eat shedloads of lovely
+                European cheese, lots of fresh crusty bread, pasta, chocolate at every available opportunity
+                12
+                     Not to be confused with the Atkins diet, obviously.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 687                                                                                                          29/02/2012 6:32:49 PM
+

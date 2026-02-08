@@ -1,0 +1,61 @@
+     510                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 compares the means of the no-alcohol, 2-pints and 4-pints groups (regardless of whether
+                                 the scores come from men or women).
+
+
+                                 12.4.2.3. The interaction effect (SSA × B) 2
+                                 The final stage is to calculate how much variance is explained by the interaction of the two
+                                 variables. The simplest way to do this is to remember that the SSM is made up of three com-
+                                 ponents (SSA, SSB and SSA × B). Therefore, given that we know SSA and SSB we can calculate
+                                 the interaction term using subtraction:
+
+                                   SS A × B = SSM − SS A − SSB
+
+                                 Therefore, for these data, the value is:
+
+                                   SS A × B = SSM − SS A − SSB
+                                           = 5479.167 − 168.75 − 3332.292
+                                           = 1978.125
+
+                                 The degrees of freedom can be calculated in the same way, but are also the product of the
+                                 degrees of freedom for the main effects (either method works):
+
+                                   df A × B = dfM − df A − dfB                            df A × B = df A × dfB
+                                          = 5−1− 2                                               = 1× 2
+                                          =2                                                     =2
+
+
+
+                                  12.4.3.   The residual sum of squares (SSR) 2
+                                 The residual sum of squares is calculated in the same way as for one-way ANOVA (see section
+                                 10.2.7) and again represents individual differences in performance or the variance that can’t
+                                 be explained by factors that were systematically manipulated. We saw in one-way ANOVA
+                                 that the value is calculated by taking the squared error between each data point and its cor-
+                                 responding group mean. An alternative way to express this was as (see equation (10.7)):
+
+                                   SSR = ∑ sk2 (nk − 1)
+                                           2                   2                   2                       2
+                                        = sgroup 1 (n1 − 1) + sgroup 2 (n2 − 1) + sgroup 3 (n3 − 1) + … + sgroup n (nn − 1)
+
+
+                                   So, we use the individual variances of each group and multiply them by one less than
+                                 the number of people within the group (n). We have the individual group variances in our
+                                 original table of data (Table 12.1) and there were eight people in each group (therefore,
+                                 n = 8) and so the equation becomes:
+
+                                          2                 2                 2                 2
+                                   SSR = sgroup1 (n1 − 1)+ sgroup2 (n2 − 1)+ sgroup3 (n3 − 1)+ sgroup4 (n4 − 1)+ …
+                                          2                 2
+                                       + sgroup5 (n5 − 1)+ sgroup6 (n6 − 1)
+                                       = 24.55(8 − 1) + 106.7(8 − 1) + 42.86(8 − 1) + 156.7(8 − 1) + 50(8 − 1) + 117.41(8 − 1)
+                                       = (24.55 × 7) + (106.7 × 7) + (42.86 × 7) + (156.7 × 7) + (50 × 7) + (117.41 × 7)
+                                       =171.85 + 746.9 + 300 + 1096.9 + 350 + 821.87
+                                       = 3487.52
+
+
+
+
+12-Field_R-4368-Ch-12.indd 510                                                                                                                        29/02/2012 6:31:25 PM
+

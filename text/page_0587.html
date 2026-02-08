@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Cum se masoara sfericitatea si testul Mauchly</h2>
+  <p>Sectiunile 13.2.2 si 13.2.3 explica cum se masoara sfericitatea si cum se evalueaza abaterile de la ea. Se calculeaza diferentele intre perechile de scoruri si variantele acestor diferente. Testul Mauchly evalueaza daca variantele diferentelor sunt semnificativ diferite.</p>
+
+  <div class="definition-box">
+    <strong>Testul Mauchly</strong>: Testeaza ipoteza nula ca variantele diferentelor intre conditii sunt egale. Daca p < .05, sfericitatea este incalcata. Daca p > .05, sfericitatea este satisfacuta.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu calcul sfericitate</strong>: Pentru 3 conditii (A, B, C): Varianta(A-B) = 15.7, Varianta(A-C) = 10.3, Varianta(B-C) = 10.7. Deoarece doua din trei variante sunt similare, exista sfericitate locala.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Sfericitatea se verifica calculand variantele diferentelor intre toate perechile de conditii. Testul Mauchly formalizeaza aceasta verificare. ATENTIE: testul Mauchly depinde de marimea esantionului - in esantioane mari, abateri mici pot fi semnificative, iar in esantioane mici, abateri mari pot fi nesemnificative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sfericitatea locala (local circularity) inseamna ca sfericitatea este satisfacuta pentru un subset de comparatii. Aceasta poate fi suficienta pentru anumite comparatii multiple specifice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu va bazati exclusiv pe testul Mauchly. Verificati si estimarea epsilon (care cuantifica gradul de sfericitate). In practica, multi cercetatori aplica corectii de sfericitate indiferent de rezultatul testului Mauchly.</p>
+    </div>
+  </div>
+</div>

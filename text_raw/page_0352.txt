@@ -1,0 +1,69 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                           317
+
+
+                also just seen that the likelihood ratio is similar in that it is based on the level of
+                                                                                                            Is there a logistic
+                correspondence between predicted and actual values of the outcome. However,               regression equivalent
+                you can calculate a more literal version of the multiple correlation in logistic                  of R2?
+                regression known as the R-statistic. This R-statistic is the partial correlation
+                between the outcome variable and each of the predictor variables, and it can
+                vary between −1 and 1. A positive value indicates that as the predictor vari-
+                able increases, so does the likelihood of the event occurring. A negative value
+                implies that as the predictor variable increases, the likelihood of the outcome
+                occurring decreases. If a variable has a small value of R then it contributes only
+                a small amount to the model.
+                   The equation for R is:
+
+                                 z 2 − 2df
+                    R=                                                                                     (8.7)
+                             −2 LL ( baseline)
+
+
+                The −2LL term is the deviance for the baseline model, z2 is the Wald statistic calculated
+                as described in section 8.3.5, and the degrees of freedom can be read from the summary
+                table for the variables in the equation. However, because this value of R is dependent upon
+                the Wald statistic it is by no means an accurate measure (we’ll see in section 8.3.5 that the
+                Wald statistic can be inaccurate under certain circumstances). For this reason the value of
+                R should be treated with some caution, and it is invalid to square this value and interpret
+                it as you would in linear regression.
+                   There is some controversy over what would make a good analogue to the R2 in linear
+                regression, but one measure described by Hosmer and Lemeshow (1989) can be easily cal-
+                culated. Hosmer and Lemeshow’s ( RL2 ) measure is calculated as:
+
+                              −2 LL ( model)
+                    RL2 =                                                                                  (8.8)
+                             −2 LL ( baseline)
+
+                          2
+                As such, RL is calculated by dividing the model chi-square, which represents the change
+                from the baseline (based on the log-likelihood) by the baseline −2LL (the deviance of the
+                model before any predictors were entered). Given what the model chi-square represents,
+                another way to express this is:
+
+
+                    R L2 =
+                             ( −2 LL ( baseline)) − ( −2 LL (new ))
+                                       −2 LL ( baseline)
+
+
+                RL2 is the proportional reduction in the absolute value of the log-likelihood measure and
+                as such it is a measure of how much the badness of fit improves as a result of the inclusion
+                of the predictor variables. It can vary between 0 (indicating that the predictors are useless
+                at predicting the outcome variable) and 1 (indicating that the model predicts the outcome
+                variable perfectly).
+                   Cox and Snell’s R2CS (1989) is based on the deviance of the model (−2LL(new)) and the
+                deviance of the baseline model (−2LL(baseline)), and the sample size, n:
+
+
+                     2
+                    RCS
+                                       (                              )
+                                   −2 LL ( new ) − ( −2 LL ( baseline 
+                        = 1 − exp                                                                        (8.9)
+                                                  n                  
+
+
+
+
+08-Field_R-4368-Ch-08.indd 317                                                                                                29/02/2012 6:17:56 PM
+

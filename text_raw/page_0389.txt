@@ -1,0 +1,58 @@
+     354                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   Now let’s look at the individual parameter estimates for the Go home with person cat-
+                                 egory compared to the No response/walk off category. We can interpret these effects as
+                                 follows:
+
+                                   MM   Good_Mate: Whether the chat-up line showed signs of good moral fibre did not sig-
+                                        nificantly predict whether you went home with the date or got no response, b = 0.13,
+                                        p > .05. In short, you’re not significantly more likely to go home with the person if
+                                        you use a chat-up line that demonstrates good moral fibre.
+                                   MM   Funny: Whether the chat-up line was funny significantly predicted whether you went
+                                        home with the date or no response, b = 0.32, p < .05. The odds ratio tells us that
+                                        as chat-up lines are one unit funnier, the change in the odds of going home with the
+                                        person (rather than no response) is 1.38. In short, you’re more likely to go home with
+                                        the person than get no response if you use a chat-up line that is funny. (This effect,
+                                        though, is superseded by the interaction with gender below.)
+                                   MM   Female: The gender of the person being chatted up significantly predicted whether
+                                        they went home with the person or gave no response, b = −5.63, p < .001. The odds
+                                        ratio tells us that as gender changes from male (0) to female (1) the change in the
+                                        odds of going home with the person compared to not responding is 0.004. In other
+                                        words, the odds of a man going home with someone compared to not responding are
+                                        1/0.004 = 250 times more likely than for a woman. Men are really cheap.
+                                   MM   Sex: The sexual content of the chat-up line significantly predicted whether you went
+                                        home with the date or got no response, b = 0.42, p < .01. The odds ratio tells us that
+                                        as the sexual content increased by a unit, the change in the odds of going home with
+                                        the person (rather than no response) is 1.52: you’re more likely to go home with the
+                                        person than not if you use a chat-up line with high sexual content. (Note that this
+                                        effect is superseded by the interaction with gender below.)
+                                   MM   Funny×Gender: The success of funny chat-up lines depended on whether they were
+                                        delivered to a man or a woman because in interaction these variables predicted
+                                        whether or not you went home with the date, b = 1.17, p < .001. The odds ratio
+                                        tells us that as gender changes from female (0) to male (1) in combination with fun-
+                                        niness increasing, the change in the odds of going home with the person compared to
+                                        getting no response is 3.23. As funniness increases, women become more likely to go
+                                        home with the person than men. Funny chat-up lines are more successful when used
+                                        on women compared to men.
+                                   MM   Sex×Gender: The success of chat-up lines with sexual content depended on whether
+                                        they were delivered to a man or a woman because in interaction these variables pre-
+                                        dicted whether or not you went home with the date, b = −0.48, p < .01. The odds
+                                        ratio tells us that as gender changes from male (0) to female (1) in combination with
+                                        the sexual content increasing, the change in the odds of going home with the date
+                                        compared to not responding is 0.62. As sexual content increases, women become less
+                                        likely than men to go home with the person. Chat-up lines with sexual content are
+                                        more successful when used on men than women.
+
+
+                                                            SELF-TEST
+
+                                                            ü Use what you learnt earlier in this chapter to check
+                                                              the assumptions of multicollinearity and linearity of
+                                                              the logit.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 354                                                                                                                 29/02/2012 6:18:19 PM
+

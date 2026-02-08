@@ -1,0 +1,60 @@
+     474                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 the aov() function alone then we’ll get different results if we specify our model as ‘libido ~
+                                 dose + partnerLibido’ than if we specify ‘libido ~ partnerLibido + dose’ (note the order of
+                                 predictors). This is curious and is something to which we need to give some thought (see
+                                 R’s Souls’ Tip 11.1).
+
+
+
+
+                            R’s Souls’ Tip 11.1               Order matters 2
+
+
+            The order in which we enter predictors into a model makes a difference to the effects in the overall ANOVA – which
+            is very confusing. Luckily it does not affect the model parameters (i.e., the bs). Let’s look at an example.
+                First, let’s fit the ANCOVA model with partnerLibido entered first and then dose. To create this model (called
+            covariateFirst), we specify the model as libido ~ partnerLibido + dose. We can see the ANOVA table for this model
+            by executing the following commands:
+            covariateFirst<-aov(libido ~ partnerLibido + dose, data = viagraData)
+            summary(covariateFirst)
+
+            The resulting ANOVA table is:
+                          Df Sum Sq Mean Sq F value Pr(>F)
+            partnerLibido 1 6.734 6.7344 2.2150 0.14870
+            dose           2 25.185 12.5926 4.1419 0.02745 *
+            Residuals     26 79.047 3.0403
+
+            This model implies a non-significant effect of the covariate (partnerLibido) on the participant’s libido, but a
+            significant effect of dose.
+                 Let’s now redo the model but specifying the predictors in the opposite order. To create this model (called
+            doseFirst), we specify the model as libido ~ dose + partnerLibido. Note that all we have done is change the order
+            of the predictors. We can see the ANOVA table for this model by executing the following commands:
+            doseFirst<-aov(libido ~ dose + partnerLibido, data = viagraData)
+            summary(doseFirst)
+
+            The resulting ANOVA table is:
+                          Df Sum Sq Mean Sq F value Pr(>F)
+            dose           2 16.844 8.4219 2.7701 0.08117 .
+            partnerLibido 1 15.076 15.0757 4.9587 0.03483 *
+            Residuals     26 79.047 3.0403
+
+            This model implies the complete opposite of the previous one: a significant effect of the covariate (partnerLibido)
+            on the participant’s libido, but a non-significant effect of dose.
+               This is strange, isn’t it? The reason is that when R computes the fit of the model it uses Type I, or sequential,
+            sums of squares by default. This means that any predictor entered into the model is evaluated after predictors
+            before it in the model. Hence, order matters: in our first model partnerLibido is evaluated as the only term in the
+            model, whereas in the second model it is evaluated after dose has already been entered and evaluated.
+               An alternative (adopted by many statistics packages) is to use Type III sums of squares. For our first model
+            (covariateFirst), we could get the Type III sums of squares by executing (see text for details):
+            Anova(covariateFirst, type = "III")
+
+            For our second model (doseFirst), we could execute:
+            Anova(doseFirst, type = "III")
+
+
+
+
+11-Field_R-4368-Ch-11.indd 474                                                                                                               28/02/2012 3:37:00 PM
+

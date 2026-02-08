@@ -1,0 +1,64 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                                             475
+
+
+
+
+                    The outputs for both models are below:
+                    libido ~ partnerLibido + dose
+                                  Df Sum of Sq     RSS    AIC F value  Pr(F)
+                    <none>                      79.047 37.065
+                    partnerLibido 1     15.076 94.123 40.302 4.9587 0.03483 *
+                    dose           2    25.185 104.232 41.363 4.1419 0.02745 *
+                    ---
+
+                    Model: libido ~ dose + partnerLibido
+                                  Df Sum of Sq     RSS    AIC F value  Pr(F)
+                    <none>                      79.047 37.065
+                    dose           2    25.185 104.232 41.363 4.1419 0.02745 *
+                    partnerLibido 1     15.076 94.123 40.302 4.9587 0.03483 *
+
+                    Note that even though the predictors have been entered in the opposite order the results are now consistent in
+                    the two models.
+
+
+
+
+                   Before we get carried away creating our ANCOVA model, we need to think about two
+                related questions. First, how should we compute the sums of squares? Second, which con-
+                trasts do we want to do? The answer to the second question depends, to some extent, on
+                the answer to the first. The first issue is complex. Essentially we have the choice between
+                evaluating our model using Type I, II or III sums of squares. For an explanation of the differ-
+                ence between these sums of squares and their relative merits, see Jane Superbrain Box 11.1.
+
+
+
+
+                                                                                             evaluated after the first. If we entered a third predictor
+                                                                                             then this would be evaluated after the first and second,
+                                                                                             and so on. In other words the order that we enter the pre-
+                                                                                             dictors matters. Therefore, if we entered our variables in
+                                                                                             the order partnerLibido, dose and then partnerLibido
+                                                                                             × dose, then dose would be evaluated after the effect
+                                                                                             of partnerLibido and partnerLibido × dose would be
+                             JANE SUPERBRAIN 11.1                                            evaluated after the effects of both partnerLibido and
+                                                                                             dose. R’s Souls’ Tip 11.1 demonstrates Type I sums of
+                                 Types of sums of squares 3                                  squares in more detail.
+                                                                                                 Type III sums of squares differ from Type I in that all
+                                                                                             effects are evaluated taking into consideration all other
+                We can compute sums of squares in four different ways,                       effects in the model (not just the ones entered before).
+                which gives rise to what are known as Type I, II, III and IV                 This process is comparable to doing a forced entry
+                sums of squares. To explain these, we need an example.                       regression including the covariate(s) and predictor(s)
+                Let’s imagine that we’re predicting libido from partner-                     in the same block. Therefore, in our example, the effect
+                Libido (the covariate), dose (the independent variable)                      of dose would be evaluated after the effects of both
+                and their interaction (partnerLibido × dose).                                partnerLibido and partnerLibido × dose, the effect of
+                    The simplest explanation of Type I sums of squares                       partnerLibido would be evaluated after the effects of both
+                is that they are like doing a hierarchical regression in                     dose and partnerLibido × dose, finally, partnerLibido ×
+                which we put one predictor into the model first, and then                    dose would be evaluated after the effects of both dose
+                enter the second predictor. This second predictor will be                    and partnerLibido.
+                                                                                                                                            (Continued)
+
+
+
+
+11-Field_R-4368-Ch-11.indd 475                                                                                                                 28/02/2012 3:37:00 PM
+

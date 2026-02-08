@@ -1,0 +1,75 @@
+                  CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                                                                                          525
+
+
+                                                      pints has an effect on date attractiveness is different in men and women). Figure 12.9
+                                                      (right) shows what this contrast is testing. For the women, the difference in means
+                                                      between the 2- and 4-pints groups is 57.50 − 62.50 = −5 (the line slopes down
+                                                      slightly). For the men, the difference between the two means is 35.625 − 66.875 =
+                                                      −31.25 (the line for males on the graph slopes down much more than for females).
+                                                      This contrast tests whether −5 (the difference for females) is significantly different
+                                                      from −31.25 (the difference for males). In terms of the graph, it tests whether the
+                                                      lines for males and females have different slopes.
+                  Coefficients:
+                                                                            Estimate Std. Error t value Pr(>|t|)
+                  (Intercept)                                                 58.333      1.315 44.351 < 2e-16 ***
+                  gender1                                                     -1.875      1.315 -1.426 0.161382
+                  alcohol1                                                    -2.708      0.930 -2.912 0.005727 **
+                  alcohol2                                                    -9.062      1.611 -5.626 1.37e-06 ***
+                  gender1:alcohol1                                            -2.500      0.930 -2.688 0.010258 *
+                  gender1:alcohol2                                            -6.562      1.611 -4.074 0.000201 ***
+                  Output 12.5
+
+                                                                       Contrast 1                                                                         Contrast 2
+                                                                                                                                                                                             FIGURE 12.9
+                                                                                                                                                                                             Graphical displays
+                                                 80                                                                                        80
+                                                                                                                                                                                             of the contrasts
+                                                                                                                                                                                             for the beer-
+
+
+
+
+                Mean Attactiveness of Date (%)                                                            Mean Attactiveness of Date (%)
+                                                 70                                                                                        70
+                                                                                                                                                                                             goggles data
+                                                 60                                                                                        60
+
+                                                                                              Gender                                                                             Gender
+                                                 50                                              Female                                    50                                       Female
+                                                                                                 Male                                                                               Male
+
+                                                 40                                                                                        40
+
+
+                                                 30                                                                                        30
+
+
+                                                 20                                                                                        20
+
+                                                          No Alcohol                Alcohol                                                     2 Pints                4 Pints
+                                                               Alcohol Consumption                                                                  Alcohol Consumption
+
+
+
+
+                                        12.5.10.   Simple effects analysis 3
+                  A popular way to break down an interaction term is to use a technique called simple effects
+                  analysis. This analysis looks at the effect of one independent variable at individual levels of
+                  the other independent variable. So, for example, in our beer-goggles data we could do simple
+                  effects analysis looking at the effect of gender at each level of alcohol. This would mean tak-
+                  ing the average attractiveness of the date selected by men and comparing it to that for women
+                  after no drinks, then making the same comparison for 2 pints and then finally for 4 pints.
+                  Another way of looking at this is to say we would compare each black dot to the correspond-
+                  ing blue dot in Figure 12.8: based on the graph, we might expect to find no difference after
+                  no alcohol and after 2 pints (in both cases the black and blue dots are located in about the
+                  same position) but we would expect a difference after 4 pints (because the black and blue
+                  dots are quite far apart). The alternative way to do it would be to compare the mean attrac-
+                  tiveness after no alcohol, 2 pints and 4 pints for men and then in a separate analysis do the
+                  same but for women. (This would be a bit like doing a one-way ANOVA on the effect of alco-
+                  hol in men, and then doing a different one-way ANOVA for the effect of alcohol in women.)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 525                                                                                                                                                                      29/02/2012 6:31:36 PM
+

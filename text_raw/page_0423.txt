@@ -1,0 +1,61 @@
+     388                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 would be the same (we are clones), so the difference between sample means would be zero.
+                                 Also, because we are all identical, then all samples from the population will be perfect
+                                 reflections of the population (the standard error would be zero also). Therefore, if we were
+                                 to get two samples that differed even very slightly then this would be very unlikely indeed
+                                 (because our population is full of cloned Andys). Therefore, a difference between samples
+                                 must mean that they have come from different populations. Of course, in reality we don’t
+                                 have samples that perfectly reflect the population, but the standard error gives an idea of
+                                 how well samples reflect the population from which they came.
+                                    Therefore, by dividing by the standard error we are doing two things: (1) standardizing
+                                 the average difference between conditions (this just means that we can compare values of
+                                 t without having to worry about the scale of measurement used to measure the outcome
+                                 variable); and (2) contrasting the difference between means that we have against the dif-
+                                 ference that we could expect to get based on how well the samples represent the popula-
+                                 tions from which they came. If the standard error is large, then large differences between
+                                 samples are more common (because the distribution of differences is more spread out).
+                                 Conversely, if the standard error is small, then large differences between sample means are
+                                 uncommon (because the distribution is very narrow and centred around zero). Therefore,
+                                 if the average difference between our samples is large, and the standard error of differences
+                                 is small, then we can be confident that the difference we observed in our sample is not a
+                                 chance result. If the difference is not a chance result then it must have been caused by the
+                                 experimental manipulation.
+                                    In a perfect world, we could calculate the standard error by taking all possible pairs
+                                 of samples from a population, calculating the differences between their means, and then
+                                 working out the standard deviation of these differences. However, in reality this is impos-
+                                 sible. Therefore, we estimate the standard error from the standard deviation of differences
+                                 obtained within the sample (sD) and the sample size (N). Think back to section 2.5.1 where
+                                 we saw that the standard error is simply the standard deviation divided by the square root
+                                 of the sample size; likewise the standard error of differences (σD–) is simply the standard
+                                 deviation of differences divided by the square root of the sample size:
+
+                                        SD
+                                   σD
+                                         N
+
+                                    If the standard error of differences is a measure of the unsystematic variation within the
+                                 data, and the sum of difference scores represents the systematic variation, then it should
+                                 be clear that the t-statistic is simply the ratio of the systematic variation in the experiment
+                                 to the unsystematic variation. If the experimental manipulation creates any kind of effect,
+                                 then we would expect the systematic variation to be much greater than the unsystematic
+                                 variation (so at the very least, t should be greater than 1). If the experimental manipulation
+                                 is unsuccessful then we might expect the variation caused by individual differences to be
+                                 much greater than that caused by the experiment (so t will be less than 1). We can com-
+                                 pare the obtained value of t against the maximum value we would expect to get by chance
+                                 alone in a t-distribution with the same degrees of freedom (these values can be found in the
+                                 Appendix); if the value we obtain exceeds this critical value we can be confident that this
+                                 reflects an effect of our independent variable.
+
+
+
+                                  9.6.3.   Dependent t-tests using R 1
+                                 Using our spider data again, we’ll now assume that the data were collected using the same
+                                 participants (spiderWide.dat): we have 12 arachnophobes who were exposed to a picture
+
+
+
+
+09-Field_R-4368-Ch-09.indd 388                                                                                                              28/02/2012 6:05:23 PM
+

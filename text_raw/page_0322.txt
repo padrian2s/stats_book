@@ -1,0 +1,49 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                          287
+
+
+
+                7.9. Testing the accuracy of your regression
+                model 2
+                  7.9.1. Diagnostic tests using R Commander 2
+                R Commander will allow you to run a range of diagnostic tests and other modifications to
+                your model – these are found in the Models menu, shown in Figure 7.14. The menus are
+                listed below with a brief description of what functions they enable you to access. We will
+                not look at any particular function in detail because, in general, we think it is quicker to
+                use commands, and we outline a general strategy for testing the accuracy of your regression
+                model in the next two sections.
+
+
+                                                                                                                       FIGURE 7.14
+                                                                                                                       Regression
+                                                                                                                       diagnostics using
+                                                                                                                       R Commander
+
+
+
+
+                    MM   Select active model…: This menu allows you to choose a regression model that you
+                         would like to get more information on.
+                    MM   Summarize model: This command produces a summary of the model, by running the
+                         summary() function.
+                    MM   Add observation statistics to data…: If you run this command, it will create the out-
+                         lier detection statistics for each case, and then it will merge these into your original
+                         dataframe, creating new variables in the dataframe called hatvalue, covratio, etc.
+                    MM   Confidence intervals…: Produces the confidence intervals for the model.
+                    MM   Akaike Information Criterion (AIC): This command will display the AIC for the
+                         model, which is used to select between models (see section 7.6.3).
+                    MM   Bayesian Information Criterion (BIC): We have not discussed the BIC in detail, but
+                         it is a similar measure to the AIC.
+                    MM   Stepwise model selection…: Used for stepwise model selection to add and remove
+                         variables from the model to try to obtain the best fit possible, with the fewest vari-
+                         ables. Usually not advised.
+                    MM   Subset model selection…: Slightly (but only slightly) better than stepwise model
+                         selection, this tries combinations of variables to try to obtain the best fit, with various
+                         penalties for having too many variables.
+                    MM   Hypothesis tests: This menu has three options. The first (ANOVA table…) produces
+                         sums of squares and F-statistics for each predictor variable in the model. You usually
+
+
+
+
+07-Field_R-4368-Ch-07.indd 287                                                                                                29/02/2012 5:55:31 PM
+

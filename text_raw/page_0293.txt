@@ -1,0 +1,63 @@
+     258                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Coefficients:
+                                              Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept) 1.341e+02 7.537e+00 17.799     <2e-16 ***
+                                 adverts     9.612e-02 9.632e-03    9.979   <2e-16 ***
+                                 ---
+                                 Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+                                 Residual standard error: 65.99 on 198 degrees of freedom
+                                 Multiple R-squared: 0.3346,      Adjusted R-squared: 0.3313
+                                 F-statistic: 99.59 on 1 and 198 DF, p-value: < 2.2e-16
+                                 Output 7.1
+
+
+
+
+                                     7.5.1. Overall fit of the object model 1
+                                 Let’s start at the bottom of Output 7.1:
+
+                                 Multiple R-squared: 0.3346,                     Adjusted R-squared: 0.3313
+
+                                 This part of the output provides the value of R2 and adjusted R2 for the model that has
+                                 been derived. For these data, R2 has a value of .335. Because there is only one predictor,
+                                 this value represents the square of the simple correlation between advertising and album
+                                 sales – we can find the square root of R2 by running:
+
+                                 sqrt(0.3346)
+
+                                 Which R tells us is:
+
+                                 [1] 0.5784462
+
+                                 The Pearson correlation coefficient is, therefore, 0.58. (You can confirm this by running
+                                 a correlation using what you were taught in Chapter 6.) The value of R2 of .335 also tells
+                                 us that advertising expenditure can account for 33.5% of the variation in album sales.
+                                 In other words, if we are trying to explain why some albums sell more than others, we
+                                 can look at the variation in sales of different albums. There might be many factors that
+                                 can explain this variation, but our model, which includes only advertising expenditure, can
+                                 explain approximately 33% of it. This means that 67% of the variation in album sales can-
+                                 not be explained by advertising alone. Therefore, there must be other variables that have
+                                 an influence also.
+                                    The next part of Output 7.1 reports the results of an analysis of variance (ANOVA – see
+                                 Chapter 10):
+
+                                 F-statistic: 99.59 on 1 and 198 DF,                  p-value: < 2.2e-16
+
+                                 It doesn’t give us all of the sums of squares, it just gives the important part: the F-ratio,
+                                 which is calculated using equation (7.5), and the associated significance value of that
+                                 F-ratio. For these data, F is 99.59, which is significant at p < .0014 (because the value
+
+
+                                 4
+                                   Remember that when R wants to show small or large numbers it uses exponential notation. So 2.2e–16
+                                 means “2.2 with the decimal place moved 16 places to the left, and add zeros as necessary”, which means:
+                                 0.00000000000000022. That’s a very small number indeed.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 258                                                                                                                    29/02/2012 5:55:18 PM
+

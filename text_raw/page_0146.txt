@@ -1,0 +1,61 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                              111
+
+
+                guess at how to unstack the data because we’d just used the stack() function to create it;
+                however, sometimes you will need to tell R how to do the unstacking. In this case, the com-
+                mand takes the following general form:
+                newDataFrame<-unstack(oldDataFrame, scores ~ columns)
+
+                in which scores is the name of the variable containing your scores (for                                 R has
+                our current dataframe this is values) and columns is the name of the                                 restructured
+                variable that indicates the variable to which the score belongs (ind in                              my brain …
+                the current dataframe). Therefore, to make sure it’s going to unstack in
+                the way we want it to, we could fully specify the function as:
+                satisfactionUnstacked<-unstack(satisfactionStacked, values
+                ~ ind)
+
+                Note that values~ind tells R that within the satisfactionStacked
+                dataframe, values contains the scores to be unstacked, and ind indicates
+                the columns into which these scores are unstacked.
+                   The stack() and unstack() functions are fine for simple operations, but to gain more con-
+                trol over the data restructuring we should use the reshape package. To install this package
+                execute:
+                install.packages("reshape")
+                library(reshape)
+
+                   This package contains two functions: melt() for ‘melting’ wide data into the long format,
+                and cast() for ‘casting’ so-called molten data (i.e., long format) into a new form (in our cur-
+                rent context we’ll cast it into a wide format, but you can do other things too).
+                   To restructure the satisfactionData dataframe we create a new dataframe (which I have
+                unimaginatively called restructuredData). This dataframe is based on the existing data (sat-
+                isfactionData), but we use melt() to turn it into ‘molten’ data. This function takes the
+                general form:
+
+                newDataFrame<-melt(oldDataFrame, id = c(constant variables), measured =
+                c(variables that change across columns))
+
+                   We will have a look at each option in turn:
+
+                    MM   id: This option specifies any variables in the dataframe that do not vary over time.
+                         For these data we have two variables that don’t vary over time, the first is the person’s
+                         identifier (Person), and the second is their gender (Gender). We can specify these
+                         variables as id = c(“Person”, “Gender”).
+                    MM   measured: This option specifies the variables that do vary over time or are
+                         repeated measures (i.e., scores within the same entity). In other words, it speci-
+                         fies the names of variables currently in different columns that you would like to
+                         be restructured so that they are in different rows. We have four columns that we
+                         want to restructure (Satisfaction_Base, Satisfaction_6_Months, Satisfaction_12_
+                         Months, Satisfaction_18_Months). These can be specified as: measured= c
+                         (“Satisfaction_Base”, “Satisfaction_6_Months”, “Satisfaction_12_Months”, “Satisfaction_
+                         18_Months”).
+
+                     If we piece all of these options together, we get the following command:
+                restructuredData<-melt(satisfactionData, id = c("Person", "Gender"), mea-
+                sured = c("Satisfaction_Base", "Satisfaction_6_Months", "Satisfaction_12_
+                Months", "Satisfaction_18_Months"))
+
+
+
+
+03-Field_R-4368-Ch-03.indd 111                                                                                               28/02/2012 3:26:05 PM
+

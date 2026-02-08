@@ -1,0 +1,60 @@
+     226                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    You’ll notice from Output 6.6 that the actual value of the correlation coefficient is closer
+                                 to zero than the Spearman correlation (it has increased from −.373 to −.300). Despite the
+                                 difference in the correlation coefficients we can still interpret this result as being a highly
+                                 significant relationship (because the significance value of .001 is less than .05). However,
+                                 Kendall’s value is a more accurate gauge of what the correlation in the population would
+                                 be. As with the Pearson correlation, we cannot assume that creativity caused success in the
+                                 World’s Best Liar competition.
+
+
+                                                            SELF-TEST
+
+                                                            ü Conduct a Pearson correlation analysis of the advert
+                                                              data from the beginning of the chapter.
+
+
+
+
+                                  6.5.7.   Bootstrapping correlations 3
+                                 Another way to deal with data that do not meet the assumptions of Pearson’s r is to use
+                                 bootstrapping. The boot() function takes the general form:
+                                 object<-boot(data, function, replications)
+
+                                 in which data specifies the dataframe to be used, function is a function that you write to
+                                 tell boot() what you want to bootstrap, and replications is a number specifying how many
+                                 bootstrap samples you want to take (I usually set this value to 2000). Executing this com-
+                                 mand creates an object that has various properties. We can view an estimate of bias, and
+                                 an empirically derived standard error by viewing object, and we can display confidence
+                                 intervals based on the bootstrap by executing boot.ci(object).
+                                    When using the boot() function with correlations (and anything else for that matter) the
+                                 tricky bit is writing the function (R’s Souls’ Tip 6.2). If we stick with our biggest liar data
+                                 and want to bootstrap Kendall tau, then our function will be:
+                                 bootTau<-function(liarData,i) cor(liarData$Position[i], liarData$Creativity[i],
+                                 use = "complete.obs", method = "kendall")
+
+                                 Executing this command creates an object called bootTau. The first bit of the function tells
+                                 R what input to expect in the function: in this case we need to feed a dataframe (liarData)
+                                 into the function and a variable that has been called i (which refers to a particular bootstrap
+                                 sample). The second part of the function specifies the cor() function, which is the thing we
+                                 want to bootstrap. Notice that cor() is specified in exactly the same way as when we did the
+                                 original Kendall correlation except that for each variable we have added [i], which again
+                                 just refers to a particular bootstrap sample. If you want to bootstrap a Pearson or Spearman
+                                 correlation you do it in exactly the same way except that you specify method = “pearson”
+                                 or method = “spearman” when you define the function.
+                                    To create the bootstrap object, we execute:
+                                 library(boot)
+                                 boot_kendall<-boot(liarData, bootTau, 2000)
+                                 boot_kendall
+
+                                 The first command loads the boot package (in case you haven’t already initiated it). The
+                                 second command creates an object (boot_kendall) based on bootstrapping the liarData
+                                 dataframe using the bootTau function that we previously defined and executed. The second
+
+
+
+
+06-Field_R-4368-Ch-06.indd 226                                                                                                              28/02/2012 6:03:19 PM
+

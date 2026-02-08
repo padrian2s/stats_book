@@ -1,0 +1,60 @@
+     216                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 on             . A one-tailed test should be selected when you have a directional hypothesis.
+                                 With correlations, the direction of the relationship can be positive (e.g., ‘the more anxious
+                                 someone is about an exam, the better their mark will be’) or negative (e.g., ‘the more
+                                 anxious someone is about an exam, the worse their mark will be’). A positive relationship
+                                 means that the correlation coefficient will be greater than 0; therefore, if you predict a
+                                 positive correlation coefficient then select            . However, if you predict a negative
+                                 relationship then the correlation coefficient will be less than 0, so select             . For
+                                 both the correlation matrix and correlation test dialog boxes click on         to generate the
+                                 output.
+
+
+
+
+                                  6.5.3. General procedure for correlations using R 1
+                                 To compute basic correlation coefficients there are three main functions that can be used:
+                                 cor(), cor.test() and rcorr(). Table 6.2 shows the main differences between the three func-
+                                 tions. The functions cor() and cor.test() are part of the base system in R, but rcorr() is part
+                                 of the Hmisc package, so make sure you have it loaded.
+                                    Table 6.2 should help you to decide which function is best in a particular situation: if you
+                                 want a confidence interval then you will have to use cor.test(), and if you want correlation
+                                 coefficients for multiple pairs of variables then you cannot use cor.test(); similarly, if you
+                                 want p-values then cor() won’t help you. You get the gist.
+
+                                 Table 6.2     Attributes of different functions for obtaining correlations
+
+                                                                                Multiple
+                                  Function Pearson Spearman Kendall p-values CI Correlations? Comments
+                                  cor()                                                                  
+                                  cor.test()                                                    
+                                  rcorr()                                                                                          2 d.p. only
+
+
+
+                                   We will look at each function in turn and see what parameters it uses. Let’s start with
+                                 cor(), which takes the general form:
+                                 cor(x,y, use = "string", method = "correlation type")
+
+                                 in which:
+
+                                    MM    x is a numeric variable or dataframe.
+                                    MM    y is another numeric variable (does not need to be specified if x above is a dataframe).
+                                    MM    use is set equal to a character string that specifies how missing values are handled.
+                                          The strings can be: (1) “everything”, which will mean that R will output an NA
+                                          instead of a correlation coefficient for any correlations involving variables containing
+                                          missing values; (2) “all.obs”, which will use all observations and, therefore, returns
+                                          an error message if there are any missing values in the data; (3) “complete.obs”, in
+                                          which correlations are computed from only cases that are complete for all variables –
+                                          sometimes known as excluding cases listwise (see R’s Souls’ Tip 6.1); or (4) “pairwise.
+                                          complete.obs”, in which correlations between pairs of variables are computed for
+                                          cases that are complete for those two variables – sometimes known as excluding cases
+                                          pairwise (see R’s Souls’ Tip 6.1).
+
+
+
+
+06-Field_R-4368-Ch-06.indd 216                                                                                                                       28/02/2012 6:03:11 PM
+

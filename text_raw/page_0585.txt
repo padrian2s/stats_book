@@ -1,0 +1,66 @@
+     550                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 was wondering who we could get to play guitar, Mark pointed out the blindingly obvious: I
+                                 played guitar. So, when we got home Scansion was born.2 As the singer, guitarist and song-
+                                 writer, I set about writing some songs. I moved away from writing about flies and set my
+                                 sights on the pointlessness of existence, death, betrayal and so on. We had the dubious hon-
+                                 our of being reviewed in the music magazine Kerrang! (in a live review they called us ‘twee’,
+                                 which is really not what you want to be called if you’re trying to make music so heavy that
+                                 it ruptures the bowels of Satan). Our highlight, however, was playing a gig at the famous
+                                 Marquee Club in London (this club has closed now, not as a result of us playing there I has-
+                                 ten to add, but in its day it started the careers of people like Jimi Hendrix, The Who, Iron
+                                 Maiden and Led Zeppelin).3 This was the biggest gig of our career and it was essential that
+                                 we played like we never had before. As it turned out, we did: I ran on stage, fell over and in
+                                 the process detuned my guitar beyond recognition and broke the zip on my trousers. I spent
+                                 the whole gig out of tune and spread-eagled to prevent my trousers falling down. Like I said,
+                                 I’d never played like that before. We used to get quite obsessed with comparing how we
+                                 played at different gigs. I didn’t know about statistics then (happy days) but if I had I would
+                                 have realized that we could rate ourselves and compare the mean ratings for different gigs;
+                                 because we would always be the ones doing the rating, this would be a repeated-measures
+                                 design, so we would need a repeated-measures ANOVA to compare these means. That’s
+                                 what this chapter is about; hopefully it won’t make our trousers fall down.
+
+
+
+                                 13.2. Introduction to repeated-measures designs 2
+                                 Over the last three chapters we have looked at a procedure called ANOVA, which is used
+                                 for testing differences between several means. So far we’ve concentrated on situations in
+                                 which different entities contribute to different means; put another way, different people
+                                 take part in different experimental conditions. Actually, it doesn’t have to be different peo-
+                                 ple (I tend to say people because I’m a psychologist and so spend my life torturing, I mean
+                                 testing, people in the name of science), it could be different plants, different companies,
+                                 different plots of land, different viral strains, different goats or even different duck-billed
+                                 platypuses (or whatever the plural is). Anyway, the point is that I’ve completely ignored
+                                 situations in which the same people (plants, goats, hamsters, seven-eyed green galactic
+                                 leaders from space, or whatever) contribute to the different means because explaining how
+                                 to do it in R is a bit of an R-se. I’ve put it off long enough, and now I’m going to take you
+                                 through what happens when we do ANOVA on repeated-measures data.
+
+
+                                                                 SELF-TEST
+
+                                                                 ü What is a repeated-measures design? (Clue: it is
+                                                                   described in Chapter 1.)
+
+
+
+                                 ‘Repeated measures’ is a term used when the same entities participate in all conditions of
+                                 an experiment or provide data at multiple time points. For example, you might test the
+                                 effects of alcohol on enjoyment of a party. Some people can drink a lot of alcohol with-
+                                 out really feeling the consequences, whereas others, like myself, have only to sniff a pint
+                                 of lager and they start flapping around on the floor waving their arms and legs around
+                                 shouting ‘Look at me, I’m Andy, King of the lost world of the Haddocks’. Therefore, it
+                                 2
+                                   Scansion is a term for the rhythm of poetry. We got the name by searching through a dictionary until we found
+                                 a word that we liked. Originally we didn’t think it was ‘metal’ enough, and we decided that any self-respecting
+                                 heavy metal band needed to have a big spiky ‘X’ in their name. So, for the first couple of years we spelt it
+                                 ‘Scanxion’. Like I said, I could be a bit of a cock back then.
+                                 3
+                                     http://www.themarqueeclub.net
+
+
+
+
+13-Field_R-4368-Ch-13.indd 550                                                                                                                         29/02/2012 5:50:48 PM
+

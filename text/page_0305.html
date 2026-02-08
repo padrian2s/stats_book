@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Outlieri și reziduuri în regresie</h2>
+  <p>Pagina explică conceptul de outlieri (valori aberante) în regresie, modul în care aceștia afectează coeficienții de regresie, și introducerea reziduurilor standardizate ca instrument de detecție.</p>
+
+  <div class="figure-box">
+    <strong>Figura 7.9 — Efectul unui outlier:</strong> Același set de date cu și fără un outlier (o persoană calmă în prezența unui păianjen mare). Outlierul face linia de regresie mai plată (panta scade) și mută interceptul în sus. Linia punctată = modelul original; linia continuă = modelul distorsionat.
+  </div>
+  <div class="definition-box">
+    <strong>Reziduuri standardizate:</strong> Reziduurile împărțite la o estimare a deviației lor standard, transformate în scoruri z. Permit comparația între modele diferite și au reguli universale de interpretare.
+  </div>
+  <div class="highlight-box">
+    <strong>Reguli pentru reziduuri standardizate:</strong> (1) Peste |3.29| → caz problematic; (2) Mai mult de 1% din cazuri peste |2.58| → model slab; (3) Mai mult de 5% peste |1.96| → model nereprezentativ.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Outlierii distorsionează regresia prin modificarea pantei și interceptului. Reziduurile (diferențe între valori observate și prezise) detectează outlierul, dar trebuie standardizate pentru a avea criterii universale. Reziduurile standardizate funcționează ca scorurile z — valorile peste 3 sunt rare și problematice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Logica detecției: dacă modelul este bun, reziduurile ar trebui să fie mici și distribuite normal. Un reziduu standardizat de 3+ înseamnă că acel caz este la 3 deviații standard de predicție — eveniment cu probabilitate de 0.1% într-o distribuție normală. Regulile bazate pe 95%, 99% și 99.9% derivă din proprietățile distribuției normale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>După rularea regresiei, examinați reziduurile standardizate. Dacă mai mult de 5% depășesc |2|, modelul nu se potrivește bine datelor. Cazurile individuale cu reziduuri peste |3| necesită investigare: pot fi erori de date, cazuri speciale sau indicatori că modelul lipsește un predictor important.</p>
+    </div>
+  </div>
+</div>

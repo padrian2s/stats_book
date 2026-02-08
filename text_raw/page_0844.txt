@@ -1,0 +1,65 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                   809
+
+
+                        gave this questionnaire to 239 research methods lecturers around the world to see if
+                        it supported Bland’s theory. The questionnaire is in Figure 17.9, and the data are in
+                        TOSSE.R.dat. Conduct a factor analysis (with appropriate rotation) to see the factor
+                        structure of the data. 2
+
+                 SD = Strongly Disagree, D = Disagree, N = Neither, A = Agree, SA = Strongly Agree                       FIGURE 17.9
+                                                                                                                         The Teaching
+                                                                                                   SD   D   N   A   SA
+                                                                                                                         of Statistics
+                   1    I once woke up in the middle of a vegetable patch hugging a turnip that                 
+                                                                                                                         for Scientific
+                        I’d mistakenly dug up thinking it was Roy’s largest root
+                                                                                                                         Experiments
+                   2    If I had a big gun I’d shoot all the students I have to teach                           
+                                                                                                                         – Revised
+                   3    I memorize probability values for the F-distribution                                        (TOSSE–R)
+                   4    I worship at the shrine of Pearson                                                      
+                   5    I still live with my mother and have little personal hygiene                            
+                   6    Teaching others makes me want to swallow a large bottle of bleach                       
+                        because the pain of my burning oesophagus would be light relief in
+                        comparison
+                   7    Helping others to understand sums of squares is a great feeling                         
+                   8    I like control conditions                                                               
+                   9    I calculate three ANOVAs in my head before getting out of bed every                     
+                        morning
+                 10     I could spend all day explaining statistics to people                                   
+                 11     I like it when people tell me I’ve helped them to understand factor                     
+                        rotation
+                 12     People fall asleep as soon as I open my mouth to speak                                  
+                 13     Designing experiments is fun                                                            
+                 14     I’d rather think about appropriate dependent variables than go to the                   
+                        pub
+                 15     I soil my pants with excitement at the mere mention of factor analysis                  
+                 16     Thinking about whether to use repeated or independent measures                          
+                        thrills me
+                 17     I enjoy sitting in the park contemplating whether to use participant                    
+                        observation in my next experiment
+                 18     Standing in front of 300 people in no way makes me lose control of my                   
+                        bowels
+                 19     I like to help students                                                                 
+                 20     Passing on knowledge is the greatest gift you can bestow on an                          
+                        individual
+                 21     Thinking about Bonferroni corrections gives me a tingly feeling in my                   
+                        groin
+                 22     I quiver with excitement when thinking about designing my next                          
+                        experiment
+                 23     I often spend my spare time talking to the pigeons ... and even they die                
+                        of boredom
+                 24     I tried to build myself a time machine so that I could go back to the                   
+                        1930s and follow Fisher around on my hands and knees licking the
+                        floor on which he’d just trodden
+                 25     I love teaching                                                                         
+                 26     I spend lots of time helping students                                                   
+                 27     I love teaching because students have to pretend to like me or they’ll                  
+                        get bad marks
+                 28     My cat is my only friend                                                                
+
+
+
+
+17-Field_R-4368-Ch-17.indd 809                                                                                                   29/02/2012 5:59:12 PM
+

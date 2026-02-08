@@ -1,0 +1,67 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                             421
+
+
+                a weight of +1 while the other is assigned a weight of −1. The control group is ignored
+                (and so given a weight of 0). If we add the weights for contrast 2 we should find that they
+                again add up to zero: sum of weights = 1 − 1 + 0 = 0.
+
+
+
+
+                                                                                                       Placebo
+                                     Chunk 1                  Chunk 2
+                                                      vs.                               Contrast 2      Not in
+                                    High Dose                 Low Dose
+                                                                                                       Contrast
+
+
+
+                                     Positive                  Negative            Sign of Weight
+
+
+                                         1                         1                    Magnitude         0
+
+
+                                        +1                         −1                    Weight           0
+
+
+
+
+                  The weights for each contrast are codings for the two dummy variables in equation
+                (10.2). Hence, these codings can be used in a multiple regression model in which b2 repre-
+                sents contrast 1 (comparing the experimental groups to the control), b1 represents contrast
+                2 (comparing the high-dose group to the low-dose group), and b0 is the grand mean:
+
+                    libidoi = b0 + b1contrast1i + b2 contrast2 i                                                       (10.9)
+
+                Each group is specified now not by the 0 and 1 coding scheme that we initially used, but
+                by the coding scheme for the two contrasts. A code of −2 for contrast 1 and a code of 0
+                for contrast 2 identifies participants in the placebo group. Likewise, the high-dose group
+                is identified by a code of 1 for both variables, and the low-dose group has a code of 1 for
+                one contrast and a code of −1 for the other (see Table 10.4).
+
+
+
+                Table 10.4       Orthogonal contrasts for the Viagra data
+
+                                    Dummy variable 1                    Dummy variable 2                   Product
+                  Group               (contrast1)                         (contrast2)                contrast1 × contrast2
+                  Placebo                       -2                                  0                             0
+                  Low dose                        1                                -1                             -1
+                  High dose                       1                                 1                             1
+                  Total                           0                                 0                             0
+
+
+
+
+                It is important that the weights for a comparison sum to zero because it ensures that you
+                are comparing two unique chunks of variation. Therefore, we can perform a t-test. A more
+                important consideration is that when you multiply the weights for a particular group, these
+                products should also add up to zero (see the final column of Table 10.4). If the products add
+                to zero then we can be sure that the contrasts are independent or orthogonal. It is important
+
+
+
+
+10-Field_R-4368-Ch-10.indd 421                                                                                                  29/02/2012 6:16:41 PM
+

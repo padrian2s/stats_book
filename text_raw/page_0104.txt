@@ -1,0 +1,64 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                     69
+
+
+                Table 3.1       Overview of the menus in R for Windows
+
+                 Menu                                                                 Console   Editor   Graphics
+                 File: This menu allows you to do general things such as
+                 saving the workspace (i.e., analysis output – see section
+                 3.4), scripts or graphs. Likewise, you can open previously
+                                                                                                          
+                 saved files and print graphs, data or output. In essence, it
+                 contains all of the options that are customarily found in File
+                 menus.
+                 Edit: This menu contains edit functions such as cut and
+                 paste. From here you can also clear the console (i.e.,
+                 remove all of the text from it), activate a rudimentary data
+                 editor, and change how the GUI looks (for example, by                           
+                 default the console shows black text on white background,
+                 you can change the colour of both the background and
+                 text).
+                 View: This menu lets you select whether or not to see the
+                 toolbar (the buttons at the top of the window) and whether
+                                                                                        
+                 to show a status bar at the bottom of the window (which
+                 isn’t particularly interesting).
+                 Misc: This menu contains options to stop ongoing
+                 computations (although the ESC key does a quicker job),
+                 to list any objects in your working environment (these
+                 would be objects that you have created in the current                  
+                 session – see section 3.4), and also to select whether R
+                 autocompletes words and filenames for you (by default it
+                 does).
+                 Packages: This menu is very important because it is where
+                 you load, install and update packages. You can also set
+                                                                                                 
+                 your default CRAN mirror so that you always head to that
+                 location.
+                 Window: If you have multiple windows, this menu allows
+                                                                                                          
+                 you to change how the windows in R are arranged.
+                 Help: This is an invaluable menu because it offers you
+                 online help (links to frequently asked questions, the R
+                                                                                                 
+                 webpage etc.), offline help (pdf manuals, and system help
+                 files).
+                 Resize: This menu is for resizing the image in the graphics
+                 window so that it is a fixed size, it is scaled to fit the window
+                                                                                                            
+                 but retains its aspect ratio (fit to window), or it expands to fit
+                 the window but does not maintain its aspect ratio (R mode).
+
+
+
+
+                3.3.2.2. R in MacOS 1
+                As with any software package for MacOS, the R menus appear at the top of the screen.
+                Table 3.3 provides an overview of the main menus and their contents. We will refer back
+                to these menus at various points so by all means feel free to explore them, but don’t worry
+
+
+
+
+03-Field_R-4368-Ch-03.indd 69                                                                                       28/02/2012 3:24:30 PM
+

@@ -1,0 +1,47 @@
+<div class="page-content">
+  <h2>Funcția cast() pentru Restructurarea Datelor din Long în Wide</h2>
+
+  <p>Pagina explică funcția cast() din pachetul reshape, care transformă datele „topite" (format long) înapoi în format wide, și detaliază structura formulei necesare.</p>
+
+  <div class="highlight-box">
+    <strong>Forma generală cast()</strong>: <code>newData &lt;- cast(moltenData, variabile_constante ~ variabile_care_se_schimbă, value = "variabila_de_rezultat")</code>
+  </div>
+
+  <div class="definition-box">
+    <strong>Partea stângă a formulei (~):</strong> Variabilele care nu variază în cadrul unei entități (Person, Gender) — cele care identifică sau descriu entitățile.
+  </div>
+
+  <div class="definition-box">
+    <strong>Partea dreaptă a formulei (~):</strong> Variabilele care variază în cadrul entităților — cele care indică diferite măsurători repetate și care vor deveni coloane separate în formatul wide.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu complet</strong>: <code>wideData &lt;- cast(restructuredData, Person + Gender ~ variable, value = "value")</code> — Transformă datele restructurate înapoi în format wide.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cele 4 variabile din datele topite:</strong>
+    <ul>
+      <li><strong>Person</strong> — identifică persoana (nu variază)</li>
+      <li><strong>Gender</strong> — genul persoanei (nu variază)</li>
+      <li><strong>variable</strong> — momentele de timp (variază în cadrul persoanei)</li>
+      <li><strong>value</strong> — scorurile de satisfacție</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcția cast() este complementul lui melt(). Dacă melt() „topește" coloanele într-o singură coloană, cast() le „toarnă" înapoi în coloane separate. Formula Person + Gender ~ variable specifică ce rămâne pe rânduri (stânga ~) și ce devine coloane (dreapta ~). Opțiunea value indică ce valori populează celulele.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cheia înțelegerii formulei cast() este distincția între variabilele care nu se schimbă (identificatori) și cele care se schimbă (măsuri repetate). Identificatorii rămân pe rânduri, iar măsurile repetate devin coloane. Funcția reshape() este menționată ca o alternativă, disponibilă pe site-ul companion.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Operatorul + din formula cast() permite combinarea mai multor variabile pe aceeași parte a formulei. De exemplu, Person + Gender ~ variable pune ambele variabile constante pe rânduri. Parametrul value poate fi omis dacă există o singură variabilă de rezultat, deoarece R o poate deduce automat.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+     588                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  13.7.3.   Setting contrasts 2
+                                 As with one-way repeated-measures designs, we need to set contrasts before proceeding to
+                                 the main analysis. Just to remind you, these contrasts are important because (1) they help
+                                 us to break down any main effects or interactions into more interpretable effects, and (2)
+                                 if you use Type III sums of squares then you must first set (orthogonal) contrasts for these
+                                 to be computed correctly. In this example, we need to set contrasts for both drink and
+                                 imagery.
+                                    For drink, we have two alcoholic drinks (beer and wine) and one non-alcoholic (water).
+                                 The government is interested in preventing binge drinking, so water is an obvious control
+                                 group. Therefore, our first contrast should compare the alcoholic drinks (beer and wine)
+                                 to water (the control). We need a second contrast then to separate the beer and wine.
+                                 Therefore, contrast 1 answers the question ‘are the effects different for alcoholic and non-
+                                 alcoholic drinks?’ and contrast 2 answers the question ‘are the effects different for different
+                                 types of alcoholic drink?’ The resulting codes are in Table 13.5.
+
+
+                                 Table 13.5   Orthogonal contrasts for the drink variable
+
+                                  Group                                     Contrast1                           Contrast2
+                                  Beer                                           1                                   -1
+                                  Wine                                           1                                     1
+                                  Water                                        -2                                      0
+
+
+                                   To set these orthogonal contrasts (see Chapter 10) we can first create variables represent-
+                                 ing each contrast (which is useful because you can give the contrasts informative names),
+                                 and then bind these variables together and set them as the contrast for drink:
+                                 AlcoholvsWater<-c(1, 1, -2)
+                                 BeervsWine<-c(-1, 1, 0)
+                                 contrasts(longAttitude$drink)<-cbind(AlcoholvsWater, BeervsWine)
+
+                                 The first two commands each create a variable relating to a contrast that contains the codes
+                                 for each group from Table 13.5. The final command sets these variables to be the contrasts
+                                 for drink.
+                                    For imagery, the government is interested in preventing binge drinking and so their main
+                                 hypothesis is about whether negative imagery is effective compared to other forms usually
+                                 used in advertising (i.e., positive or neutral). Therefore, our first contrast should compare
+                                 negative imagery to other forms (positive and neutral combined). We need a second con-
+                                 trast then to separate the positive and neutral imagery. Therefore, contrast 1 answers the
+                                 question ‘are the effects different for negative imagery compared to other forms?’ and
+                                 contrast 2 answers the question ‘are the effects different for positive and neutral imagery?’
+                                 The resulting codes are in Table 13.6.
+
+
+                                 Table 13.6   Orthogonal contrasts for the imagery variable
+
+                                  Group                                     Contrast1                           Contrast2
+                                  Positive                                       1                                   -1
+                                  Negative                                     -2                                      0
+                                  Neutral                                        1                                     1
+
+
+
+
+13-Field_R-4368-Ch-13.indd 588                                                                                                              29/02/2012 5:51:06 PM
+

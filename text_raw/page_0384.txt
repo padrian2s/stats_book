@@ -1,0 +1,58 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                349
+
+
+                  Now let’s compare Output 8.9 with the first six rows of the original dataframe
+                (chatData) in Output 8.8. The first person in the chatData dataframe was assigned to
+                the category of ‘get phone number’. In the new dataframe, that person has been split
+                into three rows, each labelled 1 on the far left (to indicate that this is person 1). Next
+                to each 1 is one of the three possible outcomes: get phone number, go home, and no
+                response/walk off. The third column tells us which of those events occurred. The first
+                person, remember, was assigned to the ‘get phone number’ category, so in the new
+                dataframe they have been given a response of TRUE next to ‘get phone number’ but
+                in the next two rows (which represent the same person’s responses but to the other
+                two possible outcomes) they have been assigned FALSE (because these outcomes didn’t
+                happen). The next variable in mlChat is Funny. The first row in the original data
+                set (Output 8.8) has a score a 3 on this variable; because this person’s data are now
+                spread over three rows, the first three rows (which represent one person) score a 3 on
+                this variable in mlChat (Output 8.9). Hopefully you can see how the data have been
+                restructured.
+                  Now we are ready to run the multinomial logistic regression, using the mlogit() function.
+                The mlogit() function looks very similar to the glm() function that we met earlier in the
+                chapter for logistic regression. It takes the general form:
+                newModel<-mlogit(outcome ~ predictor(s), data = dataFrame, na.action = an
+                action, reflevel = a number representing the baseline category for the
+                outcome)
+
+                in which:
+
+                    MM   newModel is an object created that contains information about the model. We can get
+                         summary statistics for this model by executing summary(newModel).
+                    MM   outcome is the variable that you’re trying to predict. In this example it will be the
+                         variable Success.
+                    MM   predictor(s) lists the variable or variables from which you’re trying to predict the
+                         outcome variable.
+                    MM   dataFrame is the name of the dataframe from which your outcome and predictor
+                         variables come.
+                    MM   na.action is an optional command. If you have complete data (as here) you can ignore
+                         it, but if you have missing values (i.e., NAs in the dataframe) then it can be useful –
+                         see R’s Souls’ Tip 7.1).
+                    MM   relevel is a number representing the outcome category that you want to use as a
+                         baseline.
+
+                  As you can see, the basic idea is the same as the lm() and glm() commands with which
+                you should be familiar. However, one important difference is that we need to specify the
+                reference or baseline category.
+
+
+                                                   SELF-TEST
+
+                                                   ü Think about the three categories that we have as
+                                                     an outcome variable. Which of these categories do
+                                                     you think makes most sense to use as a baseline
+                                                     category?
+
+
+
+
+08-Field_R-4368-Ch-08.indd 349                                                                                     29/02/2012 6:18:15 PM
+

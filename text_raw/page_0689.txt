@@ -1,0 +1,65 @@
+     654                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 examples, I rehearsed what I would say. I went in terrified but at least knowing that if
+                                 preparation was any predictor of success then I would be OK. About half way through the
+                                 first session as I was mumbling on to a room of bored students, one of them rose majesti-
+                                 cally from her seat. She walked slowly towards me, and I’m convinced that she was sur-
+                                 rounded by an aura of bright white light and dry ice. Surely she had been chosen by her
+                                 peers to impart a message of gratitude for the hours of preparation I had done and the skill
+                                 with which I was unclouding their brains of the mysteries of ANOVA. She stopped beside
+                                 me. We stood inches apart and my eyes raced around the floor looking for the reassurance
+                                 of my shoelaces: ‘No one in this room has a rabbit1 clue what you’re going on about’,
+                                 she spat before storming out. Scales have not been invented yet to measure how much I
+                                 wished I’d ran the dislocated-knees marathon that morning and then taken the day off. I
+                                 was absolutely mortified. To this day I have intrusive thoughts about groups of students in
+                                 my lectures walking zombie-like towards the front of the lecture theatre chanting ‘No one
+                                 knows what you’re going on about’ before devouring my brain in a rabid feeding frenzy.
+                                 The point is that sometimes our lives, like data, go horribly, horribly wrong. This chapter
+                                 is about data that are as wrong as dressing a cat in a pink tutu.
+
+
+
+                                 15.2. When to use non-parametric tests 1
+                             We’ve seen in the last few chapters how we can use various techniques to look for dif-
+                             ferences between means. However, all of these tests rely on parametric assumptions (see
+                                            Chapter 5). Data are often unfriendly and don’t always turn up in nice
+                                            normally distributed packages! Just to add insult to injury, it’s not always
+           What are non-parametric
+                    tests?                  possible to correct for problems with the distribution of a data set – so,
+                                            what do we do in these cases? The answer is that we can use special kinds of
+                                            statistical procedures known as non-parametric tests.2 Non-parametric tests
+                                            are sometimes known as assumption-free tests because they make fewer
+                                            assumptions about the type of data on which they can be used.3 Most of
+                                            these tests work on the principle of ranking the data: that is, finding the
+                                            lowest score and giving it a rank of 1, then finding the next highest score
+                                            and giving it a rank of 2, and so on. This process results in high scores
+                             being represented by large ranks, and low scores being represented by small ranks. The
+                             analysis is then carried out on the ranks rather than the actual data. This process is an
+                             ingenious way around the problem of using data that break the parametric assumptions.
+                             Some people believe that non-parametric tests have less power than their parametric
+                             counterparts, but as we will see in Jane Superbrain Box 15.2 below this is not always
+                             true. In this chapter we’ll look at four of the most common non-parametric proce-
+                             dures: the Wilcoxon rank-sum test (which is also known as the Mann–Whitney test),
+                             the Wilcoxon signed-rank test, Friedman’s test and the Kruskal–Wallis test. For each of
+                             these we’ll discover how to carry out the analysis in R and how to interpret and report
+                             the results.
+
+
+                                 1
+                                  She didn’t say ‘rabbit’, but she did say a word that describes what rabbits do a lot; it begins with an ‘f ’ and the
+                                 publishers think that it will offend you.
+                                 2
+                                  Having said which, with the advent of the kinds of robust procedures we have used throughout this book, I’m
+                                 not sure for how much longer people will use these tests.
+                                 3
+                                   Non-parametric tests sometimes get referred to as distribution-free tests, with an explanation that they make no
+                                 assumptions about the distribution of the data. Technically, this isn’t true: they do make distributional assumptions
+                                 (e.g., the ones in this chapter all assume a continuous distribution), but they are less restrictive ones than their
+                                 parametric counterparts.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 654                                                                                                                             29/02/2012 6:32:26 PM
+

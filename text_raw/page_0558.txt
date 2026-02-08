@@ -1,0 +1,80 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                                   523
+
+
+                                                                                                                                   FIGURE 12.7
+                                                                                                                                   Graph to show
+                                                                        80                                                         the main effect of
+                                                                                                                                   gender on mate
+                                                                        70                                                         selection
+
+
+
+
+                                       Mean Attactiveness of Date (%)
+                                                                        60
+
+
+                                                                        50
+
+
+                                                                        40
+
+
+                                                                        30
+
+
+                                                                        20
+
+
+                                                                        10
+
+
+                                                                         0
+
+                                                                                    Female                      Male
+                                                                                                  Gender
+
+                                                                                                                                   FIGURE 12.8
+                                                                                                                                   Graph of the
+                                                                                                                                   interaction of
+                                                                  80
+                                                                                                                                   gender and alcohol
+                                                                                                                                   consumption in
+                                                                                                                                   mate selection
+                                                                  70
+
+
+
+
+                             Mean Attactiveness of Date (%)
+                                                                  60
+
+                                                                                                                       Gender
+                                                                                                                          Female
+                                                                  50
+                                                                                                                          Male
+
+
+
+                                                                  40
+
+
+
+                                                                  30
+
+
+
+                                                                        20
+
+                                                                             None             2 Pints        4 Pints
+                                                                                       Alcohol Consumption
+
+                however, the interaction effect tells us that this is true only in males (females appear unaf-
+                fected). This shows why main effects should not be interpretted when a significant interac-
+                tion involving those main effects exists.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 523                                                                                                             29/02/2012 6:31:36 PM
+

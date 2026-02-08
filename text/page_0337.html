@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Predictori categoriali în regresie — Introducere și codarea dummy</h2>
+  <p>Pagina introduce utilizarea variabilelor categoriale ca predictori în regresie prin codarea dummy. Se explică de ce variabilele categoriale cu mai mult de două categorii necesită tratament special.</p>
+
+  <div class="definition-box">
+    <strong>Codarea dummy:</strong> Metoda de a reprezenta grupuri folosind doar 0 și 1. Numărul de variabile dummy necesare = numărul de grupuri minus 1. O categorie servește drept „bază" (referință) și primește 0 pe toate variabilele dummy.
+  </div>
+  <div class="highlight-box">
+    <strong>Exemplul festivalului Glastonbury:</strong> Biologa măsoară igiena pe 3 zile la un festival muzical. Grupuri: crusty, indie kid, metaller, no affiliation. Variabila rezultat: schimbarea igienei de la ziua 1 la ziua 3.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Regresia necesită predictori cantitativi sau dicotomici (0/1). Pentru variabile categoriale cu mai mult de două categorii, se creează variabile dummy. Fiecare dummy codează o categorie specifică (1) vs. toate celelalte (0). Categoria de referință (bază) primește 0 pe toate dummy-urile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cu k categorii se creează k-1 variabile dummy. Fiecare coeficient b al unei variabile dummy compară acea categorie cu categoria de bază. Alegerea categoriei de bază afectează interpretarea: alegeți un grup de control sau grupul majoritar.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Codarea dummy face legătura între regresie și ANOVA (capitolul 10). Variabilele categoriale sunt frecvente: gen, grup experimental, regiune, categorie socio-economică. R poate gestiona automat codarea dacă variabila este de tip factor.</p>
+    </div>
+  </div>
+</div>

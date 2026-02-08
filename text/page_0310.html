@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Dimensiunea eșantionului în regresie</h2>
+  <p>Pagina discută câte cazuri de date sunt necesare pentru un model de regresie fiabil. Se prezintă regulile Green (1991) și graficele Miles și Shevlin pentru puterea statistică.</p>
+
+  <div class="highlight-box">
+    <strong>Regulile Green (1991):</strong> (1) Pentru testarea modelului global (R²): N ≥ 50 + 8k; (2) Pentru testarea predictorilor individuali (b): N ≥ 104 + k. Se folosește valoarea mai mare.
+  </div>
+  <div class="highlight-box">
+    <strong>R pentru date aleatorii:</strong> R așteptat = k/(N-1). Cu 6 predictori și 21 cazuri: R = 0.3 (efect mediu din date aleatorii!). Cu 100 cazuri: R = 0.06. Eșantioane mari sunt esențiale pentru a evita rezultate false.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Regulile simple (10 sau 15 cazuri per predictor) sunt prea simpliste. Green oferă formule mai nuanțate. Cu 5 predictori: 90 cazuri pentru testarea R², 109 pentru testarea b-urilor — se ia maximul (109). Dimensiunea eșantionului depinde de mărimea efectului așteptat și puterea statistică dorită.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cu eșantioane mici, chiar și date complet aleatorii pot produce R aparent semnificativ. Formula R = k/(N-1) arată acest risc. Puterea statistică (.8 este pragul recomandat de Cohen) crește cu dimensiunea eșantionului. Efecte mici necesită eșantioane mult mai mari decât efecte mari.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Orientări practice: efect mare → N ≥ 80 (cu până la 20 predictori); efect mediu → N ≥ 200; efect mic → N ≥ 600. Planificați dimensiunea eșantionului ÎNAINTE de colectarea datelor, nu după. Folosiți analiza de putere pentru determinări precise.</p>
+    </div>
+  </div>
+</div>

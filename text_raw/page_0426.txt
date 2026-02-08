@@ -1,0 +1,64 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                     391
+
+
+                format of the data. In this case we have scores from different groups stored in different
+                columns, so we could execute:
+                dep.t.test<-t.test(spiderWide$real, spiderWide$picture, paired = TRUE)
+
+                dep.t.test
+
+                Note that this command is identical to one of the ones we used in section 9.5.2.5 for the
+                independent t-test, except that we have included paired = TRUE so that R knows to treat
+                the scores as dependent. These commands create a model called dep.t.test based on the
+                variables real and picture in the spiderWide dataframe. We view this model by executing its
+                name (hence the second command).
+                  If we had our data stored in long format so that our group scores are in a single column
+                and group membership is expressed in a second column (as they are in spiderLong.dat),
+                we can still run a dependent t-test. Again, we run it in the same way that we did for an
+                independent t-test but we include the paired = TRUE option:
+                dep.t.test<-t.test(Anxiety ~ Group, data = spiderLong, paired = TRUE)
+
+                dep.t.test
+
+                which creates a model called dep.t.test based on predicting anxiety scores (Anxiety) from
+                group membership (Group). We can view this model by executing its name.
+
+
+                9.6.3.6. Output from the dependent t-test 1
+                Regardless of how you enter the data or specify the t.test() function, the output is identi-
+                cal: see Output 9.5. The test statistic, t, is calculated by dividing the mean of differences by
+                the standard error of differences (see equation (9.6): t = 2.47). The size of t is compared
+                against known values based on the degrees of freedom. When the same participants have
+                been used, the degrees of freedom are simply the sample size minus 1 (df = N −1 = 11) –
+                you should check this value is what you expect it to be, to ensure you haven’t made a
+                mistake. R uses the degrees of freedom to calculate the exact probability that a value
+                of t as big as the one obtained could occur if the null hypothesis were true (i.e., there
+                was no difference between these means). The probability for the spider data is very low
+                (p = .031) and in fact it tells us that there is only a 3.1% chance that a value of t this big could
+                happen if the null hypothesis were true. We saw in Chapter 2 that we generally accept a
+                p < .05 as statistically meaningful; therefore, this t is significant because .031 is smaller
+                than .05. The fact that the t-value is a positive number tells us that the first condition (the
+                real condition) had a larger mean than the second (the picture condition) and so the real
+                spider led to greater anxiety than the picture. Therefore, we can conclude that exposure to
+                a real spider caused significantly more reported anxiety in arachnophobes than exposure
+                to a picture, t(11) = 2.47, p < .05.
+
+                       Paired t-test
+                data: spiderWide$real and spiderWide$picture
+                t = 2.4725, df = 11, p-value = 0.03098
+
+                alternative hypothesis: true difference in means is not equal to 0
+
+                95 percent confidence interval:
+                  0.7687815 13.2312185
+
+                sample estimates:
+                mean of the differences
+                                      7
+                Output 9.5
+
+
+
+
+09-Field_R-4368-Ch-09.indd 391                                                                                         28/02/2012 6:05:25 PM
+

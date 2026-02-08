@@ -1,0 +1,58 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                               669
+
+
+                Table 15.2       Ranking data in the Wilcoxon signed-rank test
+                                                                                               Positive   Negative
+                 BDI Sunday           BDI Wednesday              Difference    Sign     Rank    ranks      ranks
+                 Ecstasy
+                 15                           28                     13         +        2.5    2.5
+                 35                           35                      0       Exclude
+                 16                           35                     19         +        6      6
+                 18                           24                      6         +        1      1
+                 19                           39                     20         +        7      7
+                 17                           32                     15         +        4.5    4.5
+                 27                           27                      0       Exclude
+                 16                           29                     13         +        2.5    2.5
+                 13                           36                     23         +        8      8
+                 20                           35                     15         +        4.5    4.5
+                 Total =                                                                       36          0
+                 Alcohol
+                 16                           5                     −11         −        9                 9
+                 15                           6                      −9         −        7                 7
+                 20                           30                     10         +        8     8
+                 15                           8                      −7         −        3.5               3.5
+                 16                           9                      −7         −        3.5               3.5
+                 13                           7                      −6         −        2                 2
+                 14                           6                      −8         −        5.5               5.5
+                 19                           17                     −2         −        1                 1
+                 18                           3                     −15         −       10                10
+                 18                           10                     −8         −        5.5               5.5
+                 Total =                                                                       8          47
+
+
+
+                  In both groups, n is simply 10 (because that’s how many participants were used).
+                However, remember that for our ecstasy group we excluded two people because they had
+                differences of zero, therefore the sample size we use is 8, not 10. This gives us:
+
+                                 8(8 + 1)
+                      TEcstasy =          = 18
+                                    4
+                                   8(8 + 1)(16 + 1)
+                    SET        =                    = 7.14
+                       Ecstasy            24
+
+                For the alcohol group there were no exclusions so we get:
+
+                                 10(10 + 1)
+                      TAlcohol =            = 27.50
+                                     4
+                                  10(10 + 1)(20 + 1)
+                    SET        =                     = 9.81
+                       Alcohol            24
+
+
+
+
+15-Field_R-4368-Ch-15.indd 669                                                                                       29/02/2012 6:32:35 PM
+

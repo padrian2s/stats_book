@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Corectiile Holm si Benjamini-Hochberg</h2>
+  <p>Pagina prezinta doua imbunatatiri ale corectiei Bonferroni: metoda Holm (step-down) si metoda Benjamini-Hochberg (rata de descoperiri false, FDR).</p>
+
+  <div class="definition-box">
+    <strong>Metoda Holm</strong>: Procedura step-down. Ordoneaza valorile p de la cea mai mica la cea mai mare si atribuie un index j (de la k la 1). p_crit = alpha / j. Cand o comparatie nu este semnificativa, toate cele ramase sunt considerate nesemnificative.
+  </div>
+
+  <div class="definition-box">
+    <strong>Metoda Benjamini-Hochberg (FDR)</strong>: Controleaza rata de descoperiri false (proportia de ipoteze nule respinse gresit din totalul ipotezelor respinse). Mai putin stricta decat Bonferroni. p_crit = (j/k) * alpha, unde j este rangul comparatiei.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comparatie pe datele Superhero (Tabelul 10.7)</strong>:
+    Bonferroni: 2 semnificative;
+    Holm: 2 semnificative (aceleasi, dar p_crit mai liberal pentru comparatiile ulterioare);
+    Benjamini-Hochberg: 4 semnificative (gaseste si Spider vs. Superman si NT vs. Spider).
+  </div>
+
+  <div class="definition-box">
+    <strong>Rata de descoperiri false (FDR)</strong>: FDR = numarul de ipoteze nule respinse gresit / numarul total de ipoteze respinse. Abordare mai optimista decat controlul ratei de eroare familywise.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Holm este o imbunatatire directa a Bonferroni: incepe cu aceeasi corectie stricta dar devine treptat mai liberala. Benjamini-Hochberg adopta o filosofie diferita: in loc sa controleze probabilitatea de a face CEL PUTIN o eroare, controleaza proportia de descoperiri false din totalul descoperirilor. Rezultat: BH gaseste mai multe diferente semnificative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Holm vs. Bonferroni: Holm este intotdeauna cel putin la fel de puternic ca Bonferroni si de obicei mai puternic. Nu exista niciun motiv sa folositi Bonferroni in locul lui Holm. BH controleaza FDR in loc de familywise error - este mai liberal dar accepta ca unele "descoperiri" pot fi false. Alegerea depinde de cat de grav ar fi sa faceti o eroare de tip I.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: p.adjust(p, method="holm") sau p.adjust(p, method="BH"). Recomandare generala: folositi Holm in loc de Bonferroni (este mereu mai bun). Folositi BH cand aveti multe comparatii si vreti mai multa putere, acceptand un risc mic de descoperiri false.</p>
+    </div>
+  </div>
+</div>

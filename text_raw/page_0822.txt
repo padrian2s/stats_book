@@ -1,0 +1,61 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                                787
+
+
+
+
+                                   R ’ s S o u l s ’ T i p 17.3           Creating a residual.stats() function 2
+
+
+                     We saw (in R’s Souls’ Tip 6.2) that you can write your own functions in R. If we wanted to wrap all of the factor
+                     analysis residual commands into a function we can do this fairly easily by executing:
+                     residual.stats<-function(matrix){
+                            residuals<-as.matrix(matrix[upper.tri(matrix)])
+                            large.resid<-abs(residuals) > 0.05
+                            numberLargeResids<-sum(large.resid)
+                            propLargeResid<-numberLargeResids/nrow(residuals)
+                            rmsr<-sqrt(mean(residuals^2))
+
+                                 cat("Root means squared residual = ", rmsr, "\n")
+                                 cat("Number of absolute residuals > 0.05 = ", numberLargeResids, "\n")
+                                 cat("Proportion of absolute residuals > 0.05 = ", propLargeResid, "\n")
+                                 hist(residuals)
+                     }
+
+                        The first line creates the function by naming it residual.stats and telling it to expect a matrix as input. The com-
+                     mands within { } are explained within the main text: they extract the residuals from the matrix entered into the
+                     function, compute the number (numberLargeResids) and proportion (propLargeResid) of absolute values greater
+                     than 0.05, compute the root mean squared residual (rmsr), and plot a histogram. The commands using the cat()
+                     function simply specify the text and values to appear in the output.
+                        Having executed the function, we could use it on our residual matrix in one of two ways. First, we could cal-
+                     culate the residual matrix using the factor.residuals() function, and label the resulting matrix resids. Then pop this
+                     matrix into the residual.stats() function:
+                     resids <- factor.residuals(raqMatrix, pc2$loadings)
+                     residual.stats(resids)
+
+                     The second way is to combine these steps and calculate the residuals matrix directly inside the residual.stats()
+                     function:
+                     residual.stats(factor.residuals(raqMatrix, pc2$loadings))
+
+                     The output would be as follows (and the histogram in Figure 17.8):
+                     Root means squared residual = 0.05549286
+                     Number of absolute residuals > 0.05 = 91
+                     Proportion of absolute residuals > 0.05 =                           0.3596838
+
+
+
+
+                                      CRAMMING SAM’S TIPS                            Factor extraction
+
+
+                    • To decide how many factors to extract, look at the eigenvalues and the scree plot.
+                    • If you have fewer than 30 variables then using eigenvalues greater than 1 is OK (Kaiser’s criterion) as long as your commu-
+                      nalities are all over .7. Likewise, if your sample size exceeds 250 and the average of the communalities is .6 or greater then
+                      this is also fine. Alternatively, with 200 or more participants the scree plot can be used.
+                    • Check the residuals and make sure that fewer than 50% have absolute values greater than 0.05, and that the model fit is
+                      greater than 0.90.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 787                                                                                                               29/02/2012 5:59:02 PM
+

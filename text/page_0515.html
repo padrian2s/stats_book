@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Output 11.5 - Parametrii modelului ANCOVA si interpretarea covariabilei</h2>
+  <p>Pagina prezinta Output 11.5 cu parametrii contrastelor si coeficientul covariabilei, si explica interpretarea coeficientului covariabilei.</p>
+
+  <div class="highlight-box">
+    <strong>Output 11.5 - Coeficienti model</strong>:
+    (Intercept): b=3.126, SE=0.625, t=5.00, p=.00003***;
+    partnerLibido: b=0.416, SE=0.187, t=2.23, p=.035*;
+    dose1 (Placebo vs. doze): b=0.668, SE=0.240, t=2.79, p=.010**;
+    dose2 (Low vs. High): b=0.220, SE=0.406, t=0.54, p=.593.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea contrastelor</strong>:
+    dose1: Media ajustata placebo (2.93) vs. media combinata doze ((4.71+5.15)/2=4.93). Diferenta=2.00, impartita la 3 grupuri = 0.67. Semnificativ (p=.010) - dozele difera de placebo.
+    dose2: Media ajustata doza mare (5.15) vs. doza mica (4.71). Diferenta=0.44, impartita la 2 grupuri = 0.22. Nesemnificativ (p=.593) - dozele nu difera semnificativ intre ele.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea covariabilei</strong>: b=0.416 (pozitiv) inseamna ca la cresterea cu 1 unitate a libidoului partenerului, libidoul participantului creste cu ~0.42 unitati. Semnul coeficientului indica directia relatiei: pozitiv = relatie directa, negativ = relatie inversa.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele confirma ca diferenta principala este intre placebo si dozele de Viagra (p=.010), nu intre doza mica si doza mare (p=.593). Coeficientul covariabilei (0.416) confirma o relatie pozitiva intre libidoul partenerului si cel al participantului. Aceste rezultate sunt bazate pe mediile ajustate, nu pe cele brute.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Valorile b ale contrastelor sunt calculate din mediile ajustate si impartite la numarul de grupuri din contrast (explicat in detaliu in sectiunea 10.4.2). Coeficientul covariabilei se interpreteaza ca in regresia simpla: reprezinta panta relatiei dintre covariabila si VD, controlat pentru tratament.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>La raportare, mentionati: (1) semnificatia globala a ANCOVA, (2) semnificatia covariabilei, (3) rezultatele contrastelor sau testelor post hoc, (4) mediile ajustate (nu cele brute). Un scatterplot al covariabilei vs. VD (Figura 11.5) confirma vizual directia si forta relatiei.</p>
+    </div>
+  </div>
+</div>

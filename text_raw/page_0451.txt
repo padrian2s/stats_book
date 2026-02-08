@@ -1,0 +1,65 @@
+     416                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+        FIGURE 10.5
+        Partitioning of                                            SSM (20.13)
+        experimental                                     Variance Explained by the Model
+        variance into
+        component
+        comparisons
+
+
+
+                                                   Low + High Dose                  Placebo
+                                                 Variance Explained by         Variance Explained
+                                                                                                                Contrast 1
+                                                  Experimental Groups           by Control Group
+
+
+
+
+                                                                                                                Contrast 2
+                                                 Low             High
+                                                 Dose            Dose
+
+
+
+
+                                   Typically, students struggle with the notion of planned comparisons, but there are three
+                                 rules that can help you to work out what to do:
+
+                                   1 If we have a control group, this is usually because we want to compare it against the
+                                     other groups.
+                                   2 Each contrast must compare only two ‘chunks’ of variation.
+                                   3 Once a group has been singled out in a contrast it can’t be used in another contrast.
+
+                                    Let’s look at these rules in detail. First, if a group is singled out in one comparison, then
+                                 it should not reappear in another comparison. The important thing to remember is that we
+                                 are breaking down one chunk of variation into smaller independent chunks. So, in Figure
+                                 10.5 contrast 1 involved comparing the placebo group to the experimental groups; because
+                                 the placebo group is singled out, it should not be incorporated into any other contrasts.
+                                 You can think of partitioning variance as being similar to slicing up a cake. You begin with
+                                 a cake (the total sum of squares) and you then cut this cake into two pieces (SSM and SSR).
+                                 You then take the piece of cake that represents SSM and divide this up into smaller pieces.
+                                 Once you have cut off a piece of cake you cannot stick that piece back onto the original
+                                 slice, and you cannot stick it onto other pieces of cake, but you can divide it into smaller
+                                 pieces of cake. Likewise, once a slice of variance has been split from a larger chunk, it
+                                 cannot be attached to any other pieces of variance, it can only be subdivided into smaller
+                                 chunks of variance. Now, all of this talk of cake is making me hungry, but hopefully it
+                                 illustrates a point.
+                                    If you follow the independence of contrasts rule that I’ve just explained (the cake sli­
+                                 cing!), and always compare only two pieces of variance, then you should always end up
+                                 with one less contrast than the number of groups; there will be k − 1 contrasts (where k is
+                                 the number of conditions you’re comparing).
+                                    Second, each contrast must compare only two chunks of variance. This rule is so that we
+                                 can draw firm conclusions about what the contrast tells us. The F-ratio tells us that some of
+                                 our means differ, but not which ones, and if we were to perform a contrast on more than
+                                 two chunks of variance we would have the same problem. By comparing only two chunks
+                                 of variance we can be sure that a significant result represents a difference between these
+                                 two portions of experimental variation.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 416                                                                                                               29/02/2012 6:16:39 PM
+

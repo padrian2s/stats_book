@@ -1,0 +1,62 @@
+     212                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 For our advert data this gives us 1.33 − (1.96 × .71) = −0.062, and 1.33 + (1.96 × .71)
+                                 = 2.72. Remember that these values are in the zr metric and so we have to convert back to
+                                 correlation coefficients using:
+
+                                         e( r ) − 1
+                                           2z
+                                    r=                                                                                                              (6.8)
+                                         e( r ) + 1
+                                           2z
+
+
+                                 This gives us an upper bound of r = .991 and a lower bound of −0.062 (because this value
+                                 is so close to zero the transformation to z has no impact).
+
+
+
+
+                                 CRAMMING SAM’S TIPS                         Correlation
+
+
+
+           · A crude measure of the relationship between variables is the covariance.
+           · If we standardize this value we get Pearson’s correlation coefficient, r.
+           · The correlation coefficient has to lie between −1 and +1.
+           · A coefficient of +1 indicates a perfect positive relationship, a coefficient of −1 indicates a perfect negative relationship, and
+             a coefficient of 0 indicates no linear relationship at all.
+           · The correlation coefficient is a commonly used measure of the size of an effect: values of ±.1 represent a small effect, ±.3
+             is a medium effect and ±.5 is a large effect. However, if you can, try to interpret the size of correlation within the context of
+             the research you’ve done rather than blindly following these benchmarks.
+
+
+
+
+                                  6.3.5.   A word of warning about interpretation: causality 1
+                                 Considerable caution must be taken when interpreting correlation coefficients because
+                                 they give no indication of the direction of causality. So, in our example, although we can
+                                 conclude that as the number of adverts watched increases, the number of packets of toffees
+                                 bought increases also, we cannot say that watching adverts causes you to buy packets of
+                                 toffees. This caution is for two reasons:
+
+                                   MM   The third-variable problem: We came across this problem in section 1.6.2. To recap,
+                                        in any correlation, causality between two variables cannot be assumed because there
+                                        may be other measured or unmeasured variables affecting the results. This is known as
+                                        the third-variable problem or the tertium quid (see section 1.6.2 and Jane Superbrain
+                                        Box 1.1).
+                                   MM   Direction of causality: Correlation coefficients say nothing about which variable
+                                        causes the other to change. Even if we could ignore the third-variable problem
+                                        described above, and we could assume that the two correlated variables were the only
+                                        important ones, the correlation coefficient doesn’t indicate in which direction causal-
+                                        ity operates. So, although it is intuitively appealing to conclude that watching adverts
+                                        causes us to buy packets of toffees, there is no statistical reason why buying packets
+                                        of toffees cannot cause us to watch more adverts. Although the latter conclusion
+                                        makes less intuitive sense, the correlation coefficient does not tell us that it isn’t true.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 212                                                                                                                          28/02/2012 6:03:07 PM
+

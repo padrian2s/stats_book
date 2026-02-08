@@ -1,0 +1,34 @@
+       94                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 3.6.1.  Creating variables and entering data with R
+                                          Commander 1
+                                One particularly useful feature of R Commander is that it offers a basic spreadsheet style
+                                interface for entering data (i.e., like Excel). As such, we can enter data in a way that is prob-
+                                ably already familiar to us. To create a new dataframe select Data⇒New data set…, which
+                                opens a dialog box that enables you to name the dataframe (Figure 3.9). For the lecturer
+                                data let’s stick with the name lecturerData; enter this name into the box labelled Enter
+                                name for data set and then click on           . A spreadsheet style window will open. You can
+                                create variables by clicking at the top of a column, which opens a dialog box into which
+                                you can enter the name of the variable, and whether the variable is numeric or text/string
+                                (labelled character in the dialog box). Each row represents a different entity and, having
+                                named the variables, you can enter the relevant information for each entry – as shown for
+                                the current data in Figure 3.9. To save the data simply close this window. (You cannot cre-
+                                ate a new data set in this way in MacOS; however, you can edit an existing dataframe by
+                                selecting Data⇒Load data set….)
+
+
+
+
+        FIGURE 3.9
+        Entering
+        data using R
+        Commander
+
+
+
+
+03-Field_R-4368-Ch-03.indd 94                                                                                                                28/02/2012 3:24:42 PM
+

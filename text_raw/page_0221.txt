@@ -1,0 +1,86 @@
+     186                                                                                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 (the scores are fairly tightly packed around the mean). Put it another way, if you measured
+                                 the vertical distance between the lowest score and the highest score after the Brixton con-
+                                 cert, and then did the same after the other concerts, all of these distances would be fairly
+                                 similar. Although the means increase, the spread of scores for hearing loss is the same at
+                                 each level of the concert variable (the spread of scores is the same after Brixton, Brighton,
+                                 Bristol, Edinburgh, Newcastle, Cardiff and Dublin). This is what we mean by homogeneity
+                                 of variance. The right-hand graph shows a different picture: if you look at the spread of
+                                 scores after the Brixton concert, they are quite tightly packed around the mean (the vertical
+                                 distance from the lowest score to the highest score is small), but after the Dublin show (for
+                                 example) the scores are very spread out around the mean (the vertical distance from the
+                                 lowest score to the highest score is large). This is an example of heterogeneity of variance:
+                                 that is, at some levels of the concert variable the variance of scores is different than other
+                                 levels (graphically, the vertical distance from the lowest to highest score is different after
+                                 different concerts).
+
+
+        FIGURE 5.6
+                                                       70                                                                                           70
+        Graphs illustrating
+        data with                                      60                                                                                           60
+        homogeneous
+                                                       50                                                                                           50
+
+
+
+
+                                                                                                                                  Ringing (Hours)
+        (left) and
+
+
+                                     Ringing (Hours)
+        heterogeneous                                  40                                                                                           40
+
+        (right) variances
+                                                       30                                                                                           30
+
+
+                                                       20                                                                                           20
+
+                                                                                                                                                    10
+                                                       10
+
+                                                        0                                                                                            0
+                                                                     y                                                                                            y        on    to  l        h         ie       ff       in
+                                                                 em           on    to  l        h
+                                                                                                 rg        ie
+                                                                                                           st   di  ff       in                               em       ht       is            rg        st   di       ub
+                                                                          ht       is       bu                  ar       ub                                  ad       ig        Br       bu            ca    ar       D
+                                                                ad       ig        Br                     ca    C        D                                            Br                 in        ew        C
+                                                            Ac           Br                 in        ew                                                 Ac                          Ed
+                                                                                        Ed            N                                                  n                                         N
+                                                        to  n                                                                                        to
+                                                       ix                                                                                           ix
+                                                       Br                                                                                           Br
+                                                                                             Concert                                                                                     Concert
+
+
+
+
+                                     5.7.1.   Levene’s test 1
+                                 Hopefully you’ve got a grip of what homogeneity of variance actually means. Now, how
+                                 do we test for it? Well, we could just look at the values of the variances and see whether
+                                 they are similar. However, this approach would be very subjective and probably prone to
+                                 academics thinking ‘Ooh look, the variance in one group is only 3000 times larger than the
+                                 variance in the other: that’s roughly equal’. Instead, in correlational analysis such as regres-
+                                 sion we tend to use graphs (see section 7.9.5) and for groups of data we tend to use a test
+                                 called Levene’s test (Levene, 1960). Levene’s test tests the null hypothesis that the variances
+                                 in different groups are equal (i.e., the difference between the variances is zero). It’s a very
+                                 simple and elegant test that works by doing a one-way ANOVA (see Chapter 10) conducted
+                                 on the deviation scores; that is, the absolute difference between each score and the mean of
+                                 the group from which it came (see Glass, 1966, for a very readable explanation).8 For now,
+                                 all we need to know is that if Levene’s test is significant at p ≤ .05 then we can conclude that
+                                 the null hypothesis is incorrect and that the variances are significantly different – therefore,
+                                 the assumption of homogeneity of variances has been violated. If, however, Levene’s test
+                                 8
+                                  We haven’t covered ANOVA yet, so this explanation won’t make much sense to you now, but in Chapter 10 we
+                                 will look in more detail at how Levene’s test works.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 186                                                                                                                                                                                             29/02/2012 5:54:07 PM
+

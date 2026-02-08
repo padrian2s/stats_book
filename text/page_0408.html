@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ecuatia t pentru esantioane egale si inegale (varianta pooled)</h2>
+  <p>Pagina prezinta ecuatia (9.5) pentru esantioane egale si estimarea variantei pooled pentru esantioane inegale.</p>
+
+  <div class="definition-box">
+    <strong>Ecuatia (9.5) -- esantioane egale:</strong> t = (X1 - X2) / sqrt(s1²/N1 + s2²/N2). Valida doar cand N1 = N2.
+  </div>
+  <div class="definition-box">
+    <strong>Varianta pooled:</strong> sp² = [(n1-1)s1² + (n2-1)s2²] / (n1 + n2 - 2). Medie ponderata a variantelor, ponderata cu gradele de libertate (n-1).
+  </div>
+  <div class="highlight-box">
+    <strong>t cu varianta pooled:</strong> t = (X1 - X2) / sqrt(sp²/n1 + sp²/n2). Esantioanele mai mari au pondere mai mare in estimarea variantei commune.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Cand esantioanele au dimensiuni diferite, ecuatia simpla nu este adecvata. Varianta pooled pondereaza fiecare varianta de grup cu numarul de grade de libertate (n-1), dand mai multa influenta esantionului mai mare (care estimeaza mai bine populatia). R calculeaza totul automat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Varianta pooled este o medie ponderata: daca un grup are 100 de participanti si altul 10, varianta grupului mare conteaza mult mai mult. Gradele de libertate totale: df = n1 + n2 - 2. Din t si df putem calcula p-value-ul exact.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu aveti nevoie de date brute pentru a calcula t -- doar medii, abateri standard si dimensiuni de grup (vezi R's Souls' Tip 9.2). Util pentru meta-analize sau verificarea rezultatelor din articole publicate.</p>
+    </div>
+  </div>
+</div>

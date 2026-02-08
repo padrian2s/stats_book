@@ -1,0 +1,64 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                221
+
+
+                function instead and p yourself with excitement at the output it produces. First, make sure
+                you have loaded the Hmisc package by executing:
+                library(Hmisc)
+
+                Next, we need to convert our dataframe into a matrix using the as.matrix() command.
+                We can include only numeric variables so, just as we did above, we need to select only the
+                numeric variables within the examData dataframe. To do this, execute:
+                examMatrix<-as.matrix(examData[, c("Exam", "Anxiety", "Revise")])
+
+                Which creates a matrix called examMatrix that contains only the variables Exam, Anxiety,
+                and Revise from the examData dataframe. To get the correlation matrix we simply input
+                this matrix into the rcorr() function:4
+                rcorr(examMatrix)
+
+                As before, I think that the method above makes it clear what we’re doing, but more expe-
+                rienced users could combine the previous two commands into a single one:
+                rcorr(as.matrix(examData[, c("Exam", "Anxiety", "Revise")]))
+
+                Output 6.2 shows the same correlation matrix as Output 6.1, except rounded to 2 decimal
+                places. In addition, we are given the sample size on which these correlations are based, and
+                also a matrix of p-values that corresponds to the matrix of correlation coefficients above.
+                Exam performance is negatively related to exam anxiety with a Pearson correlation coefficient
+                of r = −.44 and the significance value is less than .001 (it is approximately zero). This signifi-
+                cance value tells us that the probability of getting a correlation coefficient this big in a sample
+                of 103 people if the null hypothesis were true (there was no relationship between these vari-
+                ables) is very low (close to zero in fact). Hence, we can gain confidence that there is a genuine
+                relationship between exam performance and anxiety. Our criterion for significance is usually
+                .05 (see section 2.6.1) so we can say that all of the correlation coefficients are significant.
+                         Exam Anxiety Revise
+                Exam     1.00   -0.44   0.40
+                Anxiety -0.44    1.00 -0.71
+                Revise   0.40   -0.71   1.00
+
+                n= 103
+
+
+                P
+                                 Exam Anxiety Revise
+                Exam                   0       0
+                Anxiety           0            0
+                Revise            0    0
+                Output 6.2
+
+                   It can also be very useful to look at confidence intervals for correlation coefficients. Sadly,
+                we have to do this one at a time (we can’t do it for a whole dataframe or matrix). Let’s look
+                at the correlation between exam performance (Exam) and exam anxiety (Anxiety). We can
+                compute the confidence interval using cor.test() by executing:
+                cor.test(examData$Anxiety, examData$Exam)
+
+                4
+                  The ggm package also has a function called rcorr(), so if you have this package installed, R might use that func-
+                tion instead, which will produce something very unpleasant on your screen. If so, you need to put Hmisc:: in front
+                of the commands to make sure R uses rcorr() from the Hmisc package (R’s Souls’ Tip 3.4):
+                Hmisc::rcorr(examMatrix)
+                Hmisc::rcorr(as.matrix(examData[, c("Exam", "Anxiety", "Revise")]))
+
+
+
+
+06-Field_R-4368-Ch-06.indd 221                                                                                                        28/02/2012 6:03:14 PM
+

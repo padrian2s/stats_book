@@ -1,0 +1,64 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                            179
+
+
+                                exam computer lectures numeracy
+                median        60.000   51.500   62.000    4.000
+                mean          58.100   50.710   59.765    4.850
+                SE.mean        2.132    0.826    2.168    0.271
+                CI.mean.0.95   4.229    1.639    4.303    0.537
+                var          454.354   68.228 470.230     7.321
+                std.dev       21.316    8.260   21.685    2.706
+                coef.var       0.367    0.163    0.363    0.558
+                skewness      -0.104   -0.169   -0.410    0.933
+                skew.2SE      -0.215   -0.350   -0.849    1.932
+                kurtosis      -1.148    0.221   -0.285    0.763
+                kurt.2SE      -1.200    0.231   -0.298    0.798
+                normtest.W     0.961    0.987    0.977    0.924
+                normtest.p     0.005    0.441    0.077    0.000
+                Output 5.3
+
+                   Descriptive statistics and histograms are a good way of getting an instant picture of the
+                distribution of your data. This snapshot can be very useful: for example, the bimodal distri-
+                bution of R exam scores instantly indicates a trend that students are typically either very good
+                at statistics or struggle with it (there are relatively few who fall in between these extremes).
+                Intuitively, this finding fits with the nature of the subject: statistics is very easy once every-
+                thing falls into place, but before that enlightenment occurs it all seems hopelessly difficult.
+
+
+                5.5.3.2. Running the analysis for different groups 1
+                If we want to obtain separate descriptive statistics for each of the universities, we can use
+                the by() function.6 The by() function takes the general form:
+                by(data = dataFrame, INDICES = grouping variable, FUN = a function that you
+                want to apply to the data)
+
+                In other words, we simply enter the name of our dataframe or variables that we’d like to anal-
+                yse, we specify a variable by which we want to split the output (in this case, it’s uni, because we
+                want separate statistics for each university), and we tell it which function we want to apply to
+                the data (in this case we could use describe or stat.desc). Therefore, to get descriptive statistics
+                for the variable exam for each university separately using describe, we could execute:
+                by(data = rexam$exam, INDICES = rexam$uni, FUN = describe)
+
+                To do the same, but using stat.desc() instead of describe() we could execute:
+                by(data = rexam$exam, INDICES = rexam$uni, FUN = stat.desc)
+                In both cases, we can get away with not explicitly using data, INDICES and FUN as long
+                as we order the variables in the order in the functions above; so, these commands have the
+                same effect as those above:
+                by(rexam$exam, rexam$uni, describe)
+                by(rexam$exam, rexam$uni, stat.desc)
+
+                Finally, you can include any options for the function you’re using by adding them in at the
+                end; for example, if you’re using stat.desc() you can specify not to have basic statistics and
+                to have normality statistics by including those options:
+                by(rexam$exam, rexam$uni, stat.desc, basic = FALSE, norm = TRUE)
+
+                6
+                  by() is what is known as a ‘wrapper’ function – that is, it takes a more complicated function and simplifies it
+                for people like me. by() is a wrapper for a very powerful and clever function, called tapply(), which can do all
+                sorts of things, but is harder to use, so we use by() instead, which just takes our commands and turns them into
+                commands for tapply().
+
+
+
+
+05-Field_R-4368-Ch-05.indd 179                                                                                                      29/02/2012 5:54:03 PM
+

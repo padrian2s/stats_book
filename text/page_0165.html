@@ -1,0 +1,44 @@
+<div class="page-content">
+  <h2>Evitarea Suprapunerii (Overplotting) și Faceting</h2>
+
+  <p>Pagina prezintă instrumentele de poziționare pentru evitarea suprapunerii datelor și conceptul de faceting (subdivizarea graficelor).</p>
+
+  <div class="definition-box">
+    <strong>Ajustări de poziție (position):</strong>
+    <ul>
+      <li><strong>dodge:</strong> Plasează obiectele una lângă alta, fără suprapunere laterală</li>
+      <li><strong>stack:</strong> Stivuiește obiectele în fața celuilalt (cel mai mare în spate)</li>
+      <li><strong>fill:</strong> Stivuiește obiectele pentru a crea coloane de înălțime egală, partiționate</li>
+      <li><strong>identity:</strong> Fără ajustare de poziție</li>
+      <li><strong>jitter:</strong> Adaugă un decalaj aleator pentru evitarea suprapunerii</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>Faceting:</strong> Divizarea unui grafic în subgrafice pe baza unor variabile. Două metode:
+    <ul>
+      <li><code>facet_grid(x ~ y)</code> — creează o grilă de grafice pe baza combinațiilor a două variabile</li>
+      <li><code>facet_wrap(~ y)</code> — creează o panglică de grafice pentru o singură variabilă, cu opțiune de rearanjare</li>
+    </ul>
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.8</strong>: Diferența dintre facet_grid() (grilă 2x2 de gen x introversie) și facet_wrap() (4 grafice pentru tipurile de rating, aranjate într-o grilă).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Suprapunerea datelor (overplotting) este o problemă frecventă în scatterploturi cu date discrete sau seturi mari. Jitter rezolvă acest lucru adăugând zgomot aleator mic. Faceting oferă o soluție elegantă pentru date multidimensionale: în loc de a pune totul pe un singur grafic, se creează subgrafice separate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>facet_grid() este ideal când aveți două variabile categoriale și doriți să vedeți toate combinațiile. facet_wrap() este mai flexibil pentru o singură variabilă cu mai multe niveluri. Parametrii nrow și ncol controlează aranjamentul subgraficelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosiți <code>position = "jitter"</code> pentru date pe scală Likert (1-5) unde multe răspunsuri se suprapun. Folosiți <code>position = "dodge"</code> pentru grafice cu bare grupate. Faceting este excelent pentru rapoarte care trebuie să prezinte aceeași relație separat pentru subgrupuri.</p>
+    </div>
+  </div>
+</div>

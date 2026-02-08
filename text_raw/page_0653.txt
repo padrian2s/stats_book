@@ -1,0 +1,64 @@
+     618                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 14.4    Non-orthogonal contrasts for the looks variable
+
+                                 Group                                      Contrast1                             Contrast2
+
+                                 Attractive                                     1                                        0
+                                 Average                                        0                                        0
+                                 Ugly                                           0                                        1
+
+
+                                 Table 14.5    Non-orthogonal contrasts for the personality variable
+
+                                 Group                                      Contrast1                             Contrast2
+                                 Charismatic                                    1                                        0
+                                 Average                                        0                                        0
+                                 Dullard                                        0                                        1
+
+
+                                 of charisma and none whatsoever). Therefore, we could again set the contrasts codes such
+                                 that charismatic is compared to average charisma in contrast 1 and dullard is compared to
+                                 average charisma in contrast 2. The codes are in Table 14.5 and you should note that we
+                                 have used the same codes that we did for looks.
+                                   To set these contrasts we can first create variables representing each contrast and set
+                                 them as the contrast for personality:
+                                 HighvsAv<-c(1, 0, 0)
+                                 DullvsAv<-c(0, 0, 1)
+                                 contrasts(speedData$personality)<-cbind(HighvsAv, DullvsAv)
+
+                                 The first two commands each create a variable relating to a contrast that contains the codes
+                                 for each group from Table 14.5. The final command sets these variables to be the contrasts
+                                 for personality.
+                                   We also have a third variable gender. We don’t need to set an explicit contrast for this
+                                 variable because it has only two levels (male or female) therefore the default contrast will
+                                 be fine. (With only two groups any contrast we set can only compare these two groups,
+                                 therefore setting a contrast is pointless.) If your third variable had more than two levels
+                                 then you should also set a contrast for this variable that tests the hypotheses that you have.
+                                   We can check that we have set the contrast correctly by executing the name of the vari-
+                                 able and looking at the contrast attribute:
+                                 speedData$looks
+
+                                 attr(,"contrasts")
+                                            AttractivevsAv UglyvsAv
+                                 Attractive              1        0
+                                 Average                 0        0
+                                 Ugly                    0        1
+                                 Levels: Attractive Average Ugly
+                                 speedData$personality
+
+                                 attr(,"contrasts")
+                                             HighvsAv DullvsAv
+                                 Charismatic        1        0
+                                 Average            0        0
+                                 Dullard            0        1
+                                 Levels: Charismatic Average Dullard
+
+                                 As you can see the codes match those in Tables 14.4 and 14.5.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 618                                                                                                                28/02/2012 3:44:07 PM
+

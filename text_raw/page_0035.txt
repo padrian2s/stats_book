@@ -1,0 +1,38 @@
+                                   SOME MATHS REVISION
+
+
+                                  1 Two negatives make a positive: Although in life two wrongs don’t make a right, in
+                                    mathematics they do! When we multiply a negative number by another negative
+                                    number, the result is a positive number. For example, −2 × −4 = 8.
+                                  2 A negative number multiplied by a positive one make a negative number: If you
+                                    multiply a positive number by a negative number then the result is another negative
+                                    number. For example, 2 × −4 = −8, or −2 × 6 = −12.
+                                  3 BODMAS: This is an acronym for the order in which mathematical operations
+                                    are performed. It stands for Brackets, Order, Division, Multiplication, Addition,
+                                    Subtraction and this is the order in which you should carry out operations within an
+                                    equation. Mostly these operations are self-explanatory (e.g., always calculate things
+                                    within brackets first) except for order, which actually refers to power terms such as
+                                    squares. Four squared, or 42, used to be called four raised to the order of 2, hence the
+                                    reason why these terms are called ‘order’ in BODMAS (also, if we called it power,
+                                    we’d end up with BPDMAS, which doesn’t roll off the tongue quite so nicely). Let’s
+                                    look at an example of BODMAS: what would be the result of 1 + 3 × 52? The answer
+                                    is 76 (not 100 as some of you might have thought). There are no brackets so the
+                                    first thing is to deal with the order term: 52 is 25, so the equation becomes 1 + 3 ×
+                                    25. There is no division, so we can move on to multiplication: 3 × 25, which gives
+                                    us 75. BODMAS tells us to deal with addition next: 1 + 75, which gives us 76 and
+                                    the equation is solved. If I’d written the original equation as (1 + 3) × 52, then the
+                                    answer would have been 100 because we deal with the brackets first: (1 + 3) = 4,
+                                    so the equation becomes 4 × 52. We then deal with the order term, so the equation
+                                    becomes 4 × 25 = 100!
+                                  4 www.bbc.co.uk/schools/gcsebitesize/maths is a good site for revising basic maths.
+
+
+
+
+    xxxiv
+
+
+
+
+00-Field_R-4368-Prelims.indd 34                                                                                          29/02/2012 5:53:00 PM
+

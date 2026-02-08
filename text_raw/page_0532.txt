@@ -1,0 +1,63 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                       497
+
+
+                          with their tongue, he gave five of them water to drink, five of them Lucozade (in case
+                          this isn’t sold outside the UK, it’s a very nice glucose-based drink) and the remaining
+                          five a leading brand of cola (this variable is called drink). He then measured how
+                          well they felt (on a scale from 0 = I feel like death to 10 = I feel really full of beans
+                          and healthy) two hours later (this variable is called well). He wanted to know which
+                          drink produced the greatest level of wellness. However, he realized it was important
+                          to control for how drunk the person got the night before, and so he measured this on
+                          a scale from 0 = as sober as a nun to 10 = flapping about like a haddock out of water
+                          on the floor in a puddle of their own vomit. The data are in the file HangoverCure.
+                          dat. Conduct an ANCOVA to see whether people felt better after different drinks
+                          when controlling for how drunk they were the night before. 2
+                     MM   Task 3: The annual elephant football (soccer) event in Nepal9 is the highlight of the
+                          elephant calendar. However, in recent years a heated argument has arisen between
+                          the African and Asian elephants. It started in 2010 when the president of the Asian
+                          Elephant Football Association, an elephant named Boji, claimed that Asian elephants
+                          were more talented than their African counterparts. The head of the African Elephant
+                          Soccer Association, an elephant called Tunc, replied in a press statement that read ‘I
+                          make it a matter of personal pride never to take seriously any remark made by some-
+                          thing that looks like an enormous scrotum’. I was called in to settle things. I collected
+                          data from the two types of elephants (elephant) over a season. For each elephant, I
+                          measured how many goals they scored in the season (goals) and how many years of
+                          experience they had (experience). The data are in Elephant Football.dat. Analyse the
+                          effect of the type of elephant on goal scoring, controlling for the amount of football
+                          experience the elephant has. Also try conducting a robust ANCOVA. 3
+
+                The answers are on the companion website, and task 1 has a full interpretation in Field
+                and Hole (2003).
+
+
+
+                Further reading
+                Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                  might prefer his Fundamental statistics for the behavioral sciences, also in its 6th edition, 2007.)
+                Miller, G. A., & Chapman, J. P. (2001). Misunderstanding analysis of covariance. Journal of Abnormal
+                  Psychology, 110, 40–48.
+                Rutherford, A. (2000). Introducing ANOVA and ANCOVA: A GLM approach. London: Sage.
+                Wildt, A. R. & Ahtola, O. (1978). Analysis of covariance. Sage University Paper Series on Quantitative
+                  Applications in the Social Sciences, 07-012. Newbury Park, CA: Sage. (This text is pretty high
+                  level but very comprehensive if you want to know the maths behind ANCOVA.)
+
+
+
+
+                Interesting real research
+                Chen, X. Z., Luo, Y., Zhang, J. J., Jiang, K., Pendry, J. B., & Zhang, S. A. (2011). Macroscopic
+                   invisibility cloaking of visible light. Nature Communications, 2, art. 176. doi: 17610.1038/
+                   ncomms1176.
+                Di Falco, A., Ploschner, M., & Krauss, T. F. (2010). Flexible metamaterials at visible wavelengths.
+                   New Journal of Physics, 12, 113006. doi: 11300610.1088/1367-2630/12/11/113006.
+                Muris, P., Huijding, J., Mayer, B., & Hameetman, M. (2008). A space odyssey: Experimental manip-
+                   ulation of threat perception and anxiety-related interpretation bias in children. Child Psychiatry
+                   and Human Development, 39(4), 469–480.
+                9
+                    http://news.bbc.co.uk/1/hi/8435112.stm
+
+
+
+
+11-Field_R-4368-Ch-11.indd 497                                                                                           28/02/2012 3:37:18 PM
+

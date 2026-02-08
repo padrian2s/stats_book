@@ -1,0 +1,81 @@
+                 GLOSSARY                                                                                                                                  919
+
+
+                     by summing the reciprocal of all            MANOVA. It is an extension of the                  of freedom associated with the
+                     observations, then dividing by              homogeneity of variance assumption                 corresponding F-ratios by multiplying
+                     the number of observations. The             in univariate analyses. However, as                them by the value of the estimate.
+                     reciprocal of the end product is the        well as assuming that variances for                It is less conservative than the
+                     harmonic mean:                              each dependent variable are the                    Greenhouse–Geisser estimate, but
+                                                                 same across groups, it assumes                     some say it is too liberal.
+                               1
+                     H=                                          that relationships (covariances)                Hypothesis: a prediction about the
+                           1 n 1
+                             ∑
+                           n i = 1 xi
+                                                                 between these dependent variables                  state of the world (see experimental
+                                                                 are roughly equal. It is tested by                 hypothesis and null hypothesis).
+                                                                 comparing the population variance–              Hypothesis SSCP (H): the hypothesis
+                 Hartley’s Fmax: also known as the               covariance matrices of the different               sum of squares and cross-product
+                    variance ratio, is the ratio of the          groups in the analysis.                            matrix. This is a sum of squares and
+                    variances between the group with           Homogeneity of regression slopes:                    cross-product matrix for a predictive
+                    the biggest variance and the group           an assumption of analysis of                       linear model fitted to multivariate
+                    with the smallest variance. This ratio       covariance. This is the assumption                 data. It represents the systematic
+                    is compared to critical values in a          that the relationship between the                  variance and is the multivariate
+                    table published by Hartley as a test         covariate and outcome variable is                  equivalent of the model sum of
+                    of homogeneity of variance. Some             constant across different treatment                squares.
+                    general rules are that with sample           levels. So, if we had three treatment           Identity matrix: a square matrix (i.e.,
+                    sizes (n) of 10 per group, an Fmax less      conditions, if there’s a positive                  with the same number of rows and
+                    than 10 is more or less always going         relationship between the covariate                 columns) in which the diagonal
+                    to be non-significant, with 15–20 per        and the outcome in one group, we                   elements are equal to 1, and the
+                    group the ratio needs to be less than        assume that there is a similar-sized               off-diagonal elements are equal to 0.
+                    about 5, and with samples of 30–60           positive relationship between the                  The following are all examples:
+                    the ratio should be below about 2            covariate and outcome in the other
+                    or 3.                                        two groups too.
+                                                                                                                                         1   0   0   0
+                 Hat values: another name for leverage.        Homogeneity of variance: the                                   1 0 0
+                 HE−1: this is a matrix that is functionally     assumption that the variance of                   1 0      0 1 0
+                                                                                                                                         0   1   0   0
+                                                                                                                                                      
+                    equivalent to the hypothesis                                                                   0 1             0   0   1   0
+                                                                 one variable is stable (i.e., relatively
+                    SSCP divided by the error SSCP                                                                            0 0 1                 
+                                                                 similar) at all levels of another                                       0   0   0   1
+                    in MANOVA. Conceptually it                   variable.
+                    represents the ratio of systematic         Homoscedasticity: an assumption in                Independence: the assumption that
+                    to unsystematic variance, so is a            regression analysis that the residuals             one data point does not influence
+                    multivariate analogue of the F-ratio.        at each level of the predictor                     another. When data come from
+                 Helmert contrast: a non-orthogonal              variables(s) have similar variances.               people, it basically means that the
+                    planned contrast that compares               Put another way, at each point along               behaviour of one person does not
+                    the mean of each condition (except           any predictor variable, the spread of              influence the behaviour of another.
+                    the last) to the overall mean of all         residuals should be fairly constant.            Independent ANOVA: analysis of
+                    subsequent conditions combined.            Hosmer and Lemeshow’s RL2:                           variance conducted on any design
+                 Heterogeneity of variance: the                  a version of the coefficient of                    in which all independent variables or
+                    opposite of homogeneity of variance.         determination for logistic regression.             predictors have been manipulated
+                    This term means that the variance of         It is a fairly literal translation in that it      using different participants (i.e., all
+                    one variable varies (i.e., is different)     is the -2LL for the model divided by               data come from different entities).
+                    across levels of another variable.           the original -2LL – in other words,             Independent design: an experimental
+                 Heteroscedasticity: the opposite of             it’s the ratio of what the model can               design in which different treatment
+                    homoscedasticity. This occurs when           explain compared to what there was                 conditions utilize different organisms
+                    the residuals at each level of the           to explain in the first place!                     (e.g., in psychology, this would mean
+                    predictor variables(s) have unequal        Hotelling–Lawley trace (T2): a test                  using different people in different
+                    variances. Put another way, at each          statistic in MANOVA. It is the sum of              treatment conditions) and so the
+                    point along any predictor variable,          the eigenvalues for each discriminant              resulting data are independent
+                    the spread of residuals is different.        function variate of the data and so                (a.k.a. between-group or between-
+                 Hierarchical regression: a method of            is conceptually the same as the                    subject designs).
+                    multiple regression in which the order       F-ratio in ANOVA: it is the sum of the          Independent errors: for any two
+                    in which predictors are entered into         ratio of systematic and unsystematic               observations in regression the
+                    the regression model is determined           variance (SSM/SSR) for each of the                 residuals should be uncorrelated (or
+                    by the researcher based on previous          variates.                                          independent).
+                    research: variables already known to       Huynh–Feldt correction: an estimate               Independent factorial design: an
+                    be predictors are entered first, new         of the departure from sphericity.                  experimental design incorporating
+                    variables are entered subsequently.          The maximum value is 1 (the data                   two or more predictors (or
+                 Histogram: a frequency distribution.            completely meet the assumption                     independent variables), all of which
+                 Homogeneity of covariance                       of sphericity). Values below this                  have been manipulated using
+                    matrices: an assumption of                   indicate departures from sphericity                different participants (or whatever
+                    some multivariate tests such as              and are used to correct the degrees                entities are being tested).
+
+
+
+
+22-Field-4368-Glossary.indd 919                                                                                                                   28/02/2012 3:53:25 PM
+

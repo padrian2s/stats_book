@@ -1,0 +1,64 @@
+     574                                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 now I’ll just say that in the current context a random effect is an effect that can vary across
+                                 different entities. For example, if we want to model the fact that people’s overall threshold
+                                 to retch will vary, we can write this as random = ~1|Participant/Animal. All this means
+                                 is that if you look at the variable Participant within the variable Animal (that’s what the
+                                 ‘Participant/Animal’ bit means), then overall levels (that’s represented by 1) of the outcome
+                                 (time to retch) vary. By including this term, we’re telling the model that data with the same
+                                 value of Participant within different levels of Animal are dependent (i.e., from the same
+                                 person). I know, it’s a bit of a head crusher.
+                                    Whether any of that made sense or not, trust me that we can specify our model as
+                                 bushModel<-lme(Retch ~ Animal, random = ~1|Participant/Animal, data = long-
+                                 Bush, method = "ML")
+
+                                 Notice that we have defined the model in exactly the same was as for aov(), we have simply
+                                 added in a term that lets the model know that the variable Animal is made up of the same
+                                 participants repeated multiple times across the variable Animal (random = ~1|Participant/
+                                 Animal). If we execute this model and ask for a summary, we will get a set of parameters
+                                 that relate to the contrasts that we set earlier for Animal. If we want to test whether Animal
+                                 had an overall effect, then we need to compare the model that we have just created to
+                                 one in which the predictor is absent. To do this, we create another model, but rather than
+                                 include Animal as a predictor, we include only the intercept (which we denote with ‘1’). As
+                                 such we create the baseline model as follows:
+                                 baseline<-lme(Retch ~ 1, random = ~1|Participant/Animal, data = longBush,
+                                 method = "ML")
+
+                                 Notice that this command is exactly the same as before except that the model is ‘Retch ~ 1’
+                                 rather than ‘Retch ~ Animal’.6 By comparing these models we can see whether adding the
+                                 variable Animal as a predictor significantly improves the model (in other words, by using
+                                 group means to predict the speed of retching, does the model fit the data better than when
+                                 we don’t include this predictor?). To compare the models (see section 7.8.4.2) execute:
+                                 anova(baseline, bushModel)
+
+                                    Output 13.5 shows the comparison of the baseline model and the model that includes
+                                 Animal as a predictor (bushModel). The degrees of freedom change from 4 for the baseline
+                                 model to 7 for bushModel, which is a difference of 3. This is because Animal has been
+                                 coded with three contrasts, which means that three parameters (one for each contrast) have
+                                 been added to the model. The AIC and BIC tell us about the fit of the model (smaller values
+                                 mean a better fit). The fact that these values are smaller in the final model than the baseline
+                                 tells us that the fit of the model has got better. The likelihood ratio (L.Ratio in the output)
+                                 tells us whether this improvement in fit is significant, and because the p-value of .0054 is
+                                 less than .05 it is. Therefore, Animal is a significant predictor of Retch. We can conclude,
+                                 then, that the type of animal consumed had a significant effect on the time taken to retch,
+                                 χ2(3) = 12.69, p = .005.
+
+                                        Model df   AIC      BIC    logLik   Test L.Ratio p-value
+                                 baseline 1 4 165.0875 170.9504 -78.54373
+                                 bushModel 2 7 158.3949 168.6551 -72.19747 1 vs 2 12.69253 0.0054
+                                 Output 13.4
+
+
+                                 6
+                                   In actual fact when we write ‘Retch ~ Animal’ the model that we get is ‘Retch ~ 1 + Animal’. The ‘1’ is the
+                                 intercept and R incudes it automatically (which is why we don’t have to explicitly mention the ‘1’ when we start
+                                 including predictors in the model). You can see, then, that the baseline and final models differ only in the inclusion
+                                 of Animal as a predictor; therefore, if the final model is a significantly better fit of the data than the baseline then
+                                 this finding tells us that Animal is a significant predictor of Retch.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 574                                                                                                                               29/02/2012 5:51:00 PM
+

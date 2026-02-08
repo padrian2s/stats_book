@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Datele Viagra si ecuatia de regresie cu variabile dummy</h2>
+  <p>Pagina prezinta datele exemplului Viagra si explica cum se construieste ecuatia de regresie cu variabile dummy pentru un design cu trei grupuri.</p>
+
+  <div class="highlight-box">
+    <strong>Datele Viagra (Tabelul 10.1)</strong>:
+    Placebo: M = 2.20, s = 1.30, s^2 = 1.70;
+    Doza mica: M = 3.20, s = 1.30, s^2 = 1.70;
+    Doza mare: M = 5.00, s = 1.58, s^2 = 2.50;
+    Media mare (grand mean) = 3.467, SD = 1.767, Varianta = 3.124.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ecuatia de regresie</strong>: libido_i = b0 + b2 * high_i + b1 * low_i + e_i. Unde b0 = interceptul, b1 si b2 sunt coeficientii pentru variabilele dummy.
+  </div>
+
+  <div class="definition-box">
+    <strong>Variabile dummy</strong>: Variabile binare (0/1) create pentru a reprezenta apartenenta la grupuri in ecuatia de regresie. Cu k grupuri, avem nevoie de k-1 variabile dummy. Un grup (de obicei cel de control) este ales ca categorie de baza si este codat cu 0 pe toate variabilele dummy.
+  </div>
+
+  <div class="definition-box">
+    <strong>Categorie de baza</strong>: Grupul de referinta codat cu 0 pe toate variabilele dummy. De obicei se alege grupul de control. In design-uri dezechilibrate, trebuie sa fie un grup cu multi participanti pentru estimari fiabile.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Cu trei grupuri (placebo, doza mica, doza mare), avem nevoie de doua variabile dummy. Grupul placebo este ales ca baza (codat 0,0). Ecuatia de regresie rezultata permite exprimarea diferentelor dintre grupuri ca coeficienti de regresie. Datele arata o crestere progresiva a libidoului de la placebo la doza mare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Regula generala: numarul de variabile dummy = numarul de grupuri - 1. Grupul de control (placebo) este ideal ca baza deoarece ne intereseaza diferentele fata de acest grup. Datele din Tabelul 10.1 vor fi folosite pentru a demonstra toate calculele ANOVA.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand aveti un experiment cu mai multe grupuri, ganditi-va intotdeauna la grupul de control ca baza pentru codarea dummy. In R, acest lucru se face automat prin factori, dar intelegerea mecanismului va ajuta la interpretarea corecta a output-ului.</p>
+    </div>
+  </div>
+</div>

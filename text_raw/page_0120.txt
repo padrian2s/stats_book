@@ -1,0 +1,60 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                                         85
+
+
+                metallica
+
+                we see that a new variable has been created containing the age of each band member when
+                they had their first child. We can see from this that James and Lars were both 35 years old,
+                Kirk was 44 and Rob was 40.
+                     Name Age childAge fatherhoodAge
+                1 Lars          47          12                   35
+                2 James         47          12                   35
+                3 Kirk          48           4                   44
+                4 Rob           46           6                   40
+
+
+
+
+                                 R’s Souls’ Tip 3.7               Naming variables 1
+
+
+                    There are conventions about naming variables and objects in R. Unfortunately these conventions sometimes
+                    contradict each other. For example, the Google style guide for R recommends that ‘Variable names should have
+                    all lower case letters and words separated with dots (.)’. So, for example, if you had a variable representing chil-
+                    dren’s anxiety levels you might name it child.anxiety but should not name it child_anxiety and definitely not
+                    Child_Anxiety. However, Hadley (see the second URL at the end of this tip) recommends ‘Variable names …
+                    should be lowercase. Use _ to separate words within a name. … Strive for concise but meaningful names’. In
+                    which case, child_anxiety would be fine.
+                         I tend to use an old programming convention of capitalizing all but the first word. So, I would name the variable
+                    childAnxiety, which waves its buttocks at the aforementioned conventions. I also sometimes use underscores
+                    … that’s just the kind of rebellious guy I am.
+                         The one thing that we can all agree on is that variable names should be meaningful and concise. This skill
+                    can take some time and effort to perfect, and I can imagine that you might think that it is a waste of your time.
+                    However, as you go through your course accumulating script files, you will be grateful that you did. Imagine you
+                    had a variable called ‘number of times I wanted to shoot myself during Andy Field’s statistics lecture’; then you
+                    might have called the variable ‘shoot’. All of your analysis and output will simply refer to ‘shoot’. That’s all well and
+                    good, but what happens in three weeks’ time when you look at your analysis again? The chances are that you’ll
+                    probably think ‘What did shoot stand for? Number of shots at goal? Number of shots I drank?’ Imagine the chaos
+                    you could get into if you had used an acronym for the variable ‘workers attending news kiosk’. Get into a good
+                    habit and spend a bit of time naming objects in R in a meaningful way. The aforementioned style guides might
+                    also help you to become more consistent than I am in your approach to naming:
+                    · http://google-styleguide.googlecode.com/svn/trunk/google-r-style.html
+                    · https://github.com/hadley/devtools/wiki/Style
+
+
+
+
+                  3.5.4.   Organizing your data 1
+                When inputting a new set of data, you must do so in a logical way. The most logical way
+                (and consistent with other packages like SPSS and SAS) that we usually use is known as the
+                wide format. In the wide format each row represents data from one entity while each col-
+                umn represents a variable. There is no discrimination between independent and dependent
+                variables: both types should be placed in a separate column. The key point is that each
+                row represents one entity’s data (be that entity a human, mouse, tulip, business, or water
+                sample). Therefore, any information about that case should be entered across the data
+
+
+
+
+03-Field_R-4368-Ch-03.indd 85                                                                                                          28/02/2012 3:24:37 PM
+

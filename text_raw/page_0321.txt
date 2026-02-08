@@ -1,0 +1,53 @@
+     286                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 7.13
+        Comparing
+        regression
+        models using R
+        commander
+
+
+
+
+                                 7.8.4.2. Comparing models using R 2
+                                 To compare models using R we use the anova() function, which takes the general form:
+                                 anova(model.1, model.2, … , model.n)
+
+                                 which simply means that we list the models that we want to compare in the order in which we
+                                 want to compare them. It’s worth noting that we can only compare hierarchical models; that
+                                 is to say, the second model must contain everything that was in the first model plus something
+                                 new, and the third model must contain everything in the second model plus something new,
+                                 and so on. Using this principle, we can compare albumSales.2 with albumSales.3 by executing:
+                                 anova(albumSales.2, albumSales.3)
+
+                                 Output 7.5 shows the results of this comparison. Note that the value of F is 96.44, which is
+                                 the same as the value that we calculated by hand at the beginning of this section. The value
+                                 in column labelled Pr(>F) is 2.2e−16 (i.e., 2.2 with the decimal place moved 16 places to
+                                 the left, or a very small value indeed); we can say that albumSales.3 significantly improved
+                                 the fit of the model to the data compared to albumSales.2, F(2, 196) = 96.44, p < .001.
+
+                                 Analysis of Variance Table
+
+                                 Model 1: album2$sales ~ album2$adverts
+                                 Model 2: album2$sales ~ album2$adverts + album2$airplay + album2$attract
+                                   Res.Df    RSS Df Sum of Sq    F    Pr(>F)
+                                 1    198 862264
+                                 2    196 434575 2     427690 96.447 < 2.2e-16 ***
+                                 ---
+                                 Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+                                 Output 7.5
+
+
+                                                                          A ssessing model improvement in
+                                 CRAMMING SAM’S TIPS                       hierarchical regression
+
+
+           If you have done a hierarchical regression then you can assess the improvement of the model at each stage of the analysis by
+           looking at the change in R2 and testing whether this change is significant using the anova() function.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 286                                                                                                                    29/02/2012 5:55:30 PM
+

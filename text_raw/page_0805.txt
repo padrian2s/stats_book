@@ -1,0 +1,61 @@
+     770                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 diffusion in the pattern of correlations (hence, factor analysis is likely to be inappropriate).
+                                 A value close to 1 indicates that patterns of correlations are relatively compact and so fac-
+                                 tor analysis should yield distinct and reliable factors. Kaiser (1974) recommends accepting
+                                 values greater than .5 as barely acceptable (values below this should lead you to either col-
+                                 lect more data or rethink which variables to include). Furthermore, values between .5 and
+                                 .7 are mediocre, values between .7 and .8 are good, values between .8 and .9 are great and
+                                 values above .9 are superb (Hutcheson & Sofroniou, 1999).
+
+
+
+                                  17.4.2.   Correlations between variables 3
+                                 When I was an undergraduate, my statistics lecturer always used to say ‘if you put garbage in,
+                                 you get garbage out’. This saying applies particularly to factor analysis, because R will usually
+                                 find a factor solution for a set of variables. However, the solution is unlikely to have any real
+                                 meaning if the variables analysed are not sensible. The first thing to do when conducting a
+                                 factor analysis or principal components analysis is to look at the correlations of the variables.
+                                 There are essentially two potential problems: (1) correlations that are not high enough; and
+                                 (2) correlations that are too high. The correlations between variables can be checked using
+                                 the cor() function (see Chapter 6) to create a correlation matrix of all variables. In both cases
+                                 the remedy is to remove variables from the analysis. We will look at each problem in turn.
+                                    If our test questions measure the same underlying dimension (or dimensions) then we
+                                 would expect them to correlate with each other (because they are measuring the same thing).
+                                 Even if questions measure different aspects of the same things (e.g., we could measure over-
+                                 all anxiety in terms of sub-components such as worry, intrusive thoughts and physiological
+                                 arousal), there should still be high correlations between the variables relating to these sub-
+                                 traits. We can test for this problem first by visually scanning the correlation matrix and look-
+                                 ing for correlations below about .3: if any variables have lots of correlations below this value
+                                 then consider excluding them. It should be immediately clear that this approach is very
+                                 subjective: I’ve used fuzzy terms such as ‘about .3’ and ‘lots of ’, but I have to because every
+                                 data set is different. Analysing data really is a skill, not a matter of following a recipe book.
+                                    If you want an objective test of whether correlations (overall) are too small then you
+                                 can test for a very extreme scenario. If the variables in our correlation matrix did not cor-
+                                 relate at all, then our correlation matrix would be an identity matrix (i.e., the off-diagonal
+                                 components are zero – see section 16.4.2). Bartlett’s test examines whether the popula-
+                                 tion correlation matrix resembles an identity matrix. If the population correlation matrix
+                                 resembles an identity matrix then it means that every variable correlates very badly with
+                                 all other variables (i.e., all correlation coefficients are close to zero). If it were an identity
+                                 matrix then it would mean that all variables are perfectly independent of one another (all
+                                 correlation coefficients are zero). Given that we are looking for clusters of variables that
+                                 measure similar things, it should be obvious why this scenario is problematic: if no vari-
+                                 ables correlate then there are no clusters to find. Bartlett’s test tells us whether our correla-
+                                 tion matrix is significantly different from an identity matrix. Therefore, if it is significant
+                                 then it means that the correlations between variables are (overall) significantly different
+                                 from zero. So, if Bartlett’s test is significant then it is good news. However, as with any sig-
+                                 nificance test, it depends on sample sizes and in factor analysis we typically use very large
+                                 samples. Therefore, although a non-significant Bartlett’s test is certainly cause for concern,
+                                 a significant test does not necessarily mean that correlations are big enough to make the
+                                 analysis meaningful. If you do identify any variables that seem to have very low correla-
+                                 tions with lots of other variables, then exclude them from the factor analysis.
+                                    The opposite problem is when variables correlate too highly. Although mild multicol-
+                                 linearity is not a problem for factor analysis it is important to avoid extreme multicollinear-
+                                 ity (i.e., variables that are very highly correlated) and singularity (variables that are perfectly
+
+
+
+
+17-Field_R-4368-Ch-17.indd 770                                                                                                                 29/02/2012 5:58:58 PM
+

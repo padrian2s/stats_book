@@ -1,0 +1,57 @@
+     608                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  14.4.2.   General procedure for mixed designs 1
+                                 To analyse research with a mixed design you should follow this general procedure:
+
+                                   1 Enter data: which is about as awkward as it was for repeated-measures designs.
+                                   2 Explore your data: as with repeated-measures designs, look at graphs, descriptive
+                                     statistics and check sphericity if you’re using ANOVA (boo, hiss) rather than a mul-
+                                     tilevel model (hooray!).
+                                   3 Construct or choose contrasts: you need to decide what contrasts to do and to specify
+                                     them appropriately for all of the independent variables in your analysis.
+                                   4 Compute the main model: you can then run the main analysis. Depending on what
+                                     you found in the previous step, you might need to run a robust version of the test.
+                                   5 Compute contrasts or post hoc tests: having conducted the main analysis, you can
+                                     follow it up with post hoc tests or look at the results of your contrasts.
+
+                                 We will work through these steps in turn.
+
+
+
+                                  14.4.3.   Entering the data 2
+                                 The data for the example can be found in the file LooksOrPersonality.dat. You can load
+                                 this data file by setting your working directory to the appropriate location and executing:
+                                 dateData<-read.delim("LooksOrPersonality.dat", header = TRUE)
+
+                                 I have again structured the data in the format that you’d be most likely to use if you had
+                                 entered the data in another software package and followed the usual conventions. The
+                                 data have been entered in ‘wide’ format; that is, levels of the repeated-measures variable are
+                                 spread across different columns.
+                                    In this experiment there are nine experimental conditions and so the data have been
+                                 entered in nine columns (so the format is identical to Table 14.1):
+
+
+                                            att_high           Attractive             +    High Charisma
+                                            av_high            Average Looks          +    High Charisma
+                                            ug_high            Ugly                   +    High Charisma
+                                            att_some           Attractive             +    Some Charisma
+                                            av_some            Average Looks          +    Some Charisma
+                                            ug_some            Ugly                   +    Some Charisma
+                                            att_none           Attractive             +    Dullard
+                                            av_none            Average Looks          +    Dullard
+                                            ug_none            Ugly                   +    Dullard
+
+
+                                 There is also a column to indicate to which person each row of data belongs (called partici-
+                                 pant) and a column to indicate their gender (gender).
+                                   As with the example in the previous chapter, although the format of the data follows
+                                 typical conventions, because of the way R handles repeated-measures designs we need the
+
+
+
+
+14-Field_R-4368-Ch-14.indd 608                                                                                                              28/02/2012 3:44:00 PM
+

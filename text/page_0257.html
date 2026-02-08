@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Interpretarea Outputului cor.test() — Corelația Pearson cu Interval de Încredere</h2>
+  <p>Pagina arată și interpretează outputul funcției cor.test() pentru corelația Pearson dintre performanța la examen și anxietate.</p>
+  <div class="highlight-box">
+    <strong>Outputul cor.test() (Output 6.3):</strong>
+    <ul>
+      <li>Corelația Pearson: r = -.441</li>
+      <li>Semnificație: t(101) = -4.94, p < .001</li>
+      <li>Interval de încredere 95%: de la -.585 la -.271</li>
+      <li>Intervalul NU traversează zero — relația este cu certitudine negativă</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare:</strong> Corelația dintre anxietatea la examen și performanță este semnificativ negativă — cu cât anxietatea crește, cu atât performanța scade. Intervalul de încredere ne dă siguranța că valoarea populației este negativă.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Outputul cor.test() oferă toate informațiile necesare pentru raportare: coeficientul r, statistica t, gradele de libertate (df = N-2), p-value și intervalul de încredere. Intervalul de încredere este deosebit de informativ — arată nu doar că relația este semnificativă, ci și gama plauzibilă a corelației populației.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Un interval de încredere care nu traversează zero confirmă semnificația relației. În acest caz, [-0.585, -0.271] ne spune că valorile populației sunt toate negative — putem fi 95% încrezători că anxietatea și performanța sunt negativ corelate în populație.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Raportarea completă include: r = -.44, p < .001, IC 95% [-.59, -.27]. Intervalul de încredere oferă mai multă informație decât simpla semnificație — arată precisiunea estimării. Un interval larg sugerează necesitatea unui eșantion mai mare.</p></div>
+  </div>
+</div>

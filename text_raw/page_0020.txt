@@ -1,0 +1,58 @@
+                CONTENTS                                                                                      xix
+
+
+                                18.9.4. Loglinear analysis 2                                    845
+                         18.10. Following up loglinear analysis 2                               850
+                         18.11. Effect sizes in loglinear analysis 2                            851
+                         18.12. Reporting the results of loglinear analysis 2                   851
+                                What have I discovered about statistics? 1                      852
+                                R packages used in this chapter                                 853
+                                R functions used in this chapter                                853
+                                Key terms that I’ve discovered                                  853
+                                Smart Alex’s tasks 3                                            853
+                                Further reading                                                 854
+                                Interesting real research                                       854
+
+
+                 19 Multilevel linear models                                                    855
+                         19.1.    What will this chapter tell me? 1                             855
+                         19.2.    Hierarchical data 2                                           856
+                                  19.2.1. The intraclass correlation 2                          859
+                                  19.2.2. Benefits of multilevel models 2                       859
+                         19.3.    Theory of multilevel linear models 3                          860
+                                  19.3.1. An example 2                                          861
+                                  19.3.2. Fixed and random coefficients 3                       862
+                         19.4.    The multilevel model 4                                        865
+                                  19.4.1. Assessing the fit and comparing multilevel models 4   867
+                                  19.4.2. Types of covariance structures 4                      868
+                         19.5.    Some practical issues 3                                       870
+                                  19.5.1. Assumptions 3                                         870
+                                  19.5.2. Sample size and power 3                               870
+                                  19.5.3. Centring variables 4                                  871
+                         19.6.    Multilevel modelling in R 4                                   873
+                                  19.6.1. Packages for multilevel modelling in R                873
+                                  19.6.2. Entering the data 2                                   873
+                                  19.6.3. Picturing the data 2                                  874
+                                  19.6.4. Ignoring the data structure: ANOVA 2                  874
+                                  19.6.5. Ignoring the data structure: ANCOVA 2                 876
+                                  19.6.6. Assessing the need for a multilevel model 3           878
+                                  19.6.7. Adding in fixed effects 3                             881
+                                  19.6.8. Introducing random slopes 4                           884
+                                  19.6.9. Adding an interaction term to the model 4             886
+                         19.7.    Growth models 4                                               892
+                                  19.7.1. Growth curves (polynomials) 4                         892
+                                  19.7.2. An example: the honeymoon period 2                    894
+                                  19.7.3. Restructuring the data 3                              895
+                                  19.7.4. Setting up the basic model 4                          895
+                                  19.7.5. Adding in time as a fixed effect 3                    897
+                                  19.7.6. Introducing random slopes 4                           897
+                                  19.7.7. Modelling the covariance structure 4                  897
+                                  19.7.8. Comparing models 3                                    899
+                                  19.7.9. Adding higher-order polynomials 3                     901
+                                  19.7.10. Further analysis 4                                   905
+
+
+
+
+00-Field_R-4368-Prelims.indd 19                                                                       29/02/2012 5:52:49 PM
+

@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Design-uri mai complexe si interpretarea Output-ului ANOVA factoriala</h2>
+  <p>Pagina introduce specificarea design-urilor cu 3+ factori si incepe interpretarea output-ului ANOVA factoriala (Output 12.4).</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 12.1 - Design-uri mai complexe</strong>:
+    Cu 3 factori: gogglesModel &lt;- aov(attractiveness ~ gender*alcohol*lighting, data=gogglesData).
+    Operatorul "*" adauga automat TOATE interactiunile: efecte principale (3), interactiuni de ordin 2 (3), interactiune de ordin 3 (1) = 7 termeni total.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 12.4 - Tabelul ANOVA factoriala (Tip III SS)</strong>:
+    gender: SS=168.75, df=1, F=2.03, p=.161 (NS);
+    alcohol: SS=3332.29, df=2, F=20.07, p&lt;.001***;
+    gender:alcohol: SS=1978.13, df=2, F=11.91, p&lt;.001***;
+    Residuals: SS=3487.52, df=42.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare efecte principale</strong>:
+    Alcool: efect principal semnificativ (p&lt;.001) - cantitatea de alcool afecteaza atractivitatea selectata;
+    Gen: efect principal nesemnificativ (p=.161) - fara diferente generale intre barbati si femei;
+    Interactiune: semnificativa (p&lt;.001) - efectul alcoolului difera intre barbati si femei!
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output-ul ANOVA factoriala prezinta trei teste F separate. Interactiunea semnificativa (F=11.91, p<.001) este cel mai important rezultat: indica ca efectul alcoolului NU este acelasi la barbati si femei. Efectul principal al genului (p=.161) este nesemnificativ - dar aceasta nu inseamna ca genul nu conteaza, ci ca, mediind peste nivelurile de alcool, barbatii si femeile aleg parteneri la fel de atractivi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cand interactiunea este semnificativa, efectele principale trebuie interpretate cu precautie. Efectul principal al genului (NS) este inselator: barbatii aleg parteneri MAI atractivi la 0 si 2 pints dar MULT mai putin atractivi la 4 pints. Efectul principal "medieaza" aceste diferente, obtinand un efect nul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Regula: daca interactiunea este semnificativa, interpretati interactiunea, nu efectele principale. Efectele principale in prezenta interactiunii pot fi inselatoare. Graficul de interactiune (Figura 12.8) este esential pentru interpretarea corecta.</p>
+    </div>
+  </div>
+</div>

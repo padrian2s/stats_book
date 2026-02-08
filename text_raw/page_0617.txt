@@ -1,0 +1,62 @@
+     582                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Greenhouse–Geisser estimates of sphericity, which is why the degrees of freedom are as
+                                 they are. Therefore, we could report the main finding as:
+
+                                   ✓ Mauchly’s test indicated that the assumption of sphericity had been violated, χ2(5) =
+                                     11.41, p < .05, therefore Greenhouse–Geisser corrected tests are reported (ε = .53).
+                                     The results show that the time to retch was not significantly affected by the type of
+                                     animal eaten, F(1.60, 11.19) = 3.79, p > .05, η2 = . 327.
+
+                                 Alternatively, we could report the Huynh–Feldt corrected values:
+
+                                   ✓ Mauchly’s test indicated that the assumption of sphericity had been violated, χ2(5) =
+                                     11.41, p < .05, therefore degrees of freedom were corrected using Huynh–Feldt esti-
+                                     mates of sphericity (ε = .67). The results show that the time to retch was significantly
+                                     affected by the type of animal eaten, F(2, 13.98) = 3.79, p < .05, η2 = . 327.
+
+                                   If you have done a multilevel model then you would write your results differently (you
+                                 could also put the results in a table as in section 19.8):
+
+                                   ✓ The type of animal consumed had a significant effect on the time taken to retch, χ2(3)
+                                     = 12.69, p = .005. Orthogonal contrasts revealed that retching times were signifi-
+                                     cantly quicker for animal parts (testicle and eye) compared to whole animals (stick
+                                     insect and witchetty grub), b = 1.38, t(21) = 3.15, p = .005; there was no significant
+                                     difference in the time to retch after eating a kangaroo testicle and a fish eye, b =
+                                     −0.063, t(21) = −0.101, p = .920, or between eating a witchetty grub or a stick insect,
+                                     b = −1.188, t(21) = −1.924, p = .068.
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 13.1 W ho’s afraid of the big
+                                                                                       bad wolf? 2
+
+            Field, A. P. (2006). Journal of Abnormal Psychology, 115(4), 742–752.
+
+            I’m going to let my ego get the better of me and talk about some of my own research. When I’m not scaring my
+            students with statistics, I scare small children with Australian marsupials. There is a good reason for doing this,
+            which is to try to discover how children develop fears (which will help us to prevent them). Most of my research
+            looks at the effect of giving children information about animals or situations that are novel to them (rather like
+            a parent, teacher or TV show would do). In one particular study (Field, 2006), I used three novel animals (the
+            quoll, quokka and cuscus) and children were told negative things about one of the animals, positive things about
+            another, and were given no information about the third (our control). I then asked the children to place their hands
+            in three wooden boxes, each of which they believed contained one of the aforementioned animals. My hypothesis
+            was that they would take longer to place their hand in the box containing the animal about which they had heard
+            negative information.
+                The data from this part of the study are in the file Field(2006).dat. Labcoat Leni wants you to carry out a one-
+            way repeated-measures ANOVA on the times taken for children to place their hands in the three boxes (negative
+            information, positive information, no information). First, draw an error bar graph of the means, then do some nor-
+            mality tests on the data, then do a log transformation on the scores, and do the ANOVA on these log-transformed
+            scores (if you read the paper, you’ll notice that I found that the data were not normal, so I log-transformed them
+                     before doing the ANOVA). Do children take longer to put their hands in a box that they believe contains
+                     an animal about which they have been told nasty things?
+                         Answers are in the additional material on the companion website (or look at page 748 in the original
+                     article).
+
+
+
+
+13-Field_R-4368-Ch-13.indd 582                                                                                                               29/02/2012 5:51:02 PM
+

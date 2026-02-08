@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Semnificatia F-ratio si presupunerile ANOVA</h2>
+  <p>Pagina explica cum se determina daca F-ratio este semnificativ statistic si introduce presupunerile (assumptions) care trebuie indeplinite pentru ca ANOVA sa fie valida.</p>
+
+  <div class="highlight-box">
+    <strong>Semnificatia F pentru datele Viagra</strong>: F(2, 12) = 5.12. Valori critice: 3.89 (p = .05) si 6.93 (p = .01). F = 5.12 > 3.89, deci este semnificativ la nivelul .05, dar nu la .01.
+  </div>
+
+  <div class="definition-box">
+    <strong>Presupunerile ANOVA</strong>:
+    1. Homogenitatea variantelor (variantele grupurilor trebuie sa fie similare);
+    2. Independenta observatiilor;
+    3. Normalitatea distributiilor in cadrul grupurilor;
+    4. Variabila dependenta masurata pe scala de interval sau de raport.
+  </div>
+
+  <div class="definition-box">
+    <strong>Testul Levene</strong>: Testeaza ipoteza nula ca variantele grupurilor sunt egale. Daca p < .05, variantele sunt semnificativ diferite si presupunerea de homogenitate este incalcata.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>F = 5.12 depaseste valoarea critica de 3.89 (pentru p = .05), confirmand ca diferentele dintre grupuri sunt semnificative. Presupunerile ANOVA sunt aceleasi ca pentru orice test parametric: normalitate, homogenitate a variantelor, independenta observatiilor si scala de masurare adecvata.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distributia F depinde de doua seturi de grade de libertate: df_M (numaratorul) si df_R (numitorul). Testul Levene este un ANOVA aplicat diferentelor absolute fata de medie sau mediana. Daca Levene este semnificativ, trebuie luate masuri corective (transformari, teste robuste, testul Welch).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna presupunerile inainte de a interpreta rezultatele ANOVA. In R, testul Levene poate fi rulat cu leveneTest() din pachetul car. Daca variantele nu sunt omogene, folositi testul Welch F sau metode robuste.</p>
+    </div>
+  </div>
+</div>

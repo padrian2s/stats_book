@@ -1,0 +1,65 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                      705
+
+
+                  The next step is to calculate the average sums of squares (the mean square) of each by
+                dividing by the degrees of freedom (see section 10.2.8):
+
+
+                 SS                                                          df                                 MS
+                 SSM(Thoughts) = 19.47                                         2                               9.735
+
+                 SSR(Thoughts) = 122.00                                      27                                4.519
+
+
+                  The final stage is to calculate F by dividing the mean squares for the model by the mean
+                squares for the error in the model:
+
+                          MSM 9.735
+                    F=        =       = 2.154
+                          MSR   4.519
+
+                This value can then be evaluated against critical values of F. Again, the point to take home
+                here is the calculation of the various sums of squares and to what each one relates.
+
+
+                16.4.3.3. The relationship between DVs: cross-products 2
+                We know already that MANOVA uses the same sums of squares as ANOVA, and in the
+                next section we will see exactly how it uses these values. However, I have also mentioned
+                that MANOVA takes account of the relationship between dependent variables by using
+                the cross-products. There are three different cross-products that are of interest, and these
+                three cross-products relate to the three sums of squares that we calculated for the univari-
+                ate ANOVAs: that is, there is a total cross-product, a cross-product due to the model and a
+                residual cross-product. Let’s look at the total cross-product (CPT) first.
+                   I mentioned in Chapter 6 that the cross-product was the difference between the scores
+                and the mean in one group multiplied by the difference between the scores and the mean
+                in the other group. In the case of the total cross-product, the mean of interest is the grand
+                mean for each dependent variable (see Table 16.2). Hence, we can adapt the cross-product
+                equation described in Chapter 6 using the two dependent variables. The resulting equation
+                for the total cross-product is as follows:
+
+
+                                  ( xi( Actions) − X grand (Actions) ) ( xi(Thoughts) − X grand (Thoughts) )
+                                 n
+                    CPT =    Σ
+                             i =1
+                                                                                                                       (16.1)
+
+
+                Therefore, for each dependent variable you take each score and subtract from it the grand
+                mean for that variable. This leaves you with two values per participant (one for each
+                dependent variable), which should be multiplied together to get the cross-product for each
+                participant. The total can then be found by adding the cross-products of all participants.
+                Table 16.2 illustrates this process.
+                   The total cross-product is a gauge of the overall relationship between the two variables.
+                However, we are also interested in how the relationship between the dependent variables
+                is influenced by our experimental manipulation, and this relationship is measured by the
+                model cross-product (CPM). The CPM is calculated in a similar way to the model sum of
+                squares. First, the difference between each group mean and the grand mean is calculated
+                for each dependent variable. The cross-product is calculated by multiplying the differences
+                found for each group. Each product is then multiplied by the number of scores within the
+
+
+
+
+16-Field_R-4368-Ch-16.indd 705                                                                                                  29/02/2012 6:33:27 PM
+

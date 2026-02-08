@@ -1,0 +1,64 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                            483
+
+
+
+
+                                                   SELF-TEST
+
+                                                   ü Run a one-way ANOVA to see whether the three
+                                                     groups differ in their levels of libido.
+
+
+
+                   Output 11.8 shows (for illustrative purposes) the ANOVA table for these data when the
+                covariate is not included. It is clear from the significance value, which is greater than .05,
+                that Viagra seems to have no significant effect on libido. Therefore, without taking account
+                of the libido of the participants’ partners we would have concluded that Viagra had no
+                significant effect on libido, yet it does.
+                                    Df Sum Sq Mean Sq F value Pr(>F)
+                dose                 2 16.844 8.4219 2.4159 0.1083
+                Residuals           27 94.123 3.4860
+                Output 11.8
+
+
+
+
+                  11.4.14.   Testing for homogeneity of regression slopes 3
+                We saw earlier in the chapter that the assumption of homogeneity of regression slopes means
+                that the relationship between the covariate and outcome variable (in this case partnerLibido
+                and libido) should be similar at different levels of the predictor variable (in this case in the
+                three dose groups). Figure 11.3 showed scatterplots of the relationship between partnerLibido
+                and libido in the three groups. This scatterplot showed that although this relationship was
+                comparable in the low-dose and placebo groups, it appeared different in the high-dose group.
+
+
+                                                   SELF-TEST
+
+                                                   ü Use ggplot2 to re-create Figure 11.3.
+
+
+
+
+                   To test the assumption of homogeneity of regression slopes we need to run the ANCOVA
+                again, but include the interaction between the covariate and predictor variable. We can do this
+                in three ways. The first is to re-specify the whole model from scratch. We can include interaction
+                terms by linking variable names with a colon. For example, the interaction of partnerLibido
+                and dose would be written in R as partnerLibido:dose (or indeed dose:partnerLibido, it doesn’t
+                matter). Therefore, to include this interaction in an ANCOVA model we could execute:
+                hoRS<-aov(libido             ~    partnerLibido           +    dose      +   dose:partnerLibido,   data   =
+                viagraData)
+
+                This command creates a model called hoRS (short for homogeneity of regression slopes),
+                which includes the covariate, the independent variable and their interaction.
+                   The second way is to use the fact that you can include variables and their interactions in the
+                same model by specifying variable1*variable2 as the predictor. Doing so will enter not just the
+                interaction but also the effects of the individual variables as well. So, for example, this command:
+                hoRS<-aov(libido ~ partnerLibido*dose, data = viagraData)
+
+                does exactly the same thing as the previous command.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 483                                                                                                28/02/2012 3:37:06 PM
+

@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Intervalele de incredere Tukey, concluzii generale si grafice diagnostice</h2>
+  <p>Pagina prezinta intervalele de incredere Tukey (Output 12.7), concluziile generale ale studiului beer-goggles si introduce graficele diagnostice.</p>
+
+  <div class="highlight-box">
+    <strong>Output 12.7 - Intervale de incredere Tukey (95%)</strong>:
+    2 Pints - None: [-6.89, 8.77] (contine 0 = NS);
+    4 Pints - None: [-25.02, -9.36] (nu contine 0 = semnificativ);
+    4 Pints - 2 Pints: [-25.95, -10.30] (nu contine 0 = semnificativ).
+    Quantile = 2.4303.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sectiunea 12.5.12 - Concluzii generale</strong>:
+    1. Alcoolul afecteaza atractivitatea partenerilor selectati;
+    2. La doze mici (2 pints), judecata ramane intacta;
+    3. La doze mari (4 pints), atractivitatea scade semnificativ ("beer-goggles effect");
+    4. Interactiunea revela o diferenta de gen: barbatii sunt mai susceptibili la beer-goggles;
+    5. Femeile isi mentin standardele chiar si dupa 4 pints;
+    6. Nu se stie ce se intampla la doze si mai mari de alcool pentru femei.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sectiunea 12.5.13 - Grafice diagnostice</strong>:
+    Comanda plot(gogglesModel) genereaza graficele automate. Se examineaza doua grafice principale:
+    (1) Residuals vs. Fitted - pentru homogenitatea variantei (daca are forma de palnie = problema);
+    (2) Normal Q-Q - pentru normalitatea reziduurilor (punctele trebuie sa urmeze diagonala).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Intervalele de incredere Tukey confirma rezultatele testelor de semnificanta: intervalul pentru 2 Pints - None contine 0 (diferenta nesemnificativa), in timp ce intervalele pentru comparatiile cu 4 pints nu contin 0 (diferente semnificative). Concluziile studiului evidentiaza efectul beer-goggles ca fiind real si predominant masculin.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interactiunea este cel mai important rezultat al studiului. Fara analiza interactiunii, am fi concluzionat incorect ca alcoolul afecteaza egal ambele genuri. Interactiunea revela un pattern mai nuantat si mai informativ stiintific. Graficele diagnostice sunt esentiale pentru verificarea presupunerilor modelului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>confint() pe un obiect glht returneaza intervalele de incredere simultane (family-wise). Un interval care nu contine 0 indica o diferenta semnificativa. Graficele diagnostice se genereaza simplu cu plot() pe modelul aov(). Se verifica: (1) dispersia reziduurilor (heteroscedasticitate), (2) normalitatea reziduurilor.</p>
+    </div>
+  </div>
+</div>

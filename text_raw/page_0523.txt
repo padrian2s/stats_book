@@ -1,0 +1,67 @@
+     488                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                                                                SELF-TEST
+
+                                                                ü Can you use what you have learnt about R to create
+                                                                  the four variables covGrp1, dvGrp1, covGrp2,
+                                                                  dvGrp2?
+
+
+
+
+                                    To create these variables, we could start by splitting the dataframe into two new data-
+                                 frames: one for the cloak group and the other for the no-cloak group. We can achieve this
+                                 by executing these commands:
+
+                                 noCloak<-subset(invisibilityData, cloak=="No Cloak")
+                                 invisCloak<-subset(invisibilityData, cloak=="Cloak")
+
+                                 Note that we have created two new dataframes (named noCloak and invisCloak). In both
+                                 cases we have used the subset() function (section 3.9.2), specified the original dataframe
+                                 (invisibilityData), set a condition on which to select rows (this condition is that the value
+                                 of the variable cloak is equal to ‘Cloak’ for the first dataframe and ‘No Cloak’ for the
+                                 second).
+                                    We can now create the four variables by selecting the appropriate columns (i.e., vari-
+                                 ables) from these new dataframes. Execute these four commands:
+
+                                 covGrp1<-invisCloak$mischief1
+                                 dvGrp1<-invisCloak$mischief2
+                                 covGrp2<-noCloak$mischief1
+                                 dvGrp2<-noCloak$mischief2
+
+                                 The first command creates a variable called covGrp1 which contains the values of the mis-
+                                 chief1 variable within the invisCloak dataframe; the second creates a variable called dvGrp1
+                                 which contains the values of the mischief2 variable within the invisCloak dataframe; the
+                                 third and fourth commands do the same but using the noCloak dataframe.6
+                                   Having created these variables, we can input them into the robust ANCOVA commands
+                                 (note that I have also changed the number of bootstrap samples to 2000) and execute them:
+
+                                 ancova(covGrp1, dvGrp1, covGrp2, dvGrp2)
+                                 ancboot(covGrp1, dvGrp1, covGrp2, dvGrp2, nboot = 2000)
+
+                                    Output 11.10 shows the results of the ancova() function and Output 11.11 shows
+                                 the results from ancboot(). Both of these outputs can be interpreted in the same way.
+                                 The X column indicates five values for the covariate (in this case 2, 4, 5, 6, 7) for which
+                                 the relationship between baseline mischief and post-cloak mischief are comparable in
+                                 the two groups. At these points we are told the number of cases in the data for the two
+                                 groups (n1 and n2) that have a covariate value close to x (not exactly x, but close to
+                                 it). Based on these two samples, trimmed means (20% by default) are computed and
+                                 the difference between them tested. This difference is stored in the column DIF and its
+                                 estimates standard error in the se column. The test statistic comparing the difference is
+
+                                 6
+                                  The astute amongst you might wonder why we don’t create these variables directly from the original dataframe.
+                                 For example, we could create covGrp1 by executing:
+                                 covGrp1<-subset(invisibilityData, cloak=="Cloak", select = mischief1)
+
+                                 However, if we used this command, covGrp1 would be a dataframe and not a variable. The robust ANCOVA
+                                 commands don’t seem to like dataframes, which is why we don’t use this quicker method.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 488                                                                                                                        28/02/2012 3:37:11 PM
+

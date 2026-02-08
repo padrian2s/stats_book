@@ -1,0 +1,61 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                  343
+
+
+                    MM   Previous: This variable is the percentage of penalties scored by a particular player in
+                         their career. As such, it represents previous success at scoring penalties.
+                    MM   Anxious: This variable is our third predictor and it is a variable that has not previ-
+                         ously been used to predict penalty success. It is a measure of state anxiety before
+                         taking the penalty.
+
+
+
+                                                   SELF-TEST
+
+                                                   ü We learnt how to do hierarchical regression in the
+                                                     previous chapter with linear regression and in this
+                                                     chapter with logistic regression. Try to conduct a
+                                                     hierarchical logistic regression analysis on these
+                                                     data. Enter Previous and PSWQ in the first block
+                                                     and Anxious in the second. There is a full guide on
+                                                     how to do the analysis and its interpretation in the
+                                                     additional material on the companion website.
+
+
+
+
+                  8.8.1.   Testing for multicollinearity 3
+                First, if you haven’t already, read the data into a new dataframe, which we’ll call penalty-
+                Data, by setting your working directory to the location of the file (see section 3.4.4) and
+                executing:
+                penaltyData<-read.delim("penalty.dat", header = TRUE)
+
+                  In section 7.7.2.4 we saw how multicollinearity can affect the standard error parameters
+                of a regression model. Logistic regression is just as prone to the biasing effect of collinearity
+                and it is essential to test for collinearity following a logistic regression analysis. We look for
+                collinearity in logistic regression in exactly the same way we look for it in linear regression.
+                First, let’s re-create the model with all three predictors from the self-help task (in case you
+                haven’t done it). We can create the model by executing:
+                penaltyModel.2 <- glm(Scored ~ Previous + PSWQ + Anxious, data = penaltyData,
+                family = binomial())
+
+                This command creates a model (penaltyModel.2) in which the variable Scored is predicted
+                from PSWQ, Anxious, and Previous (Scored ~ Previous + PSWQ + Anxious). Having cre-
+                ated this model, we can get the VIF and tolerance as we did in Chapter 7 by entering the
+                model name into the vif() function from the car package. Execute:
+                vif(penaltyModel.2)
+                1/vif(penaltyModel.2)
+
+                The first line gives you the VIF values and the second the tolerance (which is simply the
+                reciprocal of the VIF).
+                Previous             PSWQ   Anxious
+                35.227113         1.089767 35.581976
+
+                  Previous       PSWQ    Anxious
+                0.02838723 0.91762767 0.02810412
+                Output 8.6
+
+
+
+
+08-Field_R-4368-Ch-08.indd 343                                                                                       29/02/2012 6:18:08 PM
+

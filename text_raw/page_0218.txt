@@ -1,0 +1,62 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                           183
+
+
+                in which variable is the name of the variable that you’d like to test for normality. Therefore,
+                to test the exam and numeracy variables for normality we would execute:
+                shapiro.test(rexam$exam)
+                shapiro.test(rexam$numeracy)
+
+                The output is shown in Output 5.5. Note that the value of W corresponds to the value
+                of normtest.W, and the p-value corresponds to normtest.p from the stat.desc() function
+                (Output 5.3). For each test we see the test statistic, labelled W, and the p-value. Remember
+                that a significant value (p-value less than .05) indicates a deviation from normality. For
+                both numeracy (p = .005) and R exam scores (p < .001), the Shapiro–Wilk test is highly
+                significant, indicating that both distributions are not normal. This result is likely to reflect
+                the bimodal distribution found for exam scores, and the positively skewed distribution
+                observed in the numeracy scores. However, these tests confirm that these deviations were
+                significant (but bear in mind that the sample is fairly big).
+                            Shapiro-Wilk normality test
+
+                data: rexam$exam
+                W = 0.9613, p-value = 0.004991
+
+                            Shapiro-Wilk normality test
+
+                data: rexam$numeracy
+                W = 0.9244, p-value = 2.424e-05
+                Output 5.5
+
+                   As a final point, bear in mind that when we looked at the exam scores for separate
+                groups, the distributions seemed quite normal; now if we’d asked for separate Shapiro–
+                Wilk tests for the two universities we might have found non-significant results. In fact, let’s
+                try this out, using the by() function we came across earlier. We use shapiro.test as the FUN
+                instead of describe or stat.desc, which we have used before (although stat.desc would also
+                give you the Shapiro–Wilk test as part of the output so you could use this function also):
+                by(rexam$exam, rexam$uni, shapiro.test)
+                by(rexam$numeracy, rexam$uni, shapiro.test)
+
+                   You should get Output 5.6 for the exam scores, which shows that the percentages on the
+                R exam are indeed normal within the two groups (the p-values are greater than .05). This
+                is important because if our analysis involves comparing groups, then what’s important is
+                not the overall distribution but the distribution in each group.
+                rexam$uni: Duncetown University
+
+                            Shapiro-Wilk normality test
+
+                data: dd[x, ]
+                W = 0.9722, p-value = 0.2829
+
+                -------------------------------------------------------------------
+                rexam$uni: Sussex University
+
+                            Shapiro-Wilk normality test
+
+                data: dd[x, ]
+                W = 0.9837, p-value = 0.7151
+                Output 5.6
+
+
+
+
+05-Field_R-4368-Ch-05.indd 183                                                                                     29/02/2012 5:54:05 PM
+

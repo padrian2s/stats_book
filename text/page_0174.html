@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Linia de Regresie Liniară și Personalizarea Intervalului de Încredere</h2>
+
+  <p>Pagina arată cum se adaugă o linie de regresie liniară (dreaptă) în locul unui smoother curb și cum se personalizează aspectul intervalului de încredere.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.14</strong>: Scatterplot cu smoother curb — linia curbată sumarizează relația anxietate-performanță, înconjurată de intervalul de încredere 95%.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea unei linii drepte:</strong>
+    <code>+ geom_smooth(method = "lm")</code>
+    — „lm" = model liniar (linie dreaptă). Alternativă: „rlm" pentru model liniar robust.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Personalizarea culorii:</strong>
+    <code>+ geom_smooth(method = "lm", colour = "Red")</code>
+    — Linia de regresie devine roșie.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Controlul intervalului de încredere:</strong>
+    <ul>
+      <li><code>geom_smooth(method = "lm", se = F)</code> — Elimină intervalul de încredere</li>
+      <li><code>geom_smooth(method = "lm", alpha = 0.1, fill = "Blue")</code> — Interval albastru, semi-transparent</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Metoda „lm" (linear model) ajustează o linie dreaptă prin date. Aceasta este linia de regresie care va fi discutată în detaliu în Capitolul 7. Parametrul se (standard error) controlează afișarea intervalului de încredere. Alpha controlează transparența, iar fill controlează culoarea de umplere a intervalului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența dintre smoother (implicit LOESS) și model liniar (lm) este importantă: LOESS permite detectarea relațiilor neliniare, dar lm oferă o interpretare mai simplă. Metoda „rlm" (robust linear model) din pachetul MASS este mai rezistentă la outlieri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>O practică bună este să afișați mai întâi smoother-ul LOESS pentru a verifica dacă relația este liniară. Dacă curba LOESS este aproximativ dreaptă, puteți trece la method = "lm". Dacă nu, poate fi nevoie de transformări ale datelor sau de un model neliniar.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                        197
+
+
+
+                5.8.3.2. The log transformation in R 2
+                Now we’ve found out some basic information about the how to compute variables, let’s
+                use it to transform our data. To transform the variable day1, and create a new variable
+                logday1, we execute this command:
+                dlf$logday1 <- log(dlf$day1)
+
+                This command creates a variable called logday1 in the dlf dataframe, which contains values
+                that are the natural log of the values in the variable day1.
+                   For the day 2 hygiene scores there is a value of 0 in the original data, and there is no
+                logarithm of the value 0. To overcome this we should add a constant to our original
+                scores before we take the log of those scores. Any constant will do, provided that it
+                makes all of the scores greater than 0. In this case our lowest score is 0 in the data set so
+                we can simply add 1 to all of the scores and that will ensure that all scores are greater
+                than zero.
+                   The advantage of adding 1 is that the logarithm of 1 is equal to 0, so people who scored
+                a zero before the transformation score a zero after the transformation. To do this transfor-
+                mation we would execute:
+                dlf$logday1 <- log(dlf$day1 + 1)
+
+                This command creates a variable called logday1 in the dlf dataframe, which contains values
+                that are the natural log of the values in the variable day1 after 1 has been added to them.
+
+
+
+                                                    SELF-TEST
+
+                                                    ü Have a go at creating similar variables logday2
+                                                      and logday3 for the day2 and day3 variables. Plot
+                                                      histograms of the transformed scores for all three
+                                                      days.
+
+
+
+                5.8.3.3. The square root transformation in R 2
+                To do a square root transformation, we run through the same process, by using a name
+                such as sqrtday1. Therefore, to create a variable called sqrtday1 that contains the square
+                root of the values in the variable day1, we would execute:
+                dlf$sqrtday1 <- sqrt(day1)
+
+
+
+                                                  SELF-TEST
+
+                                                  ü Repeat this process for day2 and day3 to create
+                                                    variables called sqrtday2 and sqrtday3. Plot
+                                                    histograms of the transformed scores for all three
+                                                    days.
+
+
+
+                5.8.3.4. The reciprocal transformation in R 2
+                To do a reciprocal transformation on the data from day 1, we don’t use a function, we use
+                an arithmetic expression: 1/variable. However, the day 2 data contain a zero value and if
+
+
+
+
+05-Field_R-4368-Ch-05.indd 197                                                                                  29/02/2012 5:54:13 PM
+

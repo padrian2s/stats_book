@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="factorial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANOVA Factoriala — Efecte de Interactiune</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="factorial"] {
+      --sim-primary: #0d9488;
+      --sim-primary-light: #ccfbf1;
+      --sim-primary-dark: #0f766e;
+      --sim-gradient: linear-gradient(135deg, #134e4a, #0d9488);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .design-toggle { margin: 10px 0; display: flex; align-items: center; gap: 10px; }
+    .design-toggle label { font-size: 0.875rem; font-weight: 600; color: #374151; cursor: pointer; }
+    .canvases-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .canvases-row .viz-panel { flex: 1; min-width: 300px; }
+    .interaction-explain { background: #f0fdf4; border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 6px; margin: 12px 0; font-size: 0.875rem; color: #064e3b; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">ANOVA Factoriala &mdash; Efecte de Interactiune</h1>
+    <p class="sim-subtitle">Vizualizeaza efectele principale si interactiunile intr-un design factorial 2x2 sau 2x3</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Intr-un design factorial, doua sau mai multe variabile independente sunt incrucistate complet. Interactiunea apare cand efectul unui factor depinde de nivelul celuilalt factor. Aceasta vizualizare permite manipularea mediilor celulare si observarea in timp real a efectelor principale si a interactiunii.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="design-toggle">
+        <label>Design:</label>
+        <select id="design-select" class="control-select" style="width:auto;">
+          <option value="2x2">2 x 2</option>
+          <option value="2x3">2 x 3</option>
+        </select>
+      </div>
+
+      <div id="sliders-container">
+        <!-- dynamically populated -->
+      </div>
+
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-no-int">Fara interactiune</button>
+        <button class="sim-btn sim-btn-primary" id="btn-ord-int">Interactiune ordinala</button>
+        <button class="sim-btn sim-btn-primary" id="btn-dis-int">Interactiune disordinala</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <div class="interaction-explain" id="interaction-explain">
+      Interactiunea inseamna ca <strong>efectul unui factor depinde de nivelul celuilalt factor</strong>. Daca liniile sunt paralele, nu exista interactiune. Daca se intersecteaza sau converg, interactiunea este prezenta.
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fa">--</div>
+        <div class="stat-label">F (Factor A)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fb">--</div>
+        <div class="stat-label">F (Factor B)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-fab">--</div>
+        <div class="stat-label">F (A x B)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta-a">--</div>
+        <div class="stat-label">&eta;&sup2;p (A)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta-b">--</div>
+        <div class="stat-label">&eta;&sup2;p (B)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta-ab">--</div>
+        <div class="stat-label">&eta;&sup2;p (AxB)</div>
+      </div>
+    </div>
+
+    <!-- Two canvases side by side -->
+    <div class="canvases-row">
+      <div class="viz-panel">
+        <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: #374151;">Grafic de interactiune</h4>
+        <canvas id="canvas-interaction" class="viz-canvas" width="460" height="380"></canvas>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> B1</div>
+          <div class="legend-item"><div class="legend-color" style="background: #3b82f6;"></div> B2</div>
+          <div class="legend-item" id="legend-b3" style="display:none;"><div class="legend-color" style="background: #10b981;"></div> B3</div>
+        </div>
+      </div>
+      <div class="viz-panel">
+        <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: #374151;">Descompunerea SS</h4>
+        <canvas id="canvas-ss" class="viz-canvas" width="460" height="380"></canvas>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul factorial este pregatit. Modificati mediile celulare pentru a explora interactiunile.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvasInt = document.getElementById('canvas-interaction');
+    const ctxInt = canvasInt.getContext('2d');
+    const canvasSS = document.getElementById('canvas-ss');
+    const ctxSS = canvasSS.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const designSelect = document.getElementById('design-select');
+    const slidersContainer = document.getElementById('sliders-container');
+    const legendB3 = document.getElementById('legend-b3');
+
+    const COLORS_B = ['#ef4444', '#3b82f6', '#10b981'];
+    const SS_COLORS = ['#6366f1', '#f59e0b', '#ef4444', '#9ca3af'];
+    const N_PER_CELL = 10;
+    let cellMeans = {};
+    let cellSliders = {};
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function getDesign() {
+      return designSelect.value === '2x3' ? { a: 2, b: 3 } : { a: 2, b: 2 };
+    }
+
+    function buildSliders() {
+      const d = getDesign();
+      slidersContainer.innerHTML = '';
+      cellSliders = {};
+      const defaults2x2 = [[20, 25], [30, 35]];
+      const defaults2x3 = [[20, 25, 30], [28, 33, 38]];
+      const defaults = d.b === 3 ? defaults2x3 : defaults2x2;
+
+      for (let a = 0; a < d.a; a++) {
+        for (let b = 0; b < d.b; b++) {
+          const key = 'a' + a + 'b' + b;
+          const defVal = defaults[a][b];
+          const div = document.createElement('div');
+          div.className = 'slider-group';
+          div.innerHTML = '<label class="control-label">Media A' + (a + 1) + ',B' + (b + 1) + ': <span class="slider-val" id="val-' + key + '">' + defVal + '</span></label>' +
+            '<input type="range" id="sl-' + key + '" min="0" max="50" step="0.5" value="' + defVal + '">';
+          slidersContainer.appendChild(div);
+          const sl = div.querySelector('input');
+          const vl = div.querySelector('.slider-val');
+          cellSliders[key] = { slider: sl, valEl: vl };
+          sl.addEventListener('input', draw);
+        }
+      }
+      legendB3.style.display = d.b === 3 ? 'flex' : 'none';
+    }
+
+    function getCellMeans() {
+      const d = getDesign();
+      const means = [];
+      for (let a = 0; a < d.a; a++) {
+        means[a] = [];
+        for (let b = 0; b < d.b; b++) {
+          const key = 'a' + a + 'b' + b;
+          const v = parseFloat(cellSliders[key].slider.value);
+          cellSliders[key].valEl.textContent = v.toFixed(1);
+          means[a][b] = v;
+        }
+      }
+      return means;
+    }
+
+    function computeANOVA(means) {
+      const d = getDesign();
+      const a = d.a, b = d.b;
+      const n = N_PER_CELL;
+      const N = a * b * n;
+
+      // Grand mean
+      let grandSum = 0;
+      for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) grandSum += means[i][j];
+      const grandMean = grandSum / (a * b);
+
+      // Row means (Factor A)
+      const rowMeans = [];
+      for (let i = 0; i < a; i++) {
+        let s = 0;
+        for (let j = 0; j < b; j++) s += means[i][j];
+        rowMeans[i] = s / b;
+      }
+
+      // Col means (Factor B)
+      const colMeans = [];
+      for (let j = 0; j < b; j++) {
+        let s = 0;
+        for (let i = 0; i < a; i++) s += means[i][j];
+        colMeans[j] = s / a;
+      }
+
+      // SS_A
+      let ssA = 0;
+      for (let i = 0; i < a; i++) ssA += b * n * (rowMeans[i] - grandMean) * (rowMeans[i] - grandMean);
+
+      // SS_B
+      let ssB = 0;
+      for (let j = 0; j < b; j++) ssB += a * n * (colMeans[j] - grandMean) * (colMeans[j] - grandMean);
+
+      // SS_AB
+      let ssAB = 0;
+      for (let i = 0; i < a; i++) {
+        for (let j = 0; j < b; j++) {
+          const expected = rowMeans[i] + colMeans[j] - grandMean;
+          ssAB += n * (means[i][j] - expected) * (means[i][j] - expected);
+        }
+      }
+
+      // SS_error (assume sigma=4)
+      const sigma = 4;
+      const ssError = a * b * (n - 1) * sigma * sigma;
+
+      const dfA = a - 1;
+      const dfB = b - 1;
+      const dfAB = dfA * dfB;
+      const dfError = a * b * (n - 1);
+
+      const msA = ssA / Math.max(dfA, 1);
+      const msB = ssB / Math.max(dfB, 1);
+      const msAB = ssAB / Math.max(dfAB, 1);
+      const msError = ssError / Math.max(dfError, 1);
+
+      const fA = msError > 0 ? msA / msError : 0;
+      const fB = msError > 0 ? msB / msError : 0;
+      const fAB = msError > 0 ? msAB / msError : 0;
+
+      const eta2A = ssA / (ssA + ssError);
+      const eta2B = ssB / (ssB + ssError);
+      const eta2AB = ssAB / (ssAB + ssError);
+
+      return { ssA, ssB, ssAB, ssError, fA, fB, fAB, eta2A, eta2B, eta2AB, grandMean, rowMeans, colMeans };
+    }
+
+    function drawInteraction(means) {
+      const d = getDesign();
+      const W = canvasInt.width, H = canvasInt.height;
+      const pad = { top: 30, right: 30, bottom: 50, left: 55 };
+      const pW = W - pad.left - pad.right;
+      const pH = H - pad.top - pad.bottom;
+
+      ctxInt.clearRect(0, 0, W, H);
+
+      // Y range
+      let yMin = Infinity, yMax = -Infinity;
+      for (let i = 0; i < d.a; i++) for (let j = 0; j < d.b; j++) {
+        yMin = Math.min(yMin, means[i][j]);
+        yMax = Math.max(yMax, means[i][j]);
+      }
+      const yPad = Math.max((yMax - yMin) * 0.2, 3);
+      yMin -= yPad; yMax += yPad;
+
+      function toX(a) { return pad.left + (a / (d.a - 1)) * pW; }
+      function toY(v) { return pad.top + pH - (v - yMin) / (yMax - yMin) * pH; }
+
+      // Grid
+      ctxInt.strokeStyle = '#e5e7eb'; ctxInt.lineWidth = 0.5;
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctxInt.beginPath(); ctxInt.moveTo(pad.left, toY(yv)); ctxInt.lineTo(pad.left + pW, toY(yv)); ctxInt.stroke();
+      }
+
+      // Axes
+      ctxInt.strokeStyle = '#374151'; ctxInt.lineWidth = 1;
+      ctxInt.beginPath();
+      ctxInt.moveTo(pad.left, pad.top); ctxInt.lineTo(pad.left, pad.top + pH);
+      ctxInt.lineTo(pad.left + pW, pad.top + pH); ctxInt.stroke();
+
+      // X labels
+      ctxInt.fillStyle = '#374151'; ctxInt.font = '12px system-ui'; ctxInt.textAlign = 'center';
+      for (let a = 0; a < d.a; a++) ctxInt.fillText('A' + (a + 1), toX(a), pad.top + pH + 20);
+      ctxInt.fillText('Factor A', pad.left + pW / 2, pad.top + pH + 40);
+
+      // Y labels
+      ctxInt.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (yMax - yMin) * i / 5;
+        ctxInt.fillText(yv.toFixed(1), pad.left - 8, toY(yv) + 4);
+      }
+      ctxInt.save();
+      ctxInt.translate(14, pad.top + pH / 2);
+      ctxInt.rotate(-Math.PI / 2);
+      ctxInt.textAlign = 'center';
+      ctxInt.fillText('Variabila Dependenta', 0, 0);
+      ctxInt.restore();
+
+      // Lines per B level
+      for (let b = 0; b < d.b; b++) {
+        ctxInt.strokeStyle = COLORS_B[b];
+        ctxInt.lineWidth = 2.5;
+        ctxInt.beginPath();
+        for (let a = 0; a < d.a; a++) {
+          const px = toX(a), py = toY(means[a][b]);
+          if (a === 0) ctxInt.moveTo(px, py); else ctxInt.lineTo(px, py);
+        }
+        ctxInt.stroke();
+
+        // Points
+        for (let a = 0; a < d.a; a++) {
+          ctxInt.fillStyle = COLORS_B[b];
+          ctxInt.beginPath();
+          ctxInt.arc(toX(a), toY(means[a][b]), 6, 0, Math.PI * 2);
+          ctxInt.fill();
+          ctxInt.strokeStyle = '#fff'; ctxInt.lineWidth = 2; ctxInt.stroke();
+        }
+      }
+
+      // Value labels
+      ctxInt.font = 'bold 11px system-ui';
+      for (let b = 0; b < d.b; b++) {
+        for (let a = 0; a < d.a; a++) {
+          ctxInt.fillStyle = COLORS_B[b];
+          ctxInt.textAlign = 'center';
+          ctxInt.fillText(means[a][b].toFixed(1), toX(a), toY(means[a][b]) - 12);
+        }
+      }
+    }
+
+    function drawSS(stats) {
+      const W = canvasSS.width, H = canvasSS.height;
+      const pad = { top: 30, right: 20, bottom: 50, left: 55 };
+      const pW = W - pad.left - pad.right;
+      const pH = H - pad.top - pad.bottom;
+
+      ctxSS.clearRect(0, 0, W, H);
+
+      const bars = [
+        { label: 'SS_A', value: stats.ssA, color: SS_COLORS[0] },
+        { label: 'SS_B', value: stats.ssB, color: SS_COLORS[1] },
+        { label: 'SS_AxB', value: stats.ssAB, color: SS_COLORS[2] },
+        { label: 'SS_eroare', value: stats.ssError, color: SS_COLORS[3] }
+      ];
+
+      const maxVal = Math.max(...bars.map(b => b.value), 1);
+
+      // Axes
+      ctxSS.strokeStyle = '#374151'; ctxSS.lineWidth = 1;
+      ctxSS.beginPath();
+      ctxSS.moveTo(pad.left, pad.top); ctxSS.lineTo(pad.left, pad.top + pH);
+      ctxSS.lineTo(pad.left + pW, pad.top + pH); ctxSS.stroke();
+
+      const barW = pW / (bars.length * 2);
+      const gap = barW * 0.5;
+
+      for (let i = 0; i < bars.length; i++) {
+        const x = pad.left + gap + i * (barW + gap);
+        const barH = (bars[i].value / maxVal) * pH * 0.9;
+        const y = pad.top + pH - barH;
+
+        ctxSS.fillStyle = bars[i].color;
+        ctxSS.fillRect(x, y, barW, barH);
+
+        // Label
+        ctxSS.fillStyle = '#374151';
+        ctxSS.font = '11px system-ui';
+        ctxSS.textAlign = 'center';
+        ctxSS.fillText(bars[i].label, x + barW / 2, pad.top + pH + 18);
+
+        // Value on top
+        ctxSS.font = 'bold 11px system-ui';
+        ctxSS.fillStyle = bars[i].color;
+        ctxSS.fillText(bars[i].value.toFixed(1), x + barW / 2, y - 6);
+      }
+
+      ctxSS.save();
+      ctxSS.translate(14, pad.top + pH / 2);
+      ctxSS.rotate(-Math.PI / 2);
+      ctxSS.fillStyle = '#374151';
+      ctxSS.font = '12px system-ui';
+      ctxSS.textAlign = 'center';
+      ctxSS.fillText('Suma Patratelor (SS)', 0, 0);
+      ctxSS.restore();
+    }
+
+    function draw() {
+      const means = getCellMeans();
+      const stats = computeANOVA(means);
+
+      document.getElementById('stat-fa').textContent = stats.fA.toFixed(2);
+      document.getElementById('stat-fb').textContent = stats.fB.toFixed(2);
+      document.getElementById('stat-fab').textContent = stats.fAB.toFixed(2);
+      document.getElementById('stat-eta-a').textContent = stats.eta2A.toFixed(3);
+      document.getElementById('stat-eta-b').textContent = stats.eta2B.toFixed(3);
+      document.getElementById('stat-eta-ab').textContent = stats.eta2AB.toFixed(3);
+
+      drawInteraction(means);
+      drawSS(stats);
+    }
+
+    function setPreset(vals) {
+      const d = getDesign();
+      for (let a = 0; a < d.a; a++) {
+        for (let b = 0; b < d.b; b++) {
+          const key = 'a' + a + 'b' + b;
+          if (cellSliders[key] && vals[a] && vals[a][b] !== undefined) {
+            cellSliders[key].slider.value = vals[a][b];
+          }
+        }
+      }
+      draw();
+    }
+
+    document.getElementById('btn-no-int').addEventListener('click', function() {
+      const d = getDesign();
+      if (d.b === 2) setPreset([[20, 30], [30, 40]]);
+      else setPreset([[15, 25, 35], [25, 35, 45]]);
+      addLog('Presetare: fara interactiune (linii paralele).');
+    });
+
+    document.getElementById('btn-ord-int').addEventListener('click', function() {
+      const d = getDesign();
+      if (d.b === 2) setPreset([[20, 25], [30, 45]]);
+      else setPreset([[15, 22, 28], [25, 38, 48]]);
+      addLog('Presetare: interactiune ordinala (liniile nu se intersecteaza, dar converg).');
+    });
+
+    document.getElementById('btn-dis-int').addEventListener('click', function() {
+      const d = getDesign();
+      if (d.b === 2) setPreset([[35, 20], [20, 40]]);
+      else setPreset([[35, 20, 25], [15, 35, 45]]);
+      addLog('Presetare: interactiune disordinala (liniile se intersecteaza).');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      buildSliders();
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    designSelect.addEventListener('change', function() {
+      buildSliders();
+      draw();
+      addLog('Design schimbat la ' + designSelect.value + '.');
+    });
+
+    buildSliders();
+    draw();
+  })();
+  </script>
+</body>
+</html>

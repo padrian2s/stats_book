@@ -1,0 +1,62 @@
+       50                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   3 Generate hypotheses: break your theory down into a set of testable predictions.
+                                   4 Collect data to test the theory: decide on what variables you need to measure to test
+                                     your predictions and how best to measure or manipulate those variables.
+                                   5 Analyse the data: fit a statistical model to the data – this model will test your
+                                     original predictions. Assess this model to see whether or not it supports your initial
+                                     predictions.
+
+                                   This chapter has shown that we can use a sample of data to estimate what’s happening
+                                in a larger population to which we don’t have access. We have also seen (using the mean
+                                as an example) that we can fit a statistical model to a sample of data and assess how well
+                                it fits. However, we have yet to see how fitting models like these can help us to test our
+                                research predictions. How do statistical models help us to test complex hypotheses such as
+                                ‘is there a relationship between the amount of gibberish that people speak and the amount
+                                of vodka jelly they’ve eaten?’ or ‘is the mean amount of chocolate I eat higher when I’m
+                                writing statistics books than when I’m not?’. We’ve seen in section 1.7.5 that hypotheses
+                                can be broken down into a null hypothesis and an alternative hypothesis.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü What are the null and alternative hypotheses for the
+                                                               following questions:
+                                                            1. ‘Is there a relationship between the amount of
+                                                               gibberish that people speak and the amount of
+                                                               vodka jelly they’ve eaten?’
+                                                            2. ‘Is the mean amount of chocolate eaten higher when
+                                                               writing statistics books than when not?’
+
+
+
+                                   Most of this book deals with inferential statistics, which tell us whether the alternative
+                                hypothesis is likely to be true – they help us to confirm or reject our predictions. Crudely
+                                put, we fit a statistical model to our data that represents the alternative hypothesis and see
+                                how well it fits (in terms of the variance it explains). If it fits the data well (i.e., explains
+                                a lot of the variation in scores) then we assume our initial prediction is true: we gain
+                                confidence in the alternative hypothesis. Of course, we can never be completely sure that
+                                either hypothesis is correct, and so we calculate the probability that our model would fit if
+                                there were no effect in the population (i.e., the null hypothesis is true). As this probability
+                                decreases, we gain greater confidence that the alternative hypothesis is actually correct and
+                                that the null hypothesis can be rejected. This works provided we make our predictions
+                                before we collect the data (see Jane Superbrain Box 2.4).
+                                   To illustrate this idea of whether a hypothesis is likely, Fisher (1925/1991) (Figure 2.9)
+                                describes an experiment designed to test a claim by a woman that she could determine, by
+                                tasting a cup of tea, whether the milk or the tea was added first to the cup. Fisher thought
+                                that he should give the woman some cups of tea, some of which had the milk added first
+                                and some of which had the milk added last, and see whether she could correctly identify
+                                them. The woman would know that there are an equal number of cups in which milk was
+                                added first or last but wouldn’t know in which order the cups were placed. If we take the
+                                simplest situation in which there are only two cups then the woman has a 50% chance of
+                                guessing correctly. If she did guess correctly we wouldn’t be that confident in concluding
+                                that she can tell the difference between cups in which the milk was added first from those
+                                in which it was added last, because even by guessing she would be correct half of the time.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 50                                                                                                                29/02/2012 3:36:25 PM
+

@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Interpretarea Rezultatelor stat.desc() și Notația Științifică</h2>
+
+  <p>Pagina explică selecția rândurilor și coloanelor din dataframe și introduce R's Souls' Tip despre numerele în notație științifică.</p>
+
+  <div class="highlight-box">
+    <strong>Selecția datelor:</strong>
+    <code>dlf[, c("day1", "day2", "day3")]</code>
+    — Selectează toate rândurile (nimic înainte de virgulă) și coloanele day1, day2, day3 din dataframe-ul dlf.
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 5.1 — Numere ciudate:</strong>
+    R afișează uneori numere în notație științifică (ex. 7.900000e-01 = 0.79). Litera „e" urmat de un număr indică puterea lui 10: e-01 = ×10^(-1), e+03 = ×10^3.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Notația [rânduri, coloane] pentru selectarea datelor din dataframe este fundamentală în R. Omiterea specificării rândurilor (nimic înainte de virgulă) selectează toate rândurile. Notația științifică din R poate fi confuză inițial dar devine naturală cu practică.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Notația științifică: 2.5e-03 = 2.5 × 10^(-3) = 0.0025. Numere foarte mici (p-value-uri) și foarte mari sunt afișate în această formă pentru economie de spațiu. Funcția c() combină mai multe nume de coloane într-un vector pentru selecție multiplă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Dacă notația științifică vă deranjează, puteți schimba setarea R cu <code>options(scipen = 999)</code> care forțează afișarea numerelor în format standard. Aceasta este utilă mai ales pentru p-value-uri, unde 0.003 este mai intuitiv decât 3e-03.</p>
+    </div>
+  </div>
+</div>

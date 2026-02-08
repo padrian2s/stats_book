@@ -1,0 +1,84 @@
+                CHAPTER 2 E V E RY T H I N G Y O U E V E R WA N T E D TO K N O W A B O U T STAT I ST I C S ( W E L L , S O RT O F )                                                   39
+
+
+                   The variance is, therefore, the average error between the mean and the observations
+                made (and so is a measure of how well the model fits the actual data). There is one
+                problem with the variance as a measure: it gives us a measure in units squared (because
+                we squared each error in the calculation). In our example we would have to say that the
+                average error in our data (the variance) was 1.3 friends squared. It makes little enough
+                sense to talk about 1.3 friends, but it makes even less to talk about friends squared! For
+                this reason, we often take the square root of the variance (which ensures that the measure
+                of average error is in the same units as the original measure). This measure is known as
+                the standard deviation and is simply the square root of the variance. In this example the
+                standard deviation is:
+
+
+
+                          s=
+                                                    ∑ (x − x)
+                                                         i
+                                                               2
+
+
+                                                        N −1                                                                                                  (2.2)
+                                          = 1 .3
+                                          = 1.14
+
+
+                   The sum of squares, variance and standard deviation are all, therefore, measures of the
+                ‘fit’ (i.e., how well the mean represents the data). Small standard deviations (relative to the
+                value of the mean itself) indicate that data points are close to the mean. A large standard
+                deviation (relative to the mean) indicates that the data points are distant from the mean
+                (i.e., the mean is not an accurate representation of the data). A standard deviation of 0
+                would mean that all of the scores were the same. Figure 2.5 shows the overall ratings (on
+                a 5-point scale) of two lecturers after each of five different lectures. Both lecturers had an
+                average rating of 2.6 out of 5 across the lectures. However, the first lecturer had a stan-
+                dard deviation of 0.55 (relatively small compared to the mean). It should be clear from the
+                graph that ratings for this lecturer were consistently close to the mean rating. There was a
+                small fluctuation, but generally his lectures did not vary in popularity. As such, the mean
+                is an accurate representation of his ratings. The mean is a good fit to the data. The second
+                lecturer, however, had a standard deviation of 1.82 (relatively high compared to the mean).
+                The ratings for this lecturer are clearly more spread from the mean; that is, for some lec-
+                tures he received very high ratings, and for others his ratings were appalling. Therefore,
+                the mean is not such an accurate representation of his performance because there was a
+                lot of variability in the popularity of his lectures. The mean is a poor fit to the data. This
+                illustration should hopefully make clear why the standard deviation is a measure of how
+                well the mean represents the data.
+
+
+                                                                                                                                                                      FIGURE 2.5
+                                                                    Lecturer 1                                                           Lecturer 2
+                                                                                                                                                                      Graphs
+                                                6            Standard Deviation = 0.55                                            Standard Deviation = 1.82
+                                                                                                                          6                                           illustrating data
+
+
+
+
+                   Overall rating of Lecturer
+                                                                                                                                                                      that have the
+
+
+
+
+                                                                                             Overall rating of Lecturer
+                                                5
+                                                                                                                          5                                           same mean but
+                                                4                                                                         4                                           different standard
+                                                                                                                                                                      deviations
+                                                3                                                                         3
+
+                                                2                                                                         2
+
+                                                1                                                                         1
+
+                                                0                                                                         0
+                                                    1          2        3         4      5                                    1      2       3         4      5
+                                                                                                                                          Lecture
+                                                                     Lecture
+
+
+
+
+02-Field_R-4368-Ch-02.indd 39                                                                                                                                                 29/02/2012 3:36:17 PM
+

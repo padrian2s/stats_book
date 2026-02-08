@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Interpretarea contrastelor - Output 12.5</h2>
+  <p>Pagina prezinta Output 12.5 cu coeficientii modelului si interpreteaza fiecare contrast planificat, inclusiv interactiunile.</p>
+
+  <div class="highlight-box">
+    <strong>Output 12.5 - Coeficienti model</strong>:
+    (Intercept): b=58.333, t=44.35, p&lt;.001***;
+    gender1: b=-1.875, t=-1.43, p=.161 (NS);
+    alcohol1: b=-2.708, t=-2.91, p=.006**;
+    alcohol2: b=-9.063, t=-5.63, p&lt;.001***;
+    gender1:alcohol1: b=-2.500, t=-2.69, p=.010*;
+    gender1:alcohol2: b=-6.563, t=-4.07, p&lt;.001***.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare contraste</strong>:
+    gender1: Diferenta barbati-femei (NS) - genul singur nu conteaza;
+    alcohol1: Fara alcool vs. cu alcool (semnificativ p=.006) - alcoolul reduce atractivitatea;
+    alcohol2: 2 pints vs. 4 pints (semnificativ p&lt;.001) - 4 pints produce efect mult mai mare;
+    gender1:alcohol1: Interactiunea gen*alcool(contrast1) - efectul "alcool vs. fara" difera pe sexe (p=.010);
+    gender1:alcohol2: Interactiunea gen*alcool(contrast2) - efectul "2 vs. 4 pints" difera pe sexe (p&lt;.001).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele ofera detalii pe care tabelul ANOVA global nu le ofera. Ambele contraste ale interactiunii sunt semnificative: efectul alcoolului difera intre barbati si femei atat cand comparam "alcool vs. fara" cat si cand comparam "2 pints vs. 4 pints". Barbatii sunt mai afectati de alcool in ambele comparatii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Contrastele interactiunii sunt produsele contrastelor factorilor individuali. gender1:alcohol1 testeaza daca contrastul 1 al alcoolului (fara vs. cu) difera intre barbati si femei. gender1:alcohol2 testeaza daca contrastul 2 (2 vs. 4 pints) difera intre sexe. Ambele sunt semnificative, confirmand interactiunea din mai multe unghiuri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Atentie la interpretarea contrast 1 al alcoolului: semnificatia (p=.006) reflecta faptul ca 4 pints "trage" media in jos, nu ca 2 pints are un efect. Verificati mereu mediile pentru a interpreta corect contrastele.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+     632                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 14.6.8.1. Looks × personality interaction 1: attractive vs.
+                                 average, high charisma vs. some charisma 2
+                                 The first contrast for this interaction term (AttractivevsAv:HighvsAv) investigates ratings of
+                                 attractive compared to average-looking dates, when comparing charismatic dates to those
+                                 with average charisma. This is like asking: is the difference between high charisma and
+                                 average charisma the same for attractive people and average-looking people? The best way
+                                 to understand what this contrast is testing is to extract the relevant bit of the interaction
+                                 graph, which I have done in Figure 14.9. If you look at this you can see that the interest
+                                 (as indicated by high ratings) in attractive dates was the same regardless of whether they
+                                 had high or average charisma. However, for average-looking dates, there was more interest
+                                 when that person had high charisma rather than average. The contrast is highly significant,
+                                 b = −17.0, t(108) = −5.01, p < .001, and tells us that as dates become less attractive there is
+                                 a greater decline in interest when charisma is average compared to when charisma is high.
+
+
+
+                                 14.6.8.2. Looks × personality interaction 2: ugly vs. average,
+                                 high charisma vs. some charisma 2
+                                 The second contrast for this interaction term (UglyvsAv:HighvsAv) investigates ratings of
+                                 ugly compared to average looking dates when comparing charismatic to average-charisma
+                                 dates. This is like asking: is the difference between high charisma and average charisma the
+                                 same for ugly people and average-looking people? I have again extracted the relevant bit of
+                                 the interaction graph (Figure 14.10). You can see that the interest (as indicated by high rat-
+                                 ings) decreases from average-looking dates to ugly ones in both high- and some-charisma
+                                 dates; however, this fall is slightly greater in the average-charisma dates (the light blue line
+                                 is slightly steeper). The contrast is significant, b = 16.0, t(108) = 4.71, p < .001, and tells
+                                 us that as dates become less attractive there is a greater decline in interest when charisma
+                                 is low compared to when charisma is high.
+
+
+
+
+       FIGURE 14.9
+                                                       100
+       Graph displaying
+       looks × personality
+       interaction 1:
+                                                                80
+       attractive vs.
+       average, high
+
+
+
+
+                                          Mean Rating of Date
+       charisma vs.                                             60
+       some charisma                                                                                            Charisma
+                                                                                                                  Charismatic
+                                                                                                                  Average Charisma
+                                                                40
+
+
+
+                                                                20
+
+
+
+                                                                0
+
+                                                                     Attractive             Average Looks
+                                                                                  Attractiveness
+
+
+
+
+14-Field_R-4368-Ch-14.indd 632                                                                                                                           28/02/2012 3:44:21 PM
+

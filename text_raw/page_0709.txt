@@ -1,0 +1,60 @@
+     674                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                          L a b c o a t L e n i ’ s R e a l Research 15.1 Having a quail of a time? 1
+
+            Matthews, R. C., et al. (2007). Psychological Science, 18(9), 758–762.
+
+            We encountered some research in Chapter 2 in which we discovered that you can influence aspects of male
+            quail sperm production through ‘conditioning’. The basic idea is that the male is granted access to a female for
+            copulation in a certain chamber (e.g., one that is coloured green) but gains no access to a female in a different
+            context (e.g., a chamber with a tilted floor). The male, therefore, learns that when he is in the green chamber
+            his luck is in, but if the floor is tilted then frustration awaits. For other males the chambers will be reversed (i.e.,
+            they get sex only when in the chamber with the tilted floor). The human equivalent (well, sort of) would be if you
+            always managed to pull in the Pussycat Club but never in the Honey Club.9 During the test phase, males get to
+            mate in both chambers. The question is: after the males have learnt that they will get a mating opportunity in a
+            certain context, do they produce more sperm or better-quality sperm when mating in that context compared to the
+            control context? (That is, are you more of a stud in the Pussycat Club? OK, I’m going to stop this analogy now.)
+                Mike Domjan and his colleagues predicted that if conditioning evolved because it increases reproductive fit-
+            ness then males who mated in the context that had previously signalled a mating opportunity would fertilize a sig-
+            nificantly greater number of eggs than quails that mated in their control context (Matthews, Domjan, Ramsey, &
+            Crews, 2007). They put this hypothesis to the test in an experiment that is utter genius. After training, they allowed
+            14 females to copulate with two males (counterbalanced): one male copulated with the female in the chamber
+            that had previously signalled a reproductive opportunity (Signalled), whereas the second male copulated with
+            the same female but in the chamber that had not previously signalled a mating opportunity (Control). Eggs were
+            collected from the females for 10 days after the mating and a genetic analysis was used to determine the father
+            of any fertilized eggs.
+                The data from this study are in the file Matthews et al. (2007).dat. Labcoat Leni wants you to carry out a
+                       Wilcoxon signed-rank test to see whether more eggs were fertilized by males mating in their signalled
+                       context compared to males in their control context.
+                           Answers are in the additional material on the companion website (or look at page 760 in the original
+                       article).
+
+
+
+
+                                 15.6. Differences between several independent
+                                 groups: the Kruskal–Wallis test 1
+                                 In Chapter 10 we discovered a technique called one-way independent ANOVA that could
+                                 be used to test for differences between several independent groups. I mentioned several
+                                 times in that chapter that the F-statistic can be robust to violations of its assumptions (sec-
+                                 tion 10.3). We also saw that there are measures that can be taken when you have hetero-
+                                 geneity of variance (Jane Superbrain Box 10.2). However, there is another alternative: the
+                                 one-way independent ANOVA has a non-parametric counterpart called the Kruskal–Wallis
+                                 test (Kruskal & Wallis, 1952). If you have data that have violated an assumption then
+                                 this test can be a useful way around the problem. If you’d like to know a bit more about
+                                 William Kruskal (Figure 15.7) then there is a lovely biography by Fienberg, Stigler, and
+                                 Tanur (2007).
+                                    I read a story in a newspaper claiming that scientists had discovered that the chemical
+                                 genistein, which occurs naturally in soya, was linked to lowered sperm counts in Western
+
+                                 9
+                                     These are both clubs in Brighton that I’ve never been to because I don’t like that sort of thing.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 674                                                                                                                      29/02/2012 6:32:40 PM
+

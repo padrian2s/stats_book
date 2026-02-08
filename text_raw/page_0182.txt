@@ -1,0 +1,73 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                                        147
+
+
+
+                                                                        20
+                                                                                                                                         FIGURE 4.19
+                                                                                                                                         Boxplot of
+                                                                                                                                         hygiene scores
+                                                                                                                                         on day 1 of
+
+
+
+
+                                          Hygiene (Day 1 of Festival)
+                                                                        15                                                               the Download
+                                                                                                                                         Festival split by
+                                                                                                                                         gender
+
+                                                                        10
+
+
+
+
+                                                                        5
+
+
+
+
+                                                                                    Female                   Male
+                                                                                                Gender
+
+                   This command takes festivalData and sorts it by the variable day1. All we have to do
+                now is to look at the last case (i.e., the largest value of day1) and change it. The offending
+                case turns out to be a score of 20.02, which is probably a mistyping of 2.02. We’d have to
+                go back to the raw data and check. We’ll assume we’ve checked the raw data and it should
+                be 2.02, and that we’ve used R Commander’s data editor (see section 3.6 or the online
+                materials for this chapter) to replace the value 20.02 with the value 2.02 before we con-
+                tinue this example.
+
+
+
+                                                                             SELF-TEST
+
+                                                                             ü Now we have removed the outlier in the data, try
+                                                                               replotting the boxplot. The resulting graph should look
+                                                                               like Figure 4.20.
+
+
+
+                   Figure 4.20 shows the boxplots for the hygiene scores on day 1 after the outlier has been
+                corrected. Let’s look now in more detail about what the boxplot represents. First, it shows
+                us the lowest score (the lowest point of the bottom whisker, or a dot below it) and the
+                highest (the highest point of the top whisker of each plot, or a dot above it). Comparing
+                the males and females we can see they both had similar low scores (0, or very smelly) but
+                the women had a slightly higher top score (i.e., the most fragrant female was more hygienic
+                than the cleanest male).
+                   The lowest edge of the white box is the lower quartile (see section 1.7.3); therefore, the
+                distance between the bottom of the vertical line and the lowest edge of the white box is the
+                range between which the lowest 25% of scores fall. This range is slightly larger for women
+                than for men, which means that if we take the most unhygienic 25% females then there is
+                more variability in their hygiene scores than the lowest 25% of males. The box (the white
+                area) shows the interquartile range (see section 1.7.3): that is, 50% of the scores are bigger
+                than the lowest part of the white area but smaller than the top part of the white area. These
+                boxes are of similar size in the males and females.
+                   The top edge of the white box shows the value of the upper quartile (see section 1.7.3);
+                therefore, the distance between the top edge of the white box and the top of the vertical
+                line shows the range between which the top 25% of scores fall. In the middle of the white
+
+
+
+
+04-Field_R-4368-Ch-04.indd 147                                                                                                                   28/02/2012 8:06:26 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                   865
+
+
+
+                19.3.2.2. Random slope model 3
+                We can also assume that the slopes vary across contexts – i.e., we assume random slopes.
+                For our libido data this is like assuming that the relationship between libido and partner’s
+                libido is different in the placebo, low- and high-dose groups (i.e., the slopes are different),
+                but that the models for each group are fixed at the same geometric location (i.e., the inter-
+                cepts are the same). This is what happens when we violate the assumption of homogeneity
+                of regression slopes in ANCOVA. Homogeneity of regression slopes is the assumption that
+                regression slopes are the same across contexts. If this assumption is not tenable then we
+                can use a multilevel model to explicitly estimate that variability in slopes. This is shown in
+                the middle panel of Figure 19.6 in which the models within the different contexts (colours)
+                converge on a single intercept but have different slopes. It’s worth noting that it would
+                be unusual in reality to assume random slopes without also assuming random intercepts
+                because variability in the nature of the relationship (slopes) would normally create variabil-
+                ity in the overall level of the outcome variable (intercepts). Therefore, if you assume that
+                slopes are random you would normally also assume that intercepts are random.
+
+
+                19.3.2.3. The random intercept and slope model 3
+                The most realistic situation is to assume that both intercepts and slopes vary around the
+                overall model. This is shown in the bottom panel of Figure 19.6 in which the models
+                within the different contexts (colours) have different slopes but are also located in different
+                geometric space and so have different intercepts.
+
+
+
+                19.4. The multilevel model 4
+                We have seen conceptually what a random intercept, random slope and random intercept
+                and slope model looks like. Now let’s look at how we actually represent the models. To
+                keep things concrete, let’s use our example. For the sake of simplicity, let’s imagine first
+                that we wanted to predict someone’s quality of life (QoL) after cosmetic surgery. We can
+                represent this as a linear model as follows:
+
+                    QoL After Surgery i = b0 + b1Surgery i + εi                                                        (19.1)
+                   We have seen equations like this many times and it represents a linear model: regression,
+                a t-test (in this case) and ANOVA. In this example, we had a contextual variable, which
+                was the clinic in which the cosmetic surgery was conducted. We might expect the effect of
+                surgery on quality of life to vary as a function of which clinic the surgery was conducted at
+                because surgeons will differ in their skill. This variable is a level 2 variable. As such we could
+                allow the model that represents the effect of surgery on quality of life to vary across the
+                different contexts (clinics). We can do this by allowing the intercepts to vary across clinics,
+                or by allowing the slopes to vary across clinics or by allowing both to vary across clinics.
+                   To begin with, let’s say we want to include a random intercept for quality of life. All
+                we do is add a component to the intercept that measures the variability in intercepts, u0j.
+                Therefore, the intercept changes from b0 to become (b0+ u0j . This term
+                                                                                  )��������������������������������
+                                                                                               estimates the inter-
+                cept of the overall model fitted to the data, b0, and the variability of intercepts around that
+                overall model, u0j. The overall model becomes:3
+                    Yij = (b0 + u0 j ) + b1 X ij + εij                                                                 (19.2)
+                3
+                 Some people use gamma (γ), not b, to represent the parameters, but I prefer b because it makes the link to the
+                other linear models that we have used in this book clearer.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 865                                                                                                    29/02/2012 6:00:27 PM
+

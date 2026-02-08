@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Abordarea multinivel cu lme() - Introducere</h2>
+  <p>Se prezinta abordarea multinivel (multilevel model) ca alternativa la ANOVA cu masuri repetate. Un model multinivel este o regresie care modeleaza explicit dependenta in date. Se foloseste lme() in loc de aov(), cu un parametru 'random' pentru efectele aleatoare.</p>
+
+  <div class="definition-box">
+    <strong>Model multinivel</strong>: O extensie a regresiei care permite observatii dependente (corelate) de la aceleasi entitati. Elimina problema sfericatii deoarece coeficientii regresia compara intotdeauna doar doua lucruri.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Sintaxa lme()</strong>: newModel &lt;- lme(outcome ~ predictor(s), random = efecte_aleatoare, data = dataFrame, method = "ML"). Se recomanda metoda "ML" (maximum likelihood) in loc de REML.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Abordarea multinivel transforma ANOVA cu masuri repetate intr-o regresie care tine cont de faptul ca scorurile provin de la aceleasi persoane. Avantajul principal este ca nu necesita presupunerea de sfericitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Efectele aleatoare (random effects) permit fiecarui participant sa aiba un punct de plecare diferit (intercept aleator). Aceasta modeleaza explicit variabilitatea inter-individuala. Detalii suplimentare sunt in Capitolul 19.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi method = "ML" (nu REML) cand comparati modele. Functia lme() este din pachetul nlme. Pentru modele mai complexe, considerati lmer() din pachetul lme4.</p>
+    </div>
+  </div>
+</div>

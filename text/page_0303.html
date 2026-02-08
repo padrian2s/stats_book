@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Acuratețea modelului de regresie — Diagnostice și outlieri</h2>
+  <p>Pagina introduce două întrebări fundamentale despre modelul de regresie: (1) Se potrivește bine datelor observate? (2) Se poate generaliza la alte eșantioane? Se începe discuția despre diagnostice.</p>
+
+  <div class="definition-box">
+    <strong>Diagnostice de regresie:</strong> Instrumente statistice pentru a verifica dacă modelul se potrivește bine datelor și dacă este influențat de cazuri extreme (outlieri sau cazuri influente).
+  </div>
+  <div class="definition-box">
+    <strong>Generalizabilitatea:</strong> Capacitatea modelului de a face predicții accurate și pentru alte eșantioane, nu doar pentru datele pe care a fost construit. Un model care se potrivește bine datelor observate nu garantează generalizabilitate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>După construirea modelului, trebuie verificate două lucruri: potrivirea pe datele existente (diagnostice) și generalizabilitatea (validare). Ordinea contează: nu are sens să generalizați un model prost. Diagnosticele identifică outlieri și cazuri influente care pot distorsiona modelul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Un model care se potrivește perfect datelor observate poate fi de fapt „supra-ajustat" (over-fitted) — captează zgomotul specific eșantionului, nu relația reală. Diagnosticele ajută la identificarea problemelor, iar validarea (cross-validation) testează generalizabilitatea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Întotdeauna rulați diagnostice după regresie. Nu publicați niciodată un model de regresie fără a verifica reziduurile, cazurile influente și asumpțiile. Aceste verificări sunt la fel de importante ca modelul în sine.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                      799
+
+
+                just the sum of all the item variances and item covariances (i.e., the sum of everything in
+                the variance–covariance matrix).
+                   There is a standardized version of the coefficient too, which essentially uses the same
+                equation except that correlations are used rather than covariances, and the bottom half of
+                the equation uses the sum of the elements in the correlation matrix of items (including the
+                ones that appear on the diagonal of that matrix). The normal alpha is appropriate when
+                items on a scale are summed to produce a single score for that scale (the standardized alpha
+                is not appropriate in these cases). The standardized alpha is useful, though, when items on
+                a scale are standardized before being summed.
+
+
+
+                  17.8.2.  Interpreting Cronbach’s α (some cautionary tales …) 2
+                You’ll often see in books, journal articles, or be told by people that a value of .7 to .8 is an
+                acceptable value for Cronbach’s α; values substantially lower indicate an unreliable scale.
+                Kline (1999) notes that although the generally accepted value of .8 is appropriate for cog-
+                nitive tests such as intelligence tests, for ability tests a cut-off point of .7 is more suitable.
+                He goes on to say that when dealing with psychological constructs values below even .7
+                can, realistically, be expected because of the diversity of the constructs being measured.
+                   However, Cortina (1993) notes that such general guidelines need to be used with cau-
+                tion because the value of α depends on the number of items on the scale. You’ll notice that
+                the top half of the equation for α includes the number of items squared. Therefore, as the
+                number of items on the scale increases, α will increase. Therefore, it’s possible to get a large
+                value of α because you have a lot of items on the scale! For example, Cortina reports data
+                from two scales, both of which have α = .8. The first scale has only three items, and the
+                average correlation between items was a respectable .57; however, the second scale had 10
+                items, with an average correlation between these items of a less respectable .28. Clearly the
+                internal consistency of these scales differs enormously, yet they are both equally reliable
+                   A second common interpretation of alpha is that it measures ‘unidimensionality’, or the
+                extent to which the scale measures one underlying factor or construct. This interpretation
+                stems from the fact that when there is one factor underlying the data, α is a measure of the
+                strength of that factor (see Cortina, 1993). However, Grayson (2004) demonstrates that
+                data sets with the same α can have very different structures. He showed that α = .8 can
+                be achieved in a scale with one underlying factor, with two moderately correlated factors
+                and with two uncorrelated factors. Cortina (1993) has also shown that with more than
+                12 items, and fairly high correlations between items (r > .5), α can reach values around
+                and above .7 (.65 to .84). These results compellingly show that α should not be used as a
+                measure of ‘unidimensionality’. Indeed, Cronbach (1951) suggested that if several factors
+                exist then the formula should be applied separately to items relating to different factors.
+                In other words, if your questionnaire has subscales, α should be applied separately to these
+                subscales.
+                   The final warning is about items that have a reverse phrasing. For example, in our RAQ
+                that we used in the factor analysis part of this chapter, we had one item (question 3) that
+                was phrased the opposite way around to all other items. The item was ‘standard deviations
+                excite me’. Compare this to any other item and you’ll see it requires the opposite response.
+                For example, item 1 is ‘statistics make me cry’. Now, if you don’t like statistics then you’ll
+                strongly agree with this statement and so will get a score of 5 on our scale. For item 3, if
+                you hate statistics then standard deviations are unlikely to excite you so you’ll strongly
+                disagree and get a score of 1 on the scale. These reverse-phrased items are important for
+                reducing response bias; participants will actually have to read the items in case they are
+                phrased the other way around. For factor analysis, this reverse phrasing doesn’t matter,
+                all that happens is you get a negative factor loading for any reversed items (in fact, look
+
+
+
+
+17-Field_R-4368-Ch-17.indd 799                                                                                       29/02/2012 5:59:10 PM
+

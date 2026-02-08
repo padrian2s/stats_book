@@ -1,0 +1,62 @@
+     434                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   This data set is small (only 15 cases); therefore, we could enter the data directly into R
+                                 by executing the following code:
+                                 libido<-c(3,2,1,1,4,5,2,4,2,3,7,4,5,3,6)
+                                 dose<-gl(3,5, labels = c("Placebo", "Low Dose", "High Dose"))
+                                 viagraData<-data.frame(dose, libido)
+
+                                 These commands create a variable called libido with the 15 libido scores contained within
+                                 it, and a variable called dose, which uses the gl() function to create a factor variable with
+                                 three groups each containing five participants. These variables are merged into a dataframe
+                                 called viagraData. We can look at the contents of the dataframe by executing:
+                                 viagraData
+
+                                 You will see the following displayed in the console:
+
+                                         dose libido
+                                 1    Placebo      3
+                                 2    Placebo      2
+                                 3    Placebo      1
+                                 4    Placebo      1
+                                 5    Placebo      4
+                                 6   Low Dose      5
+                                 7   Low Dose      2
+                                 8   Low Dose      4
+                                 9   Low Dose      2
+                                 10 Low Dose       3
+                                 11 High Dose      7
+                                 12 High Dose      4
+                                 13 High Dose      5
+                                 14 High Dose      3
+                                 15 High Dose      6
+
+
+
+
+                                  10.6.4.   One-way ANOVA using R Commander 2
+                                 Running ANOVA using commands gives you much more versatility than R Commander.
+                                 However, you can do a basic one-way ANOVA using R Commander. First load the data
+                                 from the file Viagra.dat by using the Data⇒Import data⇒from text file, clipboard, or
+                                 URL… menu (see section 3.7.3). This data set has two variables: dose, which is the group-
+                                 ing variable (1 = placebo, 2 = low dose, 3 = high dose); and libido, which is each partici-
+                                 pant’s libido score. Once the data are loaded in a dataframe (I have called the dataframe
+                                 viagraData), you need to convert the variable dose into a factor – see section 3.6.2 to
+                                 remind yourself how to do that.
+                                    Once you have done that, you need to explore the data: get some descriptive statistics
+                                 and test the assumptions. This is explained in Chapter 5. Levene’s test looks at whether
+                                 variances across conditions are equal – in other words, it tests the assumption of homoge-
+                                 neity of variance (see section 10.3.1). Use the Statistics⇒Variances⇒Levene’s test… menu
+                                 to run the analysis. The resulting dialog box is fairly self-explanatory (Figure 10.10):
+                                 select a factor from the list labelled Groups (in this case we have only one factor, dose) and
+                                 select the outcome variable from the list labelled Response Variable (in this case libido). By
+                                 default, R Commander will base Levene’s test on deviations from the median, which is a
+                                 better measure than using deviations from the mean, but you can change this option if you
+                                 like. Click on       to run the analysis. The resulting output is described in section 10.6.5.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 434                                                                                                              29/02/2012 6:16:58 PM
+

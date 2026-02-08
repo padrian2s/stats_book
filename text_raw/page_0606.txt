@@ -1,0 +1,61 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                              571
+
+
+                than the Greenhouse–Geisser estimate (worryingly, it’s value is .666, which could be proof
+                that our data are evil). We will come back to these estimates very shortly.
+                   Output 13.2 also shows the results of the ANOVA for the within-subject variable. This
+                table can be read in much the same way as for one-way between-group ANOVA (see
+                Chapter 10). There is a sum of squares for the repeated-measures effect of Animal, which
+                tells us how much of the total variability is explained by the experimental effect. Note
+                the value of 83.13, which is the model sum of squares (SSM) that we calculated in section
+                13.3.3. There is also an error term (SSd in the output), which is the amount of unexplained
+                variation across the conditions of the repeated-measures variable. This is the residual sum
+                of squares (SSR) that was calculated in section 13.3.4, and note that the value is 153.38
+                (which is the same value as we calculated). As I explained earlier, these sums of squares are
+                converted into mean squares by dividing by the degrees of freedom. As we saw before, the
+                df for the effect of Animal (DFn in the output) is simply k − 1, where k is the number of
+                levels of the independent variable. The error df (DFd in the output) is (n − 1)(k −1), where
+                n is the number of participants (or in this case, the number of celebrities) and k is as before.
+                The F-ratio is obtained by dividing the mean squares for the experimental effect (27.71) by
+                the error mean squares (7.30). As with between-group ANOVA, this test statistic represents
+                the ratio of systematic variance to unsystematic variance. The value of F = 3.79 (the same
+                as we calculated earlier) is then compared against a critical value for 3 and 21 degrees of
+                freedom. R displays the exact significance level for the F-ratio. The significance of F is
+                .026, which is significant because it is less than the criterion value of .05: the output help-
+                fully places an asterisk next to any values that are significant at .05 in the column labelled
+                p<.05. We can, therefore, conclude that there was a significant difference between the four
+                animals in their capacity to induce retching when eaten. However, this main test does not
+                tell us which animals differed from each other.
+                   Although this result seems very plausible, we have learnt that the violation of the sphe-
+                ricity assumption makes the F-test inaccurate. We know from Output 13.2 that these data
+                were non-spherical and so we need to make allowances for this violation. Output 13.2 also
+                contains p-values that have been corrected using the Greenhouse–Geisser and Huynh–Feldt
+                corrections (Jane Superbrain Box 13.3); these are labelled p[GG] and p[HF], respectively.
+                For these data the corrections result in the observed F being non-significant when using the
+                Greenhouse–Geisser correction (because p = .063, which is greater than .05). However, it
+                was noted earlier that this correction is quite conservative, and so can miss effects that gen-
+                uinely exist. It is, therefore, useful to consult the Huynh–Feldt corrected p-value as well.
+
+
+
+
+                                                                                         the degrees of freedom associated with the F-statistic
+                                                                                         (therefore, the critical value against which the obtained
+                                                                                         F-statistic is compared changes). The F-ratio itself remains
+                                                                                         unchanged. The degrees of freedom are adjusted by
+                                                                                         multiplying them by the estimate of sphericity shown
+                                                                                         in Output 13.2 (see the previous Oliver Twisted). For
+                                                                                         example, the Greenhouse–Geisser estimate of sphericity
+                             JANE SUPERBRAIN 13.3                                        was .533. The original degrees of freedom for the model
+                                                                                         were 3; this value is corrected by multiplying by the esti-
+                                 Adjusting for sphericity 3                              mate of sphericity (3 × .533 = 1.599). Likewise the error
+                                                                                         df was 21; this value is corrected in the same way (21 ×
+                                                                                         .533 = 11.19). The F-ratio is then tested against a critical
+                The Greenhouse–Geisser and Huynh–Feldt adjusted                          value with these new degrees of freedom (1.599, 11.19).
+                p-values are calculated by making an adjustment to                       The Huynh–Feldt correction is applied in the same way.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 571                                                                                                              29/02/2012 5:51:00 PM
+

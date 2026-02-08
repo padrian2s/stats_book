@@ -1,0 +1,59 @@
+     144                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 scores appear to be squashed up at one end of the distribution because they are all less
+                                 than 5 (yielding a very pointy distribution) except for one, which has a value of 20. This is
+                                 an outlier: a score very different than the rest (Jane Superbrain Box 4.1). Outliers bias the
+                                 mean and inflate the standard deviation (you should have discovered this from the self-test
+                                 tasks in Chapters 1 and 2) and screening data is an important way to detect them. You can
+                                 look for outliers in two ways: (1) graph the data with a histogram (as we have done here)
+                                 or a boxplot (as we will do in the next section); or (2) look at z-scores (this is quite com-
+                                 plicated, but if you want to know see Jane Superbrain Box 4.2).
+                                    The outlier shown on the histogram is particularly odd because it has a score of 20,
+                                 which is above the top of our scale (remember our hygiene scale ranged only from 0 to
+                                 4) and so it must be a mistake (or the person had obsessive compulsive disorder and had
+                                 washed themselves into a state of extreme cleanliness).
+
+
+
+
+                           R’s Souls’ Tip 4.2               Removing legends 3
+
+
+            By default ggplot2 produces a legend on the right-hand side of the plot. Mostly this legend is a useful thing to
+            have. However, there are occasions when you might like it to go away. This is achieved using the opts() function
+            either when you set up the plot object, or when you add layers to the plot. To remove the legend just add:
+            + opts(legend.position="none")
+
+            For example, either
+            myGraph <- ggplot(myData, aes(variable for x axis, variable for y axis)) + opts(legend.
+            position="none")
+
+            or
+            myGraph <- ggplot(myData, aes(variable for x axis, variable for y axis))
+            myGraph + geom_point() + opts(legend.position="none")
+
+            will produce a graph without a figure legend.
+
+
+
+
+                                 4.7. Boxplots (box–whisker diagrams) 1
+                                            Boxplots or box–whisker diagrams are really useful ways to display your data.
+                 Did someone say a          At the centre of the plot is the median, which is surrounded by a box the top
+                  box of whiskas?           and bottom of which are the limits within which the middle 50% of observa-
+                                            tions fall (the interquartile range). Sticking out of the top and bottom of the box
+                                            are two whiskers that extend to one and a half times the interquartile range.
+                                            First, we will plot some using ggplot2 and then we’ll look at what they tell us in
+                                            more detail. In the data file of hygiene scores we also have information about
+                                            the gender of the concert-goer. Let’s plot this information as well. To make
+                                            our boxplot of the day 1 hygiene scores for males and females, we will need
+                                            to set the variable Gender as an aesthetic. The simplest way to do this is just
+                                            to specify Gender as the variable to be plotted on the x-axis, and the hygiene
+                                            scores (day1) to be the variable plotted on the y-axis. As such, when we initiate
+
+
+
+
+04-Field_R-4368-Ch-04.indd 144                                                                                                             28/02/2012 8:06:22 PM
+

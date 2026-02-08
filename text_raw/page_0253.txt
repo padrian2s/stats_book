@@ -1,0 +1,63 @@
+     218                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 A couple of things to note: first, this function does not work on dataframes, so you have to
+                                 convert your dataframe to a matrix first (see section 3.9.2); second, this function excludes
+                                 cases pairwise (see R’s Souls’ Tip 6.1) and there is no way to change this setting. Therefore, if
+                                 you have two numeric variables (that are not part of a dataframe) called Exam and Anxiety
+                                 then you could compute the Pearson correlation coefficient and its p-value by executing:
+                                 rcorr(Exam, Anxiety, type = "pearson")
+
+                                 Similarly, you could compute Pearson correlations (and their p-values) between all vari-
+                                 ables in a matrix called examData by executing:
+                                 rcorr(examData, type = "pearson")
+
+                                 The function cor.test() can be used only on pairs of variables (not a whole dataframe) and
+                                 takes the general form:
+                                 cor.test(x, y, alternative = "string", method = "correlation type", conf.
+                                 level = 0.95)
+
+                                 in which:
+                                    MM   x is a numeric variable.
+                                    MM   y is another numeric variable.
+                                    MM   alternative specifies whether you want to do a two-tailed test (alternative = “two.
+                                         sided”), which is the default, or whether you predict that the correlation will be less
+                                         than zero (i.e., negative) or more than zero (i.e., positive), in which case you can use
+                                         alternative = “less” and alternative = “greater”, respectively.
+                                    MM   method is the same as for cor() described above.
+                                    MM   conf.level allows you to specify the width of the confidence interval computed for
+                                         the correlation. The default is 0.95 (conf.level = 0.95) and if this is what you want
+                                         then you don’t need to use this command, but if you wanted a 90% or 99% con-
+                                         fidence interval you could use conf.level = 0.9 and conf.level = 0.99, respectively.
+                                         Confidence intervals are produced only for Pearson’s correlation coefficient.
+
+                                   Using our exam anxiety data, if we want a single correlation coefficient, its two-tailed
+                                 p-value and 95% confidence interval between a pair of variables (for example, Exam and
+                                 Anxiety) then we’d specify it much like we did for cor():
+                                 cor.test(examData$Exam, examData$Anxiety, method = "pearson")
+
+                                 If we predicted a negative correlation then we could add in the alternative command:
+                                 cor.test(examData$Exam, examData$Anxiety, alternative = "less"), method =
+                                 "pearson")
+
+                                 We could also specify a different confidence interval than 95%:
+                                 cor.test(examData$Exam, examData$Anxiety, alternative = "less"), method =
+                                 "pearson", conf.level = 0.99)
+
+                                 Hopefully you get the general idea. We will now move on to look at some examples of
+                                 specific types of correlation coefficients.
+
+
+
+                            OLIVER TWISTED                    Oliver is so excited to get onto analysing his data that he doesn’t want
+                                                              me to spend pages waffling on about variance and covariance. ‘Stop
+                            Please Sir, can I have            writing, you waffling fool,’ he says. ‘I want to analyse my data.’ Well, he’s
+                            some more … variance              got a point. If you want to find out more about two functions for calculat-
+                            and covariance?                   ing variances and covariances that are part of the cor() family, then the
+                                                              additional material for this chapter on the companion website will tell you.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 218                                                                                                                     28/02/2012 6:03:11 PM
+

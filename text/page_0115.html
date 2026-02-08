@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Lucrul cu dataframe-uri - adaugarea variabilelor (continuare Sectiunea 3.5.2)</h2>
+  <p>Continuarea exemplului Metallica: adaugarea variabilei childAge la dataframe, vizualizarea continutului cu metallica, si listarea variabilelor cu names(metallica). Rezultatul este un tabel cu Name, Age si childAge.</p>
+
+  <div class="highlight-box">
+    <strong>Exemplu dataframe complet</strong>: Dataframe-ul metallica contine: Name (Lars, James, Kirk, Rob), Age (47, 47, 48, 46), childAge (12, 12, 4, 6). Functia names() returneaza: "Name" "Age" "childAge".
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.5 - list() si cbind()</strong>: list() creeaza o lista de obiecte diferite (ca o geanta organizata). cbind() lipeste coloane impreuna intr-o matrice (dar converteste totul la acelasi tip). data.frame() este cea mai versatila optiune.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Trei moduri de a combina variabile: data.frame() (cel mai versatil, pastreaza tipuri diferite), list() (colectie de obiecte numerotate), cbind() (lipeste coloane, dar converteste la acelasi tip). Dataframe-urile sunt preferate pentru analiza statistica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>cbind() poate cauza probleme: daca combina text cu numere, totul devine text. data.frame() pastreaza fiecare coloana in tipul sau original. list() pastreaza obiecte complet separate dar grupate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, tibble() inlocuieste data.frame() cu comportament mai previzibil. bind_cols() inlocuieste cbind(). Accesati coloanele cu $ sau cu dplyr::pull(). str(dataframe) arata structura si tipurile.</p>
+    </div>
+  </div>
+</div>

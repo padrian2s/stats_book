@@ -1,0 +1,64 @@
+     452                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+                                 10.6.8.3. Run for cover – it’s robust post hoc tests 3
+                                 As with the robust ANOVA, to run robust post hoc tests we need to (1) source Rand Wilcox’s
+                                 functions (see section 10.6.6.3 for how to do this); and (2) input data in the wide format –
+                                 therefore, we’ll use the object viagraWide that we created in section 10.6.6.3. We are going
+                                 to use two functions: lincon(), which is based on trimmed means; and mcppb20(), which
+                                 uses a percentile bootstrap to compute p-values as well as trimming the group means. The
+                                 latter method, in particular, seems good at controlling the Type I error rate. The general
+                                 forms of these functions are similar to t1way() and t1waybt(), which we encountered ear-
+                                 lier in the chapter:10
+                                 lincon(dataframe, tr = .2, grp = c(x, y, …, z))
+                                 mcppb20(dataframe, tr = .2, nboot = 2000, grp = c(x, y, …, z))
+
+                                 The options for each function are the same as described in section 10.6.6.3. Note that
+                                 these functions take the same parameters, except that mcppb20() has an additional nboot
+                                 command to control the number of bootstrap samples (the default is 2000, which is fine).
+                                 Trimming on the means defaults to 20% (tr = .2). If you are happy with the default values
+                                 then we can execute these commands on the viagraWide dataframe as follows:
+                                 lincon(viagraWide)
+                                 mcppb20(viagraWide)
+
+                                 It’s as easy as that. Output 10.15 comes from lincon(). Note that the confidence intervals
+                                 are corrected for the number of tests, but the p-values are not. As such, we should ascertain
+                                 significance from whether or not the confidence intervals cross zero. In this case they all
+                                 do, which implies that none of the groups are significantly different. This is different from
+                                 what we found when we did not trim the means (see the previous two sections).
+
+
+
+
+                                                                    SELF-TEST
+
+                                                                    ü Repeat the analysis with 10% trimmed means. How
+                                                                      do your conclusions differ?
+
+
+
+
+                                 [1] "Note: confidence intervals are adjusted to control FWE"
+                                 [1] "But p-values are not adjusted to control FWE"
+                                 $test
+                                       Group Group      test crit       se df
+                                 [1,]      1     2 0.8660254 3.74 1.154701 4
+                                 [2,]      1     3 2.5980762 3.74 1.154701 4
+                                 [3,]      2     3 1.7320508 3.74 1.154701 4
+                                 $psihat
+                                       Group Group psihat ci.lower ci.upper   p.value
+                                 [1,]      1     2     -1 -5.31858 3.31858 0.43533094
+                                 [2,]      1     3     -3 -7.31858 1.31858 0.06016985
+                                 [3,]      2     3     -2 -6.31858 2.31858 0.15830242
+                                 Output 10.15
+
+
+                                 10
+                                      They actually have a few extra options, but I’m keeping things simple.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 452                                                                                                                            29/02/2012 6:17:07 PM
+

@@ -1,0 +1,68 @@
+     324                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    Let’s look at an example: imagine you placed a pressure pad under your doormat and
+                                 connected it to your security system so that you could detect burglars when they creep in
+                                 at night. However, because your teenage children (which you would have if you’re old
+                                 enough and rich enough to have security systems and pressure pads) and their friends
+                                 are often coming home in the middle of the night, when they tread on the pad you want
+                                 it to work out the probability that the person is a burglar and not one of your teenagers.
+                                 Therefore, you could measure the weight of some burglars and some teenagers and use
+                                 logistic regression to predict the outcome (teenager or burglar) from the weight. The graph
+                                 (Figure 8.3) would show a line of triangles at zero (the data points for all of the teenagers
+                                 you weighed) and a line of triangles at 1 (the data points for burglars you weighed). Note
+                                 that these lines of triangles overlap (some teenagers are as heavy as burglars). We’ve seen
+                                 that in logistic regression, R tries to predict the probability of the outcome given a value
+                                 of the predictor. In this case, at low weights the fitted probability follows the bottom line
+                                 of the plot, and at high weights it follows the top line. At intermediate values it tries to
+                                 follow the probability as it changes.
+                                    Imagine that we had the same pressure pad, but our teenage children had left home to
+                                 go to university. We’re now interested in distinguishing burglars from our pet cat based
+                                 on weight. Again, we can weigh some cats and weigh some burglars. This time the graph
+                                 (Figure 8.4) still has a row of triangles at zero (the cats we weighed) and a row at 1 (the
+                                 burglars) but this time the rows of triangles do not overlap: there is no burglar who weighs
+                                 the same as a cat – obviously there were no cat burglars in the sample (groan now at that
+                                 sorry excuse for a joke). This is known as perfect separation: the outcome (cats and bur-
+                                 glars) can be perfectly predicted from weight (anything less than 15 kg is a cat, anything
+                                 more than 40 kg is a burglar). If we try to calculate the probabilities of the outcome given
+                                 a certain weight then we run into trouble. When the weight is low, the probability is 0,
+                                 and when the weight is high, the probability is 1, but what happens in between? We have
+                                 no data between 15 and 40 kg on which to base these probabilities. The figure shows two
+                                 possible probability curves that we could fit to these data: one much steeper than the other.
+                                 Either one of these curves is valid, based on the data we have available. The lack of data
+                                 means that R will be uncertain about how steep it should make the intermediate slope and
+                                 it will try to bring the centre as close to vertical as possible, but its estimates veer unsteadily
+                                 towards infinity (hence large standard errors).
+
+
+        FIGURE 8.4
+        An example                                                 1.0
+        of complete
+        separation – note
+        that the weights                                           0.8
+
+
+
+
+                                          Probability of Outcome
+        (x-axis) of the
+        two categories in
+                                                                   0.6
+        the dichotomous
+        outcome variable
+        (y-axis, 1 =                                               0.4
+        Burglar, 0 = Cat)
+        do not overlap
+                                                                   0.2
+
+
+                                                                   0.0
+
+                                                                         0   20       40                60                        80
+                                                                                  Weight (KG)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 324                                                                                                                 29/02/2012 6:18:00 PM
+

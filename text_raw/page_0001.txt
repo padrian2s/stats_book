@@ -1,0 +1,72 @@
+                                                                                                                                                    DISCOVERING STATISTICS USING R
+                              ‘In statistics, R is the way of the future ... I have been waiting for this book for some time; it offers not just
+                              the step-by-step guidance needed to complete a particular test, but it also offers the chance to reach the
+                              Zen state of total statistical understanding.’
+                              Professor Neil Stewart, Warwick University
+
+                              ‘Field’s Discovering Statistics is popular with students for making a sometimes deemed inaccessible topic
+                              accessible, in a fun way. In Discovering Statistics Using R, the authors have managed to do this using a statistics
+                              package that is known to be powerful, but sometimes deemed just as inaccessible to the uninitiated, all the
+                              while staying true to Field’s off-kilter approach.’
+                              Dr Marcel van Egmond, University of Amsterdam
+
+                              Hot on the heels of the award-winning and best selling Discovering Statistics Using SPSS, 3rd Edition,
+                              Andy Field has teamed up with Jeremy Miles (co-author of Discovering Statistics Using SAS) and Zoë Field to
+                              write Discovering Statistics Using R. Keeping the uniquely humorous and self-deprecating style that has made
+
+
+
+                                                                                                                                                                                     DISCOVERING STATISTICS
+                              students across the world fall in love with Andy Field’s books, Discovering Statistics Using R takes students
+                              on a journey of statistical discovery using R, a free, flexible and dynamically changing software tool for data
+                              analysis that is becoming increasingly popular across the social and behavioural sciences throughout the
+                              world.
+
+                              The journey begins by explaining basic statistical and research concepts before a guided tour of the R
+                              software environment. Next you discover the importance of exploring and graphing data, before moving onto
+                              statistical tests that are the foundations of the rest of the book (for example, correlation and regression). You
+                              will then stride confidently into intermediate level analyses such as ANOVA, before ending your journey with
+                                                                                                                                                                                     USING R
+                              advanced techniques such as MANOVA and multilevel models. Although there is enough theory to help you
+                              gain the necessary conceptual understanding of what you’re doing, the emphasis is on applying what you
+                              learn to playful and real-world examples that should make the experience more fun than you might expect.
+
+                              Like its sister textbooks, Discovering Statistics Using R is written in an irreverent style and follows the same
+                              groundbreaking structure and pedagogical approach. The core material is augmented by a cast of characters
+                              to help the reader on their way, together with hundreds of examples, self-assessment tests to consolidate
+                              knowledge, and additional website material for those wanting to learn more at: www.sagepub.co.uk/dsur.
+
+                              Given this book’s accessibility, fun spirit, and use of bizarre real-world research it should be essential for
+                              anyone wanting to learn about statistics using the freely-available R software.
+
+                              ANDY FIELD is Professor of Child Psychopathology at the University of Sussex. He adores cats, and loves
+                              to listen to and play very heavy music. His ability to make statistics accessible and fun has been recognized
+                              with local and national teaching awards (University of Sussex, 2001; the British Psychological Society, 2007),
+                              a prestigious UK National Teaching Fellowship (2010), and the British Psychological Society book award
+                              (2006). He lives in Brighton with his wonderful wife Zoë and Fuzzy the cat.
+
+
+
+
+                                                                                                                                                         FIELD | MILES | FIELD
+                              JEREMY MILES works as Behavioral Scientist at the RAND Corporation in Santa Monica, California and as
+                              a Professor of Quantitative Methods at the Pardee-RAND Graduate School. He thinks dogs are better than
+                              cats but is wrong. He lives in Los Angeles with his twin boys, twin dogs, twin chickens but not twin wives.
+                              He has published several titles including Understanding and Using Statistics in Psychology (SAGE, 2007).
+                              ZOË FIELD works at the University of Sussex. She has published several research papers but this is her first
+                              book. She loves living in Statistics Hell with her beloved husband Andy and their cat Fuzzy.
+                                                                                                                                                                                     A N DY F I E L D | J E R E MY M I L E S | Z O Ë F I E L D
+
+                                               www.sagepub.co.uk/dsur
+
+
+
+
+        Cover design by Wendy Scott | Cover image: ‘Lasting’, (detail) © Charlotte Cornish
+        Reproduced by kind permission of the artist | www.charlottecornish.co.uk
+
+
+
+
+field et al_discovering_265x195_aw.indd 1-3                                                                                                                                                                                                27/02/2012 17:25
+

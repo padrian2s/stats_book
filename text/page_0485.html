@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Teste post hoc Tukey HSD in R - Output si interpretare</h2>
+  <p>Pagina demonstreaza functia glht() cu Tukey si prezinta output-ul complet cu intervalele de incredere.</p>
+
+  <div class="highlight-box">
+    <strong>Comanda Tukey</strong>:
+    postHocs <- glht(viagraModel, linfct = mcp(dose = "Tukey"));
+    summary(postHocs); confint(postHocs).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 10.12 - Tukey HSD</strong>:
+    Low Dose - Placebo: Estimate=1.00, t=1.127, p=.516 (nesemnificativ);
+    High Dose - Placebo: Estimate=2.80, t=3.157, p=.021* (semnificativ);
+    High Dose - Low Dose: Estimate=1.80, t=2.029, p=.147 (nesemnificativ).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 10.13 - Intervale de incredere Tukey</strong>:
+    Low Dose - Placebo: [-1.37, 3.37] (contine 0 - nesemnificativ);
+    High Dose - Placebo: [0.43, 5.17] (NU contine 0 - semnificativ!);
+    High Dose - Low Dose: [-0.57, 4.17] (contine 0 - nesemnificativ).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tukey HSD confirma: doar diferenta dintre doza mare si placebo este semnificativa (p = .021). Intervalele de incredere ilustreaza vizual acest rezultat: doar intervalul pentru High Dose vs. Placebo nu contine zero. Estimate este diferenta dintre mediile grupurilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>t = Estimate / Std. Error (ex: 1.00/0.887 = 1.127). Un interval de incredere care NU contine zero indica o diferenta semnificativa. Intervalele de incredere ofera informatie mai bogata decat simpla valoare p deoarece arata si magnitudinea plauzibila a diferentei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati atat valorile p cat si intervalele de incredere din testele post hoc. Exemplu: "Testul Tukey HSD a aratat ca doza mare de Viagra a crescut semnificativ libidoul comparativ cu placebo (diferenta = 2.80, 95% CI [0.43, 5.17], p = .021), dar doza mica nu a diferit semnificativ de placebo (diferenta = 1.00, p = .516)."</p>
+    </div>
+  </div>
+</div>

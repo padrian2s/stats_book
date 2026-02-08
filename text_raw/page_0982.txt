@@ -1,0 +1,57 @@
+                REFEREN C E S                                                                                                           947
+
+
+                   sciences (4th ed.). Hillsdale, NJ:       guide. Cambridge: Cambridge          Williams, J. M. G. (2001). Suicide
+                   Erlbaum.                                 University Press.                       and attempted suicide. London:
+                Strahan, R. F. (1982). Assessing         Umpierre, S. A., Hill, J. A., &            Penguin.
+                   magnitude of effect from rank-           Anderson, D. J. (1985). Effect       Wright, D. B. (1998). Modeling
+                   order correlation coeffients.            of Coke on sperm motility. New          clustered data in autobiographical
+                   Educational and Psychological            England Journal of Medicine,            memory research: The multilevel
+                   Measurement, 42, 763–765.                313(21), 1351.                          approach. Applied Cognitive
+                Stuart, E. W., Shimp, T. A., &           Wainer, H. (1984). How to display          Psychology, 12, 339–357.
+                   Engle, R. W. (1987). Classical-          data badly. American Statistician,   Wright, D. B. (2003). Making friends
+                   conditioning of consumer                 38(2), 137–147.                         with your data: Improving
+                   attitudes – Four experiments in       Welch, B.L. (1951) On the                  how statistics are conducted
+                   an advertising context. Journal          comparison of several mean              and reported. British Journal
+                   of Consumer Research, 14(3),             values: An alternative approach.        of Educational Psychology, 73,
+                   334–349.                                 Biometrika, 38, 330–336.                123–136.
+                Studenmund, A. H., & Cassidy, H.         Wickham, H. (2009). ggplot2: Elegant    Wright, D. B., London, K., & Field,
+                   J. (1987). Using econometrics:           graphics for data analysis. New         A. P. (2011). Using bootstrap
+                   a practical guide. Boston: Little        York: Springer.                         estimation and the plug-in
+                   Brown.                                Widaman, K. F. (2007). Common              principle for clinical psychology
+                Tabachnick, B. G., & Fidell, L. S.          factors versus components:              data. Journal of Experimental
+                   (2001). Using multivariate               Principals and principles, errors       Psychopathology, 2(2),
+                   statistics (4th ed.). Boston:            and misconception. In R.                252–270.
+                   Allyn & Bacon.                           Cudeck & R. C. MacCallum             Yang, X. W., Li, J. H., & Shoptaw, S.
+                Tabachnick, B. G., & Fidell, L.             (Eds.), Factor analysis at 100:         (2008). Imputation-based
+                   S. (2007). Using multivariate            Historical developments and future      strategies for clinical trial
+                   statistics (5th ed.). Boston: Allyn      directions. Mahwah, NJ: Erlbaum.        longitudinal data with
+                   & Bacon.                              Wilcox, R. R. (2003). Multiple             nonignorable missing values.
+                Terrell, C. D. (1982). Significance         comparisons based on a modified         Statistics in Medicine, 27(15),
+                   tables for the biserial and the          one-step M-estimator. Journal           2826–2849.
+                   point biserial. Educational and          of Applied Statistics, 30(10),       Yates, F. (1951). The influence of
+                   Psychological Measurement, 42,           1231–1241.                              Statistical methods for research
+                   975–981.                              Wilcox, R. R. (2005).                      workers on the development of the
+                Tinsley, H. E. A., & Tinsley, D. J.         Introduction to robust                  science of statistics. Journal of the
+                   (1987). Uses of factor analysis in       estimation and hypothesis               American Statistical Association,
+                   counseling psychology research.          testing (2nd ed.). Burlington, MA:      46, 19–34.
+                   Journal of Counseling Psychology,        Elsevier.                            Zabell, S. L. (1992). R. A. Fisher
+                   34, 414–424.                          Wilcoxon, F. (1945). Individual            and fiducial argument. Statistical
+                Toothaker, L. E. (1993). Multiple           comparisons by ranking methods.         Science, 7(3), 369–387.
+                   comparison procedures. Sage              Biometrics, 1, 80–83.                Zimmerman, D. W. (2004). A note
+                   University Paper series on            Wildt, A. R., & Ahtola, O.                 on preliminary tests of equality
+                   Quantitative Applications in the         (1978). Analysis of covariance.         of variances. British Journal of
+                   Social Sciences, 07-089. Newbury         Sage University Paper                   Mathematical and Statistical
+                   Park, CA: Sage.                          Series on Quantitative                  Psychology, 57, 173–181.
+                Tufte, E. R. (2001). The visual             Applications in the Social           Zwick, W. R., & Velicer, W. F.
+                   display of quantitative information      Sciences, 07-012. Newbury Park,         (1986). Comparison of five rules
+                   (2nd ed.). Cheshire, CT: Graphics        CA: Sage.                               for determining the number
+                   Press.                                Wilkinson, L. (2005). The grammar          of components to retain.
+                Twisk, J. W. R. (2006). Applied             of graphics. New York:                  Psychological Bulletin, 99(3),
+                   multilevel analysis: A practical         Springer-Verlag.                        432–442.
+
+
+
+
+24-Field-4368-References.indd 947                                                                                               29/02/2012 6:01:49 PM
+

@@ -1,0 +1,61 @@
+     760                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 amount of common variance by estimating communality values for each variable. There
+                                 are various methods of estimating communalities, but the most widely used (including
+                                 alpha factoring) is to use the squared multiple correlation (SMC) of each variable with all
+                                 others. So, for the popularity data, imagine you ran a multiple regression using one meas-
+                                 ure (Selfish) as the outcome and the other five measures as predictors: the resulting multi-
+                                 ple R2 (see section 7.6.2) would be used as an estimate of the communality for the variable
+                                 Selfish. This second approach is used in factor analysis. These estimates allow the factor
+                                 analysis to be done. Once the underlying factors have been extracted, new communalities
+                                 can be calculated that represent the multiple correlation between each variable and the
+                                 factors extracted. Therefore, the communality is a measure of the proportion of variance
+                                 explained by the extracted factors.
+
+
+
+                                     17.3.6.   Factor analysis vs. principal components analysis 2
+                                 I have just explained that there are two approaches to locating underlying dimensions
+                                 of a data set: factor analysis and principal components analysis. These techniques differ
+                                 in the communality estimates that are used. Simplistically, though, factor analysis derives
+                                 a mathematical model from which factors are estimated, whereas principal components
+                                 analysis merely decomposes the original data into a set of linear variates – see Dunteman,
+                                 (1989) and Widaman (2007) for more detail on the differences between the procedures.
+                                 As such, only factor analysis can estimate the underlying factors, and it relies on various
+                                 assumptions for these estimates to be accurate. Principal components analysis is concerned
+                                 only with establishing which linear components exist within the data and how a particular
+                                 variable might contribute to that component. In terms of theory, this chapter is dedicated
+                                 to principal components analysis rather than factor analysis. The reasons are that principal
+                                 components analysis is a psychometrically sound procedure, is conceptually less complex
+                                 than factor analysis, and bears numerous similarities to discriminant analysis (described in
+                                 the previous chapter).
+                                    However, we should consider whether the techniques provide different solutions to the
+                                 same problem. Based on an extensive literature review, Guadagnoli and Velicer (1988)
+                                 concluded that the solutions generated from principal components analysis differ little
+                                 from those derived from factor analysis techniques. In reality, there are some circumstances
+                                 for which this statement is untrue. Stevens (2002) summarizes the evidence and concludes
+                                 that, with 30 or more variables and communalities greater than .7 for all variables, differ-
+                                 ent solutions are unlikely; however, with fewer than 20 variables and any low communali-
+                                 ties (< .4), differences can occur.
+                                    The flip-side of this argument is eloquently described by Cliff (1987) who observed that
+                                 proponents of factor analysis ‘insist that components analysis is at best a common factor
+                                 analysis with some error added and at worst an unrecognizable hodgepodge of things from
+                                 which nothing can be determined’ (p. 349). Indeed, feeling is strong on this issue, with
+                                 some arguing that when principal components analysis is used it should not be described
+                                 as a factor analysis and that you should not impute substantive meaning to the resulting
+                                 components. However, to non-statisticians the difference between a principal component
+                                 and a factor may be difficult to conceptualize (they are both linear models), and the differ-
+                                 ences arise largely from the calculation.4
+
+                                 4
+                                  For this reason I have used the terms components and factors interchangeably throughout this chapter. Although
+                                 this use of terms will reduce some statisticians (and psychologists) to tears, I’m banking on these people not
+                                 needing to read this book. I acknowledge the methodological differences, but I think it’s easier for students if I
+                                 dwell on the similarities between the techniques and not the differences.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 760                                                                                                                           29/02/2012 5:58:53 PM
+

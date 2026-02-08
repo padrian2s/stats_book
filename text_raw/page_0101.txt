@@ -1,0 +1,62 @@
+       66                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                I have highlighted the mirror closest to me, http://www.stats.bris.ac.uk/R/) and click the
+                                link. Once you have been redirected to the CRAN mirror that you selected, you will see
+                                a web page that asks you which platform you use (Linux, MacOS or Windows). Click the
+                                link that applies to you. We’re assuming that most readers use either Windows or MacOS.
+                                   If you click on the ‘Windows’ link, then you’ll be taken to another page with some more
+                                links; click on ‘base’, which will redirect you to the webpage with the link to the setup file,
+                                once there click on the link that says ‘Download R 2.12.2 for Windows’,1 which will initi-
+                                ate the download of the R setup file. Once this file has been downloaded, double-click on
+                                it and you will enter a (hopefully) familiar install procedure.
+                                   If you click on the ‘MacOS’ link you will be taken directly to a page from where
+                                you can download the install package by clicking on the link labelled ‘R-2.12.2.pkg’
+                                (please read the footnote about version numbers). Clicking this link will download
+                                the install file; once downloaded, double-click on it and you will enter the normal
+                                MacOS install procedure.
+
+
+
+                                    3.2.4.   Versions of R 1
+                             At the time of writing, the current version of R is 2.12.2; however, the software
+                             updates fairly regularly so we are confident that by the time anyone is actually read-
+                                         ing this, there will be a newer release (possibly several). Notice that the
+                                         format of the version number is major.minor.patch, which means that we
+                Which version of         are currently on major version 2, minor version 12 and patch 2. Changes
+                 R do I need to
+                 use this book?          in the patch number happen fairly frequently and usually reflect fixes
+                                         of minor bugs (so, for example, version 2.12.3 will come along pretty
+                                         quickly but won’t really be a substantial change to the software, just
+                                         some housekeeping). Minor versions come less regularly (about every 6
+                                         months) and still reflect a collection of bug fixes and minor housekeep-
+                                         ing that keeps the software running optimally. Major releases are quite
+                                         rare (the switch from version 1 to version 2 happened in 2006). As such,
+                                         apart from minor fixes, don’t worry if you are using a more recent ver-
+                                         sion of R than the one we’re using: it won’t make any difference, or
+                                         shouldn’t do. The best advice is to update every so often but other than
+                                         that don’t worry too much about which version you’re using; there are
+                                         more important things in life to worry about.
+
+
+
+
+                                3.3. Getting started 1
+                                Once you have installed R you can activate it in the usual way. In windows go to the
+                                start menu (the big windows icon in the bottom left of the screen) select ‘All Programs’,
+                                then scroll down to the folder labelled ‘R’, click on it, and then click on the R icon
+                                (Figure 3.4). In MacOS, go to your ‘Applications’ folder, scroll down to the R icon and
+                                click on it (Figure 3.4).
+
+
+
+                                1
+                                 At the time of writing the current version of R is 2.12.2, but by the time you read this book there will have been
+                                an update (or possibly several), so don’t be surprised if the ‘2.12.2’ in the link has changed to a different number.
+                                This difference is not cause for panic, the link will simply reflect the version number of R.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 66                                                                                                                             28/02/2012 3:24:29 PM
+

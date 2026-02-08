@@ -1,0 +1,67 @@
+     714                                                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+         (Continued)
+
+         by the smallest we’ll get a value of 1 (because the eigen-                                            the ellipse will be very small indeed (it will approach zero).
+         values are the same). When the variables are perfectly                                                Therefore, when we divide the largest eigenvalue by the
+         correlated (i.e., there is perfect collinearity) then the scat-                                       smallest we’ll get a value that tends to infinity (because
+         terplot forms a straight line and the ellipse surrounding it                                          the smallest eigenvalue is close to zero). Therefore, an
+         will also collapse to a straight line. Therefore, the height of                                       infinite condition index is a sign of deep trouble.
+
+
+
+                                        10                                                                10
+
+
+                                             8                                                                 8
+
+
+
+
+                       Salary (£ Millions)                                               Salary (£ Millions)
+                                             6                                                                 6
+
+
+                                             4                                                                 4
+
+
+                                             2                                                                 2
+
+
+                                             0                                                                 0
+                                                 0      2      4         6   8      10                             0       2       4         6          8         10
+                                                                   Beauty                                                              Beauty
+
+
+
+
+                                                   Replacing these values into the two equations for the variates and bearing in mind we
+                                                 can ignore b0, we obtain the models described in the following equation:
+
+                                                     V1i = b0 + 0.603Actions i − 0.335Thoughtsi
+                                                     V2i = b0 + 0.425Actions i + 0.339Thoughtsi                                                                               (16.5)
+
+                                                   It is possible to use the equations for each variate to calculate a score for each person
+                                                 on the variate. For example, the first participant in the CBT group carried out 5 obsessive
+                                                 actions, and had 14 obsessive thoughts. Therefore, this participant’s score on variate 1
+                                                 would be −1.675:
+                                                     V1 = (0.603 × 5) − (0.335 × 14) = −1.675
+
+                                                 The score for variate 2 would be 6.87:
+                                                     V2 = (0.425 × 5) + (0.339 × 14) = 6.871
+
+                                                 If we calculated these variate scores for each participant and then calculated the SSCP
+                                                 matrices (e.g., H, E, T and HE−1) that we used previously, we would find that all of them
+                                                 have cross-products of zero. The reason for this is that the variates extracted from the data
+                                                 are orthogonal, which means that they are uncorrelated. In short, the variates extracted are
+                                                 independent dimensions constructed from a linear combination of the dependent variables
+                                                 that were measured.
+                                                    This data reduction has a very useful property in that if we look at the matrix HE−1 cal-
+                                                 culated from the variate scores (rather than the dependent variables) we find that all of the
+
+
+
+
+16-Field_R-4368-Ch-16.indd 714                                                                                                                                                      29/02/2012 6:33:32 PM
+

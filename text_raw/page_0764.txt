@@ -1,0 +1,62 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                           729
+
+
+                    MM   na.action is an optional command. If you have complete data (as we have here) you
+                         can ignore it, but if you have missing values (i.e., NAs in the dataframe) then it can be
+                         useful to use na.action = na.exclude, which will exclude all cases with missing values).
+
+                  As with most of the models in this book, we specify a model in the function of the
+                form ‘outcome ~ predictor(s)’. In the case of MANOVA there are several outcomes, so
+                the model becomes ‘outcomes ~ predictor(s)’. To put multiple outcomes into the model,
+                we have to bind the variables together into a single entity using the cbind() function that
+                we have encountered many times before. In the current example, we want to combine
+                Thoughts and Actions, so we can create a single outcome object by executing:
+                outcome<-cbind(ocdData$Actions, ocdData$Thoughts)
+
+                This command creates an object called outcome, which contains the Actions and Thoughts
+                variables of the ocdData dataframe pasted together in columns. We use this new object
+                as the outcome in our model, and specify any predictors as we have in previous chapters.
+                Therefore, for this example, we could estimate the model by executing:
+                ocdModel<-manova(outcome ~ Group, data = ocdData)
+
+                This command creates a model called ocdModel, which predicts the object called outcome
+                (which, remember, includes the variables Thoughts and Actions) from the independent
+                variable Group. If you had several independent variables you could add them in by using
+                a plus symbol (remember to also add in the interaction), for example, ‘outcome ~ Group
+                + IV2 + Group:IV2’, or by using an asterisk to automatically include all main effects and
+                interactions, for example, ‘outcome ~ Group*IV2’.
+                   To see the output of the model we use the summary command; by default, R pro-
+                duces Pillai’s trace (which is a sensible choice), but we can see the other test statistics
+                by including the test = option. For example, to see all four test statistics we would need
+                to execute:
+                summary(ocdModel, intercept = TRUE)
+                summary(ocdModel, intercept = TRUE, test = "Wilks")
+                summary(ocdModel, intercept = TRUE, test = "Hotelling")
+                summary(ocdModel, intercept = TRUE, test = "Roy")
+
+                The first command produces Pillai’s trace (because test = is omitted), and the rest produce
+                the others by overriding the default. Output 16.5 shows the main table of results. Test
+                statistics are quoted for the intercept of the model (even MANOVA can be characterized
+                as a regression model, although how this is done is beyond the scope of my brain) and
+                for the Group variable. For our purposes, the group effects are of interest because they
+                tell us whether or not the therapies had an effect on the OCD clients. You’ll see that the
+                four multivariate test statistics and their values correspond to those calculated in sections
+                16.4.4.2–16.4.4.5. In the next column these values are transformed into an F-ratio with
+                2 degrees of freedom. The column of real interest, however, is the one containing the sig-
+                nificance values of these F-ratios. For these data, Pillai’s trace (p = .049), Wilks’s lambda
+                (p = .050) and Roy’s largest root (p = .020) all reach the criterion for significance of .05.
+                However, Hotelling’s trace (p = .051) is non-significant by this criterion. This scenario is
+                interesting, because the test statistic we choose determines whether or not we reject the
+                null hypothesis that there are no between-group differences. However, given what we
+                know about the robustness of Pillai’s trace when sample sizes are equal, we might be well
+                advised to trust the result of that test statistic, which indicates a significant difference. This
+                example highlights the additional power associated with Roy’s root (you should note how
+                this statistic is considerably more significant than all others) when the test assumptions
+                have been met and when the group differences are focused on one variate (which they are
+                in this example, as we will see later).
+
+
+
+
+16-Field_R-4368-Ch-16.indd 729                                                                                       29/02/2012 6:33:44 PM
+

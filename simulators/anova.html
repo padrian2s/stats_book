@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="anova-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANOVA — Analiza Variantei — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="anova-sim"] {
+      --sim-primary: #f59e0b;
+      --sim-primary-light: #fef3c7;
+      --sim-primary-dark: #d97706;
+      --sim-gradient: linear-gradient(135deg, #78350f, #f59e0b);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary-dark); font-family: var(--font-code); }
+    .variance-bar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; margin: 10px 0; }
+    .var-between { background: #f59e0b; transition: width 0.3s; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.75rem; font-weight: 700; }
+    .var-within { background: #6366f1; transition: width 0.3s; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.75rem; font-weight: 700; }
+    .variance-decomp { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; margin-bottom: 16px; }
+    .variance-decomp h4 { margin: 0 0 10px; font-size: 0.9rem; color: #374151; }
+    .group-colors { display: flex; gap: 16px; justify-content: center; margin-top: 10px; }
+    .group-color-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+    .group-dot { width: 12px; height: 12px; border-radius: 50%; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">ANOVA - Analiza Variantei</h1>
+    <p class="sim-subtitle">Explorati descompunerea variantei, raportul F si semnificatia statistica pentru 3 grupuri</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>ANOVA (Analysis of Variance) compara mediile a trei sau mai multe grupuri. Acest simulator permite ajustarea mediilor fiecarui grup si a deviatiei standard comune, generarea de date si vizualizarea descompunerii variantei in componenta intre-grupuri (SS<sub>between</sub>) si in cadrul grupurilor (SS<sub>within</sub>).</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Media Grup 1 (&#956;&#8321;): <span class="slider-val" id="m1-val">5.0</span>
+        </label>
+        <input type="range" id="m1-slider" min="0" max="20" step="0.5" value="5">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Media Grup 2 (&#956;&#8322;): <span class="slider-val" id="m2-val">8.0</span>
+        </label>
+        <input type="range" id="m2-slider" min="0" max="20" step="0.5" value="8">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Media Grup 3 (&#956;&#8323;): <span class="slider-val" id="m3-val">11.0</span>
+        </label>
+        <input type="range" id="m3-slider" min="0" max="20" step="0.5" value="11">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Deviatia standard comuna (&#963;): <span class="slider-val" id="sd-val">2.0</span>
+        </label>
+        <input type="range" id="sd-slider" min="0.5" max="6" step="0.25" value="2">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          n per grup: <span class="slider-val" id="ng-val">15</span>
+        </label>
+        <input type="range" id="ng-slider" min="5" max="50" step="1" value="15">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-f">--</div>
+        <div class="stat-label">F</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-p">--</div>
+        <div class="stat-label">p-valoare</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-eta">--</div>
+        <div class="stat-label">&#951;&sup2;</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-ssb">--</div>
+        <div class="stat-label">SS<sub>between</sub></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-ssw">--</div>
+        <div class="stat-label">SS<sub>within</sub></div>
+      </div>
+    </div>
+
+    <!-- Variance decomposition bar -->
+    <div class="variance-decomp">
+      <h4>Descompunerea variantei</h4>
+      <div class="variance-bar">
+        <div class="var-between" id="bar-between" style="width: 50%;">SS<sub>B</sub></div>
+        <div class="var-within" id="bar-within" style="width: 50%;">SS<sub>W</sub></div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="500"></canvas>
+      <div class="group-colors">
+        <div class="group-color-item"><div class="group-dot" style="background: #ef4444;"></div> Grup 1</div>
+        <div class="group-color-item"><div class="group-dot" style="background: #22c55e;"></div> Grup 2</div>
+        <div class="group-color-item"><div class="group-dot" style="background: #3b82f6;"></div> Grup 3</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati mediile si apasati "Genereaza date".</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    const m1Slider = document.getElementById('m1-slider');
+    const m2Slider = document.getElementById('m2-slider');
+    const m3Slider = document.getElementById('m3-slider');
+    const sdSlider = document.getElementById('sd-slider');
+    const ngSlider = document.getElementById('ng-slider');
+
+    let groups = [[], [], []];
+    const groupColors = ['#ef4444', '#22c55e', '#3b82f6'];
+    const groupColorsLight = ['rgba(239,68,68,0.15)', 'rgba(34,197,94,0.15)', 'rgba(59,130,246,0.15)'];
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    // F-distribution p-value approximation
+    function fPValue(F, df1, df2) {
+      if (F <= 0) return 1;
+      // Use regularized incomplete beta function approximation
+      const x = df2 / (df2 + df1 * F);
+      return betaIncomplete(df2 / 2, df1 / 2, x);
+    }
+
+    function betaIncomplete(a, b, x) {
+      // Simple continued fraction approximation
+      if (x < 0 || x > 1) return 0;
+      if (x === 0) return 0;
+      if (x === 1) return 1;
+      const lnBeta = gammaln(a) + gammaln(b) - gammaln(a + b);
+      const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta);
+      // Lentz's algorithm
+      let f = 1, c = 1, d = 0;
+      for (let i = 0; i <= 200; i++) {
+        let m = Math.floor(i / 2);
+        let numerator;
+        if (i === 0) {
+          numerator = 1;
+        } else if (i % 2 === 0) {
+          numerator = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
+        } else {
+          numerator = -((a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
+        }
+        d = 1 + numerator * d;
+        if (Math.abs(d) < 1e-30) d = 1e-30;
+        d = 1 / d;
+        c = 1 + numerator / c;
+        if (Math.abs(c) < 1e-30) c = 1e-30;
+        f *= c * d;
+        if (Math.abs(c * d - 1) < 1e-8) break;
+      }
+      return front * (f - 1) / a;
+    }
+
+    function gammaln(x) {
+      const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+      let y = x, tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      let ser = 1.000000000190015;
+      for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+
+    function updateSliderDisplays() {
+      document.getElementById('m1-val').textContent = parseFloat(m1Slider.value).toFixed(1);
+      document.getElementById('m2-val').textContent = parseFloat(m2Slider.value).toFixed(1);
+      document.getElementById('m3-val').textContent = parseFloat(m3Slider.value).toFixed(1);
+      document.getElementById('sd-val').textContent = parseFloat(sdSlider.value).toFixed(1);
+      document.getElementById('ng-val').textContent = ngSlider.value;
+    }
+
+    function generate() {
+      const means = [parseFloat(m1Slider.value), parseFloat(m2Slider.value), parseFloat(m3Slider.value)];
+      const sd = parseFloat(sdSlider.value);
+      const n = parseInt(ngSlider.value);
+
+      groups = means.map(function(mu) {
+        const arr = [];
+        for (let i = 0; i < n; i++) {
+          arr.push(mu + randn() * sd);
+        }
+        return arr;
+      });
+
+      draw();
+      addLog('Date generate: ' + n + ' observatii per grup, medii = [' + means.map(function(m) { return m.toFixed(1); }).join(', ') + '], SD = ' + sd.toFixed(1));
+    }
+
+    function draw() {
+      updateSliderDisplays();
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 30, bottom: 50, left: 60 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const allData = groups[0].concat(groups[1]).concat(groups[2]);
+      if (allData.length === 0) {
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '16px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Apasati "Genereaza date" pentru a incepe', W / 2, H / 2);
+        return;
+      }
+
+      const dataMin = Math.min.apply(null, allData) - 1;
+      const dataMax = Math.max.apply(null, allData) + 1;
+
+      function toX(x) { return pad.left + (x - dataMin) / (dataMax - dataMin) * plotW; }
+      function toY(y) { return pad.top + plotH - (y / 0.5) * plotH; }
+
+      // Calculate ANOVA
+      const n = groups[0].length;
+      const k = 3;
+      const N = n * k;
+      const groupMeans = groups.map(function(g) { return g.reduce(function(a, b) { return a + b; }, 0) / g.length; });
+      const grandMean = allData.reduce(function(a, b) { return a + b; }, 0) / N;
+
+      let ssb = 0;
+      for (let i = 0; i < k; i++) {
+        ssb += n * Math.pow(groupMeans[i] - grandMean, 2);
+      }
+
+      let ssw = 0;
+      for (let i = 0; i < k; i++) {
+        for (let j = 0; j < groups[i].length; j++) {
+          ssw += Math.pow(groups[i][j] - groupMeans[i], 2);
+        }
+      }
+
+      const dfb = k - 1;
+      const dfw = N - k;
+      const msb = ssb / dfb;
+      const msw = ssw / dfw;
+      const F = msw === 0 ? Infinity : msb / msw;
+      const eta2 = ssb / (ssb + ssw);
+      const pVal = fPValue(F, dfb, dfw);
+
+      document.getElementById('stat-f').textContent = F.toFixed(3);
+      document.getElementById('stat-p').textContent = pVal < 0.001 ? '< .001' : pVal.toFixed(4);
+      document.getElementById('stat-eta').textContent = eta2.toFixed(4);
+      document.getElementById('stat-ssb').textContent = ssb.toFixed(2);
+      document.getElementById('stat-ssw').textContent = ssw.toFixed(2);
+
+      const sst = ssb + ssw;
+      const pctBetween = sst === 0 ? 50 : (ssb / sst * 100);
+      document.getElementById('bar-between').style.width = pctBetween + '%';
+      document.getElementById('bar-between').textContent = 'SS_B: ' + pctBetween.toFixed(1) + '%';
+      document.getElementById('bar-within').style.width = (100 - pctBetween) + '%';
+      document.getElementById('bar-within').textContent = 'SS_W: ' + (100 - pctBetween).toFixed(1) + '%';
+
+      // Get SD for curve drawing
+      const sd = parseFloat(sdSlider.value);
+      const yMaxPDF = normalPDF(0, 0, sd) * 1.1;
+
+      function toYPDF(y) { return pad.top + plotH - (y / yMaxPDF) * plotH * 0.6; }
+
+      // Draw distribution curves
+      for (let g = 0; g < 3; g++) {
+        ctx.fillStyle = groupColorsLight[g];
+        ctx.beginPath();
+        const gMean = groupMeans[g];
+        ctx.moveTo(toX(gMean - 4 * sd), toYPDF(0));
+        for (let x = gMean - 4 * sd; x <= gMean + 4 * sd; x += 0.1) {
+          if (x >= dataMin && x <= dataMax) {
+            ctx.lineTo(toX(x), toYPDF(normalPDF(x, gMean, sd)));
+          }
+        }
+        ctx.lineTo(toX(Math.min(gMean + 4 * sd, dataMax)), toYPDF(0));
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = groupColors[g];
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        let started = false;
+        for (let x = gMean - 4 * sd; x <= gMean + 4 * sd; x += 0.1) {
+          if (x >= dataMin && x <= dataMax) {
+            if (!started) { ctx.moveTo(toX(x), toYPDF(normalPDF(x, gMean, sd))); started = true; }
+            else ctx.lineTo(toX(x), toYPDF(normalPDF(x, gMean, sd)));
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Draw data points with jitter
+      const dotY = pad.top + plotH - 20;
+      for (let g = 0; g < 3; g++) {
+        ctx.fillStyle = groupColors[g];
+        for (let j = 0; j < groups[g].length; j++) {
+          const jitter = (Math.random() - 0.5) * 30;
+          ctx.beginPath();
+          ctx.arc(toX(groups[g][j]), dotY - g * 35 + jitter, 4, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+        // Group mean line
+        ctx.strokeStyle = groupColors[g];
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(groupMeans[g]), pad.top);
+        ctx.lineTo(toX(groupMeans[g]), pad.top + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Mean label
+        ctx.fillStyle = groupColors[g];
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('\u03BC' + (g + 1) + '=' + groupMeans[g].toFixed(1), toX(groupMeans[g]), pad.top + 15 + g * 14);
+      }
+
+      // Grand mean
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(grandMean), pad.top);
+      ctx.lineTo(toX(grandMean), pad.top + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#374151';
+      ctx.font = 'bold 12px system-ui';
+      ctx.fillText('Media gen.=' + grandMean.toFixed(1), toX(grandMean), pad.top + plotH + 35);
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      const step = Math.ceil((dataMax - dataMin) / 10);
+      for (let x = Math.ceil(dataMin); x <= dataMax; x += step) {
+        ctx.fillText(x.toFixed(0), toX(x), pad.top + plotH + 18);
+      }
+
+      // Significance indicator
+      ctx.font = 'bold 14px system-ui';
+      if (pVal < 0.05) {
+        ctx.fillStyle = '#059669';
+        ctx.textAlign = 'right';
+        ctx.fillText('F(' + dfb + ',' + dfw + ') = ' + F.toFixed(2) + ', p = ' + (pVal < 0.001 ? '< .001' : pVal.toFixed(3)) + ' *', pad.left + plotW, pad.top + plotH - 10);
+      } else {
+        ctx.fillStyle = '#6b7280';
+        ctx.textAlign = 'right';
+        ctx.fillText('F(' + dfb + ',' + dfw + ') = ' + F.toFixed(2) + ', p = ' + pVal.toFixed(3) + ' (n.s.)', pad.left + plotW, pad.top + plotH - 10);
+      }
+    }
+
+    m1Slider.addEventListener('input', updateSliderDisplays);
+    m2Slider.addEventListener('input', updateSliderDisplays);
+    m3Slider.addEventListener('input', updateSliderDisplays);
+    sdSlider.addEventListener('input', updateSliderDisplays);
+    ngSlider.addEventListener('input', updateSliderDisplays);
+
+    document.getElementById('btn-generate').addEventListener('click', generate);
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      m1Slider.value = 5; m2Slider.value = 8; m3Slider.value = 11;
+      sdSlider.value = 2; ngSlider.value = 15;
+      groups = [[], [], []];
+      updateSliderDisplays();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '16px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Apasati "Genereaza date" pentru a incepe', canvas.width / 2, canvas.height / 2);
+      document.getElementById('stat-f').textContent = '--';
+      document.getElementById('stat-p').textContent = '--';
+      document.getElementById('stat-eta').textContent = '--';
+      document.getElementById('stat-ssb').textContent = '--';
+      document.getElementById('stat-ssw').textContent = '--';
+      document.getElementById('bar-between').style.width = '50%';
+      document.getElementById('bar-within').style.width = '50%';
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    updateSliderDisplays();
+    generate();
+  })();
+  </script>
+</body>
+</html>

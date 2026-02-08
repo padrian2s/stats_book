@@ -1,0 +1,59 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                         617
+
+
+
+                14.6. Mixed designs as a GLM 3
+                I outlined various advantages to analysing repeated-measures data with a multilevel model
+                in the previous chapter. We can extend the repeated-measures designs from the previous
+                chapter by simply adding the between-group variable (and any interaction terms) as an
+                additional predictor. Remember that when we use a multilevel model, the repeated meas-
+                ures are specified in the random part of the model, so adding in a between-group predictor
+                does not affect this part of the model (because it is not a repeated measure). We can liter-
+                ally just set up the model as we would for a repeated-measures design, but then add the
+                between-group predictor.
+
+
+
+                  14.6.1.   Setting contrasts 2
+                Before we build the model, we need to set contrasts. You might find this weird because
+                we already set some contrasts for using ezANOVA. However, the contrasts we set before
+                were simply so that we could get Type III sums of squares, and we were constrained to
+                use orthogonal contrasts. However, if we use a multilevel model we don’t have to worry
+                about orthogonal contrasts because we don’t need to concern ourselves with types of sums
+                of squares in the same way that we do for ANOVA. Therefore, I’m going to use different
+                contrasts to highlight how, despite the steeper learning curve, multilevel models are worth
+                using for repeated-measures data because they offer a much more flexible framework for
+                analysing your data.
+                   If we look at the first variable, looks, there were three conditions: attractive, average
+                and ugly. In many ways it makes sense to compare the attractive and ugly conditions to
+                the average, because the average person represents the norm. This would not make sense
+                as an orthogonal contrast because it would mean grouping the attractive and ugly groups
+                together in a contrast and these groups are polar opposites (i.e., we might expect their
+                ratings to cancel out because presumably attractive dates receive higher ratings than ugly
+                dates). However, we can set up this contrast as a non-orthogonal contrast. Table 14.4 shows
+                how this would be done. The key is that the baseline category is coded as 0 for all contrasts
+                (that’s how R knows it is the baseline). So, we give our baseline group (average attractive-
+                ness) a value of 0 in both contrasts. Then for one of the contrasts we assign a 1 to attrac-
+                tive and in the other we assign a 1 to ugly. Contrast 1 compares the attractive condition to
+                the average condition (we can tell this because the attractive group is assigned a 1 for this
+                contrast), and contrast 2 compares the ugly condition to the average condition (we can tell
+                this because the ugly group is assigned a 1 for this contrast).
+                   To set these contrasts (see Chapter 10) we can first create variables representing each
+                contrast (which is useful in giving the contrasts informative names), and then bind these
+                variables together and set them as the contrast for looks:
+                AttractivevsAv<-c(1, 0, 0)
+                UglyvsAv<-c(0, 0, 1)
+                contrasts(speedData$looks)<-cbind(AttractivevsAv, UglyvsAv)
+
+                The first two commands each create a variable relating to a contrast that contains the codes
+                for each group from Table 14.4. The final command sets these variables to be the contrasts
+                for looks.
+                  Now, let’s think about the second predictor. The personality variable also has a category
+                that represents the norm, and that is the dates with the average amount of charisma. Again
+                we could use this condition as a control against which to compare our two extremes (lots
+
+
+
+
+14-Field_R-4368-Ch-14.indd 617                                                                                  28/02/2012 3:44:07 PM
+

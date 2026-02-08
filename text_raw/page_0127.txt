@@ -1,0 +1,59 @@
+       92                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 3.5.5.   Missing values 1
+                                Although as researchers we strive to collect complete sets of data, it is often the case that we
+                                have missing data. Missing data can occur for a variety of reasons: in long questionnaires
+                                participants accidentally (or, depending on how paranoid you’re feeling, deliberately just to
+                                annoy you) miss out questions; in experimental procedures mechanical faults can lead to a
+                                datum not being recorded; and in research on delicate topics (e.g., sexual behaviour) partici-
+                                pants may exert their right not to answer a question. However, just because we have missed
+                                out on some data for a participant doesn’t mean that we have to ignore the data we do have
+                                (although it sometimes creates statistical difficulties). Nevertheless, we do need to tell R that
+                                a value is missing for a particular case. The principle behind missing values is quite similar to
+                                that of coding variables in that we use a code to represent the missing data point. In R, the
+                                code we use is NA (in capital letters), which stands for ‘not available’. As such, imagine that
+                                participants 3 and 10 had not completed their neuroticism questionnaire, then we could
+                                have recorded their missing data as follows when we created the variable:
+                                neurotic<-c(10,17,NA,13,21,7,13,9,14,NA)
+
+                                  Note that if you have missing values then you sometimes need to tell functions in R to
+                                ignore them (see R’s Souls’ Tip 3.10).
+
+
+
+
+                           R’s Souls’ Tip 3.10               Missing values and functions 1
+
+
+            Many functions include a command that tells R how to deal with missing values. For example, many functions
+            include the command na.rm = TRUE, which means remove the NA values before doing the computation. For
+            example, the function mean() returns the mean of a variable, so that
+            mean(metallica$childAge)
+
+            will give us the mean age of Metallica’s eldest children. However, if we have missing data we can include the
+            command na.rm = TRUE to tell R to ignore missing values before computing the mean:
+            mean(metallica$childAge, na.rm = TRUE)
+
+            This function is covered in more detail in Chapter 5. For now, just appreciate that individual functions often have
+            commands for dealing with missing values and that we will try to flag these as we go along.
+
+
+
+
+                                3.6. Entering data with R Commander 1
+                                It is also possible to do some basic data editing (and analysis) using a package called Rcmdr
+                                (short for R Commander). This package loads a windows style interface for basic data
+                                manipulation and analysis. This tool is very useful for novices or people who are freaked
+                                out by typing commands. It is particularly useful for making minor changes to dataframes.
+                                To install and load Rcmdr, use the menus (see section 3.4.5) or execute these commands:
+                                install.packages("Rcmdr", dependencies = TRUE)
+
+                                library(Rcmdr)
+
+
+
+
+03-Field_R-4368-Ch-03.indd 92                                                                                                                28/02/2012 3:24:41 PM
+

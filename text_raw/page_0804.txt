@@ -1,0 +1,60 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                      769
+
+
+
+
+                                  OLIVER TWISTED                          ‘I’m going to design a questionnaire to measure one’s propensity
+                                                                          to pick a pocket or two’, says Oliver, ‘but how would I go about
+                                  Please Sir, can I have                  doing it?’ You’d read the useful information about the dos and
+                                  some more …                             don’ts of questionnaire design in the additional material for this
+                                  questionnaires?                         chapter on the companion website, that’s how. Rate how useful it
+                                                                          is on a Likert scale from 1 = not useful at all, to 5 = very useful.
+
+
+
+
+                  17.4.1.   Sample size 2
+                Correlation coefficients fluctuate from sample to sample, much more so in small samples
+                than in large. Therefore, the reliability of factor analysis is also dependent on sample size.
+                Much has been written about the necessary sample size for factor analysis, resulting in
+                many ‘rules of thumb’. The common rule is to suggest that a researcher has at least 10–15
+                participants per variable. Although I’ve heard this rule bandied about on numerous occa-
+                sions, its empirical basis is unclear (although Nunnally, 1978, did recommend having 10
+                times as many participants as variables). Kass and Tinsley (1979) recommended having
+                between 5 and 10 participants per variable up to a total of 300 (beyond which test param-
+                eters tend to be stable regardless of the participant to variable ratio). Indeed, Tabachnick
+                and Fidell (2007) agree that ‘it is comforting to have at least 300 cases for factor analysis’
+                (p. 613), and Comrey and Lee (1992) class 300 as a good sample size, 100 as poor and
+                1000 as excellent.
+                   Fortunately, recent years have seen empirical research done in the form of experiments
+                using simulated data (so-called Monte Carlo studies). Arrindell and van der Ende (1985)
+                used real-life data to investigate the effect of different participant to variable ratios. They
+                concluded that changes in this ratio made little difference to the stability of factor solu-
+                tions. Guadagnoli and Velicer (1988) found that the most important factors in determining
+                reliable factor solutions were the absolute sample size and the absolute magnitude of fac-
+                tor loadings. In short, they argue that if a factor has four or more loadings greater than .6
+                then it is reliable regardless of sample size. Furthermore, factors with 10 or more loadings
+                greater than .40 are reliable if the sample size is greater than 150. Finally, factors with a few
+                low loadings should not be interpreted unless the sample size is 300 or more. MacCallum,
+                Widaman, Zhang, and Hong (1999) have shown that the minimum sample size or sample
+                to variable ratio depends on other aspects of the design of the study. In short, their study
+                indicated that as communalities become lower the importance of sample size increases.
+                With all communalities above .6, relatively small samples (less than 100) may be perfectly
+                adequate. With communalities in the .5 range, samples between 100 and 200 can be good
+                enough provided there are relatively few factors each with only a small number of indi-
+                cator variables. In the worst scenario of low communalities (well below .5) and a larger
+                number of underlying factors they recommend samples above 500.
+                   What’s clear from this work is that a sample of 300 or more will probably provide a
+                stable factor solution, but that a wise researcher will measure enough variables to
+                adequately measure all of the factors that theoretically they would expect to find.
+                   Another alternative is to use the Kaiser–Meyer–Olkin (KMO) measure of sampling adequacy
+                (Kaiser, 1970). The KMO can be calculated for individual and multiple variables and rep-
+                resents the ratio of the squared correlation between variables to the squared partial correla-
+                tion between variables. The KMO statistic varies between 0 and 1. A value of 0 indicates
+                that the sum of partial correlations is large relative to the sum of correlations, indicating
+
+
+
+
+17-Field_R-4368-Ch-17.indd 769                                                                                                       29/02/2012 5:58:58 PM
+

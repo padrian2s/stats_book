@@ -1,0 +1,49 @@
+<div class="page-content">
+  <h2>Specificarea Esteticilor în ggplot2</h2>
+
+  <p>Pagina continuă tabelul 4.1 cu geom_errorbar și geom_hline/vline, și explică cum se specifică esteticile: la o valoare specifică sau în funcție de o variabilă, la nivel de strat sau la nivel de grafic.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 4.1 (continuare):</strong>
+    <ul>
+      <li><code>geom_errorbar()</code>: Obligatoriu: x, ymin, ymax. Opțional: colour, size, linetype, width, alpha</li>
+      <li><code>geom_hline()</code>/<code>geom_vline()</code>: Obligatoriu: yintercept/xintercept. Opțional: colour, size, linetype, alpha</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>Două moduri de specificare a esteticilor:</strong>
+    <ul>
+      <li><strong>Valoare specifică</strong> (ex. „Red", 2): Se specifică în afara funcției aes(). Exemplu: <code>colour = "Red"</code>, <code>linetype = 2</code></li>
+      <li><strong>În funcție de o variabilă</strong> (ex. gender, grup): Se specifică în interiorul funcției aes(). Exemplu: <code>aes(colour = gender)</code>, <code>aes(shape = group)</code></li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>Două niveluri de specificare:</strong>
+    <ul>
+      <li><strong>La nivel de strat/geom:</strong> Se aplică doar acelui geom specific</li>
+      <li><strong>La nivel de grafic (Plot):</strong> Se aplică tuturor straturilor — esteticile sunt moștenite de geom-uri</li>
+    </ul>
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.7</strong>: Diagramă care arată cum se specifică esteticile — valori specifice (fără aes()) la nivel de strat, sau variabile (cu aes()) la nivel de grafic sau strat.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Regula cheie este: dacă vreți o estetică fixă (toate punctele roșii), puneți-o în afara aes(). Dacă vreți ca estetica să varieze în funcție de o variabilă (culori diferite per gen), puneți-o în interiorul aes(). Esteticile definite la nivel de grafic (în ggplot()) sunt moștenite de toate straturile, dar pot fi suprascrise la nivel de geom.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distincția între aes() și non-aes() este una dintre cele mai importante concepte din ggplot2 și o sursă frecventă de confuzie. <code>geom_point(colour = "red")</code> face toate punctele roșii. <code>geom_point(aes(colour = gender))</code> colorează punctele diferit în funcție de gen, cu o legendă generată automat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>O practică eficientă este să specificați variabilele de plotat (x, y) în <code>ggplot(aes())</code> la nivel de grafic (deoarece sunt comune tuturor straturilor), și proprietățile de aspect specifice (culoare, formă) în fiecare geom individual. Aceasta menține codul curat și logic.</p>
+    </div>
+  </div>
+</div>

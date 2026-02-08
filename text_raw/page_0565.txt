@@ -1,0 +1,59 @@
+     530                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Quantile = 2.4303
+                                 95% family-wise confidence level
+
+
+                                 Linear Hypotheses:
+                                                        Estimate lwr      upr
+                                 2 Pints - None == 0      0.9375 -6.8921    8.7671
+                                 4 Pints - None == 0    -17.1875 -25.0171 -9.3579
+                                 4 Pints - 2 Pints == 0 -18.1250 -25.9546 -10.2954
+                                 Output 12.7
+
+
+
+
+                                  12.5.12.   Overall conclusions 2
+                                 In summary, we should conclude that alcohol has an effect on the attractiveness of selected
+                                 mates. Overall, after a relatively small dose of alcohol (2 pints) humans are still in control
+                                 of their judgements and the attractiveness levels of chosen partners are consistent with
+                                 a control group (no alcohol consumed). However, after a greater dose of alcohol, the
+                                 attractiveness of chosen mates decreases significantly. This effect is what is referred to as
+                                 the ‘beer-goggles effect’. More interesting, the interaction shows a gender difference in
+                                 the beer-goggles effect. Specifically, it looks as though men are significantly more likely to
+                                 pick less attractive mates when drunk. Women, in comparison, manage to maintain their
+                                 standards despite being drunk. What we still don’t know is whether women will become
+                                 susceptible to the beer-goggles effect at higher doses of alcohol.
+
+
+
+                                  12.5.13.   Plots in factorial ANOVA 2
+                                 We saw in the previous two chapters that the aov() function automatically generates some
+                                 plots that we can use to test the assumptions. We can see these graphs by executing:
+                                 plot(gogglesModel)
+
+                                 The results are in Figure 12.11. The first graph (on the left) can be used for testing homo-
+                                 geneity of variance: if it has a funnel shape then we’re in trouble. The plot we have does
+                                 show funnelling (the spread of scores is wider at some points than at others), which implies
+                                 that the residuals might be heteroscedastic (a bad thing). The second plot (on the right) is
+                                 a Q-Q plot (see Chapter 5), which tells us about the normality of residuals in the model.
+                                 We want our residuals to be normally distributed, which means that the dots on the graph
+                                 should hover around the diagonal line. On our plot this is the case, suggesting that we can
+                                 assume normality of our residuals/errors.
+
+
+
+                                 12.6. Interpreting interaction graphs 2
+                                 Interactions are very important, and the key to understanding them is being able to inter-
+                                 pret interaction graphs. We’ve already had a look at one interaction graph when we inter-
+                                 preted the analysis in this chapter. We used Figure 12.8 to conclude that the interaction
+                                 probably reflected the fact that men and women chose equally attractive dates after no
+                                 alcohol and 2 pints, but that at 4 pints men’s standards dropped significantly more than
+
+
+
+
+12-Field_R-4368-Ch-12.indd 530                                                                                                              29/02/2012 6:31:38 PM
+

@@ -1,0 +1,58 @@
+     678                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Then the variable Soya, which contains text, will be imported as a factor. This is fine,
+                                 except that whereas when we created this factor ourselves we could specify the order of
+                                 the groups, when we import the data the order of the groups will be alphabetic. For these
+                                 data they will be:
+
+                                   1 1 soya meal per week
+                                   2 4 soya meals per week
+                                   3 7 soya meals per week
+                                   4 No soya meals per week
+
+                                 For reasons that will become apparent, it’s useful to have the first level as our control cat-
+                                 egory (i.e., no soya), which is how we ordered the groups when entering the data by hand.
+                                 Therefore, we need to reorder the factor levels (look back to R’s Souls’ Tip 3.13). We can
+                                 do this by executing:
+                                 soyaData$Soya<-factor(soyaData$Soya, levels = levels(soyaData$Soya)[c(4, 1,
+                                 2, 3)])
+
+                                    This command uses the factor() function to reorder the levels of the Soya variable. It
+                                 re-creates the variable Soya in the soyaData dataframe (soyaData$Soya) based on itself, but
+                                 then uses the levels() function to reorder the groups. We simply put the order of the levels
+                                 that we’d like in the c() function, so in this case we have asked for the levels to be ordered
+                                 4, 1, 2, 3, which means that the current fourth group (no soya) will become the first group,
+                                 the current first group will become the second group, and so on. Having executed this
+                                 command, our groups will be ordered:
+
+                                   1 No soya meals per week
+                                   2 1 soya meal per week
+                                   3 4 soya meals per week
+                                   4 7 soya meals per week
+
+                                    Having got the data loaded, we would run some exploratory analyses and because we’re
+                                 going to be looking for group differences we need to run these exploratory analyses for
+                                 each group. If you do these analyses (as requested in the self help test) you should find the
+                                 same results shown in Outputs 15.8 and 15.9.
+                                    Output 15.8 shows that the Kruskal–Wallis test is significant for the group that ate no
+                                 soya, W(20) = 0.805, p = .001, one soya meal per week W(20) = .826, p = .002 ), and four
+                                 soya meals, W(20) = 0.743, p < .001. The test for those who ate seven meals per week is
+                                 not quite significant, W(20) = 0.912, p = .07. As such, the data for all of the groups are
+                                 significantly (or close to being) different from normal.
+                                    Output 15.9 shows the results of Levene’s test (section 5.7.1). The assumption of
+                                 homogeneity of variance has been violated, F(3, 76) = 2.86, p = .042. As such, these data
+                                 are not normally distributed, and the groups have heterogeneous variances.
+                                 soyaData$Soya: No Soya
+                                 skewness    skew.2SE   kurtosis    kurt.2SE normtest.W normtest.p
+                                 1.546141    1.509598   2.328051    1.172959   0.805256    0.001036
+                                 -------------------------------------------------------------------
+                                 soyaData$Soya: 1 Soya Meal
+                                 skewness    skew.2SE   kurtosis    kurt.2SE normtest.W normtest.p
+                                 1.350566    1.318646   1.422732    0.716825   0.825832    0.002154
+
+
+
+
+15-Field_R-4368-Ch-15.indd 678                                                                                                              29/02/2012 6:32:45 PM
+

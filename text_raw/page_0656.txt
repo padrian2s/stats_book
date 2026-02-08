@@ -1,0 +1,63 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                             621
+
+
+                attractive, average or ugly, the way in which ratings were affected by attractiveness was
+                different in male and female raters.
+                   The next model (personality_gender) shows that the personality × gender interaction is
+                also significant, χ2(2) = 57.96, p < .0001, indicating that this effect of charisma differed in
+                male and female raters. This interaction adds 2 degrees of freedom (because personality is
+                coded with two contrasts and gender only one, so we get 2 × 1 = 2 df).
+                   The next model (looks_personality) tells us that there is a significant interaction between
+                looks and personality, χ2(4) = 77.14, p < .0001. This interaction adds 4 degrees of freedom
+                (because it is made up of two variables each coded with two contrasts, so we get 2 × 2 = 4 df).
+                This interaction term means that if we ignore the gender of the rater, the profile of ratings
+                across different levels of attractiveness was different for highly charismatic dates, charismatic
+                dates and dullards. (It is equally true to say this the opposite way around: the profile of rat-
+                ings across different levels of charisma was different for attractive, average and ugly dates.)
+                   The final model (speedDateModel) shows that the looks × personality × gender interac-
+                tion is also significant, χ2(4) = 79.59, p < .0001, meaning that the looks × personality inter-
+                action was significantly different in male and female participants. This interaction adds 4
+                degrees of freedom (because personality is coded with two contrasts, looks is also coded
+                with two contrasts, and gender with only one, so we get 2 × 2 × 1 = 4 df).
+                   These results confirm the findings from the ANOVA and just demonstrate really that
+                there are two ways to skin this data analysis cat. The end results are the same. However, the
+                multilevel model approach has the advantages that (1) we don’t need to concern ourselves
+                with sphericity, and (2) we can now break down these very complicated effects by looking
+                at the model parameters (which reflect the contrasts that we used to code the predictor
+                variables). We can see the model parameters by executing:
+                summary(speedDateModel)
+
+                Output 14.4 shows the parameter estimates for the model (I’ve edited some of the names
+                to save space and put some spaces in the table to try to group related contrasts together).
+                Linear mixed-effects model fit by maximum likelihood
+
+                Fixed effects: dateRating ~ looks + personality + gender +
+                looks:personality +      looks:gender + personality:gender +
+                looks:personality:gender
+                                               Value Std.Error DF t-value p-value
+                (Intercept)                     68.9 1.740866 108 39.57800 0.0000
+
+                AttractivevsAv                                     18.2   2.400632   36 7.58134     0.0000
+                UglyvsAv                                          -17.7   2.400632   36 -7.37306    0.0000
+
+                HighvsAv                                           19.5   2.400632 108 8.12286      0.0000
+                DullvsAv                                          -21.9   2.400632 108 -9.12260     0.0000
+
+                gender                                              2.9   2.461957   18   1.17792   0.2542
+
+                AttractivevsAv:gender                              -1.5   3.395006   36 -0.44183    0.6613
+                UglyvsAv:gender                                    -5.8   3.395006   36 -1.70839    0.0962
+
+                HighvsAv:gender                                    -8.5   3.395006 108 -2.50368     0.0138
+                DullvsAv:gender                                    -2.1   3.395006 108 -0.61856     0.5375
+
+                AttractivevsAv:HighvsAv                           -17.0   3.395006 108 -5.00736     0.0000
+                UglyvsAv:HighvsAv                                  16.0   3.395006 108 4.71280      0.0000
+                AttractivevsAv:DullvsAv                           -13.4   3.395006 108 -3.94697     0.0001
+                UglyvsAv:DullvsAv                                  16.8   3.395006 108 4.94845      0.0000
+
+
+
+
+14-Field_R-4368-Ch-14.indd 621                                                                                      28/02/2012 3:44:07 PM
+

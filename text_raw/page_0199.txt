@@ -1,0 +1,61 @@
+     164                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                    R functions used in this chapter
+                                     file.path()                                ggplot()
+                                     geom_boxplot()                             ggsave()
+                                     geom_density()                             labs()
+                                     geom_histogram()                           opts()
+                                     geom_line()                                qplot()
+                                     geom_point()                               stat_summary()
+                                     geom_smooth()                              Sys.getenv()
+
+
+
+
+                                    Key terms that I’ve discovered
+                                     Bar chart                                  Line chart
+                                     Boxplot (box–whisker plot)                 Outlier
+                                     Chartjunk                                  Regression line
+                                     Density plot                               Scatterplot
+                                     Error bar chart
+
+
+
+
+                                 Smart Alex’s tasks
+                                    MM   Task 1: Using the data from Chapter 3 (which you should have saved, but if you
+                                         didn’t, re-enter it from Table 3.6), plot and interpret the following graphs: 1
+
+                                          An error bar chart showing the mean number of friends for students and lecturers.
+                                          An error bar chart showing the mean alcohol consumption for students and
+                                           lecturers.
+                                          An error line chart showing the mean income for students and lecturers.
+
+                                          An error line chart showing the mean neuroticism for students and lecturers.
+
+                                          A scatterplot with regression lines of alcohol consumption and neuroticism
+
+                                           grouped by lecturer/student.
+                                    MM   Task 2: Using the Infidelity data from Chapter 3 (see Smart Alex’s Task 3), plot a
+                                         clustered error bar chart of the mean number of bullets used against self and partner
+                                         for males and females. 1
+
+                                   Answers can be found on the companion website.
+
+
+
+                                 Further reading
+                                 Tufte, E. R. (2001). The visual display of quantitative information (2nd ed.). Cheshire, CT: Graphics
+                                    Press.
+                                 Wainer, H. (1984). How to display data badly. American Statistician, 38(2), 137–147.
+                                 Wickham, H. (2009). ggplot2: Elegant graphics for data analysis. New York: Springer.
+                                 Wilkinson, L. (2005). The grammar of graphics. New York: Springer-Verlag.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 164                                                                                                                  28/02/2012 8:06:40 PM
+

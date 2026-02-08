@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Rezultatele modelului multinivel - Contraste si teste post hoc</h2>
+  <p>Output 13.5 prezinta parametrii modelului multinivel. Contrast 1 (parti vs. intreg): b = 1.38, t(21) = 3.15, p = .005 (semnificativ). Contrast 2 (testicol vs. ochi): nesemnificativ. Contrast 3 (stick vs. larva): tendinta, p = .068. Se arata si testele post hoc Tukey cu glht().</p>
+
+  <div class="highlight-box">
+    <strong>Contraste semnificative</strong>: Parti de animale vs. animale intregi: b = 1.38, p = .005 (semnificativ - partile produc greata mai rapid). Testicol vs. ochi: p = .920 (nesemnificativ). Stick vs. larva: p = .068 (tendinta).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Teste post hoc Tukey</strong>: Testicol - Stick insect: p = .004*; Fish eye - Stick insect: p = .003*; celelalte comparatii nesemnificative.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Modelul multinivel ofera atat teste globale cat si contraste specifice. Rezultatele arata ca alimentele care seamana cu parti ale corpului provoaca greata mai rapid. Testele post hoc Tukey cu glht() confirma ca diferentele semnificative sunt intre stick insect si testicol, si intre stick insect si ochi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Coeficientii b din modelul multinivel au aceeasi interpretare ca in regresie: ei arata diferenta in outcome pentru o unitate de schimbare in predictor, tinand cont de dependenta in date.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi glht(model, linfct = mcp(Factor = "Tukey")) pentru teste post hoc Tukey in modelul multinivel. Functioneaza la fel ca in ANOVA independenta.</p>
+    </div>
+  </div>
+</div>

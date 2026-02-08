@@ -1,0 +1,66 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                            149
+
+
+                Then, to get the plot simply add the density_geom() function:
+                density + geom_density()
+
+                We can also add some labels by including:
+                + labs(x = "Hygiene (Day 1 of Festival)", y = "Density Estimate")
+
+                in the command. The resulting plot is shown in Figure 4.21.
+
+
+
+                                                                                                                 FIGURE 4.21
+                                                                                                                 A density plot of
+                                                        0.5
+                                                                                                                 the Download
+                                                                                                                 Festival data
+                                                        0.4
+
+
+
+
+                                     Density Estimate
+                                                        0.3
+
+
+
+                                                        0.2
+
+
+
+                                                        0.1
+
+
+
+                                                        0.0
+
+                                                              0.5   1.0   1.5    2.0    2.5     3.0   3.5
+                                                                    Hygiene (Day 1 of Festival)
+
+
+
+
+                4.9. Graphing means 3
+                  4.9.1.   Bar charts and error bars 2
+                Bar charts are a common way for people to display means. The ggplot2 package does not
+                differentiate between research designs, so you plot bar charts in the same way regardless of
+                whether you have an independent, repeated-measures or mixed design. Imagine that a film
+                company director was interested in whether there was really such a thing as a ‘chick flick’
+                (a film that typically appeals to women more than men). He took 20 men and 20 women
+                and showed half of each sample a film that was supposed to be a ‘chick flick’ (Bridget
+                Jones’s Diary), and the other half of each sample a film that didn’t fall into the category
+                of ‘chick flick’ (Memento, a brilliant film by the way). In all cases he measured their physi-
+                ological arousal as an indicator of how much they enjoyed the film. The data are in a file
+                called ChickFlick.dat on the companion website. Load this file into a dataframe called
+                chickFlick by executing this command (I’m assuming you have set the working directory to
+                be where the data file is stored):
+
+                chickFlick <- read.delim("ChickFlick.dat",                            header = TRUE)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 149                                                                                           28/02/2012 8:06:28 PM
+

@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Grafic Liniar cu Două Variabile Independente — Cod</h2>
+
+  <p>Pagina arată datele restructurate și codul pentru crearea graficului liniar cu linii separate pentru grupurile text și control.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.29</strong>: Datele despre mesajele text înainte de restructurare — format wide cu coloane separate pentru Baseline și Six_months.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Crearea obiectului grafic:</strong>
+    <code>line &lt;- ggplot(textMessages, aes(Time, Grammar_Score, colour = Group))</code>
+    — Time pe axa X, Grammar_Score pe axa Y, linii colorate diferit pe grup.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea punctelor:</strong>
+    <code>line + stat_summary(fun.y = mean, geom = "point")</code>
+    — Plotează media fiecărui grup la fiecare moment de timp.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Prin specificarea colour = Group în ggplot(), toate straturile ulterioare vor diferenția automat cele două grupuri (text messagers și control). Aceasta produce linii, puncte și bare de eroare separate pentru fiecare grup, fără cod suplimentar.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Specificarea variabilei de grupare (colour = Group) la nivel de grafic (nu la nivel de geom) asigură consistența vizuală: punctele, liniile și barele de eroare vor folosi toate aceleași culori pentru aceleași grupuri. Aceasta facilitează interpretarea.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pentru grafice cu interacțiuni, variabila care definește liniile separate (Group) este specificată ca estetică de culoare, iar variabila de pe axa X (Time) definește punctele pe orizontală. Aceasta produce clasicul grafic de interacțiune din ANOVA.</p>
+    </div>
+  </div>
+</div>

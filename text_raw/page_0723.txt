@@ -1,0 +1,58 @@
+     688                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 (especially when writing books), then enjoy a few beers at the weekend, play football twice
+                                 a week and play your drum kit for an hour a day or until your neighbour threatens to saw
+                                 your arms off and beat you around the head with them for making so much noise. To test
+                                 the efficacy of my wonderful new diet, I took 10 women who considered themselves to be in
+                                 need of losing weight and put them on this diet for two months. Their weight was measured
+                                 in kilograms at the start of the diet and then after one month and two months.
+
+
+
+                                  15.7.1.   Theory of Friedman’s ANOVA 2
+                                 The theory for Friedman’s ANOVA is much the same as the other tests we’ve seen in this
+                                 chapter: it is based on ranked data. To begin with, you simply place your data for differ-
+                                 ent conditions into different columns (in this case there were three conditions, so we have
+                                 three columns). The data for the diet example are in Table 15.5; note that the data are in
+                                 different columns, and so each row represents the weight of a different person. The next
+                                 thing we have to do is rank the data for each person. So, we start with person 1, we look at
+                                 their scores (in this case person 1 weighed 63.75 kg at the start, 65.38 kg after one month
+                                 on the diet, and 81.34 kg after two months on the diet), and then we give the lowest one a
+                                 rank of 1, the next highest a rank of 2 and so on (see section 15.4.1 for more detail). When
+                                 you’ve ranked the data for the first person, you move onto the next person, and starting
+                                 at 1 again, rank their lowest score, then rank the next highest as 2 and so on. You do this
+                                 for all people from whom you’ve collected data. You then simply add up the ranks for each
+                                 condition (Ri, where i is used to denote the particular group).
+
+
+
+                                                              SELF-TEST
+
+                                                              ü Have a go at ranking the data and see if you get the
+                                                                same results as in Table 15.5.
+
+
+
+                                 Table 15.5   Data for the diet example with ranks
+
+                                                               Weight                                          Weight
+                                                                                                Start         Month 1            Month 2
+                                                   Start      Month 1      Month 2            (Ranks)         (Ranks)            (Ranks)
+                                  Person 1          63.75       65.38        81.34                1                 2                  3
+                                  Person 2          62.98       66.24        69.31                1                 2                  3
+                                  Person 3          65.98       67.70        77.89                1                 2                  3
+                                  Person 4        107.27       102.72        91.33                3                 2                  1
+                                  Person 5          66.58       69.45        72.87                1                 2                  3
+                                  Person 6        120.46       119.96       114.26                3                 2                  1
+                                  Person 7          62.01       66.09        68.01                1                 2                  3
+                                  Person 8          71.87       73.62        55.43                2                 3                  1
+                                  Person 9          83.01       75.81        71.63                3                 2                  1
+                                  Person 10         76.62       67.66        68.60                3                 1                  2
+                                                                                        Ri       19               20                 21
+
+
+
+
+15-Field_R-4368-Ch-15.indd 688                                                                                                               29/02/2012 6:32:51 PM
+

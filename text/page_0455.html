@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Aplicarea regulilor de ponderi - Exemplul Viagra</h2>
+  <p>Pagina demonstreaza pas cu pas cum se aplica regulile de ponderi pentru contrastele planificate pe datele Viagra.</p>
+
+  <div class="highlight-box">
+    <strong>Contrast 1 (experimental vs. control)</strong>:
+    Chunk 1 (pozitiv): Doza mica + Doza mare -> ponderea = 1 (un grup in chunk-ul opus);
+    Chunk 2 (negativ): Placebo -> ponderea = -2 (doua grupuri in chunk-ul opus);
+    Ponderi finale: Placebo = -2, Doza mica = +1, Doza mare = +1;
+    Verificare: +1 + 1 + (-2) = 0.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Contrast 2 (doza mare vs. doza mica)</strong>:
+    Placebo nu participa -> ponderea = 0;
+    Chunk 1 (pozitiv): Doza mare -> ponderea = +1;
+    Chunk 2 (negativ): Doza mica -> ponderea = -1;
+    Ponderi finale: Placebo = 0, Doza mica = -1, Doza mare = +1;
+    Verificare: 0 + (-1) + 1 = 0.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aplicarea sistematica a regulilor produce ponderile corecte. Pentru Contrast 1: placebo primeste -2 deoarece sunt 2 grupuri in chunk-ul opus, iar fiecare grup experimental primeste +1 deoarece este 1 grup in chunk-ul opus. Pentru Contrast 2: placebo primeste 0 (nu participa), iar cele doua grupuri experimentale primesc +1 si -1.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Regula 5 este cruciala: ponderea = numarul de grupuri din chunk-ul opus. Aceasta asigura ca comparatia este echilibrata. Semnul (+ sau -) este arbitrar - conteaza doar care grupuri sunt pe aceeasi parte. Suma ponderilor = 0 este o verificare automata a corectitudinii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cand atribuiti ponderi in R, ordinea conteaza! Asigurati-va ca ordinea ponderilor corespunde cu ordinea nivelurilor factorului. Folositi levels(factor) pentru a verifica ordinea.</p>
+    </div>
+  </div>
+</div>

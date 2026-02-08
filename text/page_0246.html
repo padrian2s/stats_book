@@ -1,0 +1,18 @@
+<div class="page-content">
+  <h2>Testarea Semnificației Corelației — Transformarea lui Fisher și Scorul z</h2>
+  <p>Pagina explică cum se testează dacă un coeficient de corelație este semnificativ diferit de zero, folosind transformarea Fisher a lui r în zr și calculul scorului z.</p>
+  <div class="highlight-box">
+    <strong>Transformarea Fisher:</strong>
+    r = .87 se transformă în zr = 1.33, cu o eroare standard de .71. Scorul z rezultat este 1.33/.71 = 1.87, cu probabilitatea unilaterală de .0307.
+  </div>
+  <div class="highlight-box">
+    <strong>Formula scorului z pentru corelație — ecuația (6.6):</strong>
+    z = zr / SE(zr) — unde zr este valoarea transformată a corelației, iar SE este eroarea standard. Valoarea z poate fi comparată cu distribuția normală pentru a obține p-value-ul.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Coeficientul de corelație r are o distribuție care nu este normală (mai ales pentru valori mari), așa că Fisher a propus o transformare logaritmică (zr) care produce o distribuție aproximativ normală. Aceasta ne permite să testăm semnificația corelației și să calculăm intervalele de încredere.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Transformarea Fisher este necesară deoarece distribuția eșantionării lui r este asimetrică — mai ales când r este departe de zero. Transformarea „normalizează" distribuția, permițând aplicarea testelor bazate pe distribuția normală. Pentru r mic, transformarea are un efect minim.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>În practică, R face aceste calcule automat cu cor.test(). Totuși, înțelegerea transformării Fisher este utilă când: (1) comparați două corelații între ele, (2) calculați intervalele de încredere manual, sau (3) faceți meta-analiză cu coeficienți de corelație.</p></div>
+  </div>
+</div>

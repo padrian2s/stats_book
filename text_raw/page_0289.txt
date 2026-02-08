@@ -1,0 +1,37 @@
+     254                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Then you need to load the packages by executing these commands (although boot is
+                                 installed with the base stats package, you still need to load it):
+
+                                 library(boot); library(car); library(QuantPsyc)
+
+
+
+
+                                 7.4. General procedure for regression in R 1
+                                  7.4.1. Doing simple regression using R Commander 1
+                                 So far, we have seen a little of the theory behind regression, albeit restricted to the situation
+                                 in which there is only one predictor. To help clarify what we have learnt so far, we will go
+                                 through an example of a simple regression using R. Earlier on I asked you to imagine that
+                                 I worked for a record company and that my boss was interested in predicting album sales
+                                 from advertising. There are some data for this example in the file Album Sales 1.dat.
+                                    To conduct a regression analysis using R Commander, first initiate the package by exe-
+                                 cuting the command:
+                                 library(Rcmdr)
+
+                                 Once you have initiated the package, you need to load the data file into R. You can read
+                                 Album Sales 1.dat into R Commander by using Data ⇒ Import data ⇒ from text file,
+                                 clipboard, or URL… (see section 3.7.3). We can click on          to look at the data and
+                                 check they were read into R properly. Figure 7.5 shows the data: there are 200 rows,
+
+
+        FIGURE 7.5
+        Extract from the
+        album sales data
+
+
+
+
+07-Field_R-4368-Ch-07.indd 254                                                                                                                29/02/2012 5:55:17 PM
+

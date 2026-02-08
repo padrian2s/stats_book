@@ -1,0 +1,58 @@
+     852                                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                      a significant association between the type of training and whether or not cats would
+                                      dance, χ2 (1) = 25.36, p < .001; this was true in dogs also, χ2 (1) = 3.93, p < .05. Odds
+                                      ratios indicated that the odds of dancing were 6.58 higher after food than affection in
+                                      cats, but only 0.35 in dogs (i.e., in dogs, the odds of dancing were 2.90 times lower
+                                      if trained with food compared to affection). Therefore, the analysis seems to reveal a
+                                      fundamental difference between dogs and cats: cats are more likely to dance for food
+                                      rather than affection, whereas dogs are more likely to dance for affection than food.
+
+
+
+
+                                 CRAMMING SAM’S TIPS                             Loglinear analysis
+
+
+
+           • If you want to test the relationship between more than two categorical variables you can do this with loglinear analysis.
+           • Loglinear analysis is hierarchical: start with a model containing all main effects and interactions. Starting with the highest-
+             order interaction, remove terms to see whether their removal significantly affects the fit of the model. If it does then this term
+             is not removed, it is interpreted and all lower-order effects are ignored.
+           • Look at the crosstabulation table to interpret any significant effects (the percentage of total for cells is the best thing to look at).
+
+
+
+
+                                  What have I discovered about statistics? 1
+                                  When I wrote the first edition of the SPSS version of this book I had always intended
+                                  to do a chapter on loglinear analysis, but by the time I got to that chapter I had already
+                                  written 300 pages more than I was contracted to do, and had put so much effort into the
+                                  rest of it that, well, the thought of that extra chapter was making me think of large cliffs
+                                  and jumping. When the second edition needed to be written, I wanted to make sure that
+                                  at the very least I did a loglinear chapter. However, when I came to it, I’d already written
+                                  200 pages more than I was supposed to for this new edition, and with deadlines fading
+                                  into the distance, history was repeating itself. It won’t surprise you to know then that
+                                  I was really happy to have written the damn thing! This chapter has taken a very brief
+                                  look at analysing categorical data. What I’ve tried to do is to show you how we approach
+                                  categorical data in much the same way as any other kind of data: we fit a model, we
+                                  calculate the deviation between our model and the observed data, and we use that to
+                                  evaluate the model we’ve fitted. I’ve also tried to show that the model we fit is the same
+                                  one that we’ve come across throughout this book: it’s a linear model (regression). When
+                                  we have only two variables we can use Pearson’s chi-square test or the likelihood ratio
+                                  test to look at whether those two variables are associated. In more complex situations,
+                                  we simply extend these models into something known as a loglinear model. This is a bit
+                                  like ANOVA for categorical data: for every variable we have, we get a main effect but we
+                                  also get interactions between variables. Loglinear analysis simply evaluates all of these
+                                  effects hierarchically to tell us which ones best predict our outcome.
+                                     Fortunately the experience of this loglinear chapter taught me a valuable lesson, which is
+                                  never to agree to write a chapter about something that you know very little about, and if you
+                                  do then definitely don’t leave it until the very end of the writing process when you’re under
+                                  pressure and mentally exhausted. It’s lucky that we learn from our mistakes, isn’t it …?
+
+
+
+
+18-Field_R-4368-Ch-18.indd 852                                                                                                                               29/02/2012 6:40:04 PM
+

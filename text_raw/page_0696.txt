@@ -1,0 +1,62 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                          661
+
+
+                var           43.60000000    22.8888889
+                std.dev        6.60302961     4.7842334
+                coef.var       0.33688927     0.1495073
+                skewness       1.23571300    -0.2191665
+                skew.2SE       0.89929826    -0.1594999
+                kurtosis       0.26030385    -1.4810114
+                kurt.2SE       0.09754697    -0.5549982
+                normtest.W     0.81064005     0.9411414
+                normtest.p     0.01952069     0.5657834
+                -------------------------------------------------------------------
+                drug: Alcohol
+                               Sunday_BDI Wednesday_BDI
+                median        16.00000000   7.500000000
+                mean          16.40000000 10.100000000
+                SE.mean        0.71802197   2.514181996
+                CI.mean.0.95 1.62427855     5.687474812
+                var            5.15555556 63.211111111
+                std.dev        2.27058485   7.950541561
+                coef.var       0.13845030   0.787182333
+                skewness       0.11686189   1.500374383
+                skew.2SE       0.08504701   1.091907319
+                kurtosis      -1.49015904   1.079109997
+                kurt.2SE      -0.55842624   0.404388605
+                normtest.W     0.95946594   0.753466710
+                normtest.p     0.77976592   0.003933045
+                Output 15.1
+
+                Levene’s Test for Homogeneity of Variance (center = "mean")
+                      Df F value Pr(>F)
+                group 1 3.6436 0.07236 .
+                      18
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                Levene’s Test for Homogeneity of Variance (center = «mean»)
+                      Df F value Pr(>F)
+                group 1 0.5081 0.4851
+                      18
+                Output 15.2
+
+
+
+
+                  15.4.3.   Running the analysis using R Commander 1
+                As always, import the data, using Data⇒Import data⇒from text file, clipboard, or URL…
+                (see section 3.7.3) click on      and choose the file Drug.dat.
+                   To run the Wilcoxon test on independent samples, select Statistics⇒Nonparametric
+                tests⇒Two-sample Wilcoxon test… to activate the dialog box in Figure 15.4. In the box
+                on the left, labelled Groups (pick one), select the variable that defines the groups that
+                you want to compare; this variable must be a factor with two levels. In our case we want
+                to select the variable drug. On the right, in the list labelled Response Variable (pick one),
+                choose the outcome variable on which you want to compare groups. In this case, we’ll pick
+                sundayBDI first.
+
+
+
+
+15-Field_R-4368-Ch-15.indd 661                                                                                  29/02/2012 6:32:31 PM
+

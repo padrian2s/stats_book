@@ -1,0 +1,63 @@
+     744                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 16.1              A lot of hot air! 4
+
+
+            Marzillier, S. L., & Davey, G. C. L. (2005). Cognition and Emotion, 19, 729–750.
+
+            Have you ever wondered what researchers do in their spare time? Well, some of them spend it tracking down the
+            sounds of people burping and farting! It has long been established that anxiety and disgust are linked. Anxious
+            people are, typically, easily disgusted. Throughout this book I have talked about how you cannot infer causality
+            from relationships between variables. This has been a bit of a conundrum for anxiety researchers: does anxiety
+            cause feelings of digust or does a low threshold for being disgusted cause anxiety? Two colleagues of mine
+            at Sussex addressed this in an unusual study in which they induced feelings of anxiety, feelings of disgust, or
+            a neutral mood, and they looked at the effect that these induced moods had on feelings of anxiety, sadness,
+            happiness, anger, disgust and contempt. To induce these moods, they used three different types of manipula-
+            tion: vignettes (e.g., ‘You’re swimming in a dark lake and something brushes your leg’ for anxiety, and ‘You go
+            into a public toilet and find it has not been flushed. The bowl of the toilet is full of diarrhoea’ for disgust), music
+            (e.g., some scary music for anxiety, and a tape of burps, farts and vomitting for disgust), videos (e.g., a clip from
+            Silence of the Lambs for anxiety and a scene from Pink Flamingos in which Divine eats dog faeces for disgust)
+            and memory (remembering events from the past that had made the person anxious, disgusted or neutral).
+                Different people underwent anxious, disgust and neutral mood inductions. Within these groups, the induction
+            was done using either vignettes and music, videos, or memory recall and music for different people. The outcome
+            variables were the change (from before to after the induction) in six moods: anxiety, sadness, happiness, anger,
+            disgust and contempt.
+                The data are in the file Marzillier and Davey (2005).dat. Draw an error bar graph of the changes in moods
+            in the different conditions, then conduct a 3 (Mood: anxiety, disgust, neutral) × 3 (Induction: vignettes + music,
+                      videos, memory recall + music) MANOVA on these data. Whatever you do, don’t imagine what their fart
+                      tape sounded like while you do the analysis!
+                          Answers are in the additional material on the companion website (or look at page 738 of the original
+                      article).
+
+
+
+
+                                 analysis suggests that the group separation can be best explained in terms of one underlying
+                                 dimension. In this context the dimension is likely to be OCD itself (which we can realisti-
+                                 cally presume is made up of both thoughts and behaviours). So, therapy doesn’t necessarily
+                                 change behaviours or thoughts per se, but it does influence the underlying dimension of
+                                 OCD. So, the answer to the first question seems to be: yes, therapy can influence OCD, but
+                                 the nature of this influence is unclear.
+                                    The next question is more complex: which therapy is best? Figures 16.3 and 16.4 show
+                                 the relationships between the dependent variables and the group means of the original
+                                 data. The graph of the means (Figure 16.4) shows that for actions, BT reduces the number
+                                 of obsessive behaviours, whereas CBT and NT do not. For thoughts, CBT reduces the
+                                 number of obsessive thoughts, whereas BT and NT do not (check the pattern of the bars).
+                                 Looking now at the relationships between thoughts and actions (Figure 16.3), in the BT
+                                 group there is a positive relationship between thoughts and actions, so the more obsessive
+                                 thoughts a person has, the more obsessive behaviours they carry out. In the CBT group
+                                 there is no relationship at all (thoughts and actions vary quite independently). In the no-
+                                 treatment group there is a negative (and non-significant incidentally) relationship between
+                                 thoughts and actions.
+                                    What we have discovered from the discriminant analysis is that BT and CBT can be dif-
+                                 ferentiated from the control group based on variate 2, a variate that has a similar effect on
+                                 both thoughts and behaviours. We could say then that BT and CBT are both better than
+
+
+
+
+16-Field_R-4368-Ch-16.indd 744                                                                                                                 29/02/2012 6:33:48 PM
+

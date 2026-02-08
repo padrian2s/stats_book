@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Explorarea datelor si statistici descriptive pentru t-test</h2>
+  <p>Pagina arata cum se obtin statisticile descriptive cu by() si stat.desc(), si interpretarea boxplot-ului si testelor de normalitate.</p>
+
+  <div class="highlight-box">
+    <strong>Statistici descriptive:</strong> by(spiderLong$Anxiety, spiderLong$Group, stat.desc, basic = FALSE, norm = TRUE). Picture: M = 40, SD = 9.29, SE = 2.68. Real: M = 47, SD = 11.03, SE = 3.18.
+  </div>
+  <div class="highlight-box">
+    <strong>Teste normalitate:</strong> Shapiro-Wilk: Picture p = .852, Real p = .621. Ambele nesemnificative = putem presupune normalitate.
+  </div>
+  <div class="figure-box">
+    <strong>Figura 9.5 -- Boxplot:</strong> Dispersie similara in cele doua grupuri. Conditia Real Spider are o raspandire asimetrica sub mediana. Error bar-urile se suprapun in bar chart-ul standard.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Descriptivele arata o diferenta de 7 puncte intre medii (40 vs. 47), dar cu variabilitate substantiala (SD ~ 10). Testele de normalitate nu indica probleme. Suprapunerea error bar-urilor sugereaza ca diferenta ar putea fi nesemnificativa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>by() este o functie puternica care aplica o functie la subseturi ale datelor. stat.desc() din pastecs ofera statistici descriptive complete, inclusiv normalitate. Boxplot-urile arata vizual distributia, mediana si outlieri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati medii, abateri standard si erori standard pentru fiecare grup. Verificati normalitatea cu Shapiro-Wilk (sau Q-Q plot). Comparati vizual boxplot-urile inainte de a rula testul.</p>
+    </div>
+  </div>
+</div>

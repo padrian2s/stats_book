@@ -1,0 +1,61 @@
+      336                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The odds ratio for Intervention (3.417) is the same as we calculated above (allowing for
+                                 differences in rounding). We can interpret the odds ratio in terms of the change in odds. If
+                                 the value is greater than 1 then it indicates that as the predictor increases, the odds of the
+                                 outcome occurring increase. Conversely, a value less than 1 indicates that as the predictor
+                                 increases, the odds of the outcome occurring decrease. In this example, we can say that the
+                                 odds of a patient who is treated being cured are 3.42 times higher than those of a patient
+                                 who is not treated.
+                                    We can also calculate confidence intervals for the odds ratios. To obtain confidence
+                                 intervals of the parameters, we use the confint() function – just as we did for ordinary
+                                 regression. We can also exponentiate these with the exp() function. To get the confidence
+                                 intervals execute:
+                                 exp(confint(eelModel.1))
+
+                                 This function computes the confidence intervals for the coefficients in the model
+                                 (confint(eelModel.1)) and then uses exp() to exponentiate them. The resulting output is
+                                 in Output 8.2. The way to interpret this confidence interval is the same as any other con-
+                                 fidence interval (section 2.5.2): if we calculated confidence intervals for the value of the
+                                 odds ratio in 100 different samples, then these intervals would encompass the actual value
+                                 of the odds ratio in the population (rather than the sample) in 95 of those samples. In this
+                                 case, we can be fairly confident that the population value of the odds ratio lies between
+                                 1.58 and 7.63.7 However, our sample could be one of the 5% that produces a confidence
+                                 interval that ‘misses’ the population value.
+                                                             2.5 %   97.5 %
+                                 (Intercept)              0.4374531 1.268674
+                                 InterventionIntervention 1.5820127 7.625545
+                                 Output 8.2
+
+                                    The important thing about this confidence interval is that it doesn’t cross 1 (the values at
+                                 each end of the interval are greater than 1). This is important because values greater than
+                                 1 mean that as the predictor variable increases, so do the odds of (in this case) being cured.
+                                 Values less than 1 mean the opposite: as the predictor variable increases, the odds of being
+                                 cured decrease. The fact that both the lower and upper limits of our confidence interval are
+                                 above 1 gives us confidence that the direction of the relationship that we have observed is
+                                 true in the population (i.e., it’s likely that having an intervention compared to not increases
+                                 the odds of being cured). If the lower limit had been below 1 then it would tell us that there
+                                 is a chance that in the population the direction of the relationship is the opposite to what
+                                 we have observed. This would mean that we could not trust that our intervention increases
+                                 the odds of being cured.
+
+
+
+                                     8.6.6.   Model 2: Intervention and Duration as predictors 2
+                                 Now let’s return to model 2 (eelModel.2), which we ran a long time ago. Recall that in
+                                 model 2 we added the variable Duration to our model. Output 8.3 shows the output for
+                                 the summary of this model. You can see that the b estimate for Duration is −0.008, a pretty
+                                 small number. In addition, the probability value associated with that variable is not signifi-
+                                 cant: the value of 0.964 is larger than .05.
+
+                                 7
+                                  If you ever run analysis with R and another package and compare the results, you might find different confidence
+                                 intervals. That’s because some packages use Wald test based confidence intervals, whereas R uses likelihood ratio
+                                 based confidence intervals and thus avoids the problems of the Wald test that we identified earlier.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 336                                                                                                                          29/02/2012 6:18:05 PM
+

@@ -1,0 +1,58 @@
+     124                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 4.1 Aesthetic properties associated with some commonly used geoms
+                                                     Required                                                Optional
+                                 geom_bar()          x: the variable to plot on the x-axis                   colour
+                                                                                                             size
+                                                                                                             fill
+                                                                                                             linetype
+                                                                                                             weight
+                                                                                                             alpha
+                                 geom_point()        x: the variable to plot on the x-axis                   shape
+                                                     y: the variable to plot on the y-axis                   colour
+                                                                                                             size
+                                                                                                             fill
+                                                                                                             alpha
+                                 geom_line()         x: the variable to plot on the x-axis                   colour
+                                                     y: the variable to plot on the y-axis                   size
+                                                                                                             linetype
+                                                                                                             alpha
+                                 geom_smooth()       x: the variable to plot on the x-axis                   colour
+                                                     y: the variable to plot on the y-axis                   size
+                                                                                                             fill
+                                                                                                             linetype
+                                                                                                             weight
+                                                                                                             alpha
+                                 geom_histogram() x: the variable to plot on the x-axis                      colour
+                                                                                                             size
+                                                                                                             fill
+                                                                                                             linetype
+                                                                                                             weight
+                                                                                                             alpha
+                                 geom_boxplot()      x: the variable to plot                                 colour
+                                                     ymin: lower limit of ‘whisker’                          size
+                                                     ymax: upper limit of ‘whisker’                          fill
+                                                     lower: lower limit of the ‘box’                         weight
+                                                     upper: upper limit of the ‘box’                         alpha
+                                                     middle: the median
+                                 geom_text()         x: the horizontal coordinate of where the text          colour
+                                                     should be placed                                        size
+                                                     y: the vertical coordinate of where the text should     angle
+                                                     be placed                                               hjust (horizontal
+                                                     label: the text to be printed                           adjustment)
+                                                     all of these can be single values or variables          vjust (vertical
+                                                     containing coordinates and labels for multiple          adjustment)
+                                                     items                                                   alpha
+                                 geom_density()      x: the variable to plot on the x-axis                   colour
+                                                     y: the variable to plot on the y-axis                   size
+                                                                                                             fill
+                                                                                                             linetype
+                                                                                                             weight
+                                                                                                             alpha
+
+
+
+
+04-Field_R-4368-Ch-04.indd 124                                                                                                                  28/02/2012 8:06:11 PM
+

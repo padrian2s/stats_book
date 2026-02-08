@@ -1,0 +1,60 @@
+     496                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+
+
+                                  R functions used in this chapter
+                                  ancboot()                                     glht()
+                                  ancova()                                      leveneTest()
+                                  Anova()                                       lm()
+                                  aov()                                         mes()
+                                  by()                                          plot()
+                                  confint()                                     reshape()
+                                  contrasts()                                   stat.desc()
+                                  drop1()                                       subset()
+                                  effect()                                      summary()
+                                  factor()                                      summary.lm()
+                                  ggplot()                                      update()
+
+
+                                  Key terms that I’ve discovered
+                                  Adjusted mean                                 Homogeneity of regression slopes
+                                  Analysis of covariance (ANCOVA)               Partial eta squared (partial η2)
+                                  Covariate                                     Partial out
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: Stalking is a very disruptive and upsetting (for the person being stalked) expe-
+                                       rience in which someone (the stalker) constantly harasses or obsesses about another
+                                       person. It can take many forms, from being sent intensely disturbing letters threatening
+                                       to boil your cat if you don’t reciprocate the stalker’s undeniable love for you, to follow-
+                                       ing you around your local area in a desperate attempt to see which CD you buy on a
+                                       Saturday. A psychologist, who’d had enough of being stalked by people, decided to try
+                                       two different therapies on different groups of stalkers (25 stalkers in each group – this
+                                       variable is called Group). To the first group of stalkers he gave what he termed cruel-to-
+                                       be-kind therapy. This therapy was based on punishment for stalking behaviours: every
+                                       time the stalkers followed him around, or sent him a letter, the psychologist attacked
+                                       them with a cattle prod. The second therapy was psychodyshamic therapy, which is a
+                                       recent development on psychodynamic therapy that acknowledges its limited empirical
+                                       support (you could say it’s based on Fraudian theory). In keeping with Freud’s ideas the
+                                       therapist would discuss the stalker’s penis (or lack of it if they were a woman), the penis
+                                       of their father, their dog’s penis, the penis of the cat down the road and anyone else’s
+                                       penis that sprang to mind. At the end of therapy, the psychologist measured the number
+                                       of hours in the week that the stalker spent stalking their prey (stalk2). The therapist
+                                       believed that the success of therapy might well depend on how bad the problem was to
+                                       begin with, so had measured the number of hours that the patient spent stalking prior
+                                       to treatment (stalk1). The data are in the file Stalker.dat. Analyse the effect of therapy
+                                       on stalking behaviour after therapy, controlling for the amount of stalking behaviour
+                                       before therapy. Also try conducting a robust ANCOVA. 2
+                                  MM   Task 2: A marketing manager for a certain well-known drinks manufacturer was
+                                       interested in the therapeutic benefit of certain soft drinks for curing hangovers. He
+                                       took 15 people out on the town one night and got them drunk. The next morning as
+                                       they awoke, dehydrated and feeling as though they’d licked a camel’s sandy feet clean
+
+
+
+
+11-Field_R-4368-Ch-11.indd 496                                                                                                                28/02/2012 3:37:17 PM
+

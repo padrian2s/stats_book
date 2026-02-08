@@ -1,0 +1,62 @@
+     180                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   If we want descriptive statistics for multiple variables, then we can use cbind() (see R’s
+                                 Souls’ Tip 3.5) to include them within the by() function. For example, to look at the
+                                 descriptive statistics of both the previous R exam and the numeracy test, we could execute:
+                                 by(cbind(data=rexam$exam,data=rexam$numeracy), rexam$uni, describe)
+
+                                 or
+                                 by(rexam[, c("exam", "numeracy")], rexam$uni, stat.desc, basic = FALSE,
+                                 norm = TRUE)
+
+                                    Note that the resulting Output 5.4 (which was created using describe rather than
+                                 stat.desc) is split into two sections: first the results for students at Duncetown
+                                 University, then the results for those attending Sussex University. From these tables it
+                                 is clear that Sussex students scored higher on both their R exam (called V1 here) and
+                                 the numeracy test than their Duncetown counterparts. In fact, looking at the means
+                                 reveals that, on average, Sussex students scored an amazing 36% more on the R exam
+                                 than Duncetown students, and had higher numeracy scores too (what can I say, my
+                                 students are the best).
+                                 INDICES: Duncetown University
+                                    var n mean     sd median trimmed   mad min max range skew kurtosis   se
+                                 V1   1 50 40.18 12.59    38   39.85 12.60 15 66      51 0.29    -0.57 1.78
+                                 V2   2 50 4.12 2.07        4    4.00 2.22   1   9     8 0.48    -0.48 0.29
+                                 ---------------------------------------------------------------------
+                                 INDICES: Sussex University
+                                    var n mean     sd median trimmed mad min max range skew kurtosis     se
+                                 V1   1 50 76.02 10.21     75   75.70 8.90 56 99      43 0.26    -0.26 1.44
+                                 V2   2 50 5.58 3.07        5    5.28 2.97   1 14     13 0.75     0.26 0.43
+                                 Output 5.4
+
+                                   Next, we’ll look at the histograms. It might be possible to use by() with ggplot2() to draw
+                                 histograms, but if it is the command will be so complicated that no one will understand it.
+                                 A simple way, therefore, to create plots for different groups is to use the subset() function,
+                                 which we came across in Chapter 3 (section 3.9.2) to create an object containing only the
+                                 data in which we’re interested. For example, if we wanted to create separate histograms for
+                                 the Duncetown and Sussex Universities then we could create new dataframes that contain
+                                 data from only one of the two universities. For example, execute:
+                                 dunceData<-subset(rexam, rexam$uni=="Duncetown University")
+                                 sussexData<-subset(rexam, rexam$uni=="Sussex University")
+
+                                   These commands each create a new dataframe that is based on a subset of the rexam
+                                 dataframe; the subset is determined by the condition in the function. The first command
+                                 contains the condition rexam$uni==“Duncetown University”, which means that if the
+                                 value of the variable uni is exactly equal to the phrase “Duncetown University” then
+                                 the case is selected. In other words, it will retain all cases for which uni is Duncetown
+                                 University. Therefore, I’ve called the resulting dataframe dunceData. The second com-
+                                 mand does the same thing but this time specifies that uni must be exactly equal to the
+                                 phrase ‘Sussex University’. The resulting dataframe, sussexData, contains only the Sussex
+                                 University scores. This is a quick and easy way to split groups; however, you need to be
+                                 careful that the term you specify to select cases (e.g., ‘Duncetown University’) exactly
+                                 matches (including capital letters and spaces) the labelling in the data set otherwise you’ll
+                                 end up with an empty data set.
+                                   Having created our separate dataframes, we can generate histograms using the same
+                                 commands as before, but specifying the dataframe for the subset of data. For example, to
+                                 create a histogram of the numeracy scores for Duncetown University, we could execute:
+
+
+
+
+05-Field_R-4368-Ch-05.indd 180                                                                                                              29/02/2012 5:54:03 PM
+

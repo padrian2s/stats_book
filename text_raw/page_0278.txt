@@ -1,0 +1,57 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                              243
+
+
+
+
+                    R packages used in this chapter
+                      boot                                        Polycor
+                      ggm                                         Rcmdr
+                      ggplot2
+                      Hmisc
+
+
+
+                    R functions used in this chapter
+                      boot()                                   polyserial()
+                      boot.ci()                                prop.table()
+                      cor()                                    rcorr()
+                      cor.test()                               read.csv()
+                      pcor()                                   read.delim()
+                      pcor.test()                              table()
+
+
+
+                    Key terms that I’ve discovered
+                      Biserial correlation                     Kendall’s tau
+                      Bivariate correlation                    Partial correlation
+                      Coefficient of determination             Pearson correlation coefficient
+                      Correlation coefficient                  Point-biserial correlation
+                      Covariance                               Semi-partial correlation
+                      Cross-product deviations                 Spearman’s correlation coefficient
+                      Dichotomous                              Standardization
+
+
+
+
+                Smart Alex’s tasks 1
+                    MM   Task 1: A student was interested in whether there was a positive relationship between
+                         the time spent doing an essay and the mark received. He got 45 of his friends and
+                         timed how long they spent writing an essay (hours) and the percentage they got
+                         in the essay (essay). He also translated these grades into their degree classifications
+                         (grade): in the UK, a student can get a first-class mark (the best), an upper-second-
+                         class mark, a lower second, a third, a pass or a fail (the worst). Using the data in the
+                         file EssayMarks.dat find out what the relationship was between the time spent doing
+                         an essay and the eventual mark in terms of percentage and degree class (draw a scat-
+                         terplot too!). 1
+                    MM   Task 2: Using the ChickFlick.dat data from Chapter 3, is there a relationship between
+                         gender and arousal? Using the same data, is there a relationship between the film
+                         watched and arousal? 1
+                    MM   Task 3: As a statistics lecturer I am always interested in the factors that determine
+                         whether a student will do well on a statistics course. One potentially important factor
+                         is their previous expertise with mathematics. Imagine I took 25 students and looked
+
+
+
+
+06-Field_R-4368-Ch-06.indd 243                                                                                      28/02/2012 6:03:32 PM
+

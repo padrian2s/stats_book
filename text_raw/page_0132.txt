@@ -1,0 +1,62 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                          97
+
+
+                lecturer data in Excel in this format. Notice that each person is represented by a row in the
+                spreadsheet, whereas each variable is represented as a column. Notice also that I have entered
+                the values for job as numbers rather than text. In Excel we could have entered ‘Lecturer’
+                and ‘Student’ rather than the values of 1 and 2. R will have imported this variable as a string
+                variable in this case, rather than as a numeric variable. Often R will treat these sorts of string
+                variables intelligently (i.e., in this case it would realize that this variable is a factor or coding
+                variable and treat it accordingly), but it can be useful not to assume that R will do what you
+                think it will and explicitly define variables as factors once the data have been imported.
+
+
+
+                    3.7.1.   Importing data 1
+                Once your data are entered into Excel, OpenOffice, SPSS or whatever, we need a way to
+                get the data file into a dataframe in R. The usual way to do this is to export the file from
+                Excel/SPSS etc. in a format that R can import; however, the foreign package can be used to
+                import directly data files from SPSS (.sav), STATA (.dta), Systat (.sys, .syd), Minitab (.mtp),
+                and SAS (XPORT files). It is probably the safest (in terms of knowing that what you’re actu-
+                ally importing is what you think you’re importing), to export from your software of choice
+                into an R-friendly format.
+                   The two most commonly used R-friendly formats are tab-delimited text (.txt in Excel and
+                .dat in SPSS) and comma-separated values (.csv). Both are essentially plain text files (see R’s
+                Souls’ Tip 3.11). It is very easy to export these types of files from Excel and other software
+                packages. Figure 3.11 shows the process. Once the data are entered in the desired format,
+                simply use the                menus to open the Save As... dialog box. Select the location in
+                which you’d like the file to be saved (a sensible choice is the working directory that you have
+                set in R). By default, Excel will try to save the file as an Excel file (.xlsx or .xls); however, we
+                can change the format by clicking on the drop-down list labelled Save as type (Format on
+                MacOS). The drop-down list contains a variety of file types, but the two that are best for R
+                are Text (Tab delimited) and CSV (Comma delimited). Select one of these file types, type a
+                name for your file and click on            . The end result will be either a .txt file or a .csv file.
+                The process for exporting data from SPSS (and other packages) is much the same.
+                   If we have saved the data as a CSV file, then we can import these data to a dataframe
+                using the read.csv function. The general form of this function is:
+                dataframe.name<-read.csv("filename.extension", header = TRUE)
+
+                Let’s imagine we had stored our lecturer data in a CSV file called Lecturer Data.csv (you
+                can find this file on the companion website). To load these data into a dataframe we could
+                execute the following command:
+                lecturerData = read.csv("C:/Users/Andy F/Documents/Data/R Book Examples/Lecturer
+                Data.csv", header = TRUE)
+
+                This command will create a dataframe called lecturerData based on the file called ‘Lecturer
+                Data.csv’ which is stored in the location ‘C:/Users/Andy F/Documents/Data/R Book
+                Examples/’.5 I urged you in section 3.4.4 to set up a working directory that relates to the
+                location of your files for the current session. If we executed this command:6
+
+                5
+                    For MacOS users the equivalent command would be
+                lecturerData = read.csv("~/Documents/Data/R Book Examples/Lecturer Data.csv",
+                header = TRUE)
+                6
+                    On a Mac the equivalent command would be
+                setwd("~/Documents/Data/R Book Examples")
+
+
+
+
+03-Field_R-4368-Ch-03.indd 97                                                                                            28/02/2012 3:24:48 PM
+

@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Teste post hoc in ANCOVA si intervalele de incredere</h2>
+  <p>Pagina prezinta testele post hoc Tukey pentru ANCOVA cu glht() si rezultatele cu intervalele de incredere.</p>
+
+  <div class="highlight-box">
+    <strong>Teste post hoc ANCOVA</strong>: Se pot folosi DOAR glht() (Tukey sau Dunnett), NU pairwise.t.test(). Motivul: pairwise.t.test() nu testeaza diferentele intre mediile AJUSTATE, ci intre cele brute.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 11.6 - Tukey post hoc (medii ajustate)</strong>:
+    Low Dose - Placebo: Estimate=1.79, SE=0.85, t=2.10, p=.109 (NS);
+    High Dose - Placebo: Estimate=2.22, SE=0.80, t=2.77, p=.026*;
+    High Dose - Low Dose: Estimate=0.44, SE=0.81, t=0.54, p=.852 (NS).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 11.7 - Intervale de incredere 95%</strong>:
+    Low Dose - Placebo: [-0.33, 3.90] - contine 0, NS;
+    High Dose - Placebo: [0.23, 4.22] - NU contine 0, semnificativ;
+    High Dose - Low Dose: [-1.58, 2.46] - contine 0, NS.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cod R complet</strong>:
+    postHocs &lt;- glht(viagraModel, linfct=mcp(dose="Tukey"));
+    summary(postHocs) - semnificatii;
+    confint(postHocs) - intervale de incredere.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testele post hoc Tukey pe mediile ajustate arata ca doar comparatia High Dose vs. Placebo este semnificativa (p=.026). Low Dose vs. Placebo nu atinge semnificatia (p=.109), iar Low vs. High Dose nu difera (p=.852). Estimarile sunt diferentele intre mediile ajustate: 4.71-2.93=1.79, 5.15-2.93=2.22, 5.15-4.71=0.44.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Intervalele de incredere ofera o interpretare complementara: daca IC contine 0, diferenta reala ar putea fi 0 (nesemnificativ). Doar IC pentru High Dose vs. Placebo [0.23, 4.22] nu contine 0, confirmand diferenta semnificativa. Limitarea: doar glht() testeaza medii ajustate; pairwise.t.test() ignora covariabila.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportare: "Post hoc Tukey cu medii ajustate a aratat ca doar doza mare de Viagra a produs un libido semnificativ mai mare decat placebo (diferenta = 2.22, IC 95% [0.23, 4.22], p = .026). Doza mica nu a diferit semnificativ de placebo (p = .109) sau de doza mare (p = .852)."</p>
+    </div>
+  </div>
+</div>

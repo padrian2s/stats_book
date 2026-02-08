@@ -1,0 +1,60 @@
+     814                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 This chapter looks at two techniques for doing this. We begin with the simple case of two
+                                 categorical variables and discover the chi-square statistic (which we’re not really discover-
+                                 ing because we’ve unwittingly come across it countless times before). We then extend this
+                                 model to look at relationships between several categorical variables.
+
+
+
+                                 18.4. Theory of analysing categorical data 1
+                                 We will begin by looking at the simplest situation that you could encounter; that is, analys-
+                                 ing two categorical variables. If we want to look at the relationship between two categori-
+                                 cal variables then we can’t use the mean or any similar statistic because we don’t have any
+                                 variables that have been measured continuously. Trying to calculate the mean of a categori-
+                                 cal variable is completely meaningless because the numeric values you attach to different
+                                 categories are arbitrary, and the mean of those numeric values will depend on how many
+                                 members each category has. Therefore, when we’ve measured only categorical variables,
+                                 we analyse frequencies. That is, we analyse the number of things that fall into each combi-
+                                 nation of categories. If we take an example, a researcher was interested in whether animals
+                                 could be trained to line-dance. He took 200 cats and tried to train them to line-dance by
+                                 giving them either food or affection as a reward for dance-like behaviour. At the end of the
+                                 week he counted how many animals could line-dance and how many could not. There are
+                                 two categorical variables here: Training (the animal was trained using either food or affec-
+                                 tion, not both) and Dance (the animal either learnt to line-dance or it did not). By combin-
+                                 ing categories, we end up with four different categories. All we then need to do is to count
+                                 how many cats fall into each category. We can tabulate these frequencies as in Table 18.1
+                                 (which shows the data for this example), and this is known as a contingency table.
+
+
+
+                                 Table 18.1 Contingency table showing how many cats will line-dance after being trained with
+                                 different rewards
+
+                                                                                     Training
+                                                                    Food as reward         Affection as reward                      Total
+                                 Could they dance?     Yes                  28                            48                          76
+                                                       No                   10                           114                         124
+                                                       Total                38                           162                         200
+
+
+
+
+                                  18.4.1.   Pearson’s chi-square test 1
+                                 If we want to see whether there’s a relationship between two categorical variables (i.e.,
+                                 does the number of cats that line-dance relate to the type of training used?) we can use the
+                                 Pearson’s chi-square test (Fisher, 1922; Pearson, 1900). This is an extremely elegant statis-
+                                 tic based on the simple idea of comparing the frequencies you observe in certain categories
+                                 to the frequencies you might expect to get in those categories by chance. All the way back
+                                 in Chapters 2, 7 and 10 we saw that if we fit a model to any set of data we can evaluate
+                                 that model using a very simple equation (or some variant of it):
+
+
+                                    Deviation = ∑ (observed − model)2
+
+
+
+
+18-Field_R-4368-Ch-18.indd 814                                                                                                               29/02/2012 6:39:40 PM
+

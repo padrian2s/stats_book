@@ -1,0 +1,61 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                               547
+
+
+
+
+                     Key terms that I’ve discovered
+                       Beer-goggles effect                         Interaction graph
+                       Factorial ANOVA                             Mixed design
+                       Independent factorial design                Related factorial design
+                                                                   Simple effects analysis
+
+
+
+                Smart Alex’s tasks
+                     MM   Task 1: People’s musical tastes change as they get older (my parents, for example,
+                          after years of listening to relatively cool music when I was a kid, subsequently hit their
+                          mid-forties and developed a worrying obsession with country and western music).
+                          This worries me immensely because the future seems bleak if it is spent listening to
+                          Garth Brooks and thinking ‘oh boy, did I underestimate Garth’s immense talent when
+                          I was in my 20s’. So, I did some imaginary research to find out whether my fate really
+                          was sealed, or whether it’s possible to be old and like good music too. First, I got
+                          two groups of people (45 people in each group): one group contained young people
+                          (which I arbitrarily decided was under 40 years of age) and the other group contained
+                          more mature individuals (above 40 years of age). This is my first independent vari-
+                          able, age. I then split each of these groups of 45 into three smaller groups of 15 and
+                          assigned them to listen to Fugazi (who everyone knows are the coolest band on the
+                          planet),6 ABBA or Barf Grooks (a less well-known country and western musician not
+                          to be confused with anyone real who produces music that makes me want to barf).
+                          This is my second independent variable, music. After listening to the music I got each
+                          person to rate it on a scale ranging from −100 (please poke a pencil through my ear-
+                          drum so I don’t have to listen any more) through 0 (I am completely indifferent) to
+                          +100 (I love this music so much, it gives me a tingle down my spine). This variable
+                          is called liking. The data are in the file fugazi.dat. Conduct a two-way independent
+                          ANOVA on them. 2
+                     MM   Task 2: In Chapter we used some data that
+                                                3�������������������������������������������������������
+                                                                          related to men and women’s psy-
+                          chological arousal levels when watching either Bridget Jones’s Diary or Memento
+                          (ChickFlick.dat). Analyse these data to see whether men and women differ in their
+                          reactions to different types of films. 2
+                     MM   Task 3: At the start of this chapter I described a way of empirically researching
+                          whether I wrote better songs than my old band mate Malcolm, and whether this
+                          depended on the type of song (a symphony or song about flies). The outcome vari-
+                          able would be the number of screams elicited by audience members during the songs.
+                          These data are in the file Escape From Inside.dat. Draw an error bar graph (lines) and
+                          analyse and interpret these data. 2
+                     MM   Task 4: Using R’s Souls’ Tip 12.2, conduct a simple effects analysis of the effect of
+                          alcohol at different levels of gender (which is the opposite to the example in the
+                          chapter). 3
+                     MM   Task 5: Back in 2008, hospitals were reporting an increase in injuries related
+                          to playing Nintendo Wii (http://www.telegraph.co.uk/news/uknews/1576244/Spate-
+                          of-injuries-blamed-on-Nintendo-Wii.html). These injuries were attributed mainly to
+
+                6
+                    See http://www.dischord.com
+
+
+
+
+12-Field_R-4368-Ch-12.indd 547                                                                                         29/02/2012 6:31:46 PM
+

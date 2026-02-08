@@ -1,0 +1,61 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                               399
+
+
+                This left me to join all of my friends at the local state school. I could not have been happier.
+                Imagine everyone’s shock when my parents received a letter saying that some extra spaces
+                had become available at the grammar school; although the local authority could scarcely
+                believe it and had checked the 11+ papers several million times to confirm their findings,
+                I was next on their list. I could not have been unhappier. So, I waved goodbye to all of my
+                friends and trundled off to join my brother at Ilford County High School for Boys (a school
+                that still hit students with a cane if they were particularly bad and that, for some consid-
+                erable time and with good reason, had ‘H.M. Prison’ painted in huge white letters on its
+                roof). It was goodbye to normality, and hello to 6 years of learning how not to function in
+                society. I often wonder how my life would have turned out had I not gone to this school;
+                in the parallel universes where the letter didn’t arrive and Andy went to state school, or
+                where my parents were rich and Andy went to private school, what became of him? If we
+                wanted to compare these three situations we couldn’t use a t-test because there are more
+                than two conditions.1 However, this chapter tells us all about the statistical models that we
+                use to analyse situations in which we want to compare more than two conditions: analysis of
+                variance (or ANOVA to its friends). This chapter will begin by explaining the theory of
+                ANOVA when different participants are used (independent ANOVA). We’ll then look at how
+                to carry out the analysis in R and interpret the results.
+
+
+
+                10.2. The theory behind ANOVA 2
+                    10.2.1 Inflated error rates 2
+                Before explaining how ANOVA works, it is worth mentioning why we don’t sim-
+                                                                                                             Why not do lots
+                ply carry out several t-tests to compare all combinations of groups that have been
+                                                                                                               of t-tests?
+                tested. Imagine a situation in which there were three experimental conditions and
+                we were interested in differences between these three groups. If we were to carry
+                out t-tests on every pair of groups, then that would involve doing three separate
+                tests: one to compare groups 1 and 2, one to compare groups 1 and 3, and one
+                to compare groups 2 and 3. If each of these t-tests uses a .05 level of significance
+                then for each test the probability of falsely rejecting the null hypothesis (known
+                as a Type I error) is only 5%. Therefore, the probability of no Type I errors is .95
+                (95%) for each test. If we assume that each test is independent (hence, we can
+                multiply the probabilities) then the overall probability of no Type I errors is .953 = .95 ×
+                .95 × .95 = .857, because the probability of no Type I errors is .95 for each test and there
+                are three tests. Given that the probability of no Type I errors is .857, then we can calcu-
+                late the probability of making at least one Type I error by subtracting this number from 1
+                (remember that the maximum probability of any event occurring is 1). So, the probability
+                of at least one Type I error is 1 − .857 = .143, or 14.3%. Therefore, across this group of
+                tests, the probability of making a Type I error has increased from 5% to 14.3%, a value
+                greater than the criterion accepted by scientists. This error rate across statistical tests con-
+                ducted on the same experimental data is known as the familywise or experimentwise error
+                rate. An experiment with three conditions is a relatively simple design, and so the effect
+                of carrying out several tests is not severe. If you imagine that we now increase the number
+                of experimental conditions from three to five (which is only two more groups) then the
+
+
+
+                1
+                    Really, this is the least of our problems: there’s the small issue of needing access to parallel universes.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 399                                                                                                    29/02/2012 6:16:27 PM
+

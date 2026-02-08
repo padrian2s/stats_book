@@ -1,0 +1,53 @@
+     652                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                         concerned researcher conducted an experiment in which one group of children was
+                                         encouraged to send text messages on their mobile phones over a six-month period.
+                                         A second group was forbidden from sending text messages for the same period. To
+                                         ensure that kids in this latter group didn’t use their phones, this group was given
+                                         armbands that administered painful shocks in the presence of microwaves (like those
+                                         emitted from phones). There were 50 different participants: 25 were encouraged to
+                                         send text messages, and 25 were forbidden. The outcome was a score on a gram-
+                                         matical test (as a percentage) that was measured both before and after the experi-
+                                         ment. The first independent variable was, therefore, text message use (text messagers
+                                         versus controls) and the second independent variable was the time at which gram-
+                                         matical ability was assessed (before or after the experiment). The data are in the file
+                                         TextMessages.dat. 3
+                                    MM   Task 3: A researcher was interested in the effects on people’s mental health of par-
+                                         ticipating in Big Brother (see Chapter 1 if you don’t know what Big Brother is). The
+                                         researcher hypothesized that they start off with personality disorders that are exac-
+                                         erbated by being forced to live with people as attention seeking as them. To test this
+                                         hypothesis, she gave eight contestants a questionnaire measuring personality disor-
+                                         ders before they entered the house, and again when they left the house. A second
+                                         group of eight people acted as a waiting list control. These people were short-listed to
+                                         go into the house, but never actually made it. They too were given the questionnaire
+                                         at the same points in time as the contestants. The data are in BigBrother.dat. Conduct
+                                         a mixed ANOVA on the data. 2
+                                    MM   Task 4: In this chapter we did a robust analysis on some data about how people’s
+                                         profile pictures on social networking sites affect their friend requests. Reanalyse these
+                                         data using a non-robust analysis. The data are in the file ProfilePicture.dat. 2
+
+                                 Answers can be found on the companion website. Some more detailed comments about
+                                 task 2 can be found in Field and Hole (2003).
+
+
+
+                                 Further reading
+                                 Field, A. P. (1998). A bluffer’s guide to sphericity. Newsletter of the Mathematical, Statistical and
+                                    Computing Section of the British Psychological Society, 6(1), 13–22. (Available in the additional
+                                    material on the companion website.)
+                                 Howell, D. C. (2006). Statistical methods for psychology (6th ed.). Belmont, CA: Duxbury. (Or you
+                                    might prefer his Fundamental Statistics for the Behavioral Sciences, also in its 6th edition, 2007.)
+
+
+
+
+                                 Interesting real research
+                                 Schützwohl, A. (2008). The disengagement of attentive resources from task-irrelevant cues to sexual
+                                    and emotional infidelity. Personality and Individual Differences, 44, 633–644.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 652                                                                                                                    28/02/2012 3:44:35 PM
+

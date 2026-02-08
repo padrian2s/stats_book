@@ -1,0 +1,34 @@
+<div class="page-content">
+  <h2>Analiza de trend - Output si teste post hoc in R</h2>
+  <p>Pagina prezinta rezultatele analizei de trend (Output 10.10) si introduce testele post hoc in R cu diferitele metode disponibile.</p>
+
+  <div class="highlight-box">
+    <strong>Output 10.10 - Analiza de trend</strong>:
+    dose.L (trend liniar) = 1.9799, t = 3.157, p = .008** - SEMNIFICATIV;
+    dose.Q (trend quadratic) = 0.3266, t = 0.521, p = .612 - nesemnificativ.
+    Concluzie: libidoul creste LINIAR cu doza de Viagra.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Metode post hoc disponibile in R</strong>:
+    pairwise.t.test(): Bonferroni, Holm, BH, Hochberg, Hommel;
+    glht() din multcomp: Tukey HSD, Dunnett;
+    Wilcox: lincon(), mcpp20() - metode robuste.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Trendul liniar semnificativ (p = .008) confirma ca libidoul creste proportional cu doza de Viagra. Trendul quadratic nesemnificativ (p = .612) arata ca relatia nu este curba - nu exista un punct de "saturatie" sau "inversare". R ofera multiple metode post hoc prin diferite functii si pachete.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Analiza de trend testeaza forma relatiei dintre variabila independenta ordonata si cea dependenta. Cu doar 3 grupuri, putem testa doar trend liniar si quadratic. Trendul liniar semnificativ si cel quadratic nesemnificativ = relatie liniara simpla.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportare: "Analiza de trend a aratat un trend liniar semnificativ, t(12) = 3.16, p = .008, indicand ca libidoul creste proportional cu doza de Viagra. Nu s-a gasit un trend quadratic semnificativ, t(12) = 0.52, p = .612."</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                    131
+
+
+                A study was done that examined the relationship between narcissism and other people’s
+                ratings of your profile picture on Facebook (Ong et al., 2011). The pictures were rated
+                on each of four dimensions: coolness, glamour, fashionableness and attractiveness. In
+                addition, each person was measuresd on introversion/extroversion and also their gen-
+                der recorded. Let’s say we wanted to plot the relationship between narcissism and the
+                profile picture ratings. We would have a lot of data because we have different types of
+                rating, males and females and introverts and extroverts. We could use facet_grid() to
+                produce plots of narcissism vs. photo rating for each combination of gender and extro-
+                version. We’d end up with a grid of four plots (Figure 4.8). Alternatively, we could use
+                facet_wrap() to split the plots by the type of rating (cool, glamorous, fashionable, attrac-
+                tive). Depending on how we set up the command, this would give us a ribbon of four
+                plots (one for each type of rating) or we could wrap the plots to create a grid formation
+                (Figure 4.8).
+                   To use faceting in a plot, we add one of the following commands:
+                + facet_wrap( ~ y, nrow = integer, ncol = integer)
+
+                + facet_grid(x ~ y)
+
+                In these commands, x and y are the variables by which you want to facet, and for facet_
+                wrap nrow and ncol are optional instructions to control how the graphs are wrapped: they
+                enable you to specify (as an integer) the number of rows or columns that you would like.
+                For example, if we wanted to facet by the variables gender and extroversion, we would add
+                this command:
+                facet_grid(gender ~ extroversion)
+
+                If we wanted to draw different graphs for the four kinds of rating (Rating_Type), we could
+                add:
+                + facet_wrap( ~ Rating_Type)
+
+                This would give us an arrangement of graphs of one row and four columns (Figure 4.8);
+                if we wanted to arrange these in a 2 by 2 grid (Figure 4.8) then we simply specify that we
+                want two columns:
+                + facet_wrap( ~ Rating_Type, ncol = 2)
+
+                or, indeed, two rows:
+                + facet_wrap( ~ Rating_Type, nrow = 2)
+
+
+
+
+                  4.4.7.   Saving graphs 1
+                Having created the graph of your dreams, you’ll probably want to save it somewhere.
+                There are lots of options here. The simplest (but least useful in my view) is to use the File
+                menu to save the plot as a pdf file. Figure 4.9 shows the stages in creating and saving a
+                graph. Like anything in R, you first write a set of instructions to generate the graph. You
+                select and execute these instructions. Having done this your graph appears in a new win-
+                dow. Click inside this window to make it active, then go to the File⇒Save As menu to open
+                a standard dialog box to save the file in a location of your choice.
+                   Personally, I prefer to use the ggsave() function, which is a versatile exporting function
+                that can export as PostScript (.eps/.ps), tex (pictex), pdf, jpeg, tiff, png, bmp, svg and wmf
+                (in Windows only). In its basic form, the structure of the function is very simple:
+                ggsave(filename)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 131                                                                                   28/02/2012 8:06:13 PM
+

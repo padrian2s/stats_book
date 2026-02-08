@@ -1,0 +1,71 @@
+       40                                                                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                                                                   SELF-TEST
+
+                                                                                   ü In section 1.7.2.2 we came across some data
+                                                                                     about the number of friends that 11 people had on
+                                                                                     Facebook (22, 40, 53, 57, 93, 98, 103, 108, 116,
+                                                                                     121, 252). We calculated the mean for these data as
+                                                                                     96.64. Now calculate the sums of squares, variance
+                                                                                     and standard deviation.
+                                                                                   ü Calculate these values again but excluding the
+                                                                                     extreme score (252).
+
+
+
+
+                                                                                                      represents the data well then most of the scores will clus-
+                                                                                                      ter close to the mean and the resulting standard devia-
+                                                                                                      tion is small relative to the mean. When the mean is a
+                                                                                                      worse representation of the data, the scores cluster more
+                                                                                                      widely around the mean (think back to Figure 2.5) and
+                                                                                                      the standard deviation is larger. Figure 2.6 shows two
+                                                                                                      distributions that have the same mean (50) but different
+                                                                                                      standard deviations. One has a large standard deviation
+                       JANE SUPERBRAIN 2.3
+                                                                                                      relative to the mean (SD = 25) and this results in a flatter
+            The standard deviation and the shape of the                                               distribution that is more spread out, whereas the other
+                          distribution 1                                                              has a small standard deviation relative to the mean (SD =
+                                                                                                      15) resulting in a more pointy distribution in which scores
+        As well as telling us about the accuracy of the mean                                          close to the mean are very frequent but scores further
+        as a model of our data set, the variance and standard                                         from the mean become increasingly infrequent. The main
+        deviation also tell us about the shape of the distribu-                                       message is that as the standard deviation gets larger, the
+        tion of scores. As such, they are measures of dispersion                                      distribution gets fatter. This can make distributions look
+        like those we encountered in section 1.7.3. If the mean                                       platykurtic or leptokurtic when, in fact, they are not.
+
+
+        FIGURE 2.6                                                 Large Standard Deviation                                                        Small Standard Deviation
+                                              200                                                                              200
+        Two distributions
+                                              180                                                                              180
+        with the same
+                                              160                                                                              160
+        mean, but
+                                              140                                                                              140
+        large and
+
+                                  Frequency                                                                        Frequency
+                                              120                                                                              120
+        small standard                        100                                                                              100
+        deviations                             80                                                                               80
+                                               60                                                                               60
+                                               40                                                                               40
+                                               20                                                                               20
+                                                0                                                                                0
+                                                    0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95100                     0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95100
+                                                                              Score                                                                            Score
+
+
+
+
+                                 2.4.3.   Expressing the mean as a model 2
+                                The discussion of means, sums of squares and variance may seem a sidetrack from the ini-
+                                tial point about fitting statistical models, but it’s not: the mean is a simple statistical model
+
+
+
+
+02-Field_R-4368-Ch-02.indd 40                                                                                                                                                                       29/02/2012 3:36:19 PM
+

@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Efectele incalcarii sfericatii si testele post hoc</h2>
+  <p>Sectiunile 13.2.4 prezinta consecintele incalcarii sfericatii. Se discuta doua tipuri de F-ratio (F' si F'') si implicatiile pentru validitatea testelor. Se analizeaza si efectele asupra testelor post hoc (Jane Superbrain Box 13.1).</p>
+
+  <div class="definition-box">
+    <strong>F' vs. F''</strong>: F' foloseste termenul de eroare specific comparatiei si necesita sfericitate locala. F'' foloseste termenul de eroare total si necesita sfericitate generala. F' este cel folosit de obicei.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Recomandare pentru teste post hoc</strong>: Cand sfericitatea este incalcata, metoda Bonferroni este cea mai robusta in termeni de putere si control al erorii de tip I. Cand sfericitatea NU este incalcata, testul Tukey poate fi folosit.
+  </div>
+
+  <div class="definition-box">
+    <strong>Efectele incalcarii sfericatii</strong>: Pierdere de putere statistica si un F-ratio care nu poate fi comparat corect cu distributia F tabelata, ducand la concluzii eronate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Incalcarea sfericatii afecteaza atat testul F principal cat si testele post hoc. Boik (1981) a aratat ca si abateri mici de la sfericitate produc biasuri mari in testul F. Maxwell (1980) a demonstrat ca metoda Bonferroni este cea mai robusta pentru comparatii multiple in masuri repetate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Sfericitatea afecteaza mai ales testele univariate. Alternativele multivariat (MANOVA) nu necesita sfericitate dar au propria lor presupuneri si sunt mai putin puternice in esantioane mici. Metoda Bonferroni controleaza eroarea de tip I indiferent de sfericitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica, folositi intotdeauna Bonferroni pentru comparatii post hoc in masuri repetate, deoarece este robusta atat cand sfericitatea este satisfacuta cat si cand nu este. Testul Tukey este o optiune doar cand sfericitatea este clar satisfacuta.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                           465
+
+
+                                                                                                                      FIGURE 11.2
+                                                                                                                      The role of the
+                                                                          Total Variance in Libido
+                                                                                                                      covariate in
+                                                                                                                      ANCOVA (see text
+                                                                                                                      for details)
+
+                                                             Variance Explained                  Unexplained
+                                                                  by Viagra                       Variance
+
+
+
+
+                                                                          Total Variance in Libido
+
+
+
+
+                                                              Variance Explained                        Variance
+                                                                   by Viagra                           Explained by
+                                                                                                        Covariate
+
+
+
+
+                                                                           Total Variance in Libido
+
+
+
+
+                                                              Variance             Variance
+                                                                                                      Unexplained
+                                                              Explained           Explained by
+                                                                                                       Variance
+                                                              by Viagra            Covariate
+
+
+
+
+                When the covariate and the experimental effect (independent variable) are not independ-
+                ent, the treatment effect is obscured, spurious treatment effects can arise and at the very
+                least the interpretation of the ANCOVA is seriously compromised (Wildt & Ahtola, 1978).
+                   The problem of the covariate and treatment sharing variance is common and is ignored
+                or misunderstood by many people (Miller & Chapman, 2001). In a very readable review,
+                Miller and Chapman cite many situations in which people misapply ANCOVA, and I rec-
+                ommend reading this paper. To summarize the main issue, when treatment groups differ
+                on the covariate, putting the covariate into the analysis will not ‘control for’ or ‘balance
+                out’ those differences (Lord, 1967, 1969). This situation arises mostly when participants
+                are not randomly assigned to experimental treatment conditions. For example, anxiety and
+                depression are closely correlated (anxious people tend to be depressed) so if you wanted
+                to compare an anxious group of people against a non-anxious group on some task, the
+                chances are that the anxious group would also be more depressed than the non-anxious
+                group. You might think that by adding depression as a covariate into the analysis you can
+                look at the ‘pure’ effect of anxiety, but you can’t. This would be the situation in part C
+                of Figure 11.2; the effect of the covariate (depression) would contain some of the vari-
+                ance from the effect of anxiety. Statistically speaking all that we know is that anxiety and
+                depression share variance; we cannot separate this shared variance into ‘anxiety variance’
+                and ‘depression variance’, it will always just be ‘shared’. Another common example is if
+                you happen to find that your experimental groups differ in their ages. Placing age into the
+                analysis as a covariate will not solve this problem – it is still confounded with the experi-
+                mental manipulation. ANCOVA is not a magic solution to this problem.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 465                                                                                               28/02/2012 3:36:53 PM
+

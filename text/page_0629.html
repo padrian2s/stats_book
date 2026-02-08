@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Modelul multinivel pentru ANOVA factoriala cu masuri repetate</h2>
+  <p>Se prezinta specificarea modelului multinivel cu lme() pentru designul factorial. Se construiesc modele ierarhice: baseline, drinkModel, imageryModel, attitudeModel. Se compara folosind anova().</p>
+
+  <div class="highlight-box">
+    <strong>Modele multinivel ierarhice</strong>: Modelul de baza: attitude ~ 1, random = ~1|participant/drink/imagery. Predictori se adauga progresiv folosind update(). Compararea modelelor testeaza semnificanta fiecarui efect.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Se prezinta specificarea modelului multinivel cu lme() pentru designul factorial. Se construiesc modele ierarhice: baseline, drinkModel, imageryModel, attitudeModel. Se compara folosind anova().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Modelul de baza: attitude ~ 1, random = ~1|participant/drink/imagery. Predictori se adauga progresiv folosind update(). Compararea modelelor testeaza semnificanta fiecarui efect.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi update() pentru a adauga predictori eficient la modele existente. Aceasta evita rescrierea intregului model.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                                    267
+
+
+
+
+                                                                                               1000
+                                                                                                                                                          8
+
+                                                                                               8000
+
+                                                                                                                      7
+                                                                                               6000
+
+                                                                                      Deaths
+                                                                                                                      6
+                                                                                                                  5
+                                                                                               4000
+                                                                                                                  4
+                                 JANE SUPERBRAIN 7.1                                                          3
+                                                                                               2000
+                                                                                                              2
+                       The difference between residuals and                                               1
+                                influence statistics 3                                            0
+                                                                                                      0                   100    200      300    400     500
+                                                                                                                                Number of Pubs
+                In this section I describe two ways to look for cases that
+                might bias the model: residual and influence statistics.
+                To illustrate how these measures differ, imagine that             this line is still a significant fit to the data – do
+                the Mayor of London at the turn of the last century was           the regression analysis and see for yourself).
+                interested in how drinking affected mortality. London is              What’s interesting about these data is
+                divided up into different regions called boroughs, and so         when we look at the residuals and influence
+                he might measure the number of pubs and the number                statistics. The residual for case 8 is the second smallest:
+                of deaths over a period of time in eight of his boroughs.         this outlier produces a very small residual (most of the
+                The data are in a file called pubs.dat.                           non-outliers have larger residuals) because it sits very
+                    The scatterplot of these data reveals that without the        close to the line that has been fitted to the data. How can
+                last case there is a perfect linear relationship (the dashed      this be? Look at the influence statistics below and you’ll
+                straight line). However, the presence of the last case            see that they’re massive for case 8: it exerts a huge influ-
+                (case 8) changes the line of best fit dramatically (although      ence over the model.
+
+                           Residual       Cook’s Distance           Leverage (Hat Value)                      DFBeta (Intercept)                 DFBeta (Pubs)
+
+                1         −2495.34               0.21                          0.17                                         −509.62                      1.39
+                2         −1638.73               0.09                          0.16                                         −321.10                      0.80
+                3          −782.12               0.02                          0.15                                         −147.08                      0.33
+                4            74.49               0.00                          0.14                                           13.47                     −0.03
+                5           931.10               0.02                          0.14                                          161.47                     −0.27
+                6          1787.71               0.08                          0.13                                          297.70                     −0.41
+                7          2644.32               0.17                          0.13                                          422.68                     −0.44
+                8          −521.42             227.14                          0.99                                         3351.53                    −85.65
+
+                    As always when you see a statistical oddity, you             population for their business and the residents didn’t
+                should ask what was happening in the real world. The             consume all of their beer! Therefore, there was a mas-
+                last data point represents the City of London, a tiny            sive number of pubs.
+                area of only 1 square mile in the centre of London                  This illustrates that a case exerting a massive influ-
+                where very few people lived but where thousands of               ence can produce a small residual – so look at both. (I’m
+                commuters (even then) came to work and had lunch                 very grateful to David Hitchin for this example, and he in
+                in the pubs. Hence the pubs didn’t rely on the resident          turn got it from Dr Richard Roberts.)
+
+
+
+
+                7.7.1.1. Outliers and residuals 2
+                An outlier is a case that differs substantially from the main trend of the data (see Jane
+                Superbrain Box 4.1). Figure 7.9 shows an example of such a case in regression. Outliers
+
+
+
+
+07-Field_R-4368-Ch-07.indd 267                                                                                                                          29/02/2012 5:55:24 PM
+

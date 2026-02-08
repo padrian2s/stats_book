@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Testul Levene în R — Funcția leveneTest()</h2>
+
+  <p>Pagina arată cum se folosește funcția leveneTest() din pachetul car pentru a testa omogenitatea varianțelor.</p>
+
+  <div class="highlight-box">
+    <strong>Sintaxa leveneTest():</strong>
+    <code>leveneTest(rexam$exam, rexam$uni)</code>
+    — Primul argument: variabila de rezultat; Al doilea argument: variabila de grupare (trebuie să fie factor).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Opțiunea center:</strong>
+    <ul>
+      <li>Implicit: centrare pe mediană (ușor mai robustă)</li>
+      <li><code>leveneTest(rexam$exam, rexam$uni, center = "mean")</code> — centrare pe medie</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Funcția leveneTest() din pachetul car implementează testul Levene. Centrarea pe mediană (implicit) este preferată deoarece este mai robustă la deviații de la normalitate. Variabila de grupare trebuie să fie de tip factor — dacă nu este, convertiți-o cu factor().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testul Levene funcționează calculând devierile absolute ale fiecărui scor de la centrul grupului (mediană sau medie), apoi aplicând un test F (ANOVA) pe aceste devieri. Dacă devierile sunt similare între grupuri, varianțele sunt omogene.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Dacă testul Levene este semnificativ, folosiți corecția Welch pentru t-test (t.test cu var.equal = FALSE, care este de fapt implicit în R) sau Games-Howell pentru comparații post-hoc în ANOVA. Aceste corecții nu presupun omogenitatea varianțelor.</p>
+    </div>
+  </div>
+</div>

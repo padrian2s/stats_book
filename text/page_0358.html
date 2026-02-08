@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Pregatirea datelor si recodificarea factorilor cu relevel()</h2>
+  <p>Pagina arata cum se verifica si seteaza categoriile de referinta pentru factorii folositi in regresia logistica, si introduce functia glm().</p>
+
+  <div class="highlight-box">
+    <strong>Recodificarea factorilor:</strong> eelData$Cured &lt;- relevel(eelData$Cured, "Not Cured"); eelData$Intervention &lt;- relevel(eelData$Intervention, "No Treatment"). Astfel „Not Cured" si „No Treatment" devin categoriile de baza.
+  </div>
+  <div class="highlight-box">
+    <strong>R Commander:</strong> Data - Manage variables - Reorder factor levels. Se selecteaza factorul, se schimba ordinea numerelor pentru a seta categoria de referinta dorita.
+  </div>
+  <div class="highlight-box">
+    <strong>Regresia logistica ierarhica:</strong> Model 1: doar Intervention ca predictor. Model 2: Intervention + Duration. Permite evaluarea contributiei incrementale a fiecarui predictor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Setarea corecta a categoriei de referinta este esentiala: coeficientii modelului vor fi interpretati relativ la aceasta categorie. Regresia ierarhica permite testarea structurata a predictorilor -- mai intai cei teoretici, apoi cei noi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R importa text ca factori cu niveluri ordonate alfabetic. Categoria de baza influenteaza semnul si magnitudinea coeficientilor. Strategia ierarhica este aceeasi ca in regresia multipla din Capitolul 7.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati nivelurile cu levels(eelData$Cured). Alegeti categoria de referinta care face interpretarea intuitiva. Documentati alegerea in raportul de cercetare.</p>
+    </div>
+  </div>
+</div>

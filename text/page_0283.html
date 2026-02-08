@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Interpretarea Grafică a Interceptului și Pantei</h2>
+  <p>Pagina arată vizual cum interceptul și panta definesc o dreaptă, cu exemple de drepte cu aceleași intercepturi dar pante diferite, și invers.</p>
+  <div class="figure-box">
+    <strong>Figura 7.2</strong>: Două grafice: (1) Drepte cu același intercept dar pante diferite — toate pornesc din același punct pe axa verticală dar se îndreaptă în direcții/unghiuri diferite; (2) Drepte cu aceeași pantă dar intercepturi diferite — sunt paralele, deplasate vertical.
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretarea vizuală:</strong>
+    <ul>
+      <li><strong>Interceptul (b0):</strong> Unde dreapta „taie" axa verticală (la X = 0)</li>
+      <li><strong>Panta (b1):</strong> Cât de abruptă/înclinată este dreapta — unghiul ei</li>
+      <li>Pantă pozitivă = dreaptă ascendentă; pantă negativă = dreaptă descendentă</li>
+      <li>Pantă mare (absolut) = dreaptă abruptă; pantă mică = dreaptă aproape orizontală</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Vizualizarea este esențială pentru înțelegerea parametrilor regresiei. Interceptul deplasează dreapta vertical (sus/jos), iar panta o rotește (mai abruptă/mai plană). Două drepte paralele au aceeași pantă dar intercepturi diferite — aceasta va fi baza ANCOVA (compararea grupurilor cu ajustare pentru un covariant).</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Semnul pantei indică direcția relației (pozitivă/negativă), iar magnitudinea pantei indică puterea relației (cât de mult se schimbă Y per unitate de X). Interceptul oferă „punctul de plecare" al predicției. Împreună, b0 și b1 definesc complet modelul de regresie simplă.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Desenați întotdeauna dreapta de regresie pe scatterplot. ggplot2 face aceasta simplu: geom_smooth(method = "lm"). Vizualizarea vă ajută să: (1) verificați dacă modelul liniar este adecvat, (2) identificați observații influente, (3) comunicați rezultatele publicului non-tehnic.</p></div>
+  </div>
+</div>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="central-tendency">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tendinta Centrala — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="central-tendency"] {
+      --sim-primary: #6366f1;
+      --sim-primary-light: #e0e7ff;
+      --sim-primary-dark: #4f46e5;
+      --sim-gradient: linear-gradient(135deg, #312e81, #6366f1);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .insight-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: 0.9rem; color: #92400e; line-height: 1.5; }
+    .insight-box strong { color: #78350f; }
+    .click-hint { text-align: center; color: #9ca3af; font-size: 0.85rem; margin-top: 8px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../index.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Tendinta Centrala</h1>
+    <p class="sim-subtitle">Exploreaza media, mediana si modul — vizualizeaza cum outlier-ii afecteaza fiecare masura diferit</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Tendinta centrala descrie centrul unei distributii de date. Media aritmetica este sensibila la valori extreme (outlieri), mediana este rezistenta, iar modul indica valoarea cea mai frecventa. Adaugati puncte pe axa numerica prin click sau generati un set de date aleator.</p>
+    </div>
+
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Numar de puncte (generare): <span class="slider-val" id="n-val">30</span>
+        </label>
+        <input type="range" id="n-slider" min="10" max="100" step="5" value="30">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Pozitia outlier-ului: <span class="slider-val" id="outlier-val">150</span>
+        </label>
+        <input type="range" id="outlier-slider" min="100" max="300" step="5" value="150">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-primary" id="btn-outlier">Adauga outlier</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mean" style="color: #2563eb;">-</div>
+        <div class="stat-label">Media</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-median" style="color: #059669;">-</div>
+        <div class="stat-label">Mediana</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mode" style="color: #dc2626;">-</div>
+        <div class="stat-label">Modul</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">0</div>
+        <div class="stat-label">n</div>
+      </div>
+    </div>
+
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="400"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> Media</div>
+        <div class="legend-item"><div class="legend-color" style="background: #059669;"></div> Mediana</div>
+        <div class="legend-item"><div class="legend-color" style="background: #dc2626;"></div> Modul</div>
+        <div class="legend-item"><div class="legend-color" style="background: #6366f1;"></div> Punct de date</div>
+      </div>
+      <p class="click-hint">Faceti click pe zona de vizualizare pentru a adauga puncte de date</p>
+    </div>
+
+    <div id="insight-container"></div>
+
+    <h4 style="margin: 24px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Faceti click pe canvas sau apasati "Genereaza date" pentru a incepe.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const nSlider = document.getElementById('n-slider');
+    const outlierSlider = document.getElementById('outlier-slider');
+
+    let data = [];
+    let hasOutlier = false;
+    let animDots = [];
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randNormal(mu, sigma) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mu + sigma * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function calcMean(arr) { return arr.reduce((s, v) => s + v, 0) / arr.length; }
+
+    function calcMedian(arr) {
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
+    function calcMode(arr) {
+      const rounded = arr.map(v => Math.round(v));
+      const freq = {};
+      rounded.forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+      let maxFreq = 0, modes = [];
+      for (const v in freq) {
+        if (freq[v] > maxFreq) { maxFreq = freq[v]; modes = [Number(v)]; }
+        else if (freq[v] === maxFreq) { modes.push(Number(v)); }
+      }
+      if (maxFreq <= 1) return null;
+      return modes.length <= 3 ? modes : modes.slice(0, 3);
+    }
+
+    function getRange() {
+      if (data.length === 0) return { min: 0, max: 100 };
+      const min = Math.min(...data);
+      const max = Math.max(...data);
+      const margin = Math.max((max - min) * 0.1, 5);
+      return { min: min - margin, max: max + margin };
+    }
+
+    function draw() {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 60, right: 40, bottom: 50, left: 40 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const numberLineY = pad.top + plotH * 0.6;
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (data.length === 0) {
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '16px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Faceti click sau apasati "Genereaza date"', W / 2, H / 2);
+        updateStats();
+        return;
+      }
+
+      const range = getRange();
+      function toX(val) { return pad.left + ((val - range.min) / (range.max - range.min)) * plotW; }
+
+      // Number line
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, numberLineY);
+      ctx.lineTo(pad.left + plotW, numberLineY);
+      ctx.stroke();
+
+      // Tick marks
+      const tickStep = Math.pow(10, Math.floor(Math.log10((range.max - range.min) / 8)));
+      const niceStep = tickStep * (Math.ceil((range.max - range.min) / (8 * tickStep)));
+      const startTick = Math.ceil(range.min / niceStep) * niceStep;
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'center';
+      for (let v = startTick; v <= range.max; v += niceStep) {
+        const x = toX(v);
+        ctx.beginPath();
+        ctx.moveTo(x, numberLineY - 5);
+        ctx.lineTo(x, numberLineY + 5);
+        ctx.stroke();
+        ctx.fillText(Math.round(v).toString(), x, numberLineY + 22);
+      }
+
+      // Data points with jitter
+      const dotRadius = 6;
+      const sorted = [...data].sort((a, b) => a - b);
+      // Stack dots at similar positions
+      const stacks = {};
+      sorted.forEach(v => {
+        const key = Math.round(v);
+        if (!stacks[key]) stacks[key] = [];
+        stacks[key].push(v);
+      });
+
+      ctx.fillStyle = 'rgba(99, 102, 241, 0.7)';
+      ctx.strokeStyle = '#4f46e5';
+      ctx.lineWidth = 1;
+      data.forEach((v, i) => {
+        const key = Math.round(v);
+        const idx = stacks[key].indexOf(v);
+        // Remove first occurrence so duplicates get different y
+        if (idx !== -1) stacks[key].splice(idx, 1);
+        const stackLevel = stacks[key] ? data.filter((d, j) => j < i && Math.round(d) === key).length : 0;
+        const x = toX(v);
+        const y = numberLineY - dotRadius - 2 - stackLevel * (dotRadius * 2 + 2);
+        ctx.beginPath();
+        ctx.arc(x, y, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Recalculate stacks (they were mutated)
+      const mean = calcMean(data);
+      const median = calcMedian(data);
+      const mode = calcMode(data);
+
+      // Mean line (blue)
+      const meanX = toX(mean);
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(meanX, pad.top);
+      ctx.lineTo(meanX, numberLineY + 30);
+      ctx.stroke();
+      ctx.fillStyle = '#2563eb';
+      ctx.font = 'bold 13px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Media = ' + mean.toFixed(2), meanX, pad.top - 8);
+
+      // Median line (green)
+      const medianX = toX(median);
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(medianX, pad.top + 10);
+      ctx.lineTo(medianX, numberLineY + 30);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#059669';
+      ctx.fillText('Mediana = ' + median.toFixed(2), medianX, pad.top + 5);
+
+      // Mode line(s) (red)
+      if (mode) {
+        const modes = Array.isArray(mode) ? mode : [mode];
+        modes.forEach(m => {
+          const modeX = toX(m);
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(modeX, pad.top + 20);
+          ctx.lineTo(modeX, numberLineY + 30);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#dc2626';
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText('Mod = ' + m, modeX, pad.top + 22);
+        });
+      }
+
+      updateStats();
+      updateInsight(mean, median);
+    }
+
+    function updateStats() {
+      if (data.length === 0) {
+        document.getElementById('stat-mean').textContent = '-';
+        document.getElementById('stat-median').textContent = '-';
+        document.getElementById('stat-mode').textContent = '-';
+        document.getElementById('stat-n').textContent = '0';
+        return;
+      }
+      const mean = calcMean(data);
+      const median = calcMedian(data);
+      const mode = calcMode(data);
+      document.getElementById('stat-mean').textContent = mean.toFixed(2);
+      document.getElementById('stat-median').textContent = median.toFixed(2);
+      document.getElementById('stat-mode').textContent = mode ? (Array.isArray(mode) ? mode.join(', ') : mode) : 'N/A';
+      document.getElementById('stat-n').textContent = data.length;
+    }
+
+    function updateInsight(mean, median) {
+      const container = document.getElementById('insight-container');
+      if (!hasOutlier || data.length < 5) { container.innerHTML = ''; return; }
+      const diff = Math.abs(mean - median);
+      const direction = mean > median ? 'dreapta (pozitiv)' : 'stanga (negativ)';
+      container.innerHTML = '<div class="insight-box"><strong>Observatie:</strong> Outlier-ul a deplasat media cu ' + diff.toFixed(2) + ' unitati spre ' + direction + ', in timp ce mediana a ramas aproape neschimbata. Aceasta demonstreaza ca <strong>mediana este rezistenta la valori extreme</strong>, pe cand media este sensibila.</div>';
+    }
+
+    // Click to add data point
+    canvas.addEventListener('click', function(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const px = (e.clientX - rect.left) * scaleX;
+      const pad = { left: 40, right: 40 };
+      const plotW = canvas.width - pad.left - pad.right;
+      const range = getRange();
+      const val = range.min + ((px - pad.left) / plotW) * (range.max - range.min);
+      if (val >= range.min && val <= range.max) {
+        data.push(val);
+        addLog('Adaugat punct: ' + val.toFixed(2) + '. Total: ' + data.length + ' puncte.');
+        draw();
+      }
+    });
+
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      const n = parseInt(nSlider.value);
+      data = [];
+      hasOutlier = false;
+      for (let i = 0; i < n; i++) {
+        data.push(randNormal(50, 12));
+      }
+      addLog('Generate ' + n + ' puncte de date (distributie normala, media~50, SD~12).');
+      draw();
+    });
+
+    document.getElementById('btn-outlier').addEventListener('click', function() {
+      const outlierVal = parseInt(outlierSlider.value);
+      data.push(outlierVal);
+      hasOutlier = true;
+      addLog('Adaugat outlier la pozitia ' + outlierVal + '. Media va fi puternic influentata!');
+      draw();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      data = [];
+      hasOutlier = false;
+      nSlider.value = 30;
+      outlierSlider.value = 150;
+      document.getElementById('n-val').textContent = '30';
+      document.getElementById('outlier-val').textContent = '150';
+      document.getElementById('insight-container').innerHTML = '';
+      addLog('Simulatorul a fost resetat.');
+      draw();
+    });
+
+    nSlider.addEventListener('input', function() { document.getElementById('n-val').textContent = this.value; });
+    outlierSlider.addEventListener('input', function() { document.getElementById('outlier-val').textContent = this.value; });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

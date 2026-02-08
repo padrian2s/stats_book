@@ -1,0 +1,46 @@
+<div class="page-content">
+  <h2>Schema de codare dummy si interpretarea coeficientilor</h2>
+  <p>Pagina explica in detaliu cum functioneaza codarea dummy pentru fiecare grup si cum se interpreteaza coeficientii de regresie ca diferente intre medii.</p>
+
+  <div class="highlight-box">
+    <strong>Schema de codare (Tabelul 10.2)</strong>:
+    Placebo: high=0, low=0;
+    Doza mica: high=0, low=1;
+    Doza mare: high=1, low=0.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea coeficientilor</strong>:
+    b0 (interceptul) = media grupului placebo = X_placebo;
+    b2 = X_high - X_placebo (diferenta intre doza mare si placebo);
+    b1 = X_low - X_placebo (diferenta intre doza mica si placebo).
+  </div>
+
+  <div class="definition-box">
+    <strong>Grupul placebo (baza)</strong>: Cand high=0 si low=0, ecuatia devine libido_i = b0. Deci b0 = media grupului placebo.
+  </div>
+
+  <div class="definition-box">
+    <strong>Grupul doza mare</strong>: Cand high=1 si low=0, ecuatia devine libido_i = b0 + b2. Deci b2 = X_high - X_placebo.
+  </div>
+
+  <div class="definition-box">
+    <strong>Grupul doza mica</strong>: Cand high=0 si low=1, ecuatia devine libido_i = b0 + b1. Deci b1 = X_low - X_placebo.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Fiecare coeficient de regresie are o interpretare clara: b0 este media grupului de baza, iar ceilalti coeficienti sunt diferentele dintre mediile grupurilor si media grupului de baza. Aceasta este cea mai simpla forma de codare (codarea dummy), dar exista si alte scheme de codare numite contraste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Prin codarea dummy, transformam o variabila categorica cu k niveluri in k-1 variabile numerice. Interceptul (b0) este INTOTDEAUNA media categoriei de baza. Fiecare alt coeficient reprezinta diferenta dintre media grupului respectiv si media categoriei de baza. Contrastele (sectiunea 10.4.2) sunt scheme alternative de codare care testeaza ipoteze specifice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, factorii sunt codati automat cu codare dummy (tratament). Puteti verifica codarea cu contrasts(factor). Intelegerea acestui mecanism va permite sa interpretati corect output-ul lm() si sa intelegeti ce compara fiecare coeficient.</p>
+    </div>
+  </div>
+</div>

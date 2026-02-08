@@ -1,0 +1,62 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                           699
+
+
+                power to detect an effect, because it can detect whether groups differ along a combina-
+                tion of variables, whereas ANOVA can detect only if groups differ along a single variable
+                (see Jane Superbrain Box 16.1). For these reasons, MANOVA is preferable to conducting
+                several ANOVAs.
+
+
+
+                    16.3.1.   Words of warning 2
+                From my description of MANOVA it is probably looking like a pretty groovy little test that
+                allows you to measure hundreds of dependent variables and then just sling them into the
+                analysis. This is not the case. It is not a good idea to lump all of your dependent variables
+                together in a MANOVA unless you have a good theoretical or empirical basis for doing so.
+                I mentioned way back at the beginning of this book that statistical procedures are just a
+                way of number crunching and so even if you put rubbish into an analysis you will still reach
+                conclusions that are statistically meaningful, but are unlikely to be empirically meaningful.
+                In circumstances where there is a good theoretical basis for including some but not all of
+                your dependent variables, you should run separate analyses: one for the variables being
+                tested on a heuristic basis and one for the theoretically meaningful variables. The point to
+                take on board here is not to include lots of dependent variables in a MANOVA just because
+                you have measured them.
+
+
+
+                    16.3.2.   The example for this chapter 2
+                Throughout the rest of this chapter we’re going to use a single example to look at how
+                MANOVA works and then how to conduct one using R. Imagine that we were interested in
+                the effects of cognitive behaviour therapy (CBT) on obsessive compulsive disorder (OCD).
+                OCD is a disorder characterized by intrusive images or thoughts that the sufferer finds
+                abhorrent (in my case this might be the thought of someone carrying out a t-test on data
+                that are not normally distributed, but in normal people it could be something like imagin-
+                ing your parents have died). These thoughts lead the sufferer to engage in activities to neu-
+                tralize the unpleasantness of these thoughts (these activities can be mental, such as doing
+                a MANOVA in my head to make me feel better about the t-test thought, or physical, such
+                as touching the floor 23 times so that your parents won’t die). Now, we could compare a
+                group of OCD sufferers after CBT and after behaviour therapy (BT) with a group of OCD
+                sufferers who are still awaiting treatment (a no-treatment condition, NT).2 There are both
+                behavioural and cognitive elements to most psychopathologies. For example, in OCD if
+                someone had an obsession with germs and contamination, this disorder might manifest
+                itself in obsessive hand-washing and would influence not just how many times they actu-
+                ally wash their hands (behaviour), but also the number of times they think about washing
+                their hands (cognitions). If we are interested in seeing how successful a therapy is, it is not
+                enough to look only at behavioural outcomes (such as whether obsessive behaviours are
+                reduced); it is important to establish whether cognitions are being changed also. Hence,
+                in this example two dependent measures were taken: the occurrence of obsession-related
+                behaviours (Actions) and the occurrence of obsession-related cognitions (Thoughts).
+                These dependent variables were measured on a single day and so represent the number of
+                obsession-related behaviours/thoughts in a normal day.
+
+
+                2
+                 The non-psychologists out there should note that behaviour therapy works on the basis that if you stop the
+                maladaptive behaviours the disorder will go away, whereas cognitive therapy is based on the idea that treating the
+                maladaptive cognitions will stop the disorder.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 699                                                                                                       29/02/2012 6:33:24 PM
+

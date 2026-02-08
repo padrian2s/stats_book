@@ -1,0 +1,57 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                          87
+
+
+                Table 3.6       Some data with which to play
+
+                                                               No. of       Alcohol
+                 Name           Birth Date     Job            Friends       (units) Income (p.a.) Neuroticism
+                 Ben            03-Jul-1977    Lecturer             5             10       20,000             10
+                 Martin         24-May-1969    Lecturer             2             15       40,000             17
+                 Andy           21-Jun-1973    Lecturer             0             20       35,000             14
+                 Paul           16-Jul-1970    Lecturer             4             5        22,000             13
+                 Graham         10-Oct-1949    Lecturer             1             30       50,000             21
+                 Carina         05-Nov-1983    Student          10                25           5,000           7
+                 Karina         08-Oct-1987    Student          12                20          100             13
+                 Doug           16-Sep-1989    Student          15                16           3,000           9
+                 Mark           20-May-1973    Student          12                17       10,000             14
+                 Zoë            12-Nov-1984    Student          17                18           10             13
+
+
+
+
+                alcohol consumption (in units), their yearly income and how neurotic they were (higher
+                score is more neurotic). These data are in Table 3.6.
+
+
+                3.5.4.1.   Creating a string variable 1
+                The first variable in our data set is the name of the lecturer/student. This variable consists
+                of names; therefore, it is a string variable. We have seen how to create string variables
+                already: we use the c() function and list all values in quotations so that R knows that it is
+                string data. As such, we can create a variable called name as follows:
+                name<-c("Ben", "Martin",                  "Andy",       "Paul",    "Graham",     "Carina",   "Karina",
+                "Doug", "Mark", "Zoe")
+
+                  We do not need to specify the level at which this variable was measured (see section
+                1.5.1.2) because R will automatically treat it as nominal because it is a string variable, and
+                therefore represents only names of cases and provides no information about the order of
+                cases, or the magnitude of one case compared to another.
+
+
+
+                3.5.4.2.   Creating a date variable 1
+                Notice that the second column in our table contains dates (birth dates, to be exact). To
+                enter date variables into R we use much the same procedure as with a string variable, except
+                that we need to use a particular format, and we need to tell R that the data are dates if we
+                want to do any date-related computations. We can convert dates written as text into date
+                objects using the as.Date() function. This function takes strings of text, and converts them
+                into dates; this is important if you want to do things like subtract dates from one another.
+                For example, if you want to work out how old someone was when you tested him or her,
+                you could take the date on which they were tested and subtract from it the date they were
+                born. If you have not converted these objects from strings to date objects this subtraction
+                won’t work (see R’s Souls’ Tip 3.9).
+
+
+
+
+03-Field_R-4368-Ch-03.indd 87                                                                                            28/02/2012 3:24:38 PM
+

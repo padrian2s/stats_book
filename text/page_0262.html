@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Outputul Bootstrap — Intervalele de Încredere Bootstrap pentru Kendall Tau</h2>
+  <p>Pagina prezintă și interpretează outputul funcțiilor boot() și boot.ci() pentru corelația Kendall tau bootstrappată.</p>
+  <div class="highlight-box">
+    <strong>Output 6.7 — Bootstrap Kendall tau:</strong>
+    <ul>
+      <li>Valoarea originală: tau = -.300</li>
+      <li>Bias estimat: 0.001 (foarte mic)</li>
+      <li>Eroarea standard bootstrap: 0.098</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Intervalele de încredere bootstrap (95%):</strong>
+    <ul>
+      <li>Normal: (-0.493, -0.110)</li>
+      <li>Basic: (-0.496, -0.113)</li>
+      <li>Percentile: (-0.488, -0.105)</li>
+      <li>BCa: (-0.478, -0.094)</li>
+      <li>Niciunul nu traversează zero — concluzia rămâne valabilă</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Bootstrap-ul confirmă concluziile originale: toate cele patru tipuri de intervale de încredere sunt negative complet, ceea ce înseamnă că putem fi 95% încrezători că relația dintre creativitate și succes în minciună este negativă în populație. Bias-ul mic (0.001) indică că estimarea originală este stabilă.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>boot.ci() produce patru tipuri de intervale: Normal (presupune normalitate), Basic (diferența dintre estimare și quantile), Percentile (quantilele directe ale distribuției bootstrap) și BCa (corectat pentru bias și accelerare — cel mai recomandat). Dacă toate concordă, rezultatele sunt robuste.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Pentru raportare, se recomandă intervalul BCa (bias-corrected and accelerated) deoarece corectează pentru asimetria distribuției bootstrap. Dacă intervalele diferă substanțial între ele, aceasta sugerează probleme cu datele (ex. eșantion foarte mic sau distribuție foarte asimetrică).</p></div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                  627
+
+
+
+                                                                                                                  FIGURE 14.6
+                                                   100
+                                                                                                                  Graph of the
+                                                                                                                  interaction
+                                                                                                                  between looks and
+                                                                                                                  gender
+                                                       80
+
+
+
+
+                                 Mean Rating of Date
+                                                       60
+                                                                                                 Gender
+                                                                                                    Female
+                                                                                                    Male
+                                                       40
+
+
+
+
+                                                       20
+
+
+
+
+                                                        0
+
+                                                            Attractive      Average       Ugly
+                                                                         Attractiveness
+
+
+
+
+                14.6.6.1. Looks × gender interaction 1:
+                attractive vs. average, male vs. female 2
+                The first contrast for the looks × gender interaction term (AttractivevsAv:gender) compares
+                male and female ratings of attractive relative to average-looking dates. This contrast is
+                not significant, b = −1.5, t(36) = −0.44, p = .661. This result tells us that the increased
+                interest in attractive dates compared to average-looking dates found for men is not signifi-
+                cantly more than for women. So, in Figure 14.6 the slope of the blue line (men) between
+                the attractive dates and average dates is not steeper than the black line (females). We can
+                conclude that the preferences for attractive dates, compared to average-looking dates, are
+                similar for males and females.
+
+
+
+                14.6.6.2. Looks × gender interaction 2:
+                ugly vs. average, male vs. female 2
+                The second contrast (UglyvsAv:gender) compares male and female ratings of ugly relative
+                to average-looking dates. This contrast is not significant, b = −5.8, t(36) = −1.71, p = .096,
+                which suggests that the decreased interest in ugly dates compared to average-looking dates
+                found for male raters is not significantly different than for female raters. In Figure 14.6 the
+                slope of the blue line (men) between the ugly dates and average dates is not steeper than
+                the black line (females). We can conclude that the preferences for average-looking dates,
+                compared to ugly dates, are similar for males and females.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 627                                                                                           28/02/2012 3:44:17 PM
+

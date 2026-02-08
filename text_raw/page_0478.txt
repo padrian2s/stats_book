@@ -1,0 +1,60 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                             443
+
+
+                  A final method is to add a bootstrap to the trimmed mean method using t1waybt(). This
+                function has the general form:
+                t1waybt(dataFrame, tr = .2, alpha = .05, grp = c(x, y, …, z), nboot = 599)
+
+                which is the same as t1way() except that we have two additional options. The first is alpha,
+                which sets the Type I error rate. The default is .05, which is fairly standard, so unless you
+                want something different you don’t need to use this option. The second is nboot, which
+                specifies the number of bootstrap samples to be used. The default is 599, which, if any-
+                thing, you might want to increase (but it’s probably not necessary to use more than 2000).
+                As such, for an ANOVA of the Viagra data based on 20% trimmed means, with 599 boot-
+                strap samples, we execute:
+                t1waybt(viagraWide)
+
+                However, if we wanted, for example, a 5% trimmed mean with 2000 bootstrap samples
+                we would execute:
+                t1waybt(viagraWide, tr = .05, nboot = 2000)
+
+                If you execute the t1waybt() function with the default settings you will see Output 10.7,
+                which shows that, based on this robust test, there is not a significant difference in trimmed
+                mean libido scores across the three dose groups, Ft = 3, p = .089. In short, all three robust
+                methods suggest that dose does not have a significant impact on libido.
+
+
+
+                t1way() output                        med1way() output                   t1waybt() output
+                $TEST                                 $TEST                              $test
+                [1] 4.320451                          [1] 4.782879                       [1] 3
+
+                $nu1                                  $crit.val                          $p.value
+                [1] 2                                 [1] 5.472958                       [1] 0.0886076
+
+                $nu2                                  $p.value
+                [1] 7.943375                          [1] 0.07
+
+                $siglevel
+                [1] 0.05373847
+
+                Output 10.7
+
+
+
+
+                  10.6.7. Planned contrasts using R 2
+                To do planned comparisons in R we have to set the contrast attribute of our grouping vari-
+                able using the contrast() function and then re-create our ANOVA model using aov(). By
+                default, dummy coding is used, which was explained in section 10.2.3. We can see this if
+                we summarize our existing viagraModel using the summary.lm() function rather than sum-
+                mary(). By using summary.lm() we are asking for a summary of the parameters of the linear
+                model (rather than the overall ANOVA). Assuming you still have the viagraModel object (if
+                not, re-create it) execute this command:
+                summary.lm(viagraModel)
+
+
+
+
+10-Field_R-4368-Ch-10.indd 443                                                                                  29/02/2012 6:17:04 PM
+

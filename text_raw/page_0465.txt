@@ -1,0 +1,65 @@
+     430                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 1988). Holm’s method is very simple to explain. You begin by computing the p-value for
+                                 all of the pairs of groups in your data, you then order them from smallest to largest. We
+                                 assign each p in the list an index (I’ve labelled it j) that tells us where in the list it falls.
+                                 Table 10.7 shows this process: for the largest p we assign an index of 1, the next largest 2,
+                                 and so on until the smallest one, which will be indexed as the number of comparisons (k),
+                                 in this case 6. The critical value for a given comparison is the Type I error rate divided by
+                                 the index variable (j):
+
+                                              α
+                                    pcrit =
+                                              j
+
+
+                                 Starting from the smallest p-value, this means that you begin with the normal Bonferroni
+                                 correction because j = k for this first comparison. However, notice that in subsequent
+                                 comparisons we do not correct for every comparison made, instead we correct only for the
+                                 remaining comparisons. Unlike the standard Bonferroni correction, the critical value of p
+                                 gets bigger (and less conservative) for each comparison. The key idea behind this method
+                                 is it is stepped. This means that as long as a comparison is significant, we proceed to the
+                                 next one, but at the point that we encounter a non-significant comparison we stop and
+                                 assume that all remaining comparisons are non-significant also. In Table 10.7, we see a
+                                 significant difference between Ninja Turtle and Superman costumes (because .0000 is less
+                                 than .0083); therefore, we move onto the next one down and see a significant difference
+                                 between Superman and Hulk costumes (because .0014 is smaller than .01); therefore we
+                                 move down again but find a non-significant difference between Spiderman and Superman
+                                 costumes (because .0127 is larger than .0125); because of this non-significance we stop and
+                                 do not consider any further comparisons.
+                                    A more modern take on this kind of sequential approach to multiple comparisons is to
+                                 worry not about the familywise error rate, but to focus on the false discovery rate (FDR).
+                                 By focusing on the familywise error rate we are obsessing (in some people, literally) about
+                                 the possibility of making one or more Type I errors. The corresponding belief system can be
+                                 summed up as ‘if I make even one Type I error then my entire set of conclusions is mean-
+                                 ingless’. With a belief system like that it’s no wonder people look depressed when they’re
+                                 analysing data. Benjamini and Hochberg think about things differently. Their belief system
+                                 can be summed up as the rather more joyful ‘let’s try to estimate how many Type I errors
+                                 (or false discoveries) we have made’. The FDR is simply the proportion of falsely rejected
+                                 null hypotheses:
+
+                                                  number of falsely rejected null hypotheses
+                                    FDR =
+                                                   total number of rejected null hypotheses
+
+                                    As such, the FDR approach to multiple comparisons is less strict than Bonferroni-based
+                                 methods because it is concerned with keeping the FDR rather than the familywise error
+                                 rate under control. In Benjamini and Hochberg’s method (Benjamini & Hochberg, 1995,
+                                 2000) you start by computing the p-value for all of the pairs of groups in your data. You
+                                 then order them and, as with Holm’s method, index the order with the letter j (notice we
+                                 order them the opposite way around to Holm’s method). For each comparison you deem
+                                 it significant if the observed p is smaller than a critical value defined as:
+
+                                              j
+                                    pcrit =     α
+                                              k
+
+                                   Table 10.7 again shows this process. For the largest p-value we again have the normal
+                                 Bonferroni correction (i.e., α/k), for the other comparisons we use a more liberal criterion.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 430                                                                                                                  29/02/2012 6:16:56 PM
+

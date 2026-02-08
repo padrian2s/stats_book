@@ -1,0 +1,59 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                           499
+
+
+                we produced, but the chances of these recordings appearing on the companion website are
+                slim at best. Suffice it to say, you’d be hard pushed to recognize which Iron Maiden and
+                Queen songs we were trying to play. I try to comfort myself with the fact that we were only
+                14 or 15 at the time, but even youth does not excuse the depths of ineptitude to which
+                we sank. Still, we garnered a reputation for being too loud in school assembly and we
+                did a successful tour of our friends’ houses (much to their parents’ amusement I’m sure).
+                We even started to write a few songs (I wrote one called ‘Escape from Inside’, about the
+                film The Fly, that contained the wonderful rhyming couplet of ‘I am a fly, I want to die’:
+                genius!). The only thing that we did that resembled the activities of a ‘proper’ band was
+                to split up due to ‘musical differences’; these differences being that Malcolm wanted to
+                write 15-part symphonies about a boy’s journey to worship electricity pylons and discover
+                a mythical beast called the cuteasauros, whereas I wanted to write songs about flies and
+                dying (preferably both). When we could not agree on a musical direction the split became
+                inevitable. We could have tested empirically the best musical direction for the band by writ-
+                ing and performing two songs: Malcolm his 15-part symphony and me my 3-minute song
+                about a fly. If we played these songs to various people and measured their screams of agony
+                then we could ascertain the best musical direction to gain popularity. We have two variables
+                that predict screams: whether Malcolm or I wrote the song (songwriter), and whether the
+                song was a 15-part symphony or a song about a fly (song type). The one-way ANOVA that
+                we encountered in Chapter 10 cannot deal with two predictor variables – this is a job for
+                factorial ANOVA.
+
+
+
+                12.2. Theory of factorial ANOVA
+                (independent design) 2
+                In the previous two chapters we have looked at situations in which we’ve tried to test for
+                differences between groups when there has been a single independent variable (i.e., one
+                variable has been manipulated). However, at the beginning of Chapter 10 I said that one of
+                the advantages of ANOVA was that we could look at the effects of more than one independ-
+                ent variable (and how these variables interact). This chapter extends what we already know
+                about ANOVA to look at situations where there are two (or more) independent variables.
+                We’ve already seen in the previous chapter that it’s very easy to incorporate a second vari-
+                able into the ANOVA framework when that variable is a continuous variable (i.e., not split
+                into groups), but now we’ll move on to situations where there is a second independent vari-
+                able that has been systematically manipulated by assigning people to different conditions.
+
+
+
+                  12.2.1.   Factorial designs 2
+                In Chapters 10 and 11 we have looked at the effects of a single independent variable on
+                some outcome. However, independent variables often get lonely and want to have friends.
+                Scientists are obliging individuals and often put a second (or third) independent variable
+                into their designs to keep the others company. When an experiment has two or more inde-
+                pendent variables it is known as a factorial design (this is because, as we have seen, variables
+                are sometimes referred to as factors). There are several types of factorial design:
+
+                    MM   Independent factorial design: In this type of experiment there are several independent
+                         variables or predictors and each has been measured using different entities (between
+                         groups). We discuss this design in this chapter.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 499                                                                                     29/02/2012 6:31:18 PM
+

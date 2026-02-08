@@ -1,0 +1,71 @@
+                 GLOSSARY                                                                                                                        915
+
+
+                 Chi-square test: although this term           observations (e.g., the mean), the         Continuous variable: a variable that
+                   can apply to any test statistic having      confidence interval is a range of            can be measured to any level of
+                   a chi-square distribution, it generally     values around that statistic that are        precision. (Time is a continuous
+                   refers to Pearson’s chi-square              believed to contain, with a certain          variable, because there is in principle
+                   test of the independence of two             probability (e.g., 95%), the true value      no limit on how finely it could be
+                   categorical variables. Essentially          of that statistic (i.e., the population      measured.)
+                   it tests whether two categorical            value).                                    Cook’s distance: a measure of the
+                   variables forming a contingency           Confirmatory factor analysis (CFA):            overall influence of a case on a
+                   table are associated.                       a version of factor analysis in which        model. Cook and Weisberg (1982)
+                 Cocaine: the drug of choice at Sage.          specific hypotheses about structure          have suggested that values greater
+                   They inject it into their eyeballs, you     and relations between the latent             than 1 may be cause for concern.
+                   know.                                       variables that underlie the data are       Correlation coefficient: a measure
+                 Coefficient of determination: the             tested.                                      of the strength of association or
+                   proportion of variance in one variable    Confounding variable: a variable               relationship between two variables.
+                   explained by a second variable. It is       (that we may or may not have                 See Pearson’s correlation coefficient,
+                   the Pearson correlation coefficient         measured) other than the predictor           Spearman’s correlation coefficient,
+                   squared.                                    variables in which we’re interested          Kendall’s tau.
+                 Common variance: variance shared by           that potentially affects an outcome        Correlational research: a form of
+                   two or more variables.                      variable.                                    research in which you observe what
+                 Communality: the proportion of a            Console window: The main window                naturally goes on in the world without
+                   variable’s variance that is common          in R. This window contains the               directly interfering with it. This term
+                   variance. This term is used primarily       command line, which can be used              implies that data will be analysed so
+                   in factor analysis. A variable that         to type and execute commands, but            as to look at relationships between
+                   has no unique variance (or random           it is also the window in which text          naturally occurring variables rather
+                   variance) would have a communality          output from executed commands is             than making statements about cause
+                   of 1, whereas a variable that shares        displayed.                                   and effect. Compare with cross-
+                   none of its variance with any other       Content validity: evidence that the            sectional research and experimental
+                   variable would have a communality           content of a test corresponds to             research.
+                   of 0.                                       the content of the construct it was        Counterbalancing: a process of
+                 Complete separation: a situation in           designed to cover.                           systematically varying the order in
+                   logistic regression when the outcome      Contingency table: a table                     which experimental conditions are
+                   variable can be perfectly predicted         representing the cross-classification        conducted. In the simplest case of
+                   by one predictor or a combination           of two or more categorical variables.        there being two conditions (A and
+                   of predictors. Suffice it to say this       The levels of each variable are              B), counterbalancing simply implies
+                   situation makes your computer               arranged in a grid, and the number           that half of the participants complete
+                   have the equivalent of a nervous            of observations falling into each            condition A followed by condition B,
+                   breakdown: it’ll start gibbering,           category is noted in the cells of the        whereas the remainder do condition
+                   weeping and saying it doesn’t know          table. For example, if we took the           B followed by condition A. The aim
+                   what to do.                                 categorical variables of glossary            is to remove systematic bias caused
+                 Component matrix: general term for            (with two categories: whether an             by practice effects or boredom
+                   the structure matrix in R principal         author was made to write a glossary          effects.
+                   components analysis.                        or not), and mental state (with            Covariance: a measure of the ‘average’
+                 Compound symmetry: a condition that           three categories: normal, sobbing            relationship between two variables.
+                   holds true when both the variances          uncontrollably and utterly psychotic),       It is the average cross-product
+                   across conditions are equal (this           we could construct a table as                deviation (i.e., the cross-product
+                   is the same as the homogeneity              below. This instantly tells us that          divided by one less than the number
+                   of variance assumption) and the             127 authors who were made to                 of observations).
+                   covariances between pairs of                write a glossary ended up as               Covariance ratio (CVR): a measure
+                   conditions are also equal.                  utterly psychotic, compared to               of whether a case influences the
+                 Confidence interval: for a given              only 2 who did not write                     variance of the parameters in a
+                   statistic calculated for a sample of        a glossary.                                  regression model. When this ratio
+
+
+                                                                                               Glossary
+                                                                            Author made to write
+                                                                                                                 No glossary            Total
+                                                                                 glossary
+                                      Normal                                               5                           423               428
+                                      Sobbing uncontrollably                              23                            46                69
+                  Mental state
+                                      Utterly psychotic                                 127                               2              129
+                                      Total                                             155                            471               626
+
+
+
+
+22-Field-4368-Glossary.indd 915                                                                                                          28/02/2012 3:53:25 PM
+

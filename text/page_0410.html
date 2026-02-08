@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Introducerea datelor pentru t-test si R Commander</h2>
+  <p>Pagina arata cum se introduc datele pentru t-test-ul independent, formatul lung, si cum se ruleaza testul prin R Commander.</p>
+
+  <div class="highlight-box">
+    <strong>Introducerea datelor (format lung):</strong> Group &lt;- gl(2, 12, labels = c("Picture", "Real Spider")); Anxiety &lt;- c(30, 35, ...); spiderLong &lt;- data.frame(Group, Anxiety). gl() creaza un factor cu 2 niveluri, cate 12 participanti fiecare.
+  </div>
+  <div class="highlight-box">
+    <strong>t.test() accepta ambele formate:</strong> Optiunea paired = TRUE/FALSE determina tipul de test, indiferent de formatul datelor. R Commander insa cere format specific.
+  </div>
+  <div class="highlight-box">
+    <strong>R Commander:</strong> Statistics - Means - Independent samples t-test. Selectati Groups = Group, Response Variable = Anxiety. Two-sided, 95% CI. Nu faceti asumptia de variante egale (laisati default-ul).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Functia t.test() este flexibila si accepta date in orice format, iar parametrul paired = TRUE/FALSE determina tipul de test. R Commander este mai restrictiv si asteapta format lung pentru testul independent si format wide pentru cel dependent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>gl() = generate levels -- creaza un factor cu niveluri si repetitii specificate. data.frame() combina vectorii intr-un dataframe. Ipoteza este bilaterala (two-sided) decat daca aveti motive specifice pentru un test unilateral.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu bifati „Assume equal variances" in R Commander -- Welch's t-test este intotdeauna mai sigur. Daca schimbati nivelul de incredere de la .95 la .99, intervalul de incredere va fi mai larg dar mai conservator.</p>
+    </div>
+  </div>
+</div>

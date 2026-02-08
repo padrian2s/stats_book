@@ -1,0 +1,60 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                    881
+
+
+                logLik() for each model and then type ‘*−2’ to multiply by −2. To obtain the −2LL for
+                our two models, we would therefore type:
+                logLik(interceptOnly)*-2
+                logLik(randomInterceptOnly)*-2
+
+                The resulting output should reveal that the model with random intercepts has a −2LL of
+                2013.12 based on three degrees of freedom, whereas the model with only the intercept had
+                a −2LL of 19.05.47, based on two degrees of freedom. Therefore:
+
+
+                     χ 2change = 2013.12 − 1905.47 = 107.65
+                    dfchange = 3 − 2 = 1
+
+
+                If we look at the critical values for the chi-square statistic with 1 degree of freedom in
+                the Appendix, they are 3.84 (p < .05) and 6.63 (p < .01); therefore, this change is highly
+                significant.
+                   A simpler way to do much the same thing is to use the anova() function (section 7.8.4).
+                For these types of models, this function compares the change in −2LL without you hav-
+                ing to compute it and produces an exact significance for this change. The same caveats
+                as before apply: you should have used maximum likelihood and the models should be
+                nested (that is, models higher up the chain need to contain all of the effects that were
+                in models earlier in the chain). We can use this function as follows to compare our two
+                models:
+                anova(interceptOnly, randomInterceptOnly)
+
+                   The resulting Output 19.7 shows the fit indices for each model, but most important
+                shows the value of change in the −2LL, the likelihood ratio, that we computed above (we
+                can feel fairly smug that the value of 107.65 matches our earlier calculations). It also shows
+                the degrees of freedom for each model (so that we can verify that the change in degrees of
+                freedom is 1 as we previously calculated). Finally, it shows a p-value, which is highly signifi-
+                cant and verifies our earlier conclusion that it is important that we model the variability in
+                intercepts because when we do the fit of our model is significantly improved. The change
+                in the −2LL has a chi-square distribution, so we can report this statistic in the normal way,
+                χ2(1) = 107.65, p < .0001. We can conclude then that the intercepts vary significantly
+                across the different clinics. Multilevel madness must ensue.
+
+                Model df AIC    BIC   logLik    Test L.Ratio p-value
+                   1 2 2017.12 2024.36 -1006.56
+                   2 3 1911.47 1922.33 -952.73 1 vs 2 107.6517 <.0001
+                Output 19.7
+
+
+
+
+                  19.6.7.   Adding in fixed effects 3
+                We have seen that intercepts vary significantly across clinics. The model that we currently
+                have is this:
+
+                    QoL After Surgery ij = b0 j + εij
+                                          b0 j = b0 + u0 j
+
+
+
+
+19-Field_R-4368-Ch-19.indd 881                                                                                     29/02/2012 6:00:38 PM
+

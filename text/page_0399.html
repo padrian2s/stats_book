@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Ajustarea Loftus-Masson: Pasii 3-4 si factorul de ajustare</h2>
+  <p>Pagina continua procesul de ajustare a barelor de eroare pentru masuri repetate cu pasii 3 si 4.</p>
+
+  <div class="highlight-box">
+    <strong>Pasul 3 -- Factorul de ajustare:</strong> spiderWide$adj &lt;- grandMean - spiderWide$pMean. Diferenta intre media generala si media fiecarui participant. Valori pozitive = participanti mai putin anxiosi decat media; negative = mai anxiosi.
+  </div>
+  <div class="highlight-box">
+    <strong>Exemplu dataframe:</strong> picture=30, real=40, pMean=35.0, adj=8.5 (participant sub medie); picture=50, real=65, pMean=57.5, adj=-14.0 (participant peste medie).
+  </div>
+  <div class="highlight-box">
+    <strong>Pasul 4 -- Crearea valorilor ajustate:</strong> spiderWide$picture_adj &lt;- spiderWide$picture + spiderWide$adj; spiderWide$real_adj &lt;- spiderWide$real + spiderWide$adj. Scorurile originale + ajustarea elimina variabilitatea inter-individuala.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Factorul de ajustare egaizeaza participantii: dupa ajustare, media fiecarui participant peste conditii devine identica (43.50 = grand mean). Scorurile ajustate pastreaza diferentele intra-individuale (efectul experimental) dar elimina diferentele inter-individuale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Logica este simpla: daca un participant este in general mai anxios (pMean > grandMean), scadem din scorurile sale; daca este mai putin anxios, adaugam. Rezultatul: toti participantii au aceeasi medie generala, dar diferentele intre conditii raman intacte.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati ca mean(picture_adj) si mean(real_adj) sunt diferite (efectul experimental e pastrat), dar ca media per participant (picture_adj + real_adj)/2 este identica pentru toti = 43.50.</p>
+    </div>
+  </div>
+</div>

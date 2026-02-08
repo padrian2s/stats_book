@@ -1,0 +1,73 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                                   753
+
+
+
+                                                  1.00                                                                                     FIGURE 17.3
+                                                                                                                                           Example of a
+                                                                                 Talk 2
+                                                                                                                                           factor plot
+                                                  0.75                       Selfish
+                                                                                              Liar
+
+                                                  0.50
+
+
+                                                  0.25
+
+
+
+
+                                 Consideration
+                                                                                                                      Interest
+                                                                                                         Talk 1
+                                                  0.00
+                                                                                                                  Social Skills
+
+                                                 −0.25
+
+
+                                                 −0.50
+
+
+                                                 −0.75
+
+
+                                                 −1.00
+                                                     −1.00   −0.75   −0.50    −0.25 0.00       0.25   0.50    0.75      1.00
+                                                                                   Sociability
+
+
+                factor. Variables that have large coordinates on the same axis are assumed to measure dif-
+                ferent aspects of some common underlying dimension. The coordinate of a variable along
+                a classification axis is known as a factor loading. The factor loading can be thought of as the
+                Pearson correlation between a factor and a variable (see Jane Superbrain Box 17.1). From
+                what we know about interpreting correlation coefficients (see section 6.5.4.3) it should be
+                clear that if we square the factor loading we obtain a measure of the substantive impor-
+                tance of a particular variable to a factor.
+
+
+
+                  17.3.2.   Mathematical representation of factors 2
+                The axes drawn in Figure 17.3 are straight lines and so can be described mathematically
+                by the equation of a straight line. Therefore, factors can also be described in terms of this
+                equation.
+
+
+                                                                 SELF-TEST
+
+                                                                 ü What is the equation of a straight line?
+
+
+
+
+                  The following equation reminds us of the equation describing a linear model and then
+                applies this to the scenario of describing a factor:
+                    Yi = b1 X1i + b2 X 2i + … + bn X ni + εi
+
+                   Factori = b1 Variable1i + b2 Variable2i +…+ bn Variableni + εi                                                 (17.1)
+
+
+
+
+17-Field_R-4368-Ch-17.indd 753                                                                                                                    29/02/2012 5:58:50 PM
+

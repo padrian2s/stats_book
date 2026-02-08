@@ -1,0 +1,64 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                  791
+
+
+                  The command for an oblique rotation is very similar to that for an orthogonal rotation,
+                we just change the rotate option, from “varimax” to “oblimin”:
+                pc4 <- principal(raqData, nfactors = 4, rotate = "oblimin")
+                pc4 <- principal(raqMatrix, nfactors = 4, rotate = "oblimin")
+
+                The first command is to run the analysis from the raw data and the second is if you’re using
+                the correlation matrix. In both cases the commands create a model called pc4 that is the
+                same as the model pc2 except that we have used oblimin rotation on the model. As with the
+                previous model, we can look at the factor loadings from this model in a nice easy-to-digest
+                format by executing:
+                print.psych(pc4, cut = 0.3, sort = TRUE)
+
+                  The output from this analysis is shown in Output 17.10. The same four factors seem to
+                have emerged although they are in a different order. Factor 1 seems to represent fear of
+                computers, factor 2 represents fear of peer evaluation, factor 3 represents fear of statistics
+                and factor 4 represents fear of mathematics.
+                Principal Components Analysis
+                Call: principal(r = raqData, nfactors = 4, rotate = "oblimin")
+                Standardized loadings based upon correlation matrix
+                    item   TC1   TC4   TC3    TC2   h2   u2
+                Q06    6 0.87                     0.65 0.35
+                Q18   18 0.70                     0.60 0.40
+                Q07    7 0.64                     0.55 0.45
+                Q13   13 0.64                     0.54 0.46
+                Q10   10 0.57                     0.33 0.67
+                Q14   14 0.57                     0.49 0.51
+                Q12   12 0.45         0.43        0.51 0.49
+                Q15   15 0.40                     0.38 0.62
+                Q08    8        0.90              0.74 0.26
+                Q11   11        0.78              0.69 0.31
+                Q17   17        0.78              0.68 0.32
+                Q20   20              0.71        0.48 0.52
+                Q21   21              0.60        0.55 0.45
+                Q03    3             -0.51        0.53 0.47
+                Q04    4              0.41        0.47 0.53
+                Q16   16              0.41        0.49 0.51
+                Q01    1        0.33 0.40         0.43 0.57
+                Q05    5              0.34        0.34 0.66
+                Q22   22                    0.65 0.46 0.54
+                Q09    9                    0.63 0.48 0.52
+                Q23   23                    0.61 0.41 0.59
+                Q02    2             -0.36 0.51 0.41 0.59
+                Q19   19             -0.35 0.38 0.34 0.66
+
+                                TC1 TC4 TC3 TC2
+                SS loadings    3.90 2.88 2.94 1.85
+                Proportion Var 0.17 0.13 0.13 0.08
+                Cumulative Var 0.17 0.29 0.42 0.50
+
+                 With factor correlations of
+                      TC1   TC4   TC3   TC2
+                TC1 1.00 0.44 0.36 -0.18
+                TC4 0.44 1.00 0.31 -0.10
+                TC3 0.36 0.31 1.00 -0.17
+                TC2 -0.18 -0.10 -0.17 1.00
+
+
+
+
+17-Field_R-4368-Ch-17.indd 791                                                                                   29/02/2012 5:59:03 PM
+

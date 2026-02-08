@@ -1,0 +1,60 @@
+     204                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                    R packages used in this chapter
+                                     car                                         psych
+                                     ggplot2                                     Rcmdr
+                                     pastecs
+
+
+                                    R functions used in this chapter
+                                     abs()                                       qplot()
+                                     by()                                        rowMeans()
+                                     cbind()                                     rowSums()
+                                     describe()                                  round()
+                                     dnorm()                                     shapiro.test()
+                                     ifelse()                                    source()
+                                     is.na()                                     sqrt()
+                                     leveneTest()                                stat.desc()
+                                     log()                                       stat_function()
+                                     log10()                                     tapply()
+
+
+                                    Key terms that I’ve discovered
+                                     Bootstrap                                   Normally distributed data
+                                     Hartley’s Fmax                              Parametric test
+                                     Heterogeneity of variance                   Q-Q plot
+                                     Homogeneity of variance                     Quantile
+                                     Independence                                Robust test
+                                     Interval data                               Shapiro–Wilk test
+                                     Levene’s test                               Transformation
+                                     Log                                         Trimmed mean
+                                     M-estimator                                 Variance ratio
+
+
+                                 Smart Alex’s tasks
+                                    MM   Task 1: Using the ChickFlick.dat data from Chapter 4, check the assumptions of
+                                         normality and homogeneity of variance for the two films (ignore gender): are the
+                                         assumptions met? 1
+                                    MM   Task 2: Remember that the numeracy scores were positively skewed in the RExam.
+                                         dat data (see Figure 5.5)? Transform these data using one of the transformations
+                                         described in this chapter: do the data become normal? 2
+                                 Answers can be found on the companion website.
+
+
+                                 Further reading
+                                 Tabachnick, B. G., & Fidell, L. S. (2007). Using multivariate statistics (5th ed.). Boston: Allyn &
+                                    Bacon. (Chapter 4 is the definitive guide to screening data!)
+                                 Wilcox, R. R. (2005). Introduction to robust estimation and hypothesis testing (2nd ed.). Burlington,
+                                    MA: Elsevier. (Quite technical, but this is the definitive book on robust methods.)
+                                 Wright, D. B., London, K., & Field, A. P. (2011). Using bootstrap estimation and the plug-in principle
+                                    for clinical psychology data. Journal of Experimental Psychopathology, 2(2), 252–270. (A fairly
+                                    gentle introduction to bootstrapping in R.)
+
+
+
+
+05-Field_R-4368-Ch-05.indd 204                                                                                                                   29/02/2012 5:54:18 PM
+

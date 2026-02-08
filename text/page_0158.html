@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Obiecte Geometrice (Geoms) în ggplot2</h2>
+
+  <p>Pagina listează cele mai comune geom-uri disponibile în ggplot2 și explică rolul fiecăruia în crearea graficelor.</p>
+
+  <div class="definition-box">
+    <strong>Lista geom-urilor principale:</strong>
+    <ul>
+      <li><code>geom_bar()</code> — creează bare pentru proprietăți statistice</li>
+      <li><code>geom_point()</code> — afișează puncte de date (scatterplot)</li>
+      <li><code>geom_line()</code> — conectează punctele cu linii drepte</li>
+      <li><code>geom_smooth()</code> — adaugă o linie de ajustare (smoother)</li>
+      <li><code>geom_histogram()</code> — creează o histogramă</li>
+      <li><code>geom_boxplot()</code> — creează un boxplot (diagramă cutie-mustăți)</li>
+      <li><code>geom_text()</code> — adaugă text pe grafic</li>
+      <li><code>geom_density()</code> — creează un grafic de densitate</li>
+      <li><code>geom_errorbar()</code> — adaugă bare de eroare</li>
+      <li><code>geom_hline()</code> și <code>geom_vline()</code> — adaugă linii orizontale/verticale</li>
+    </ul>
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.6</strong>: Schema anatomiei unui grafic — Plot (produsul final) conține Layers (straturi), care conțin Geoms (bare, linii, puncte, text) cu Aesthetics (culoare, formă, dimensiune, locație).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Estetici obligatorii vs. opționale:</strong> Fiecare geom necesită cel puțin specificarea variabilelor de plotat (estetici obligatorii). Esteticile opționale (culoare, formă etc.) au valori implicite dar pot fi personalizate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Geom-urile sunt „cărămizile" din care se construiesc graficele în ggplot2. Fiecare geom corespunde unui tip de vizualizare: geom_point pentru scatterploturi, geom_bar pentru grafice cu bare, geom_histogram pentru histograme. Alegerea geom-ului potrivit depinde de tipul datelor și de mesajul pe care doriți să îl comunicați.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Fiecare geom are estetici obligatorii (de obicei variabilele x și y) și opționale (culoare, dimensiune, formă). Geom_smooth este deosebit de util deoarece ajustează automat o curbă prin date, permițând vizualizarea tendințelor generale. Geom_errorbar este esențial pentru prezentarea incertitudinii în graficele cu bare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Alegerea geom-ului depinde de tipul analizei: folosiți geom_point() pentru relații între variabile continue, geom_bar() pentru compararea mediilor între grupuri, geom_histogram() pentru distribuția unei variabile, și geom_boxplot() pentru compararea distribuțiilor. Combinarea mai multor geom-uri permite grafice informative complexe.</p>
+    </div>
+  </div>
+</div>

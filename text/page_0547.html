@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>ANOVA factoriala in R Commander si introducerea datelor</h2>
+  <p>Pagina prezinta utilizarea R Commander pentru ANOVA factoriala si incarcarea datelor din fisierul goggles.csv.</p>
+
+  <div class="highlight-box">
+    <strong>R Commander - Multi-way ANOVA</strong>: Statistics > Means > Multi-way ANOVA. Se selecteaza factorii (gender, alcohol) si variabila raspuns (attractiveness). Nu permite contraste planificate sau teste post hoc. Foloseste Tip II SS implicit.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Incarcarea datelor</strong>:
+    gogglesData &lt;- read.csv("goggles.csv", header=TRUE).
+    Nota: fisierul este CSV (comma-separated), nu tab-delimited. Se foloseste read.csv() in loc de read.delim().
+    Trei variabile: gender (text: Male/Female), alcohol (text: None/2 Pints/4 Pints), attractiveness (numeric).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Factori autodetectati</strong>: Deoarece gender si alcohol contin text (nu numere), R le detecteaza automat ca factori la import. Nu este necesara conversia manuala cu factor(). R ordoneaza nivelurile alfabetic: gender: Female, Male; alcohol: 2 Pints, 4 Pints, None.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Datele beer-goggles sunt stocate in format CSV cu variabile text pentru factori si o variabila numerica pentru VD. R detecteaza automat variabilele text ca factori, dar le ordoneaza alfabetic, ceea ce poate necesita reordonare manuala.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferenta intre read.csv() (pentru fisiere CSV) si read.delim() (pentru fisiere tab-delimited) este doar delimitatorul. Formatul datelor: format lung cu o coloana per variabila si un rand per observatie - acelasi format ca pentru ANOVA one-way, dar cu o coloana suplimentara pentru al doilea factor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Structura datelor: 48 randuri (8 per celula x 6 celule), 3 coloane. Primele 24 randuri sunt femei (8 none, 8 two pints, 8 four pints), urmatoarele 24 sunt barbati (aceeasi ordine). Verificati structura cu str(gogglesData) si levels(gogglesData$alcohol).</p>
+    </div>
+  </div>
+</div>

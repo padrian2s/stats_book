@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>ANOVA factoriala ca regresie - Extensia modelului liniar</h2>
+  <p>Pagina demonstreaza cum ANOVA factoriala este o extensie a modelului de regresie, cu variabile dummy pentru doi factori si termenul de interactiune.</p>
+
+  <div class="highlight-box">
+    <strong>Extensia modelului liniar</strong>:
+    Regresie multipla: Y_i = b0 + b1*X1_i + b2*X2_i + ... + epsilon_i;
+    ANOVA one-way: libido_i = b0 + b2*high_i + b1*low_i + epsilon_i;
+    ANOVA factoriala: attractiveness_i = b0 + b1*gender_i + b2*alcohol_i + b3*interaction_i + epsilon_i.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Codificarea variabilelor dummy (Tabelul 12.2)</strong>:
+    Gender: male=0, female=1;
+    Alcohol: none=0, 4 pints=1 (exemplu simplificat cu doar 2 niveluri);
+    Interactiune: gender * alcohol (produs al celor doua dummy).
+    Barbat, fara alcool: (0, 0, 0);
+    Barbat, 4 pints: (0, 1, 0);
+    Femeie, fara alcool: (1, 0, 0);
+    Femeie, 4 pints: (1, 1, 1).
+  </div>
+
+  <div class="definition-box">
+    <strong>Termenul de interactiune</strong>: In regresie, interactiunea A*B se obtine prin inmultirea variabilelor dummy ale lui A si B. De aceea interactiunea se scrie "gender x alcohol" - este literalmente produsul celor doua variabile in ecuatia de regresie.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>ANOVA factoriala este o regresie multipla cu variabile dummy si un termen de interactiune. Exemplul este simplificat la 2 niveluri de alcool (none, 4 pints) pentru a demonstra logica. Termenul de interactiune este produsul variabilelor dummy: ia valoarea 1 DOAR cand ambele conditii sunt "active" (femeie SI 4 pints).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interactiunea in regresie = produs al variabilelor. Aceasta este fundamentala: interactiunea "capteaza" efectul combinat al celor doi factori care nu este explicat de efectele principale individuale. O interactiune semnificativa inseamna ca efectul unui factor depinde de nivelul celuilalt factor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cu doi factori cu k si m niveluri, avem (k-1) + (m-1) + (k-1)(m-1) variabile dummy: efecte principale ale lui A, efecte principale ale lui B, si interactiunea A*B. In exemplul complet (3x2): 2 + 1 + 2 = 5 variabile dummy. R gestioneaza automat aceasta codificare.</p>
+    </div>
+  </div>
+</div>

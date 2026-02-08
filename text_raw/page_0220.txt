@@ -1,0 +1,60 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                                      185
+
+
+
+                  5.6.2.   Reporting the Shapiro–Wilk test 1
+                The test statistic for the Shapiro–Wilk test is denoted by W; we can report the results in
+                Output 5.5 in the following way:
+                    The percentage on the R exam, W = 0.96, p = .005, and the numeracy scores, W =
+                   
+                    0.92, p < .001, were both significantly non-normal.
+
+
+
+
+                                       CRAMMING SAM’S TIPS                          Normality tests
+
+
+
+                    ·	The Shapiro–Wilk test can be used to see if a distribution of scores significantly differs from a normal distribution.
+                    · If the Shapiro–Wilk test is significant (p-value less than .05) then the scores are significantly different from a normal
+                       distribution.
+                    · Otherwise, scores are approximately normally distributed.
+                    · Warning: In large samples this test can be significant even when the scores are only slightly different from a normal dis-
+                       tribution. Therefore, they should always be interpreted in conjunction with histograms, or Q-Q plots, and the values of skew
+                       and kurtosis.
+
+
+
+
+                5.7. Testing for homogeneity of variance 1
+                So far I’ve concentrated on the assumption of normally distributed data; however, at the
+                beginning of this chapter I mentioned another assumption: homogeneity of variance. This
+                assumption means that as you go through levels of one variable, the variance of the other
+                should not change. If you’ve collected groups of data then this means that the variance of
+                your outcome variable or variables should be the same in each of these groups. If you’ve
+                collected continuous data (such as in correlational designs), this assumption means that the
+                variance of one variable should be stable at all levels of the other variable. Let’s illustrate
+                this with an example. An audiologist was interested in the effects of loud concerts on peo-
+                ple’s hearing. So, she decided to send 10 people on tour with the loudest band she could
+                find, Motörhead. These people went to concerts in Brixton (London), Brighton, Bristol,
+                Edinburgh, Newcastle, Cardiff and Dublin and after each concert the audiologist measured
+                the number of hours after the concert that these people had ringing in their ears.
+                   Figure 5.6 shows the number of hours that each person had ringing in his or her ears
+                after each concert (each person is represented by a circle). The horizontal lines represent
+                the average number of hours that there was ringing in the ears after each concert and these
+                means are connected by a line so that we can see the general trend of the data. Remember
+                that for each concert, the circles are the scores from which the mean is calculated. Now, we
+                can see in both graphs that the means increase as the people go to more concerts. So, after
+                the first concert their ears ring for about 12 hours, but after the second they ring for about
+                15–20 hours, and by the final night of the tour, they ring for about 45–50 hours (2 days).
+                So, there is a cumulative effect of the concerts on ringing in the ears. This pattern is found
+                in both graphs; the difference between the graphs is not in terms of the means (which are
+                roughly the same), but in terms of the spread of scores around the mean. If you look at the
+                left-hand graph, the spread of scores around the mean stays the same after each concert
+
+
+
+
+05-Field_R-4368-Ch-05.indd 185                                                                                                               29/02/2012 5:54:07 PM
+

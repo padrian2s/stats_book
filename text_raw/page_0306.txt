@@ -1,0 +1,57 @@
+                CHAPTER 7 R E G R E SS I O N                                                                               271
+
+
+                influential then its DFFit should be zero – hence, we expect non-influential cases to have
+                small DFFit values.
+
+
+                7.7.1.3. A final comment on diagnostic statistics 2
+                There are a lot of diagnostic statistics that should be examined after a regression analysis,
+                and it is difficult to summarize this wealth of material into a concise conclusion. However,
+                one thing I would like to stress is a point made by Belsey, Kuh, and Welsch (1980) who
+                noted the dangers inherent in these procedures. The point is that diagnostics are tools that
+                enable you to see how good or bad your model is in terms of fitting the sampled data. They
+                are a way of assessing your model. They are not, however, a way of justifying the removal
+                of data points to effect some desirable change in the regression parameters (e.g., deleting a
+                case that changes a non-significant b-value into a significant one). Stevens (2002, p. 135),
+                as ever, offers excellent advice:
+                    If a point is a significant outlier on Y, but its Cook’s distance is < 1, there is no real
+                    need to delete that point since it does not have a large effect on the regression analysis.
+                    However, one should still be interested in studying such points further to understand
+                    why they did not fit the model.
+
+
+
+                  7.7.2. Assessing the regression model II: generalization 2
+                When a regression analysis is done, an equation can be produced that is correct for the
+                sample of observed values. However, in the social sciences we are usually interested in gen-
+                eralizing our findings outside the sample. So, although it can be useful to draw conclusions
+                about a particular sample of people, it is usually more interesting if we can then assume
+                that our conclusions are true for a wider population. For a regression model to generalize
+                we must be sure that underlying assumptions have been met, and to test whether the model
+                does generalize we can look at cross-validating it.
+
+
+                7.7.2.1. Checking assumptions 2
+                To draw conclusions about a population based on a regression analysis done on a sample,
+                several assumptions must be true (see Berry, 1993):
+
+                    MM   Variable types: All predictor variables must be quantitative or categorical (with
+                         two categories), and the outcome variable must be quantitative, continuous and
+                         unbounded. By ‘quantitative’ I mean that they should be measured at the interval
+                         level and by ‘unbounded’ I mean that there should be no constraints on the variability
+                         of the outcome. If the outcome is a measure ranging from 1 to 10 yet the data col-
+                         lected vary between 3 and 7, then these data are constrained.
+                    MM   Non-zero variance: The predictors should have some variation in value (i.e., they do
+                         not have variances of 0).
+                    MM   No perfect multicollinearity: There should be no perfect linear relationship between
+                         two or more of the predictors. So, the predictor variables should not correlate too
+                         highly (see section 7.7.2.4).
+                    MM   Predictors are uncorrelated with ‘external variables’: External variables are variables
+                         that haven’t been included in the regression model which influence the outcome
+
+
+
+
+07-Field_R-4368-Ch-07.indd 271                                                                                     29/02/2012 5:55:24 PM
+

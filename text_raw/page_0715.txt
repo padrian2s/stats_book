@@ -1,0 +1,61 @@
+     680                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 This command does the Kruskal–Wallis test on sperm scores predicted from the soya group
+                                 to which a person belonged. Note that we have executed the command directly, without
+                                 creating a model, which is fine because we don’t really need to use the output of the func-
+                                 tion for any reason other than interpretation.
+                                    To interpret the Kruskal–Wallis test, it is useful to obtain the mean rank for each group.
+                                 We can do this by adding a variable called Ranks to the dataframe with the rank() function:
+                                 soyaData$Ranks<-rank(soyaData$Sperm)
+
+                                 This command creates a variable Ranks in the soyaData dataframe that is the ranks for
+                                 the variable Sperm. We can then obtain the mean rank for each group using the by() and
+                                 mean() functions:
+                                 by(soyaData$Ranks, soyaData$Soya, mean)
+
+
+
+
+                                  15.6.5.   Output from the Kruskal–Wallis test 1
+                                 Output 15.10 shows the test statistic, H, for the Kruskal–Wallis test (although R labels it
+                                 chi-squared, because of its distribution, rather than H), its associated degrees of freedom (in
+                                 this case we had 4 groups so the degrees of freedom are 4 − 1, or 3) and the significance.
+                                 The crucial thing to look at is the significance value, which is .034; because this value is
+                                 less than .05 we could conclude that the amount of soya meals eaten per week does sig-
+                                 nificantly affect sperm counts. Like a one-way ANOVA, though, this test tells us only that
+                                 a difference exists; it doesn’t tell us exactly where the differences lie. One way to get an
+                                 idea is to look at the mean ranks (Output 15.11). These show that the ranks were lowest
+                                 (27.35) in the group that had seven soya meals per week, but fairly similar in the other
+                                 three groups, which implies that any differences might be between the seven soya meals
+                                 group and the other three groups.
+
+                                        Kruskal-Wallis rank sum test
+                                 data: Sperm by Soya
+                                 Kruskal-Wallis chi-squared = 8.6589, df = 3, p-value = 0.03419
+                                 Output 15.10
+                                 soyaData$Soya: No Soya Meals
+                                 [1] 46.35
+                                 -------------------------------------------------------------------
+                                 soyaData$Soya: 1 Soya Meal
+                                 [1] 44.15
+                                 -------------------------------------------------------------------
+                                 soyaData$Soya: 4 Soya Meals
+                                 [1] 44.15
+                                 -------------------------------------------------------------------
+                                 soyaData$Soya: 7 Soya Meals
+                                 [1] 27.35
+                                 Output 15.11
+
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Use ggplot2 to draw a boxplot of these data
+
+
+
+
+15-Field_R-4368-Ch-15.indd 680                                                                                                              29/02/2012 6:32:46 PM
+

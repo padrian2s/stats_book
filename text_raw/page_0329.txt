@@ -1,0 +1,59 @@
+     294                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  7.9.5. Checking assumptions about the residuals 2
+                                 As a final stage in the analysis, you should visually check the assumptions that relate to
+                                 the residuals (or errors). For a basic analysis it is worth plotting the standardized residual
+                                 (y-axis) against the predicted value (x-axis), because this plot is useful to determine whether
+                                 the assumptions of random errors and homoscedasticity have been met. If we wanted to
+                                 produce high-quality graphs for publication we would use ggplot2() – see R’s Souls’ Tip
+                                 7.3. However, if we’re just looking at these graphs to check our assumptions, we’ll use the
+                                 simpler (but not as nice) plot() and hist() functions.
+                                    The first useful graph is a plot of fitted values against residuals. This should look like
+                                 a random array of dots evenly dispersed around zero. If this graph funnels out, then the
+                                 chances are that there is heteroscedasticity in the data. If there is any sort of curve in this
+                                 graph then the chances are that the data have violated the assumption of linearity. Figure
+                                 7.15 shows several examples of plots of standardized predicted values against standard-
+                                 ized residuals. The top left panel shows a situation in which the assumptions of linearity
+                                 and homoscedasticity have been met. The top right panel shows a similar plot for a data
+                                 set that violates the assumption of homoscedasticity. Note that the points form the shape
+                                 of a funnel so they become more spread out across the graph. This funnel shape is typical
+                                 of heteroscedasticity and indicates increasing variance across the residuals. The bottom
+                                 left panel shows a plot of some data in which there is a non-linear relationship between
+                                 the outcome and the predictor. This pattern is shown up by the residuals. There is a clear
+                                 curvilinear trend in the residuals. Finally, the bottom right panel illustrates a situation in
+                                 which the data not only represent a non-linear relationship, but also show heteroscedas-
+                                 ticity. Note first the curved trend in the data, and then also note that at one end of the
+                                 plot the points are very close together whereas at the other end they are widely dispersed.
+                                 When these assumptions have been violated you will not see these exact patterns, but
+                                 hopefully these plots will help you to understand the types of anomalies you should look
+                                 out for.
+                                    It is easy to get this plot in R: we can simply enter the name of the regression model into
+                                 the plot() function. One of the clever things about R is that when you ask it to perform an
+                                 action on something, it looks at what that something is before it decides what to do. For
+                                 example, when we ask R to summarize something, using summary(x), if x is a continuous
+                                 variable it will give the mean, but if x is a factor (categorical) variable, it will give counts.
+                                 And if x is a regression model, it gives the parameters, R2, and a couple of other things. The
+                                 same happens when we use plot(). When you specify a regression model in the plot() func-
+                                 tion, R decides that you probably want to see four plots – the first of which is the residuals
+                                 plotted against the fitted values.
+                                    This plot is shown in Figure 7.16; compare this plot to the examples shown in Figure
+                                 7.15. Hopefully, it’s clear to you that the graph for the residuals in our album sales model
+                                 shows a fairly random pattern, which is indicative of a situation in which the assumptions
+                                 of linearity, randomness and homoscedasticity have been met.
+                                    The second plot that is produced by the plot() function is a Q-Q plot, which shows
+                                 up deviations from normality (see Chapter 5). The straight line in this plot represents
+                                 a normal distribution, and the points represent the observed residuals. Therefore, in
+                                 a perfectly normally distributed data set, all points will lie on the line. This is pretty
+                                 much what we see for the record sales data (Figure 7.17, left-hand side). However,
+                                 next to the normal probability plot of the record sales data is an example of a plot for
+                                 residuals that deviate from normality. In this plot, the dots are very distant from the
+                                 line (at the extremes), which indicates a deviation from normality (in this particular
+                                 case skew).
+
+
+
+
+07-Field_R-4368-Ch-07.indd 294                                                                                                                29/02/2012 5:55:32 PM
+

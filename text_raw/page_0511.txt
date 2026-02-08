@@ -1,0 +1,65 @@
+     476                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+         (Continued)
+
+           Type II sums of squares are somewhere in between               the effect of any interactions involving the main effect
+       Type I and III in that all effects are evaluated taking into       under consideration. Therefore, variance from a main
+       consideration all other effects in the model except for            effect is not ‘lost’ to any interaction terms containing
+       higher-order effects that include the effect being evaluated.      that effect. If you are interested in main effects and do
+       In our example, this would mean that the effect of dose            not predict an interaction between your main effects
+       would be evaluated after the effect of partnerLibido (note         then these tests will be the most powerful. However, if
+       that unlike Type III sums of squares, the interaction term         an interaction is present, then Type II sums of squares
+       is not considered); similarly, the effect of partnerLibido         cannot reasonably evaluate main effects (because
+       would be evaluated after only the effect of dose. Finally,         variance from the interaction term is attributed to
+       because there is no higher-order interaction that includes         them). However, if there is an interaction then you
+       partnerLibido × dose, this effect would be evaluated               shouldn’t really be interested in main effects anyway.
+       after the effects of both dose and partnerLibido. In other         One advantage of Type II sums of squares is that they
+       words, for the highest-order term Type II and Type III sums        are not affected by the type of contrast coding used to
+       of squares are the same. Type IV sums of squares are               specify the predictor variables.
+       essentially the same as Type III but are designed for situa-     • Type III: Type III sums of squares tend to get used as
+       tions in which there are missing data.                             the default in many statistical packages. They have the
+           The obvious question is which type of sums of squares          advantage over Type IIs that when an interaction is pres-
+       should you use:                                                    ent, the main effects associated with that interaction are
+                                                                          still meaningful (because they are computed taking the
+       • Type I: Unless the variables are completely indepen-             interaction into account). Perversely, this advantage is
+         dent of each other (which is unlikely to be the case) then       a disadvantage too because it’s pretty silly to entertain
+         Type I sums of squares cannot really evaluate the true           ‘main effects’ as meaningful in the presence of an inter-
+         main effect of each variable. For example, if we enter           action. Type III sums of squares encourage people to do
+         partnerLibido first, its sums of squares are computed            daft things like get excited about main effects that are
+         ignoring dose; therefore any variance in libido that is          superseded by a higher-order interaction. Type III sums
+         shared by dose and partnerLibido will be attributed              of squares are preferable to other types when sample
+         to partnerLibido (i.e., variance that it shares with dose        sizes are unequal; however, they work only when pre-
+         is attributed solely to it). The sums of squares for dose        dictors are encoded with orthogonal contrasts.
+         will then be computed excluding any variance that has
+         already been ‘given over’ to partnerLibido. As such the             Hopefully, it should be clear that the main choice in
+         sums of squares won’t reflect the true effect of dose          ANOVA designs is between Type II and Type III sums of
+         because variance in libido that dose shares with part-         squares. The choice depends on your hypotheses and
+         nerLibido is not attributed to it because it has already       which effects are important in your particular situation. If
+         been ‘assigned’ to partnerLibido. Consequently, Type I         your main hypothesis is around the highest-order interac-
+         sums of squares tend not to be used to evaluate hypoth-        tion then it doesn’t matter which you choose (you’ll get the
+         eses about main effects and interactions because the           same results); if you don’t predict an interaction and are
+         order of predictors will affect the results.                   interested in main effects then Type II will be most power-
+       • Type II: If you’re interested in main effects then you         ful; and if you have an unbalanced design then use Type
+         should use Type II sums of squares. Unlike Type III            III. This advice is, of course, a simplified version of reality;
+         sums of squares, Type IIs give you an accurate picture         be aware that there is (often heated) debate about which
+         of a main effect because they are evaluated ignoring           sums of squares are appropriate to a given situation.
+
+
+
+
+                                   If we want Type I sums of squares, then in ANCOVA we enter the covariate(s) first, and
+                                 the independent variable(s) second. So, we would need to specify the model not as we did
+                                 above, but as:
+                                 viagraModel<-aov(libido ~ partnerLibido + dose, data = viagraData)
+
+                                 Note that the order of predictors in the model is the covariate (partnerLibido) followed
+                                 by the independent variable (dose), which means that the effect of dose is evaluated after
+                                 the effect of partnerLibido. If we specify the predictors in the opposite order we could get
+                                 completely different results (R’s Souls’ Tip 11.1).
+
+
+
+
+11-Field_R-4368-Ch-11.indd 476                                                                                                                28/02/2012 3:37:01 PM
+

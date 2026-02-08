@@ -1,0 +1,62 @@
+     576                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Witchetty Grub - Stick Insect == 0      -2.3750                              -5.3401            0.5901
+                                 Fish Eye - Kangaroo Testicle == 0       -0.1250                              -3.0901            2.8401
+                                 Witchetty Grub - Kangaroo Testicle == 0 1.5000                               -1.4651            4.4651
+                                 Witchetty Grub - Fish Eye == 0           1.6250                              -1.3401            4.5901
+                                 Output 13.6
+
+                                 Output 13.6 shows the results of the post hoc tests. We can see that the time to retch was
+                                 significantly longer after eating a stick insect compared to a kangaroo testicle (p = .004)
+                                 and a fish eye (p = .003) but not compared to a witchetty grub. The time to retch after
+                                 eating a kangaroo testicle was not significantly different to after eating a fish eyeball or
+                                 witchetty grub (both ps > .05). Finally, the time to retch was not significantly different after
+                                 eating a fish eyeball compared to a witchetty grub (p > .05).
+
+
+
+
+                                 CRAMMING SAM’S TIPS                          Repeated-measures ANOVA
+
+
+
+            • The one-way repeated-measures ANOVA compares several means, when those means have come from the same partici-
+              pants; for example, if you measured people’s statistical ability each month over a year-long course.
+            • There are several ways to do repeated-measures ANOVA. One is a conventional ANOVA approach using the ezANOVA() func-
+              tion; the other is to use a multilevel linear model using the lme() function.
+            • In repeated-measures ANOVA there is an additional assumption: sphericity. This assumption needs to be considered only
+              when you have three or more repeated-measures conditions. If you use the ezANOVA() function then test for sphericity using
+              Mauchly’s test. If the p-value is less than .05 then the assumption is violated. If the significance of Mauchly’s test is greater
+              than .05 then the assumption of sphericity has been met.
+            • If the assumption of sphericity has been met then use the p-value for the main ANOVA. If the assumption was violated then
+              read the p-value corrected using either the Greenhouse–Geisser (p[GG]) or Huynh–Feldt (p[HF]) estimate of sphericity (read
+              this chapter to find out the relative merits of the two procedures). If the p-value is less than .05 then the means of the groups
+              are significantly different.
+            • If you use lme() then you can forget about sphericity.
+            • For contrasts and post hoc tests, again look to the p-values to discover if your comparisons are significant (they will be if the
+              significance value is less than .05).
+
+
+
+
+                                  13.4.8.   Robust one-way repeated-measures ANOVA 3
+                                 As with the other ANOVAs we have encountered, Wilcox (2005) describes robust proce-
+                                 dures for conducting one-way repeated-measures ANOVA. To access these we need to again
+                                 load the WRS package (see section 5.8.4.). There are four functions that we will look at:
+                                     •   rmanova(): This performs one-way repeated-measures ANOVA on trimmed means.
+                                     •   rmmcp(): This performs post hoc tests for one-way repeated-measures design based
+                                         on trimmed means.
+                                     •   rmanovab(): This performs one-way repeated-measures ANOVA using a bootstrap
+                                         procedure.
+                                     •   pairdepb(): This performs post hoc tests for the above function.
+
+                                 These functions need the data to be in wide format rather than long (see Chapter 3).
+                                 However, the data were originally in this format so we can simply reuse these (remember
+                                 they are stored in an object called bushData). The data look like this:
+
+
+
+
+13-Field_R-4368-Ch-13.indd 576                                                                                                                          29/02/2012 5:51:00 PM
+

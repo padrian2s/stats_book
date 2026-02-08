@@ -1,0 +1,62 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                                       83
+
+
+
+
+                                R’s Souls’ Tip 3.5                The list() and cbind() functions 1
+
+
+                    Dataframes are not the only way to combine variables in R: throughout the book you will find us using the list()
+                    and cbind() functions to combine variables. The list() function creates a list of separate objects; you can imagine
+                    it as though it is your handbag (or manbag) but nicely organized. Your handbag contains lots of different objects:
+                    lipstick, phone, iPod, pen, etc. Those objects can be different, but that doesn’t stop them being collected into the
+                    same bag. The list() function creates a sort of bag into which you can place objects that you have created in R.
+                    However, it’s a well-organized bag and so objects that you place in it are given a number to indicate whether they
+                    are the first, second etc. object in the bag. For example, if we executed these commands:
+                    metallica<-list(metallicaNames, metallicaAges)
+
+                    instead of the data.frame() function from the chapter, we would create a R-like handbag called metallica that looks
+                    like this:
+                    [[1]]
+                    [1] "Lars" "James" "Kirk"                "Rob"
+                    [[2]]
+                    [1] 47 47 48 46
+
+                    Object [1] in the bag is the list of names, and object [2] in the bag is the list of ages.
+                       The function cbind() is used simply for pasting columns of data together (you can also use rbind() to combine
+                    rows of data together). For example, if we execute:
+                    metallica<-cbind(metallicaNames, metallicaAges)
+
+                    instead of the data.frame() function from the chapter, we would create a matrix called metallica that looks like this:
+                           metallicaNames metallicaAges
+                    [1,] "Lars"                   "47"
+                    [2,] "James"                  "47"
+                    [3,] "Kirk"                   "48"
+                    [4,] "Rob"                    "46"
+
+                    Notice that the end result is that the two variables have been pasted together as different columns in the same
+                    object. However, notice that the numbers are in quotes; this is because the variable containing names is text, so it
+                    causes the ages to be text as well. For this reason, cbind() is most useful for combining variables of the same type.
+                        In general, dataframes are a versatile way to store variables: unlike cbind(), data.frame() stores variables of
+                    different types together (trivia note: cbind() works by using the data.frame() function so they’re basically the same).
+                    Therefore, we tend to work with dataframes; however, we will use list() sometimes because some functions like to
+                    work with lists of variables, and we will sometimes use cbind() as a quick method for combining numeric variables.
+
+
+
+
+                  3.5.3.   Calculating new variables from exisiting ones 1
+                Although we’re not going to get into it too much here (but see Chapter 5), we can also
+                use arithmetic and logical operators to create new variables from existing ones. Table 3.5
+                overviews some of the basic operators that are used in R. As you can see, there are many
+                operations with which you will be familiar (but see R’s Souls’ Tip 3.6) that you can use on
+                variables: you can add them (using +), subtract them (using −), divide them (using /), and
+                multiply them (using *). We will encounter these and the others in the table as we progress
+                through the book. For now, though, we will look at a simple example to give you a sense
+                that dataframes are versatile frameworks for storing and manipulating data.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 83                                                                                                        28/02/2012 3:24:36 PM
+

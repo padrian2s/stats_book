@@ -1,0 +1,78 @@
+     296                                                                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  R’s Souls’ Tip 7.3                                      Publication-quality plots 2
+
+
+
+            The model that is produced by lm() is a type of data set, which has variables in it. One of those variables is the
+            predicted (or fitted) values for each case. It’s called fitted.values, and we can refer to it just like we refer to any
+            other variable, by using a $ sign: so, albumSales.3$fitted.values gives us the predicted values of the model
+            albumSales.3. We can save these values in our original dataframe just as we did for the other casewise diagnostic
+            variables by executing:
+            album2$fitted <- albumSales.3$fitted.values
+
+            We now have a new variable, fitted, in our original dataframe that contains the predicted values. We also have
+            the studentized residuals stored in the variable studentized.residuals. Using what we learnt in Chapters 4 and
+            5, we can therefore create publication-standard plots by using these two variables. For example, we could plot a
+            histogram of the studentized residuals by executing (see Chapter 5 for an explanation of this code):
+            histogram<-ggplot(album2, aes(studentized.residuals)) + opts(legend.position =
+            "none") + geom_histogram(aes(y = ..density..), colour = "black", fill = "white") +
+            labs(x = "Studentized Residual", y = "Density")
+            histogram + stat_function(fun = dnorm, args = list(mean = mean(album2$studentized.
+            residuals, na.rm = TRUE), sd = sd(album2$studentized.residuals, na.rm = TRUE)), colour
+            = "red", size = 1)
+
+            We could create a Q-Q plot of these values by executing:
+            qqplot.resid <- qplot(sample = album2$studentized.residuals, stat="qq") + labs(x =
+            "Theoretical Values", y = "Observed Values")
+
+            Finally, we could plot a scatterplot of studentized residuals against predicted values by executing:
+            scatter <- ggplot(album2, aes(fitted, studentized.residuals))
+            scatter + geom_point() + geom_smooth(method = "lm", colour = "Blue")+ labs(x = "Fitted
+            Values", y = "Studentized Residual")
+
+            The resulting graphs look like this:
+
+
+                                                                                         3                                                      3
+                                0.5
+
+
+
+
+                                                                                                                         Studentized Residual
+                                                                                         2                                                      2
+
+
+
+
+                                                                       Observed Values
+                                0.4
+                                                                                         1                                                      1
+
+                      Density
+                                0.3
+                                                                                         0                                                      0
+                                0.2
+                                                                                         −1                                               −1
+                                0.1
+                                                                                         −2                                               −2
+                                0.0
+                                       −2      −1   0    1    2    3                          −2   −1     0     1    2                              50   100   150 200 250        300
+                                            Studentized Residual                                Theoretical Values                                             Fitted Values
+
+
+
+
+                                         Another useful way to check whether the residuals deviate from a normal distribution
+                                      is to inspect the histogram of the residuals (or the standardized or studentized residuals).
+                                      We can obtain this plot easily using the hist() function. We simply place a variable name
+
+
+
+
+07-Field_R-4368-Ch-07.indd 296                                                                                                                                                                        29/02/2012 5:55:33 PM
+

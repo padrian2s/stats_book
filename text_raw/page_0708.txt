@@ -1,0 +1,59 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                                    673
+
+
+                middle of the week. Of course, to see the true effect of the morning after we would have
+                had to take measures of depression before the drugs were administered. This opposite
+                effect between groups of people is known as an interaction (i.e., you get one effect under
+                certain circumstances and a different effect under other circumstances) and we came across
+                this in Chapters 12–14.
+
+
+
+                  15.5.5.   Calculating an effect size 2
+                The effect size can be calculated in the same way as for the Wilcoxon rank-sum test (see the
+                equation in section 15.4.6); therefore, we can reuse the rFromWilcox() function. In both
+                the alcohol and ecstasy groups we had 20 observations (although we only used 10 people
+                and tested them twice, it is the number of observations, not the number of people, that is
+                important here). Therefore, we can get the effect sizes by inputting the model names and
+                the number of observations into the function:
+                rFromWilcox(alcoholModel, 20)
+                rFromWilcox(ecstasyModel, 20)
+
+                The resulting output is:
+                alcoholData$wedsBDI and alcoholData$sundayBDI Effect Size, r = -0.4450246
+
+                ecstasyData$wedsBDI and ecstasyData$sundayBDI Effect Size, r = -0.5649883
+
+                   For the alcohol group we find a medium to large change in depression when alcohol
+                is taken, r = −.45, which is between Cohen’s criteria of .3 and .5 for a medium and large
+                effect, respectively. For the ecstasy group, r = − .56, which represents a large change in
+                levels of depression when ecstasy is taken (it is above Cohen’s benchmark of .5).
+
+
+
+                  15.5.6.   Writing the results 1
+                For the Wilcoxon test, we need only report the significance of the test and preferably an
+                effect size. So, we could report something like:
+
+                    ✓ For ecstasy users, depression levels were significantly higher on Wednesday (Mdn =
+                      33.50) than on Sunday (Mdn = 17.50), p = .047, r = −.56. However, for alcohol users
+                      the opposite was true: depression levels were significantly lower on Wednesday (Mdn
+                      = 7.50) than on Sunday (Mdn = 16.0), p = .012, r = −.45.
+
+
+
+
+                                      CRAMMING SAM’S TIPS                         The Wilcoxon signed-rank test
+
+
+                    •	The Wilcoxon signed-rank test compares two conditions when the same participants take part in each condition and the
+                       resulting data violate an assumption of the dependent t-test.
+                    • Look at the p-value. If the value is less than .05 then the two groups are significantly different.
+                    • Report the significance value of the test and an effect size if possible. Also report the medians and their corresponding
+                       ranges (or draw a boxplot).
+
+
+
+
+15-Field_R-4368-Ch-15.indd 673                                                                                                           29/02/2012 6:32:39 PM
+

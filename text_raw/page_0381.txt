@@ -1,0 +1,63 @@
+     346                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            L a b c o a t L e n i ’ s R e a l Research 8.1           Mandatory suicide? 2
+
+
+            Lacourse, E., et al. (2001). Journal of Youth and Adolescence, 30, 321–332.
+
+            Although I have fairly eclectic tastes in music, my favourite kind of music is heavy metal. One thing that is mildly
+            irritating about liking heavy metal is that everyone assumes that you’re a miserable or aggressive bastard. When
+            not listening (and often while listening) to heavy metal, I spend most of my time researching clinical psychology:
+            I research how anxiety develops in children. Therefore, I was literally beside myself with excitement when a few
+            years back I stumbled on a paper that combined these two interests: Lacourse, Claes, and Villeneuve (2001) car-
+            ried out a study to see whether a love of heavy metal could predict suicide risk. Fabulous stuff!
+                 Eric Lacourse and his colleagues used questionnaires to measure several variables: suicide risk (yes or no),
+            marital status of parents (together or divorced/separated), the extent to which the person’s mother and father
+            were neglectful, self-estrangement/powerlessness (adolescents who have negative self-perceptions, are bored
+            with life, etc.), social isolation (feelings of a lack of support), normlessness (beliefs that socially disapproved
+            behaviours can be used to achieve certain goals), meaninglessness (doubting that school is relevant to gaining
+            employment) and drug use. In addition, the authors measured liking of heavy metal; they included the sub-gen-
+            res of classic (Black Sabbath, Iron Maiden), thrash metal (Slayer, Metallica), death/black metal (Obituary, Burzum)
+            and gothic (Marilyn Manson). As well as liking, they measured behavioural manifestations of worshipping these
+            bands (e.g., hanging posters, hanging out with other metal fans) and vicarious music listening (whether music
+            was used when angry or to bring out aggressive moods). They used logistic regression to predict suicide risk
+            from these predictors for males and females separately.
+                 The data for the female sample are in the file Lacourse et al. (2001) Females.dat. Labcoat Leni wants you
+            to carry out a logistic regression predicting Suicide_Risk from all of the predictors (forced entry). (To make
+            your results easier to compare to the published results, enter the predictors in the same order as in Table 3 in
+                        the paper: Age, Marital_Status, Mother_Negligence, Father_Negligence, Self_Estrangement,
+                        Isolation, Normlessness, Meaninglessness, Drug_Use, Metal, Worshipping, Vicarious). Create
+                        a table of the results. Does listening to heavy metal predict girls’ suicide? If not, what does?
+                            Answers are in the additional material on the companion website (or look at Table 3 in the original
+                        article).
+
+
+
+
+                                 8.9. Predicting several categories: multinomial
+                                 logistic regression 3
+                                                I mentioned earlier that it is possible to use logistic regression to predict
+               What do I do when                membership of more than two categories and that this is called multinomial
+             I have more than two
+                                                logistic regression. Essentially, this form of logistic regression works in the
+             outcome categories?
+                                                same way as binary logistic regression, so there’s no need for any additional
+                                                equations to explain what is going on (hooray!). The analysis breaks the out-
+                                                come variable down into a series of comparisons between two categories (which
+                                                helps explain why no extra equations are really necessary). For example,
+                                                if you have three outcome categories (A, B and C), then the analysis will con-
+                                                sist of two comparisons. The form that these comparisons take depends on
+                                                how you specify the analysis: you can compare everything against your first
+                                                category (e.g., A vs. B and A vs. C), or your last category (e.g., A vs. C and B
+                                 vs. C), or a custom category, for example category B (e.g., B vs. A and B vs. C). In practice,
+                                 this means that you have to select a baseline category. The important parts of the analysis
+                                 and output are much the same as we have just seen for binary logistic regression.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 346                                                                                                               29/02/2012 6:18:13 PM
+

@@ -1,0 +1,61 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                               481
+
+
+
+                  11.4.11.   Post hoc tests in ANCOVA 2
+                It is also possible to obtain post hoc tests as we did for ANOVA (see section 10.6.8).
+                However, because we want to test differences between the adjusted means, we can use only
+                the glht() function; the pairwise.t.test() function will not test the adjusted means. As such,
+                we are limited to using Tukey or Dunnett’s post hoc tests. Remember from Chapter 10 that
+                to use this function we enter our model (in this case the ANCOVA model) into it and then
+                use the summary() and confint() functions to see the post hoc tests in the console. For the
+                viagraModel, we could therefore execute:
+                postHocs<-glht(viagraModel, linfct = mcp(dose = "Tukey"))
+                summary(postHocs)
+                confint(postHocs)
+
+                  Output 11.6 shows the three comparisons (low dose vs. placebo, high dose vs. placebo,
+                high dose vs. low dose). Note that the estimate in each case is the difference between
+                the adjusted group means (Output 11.4): the estimate for the low dose vs. placebo is
+                4.71 − 2.93 = 1.78; for high dose vs. placebo it is 5.15 − 2.93 = 2.22; and for the low vs.
+                high is 5.15 − 4.71 = 0.44. The output also gives us the standard error associated with
+                the difference between adjusted means, the t-test (which is simply the difference between
+                means divided by the standard error), and its associated p-value. This output suggests sig-
+                nificant differences between the high-dose and placebo groups (t = 2.77, p < .05), but not
+                between the low-dose group and the placebo (t = 2.10, p = .12), and high-dose (t = 0.54, p =
+                .85) groups. The confidence intervals (Output 11.7) also confirm this conclusion because
+                they do not cross zero for the comparison of the high dose and placebo groups, which
+                means that the true difference between group means is likely not to be zero; conversely,
+                for the other contrasts the confidence intervals cross zero, implying that the true difference
+                between means could be zero.
+                                 Simultaneous Tests for General Linear Hypotheses
+
+                Multiple Comparisons of Means: Tukey Contrasts
+
+                Fit: aov(formula = libido ~ partnerLibido + dose, data = viagraData)
+
+                Linear Hypotheses:
+                                          Estimate Std. Error t value Pr(>|t|)
+                Low Dose - Placebo == 0     1.7857     0.8494   2.102   0.1088
+                High Dose - Placebo == 0    2.2249     0.8028   2.771   0.0264 *
+                High Dose - Low Dose == 0   0.4392     0.8112   0.541   0.8516
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                (Adjusted p values reported -- single-step method)
+                Output 11.6
+
+
+                                 Simultaneous Confidence Intervals
+
+                Multiple Comparisons of Means: Tukey Contrasts
+
+                Fit: aov(formula = libido ~ partnerLibido + dose, data = viagraData)
+
+                Quantile = 2.4856
+                95% family-wise confidence level
+
+
+
+
+11-Field_R-4368-Ch-11.indd 481                                                                                   28/02/2012 3:37:03 PM
+

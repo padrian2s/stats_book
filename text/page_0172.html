@@ -1,0 +1,43 @@
+<div class="page-content">
+  <h2>Crearea unui Scatterplot Simplu în ggplot2</h2>
+
+  <p>Pagina arată pas cu pas crearea unui scatterplot pentru relația dintre anxietatea la examen și performanță, cu adăugarea de etichete.</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.12</strong>: Conținutul dataframe-ului examData cu 5 variabile: Code (id participant), Revise (ore de studiu), Exam (nota procentuală), Anxiety (scor anxietate), Gender (gen).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 1 — Crearea obiectului grafic:</strong>
+    <code>scatter &lt;- ggplot(examData, aes(Anxiety, Exam))</code>
+    — Anxiety pe axa X, Exam pe axa Y.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 2 — Adăugarea punctelor:</strong>
+    <code>scatter + geom_point()</code>
+    — Creează scatterplotul cu puncte.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Pasul 3 — Adăugarea etichetelor:</strong>
+    <code>scatter + geom_point() + labs(x = "Exam Anxiety", y = "Exam Performance %")</code>
+    — Adaugă etichete informative pe axe.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Crearea unui scatterplot în ggplot2 este directă: definirea variabilelor în aes(), adăugarea geom_point() și personalizarea cu labs(). Funcția labs() înlocuiește etichetele implicite ale axelor (care sunt numele variabilelor) cu text mai descriptiv.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Variabilele Revise și Gender din dataframe nu sunt folosite deocamdată, dar vor fi utile mai târziu pentru grafice grupate. Acest exemplu arată cum selectăm doar variabilele relevante pentru analiza curentă prin specificarea lor în aes().</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Etichetele axelor trebuie să fie descriptive și să includă unitățile de măsură (ex. „%" pentru performanță). Etichetele implicite (numele variabilelor) sunt rar suficiente pentru prezentări sau publicații. Folosiți labs() pentru a face graficele auto-explicative.</p>
+    </div>
+  </div>
+</div>

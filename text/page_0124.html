@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Crearea variabilelor de codare / factori (Sectiunea 3.5.4.3)</h2>
+  <p>Variabilele de codare (factori) folosesc numere pentru a reprezenta grupuri. Functia factor() transforma numere in categorii cu etichete. Alternativ, gl() creeaza factori direct specificand numarul de niveluri si cazuri per nivel.</p>
+
+  <div class="highlight-box">
+    <strong>Crearea unui factor</strong>: (1) Introduceti codurile: job &lt;- c(1,1,1,1,1,2,2,2,2,2) sau job &lt;- c(rep(1,5), rep(2,5)). (2) Transformati in factor: job &lt;- factor(job, levels = c(1:2), labels = c("Lecturer", "Student")).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functia gl()</strong>: job &lt;- gl(2, 5, labels = c("Lecturer", "Student")) - creeaza direct un factor cu 2 niveluri, 5 cazuri per nivel, si etichetele specificate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Factorii sunt esentiali in R pentru analiza statistica - spun R ca variabila este categorica, nu continua. Functia rep() simplifica introducerea de date repetitive. Codurile numerice sunt arbitrare; etichetele dau sens datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>factor() necesita trei argumente: variabila, nivelurile (levels - valorile numerice folosite) si etichetele (labels - descrierile text). Ordinea etichetelor trebuie sa corespunda ordinii nivelurilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, levels(factor) arata nivelurile factorului. levels(factor) &lt;- c("noua_eticheta1", "noua_eticheta2") redenumeste nivelurile. Ordinea nivelurilor influenteaza ce grup este considerat referinta in analize.</p>
+    </div>
+  </div>
+</div>

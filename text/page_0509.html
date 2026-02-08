@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Ordinea conteaza - Sume de patrate Tip I vs. Tip III</h2>
+  <p>Pagina explica de ce ordinea predictorilor afecteaza rezultatele ANCOVA in R si introduce distinctia dintre sumele de patrate de Tip I si Tip III.</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 11.1 - Ordinea conteaza</strong>:
+    Model 1 (covariabila prima): libido ~ partnerLibido + dose -> partnerLibido: F=2.22, p=.149 (NS); dose: F=4.14, p=.027*;
+    Model 2 (dose prima): libido ~ dose + partnerLibido -> dose: F=2.77, p=.081 (NS); partnerLibido: F=4.96, p=.035*.
+    Rezultate OPUSE doar din cauza ordinii!
+  </div>
+
+  <div class="definition-box">
+    <strong>Sume de patrate de Tip I (secventiale)</strong>: Fiecare predictor este evaluat DUPA predictorii introdusi inaintea lui. Default-ul R. Ordinea conteaza: primul predictor primeste toata varianta partajata cu predictorii urmatori.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Solutia - Tip III sume de patrate</strong>:
+    Anova(covariateFirst, type="III") si Anova(doseFirst, type="III") produc ACELEASI rezultate:
+    partnerLibido: F=4.96, p=.035*; dose: F=4.14, p=.027*.
+    Functia Anova() din pachetul car (cu A mare!) calculeaza Tip II/III.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Aceasta pagina ilustreaza o capcana importanta in R: cu sume de patrate de Tip I (default), rezultatele depind de ordinea predictorilor. Solutia este utilizarea sumelor de patrate de Tip III prin functia Anova() din pachetul car, care evalueaza fiecare predictor controland pentru TOTI ceilalti predictori, indiferent de ordine.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Tip I: secventiale, ordinea conteaza, predictorul introdus primul "fura" varianta comuna. Tip III: fiecare predictor evaluat dupa toti ceilalti, ordinea NU conteaza. Atentie la diferenta: summary() pe un model aov() da Tip I; Anova() din car cu type="III" da Tip III. Functia Anova() cu A MARE este diferita de anova() cu a mic!</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Regula practica: folositi mereu Anova(model, type="III") pentru ANCOVA in R. Alternativ, drop1(model, ~., test="F") produce si el sume de patrate de Tip III. Daca insistati pe Tip I, introduceti covariabila PRIMA si VI a doua in formula.</p>
+    </div>
+  </div>
+</div>

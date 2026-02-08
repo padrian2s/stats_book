@@ -1,0 +1,69 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                          635
+
+
+
+                14.6.8.4. Looks × personality interaction 4:
+                ugly vs. average, dullard vs. some charisma 2
+                The final contrast for this interaction term (UglyvsAv:DullvsAv) investigates ratings of ugly
+                compared to average-looking dates, when comparing dullards to dates with average charisma.
+                This is like asking: is the difference between no charisma and some charisma the same for ugly
+                people and average-looking people? Figure 14.12 shows the relevant bits of the interaction
+                graph; you can see that the interest (as indicated by high ratings) in average-looking dates
+                was higher when they had some charisma than when they were a dullard, but for ugly dates
+                the ratings were roughly the same regardless of the level of charisma. This contrast is highly
+                significant, b = 16.8, t(108) = 4.95, p < .001, and tells us that as dates become less attractive
+                the decline in interest in dates with a bit of charisma is significantly greater than for dullards.
+
+
+                                              100                                                                         FIGURE 14.12
+                                                                                                                          Graph displaying
+                                                                                                                          looks × personality
+                                                       80                                                                 interaction 4:
+                                                                                                                          ugly vs. average,
+
+
+
+
+                                 Mean Rating of Date
+                                                                                                                          dullard vs. some
+                                                       60                                                                 charisma
+                                                                                                      Charisma
+                                                                                                        Averge Charisma
+                                                                                                        Dullard
+                                                       40
+
+
+
+                                                       20
+
+
+
+                                                       0
+
+                                                            Average Looks               Ugly
+                                                                       Attractiveness
+
+
+
+                  14.6.9.  The interaction between looks, personality
+                            and gender 3
+                The three-way interaction tells us whether the looks × personality interaction described
+                above is the same for men and women (i.e., whether the combined effect of attractiveness
+                of the date and their level of charisma is the same for male participants as for female sub-
+                jects). Output 14.3 tells us that there is a significant three-way looks × personality × gender
+                interaction, χ2(4) = 79.59, p < .0001. This is the highest-order effect that is significant, and
+                consequently, we would ordinarily focus on interpreting this effect and not all the lower-
+                order ones (which I have interpreted only for illustrative purposes).
+
+
+                                                                  SELF-TEST
+
+                                                                  ü Using ggplot2 and stat.desc, plot a line graph
+                                                                    and get the means for the looks × personality ×
+                                                                    gender interaction.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 635                                                                                                   28/02/2012 3:44:24 PM
+

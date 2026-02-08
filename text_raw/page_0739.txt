@@ -1,0 +1,61 @@
+     704                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 The next step is to calculate the average sums of squares (the mean square) of each by
+                                 dividing by the degrees of freedom (see section 10.2.8):
+
+
+                                 SS                                               df                                       MS
+                                 SSM(Actions) = 10.47                               2                                    5.235
+
+                                 SSR(Actions) = 51.00                             27                                     1.889
+
+
+
+                                   The final stage is calculate F by dividing the mean squares for the model by the mean
+                                 squares for the error in the model:
+
+
+                                          MSM 5.235
+                                   F=        =      = 2.771
+                                          MSR 1.889
+
+
+                                 This value can then be evaluated against critical values of F. The point to take home here is
+                                 the calculation of the various sums of squares and to what each one relates.
+
+
+
+                                 16.4.3.2. Univariate ANOVA for DV 2 (Thoughts) 2
+                                 As with the data for dependent variable 1, there are three sums of squares that need to be
+                                 calculated:
+
+                                   MM   SST(Thoughts):
+
+                                               2
+                                        SST = sgrand (n − 1)
+                                              = 4.878(30 − 1)
+                                              = 4.878 × 29
+                                              = 141.46
+
+                                   MM   SSM(Thoughts):
+
+                                         SSM = 10(13.40 − 14.53)2 + 10(15.2 − 14.53)2 + 10(15.0 − 14.53)2
+                                               = 10( −1.13)2 + 10(0.67)2 + 10(0.47)2
+                                               = 12.77 + 4.49 + 2.21
+                                               = 19.47
+
+                                   MM   SSR(Thoughts):
+
+                                               2                 2               2
+                                        SSR = sCBT (nCBT − 1) + sBT (nBT − 1) + sNT (nNT − 1)
+                                              = (3.6)(10 − 1) + (4.4)(10 − 1) + (5.56)(10 − 1)
+                                              = (3.6 × 9) + (4.4 × 9) + (5.56 × 9)
+                                              = 32.4 + 39.6 + 50.0
+                                              = 122
+
+
+
+
+16-Field_R-4368-Ch-16.indd 704                                                                                                                    29/02/2012 6:33:27 PM
+

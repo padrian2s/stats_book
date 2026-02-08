@@ -1,0 +1,63 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                             485
+
+
+                they differ. This process is quite useful because it gives you an idea of how the differences
+                between group means changes as a function of the covariate.
+                  The function ancova() does the analysis just described, and ancboot() does the same but
+                uses a bootstrap-t method to compute confidence intervals. These functions have the fol-
+                lowing basic form:
+                ancova(covGrp1, dvGrp1, covGrp2, dvGrp2, tr = .2)
+                ancboot(covGrp1, dvGrp1, covGrp2, dvGrp2, tr = .2, nboot = 599)
+
+                In these commands covGrp1 is a variable that contains the data for the covariate from
+                the first group, dvGrp1 is a variable that contains the data for the outcome variable (i.e.,
+                dependent variable) from the first group; covGrp2 is a variable that contains the data
+                for the covariate from the second group; and dvGrp2 is a variable that contains the data for
+                the outcome variable from the second group. The level of trimming is by default 20%, but
+                can be changed by including the tr = option. The second command also includes the nboot
+                option to control the number of bootstrap samples (the default is 599).
+                   Let’s take a look at a new example. Two news stories caught my eye that related to some
+                physics research (Di Falco, Ploschner, & Krauss, 2010). In the first headline (November 2010)
+                the Daily Mirror (a UK newspaper) reported ‘Scientists make Harry Potter’s invisible cloak’.
+                I’m not really a Harry Potter aficionado,5 so it wasn’t his mention that caught my attention,
+                but the idea of being able to don a cloak that would render me invisible and able to get up to
+                mischief was very exciting indeed. Where could I buy one? By February 2011 the same news-
+                paper was reporting on a different piece of research (Chen et al., 2011), but it came with a
+                slightly more sedate headline: ‘Harry Potter-style “invisibility cloak” built by scientists’.
+                   Needless to say, scientists hadn’t actually made Harry Potter’s cloak of invisibility. Di
+                Falco et al. had created a flexible material (Metaflex) that had optical properties that meant
+                that if you layered it up you might be able to create something around which light would
+                bend. Not exactly a cloak in the clothing sense of the word, but easier to wear than, say, a
+                slab of granite. Chen et al. also hadn’t made a ‘cloak of invisibility’ in the clothing sense,
+                but had created a calcite lump of invisibility. This could hide small objects (centimetres
+                and millimeters in scale): you could conceal my brain but little else. Nevertheless, with a
+                suitably large piece of calcite in tow, I could theoretically hide my whole body (although
+                people might get suspicious of the apparently autonomous block of calcite manoeuvring
+                itself around the room on a trolley).
+                   Although the newspapers probably overstated the case a little, these are two very exciting
+                pieces of research that bring the possibility of a cloak of invisibility closer to a reality. So, I
+                imagine a future in which we have some cloaks of invisibility to test out. As a psychologist
+                (with his own slightly mischievous streak) I might be interested in the effect that wearing a
+                cloak of invisibility has on people’s tendency to mischief. I took 80 participants and placed
+                them in an enclosed community. The community was riddled with hidden cameras so that we
+                could record mischievous acts. We recorded how many mischievous acts everyone conducted
+                in the first 3 weeks (mischief1). After 3 weeks we told about half of the sample (n = 34) that
+                we were switching the cameras off so that no one would be able to see what they were getting
+                up to; the remainder (n = 46) were given a cloak of invisibility. These people with cloaks were
+                told not to tell anyone else about their cloak and that they could wear it whenever they liked.
+                We recorded the number of mischievous acts over the next 3 weeks (mischief2). The variable
+                cloak records whether or not a person was given a cloak (cloak = 2) or not (cloak = 1). These
+                data are in the file CloakofInvisibility.dat. Load this file into a dataframe called invisibility-
+                Data by setting your working directory to the correct folder and executing:
+                invisibilityData<-read.delim("CloakofInvisibility.dat", header = TRUE)
+
+                5
+                  Though perhaps I should be, given that another UK newspaper once dubbed me ‘the Harry Potter of the social
+                sciences’ (http://www.discoveringstatistics.com/docs/thes_170909.pdf). I wasn’t sure whether this made me a
+                heroic wizard battling against the evil forces of statistics, or an adult with a mental age of 11.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 485                                                                                                 28/02/2012 3:37:07 PM
+

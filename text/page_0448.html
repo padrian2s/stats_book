@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Robustetea ANOVA la incalcarea presupunerilor</h2>
+  <p>Pagina analizeaza in detaliu cat de robusta este ANOVA la incalcarea presupunerilor de normalitate, homogenitate a variantelor si independenta observatiilor.</p>
+
+  <div class="highlight-box">
+    <strong>Normalitate</strong>: F controleaza bine rata de eroare de tip I cand distributiile sunt asimetrice. Distributiile leptokurtice fac rata de eroare prea mica; cele platikurtice au efectul opus. Cu grupuri de dimensiuni egale si cel putin 20 df, ANOVA functioneaza chiar si cu variabile binare (Lunney, 1970).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Homogenitate variantelor</strong>: ANOVA este robusta cand grupurile au dimensiuni egale. Cu grupuri inegale: variantele mari in grupurile mari = F conservator (pierde efecte reale); variantele mari in grupurile mici = F liberal (gaseste efecte false, rata eroare tip I necontrolata).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Independenta observatiilor</strong>: Cea mai grava incalcare! Cu corelatii moderate (r = .5) intre observatii, rata de eroare de tip I creste de la 5% la 74%! (Scariano si Davenport, 1987).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Afirmatia ca "ANOVA este robusta" este o simplificare excesiva. ANOVA este rezonabil de robusta la incalcari ale normalitatii cand grupurile au dimensiuni egale. Homogenitatea variantelor este importanta mai ales cu grupuri inegale. Independenta observatiilor este critica - incalcarea ei duce la inflarea dramatica a ratei de eroare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Cu grupuri inegale si normalitate incalcata, rata de eroare poate ajunge la 18% in loc de 5% (Wilcox, 2005). Directia interactiunii dintre dimensiunea grupurilor si varianta conteaza: grup mare cu varianta mare = F conservator (pierdere de putere); grup mare cu varianta mica = F liberal (erori false). Independenta este presupunerea cea mai importanta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Incercati intotdeauna sa aveti grupuri de dimensiuni egale! Aceasta protejeaza impotriva multor probleme. Daca nu puteti, folositi teste robuste. Niciodata nu ignorati presupunerea de independenta - daca observatiile sunt corelate, folositi modele mixte (Capitolul 19) sau ANOVA cu masuratori repetate.</p>
+    </div>
+  </div>
+</div>

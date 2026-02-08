@@ -1,0 +1,66 @@
+     794                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                        Interpretation
+
+
+           • If you’ve conducted orthogonal rotation then look at the table labelled rotated component matrix. For each variable, note
+             the component for which the variable has the highest loading. Also, for each component, note the variables that load highly
+             onto it (by ‘high’ I mean loadings should be above .4 when you ignore the plus or minus sign). Try to make sense of what
+             the factors represent by looking for common themes in the items that load onto them.
+           • If you’ve conducted oblique rotation then calculate and look at the pattern matrix. For each variable, note the component for
+             which the variable has the highest loading. Also, for each component, note the variables that load highly onto it (by ‘high’ I
+             mean loadings should be above .4 when you ignore the plus or minus sign). Double-check what you find by doing the same
+             thing for the structure matrix. Try to make sense of what the factors represents by looking for common themes in the items
+             that load onto them.
+
+
+                                   By setting the scores option to TRUE the factor scores are added to the principal com-
+                                 ponent model in an object called scores; therefore, we can access these scores by using
+                                 pc5$scores (which translates as the scores object attached to the model pc5 that we just
+                                 created). To view the factor scores, you could execute:
+                                 pc5$scores
+
+                                 However, there are rather a lot of them (2571 actually), so let’s look at the first 10 rows,
+                                 by using the head() function and executing:
+                                 head(pc5$scores, 10)
+
+
+
+                                                              SELF-TEST
+
+                                                              ü Using what you learnt in Chapter 6, or Section
+                                                                17.6.2, calculate the correlation matrix for the factor
+                                                                scores. Compare this to the correlations of the
+                                                                factors in Output 17.10.
+
+
+
+                                              TC1        TC4         TC3        TC2
+                                  [1,] 0.37296709 1.8808424 0.95979596 0.3910711
+                                  [2,] 0.63334164 0.2374679 0.29090777 -0.3504080
+                                  [3,] 0.39712768 -0.1056263 -0.09333769 0.9249353
+                                  [4,] -0.78741595 0.2956628 -0.77703307 0.2605666
+                                  [5,] 0.04425942 0.6815179 0.59786611 -0.6912687
+                                  [6,] -1.70018648 0.2091685 0.02784164 0.6653081
+                                  [7,] 0.66139239 0.4224096 1.52552021 -0.9805434
+                                  [8,] 0.59491329 0.4060248 1.06465956 -1.0932598
+                                  [9,] -2.34971189 -3.6134797 -1.42999472 -0.5443773
+                                 [10,] 0.93504597 0.2285419 0.96735727 -1.5712753
+                                 Output 17.12
+
+                                    Output 17.12 shows the factor scores for the first 10 participants. Factor scores can be used
+                                 in this way to assess the relative fear of one person compared to another. We can also use factor
+                                 scores in regression when groups of predictors correlate so highly that there is multicollinearity.
+                                    Before we can do any analysis with our factor scores, we need to add the factor scores
+                                 into our dataframe. To do this, we use the cbind() function, which we have used numerous
+                                 times before:
+                                 raqData <- cbind(raqData, pc5$scores)
+
+
+
+
+17-Field_R-4368-Ch-17.indd 794                                                                                                                       29/02/2012 5:59:05 PM
+

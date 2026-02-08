@@ -1,0 +1,47 @@
+<div class="page-content">
+  <h2>Anatomia Funcției ggplot() — Construirea Graficelor</h2>
+
+  <p>Pagina explică sintaxa funcției ggplot(), cum se creează un obiect grafic, cum se adaugă straturi cu geom-uri și cum se personalizează esteticile la nivel de grafic sau strat.</p>
+
+  <div class="highlight-box">
+    <strong>Forma de bază a funcției ggplot():</strong>
+    <code>myGraph &lt;- ggplot(myData, aes(variable_x, variable_y))</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea de estetici bazate pe variabile:</strong>
+    <code>myGraph &lt;- ggplot(myData, aes(variable_x, variable_y, colour = gender))</code>
+    — Toate geom-urile vor afișa culori diferite pentru bărbați și femei.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea de straturi:</strong>
+    <ul>
+      <li><code>myGraph + geom_bar()</code> — adaugă un strat cu bare</li>
+      <li><code>myGraph + geom_bar() + geom_point()</code> — adaugă bare ȘI puncte</li>
+      <li><code>+ opts(title = "Titlu")</code> — adaugă un titlu graficului</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Suprascrierea esteticilor:</strong>
+    <code>myGraph + geom_point(colour = "Blue")</code>
+    — Chiar dacă la nivel de grafic am setat culori diferite pe gen, toate punctele vor fi albastre.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Construirea unui grafic în ggplot2 urmează un flux logic: (1) creați obiectul grafic cu ggplot(), (2) adăugați straturi cu geom-uri folosind +, (3) personalizați fiecare strat. Operatorul + este piesa centrală — fiecare utilizare adaugă un nou element la grafic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Esteticile definite la nivel de grafic sunt moștenite de toate straturile, dar pot fi suprascrise la nivel de geom. Aceasta permite flexibilitate: setați aspectul general o singură dată, apoi personalizați excepțiile. Un obiect grafic fără geom-uri nu produce nimic vizibil.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>O bună practică este să stocați obiectul grafic de bază și apoi să experimentați cu diferite combinații de geom-uri. De exemplu: <code>g &lt;- ggplot(data, aes(x, y))</code>, apoi testați <code>g + geom_point()</code>, <code>g + geom_line()</code>, <code>g + geom_point() + geom_smooth()</code> pentru a vedea care vizualizare este cea mai informativă.</p>
+    </div>
+  </div>
+</div>

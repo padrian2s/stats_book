@@ -1,0 +1,63 @@
+     570                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 To see the output execute the model name:
+                                 bushModel
+
+                                 $ANOVA
+                                 Effect     DFn DFd SSn     SSd       F        p       p<.05   ges
+                                 (Intercept) 1   7 990.125 17.375 398.899 1.973536e-07 *     0.8529
+                                 Animal      3 21 83.125 153.375    3.794 2.557030e-02 *     0.3274
+
+                                 $'Mauchly’s Test for Sphericity'
+
+                                   Effect     W        p                 p<.05
+                                 2 Animal 0.136248 0.04684581               *
+
+                                 $'Sphericity Corrections'
+
+                                 Effect    GGe       p[GG]   p[GG]<.05 HFe        p[HF]     p[HF]<.05
+                                 Animal 0.5328456 0.06258412           0.6657636 0.04833061     *
+                                 Output 13.2
+                                    Output 13.2 shows the results from ezANOVA(). We’ll begin with the sphericity informa-
+                                 tion. Mauchly’s test for sphericity (see also R’s Souls’ Tip 13.1) should be non-significant
+                                 if we are to assume that the condition of sphericity has been met. The important column is
+                                 the one containing the significance value (p) and in this case the value, .047, is less than the
+                                 critical value of .05 (which is why there is an asterisk next to the p-value), so we reject the
+                                 assumption that the variances of the differences between levels are equal. In other words,
+                                 the assumption of sphericity has been violated, W = 0.14, p = .047. Knowing that we have
+                                 violated this assumption a pertinent question is: how should we proceed?
+                                    We discovered earlier that there are two corrections based upon the estimates of spheri­
+                                 city advocated by Greenhouse and Geisser (1959) and Huynh and Feldt (1976). Both of
+                                 these estimates give rise to a correction factor that is applied to the degrees of freedom
+                                 used to assess the observed F-ratio. The closer the Greenhouse–Geisser correction, ε̂, is to
+                                 1, the more homogeneous the variances of differences, and hence the closer the data are
+                                 to being spherical. In a situation in which there are four conditions (as with our data) the
+                                 lower limit of ε̂ will be 1/(4−1), or .33. Output 13.2 shows that the calculated value of ε̂
+                                 is .533 (GGe in the output). This is closer to the lower limit of .33 than it is to the upper
+                                 limit of 1 and it therefore represents a substantial deviation from sphericity. The output
+                                 also contains the Huynh–Feldt estimate (HFe in the output), which is slightly closer to 1
+
+
+
+
+                            R’s Souls’ Tip 13.1                My Mauchly’s test has vanished 2
+
+
+            Sometimes the output for Mauchly’s test is nowhere to be found. It has gone, vanished, been sucked into the
+            void. ‘I must have done something wrong’, you think to yourself. You check your commands, rerun them, perhaps
+            you reinstall R and try it all again. Still they will not return. Perhaps you rob a bank and buy a new computer, but
+            still nothing. In despair, you turn to alcohol. Eventually a budding research career has evaporated like the alcohol
+            on your breath.
+                 Actually, you haven’t done anything wrong, so hold off on buying the gin, just for a while. The reason for the
+            missing output is that (as I mentioned in section 13.2.1) you need at least three conditions for sphericity to be
+            an issue (read that section if you want to know why). Therefore, if you have a repeated-measures variable that
+            has only two levels then sphericity is met. Hence, the estimates of sphericity will be 1 (perfect sphericity) and the
+            resulting significance test cannot be computed. Therefore, no output is generated. Maybe, a nice touch would be
+            for it to print ‘Hooray! Hooray! Sphericity has gone away!’ We can dream.
+
+
+
+
+13-Field_R-4368-Ch-13.indd 570                                                                                                               29/02/2012 5:50:59 PM
+

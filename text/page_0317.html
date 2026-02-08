@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Interpretarea coeficienților b în regresia multiplă</h2>
+  <p>Pagina detaliază interpretarea coeficienților b nestandardizați din Output 7.3 pentru fiecare predictor, explicând efectul fiecăruia ținând ceilalți predictori constanți.</p>
+
+  <div class="highlight-box">
+    <strong>Ecuația modelului:</strong> vânzări = -26.61 + 0.08×publicitate + 3.37×airplay + 11.09×atractivitate. Toți coeficienții sunt pozitivi = toate relațiile sunt pozitive.
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretarea b-urilor:</strong> adverts (b = 0.085): +1000£ publicitate → +85 albume vândute (controlând ceilalți factori); airplay (b = 3.367): +1 difuzare → +3367 albume; attract (b = 11.086): +1 punct atractivitate → +11.086 albume.
+  </div>
+  <div class="highlight-box">
+    <strong>Semnificația predictorilor:</strong> Toți trei sunt semnificativi la p < .001. t(196) = 12.26 (adverts), 12.12 (airplay), 4.55 (attract). Publicitatea și airplay au impact similar, atractivitatea mai mic.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Fiecare coeficient b se interpretează „ținând ceilalți predictori constanți" (ceteris paribus). Difuzarea radio are cel mai mare impact per unitate (3367 albume per difuzare), dar unitățile sunt diferite între predictori, deci compararea directă a b-urilor nestandardizate nu este adecvată.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența cheie față de regresia simplă: în regresia multiplă, b reflectă efectul „unic" al predictorului, controlând pentru ceilalți. Valoarea b se poate schimba semnificativ când se adaugă/elimină alți predictori din model. Testul t evaluează dacă contribuția unică a fiecărui predictor este semnificativă.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Nu comparați b-urile nestandardizate între predictori cu unități diferite. Un b de 0.085 (publicitate) pare mic, dar unitatea este mii de lire. Pentru compararea importanței relative, folosiți coeficienții standardizați (beta).</p>
+    </div>
+  </div>
+</div>

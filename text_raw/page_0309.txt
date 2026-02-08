@@ -1,0 +1,63 @@
+     274                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+             How much data
+                                               predictor in the model, or 15 cases of data per predictor. So, with five predic-
+             should I collect?                 tors, you’d need 50 or 75 cases respectively (depending on the rule you use).
+                                               These rules are very pervasive (even I used the 15 cases per predictor rule in
+                                               the first edition of this book) but they oversimplify the issue considerably. In
+                                               fact, the sample size required will depend on the size of effect that we’re trying
+                                               to detect (i.e., how strong the relationship is that we’re trying to measure) and
+                                               how much power we want to detect these effects. The simplest rule of thumb
+                                               is that the bigger the sample size, the better! The reason is that the estimate of
+                                               R that we get from regression is dependent on the number of predictors, k, and
+                                 the sample size, N. In fact the expected R for random data is k/(N−1), and so with small
+                                 sample sizes random data can appear to show a strong effect: for example, with six pre-
+                                 dictors and 21 cases of data, R = 6/(21−1) = .3 (a medium effect size by Cohen’s criteria
+                                 described in section 6.3.2). Obviously for random data we’d want the expected R to be 0
+                                 (no effect) and for this to be true we need large samples (to take the previous example, if
+                                 we had 100 cases, not 21, then the expected R would be a more acceptable .06).
+                                    It’s all very well knowing that larger is better, but researchers usually need some more
+                                 concrete guidelines (much as we’d all love to collect 1000 cases of data, it isn’t always prac-
+                                 tical). Green (1991) makes two rules of thumb for the minimum acceptable sample size, the
+                                 first based on whether you want to test the overall fit of your regression model (i.e., test
+                                 the R2), and the second based on whether you want to test the individual predictors within
+                                 the model (i.e., test the b-values of the model). If you want to test the model overall, then
+                                 he recommends a minimum sample size of 50 + 8k, where k is the number of predictors.
+                                 So, with five predictors, you’d need a sample size of 50 + 40 = 90. If you want to test the
+                                 individual predictors then he suggests a minimum sample size of 104 + k, so again taking
+                                 the example of five predictors you’d need a sample size of 104 + 5 = 109. Of course, in
+                                 most cases we’re interested both in the overall fit and in the contribution of individual pre-
+                                 dictors, and in this situation Green recommends you calculate both of the minimum sample
+                                 sizes I’ve just described, and use the one that has the largest value (so in the five-predictor
+                                 example, we’d use 109 because it is bigger than 90).
+                                    Now, these guidelines are all right as a rough and ready guide, but they still oversimplify
+                                 the problem. As I’ve mentioned, the sample size required actually depends on the size of
+                                 the effect (i.e., how well our predictors predict the outcome) and how much statistical
+                                 power we want to detect these effects. Miles and Shevlin (2001) produce some extremely
+                                 useful graphs that illustrate the sample sizes needed to achieve different levels of power, for
+                                 different effect sizes, as the number of predictors vary. For precise estimates of the sample
+                                 size you should be using, I recommend using these graphs. I’ve summarized some of the
+                                 general findings in Figure 7.10. This diagram shows the sample size required to achieve a
+                                 high level of power (I’ve taken Cohen’s, 1988, benchmark of .8) depending on the number
+                                 of predictors and the size of expected effect. To summarize the graph very broadly: (1) if
+                                 you expect to find a large effect then a sample size of 80 will always suffice (with up to 20
+                                 predictors) and if there are fewer predictors then you can afford to have a smaller sample;
+                                 (2) if you’re expecting a medium effect, then a sample size of 200 will always suffice (up
+                                 to 20 predictors), you should always have a sample size above 60, and with six or fewer
+                                 predictors you’ll be fine with a sample of 100; and (3) if you’re expecting a small effect size
+                                 then just don’t bother unless you have the time and resources to collect at least 600 cases
+                                 of data (and many more if you have six or more predictors).
+
+
+                                 7.7.2.4. Multicollinearity 2
+                                 Multicollinearity exists when there is a strong correlation between two or more predic-
+                                 tors in a regression model. Multicollinearity poses a problem only for multiple regres-
+                                 sion because (without wishing to state the obvious) simple regression requires only one
+
+
+
+
+07-Field_R-4368-Ch-07.indd 274                                                                                                               29/02/2012 5:55:25 PM
+

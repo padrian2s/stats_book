@@ -1,0 +1,64 @@
+     630                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 interest in dull dates compared to averagely charismatic dates found for women is not
+                                 significantly more than for men. So, in Figure 14.7 the slope of the black line (females)
+                                 between dates with some charisma and dullard dates is not significantly steeper than the
+                                 corresponding blue line (males). We can conclude that the preferences for dates with some
+                                 charisma over dullards are similar for females than males.
+
+
+
+                                  14.6.8.   The interaction between looks and personality 2
+                                 Output 14.3 indicated that the attractiveness of the date interacted in some way with how
+                                 charismatic the date was. We can report that there was a significant interaction between the
+                                 attractiveness of the date and the charisma of the date, χ2(4) = 77.14, p < .0001. This effect
+                                 tells us that the profile of ratings across dates of different levels of charisma was different
+                                 for attractive, average and ugly dates.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Using ggplot2 and stat.desc, plot a line graph
+                                                              and get the means for the looks × personality
+                                                              interaction.
+
+
+
+                                    The means tell us the meaning of this interaction (see Output 14.10 and Figure 14.8).
+                                 The graph shows the average ratings of dates of different levels of attractiveness when the
+                                 date also had high levels of charisma (black), some charisma (light blue) and no charisma
+                                 (blue). Look first at the difference between attractive and average-looking dates. The interest
+                                 in highly charismatic dates doesn’t change (the line is more or less flat between these two
+                                 points), but for dates with some charisma or no charisma interest levels decline. So, if you
+                                 have lots of charisma you can get away with being average-looking and people will still want
+                                 to date you. Now, if we look at the difference between average-looking and ugly dates, a dif-
+                                 ferent pattern is observed. For dates with no charisma (blue) there is little difference between
+                                 ugly and average people (so if you’re a dullard you have to be really attractive before people
+                                 want to date you). However, for those with charisma, there is a decline in interest if you’re
+                                 ugly (so if you’re ugly, having charisma won’t help you much). This interaction is very com-
+                                 plex, but we can break it down using the contrasts in Output 14.4. However, we wouldn’t
+                                 normally interpret this interaction because the significant higher-order three-way interaction
+                                 supersedes it.
+                                 : Attractive
+                                 : Charismatic
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 89.0000   88.9500 1.3543    2.8345      36.6816   6.0565     0.0681
+                                 -----------------------------------------------------------------------
+                                 : Average
+                                 : Charismatic
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 86.5000   85.6000 1.7938    3.7546      64.3579   8.0223     0.0937
+                                 -----------------------------------------------------------------------
+                                 : Ugly
+                                 : Charismatic
+                                 median    mean   SE.mean CI.mean.0.95    var    std.dev   coef.var
+                                 73.000    71.750 3.639      7.616      264.829   16.274      0.227
+                                 -----------------------------------------------------------------------
+
+
+
+
+14-Field_R-4368-Ch-14.indd 630                                                                                                               28/02/2012 3:44:20 PM
+

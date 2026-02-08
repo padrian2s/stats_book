@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Graficele diagnostice (Figura 12.11) si Cramming Sam's Tips</h2>
+  <p>Pagina prezinta graficele diagnostice ale modelului beer-goggles (Figura 12.11) si un rezumat Cramming Sam's Tips pentru ANOVA two-way independenta.</p>
+
+  <div class="figure-box">
+    <strong>Figura 12.11 - Grafice diagnostice ale modelului beer-goggles</strong>:
+    Stanga: Residuals vs. Fitted - arata un pattern de palnie (dispersia creste la valori ajustate mai mici), observatiile 33, 35, 44 sunt problematice. Indica posibila heteroscedasticitate;
+    Dreapta: Normal Q-Q - punctele urmeaza relativ bine diagonala, sugerand normalitate a reziduurilor. Abateri minore la extremitati.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Cramming Sam's Tips - ANOVA two-way independenta</strong>:
+    1. Compara mai multe medii cand exista doi factori independenti si participanti diferiti in toate conditiile;
+    2. Se testeaza homogenitatea variantei cu testul Levene (p &lt; .05 = problema);
+    3. "Efect principal" = efectul unei variabile izolat; "Interactiune" = efectul combinat al doua sau mai multe variabile;
+    4. Tabelul ANOVA contine un efect principal pentru fiecare predictor si interactiunea; p &lt; .05 = semnificativ;
+    5. Pentru efecte principale: teste post hoc; pentru interactiune: contrasturi, grafic de interactiune sau efecte simple;
+    6. Daca interactiunea este semnificativa, nu are sens sa se interpreteze efectele principale separat;
+    7. Se verifica aceleasi presupuneri ca la one-way ANOVA (Capitolul 10).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea graficelor diagnostice</strong>:
+    Graficul Residuals vs. Fitted arata un usor pattern de palnie, sugerand heteroscedasticitate. Normal Q-Q arata normalitate acceptabila. Per ansamblu, concluziile raman robuste, dar se poate recurge la teste robuste daca se doreste mai multa siguranta.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele diagnostice revela o problema minora de heteroscedasticitate (dispersia reziduurilor nu este constanta), dar normalitatea reziduurilor este acceptabila. Cramming Sam's Tips ofera un rezumat concis al intregii proceduri ANOVA two-way, subliniind regula critica: daca interactiunea este semnificativa, efectele principale nu trebuie interpretate izolat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Observatiile problematice (33, 35, 44) sunt cazurile cu cele mai mari reziduuri. Acestea pot fi investigate individual pentru a determina daca sunt outlieri adevarati sau reflecta variabilitate naturala. Heteroscedasticitatea poate fi adresata prin teste robuste (t2way, pbad2way din pachetul WRS).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Interpretarea graficelor diagnostice: (1) In Residuals vs. Fitted, cautati forma de palnie sau pattern-uri sistematice; (2) In Normal Q-Q, cautati abateri de la diagonala. Daca problemele sunt minore, ANOVA ramane robusta. Daca sunt severe, se folosesc alternative robuste sau transformari ale datelor.</p>
+    </div>
+  </div>
+</div>

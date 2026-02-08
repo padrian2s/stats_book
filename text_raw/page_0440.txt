@@ -1,0 +1,61 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                             405
+
+
+                Signif. codes:             0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                Residual standard error: 1.402 on 12 degrees of freedom
+                Multiple R-squared: 0.4604,      Adjusted R-squared: 0.3704
+                F-statistic: 5.119 on 2 and 12 DF, p-value: 0.02469
+                Output 10.1
+
+                  A four-group experiment can be described by extending the three-group scenario. I
+                mentioned earlier that you will always need one less dummy variable than the number
+                of groups in the experiment: therefore, this model requires three dummy variables. As
+                before, we need to specify one category as a base category (a control group). This base
+                category should have a code of 0 for all three dummy variables. The remaining three
+                conditions will have a code of 1 for the dummy variable that described that condition
+                and a code of 0 for the other two dummy variables. Table 10.3 illustrates how the coding
+                scheme would work.
+
+
+
+                Table 10.3       Dummy coding for the four-group experimental design
+
+                                                    Dummy                           Dummy        Dummy
+                                                   variable 1                      variable 2   variable 3
+                 Group 1                                 1                              0           0
+                 Group 2                                 0                              1           0
+                 Group 3                                 0                              0           1
+                 Group 4 (base)                          0                              0           0
+
+
+
+
+                  10.2.4.   Logic of the F-ratio 2
+                In Chapter 7 we learnt a little about the F-ratio and its calculation. To recap, we learnt
+                that the F-ratio is used to test the overall fit of a regression model to a set of observed
+                data. In other words, it is the ratio of how good the model is compared to how bad it is
+                (its error). I have just explained how ANOVA can be represented as a regression equation,
+                and this should help you to understand what the F-ratio tells you about your data. Figure
+                10.2 shows the Viagra data in graphical form (including the group means, the overall mean
+                and the difference between each case and the group mean). In this example, there were
+                three groups; therefore, we want to test the hypothesis that the means of three groups
+                are different (so the null hypothesis is that the group means are the same). If the group
+                means were all the same, then we would not expect the placebo group to differ from the
+                low-dose group or the high-dose group, and we would not expect the low-dose group to
+                differ from the high-dose group. Therefore, on the diagram, the three shaded blue lines
+                would be in the same vertical position (the exact position would be the grand mean – the
+                solid horizontal line in the figure). We can see from the diagram that the group means
+                are actually different because the horizontal blue lines (the group means) are in different
+                vertical positions. We have just found out that in the regression model, b2 represents the
+                difference between the means of the placebo and the high-dose group, and b1 represents the
+                difference in means between the placebo and the low-dose groups. These two distances are
+                represented in Figure 10.2 by the vertical arrows. If the null hypothesis is true and all the
+                groups have the same means, then these b coefficients should be zero (because if the group
+                means are equal then the difference between them will be zero).
+
+
+
+
+10-Field_R-4368-Ch-10.indd 405                                                                                  29/02/2012 6:16:32 PM
+

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="clt-sim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teorema Limitei Centrale — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="clt-sim"] {
+      --sim-primary: #6366f1;
+      --sim-primary-light: #e0e7ff;
+      --sim-primary-dark: #4f46e5;
+      --sim-gradient: linear-gradient(135deg, #312e81, #6366f1);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .dist-selector { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .dist-btn { padding: 8px 16px; border: 2px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+    .dist-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .dual-canvas { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .canvas-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 6px; }
+    .auto-toggle { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .toggle-switch { position: relative; width: 44px; height: 24px; background: #d1d5db; border-radius: 12px; cursor: pointer; transition: background 0.3s; }
+    .toggle-switch.active { background: var(--sim-primary); }
+    .toggle-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: left 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .toggle-switch.active .toggle-knob { left: 22px; }
+    .toggle-label { font-size: 0.875rem; font-weight: 600; color: #374151; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Teorema Limitei Centrale</h1>
+    <p class="sim-subtitle">Observati cum mediile esantioanelor devin normal distribuite, indiferent de distributia originala</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Teorema Limitei Centrale (TLC) afirma ca distributia mediilor esantioanelor se apropie de o distributie normala pe masura ce dimensiunea esantionului creste, indiferent de forma distributiei populatiei originale. Acest simulator demonstreaza acest principiu fundamental prin extragerea repetata de esantioane din distributii non-normale.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="control-group">
+        <label class="control-label">Distributia sursa:</label>
+        <div class="dist-selector">
+          <button class="dist-btn active" data-dist="uniform">Uniforma</button>
+          <button class="dist-btn" data-dist="exponential">Exponentiala</button>
+          <button class="dist-btn" data-dist="bimodal">Bimodala</button>
+        </div>
+      </div>
+      <div class="slider-group" style="margin-top: 14px;">
+        <label class="control-label">
+          Dimensiunea esantionului (n): <span class="slider-val" id="n-val">30</span>
+        </label>
+        <input type="range" id="n-slider" min="1" max="100" step="1" value="30">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-sample">Extrage esantion</button>
+        <button class="sim-btn sim-btn-primary" id="btn-sample10">Extrage 10 esantioane</button>
+        <button class="sim-btn sim-btn-primary" id="btn-sample100">Extrage 100 esantioane</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+      <div class="auto-toggle">
+        <div class="toggle-switch" id="auto-toggle">
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="toggle-label">Auto (extragere continua)</span>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-samples">0</div>
+        <div class="stat-label">Nr. esantioane</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mean-means">--</div>
+        <div class="stat-label">Media mediilor</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-sd-means">--</div>
+        <div class="stat-label">SD mediilor</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-expected-sd">--</div>
+        <div class="stat-label">SD asteptat (&#963;/&#8730;n)</div>
+      </div>
+    </div>
+
+    <!-- Viz Panels -->
+    <div class="dual-canvas">
+      <div class="viz-panel" style="min-height: 220px;">
+        <div class="canvas-label">Distributia sursa (populatia)</div>
+        <canvas id="source-canvas" class="viz-canvas" width="960" height="220"></canvas>
+      </div>
+      <div class="viz-panel" style="min-height: 280px;">
+        <div class="canvas-label">Distributia mediilor esantioanelor</div>
+        <canvas id="means-canvas" class="viz-canvas" width="960" height="280"></canvas>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Alegeti o distributie sursa si extrageti esantioane.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const sourceCanvas = document.getElementById('source-canvas');
+    const meansCanvas = document.getElementById('means-canvas');
+    const srcCtx = sourceCanvas.getContext('2d');
+    const mCtx = meansCanvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+    const nSlider = document.getElementById('n-slider');
+
+    let distribution = 'uniform';
+    let sampleMeans = [];
+    let autoInterval = null;
+
+    // Population parameters by distribution
+    const popParams = {
+      uniform: { mean: 50, sd: 28.87 },      // U(0,100): sd = 100/sqrt(12)
+      exponential: { mean: 50, sd: 50 },      // Exp scaled to mean 50
+      bimodal: { mean: 50, sd: 25 }
+    };
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function drawFromDistribution() {
+      switch (distribution) {
+        case 'uniform':
+          return Math.random() * 100;
+        case 'exponential':
+          return Math.min(-50 * Math.log(1 - Math.random()), 200);
+        case 'bimodal':
+          return Math.random() < 0.5 ? 25 + randn() * 10 : 75 + randn() * 10;
+        default:
+          return Math.random() * 100;
+      }
+    }
+
+    function takeSample(n) {
+      const sample = [];
+      for (let i = 0; i < n; i++) {
+        sample.push(drawFromDistribution());
+      }
+      const mean = sample.reduce(function(a, b) { return a + b; }, 0) / n;
+      sampleMeans.push(mean);
+      return mean;
+    }
+
+    function drawSource() {
+      const W = sourceCanvas.width, H = sourceCanvas.height;
+      const pad = { top: 10, right: 20, bottom: 30, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      srcCtx.clearRect(0, 0, W, H);
+
+      // Generate population sample for visualization
+      const bins = 50;
+      const binWidth = 200 / bins;
+      const counts = new Array(bins).fill(0);
+      const nPop = 10000;
+
+      for (let i = 0; i < nPop; i++) {
+        const val = drawFromDistribution();
+        const bin = Math.min(Math.floor(val / (200 / bins)), bins - 1);
+        if (bin >= 0 && bin < bins) counts[bin]++;
+      }
+
+      const maxCount = Math.max.apply(null, counts);
+
+      // Draw bars
+      for (let i = 0; i < bins; i++) {
+        const x = pad.left + (i / bins) * plotW;
+        const w = plotW / bins;
+        const h = maxCount === 0 ? 0 : (counts[i] / maxCount) * plotH * 0.9;
+
+        srcCtx.fillStyle = 'rgba(99, 102, 241, 0.5)';
+        srcCtx.fillRect(x, pad.top + plotH - h, w - 1, h);
+        srcCtx.strokeStyle = 'rgba(99, 102, 241, 0.8)';
+        srcCtx.lineWidth = 0.5;
+        srcCtx.strokeRect(x, pad.top + plotH - h, w - 1, h);
+      }
+
+      // Axis
+      srcCtx.strokeStyle = '#374151';
+      srcCtx.lineWidth = 1;
+      srcCtx.beginPath();
+      srcCtx.moveTo(pad.left, pad.top + plotH);
+      srcCtx.lineTo(pad.left + plotW, pad.top + plotH);
+      srcCtx.stroke();
+
+      srcCtx.fillStyle = '#374151';
+      srcCtx.font = '11px system-ui';
+      srcCtx.textAlign = 'center';
+      for (let v = 0; v <= 200; v += 50) {
+        const x = pad.left + (v / 200) * plotW;
+        srcCtx.fillText(v.toString(), x, pad.top + plotH + 18);
+      }
+
+      // Distribution name
+      const names = { uniform: 'Uniforma', exponential: 'Exponentiala', bimodal: 'Bimodala' };
+      srcCtx.font = 'bold 13px system-ui';
+      srcCtx.fillStyle = '#4f46e5';
+      srcCtx.textAlign = 'left';
+      srcCtx.fillText('Distributia: ' + names[distribution], pad.left + 5, pad.top + 20);
+    }
+
+    function drawMeans() {
+      const W = meansCanvas.width, H = meansCanvas.height;
+      const pad = { top: 10, right: 20, bottom: 30, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      mCtx.clearRect(0, 0, W, H);
+
+      if (sampleMeans.length === 0) {
+        mCtx.fillStyle = '#6b7280';
+        mCtx.font = '14px system-ui';
+        mCtx.textAlign = 'center';
+        mCtx.fillText('Extrageti esantioane pentru a construi histograma mediilor', W / 2, H / 2);
+        return;
+      }
+
+      // Determine range
+      const allMin = Math.min.apply(null, sampleMeans);
+      const allMax = Math.max.apply(null, sampleMeans);
+      const range = Math.max(allMax - allMin, 10);
+      const binMin = allMin - range * 0.1;
+      const binMax = allMax + range * 0.1;
+      const totalRange = binMax - binMin;
+
+      const bins = 40;
+      const counts = new Array(bins).fill(0);
+
+      for (const m of sampleMeans) {
+        const bin = Math.min(Math.floor((m - binMin) / totalRange * bins), bins - 1);
+        if (bin >= 0 && bin < bins) counts[bin]++;
+      }
+
+      const maxCount = Math.max.apply(null, counts);
+
+      // Draw histogram
+      for (let i = 0; i < bins; i++) {
+        const x = pad.left + (i / bins) * plotW;
+        const w = plotW / bins;
+        const h = maxCount === 0 ? 0 : (counts[i] / maxCount) * plotH * 0.85;
+
+        mCtx.fillStyle = 'rgba(16, 185, 129, 0.5)';
+        mCtx.fillRect(x, pad.top + plotH - h, w - 1, h);
+        mCtx.strokeStyle = 'rgba(16, 185, 129, 0.8)';
+        mCtx.lineWidth = 0.5;
+        mCtx.strokeRect(x, pad.top + plotH - h, w - 1, h);
+      }
+
+      // Normal curve overlay if enough samples
+      if (sampleMeans.length >= 10) {
+        const meanOfMeans = sampleMeans.reduce(function(a, b) { return a + b; }, 0) / sampleMeans.length;
+        let sdOfMeans = 0;
+        for (const m of sampleMeans) sdOfMeans += (m - meanOfMeans) * (m - meanOfMeans);
+        sdOfMeans = Math.sqrt(sdOfMeans / sampleMeans.length);
+
+        if (sdOfMeans > 0) {
+          mCtx.strokeStyle = '#ef4444';
+          mCtx.lineWidth = 2;
+          mCtx.beginPath();
+          const normalMax = 1 / (sdOfMeans * Math.sqrt(2 * Math.PI));
+          for (let px = 0; px <= plotW; px++) {
+            const x = binMin + (px / plotW) * totalRange;
+            const z = (x - meanOfMeans) / sdOfMeans;
+            const y = Math.exp(-0.5 * z * z) / (sdOfMeans * Math.sqrt(2 * Math.PI));
+            const scaledY = (y / normalMax) * plotH * 0.85;
+            if (px === 0) mCtx.moveTo(pad.left + px, pad.top + plotH - scaledY);
+            else mCtx.lineTo(pad.left + px, pad.top + plotH - scaledY);
+          }
+          mCtx.stroke();
+
+          // Mean line
+          mCtx.strokeStyle = '#ef4444';
+          mCtx.lineWidth = 1.5;
+          mCtx.setLineDash([5, 3]);
+          const meanX = pad.left + ((meanOfMeans - binMin) / totalRange) * plotW;
+          mCtx.beginPath();
+          mCtx.moveTo(meanX, pad.top);
+          mCtx.lineTo(meanX, pad.top + plotH);
+          mCtx.stroke();
+          mCtx.setLineDash([]);
+        }
+      }
+
+      // Axis
+      mCtx.strokeStyle = '#374151';
+      mCtx.lineWidth = 1;
+      mCtx.beginPath();
+      mCtx.moveTo(pad.left, pad.top + plotH);
+      mCtx.lineTo(pad.left + plotW, pad.top + plotH);
+      mCtx.stroke();
+
+      mCtx.fillStyle = '#374151';
+      mCtx.font = '11px system-ui';
+      mCtx.textAlign = 'center';
+      const step = totalRange / 5;
+      for (let i = 0; i <= 5; i++) {
+        const v = binMin + i * step;
+        const x = pad.left + (i / 5) * plotW;
+        mCtx.fillText(v.toFixed(1), x, pad.top + plotH + 18);
+      }
+
+      // Label
+      mCtx.font = 'bold 13px system-ui';
+      mCtx.fillStyle = '#059669';
+      mCtx.textAlign = 'left';
+      mCtx.fillText('Medii esantioane (n=' + sampleMeans.length + ')', pad.left + 5, pad.top + 20);
+    }
+
+    function updateStats() {
+      document.getElementById('stat-samples').textContent = sampleMeans.length;
+      document.getElementById('n-val').textContent = nSlider.value;
+
+      const n = parseInt(nSlider.value);
+      const popSd = popParams[distribution].sd;
+      document.getElementById('stat-expected-sd').textContent = (popSd / Math.sqrt(n)).toFixed(2);
+
+      if (sampleMeans.length > 0) {
+        const meanOfMeans = sampleMeans.reduce(function(a, b) { return a + b; }, 0) / sampleMeans.length;
+        let sdOfMeans = 0;
+        for (const m of sampleMeans) sdOfMeans += (m - meanOfMeans) * (m - meanOfMeans);
+        sdOfMeans = Math.sqrt(sdOfMeans / sampleMeans.length);
+
+        document.getElementById('stat-mean-means').textContent = meanOfMeans.toFixed(2);
+        document.getElementById('stat-sd-means').textContent = sdOfMeans.toFixed(2);
+      } else {
+        document.getElementById('stat-mean-means').textContent = '--';
+        document.getElementById('stat-sd-means').textContent = '--';
+      }
+    }
+
+    function drawAll() {
+      drawSource();
+      drawMeans();
+      updateStats();
+    }
+
+    // Distribution selection
+    document.querySelectorAll('.dist-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.dist-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        distribution = this.dataset.dist;
+        sampleMeans = [];
+        drawAll();
+        const names = { uniform: 'Uniforma', exponential: 'Exponentiala', bimodal: 'Bimodala' };
+        addLog('Distributia sursa schimbata la: ' + names[distribution]);
+      });
+    });
+
+    nSlider.addEventListener('input', function() {
+      document.getElementById('n-val').textContent = this.value;
+      updateStats();
+    });
+
+    function doSamples(count) {
+      const n = parseInt(nSlider.value);
+      for (let i = 0; i < count; i++) {
+        takeSample(n);
+      }
+      drawMeans();
+      updateStats();
+    }
+
+    document.getElementById('btn-sample').addEventListener('click', function() {
+      const n = parseInt(nSlider.value);
+      const mean = takeSample(n);
+      drawMeans();
+      updateStats();
+      addLog('Esantion extras (n=' + n + '): media = ' + mean.toFixed(2) + ' | Total esantioane: ' + sampleMeans.length);
+    });
+
+    document.getElementById('btn-sample10').addEventListener('click', function() {
+      doSamples(10);
+      addLog('10 esantioane extrase. Total: ' + sampleMeans.length);
+    });
+
+    document.getElementById('btn-sample100').addEventListener('click', function() {
+      doSamples(100);
+      addLog('100 esantioane extrase. Total: ' + sampleMeans.length);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      sampleMeans = [];
+      if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+      document.getElementById('auto-toggle').classList.remove('active');
+      drawAll();
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    // Auto toggle
+    document.getElementById('auto-toggle').addEventListener('click', function() {
+      this.classList.toggle('active');
+      if (this.classList.contains('active')) {
+        autoInterval = setInterval(function() {
+          const n = parseInt(nSlider.value);
+          takeSample(n);
+          drawMeans();
+          updateStats();
+        }, 100);
+        addLog('Modul auto pornit - extragere continua.');
+      } else {
+        if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+        addLog('Modul auto oprit. Total esantioane: ' + sampleMeans.length);
+      }
+    });
+
+    drawAll();
+  })();
+  </script>
+</body>
+</html>

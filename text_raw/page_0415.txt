@@ -1,0 +1,58 @@
+     380                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 in which:
+
+                                   MM   newModel is an object created that contains information about the model. We can get
+                                        summary statistics for this model by executing the name of the model.
+                                   MM   outcome is a variable that contains the scores for the outcome measure (in this case
+                                        Anxiety).
+                                   MM   predictor is a variable that tells us to which group a score belongs (in this case Group).
+                                   MM   dataFrame is the name of the dataframe containing the aforementioned variables.
+                                   MM   paired determines whether or not you want to do a paired/dependent t-test (in which
+                                        case include paired = TRUE) or an independent t-test (in which case exclude the
+                                        option because this is the default, or include paired = FALSE).
+
+                                    However, if you have the data for different groups stored in two columns, then the
+                                 t.test() function takes this form:
+                                 newModel<-t.test(scores group 1, scores group 2, paired = FALSE/TRUE)
+
+                                 in which, the options are the same as before except:
+
+                                   MM   scores group 1 is a variable that contains the scores for the first group.
+                                   MM   scores group 2 is a variable that contains the scores for the second group. (If you want
+                                        to do a one-sample t-test then simply exclude this second variable.)
+
+                                   In both forms of the function, there are additional options that can be specified, but do
+                                 not need to be if you are happy to use the defaults. These are:
+
+                                   MM   alternative = “two.sided”/“less”/“greater”: This option determines whether you’re
+                                        doing a two-tailed test, and if not the direction of your hypothesis. It has three pos-
+                                        sible values: the default value is to do a two-tailed test (alternative = “two.sided”, or
+                                        don’t include the option). If you want to do a one-tailed test then you can specify
+                                        either alternative = “less” (you predict that the difference between means will be less
+                                        than zero) or alternative = “greater” (you predict that the difference between means
+                                        will be greater than zero).
+                                   MM   mu = 0: A difference between means of zero is the default null hypothesis, but can be
+                                        changed. For example, including mu = 3 in the function would test the null hypoth-
+                                        esis that the difference between means is different to 3.
+                                   MM   var.equal: By default the function assumes that variances are unequal (var.equal =
+                                        FALSE). If for some reason you want to assume equal variances (we can’t think why
+                                        you would), then include the option var.equal = TRUE.
+                                   MM   conf.level = 0.95: This determines the alpha level for the p-value and confidence inter-
+                                        vals. By default it is 0.95 (for 95% confidence intervals) and usually you’d exclude
+                                        this option, but if you want to use a different value, say 99%, you could include conf.
+                                        level = 0.99.
+                                   MM   na.action: If you have complete data (as we have here) you can exclude this option,
+                                        but if you have missing values (i.e., ‘NA’s in the dataframe) then it can be useful to
+                                        use na.action = na.exclude, which will exclude all cases with missing values – see R’s
+                                        Souls’ Tip 7.1.
+
+                                    Therefore, we could carry out an independent t-test on the data in the spiderLong data-
+                                 frame (which looks like this):
+
+
+
+
+09-Field_R-4368-Ch-09.indd 380                                                                                                                28/02/2012 6:05:22 PM
+

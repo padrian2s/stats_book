@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Jane Superbrain 10.1 si Suma patratelor totala (SS_T)</h2>
+  <p>Pagina introduce ideea ca intreaga ANOVA se reduce la o singura ecuatie de baza si incepe calculul sumei patratelor totale (SS_T).</p>
+
+  <div class="highlight-box">
+    <strong>Jane Superbrain 10.1 - Ecuatia fundamentala</strong>: deviatie = suma((observat - model)^2). Toate sumele de patrate din ANOVA sunt variatii ale acestei ecuatii. Se schimba doar ce este "modelul" si ce sunt "datele observate".
+  </div>
+
+  <div class="definition-box">
+    <strong>Suma patratelor totala (SS_T)</strong>: Masoara variabilitatea totala din date. Se calculeaza ca suma diferentelor patrate dintre fiecare punct de date si media mare (grand mean). Formula: SS_T = suma((x_i - x_grand)^2).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul SS_T pentru datele Viagra</strong>: SS_T = s^2_grand * (N-1) = 3.124 * (15-1) = 3.124 * 14 = 43.74 unitati de variatie totala.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 10.3</strong>: Trei grafice care arata vizual cele trei sume de patrate: SS_T (distantele de la fiecare punct la media mare), SS_R (distantele de la fiecare punct la media grupului) si SS_M (distantele de la mediile grupurilor la media mare).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>ANOVA se bazeaza pe descompunerea variatiei totale (SS_T) in doua componente: varianta explicata de model (SS_M) si varianta neexplicata (SS_R). SS_T = SS_M + SS_R. Totul porneste de la ecuatia simpla: deviatie = suma((observat - model)^2). Pentru SS_T, "modelul" este media mare, iar "observat" sunt toate scorurile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>SS_T masoara cat de mult variaza datele in total. Se poate calcula din varianta mare: SS = varianta * (N-1). Gradele de libertate totale (df_T) = N - 1 = 14 (deoarece avem 15 observatii). Aceasta relatie SS = varianta * (N-1) provine din definitia variantei ca SS/(N-1).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Intelegerea vizuala a sumelor de patrate (Figura 10.3) este esentiala. SS_T = toate distantele de la puncte la linia orizontala a mediei mari. Aceasta variabilitate totala va fi apoi "partajata" intre model si eroare.</p>
+    </div>
+  </div>
+</div>

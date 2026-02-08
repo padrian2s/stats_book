@@ -1,0 +1,62 @@
+     368                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+              The result is:
+                    picture_adj real__adj
+              1            38.5      48.5
+              2            43.5      43.5
+              3            41.0      46.0
+              4            36.0      51.0
+              5            36.0      51.0
+              6            33.5      53.5
+              7            46.0      41.0
+              8            38.5      48.5
+              9            43.5      43.5
+              10           41.0      46.0
+              11           33.5      53.5
+              12           49.0      38.0
+
+                   Pretty cool, I think you’ll agree. By ‘cool’, I mean sad, obviously.
+
+
+
+
+                                 9.4. The t-test 1
+                   What’s the difference         We have seen in previous chapters that the t-test is very versatile: it can
+                 between the independent         be used to test whether a correlation coefficient is different from 0; it can
+                  and dependent t-test?          also be used to test whether a regression coefficient, b, is different from 0.
+                                                 However, it can also be used to test whether two group means are different.
+                                                 It is to this use that we now turn.
+                                                    The simplest form of experiment that can be done is one with only one
+                                                 independent variable that is manipulated in only two ways and only one out-
+                                                 come is measured. More often than not the manipulation of the independent
+                                                 variable involves having an experimental condition and a control group (see
+                                                 Field & Hole, 2003). Some examples of this kind of design are:
+
+                                   MM   Is the movie Scream 2 scarier than the original Scream? We could measure heart rates
+                                         (which indicate anxiety) during both films and compare them.
+                                   MM   Does listening to music while you work improve your work? You could get some
+                                        people to write an essay (or book!) while listening to their favourite music, and then
+                                        write a different essay while working in silence (this is a control group). You could
+                                        then compare the essay marks.
+                                   MM   Does listening to Andy’s favourite music improve your work? You could repeat the
+                                        above but rather than letting people work with their favourite music, you could play
+                                        them some of my favourite music (as listed in the acknowledgements) and watch the
+                                        quality of their work plummet.
+
+                                   The t-test can analyse these sorts of scenarios. Of course, there are more complex experi-
+                                 mental designs and we will look at these in subsequent chapters. There are, in fact, two
+                                 different t-tests and the one you use depends on whether the independent variable was
+                                 manipulated using the same participants or different:
+
+                                   MM   Independent-means t-test: This test is used when there are two experimental condi-
+                                        tions and different participants were assigned to each condition (this is sometimes
+                                        called the independent-measures or independent-samples t-test).
+
+
+
+
+09-Field_R-4368-Ch-09.indd 368                                                                                                              28/02/2012 6:05:12 PM
+

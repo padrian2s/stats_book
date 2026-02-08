@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 1: Scoruri z si distributia normala standard (continuare Sectiunea 1.7.4)</h2>
+  <p>Scorurile z transforma orice distributie normala intr-una cu media 0 si deviatia standard 1. Formula: z = (X - X-bara) / s. Valori z importante: 1.96 (taie 2.5% din coada superioara), 2.58 (taie 0.5%), 3.29 (taie 0.05%).</p>
+
+  <div class="highlight-box">
+    <strong>Formula scorului z (Ecuatia 1.2)</strong>: z = (X - media) / deviatia standard. Permite compararea scorurilor din distributii diferite prin standardizarea la aceeasi scala.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Valori z de retinut</strong>: 95% din scoruri z sunt intre -1.96 si +1.96; 99% intre -2.58 si +2.58; 99.9% intre -3.29 si +3.29.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Scorurile z permit utilizarea tabelelor de probabilitate ale distributiei normale standard. Exemplu: un scor z de 2.62 are o probabilitate de doar 0.44% de a fi depasit, deci este foarte rar. Aceste valori de referinta (1.96, 2.58, 3.29) vor aparea constant in testarea statistica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Scorurile z exprima cate deviatii standard este un scor fata de medie. Un z de 2 inseamna ca scorul este cu 2 deviatii standard peste medie - un eveniment destul de rar (doar ~2.5% din populatie).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: qnorm(0.975) returneaza 1.96 (valoarea z sub care se afla 97.5% din distributie). scale(x) standardizeaza datele la scoruri z.</p>
+    </div>
+  </div>
+</div>

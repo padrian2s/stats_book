@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="boxplot-explorer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploratorul Boxplot — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="boxplot-explorer"] {
+      --sim-primary: #059669;
+      --sim-primary-light: #d1fae5;
+      --sim-primary-dark: #047857;
+      --sim-gradient: linear-gradient(135deg, #064e3b, #059669);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code, monospace); }
+    .controls-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+    .controls-row > div { flex: 1; min-width: 200px; }
+    .toggle-group { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+    .toggle-btn { padding: 6px 14px; border-radius: 6px; border: 2px solid #d1d5db; background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .toggle-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .checkbox-group { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sim-primary); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+    .tooltip-box { position: absolute; background: #1f2937; color: #f9fafb; padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; pointer-events: none; display: none; z-index: 10; white-space: nowrap; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Exploratorul Boxplot</h1>
+    <p class="sim-subtitle">Genereaza date, exploreaza componentele boxplot-ului si compara distributii diferite</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Boxplot-ul (diagrama cutie-mustata) este un instrument puternic pentru vizualizarea distributiei datelor. Acest simulator va permite sa generati date din diferite distributii, sa adaugati outlieri, si sa comparati mai multe grupuri. Treceti cu mouse-ul peste componente pentru a vedea valorile.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="controls-row">
+        <div>
+          <label class="control-label">Distributia</label>
+          <select class="control-select" id="dist-type">
+            <option value="normal">Normala</option>
+            <option value="skew-right">Asimetrica dreapta</option>
+            <option value="skew-left">Asimetrica stanga</option>
+            <option value="uniform">Uniforma</option>
+          </select>
+        </div>
+        <div>
+          <label class="control-label">Numar de grupuri</label>
+          <select class="control-select" id="num-groups">
+            <option value="1">1 grup</option>
+            <option value="2">2 grupuri</option>
+            <option value="3">3 grupuri</option>
+          </select>
+        </div>
+      </div>
+      <div class="slider-group" style="margin-top: 14px;">
+        <label class="control-label">
+          Dimensiune esantion: <span class="slider-val" id="size-val">50</span>
+        </label>
+        <input type="range" id="size-slider" min="10" max="200" step="5" value="50">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Numar outlieri adaugati: <span class="slider-val" id="outlier-val">0</span>
+        </label>
+        <input type="range" id="outlier-slider" min="0" max="10" step="1" value="0">
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="show-points" checked>
+        <label for="show-points" class="control-label" style="margin-bottom:0;">Arata punctele de date (jittered)</label>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-generate">Genereaza date</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-min">-</div>
+        <div class="stat-label">Min</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-q1">-</div>
+        <div class="stat-label">Q1</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-med">-</div>
+        <div class="stat-label">Mediana</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-q3">-</div>
+        <div class="stat-label">Q3</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-max">-</div>
+        <div class="stat-label">Max</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-iqr">-</div>
+        <div class="stat-label">IQR</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-outliers">-</div>
+        <div class="stat-label">Nr outlieri</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel -->
+    <div class="viz-panel" style="margin-bottom: 24px; position: relative;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="500"></canvas>
+      <div class="tooltip-box" id="tooltip"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #059669;"></div> Cutia (Q1-Q3)</div>
+        <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> Mediana</div>
+        <div class="legend-item"><div class="legend-color" style="background: #6b7280;"></div> Mustati (whiskers)</div>
+        <div class="legend-item"><div class="legend-color" style="background: #ef4444; border-radius: 50%;"></div> Outlieri</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Apasati &laquo;Genereaza date&raquo; pentru a incepe.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const tooltip = document.getElementById('tooltip');
+    const logPanel = document.getElementById('log-panel');
+
+    const groupColors = ['#059669', '#3b82f6', '#f97316'];
+    const groupNames = ['Grup A', 'Grup B', 'Grup C'];
+    let allGroups = [];
+    let boxParams = [];
+
+    function randomNormal(mu, sigma) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mu + sigma * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function generateData(dist, n) {
+      const data = [];
+      for (let i = 0; i < n; i++) {
+        switch (dist) {
+          case 'normal':
+            data.push(randomNormal(50, 10));
+            break;
+          case 'skew-right':
+            data.push(20 + Math.pow(Math.random(), 0.4) * 60);
+            break;
+          case 'skew-left':
+            data.push(80 - Math.pow(Math.random(), 0.4) * 60);
+            break;
+          case 'uniform':
+            data.push(20 + Math.random() * 60);
+            break;
+        }
+      }
+      return data;
+    }
+
+    function addOutliers(data, count) {
+      const sorted = [...data].sort((a, b) => a - b);
+      const q1 = percentile(sorted, 25);
+      const q3 = percentile(sorted, 75);
+      const iqr = q3 - q1;
+      for (let i = 0; i < count; i++) {
+        if (Math.random() > 0.5) {
+          data.push(q3 + iqr * (2 + Math.random() * 3));
+        } else {
+          data.push(q1 - iqr * (2 + Math.random() * 3));
+        }
+      }
+      return data;
+    }
+
+    function percentile(sorted, p) {
+      const idx = (p / 100) * (sorted.length - 1);
+      const lo = Math.floor(idx);
+      const hi = Math.ceil(idx);
+      if (lo === hi) return sorted[lo];
+      return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+    }
+
+    function computeBoxStats(data) {
+      const sorted = [...data].sort((a, b) => a - b);
+      const q1 = percentile(sorted, 25);
+      const q3 = percentile(sorted, 75);
+      const med = percentile(sorted, 50);
+      const iqr = q3 - q1;
+      const wLo = q1 - 1.5 * iqr;
+      const wHi = q3 + 1.5 * iqr;
+      const whiskerLo = sorted.find(v => v >= wLo) || sorted[0];
+      const whiskerHi = [...sorted].reverse().find(v => v <= wHi) || sorted[sorted.length - 1];
+      const outliers = sorted.filter(v => v < wLo || v > wHi);
+      const min = sorted[0];
+      const max = sorted[sorted.length - 1];
+      return { sorted, q1, q3, med, iqr, whiskerLo, whiskerHi, outliers, min, max };
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function generate() {
+      const dist = document.getElementById('dist-type').value;
+      const nGroups = parseInt(document.getElementById('num-groups').value);
+      const size = parseInt(document.getElementById('size-slider').value);
+      const nOutliers = parseInt(document.getElementById('outlier-slider').value);
+
+      allGroups = [];
+      boxParams = [];
+
+      const distLabels = { 'normal': 'normala', 'skew-right': 'asimetrica dreapta', 'skew-left': 'asimetrica stanga', 'uniform': 'uniforma' };
+
+      for (let g = 0; g < nGroups; g++) {
+        let data = generateData(dist, size);
+        if (nOutliers > 0) data = addOutliers(data, nOutliers);
+        allGroups.push(data);
+        boxParams.push(computeBoxStats(data));
+      }
+
+      // Update stats for first group
+      const bp = boxParams[0];
+      document.getElementById('stat-min').textContent = bp.min.toFixed(1);
+      document.getElementById('stat-q1').textContent = bp.q1.toFixed(1);
+      document.getElementById('stat-med').textContent = bp.med.toFixed(1);
+      document.getElementById('stat-q3').textContent = bp.q3.toFixed(1);
+      document.getElementById('stat-max').textContent = bp.max.toFixed(1);
+      document.getElementById('stat-iqr').textContent = bp.iqr.toFixed(1);
+      document.getElementById('stat-outliers').textContent = bp.outliers.length;
+
+      draw();
+      addLog('Date generate: ' + nGroups + ' grup(uri), n=' + size + ', distributie ' + distLabels[dist] + ', ' + nOutliers + ' outlieri adaugati.');
+    }
+
+    function draw() {
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 40, right: 40, bottom: 50, left: 70 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const showPoints = document.getElementById('show-points').checked;
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (allGroups.length === 0) {
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '14px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Apasati "Genereaza date" pentru a crea un boxplot', W / 2, H / 2);
+        return;
+      }
+
+      // Find global min/max
+      let gMin = Infinity, gMax = -Infinity;
+      boxParams.forEach(bp => {
+        if (bp.min < gMin) gMin = bp.min;
+        if (bp.max > gMax) gMax = bp.max;
+      });
+      const margin = (gMax - gMin) * 0.1;
+      gMin -= margin;
+      gMax += margin;
+
+      function toY(val) {
+        return pad.top + plotH - ((val - gMin) / (gMax - gMin)) * plotH;
+      }
+
+      const nGroups = allGroups.length;
+      const groupWidth = plotW / nGroups;
+      const boxWidth = Math.min(groupWidth * 0.35, 80);
+
+      // Y-axis
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      // Y ticks
+      ctx.fillStyle = '#374151';
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'right';
+      const nTicks = 8;
+      for (let i = 0; i <= nTicks; i++) {
+        const val = gMin + (i / nTicks) * (gMax - gMin);
+        const y = toY(val);
+        ctx.fillText(val.toFixed(1), pad.left - 8, y + 4);
+        ctx.strokeStyle = '#e5e7eb';
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+      }
+
+      // Draw each group
+      allGroups.forEach((data, g) => {
+        const bp = boxParams[g];
+        const cx = pad.left + groupWidth * g + groupWidth / 2;
+        const color = groupColors[g];
+
+        // Jittered points
+        if (showPoints) {
+          ctx.globalAlpha = 0.35;
+          ctx.fillStyle = color;
+          data.forEach(val => {
+            const jitter = (Math.random() - 0.5) * boxWidth * 1.2;
+            ctx.beginPath();
+            ctx.arc(cx + jitter + boxWidth * 0.8, toY(val), 2.5, 0, 2 * Math.PI);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+        }
+
+        // Box
+        const boxX = cx - boxWidth / 2;
+        const boxTop = toY(bp.q3);
+        const boxBot = toY(bp.q1);
+        const boxH = boxBot - boxTop;
+
+        ctx.fillStyle = color + '33';
+        ctx.fillRect(boxX, boxTop, boxWidth, boxH);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(boxX, boxTop, boxWidth, boxH);
+
+        // Median
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(boxX, toY(bp.med));
+        ctx.lineTo(boxX + boxWidth, toY(bp.med));
+        ctx.stroke();
+
+        // Whiskers
+        ctx.strokeStyle = '#6b7280';
+        ctx.lineWidth = 1.5;
+        // Lower whisker
+        ctx.beginPath();
+        ctx.moveTo(cx, toY(bp.q1));
+        ctx.lineTo(cx, toY(bp.whiskerLo));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - boxWidth * 0.3, toY(bp.whiskerLo));
+        ctx.lineTo(cx + boxWidth * 0.3, toY(bp.whiskerLo));
+        ctx.stroke();
+        // Upper whisker
+        ctx.beginPath();
+        ctx.moveTo(cx, toY(bp.q3));
+        ctx.lineTo(cx, toY(bp.whiskerHi));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - boxWidth * 0.3, toY(bp.whiskerHi));
+        ctx.lineTo(cx + boxWidth * 0.3, toY(bp.whiskerHi));
+        ctx.stroke();
+
+        // Outliers
+        ctx.fillStyle = '#ef4444';
+        bp.outliers.forEach(val => {
+          ctx.beginPath();
+          ctx.arc(cx, toY(val), 5, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.strokeStyle = '#b91c1c';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Labels
+        ctx.fillStyle = '#374151';
+        ctx.font = '12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(groupNames[g], cx, pad.top + plotH + 20);
+
+        // Component labels
+        ctx.font = '10px system-ui';
+        ctx.textAlign = 'left';
+        const lx = cx + boxWidth / 2 + 6;
+
+        ctx.fillStyle = '#059669';
+        ctx.fillText('Q3: ' + bp.q3.toFixed(1), lx, boxTop + 4);
+        ctx.fillText('Q1: ' + bp.q1.toFixed(1), lx, boxBot + 4);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillText('Med: ' + bp.med.toFixed(1), lx, toY(bp.med) + 4);
+        ctx.fillStyle = '#6b7280';
+        ctx.fillText('Max*: ' + bp.whiskerHi.toFixed(1), lx, toY(bp.whiskerHi) + 4);
+        ctx.fillText('Min*: ' + bp.whiskerLo.toFixed(1), lx, toY(bp.whiskerLo) + 4);
+      });
+
+      // Title
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('Boxplot — Diagrama cutie-mustata', W / 2, pad.top - 14);
+    }
+
+    // Tooltip on hover
+    canvas.addEventListener('mousemove', function(e) {
+      if (allGroups.length === 0) { tooltip.style.display = 'none'; return; }
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const mx = (e.clientX - rect.left) * scaleX;
+      const my = (e.clientY - rect.top) * scaleY;
+
+      const pad = { top: 40, right: 40, bottom: 50, left: 70 };
+      const plotW = canvas.width - pad.left - pad.right;
+      const groupWidth = plotW / allGroups.length;
+      const boxWidth = Math.min(groupWidth * 0.35, 80);
+
+      let found = false;
+      allGroups.forEach((data, g) => {
+        const bp = boxParams[g];
+        const cx = pad.left + groupWidth * g + groupWidth / 2;
+        const boxX = cx - boxWidth / 2;
+
+        if (mx >= boxX && mx <= boxX + boxWidth) {
+          let gMin = Infinity, gMax = -Infinity;
+          boxParams.forEach(bp2 => {
+            if (bp2.min < gMin) gMin = bp2.min;
+            if (bp2.max > gMax) gMax = bp2.max;
+          });
+          const margin = (gMax - gMin) * 0.1;
+          gMin -= margin; gMax += margin;
+
+          const val = gMin + (1 - (my - pad.top) / (canvas.height - pad.top - pad.bottom)) * (gMax - gMin);
+
+          tooltip.innerHTML = '<strong>' + groupNames[g] + '</strong><br>' +
+            'Q1: ' + bp.q1.toFixed(2) + '<br>Mediana: ' + bp.med.toFixed(2) +
+            '<br>Q3: ' + bp.q3.toFixed(2) + '<br>IQR: ' + bp.iqr.toFixed(2) +
+            '<br>Outlieri: ' + bp.outliers.length;
+          tooltip.style.display = 'block';
+          tooltip.style.left = (e.clientX - rect.left + 15) + 'px';
+          tooltip.style.top = (e.clientY - rect.top - 10) + 'px';
+          found = true;
+        }
+      });
+      if (!found) tooltip.style.display = 'none';
+    });
+
+    canvas.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+
+    document.getElementById('btn-generate').addEventListener('click', generate);
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      allGroups = [];
+      boxParams = [];
+      ['stat-min','stat-q1','stat-med','stat-q3','stat-max','stat-iqr','stat-outliers'].forEach(id => {
+        document.getElementById(id).textContent = '-';
+      });
+      draw();
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    document.getElementById('show-points').addEventListener('change', draw);
+    document.getElementById('size-slider').addEventListener('input', function() {
+      document.getElementById('size-val').textContent = this.value;
+    });
+    document.getElementById('outlier-slider').addEventListener('input', function() {
+      document.getElementById('outlier-val').textContent = this.value;
+    });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+       xx                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                          19.8.   How to report a multilevel model 3                                                      906
+                                                  What have I discovered about statistics? 2                                              907
+                                                  R packages used in this chapter                                                         908
+                                                  R functions used in this chapter                                                        908
+                                                  Key terms that I’ve discovered                                                          908
+                                                  Smart Alex’s tasks                                                                      908
+                                                  Further reading                                                                         909
+                                                  Interesting real research                                                               909
+
+                                  Epilogue: life after discovering statistics                                                             910
+                                  Troubleshooting R                                                                                       912
+                                  Glossary                                                                                                913
+                                  Appendix                                                                                                929
+                                  A.1. Table of the standard normal distribution                                                          929
+                                  A.2. Critical values of the t-distribution                                                              935
+                                  A.3. Critical values of the F-distribution                                                              936
+                                  A.4. Critical values of the chi-square distribution                                                     940
+
+                                  References                                                                                              941
+                                  Index                                                                                                   948
+                                       Functions in R                                                                                     956
+                                       Packages in R                                                                                      957
+
+
+
+
+00-Field_R-4368-Prelims.indd 20                                                                                                             29/02/2012 5:52:49 PM
+

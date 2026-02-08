@@ -1,0 +1,62 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                     369
+
+
+                    MM   Dependent-means t-test: This test is used when there are two experimental condi-
+                         tions and the same participants took part in both conditions of the experiment (this
+                         test is sometimes referred to as the matched-pairs or paired-samples t-test).
+
+
+
+                  9.4.1.   Rationale for the t-test 1
+                Both t-tests have a similar rationale, which is based on what we learnt in Chapter 2 about
+                hypothesis testing:
+
+                    MM   Two samples of data are collected and the sample means calculated. These means
+                         might differ by either a little or a lot.
+                    MM   If the samples come from the same population, then we expect their means to be roughly
+                         equal (see section 2.5.1). Although it is possible for their means to differ by chance
+                         alone, we would expect large differences between sample means to occur very infre-
+                         quently. Under the null hypothesis we assume that the experimental manipulation has
+                         no effect on the participants: therefore, we expect the sample means to be very similar.
+                    MM   We compare the difference between the sample means that we collected to the dif-
+                         ference between the sample means that we would expect to obtain if there were no
+                         effect (i.e., if the null hypothesis were true). We use the standard error (see section
+                         2.5.1) as a gauge of the variability between sample means. If the standard error is
+                         small, then we expect most samples to have very similar means. When the standard
+                         error is large, large differences in sample means are more likely. If the difference
+                         between the samples we have collected is larger than we would expect based on the
+                         standard error then we can assume one of two things:
+                          There is no effect and sample means in our population fluctuate a lot and we have, by
+
+                            chance, collected two samples that are atypical of the population from which they came.
+                          The two samples come from different populations but are typical of their respective
+
+                            parent population. In this scenario, the difference between samples represents a
+                            genuine difference between the samples (and so the null hypothesis is incorrect).
+                    MM   As the observed difference between the sample means gets larger, the more confident we
+                         become that the second explanation is correct (i.e., that the null hypothesis should be
+                         rejected). If the null hypothesis is incorrect, then we gain confidence that the two sample
+                         means differ because of the different experimental manipulation imposed on each sample.
+
+                   I mentioned in section 2.6.1 that most test statistics can be thought of as the ‘variance
+                explained by the model’ divided by the ‘variance that the model can’t explain’. In other
+                words, effect/error. When comparing two means the ‘model’ that we fit to the data (the
+                effect) is the difference between the two group means. We saw also in Chapter 2 that means
+                vary from sample to sample (sampling variation) and that we can use the standard error
+                as a measure of how much means fluctuate (in other words, the error in the estimate of
+                the mean). Therefore, we can also use the standard error of the differences between the
+                two means as an estimate of the error in our model (or the error in the difference between
+                means). Therefore, we calculate the t-test using the following equation:
+
+                           observed difference   expected difference
+                           between sample      − between population means
+                           means                 (if null hypothesis is true)
+                   t =                                                                                      (9.1)
+                           estimate of the standard error of the difference between two
+                           sample means
+
+
+
+
+09-Field_R-4368-Ch-09.indd 369                                                                                         28/02/2012 6:05:12 PM
+

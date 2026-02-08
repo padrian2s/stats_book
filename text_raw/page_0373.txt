@@ -1,0 +1,60 @@
+     338                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 This produces Output 8.4, which confirms (but was easier to do) that the difference
+                                 between the models is 0.00198.
+                                 Analysis of Deviance Table
+
+                                 Model 1: Cured ~ Intervention
+                                 Model 2: Cured ~ Intervention + Duration
+                                   Resid. Df Resid. Dev Df Deviance
+                                 1       111     144.16
+                                 2       110     144.16 1 0.0019835
+                                 Output 8.4
+
+
+
+
+                                 CRAMMING SAM’S TIPS                          Deviance
+
+
+           • The overall fit of the final model is shown by the deviance statistic and its associated chi-square statistic. If the significance
+              of the chi-square statistic is less than .05, then the model is a significant fit to the data.
+           • Check the table labelled Coefficients: to see which variables significantly predict the outcome.
+           • For each variable in the model, look at the z-statistic and its significance (which again should be below .05).
+           • More important, though, use the odds ratio for interpretation. You can obtain this using exp(model$coefficients), where model
+              is the name of your model. If the value is greater than 1 then as the predictor increases, the odds of the outcome occur-
+              ring increase. Conversely, a value less than 1 indicates that as the predictor increases, the odds of the outcome occurring
+              decrease. For the aforementioned interpretation to be reliable the confidence interval of the odds ratio should not cross 1.
+
+
+
+
+                                     8.6.7.   Casewise diagnostics in logistic regression 2
+                                 8.6.7.1. Obtaining residuals 2
+                                 As with linear regression, it is possible to calculate residuals (see section 7.7.1.1). These
+                                 residual variables can then be examined to see how well the model fits the observed data.
+                                 The commands to obtain residuals are the same as those we encountered for linear regres-
+                                 sion in section 7.9. To obtain residuals, we can use the resid() function and include the
+                                 model name within it.
+                                    Fitted values for logistic regression are a little different from linear regression. The fitted
+                                 values are the predicted probabilities of Y occurring given the values of each predictor for
+                                 a given participant. As such, they are derived from equation (8.4) for a given case. We can
+                                 also calculate a predicted group membership, based on the most likely outcome for each
+                                 person based on the model. The group memberships are based on the predicted probabili-
+                                 ties, and I will explain these values in more detail when we consider how to interpret the
+                                 residuals. Predicted probabilities are obtained with the fitted() function (again, we simply
+                                 supply the model name to the function).
+                                    As with ordinary regression, then, we can add these casewise diagnostic variables to our
+                                 dataframe by creating new variables to contain them and then using the various functions
+                                 we encountered in section 7.9 to populate these variables with the appropriate values. For
+                                 example, as a basic set of diagnostic statistics we might execute:8
+                                 8
+                                  You might want to save the file after creating these variables by executing:
+                                 write.table(eelData, "Eel With Diagnostics.dat", sep = "\t", row.names = FALSE)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 338                                                                                                                           29/02/2012 6:18:05 PM
+

@@ -1,0 +1,44 @@
+<div class="page-content">
+  <h2>Sintaxa Faceting și Salvarea Graficelor</h2>
+
+  <p>Pagina continuă cu exemplele de sintaxă pentru faceting și introduce secțiunea despre salvarea graficelor în diferite formate.</p>
+
+  <div class="highlight-box">
+    <strong>Exemple de faceting:</strong>
+    <ul>
+      <li><code>+ facet_grid(gender ~ extroversion)</code> — grilă cu gen pe rânduri și extroversie pe coloane</li>
+      <li><code>+ facet_wrap(~ Rating_Type)</code> — un grafic pentru fiecare tip de rating, într-un rând</li>
+      <li><code>+ facet_wrap(~ Rating_Type, ncol = 2)</code> — aranjare în grilă cu 2 coloane</li>
+      <li><code>+ facet_wrap(~ Rating_Type, nrow = 2)</code> — aranjare în grilă cu 2 rânduri</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Salvarea graficelor cu ggsave():</strong>
+    <code>ggsave(filename)</code> — Funcție versatilă care exportă în: PostScript (.eps/.ps), tex, pdf, jpeg, tiff, png, bmp, svg, wmf (doar Windows).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formatul este determinat automat de extensia fișierului:</strong>
+    <ul>
+      <li><code>ggsave("grafic.png")</code> — salvează ca PNG</li>
+      <li><code>ggsave("grafic.tiff")</code> — salvează ca TIFF</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Faceting oferă un mod elegant de a vizualiza date complexe prin subdivizare. Funcția ggsave() simplifică exportul graficelor — detectează automat formatul din extensia numelui fișierului. Graficele sunt salvate implicit în directorul de lucru curent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formula din facet_grid() folosește operatorul ~ : variabila din stânga definește rândurile, iar cea din dreapta definește coloanele. facet_wrap() folosește doar o variabilă și oferă control asupra numărului de rânduri/coloane prin nrow/ncol.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pentru publicații științifice, folosiți formatul TIFF sau EPS la rezoluție înaltă. Pentru prezentări, PNG este suficient. Funcția ggsave() salvează ultimul grafic afișat. Puteți specifica dimensiunile: <code>ggsave("grafic.tiff", width = 6, height = 4)</code> pentru un grafic de 6x4 inci.</p>
+    </div>
+  </div>
+</div>

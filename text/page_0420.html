@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Eroarea standard a diferentelor si raportul model/eroare</h2>
+  <p>Pagina continua explicarea ecuatiei t dependent, formula erorii standard si interpretarea raportului t ca model/eroare.</p>
+
+  <div class="definition-box">
+    <strong>Eroarea standard a diferentelor:</strong> sigma_D = s_D / sqrt(N). s_D = abaterea standard a diferentelor din esantion. N = numarul de participanti. SE estimeaza variabilitatea naturala a diferentelor.
+  </div>
+  <div class="highlight-box">
+    <strong>t ca raport model/eroare:</strong> Daca manipularea experimentala creeaza un efect, variatia sistematica >> variatia nesistematica, deci t >> 1. Daca nu exista efect, t aproximativ 1 sau mai mic.
+  </div>
+  <div class="highlight-box">
+    <strong>Valoarea critica:</strong> Comparam t obtinut cu valoarea critica din distributia t cu df = N - 1. Daca t obtinut > t critic, respingem H0.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Eroarea standard a diferentelor estimeaza cat de variabile sunt diferentele intre perechi de esantioane din aceeasi populatie. Daca SE este mica, chiar si diferente modeste sunt semnificative. t = media diferentelor / SE este raportul semnal/zgomot al experimentului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>SE scade cu sqrt(N): esantioane mai mari dau SE mai mic, deci teste mai puternice. Ideal, in practica estimam SE din datele noastre (nu putem calcula SE populatiei direct). Valoarea critica depinde de df si de nivelul alpha ales.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>R calculeaza automat p-value-ul exact, deci nu mai este necesar sa comparati cu valori critice din tabele. Totusi, intelegerea logicii (t obtinut vs. t critic) ajuta la interpretarea rezultatelor.</p>
+    </div>
+  </div>
+</div>

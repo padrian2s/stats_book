@@ -1,0 +1,58 @@
+     298                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 CRAMMING SAM’S TIPS                            G eneralizing your model beyond
+                                                                                your sample
+
+           You need to check some of the assumptions of regression to make sure your model generalizes beyond your sample:
+
+           • Look at the graph of the standardized residuals plotted against the fitted (predicted) values. If it looks like a random array of
+             dots then this is good. If the dots seem to get more or less spread out over the graph (look like a funnel) then this is probably
+             a violation of the assumption of homogeneity of variance. If the dots have a pattern to them (i.e., a curved shape) then this
+             is probably a violation of the assumption of linearity. If the dots seem to have a pattern and are more spread out at some
+             points on the plot than others then this probably reflects violations of both homogeneity of variance and linearity. Any of these
+             scenarios puts the validity of your model into question. Repeat the above for all partial plots too.
+           • Look at a histogram of the residuals too. If the histogram looks like a normal distribution (and the Q-Q plot looks like a diago-
+             nal line), then all is well. If the histogram looks non-normal, then things are less good. Be warned, though: distributions can
+             look very non-normal in small samples even when they are normal!
+
+
+
+
+                                  7.9.6. What if I violate an assumption? 2
+                                 It’s worth remembering that you can have a perfectly good model for your data (no out-
+                                 liers, influential cases, etc.) and you can use that model to draw conclusions about your
+                                 sample, even if your assumptions are violated. However, it’s much more interesting to
+                                 generalize your regression model and this is where assumptions become important. If they
+                                 have been violated then you cannot generalize your findings beyond your sample. The
+                                 options for correcting for violated assumptions are a bit limited. If residuals show problems
+                                 with heteroscedasticity or non-normality you could try transforming the raw data – but this
+                                 won’t necessarily affect the residuals. If you have a violation of the linearity assumption
+                                 then you could see whether you can do logistic regression instead (described in the next
+                                 chapter). Finally, you could do a robust regression, and this topic is next on our agenda.
+
+
+
+                                 7.10. Robust regression: bootstrapping 3
+                                 We saw in Section 6.5.7 that we could bootstrap our estimate of a correlation to obtain
+                                 the statistical significance and confidence intervals, and that this meant we could relax the
+                                 distributional assumptions. We can do the same thing with regression estimates. When I
+                                 showed you how to bootstrap correlations, we used the boot package, and we’re going to
+                                 use the same procedure again.14
+                                   We first encountered bootstrapping and the boot() function in Chapter 6, but it won’t
+                                 hurt to recap. When we use the boot() function, it takes the general form of:
+                                 object<-boot(data, function, replications)
+
+
+                                 14
+                                    There is a package called simpleboot, which has a function called lm.boot(). However, at the time of writing,
+                                 although simpleboot is very easy to use to bootstrap, obtaining things like the confidence intervals after you have
+                                 bootstrapped is much harder.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 298                                                                                                                           29/02/2012 5:55:34 PM
+

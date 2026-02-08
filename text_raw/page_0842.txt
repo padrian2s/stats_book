@@ -1,0 +1,52 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                     807
+
+
+                    MM   The fear of computers, fear of statistics and fear of maths subscales of the RAQ all
+                         had high reliabilities, all Cronbach’s α = .82. However, the fear of negative peer
+                         evaluation subscale had relatively low reliability, Cronbach’s α = .57.
+
+                However, the most common way to report reliability analysis when it follows a factor
+                analysis is to report the values of Cronbach’s α as part of the table of factor loadings. For
+                example, in Table 17.1 notice that in the last row of the table I have quoted the value of
+                Cronbach’s α for each subscale in turn.
+
+
+
+
+                 What have I discovered about statistics? 2
+                 This chapter has made us tiptoe along the craggy rock face that is factor analysis. This is a
+                 technique for identifying clusters of variables that relate to each other. One of the difficult
+                 things with statistics is realizing that they are subjective: many books (this one included,
+                 I suspect) create the impression that statistics are like a cook book and if you follow the
+                 instructions you’ll get a nice tasty chocolate cake (yum!). Factor analysis perhaps more
+                 than any other test in this book illustrates how incorrect this is. The world of statistics is
+                 full of arbitrary rules that we probably shouldn’t follow (.05 being the classic example)
+                 and nearly all of the time, whether you realize it or not, we should act upon our own
+                 discretion. So, if nothing else, I hope you’ve discovered enough to give you sufficient dis-
+                 cretion about factor analysis to act upon! We saw that the first stage of factor analysis is
+                 to scan your variables to check that they relate to each other to some degree but not too
+                 strongly. The factor analysis itself has several stages: check some initial issues (e.g., sample
+                 size adequacy), decide how many factors to retain, and finally decide which items load on
+                 which factors (and try to make sense of the meaning of the factors). Having done all that,
+                 you can consider whether the items you have are reliable measures of what you’re trying
+                 to measure.
+                    We also discovered that at the age of 23 I took it upon myself to become a living
+                 homage to the digestive system. I furiously devoured articles and books on statistics
+                 (some of them I even understood), I mentally chewed over them, I broke them down
+                 with the stomach acid of my intellect, I stripped them of their goodness and nutrients, I
+                 compacted them down, and after about two years I forced the smelly brown remnants of
+                 those intellectual meals out of me in the form of a book. I was mentally exhausted at the
+                 end of it; ‘It’s a good job I’ll never have to do that again’, I thought.
+
+
+
+
+                    R packages used in this chapter
+                      corpcor                                             psych
+                      GPArotation
+
+
+
+
+17-Field_R-4368-Ch-17.indd 807                                                                                      29/02/2012 5:59:12 PM
+

@@ -1,0 +1,44 @@
+     160                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 4.29
+        The text message
+        data before being
+        reshaped
+
+
+
+
+                                 be filled with different colours for text messagers and the control group. Note that we
+                                 have specified the data to be the textMessages dataframe, and for Time to be plotted on the
+                                 x-axis and Grammar_Score on the y-axis.
+                                 line <- ggplot(textMessages, aes(Time, Grammar_Score, colour = Group))
+
+                                   If we want to add the means, displayed as symbols, we can add this as a layer to line using
+                                 the stat_summary() function just as we did in the previous section:
+                                 line + stat_summary(fun.y = mean, geom = "point")
+
+                                    To add lines connecting the means we can add these as a layer using stat_summary() in
+                                 exactly the same way as we did in the previous section. The main difference is that because
+                                 in this example we have more than one group, rather than setting aes(group = 1) as we did
+                                 before, we now set this aesthetic to be the variable (Group) that differentiates the different
+                                 sets of means (aes(group = Group)):
+                                 + stat_summary(fun.y = mean, geom = "line", aes(group = Group))
+
+                                   We can also add a layer containing error bars and a layer containing labels using the same
+                                 commands as the previous example:
+                                 + stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.2) +
+                                 labs(x = "Time", y = "Mean Grammar Score", colour = "Group")
+
+                                   If we put all of these commands together we can create the graph by executing the fol-
+                                 lowing command:
+                                 line + stat_summary(fun.y = mean, geom = "point") + stat_summary(fun.y =
+                                 mean, geom = "line", aes(group = Group)) + stat_summary(fun.data = mean_cl_
+                                 boot, geom = "errorbar", width = 0.2) + labs(x = "Time", y = "Mean Grammar
+                                 Score", colour = "Group")
+
+
+
+
+04-Field_R-4368-Ch-04.indd 160                                                                                                              28/02/2012 8:06:37 PM
+

@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Explorarea datelor - Grafice si statistici descriptive</h2>
+  <p>Se creeaza grafice cu bare de eroare si boxplot-uri pentru datele bushtucker. Stick insect-ul are cel mai mare timp mediu de greata (8.13 sec), urmat de larva witchetty (5.75), apoi testicul de cangur (4.25) si ochiul de peste (4.13).</p>
+
+  <div class="figure-box">
+    <strong>Figura 13.4</strong>: Grafic cu bare de eroare aratand timpul mediu de greata pentru fiecare aliment. Stick insect-ul are cel mai mare timp, iar testicolul si ochiul au cele mai mici.
+  </div>
+  <div class="figure-box">
+    <strong>Figura 13.5</strong>: Boxplot-uri aratand distributia timpurilor de greata. Ochiul de peste si larva witchetty au distributii mai dispersate.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficele sugereaza ca stick insect-ul este cel mai 'palatabil' (cel mai mult timp pana la greata), in timp ce testicolul si ochiul de peste sunt cele mai dezgustatoare. Boxplot-urile arata ca variabilitatea este mai mare pentru ochi si larva.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Graficele explorative sunt esentiale inainte de analiza formala. Ele va ajuta sa identificati tiparele in date si sa anticipati rezultatele analizei statistice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Folositi by(longBush$Retch, longBush$Animal, stat.desc) pentru a obtine statistici descriptive separate pentru fiecare conditie.</p>
+    </div>
+  </div>
+</div>

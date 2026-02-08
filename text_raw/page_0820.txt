@@ -1,0 +1,63 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                       785
+
+
+                You should notice that this difference is the value quoted in Output 17.7 for questions 1
+                and 2. Therefore, Output 17.7 contains the differences between the observed correlation
+                coefficients and the ones predicted from the model. For a good model these values will
+                all be small. There are several ways we can define how small we want the residuals to be.
+                   One approach is to see how large the residuals are, compared to the original correlations.
+                The very worst the model could be (if we extracted no factors at all) would be the size of the
+                correlations in the original data. Thus one approach is to compare the size of the residuals
+                with the size of the correlations. If the correlations were small to start with, we’d expect
+                very small residuals. If the correlations were large to start with, we wouldn’t mind if the
+                residuals were relatively larger. So one measure of the residuals is to compare the residuals
+                with the original correlations – because residuals are positive and negative, they should be
+                squared before doing that. A measure of the fit of the model is therefore the sum of the
+                squared residuals divided by the sum of the squared correlations. As this is considered a
+                measure of fit and sometimes people like measures of fit to go from 0 to 1, we subtract
+                the value from 1. This statistic is given at the bottom of the main output (Output 17.5) as:
+                Fit based upon off diagonal values = 0.96
+
+                Values over 0.95 are often considered indicators of good fit, and as our value is 0.96, this
+                indicates that four factors are sufficient.
+                   There are many other ways of looking at residuals, which we’ll now explore. We couldn’t find
+                an R function to do these other things, but we will write one as we go along.9 A simple approach
+                to residuals is just to say that we want the residuals to be small. In fact, we want most values to
+                be less than 0.05. We can work out how many residuals are large by this criterion fairly easily
+                in R. First, we need to extract the residuals into a new object. We need to do this because at the
+                moment the matrix of residuals is symmetrical (so the residuals are repeated above and below
+                the diagonal of the matrix), and also the diagonal of the matrix does not contain residuals. First
+                let’s create an object called residuals that contains the factor residuals by executing:
+                residuals<-factor.residuals(raqMatrix, pc2$loadings)
+
+                We can then extract the upper triangle of this matrix using the upper.tri() function. This has
+                the effect of extracting only the elements above the diagonal (so we discard the diagonal
+                elements and the elements below the diagonal):
+                residuals<-as.matrix(residuals[upper.tri(residuals)])
+
+                This command re-creates the object residuals by using only the upper triangle of the origi-
+                nal matrix. The as.matrix() function just makes sure that the residuals are stored as a matrix
+                (they’re actually stored as a single column of data). We now have an object called residuals
+                that contains the residuals stored in a column. This is handy because it makes it easy to
+                calculate various things. For example, if we want to know how many large residuals there
+                are (i.e., residuals with absolute values greater than 0.05) then we can execute:
+                large.resid<-abs(residuals) > 0.05
+
+                which uses the abs() function to first compute the absolute value of the column of residuals
+                (this is so we ignore whether the residual is positive or negative). The > 0.05 in the com-
+                mand means that large.resid will be TRUE (or 1) if the residual is greater than 0.05, and
+                false (or 0) if the residual is less than or equal to 0.05. We end up with a column the same
+                length as the matrix of factor residuals but containing values of TRUE (if the residual is
+                large) or FALSE (if it is small). We can then use the sum() function to add up the number
+                of TRUE responses in the matrix:
+                sum(large.resid)
+                9
+                  R has over 3000 packages. For relatively simple things, it’s often easier to write a small function yourself than
+                try to find whether a function already exists. Or, you can find a friend that can write a function for you. We will
+                show you how, because we’re your friends.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 785                                                                                                        29/02/2012 5:59:01 PM
+

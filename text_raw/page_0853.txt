@@ -1,0 +1,57 @@
+     818                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 18.5. Assumptions of the chi-square test 1
+                                 It should be obvious that the chi-square test does not rely on assumptions such as having
+                                 continuous normally distributed data like most of the other tests in this book (categorical
+                                 data cannot be normally distributed because they aren’t continuous). However, the chi-
+                                 square test still has two important assumptions:
+                                   MM   Pretty much all of the tests we have encountered in this book have made an assump-
+                                        tion about the independence of data and the chi-square test is no exception. For
+                                        the chi-square test to be meaningful it is imperative that each person, item or entity
+                                        contributes to only one cell of the contingency table. Therefore, you cannot use a chi-
+                                        square test on a repeated-measures design (e.g., if we had trained some cats with food
+                                        to see if they would dance and then trained the same cats with affection to see if they
+                                        would dance, we couldn’t analyse the resulting data with Pearson’s chi-square test).
+                                   MM   The expected frequencies should be greater than 5. Although it is acceptable in larger
+                                        contingency tables to have up to 20% of expected frequencies below 5, the result is a
+                                        loss of statistical power (so the test may fail to detect a genuine effect). Even in larger
+                                        contingency tables no expected frequencies should be below 1. Howell (2006) gives
+                                        a nice explanation of why violating this assumption creates problems. If you find
+                                        yourself in this situation consider using Fisher’s exact test (section 18.4.2).
+
+                                    Finally, although it’s not an assumption, it seems fitting to mention in a section in which
+                                 a gloomy and foreboding tone is being used that proportionately small differences in cell
+                                 frequencies can result in statistically significant associations between variables if the sample
+                                 is large enough (although it might need to be very large indeed). Therefore, we must look
+                                 at row and column percentages to interpret any effects we get. These percentages will
+                                 reflect the patterns of data far better than the frequencies themselves (because these fre-
+                                 quencies will be dependent on the sample sizes in different categories.
+
+
+
+                                 18.6. Doing the chi-square test using R 1
+                                 There are two ways in which categorical data can be entered: enter the raw scores, or enter
+                                 weighted cases. We’ll look at both in turn.
+
+
+
+                                  18.6.1.   Entering data: raw scores 1
+                                 If we input the raw scores, it means that every row of the data editor represents each entity
+                                 about which we have data (in this example, each row represents a cat). So, you would
+                                 create two codings (Training and Dance). Training would contain two values – one to indi-
+                                 cate food was a reward, and one to indicate affection was a reward. Dance would contain
+                                 Yes, or No, depending on whether the cat danced. There were 200 cats in all and so there are
+                                 200 rows of data. This is how the data are stored in cats.dat. You can load this data file by
+                                 setting your working directory to the location of the file (see section 3.4.4) and executing:
+                                 catData<-read.delim("cats.dat", header = TRUE)
+
+                                 The resulting data look like this (heavily edited because you don’t need to see all 200 rows
+                                 to get the idea):
+
+
+
+
+18-Field_R-4368-Ch-18.indd 818                                                                                                                 29/02/2012 6:39:42 PM
+

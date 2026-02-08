@@ -1,0 +1,59 @@
+     546                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                 What have I discovered about statistics? 2
+                                 This chapter has been a whistle-stop tour of factorial ANOVA. In fact we’ll come across
+                                 more factorial ANOVAs in the next two chapters, but for the time being we’ve just looked
+                                 at the situation where there are two independent variables, and different people have
+                                 been used in all experimental conditions. We started off by discovering that even com-
+                                 plex ANOVAs are simply regression analyses in disguise. We moved on to look at how to
+                                 calculate the various sums of squares in this analysis, but, most important, we saw that
+                                 we get three effects: two main effects (the effect of each of the independent variables)
+                                 and an interaction effect. We moved on to see how this analysis is done using R and how
+                                 the output is interpreted. Much of this was similar to the ANOVAs we’ve come across in
+                                 previous chapters, but one big difference was the interaction term. We spent a bit of time
+                                 exploring interactions (and especially interaction graphs) to see what an interaction looks
+                                 like and how to spot it. The brave readers also found out how to follow up an interaction
+                                 with simple effects analysis. Finally, we discovered that calculating effect sizes in factorial
+                                 designs is a complete headache and should be attempted only by the criminally insane.
+                                 So far we’ve steered clear of repeated-measures designs, but in the next chapter I have to
+                                 resign myself to the fact that I can’t avoid explaining them for the rest of my life.
+                                    We also discovered that no sooner had I started my first band than it disintegrated. I
+                                 went with drummer Mark to sing in a band called the Outlanders, who were much bet-
+                                 ter musically but were not, if the truth were told, metal enough for me. They also sacked
+                                 me after a very short period of time for not being able to sing like Bono (an insult at the
+                                 time, but in retrospect …).
+
+
+
+
+                                 R packages used in this chapter
+                                  car                                       multcomp
+                                  compute.es                                pastecs
+                                  ggplot2                                   reshape
+                                                                            WRS
+
+
+
+                                 R functions used in this chapter
+                                  Anova()                                   list()
+                                  aov()                                     lm()
+                                  by()                                      melt()
+                                  cast()                                    mes()
+                                  contrasts()                               pairwise.t.test()
+                                  confint()                                 pbad2way()
+                                  factor()                                  plot()
+                                  ggplot()                                  read.csv()
+                                  gl()                                      rep()
+                                  glht()                                    stat.desc()
+                                  mcp2a()                                   summary()
+                                  mcp2atm()                                 summary.lm()
+                                  leveneTest()                              t2way()
+
+
+
+
+12-Field_R-4368-Ch-12.indd 546                                                                                                               29/02/2012 6:31:46 PM
+

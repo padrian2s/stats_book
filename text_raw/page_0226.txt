@@ -1,0 +1,63 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                               191
+
+
+                        a The next highest score plus one: Change the score to be one unit above the next
+                          highest score in the data set.
+                        b Convert back from a z-score: A z-score of 3.29 constitutes an outlier (see Jane
+                          Superbrain Box 4.1), so we can calculate what score would give rise to a z-score
+                          of 3.29 (or perhaps 3) by rearranging the z-score equation in section 1.7.4, which
+                                                 –                                                –
+                          gives us X = (z × s) + X. All this means is that we calculate the mean (X) and stand-
+                          ard deviation (s) of the data; we know that z is 3 (or 3.29 if you want to be exact)
+                          so we just add three times the standard deviation to the mean, and replace our
+                          outliers with that score.
+                        c The mean plus two standard deviations: A variation on the above method is to use
+                          the mean plus two times the standard deviation (rather than three times the stand-
+                          ard deviation).
+
+
+
+
+                    5.8.2.   Dealing with non-normality and unequal variances 2
+
+                5.8.2.1. Transforming data 2
+                This section is quite hair raising so don’t worry if it doesn’t make much sense – many
+                undergraduate courses won’t cover transforming data so feel free to ignore this section if
+                you want to.
+                   We saw in the previous section that you can deal with outliers by transforming the data
+                and that these transformations are also useful for correcting problems with normality and
+                the assumption of homogeneity of variance. The idea behind transformations
+                is that you do something to every score to correct for distributional problems,
+                outliers or unequal variances. Although some students often (understandably)          What do I do if
+                think that transforming data sounds dodgy (the phrase ‘fudging your results’           my data are
+                springs to some people’s minds!), in fact it isn’t because you do the same thing       not normal?
+                to all of your scores. As such, transforming the data won’t change the relation-
+                                      9
+
+                ships between variables (the relative differences between people for a given
+                variable stay the same), but it does change the differences between different
+                variables (because it changes the units of measurement). Therefore, if you are
+                looking at relationships between variables (e.g., regression) it is alright just to
+                transform the problematic variable, but if you are looking at differences within
+                variables (e.g., change in a variable over time) then you need to transform all
+                levels of those variables.
+                   Let’s return to our Download Festival data (DownloadFestival.dat) from earlier in the
+                chapter. These data were not normal on days 2 and 3 of the festival (section 5.4). Now, we
+                might want to look at how hygiene levels changed across the three days (i.e., compare the
+                mean on day 1 to the means on days 2 and 3 to see if people got smellier). The data for
+                days 2 and 3 were skewed and need to be transformed, but because we might later compare
+                the data to scores on day 1, we would also have to transform the day 1 data (even though
+                scores were not skewed). If we don’t change the day 1 data as well, then any differences in
+                hygiene scores we find from day 1 to day 2 or 3 will be due to us transforming one variable
+                and not the others.
+
+
+                9
+                  Although there aren’t statistical consequences of transforming data, there may be empirical or scientific implica-
+                tions that outweigh the statistical benefits (see Jane Superbrain Box 5.1).
+
+
+
+
+05-Field_R-4368-Ch-05.indd 191                                                                                                         29/02/2012 5:54:10 PM
+

@@ -1,0 +1,58 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                   561
+
+
+                So, as with the independent ANOVA, the F-ratio is still the ratio of systematic variation to
+                unsystematic variation. As such, it is the ratio of the experimental effect to the effect on
+                performance of unexplained factors. For the bushtucker data, the F-ratio is:
+
+                          MSM 27.71
+                    F=        =      = 3.79
+                          MSR   7.30
+
+                This value is greater than 1, which indicates that the experimental manipulation had some
+                effect above and beyond the effect of extraneous factors. As with independent ANOVA,
+                this value can be compared against a critical value based on its degrees of freedom (which
+                are dfM and dfR, which are 3 and 21 in this case).
+
+
+
+                  13.3.7.   The between-participant sum of squares 2
+                I mentioned that the total variation is broken down into a within-participant variation and
+                a between-participant variation. We sort of forgot about the between-participant variation
+                because we didn’t need it to calculate the F-ratio. However, I will just briefly mention what
+                it represents. The easiest way to calculate this term is by subtraction, because we know
+                from Figure 13.2 that:
+
+                    SST = SSB + SSW
+
+                Now, we have already calculated SST and SSW so by rearranging the equation and replacing
+                the values of these terms, we get:
+
+                    SSB = SST − SSW
+                          = 253.89 − 236.50
+                          = 17.39
+
+                This term represents individual differences between cases. So, in this example, different
+                celebrities will have different tolerances of eating these sorts of food. This is shown by the
+                means for the celebrities in Table 13.2. For example, celebrity 4 (M = 4.50) was, on aver-
+                age, more than 2 seconds quicker to retch than participant 8 (M = 6.75). Celebrity 8 had a
+                better constitution than celebrity 4. The between-participant sum of squares reflects these
+                differences between individuals. In this case only 17.08 units of variation in the times to
+                retch can be explained by individual differences between our celebrities.
+
+
+
+                13.4. One-way repeated-measures designs using R 2
+                  13.4.1.   Packages for repeated measures designs in R 1
+                I’ve discovered four ways of doing repeated-measures designs of the sort that you might
+                analyse with ANOVA; there might be more, but once you’ve found four there really isn’t
+                much incentive to keep checking. These methods are:
+                    MM   Anova(): We’ve used this function in other chapters, and it is good in that it pro-
+                         duces sphericity tests and corrections like you might be used to seeing in other sta-
+                         tistics packages. However, the process involved in using the function doesn’t follow
+
+
+
+
+13-Field_R-4368-Ch-13.indd 561                                                                                   29/02/2012 5:50:54 PM
+

@@ -1,0 +1,60 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                 313
+
+
+                legend who didn’t need to worry about such adult matters as having a job. It was a difficult
+                question, but adults require answers and I wasn’t going to let them know that I didn’t care
+                about ‘grown-up’ matters. We saw in the previous chapter that we can use regression to
+                predict future outcomes based on past data, when the outcome is a continuous variable, but
+                this question had a categorical outcome (e.g., would I be a fireman, a doctor, an evil dicta-
+                tor?). Luckily, though, we can use an extension of regression called logistic regression to
+                deal with these situations. What a result; bring on the rabid wolves of categorical data. To
+                make a prediction about a categorical outcome, then, as with regression, I needed to draw
+                on past data: I hadn’t tried conducting brain surgery, neither had I experience of senten­
+                cing psychopaths to prison sentences for eating their husbands, nor had I taught anyone. I
+                had, however, had a go at singing and playing guitar; ‘I’m going to be a rock star’ was my
+                prediction. A prediction can be accurate (which would mean that I am a rock star) or it can
+                be inaccurate (which would mean that I’m writing a statistics textbook). This chapter looks
+                at the theory and application of logistic regression, an extension of regression that allows
+                us to predict categorical outcomes based on predictor variables.
+
+
+
+                8.2. Background to logistic regression 1
+                In a nutshell, logistic regression is multiple regression but with an outcome variable that is a
+                categorical variable and predictor variables that are continuous or categorical. In its simplest
+                form, this means that we can predict which of two categories a person is likely to belong
+                to given certain other information. A trivial example is to look at which variables predict
+                whether a person is male or female. We might measure laziness, pig-headedness, alcohol
+                consumption and number of burps that a person does in a day. Using logistic regression, we
+                might find that all of these variables predict the gender of the person, but the technique will
+                also allow us to predict whether a person, not in our original data set, is likely to be male
+                or female. So, if we picked a random person and discovered they scored highly on laziness,
+                pig-headedness, alcohol consumption and the number of burps, then the regression model
+                might tell us that, based on this information, this person is likely to be male. Admittedly, it
+                is unlikely that a researcher would ever be interested in the relationship between flatulence
+                and gender (it is probably too well established by experience to warrant research), but logis-
+                tic regression can have life-saving applications. In medical research logistic regression is used
+                to generate models from which predictions can be made about the likelihood that a tumour
+                is cancerous or benign (for example). A database of patients can be used to establish which
+                variables are influential in predicting the malignancy of a tumour. These variables can then
+                be measured for a new patient and their values placed in a logistic regression model, from
+                which a probability of malignancy could be estimated. If the probability value of the tumour
+                being malignant is suitably low then the doctor may decide not to carry out expensive and
+                painful surgery that in all likelihood is unnecessary. We might not face such life-threatening
+                decisions but logistic regression can nevertheless be a very useful tool. When we are trying
+                to predict membership of only two categorical outcomes the analysis is known as binary
+                logistic regression, but when we want to predict membership of more than two categories
+                we use multinomial (or polychotomous) logistic regression.
+
+
+
+                8.3. What are the principles behind logistic
+                regression? 3
+                I don’t wish to dwell on the underlying principles of logistic regression because they aren’t
+                necessary to understand the test (I am living proof of this fact). However, I do wish to draw
+
+
+
+
+08-Field_R-4368-Ch-08.indd 313                                                                                      29/02/2012 6:17:53 PM
+

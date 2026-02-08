@@ -1,0 +1,62 @@
+     222                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Note that we have specified only the variables because by default this function produces
+                                 Pearson’s r and a 95% confidence interval. Output 6.3 shows the resulting output; it reiter-
+                                 ates that the Pearson correlation between exam performance and anxiety was –.441, but
+                                 tells us that this was highly significantly different from zero, t(101) = –4.94, p < .001.
+                                 Most important, the 95% confidence ranged from –.585 to – .271, which does not cross
+                                 zero. This tells us that in all likelihood, the population or actual value of the correlation
+                                 is negative, so we can be pretty content that exam anxiety and exam performance are, in
+                                 reality, negatively related.
+                                         Pearson’s product-moment correlation
+                                 data: examData$Anxiety and examData$Exam
+                                 t = -4.938, df = 101, p-value = 3.128e-06
+                                 alternative hypothesis: true correlation is not equal to 0
+                                 95 percent confidence interval:
+                                  -0.5846244 -0.2705591
+                                 sample estimates:
+                                        cor
+                                 -0.4409934
+                                 Output 6.3
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Compute the confidence intervals for the
+                                                              relationships between the time spent revising
+                                                              (Revise) and both exam performance (Exam) and
+                                                              exam anxiety (Anxiety).
+
+
+
+                                 6.5.4.3. Using R2 for interpretation 1
+                                 Although we cannot make direct conclusions about causality from a correlation, we can
+                                 take the correlation coefficient a step further by squaring it. The correlation coefficient
+                                 squared (known as the coefficient of determination, R2) is a measure of the amount of vari-
+                                 ability in one variable that is shared by the other. For example, we may look at the relation-
+                                 ship between exam anxiety and exam performance. Exam performances vary from person
+                                 to person because of any number of factors (different ability, different levels of preparation
+                                 and so on). If we add up all of this variability (rather like when we calculated the sum of
+                                 squares in section 2.4.1) then we would have an estimate of how much variability exists
+                                 in exam performances. We can then use R2 to tell us how much of this variability is shared
+                                 by exam anxiety. These two variables had a correlation of −0.4410 and so the value of R2
+                                 will be (−0.4410)2 = 0.194. This value tells us how much of the variability in exam per-
+                                 formance is shared by exam anxiety.
+                                    If we convert this value into a percentage (multiply by 100) we can say that exam anxi-
+                                 ety shares 19.4% of the variability in exam performance. So, although exam anxiety was
+                                 highly correlated with exam performance, it can account for only 19.4% of variation in
+                                 exam scores. To put this value into perspective, this leaves 80.6% of the variability still to
+                                 be accounted for by other variables.
+                                    You’ll often see people write things about R2 that imply causality: they might write ‘the
+                                 variance in y accounted for by x’, or ‘the variation in one variable explained by the other’.
+                                 However, although R2 is an extremely useful measure of the substantive importance of an
+                                 effect, it cannot be used to infer causal relationships. Exam anxiety might well share 19.4%
+                                 of the variation in exam scores, but it does not necessarily cause this variation.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 222                                                                                                              28/02/2012 6:03:14 PM
+

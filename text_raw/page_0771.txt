@@ -1,0 +1,64 @@
+     736                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   The result is that the data have been transformed to the wide format. However, because
+                                 we added the variable row to the dataframe, our new dataframe also contains this variable,
+                                 and for the analysis we don’t want it. We can remove this variable by executing:
+                                 ocdRobust$row<-NULL
+
+                                 You should find that you now have a wide format set of data:
+                                 ocdRobust
+
+                                 CBT_Action CBT_Thoughts BT_Action BT_Thoughts NT_Action NT_Thoughts
+                                 5           14          4          14          4          13
+                                 5           11          4          15          5          15
+                                 4           16          1          13          5          14
+                                 4           13          1          14          4          14
+                                 5           12          4          15          6          13
+                                 3           14          6          19          4          20
+                                 7           12          5          13          7          13
+                                 6           15          5          18          4          16
+                                 6           16          2          14          6          14
+                                 4           11          5          17          5          18
+
+                                   It’s important to note the order of the columns: the hierarchy of the independent vari-
+                                 ables is Group followed by Outcome_Measures. In other words, we have taken the six
+                                 groups of scores and first divided them into CBT, BT and NT, then within these groups we
+                                 have subdivided according to which outcome measure was used.
+                                   The functions mulrank() and cmanova() both take the same general form:
+                                 mulrank(number of groups, number of outcome measures, data)
+                                 cmanova(number of groups, number of outcome measures, data)
+
+                                 We need only specify the dataframe (ocdRobust) and then the number of groups (three in
+                                 this case) and the number of outcome measures (two in this case). Therefore, we can do a
+                                 robust MANOVA based on ranks by executing:
+                                 mulrank(3, 2, ocdRobust)
+                                 cmanova(3, 2, ocdRobust)
+
+                                  mulrank()                         cmanova()
+                                  $test.stat                        $test.stat
+                                  [1] 1.637357                      [1] 9.057746
+
+                                  $nu1                              $df
+                                  [1] 3.643484                      [1] 4
+
+                                  $p.value                          $p.value
+                                            [,1]                              [,1]
+                                  [1,] 0.1675409                    [1,] 0.0596722
+
+                                  $N
+                                  [1] 30
+
+                                  $q.hat
+                                            [,1]      [,2]
+                                  [1,] 0.5533333 0.3666667
+                                  [2,] 0.3750000 0.5900000
+                                  [3,] 0.5716667 0.5433333
+
+                                 Output 16.9
+
+
+
+
+16-Field_R-4368-Ch-16.indd 736                                                                                                            29/02/2012 6:33:47 PM
+

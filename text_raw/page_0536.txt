@@ -1,0 +1,53 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                              501
+
+
+
+                12.3. Factorial ANOVA as regression 3
+                  12.3.1.   An example with two independent variables 2
+                Throughout this chapter we’ll use an example that has two independent variables. This is
+                known as a two-way ANOVA (see Jane Superbrain Box 12.1). I’ll look at an example with
+                two independent variables because this is the simplest extension of the ANOVAs that we
+                have already encountered.
+                   An anthropologist was interested in the effects of alcohol on mate selection at night-
+                clubs. Her rationale was that after alcohol had been consumed, subjective perceptions
+                of physical attractiveness would become more inaccurate (the well-known beer-goggles
+                effect). She was also interested in whether this effect was different for men and women.
+                She picked 48 students: 24 male and 24 female. She then took groups of eight participants
+                to a nightclub and gave them no alcohol (participants received placebo drinks of alcohol-
+                free lager), 2 pints of strong lager, or 4 pints of strong lager. At the end of the evening she
+                took a photograph of the person that the participant was chatting up. She then got a pool
+                of independent judges to assess the attractiveness of the person in each photograph (out of
+                100). The data are in Table 12.1 and goggles.csv.
+
+
+
+                Table 12.1       Data for the beer-goggles effect
+
+                  Alcohol                         None                      2 Pints                  4 Pints
+                  Gender                Female           Male       Female            Male   Female            Male
+                                         65              50         70            45         55            30
+                                         70              55         65            60         65            30
+                                         60              80         60            85         70            30
+                                         60              65         70            65         55            55
+                                         60              70         65            70         55            35
+                                         55              75         60            70         60            20
+                                         60              75         60            80         50            45
+                                         55              65         50            60         50            40
+                  Total                 485            535          500          535         460          285
+                  Mean                   60.625          66.875     62.50         66.875     57.50         35.625
+                  Variance               24.55         106.70       42.86        156.70      50.00        117.41
+
+
+
+
+                  12.3.2.   Extending the regression model 3
+                We saw in section 10.2.3 that one-way ANOVA could be conceptualized as a regression
+                equation (a general linear model). In this section we’ll consider how we extend this linear
+                model to incorporate two independent variables. To keep things as simple as possible I
+                want you to imagine that we have only two levels of the alcohol variable in our example
+
+
+
+
+12-Field_R-4368-Ch-12.indd 501                                                                                        29/02/2012 6:31:20 PM
+

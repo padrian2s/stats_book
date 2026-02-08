@@ -1,0 +1,69 @@
+                REFEREN C E S                                                                                                             945
+
+
+                Lacourse, E., Claes, M., & Villeneuve,      Sample size in factor analysis.            Journal of the American Statistical
+                   M. (2001). Heavy metal music and         Psychological Methods, 4(1),               Association, 71, 992–993.
+                   adolescent suicidal risk. Journal        84–99.                                  Mendoza, J. L., Toothaker, L. E.,
+                   of Youth and Adolescence, 30(3),       MacCallum, R. C., Zhang, S.,                 & Nicewander, W. A. (1974).
+                   321–332.                                 Preacher, K. J., & Rucker, D.              A Monte Carlo comparison of
+                Lehmann, E. L. (1993). The Fisher,          D. (2002). On the practice of              the univariate and multivariate
+                   Neyman-Pearson theories of               dichotomization of quantitative            methods for the groups by
+                   testing hypotheses: One theory           variables. Psychological Methods,          trials repeated measures design.
+                   or two? Journal of the American          7(1), 19–40.                               Multivariate Behavioural Research,
+                   Statistical Association, 88,           Mann, H. B., & Whitney, D. R.                9, 165–177.
+                   1242–1249.                               (1947). On a test of whether            Miles, J. M. V., & Shevlin, M.
+                Lenth, R. V. (2001). Some practical         one of two random variables is             (2001). Applying regression and
+                   guidelines for effective sample          stochastically larger than the other.      correlation: A guide for students
+                   size determination. American             Annals of Mathematical Statistics,         and researchers. London: Sage.
+                   Statistician, 55(3), 187–193.            18, 50–60.                              Miles, J. N. V., & Banyard, P.
+                Levene, H. (1960). Robust tests for       Marzillier, S. L., & Davey, G. C.            (2007). Understanding and using
+                   equality of variances. In I. Olkin,      L. (2005). Anxiety and disgust:            statistics in psychology: A practical
+                   S. G. Ghurye, W. Hoeffding, W.           Evidence for a unidirectional              introduction. London: Sage.
+                   G. Madow, & H. B. Mann (Eds.),           relationship. Cognition and             Mill, J. S. (1865). A system of logic:
+                   Contributions to probability             Emotion, 19(5), 729–750.                   ratiocinative and inductive.
+                   and statistics: Essays in honor of     Mather, K. (1951). R. A. Fisher’s            London: Longmans, Green.
+                   Harold Hotelling (pp. 278–292).          Statistical Methods for Research        Miller, G., Tybur, J. M., & Jordan, B.
+                   Stanford, CA: Stanford University        Workers: An appreciation. Journal          D. (2007). Ovulatory cycle effects
+                   Press.                                   of the American Statistical                on tip earnings by lap dancers:
+                Levine, D. W., & Dunlap, W. P.              Association, 46, 51–54.                    Economic evidence for human
+                   (1982). Power of the F test            Matthews, R. C., Domjan, M.,                 estrus? Evolution and Human
+                   with skewed data: Should one             Ramsey, M., & Crews, D. (2007).            Behavior, 28, 375–381.
+                   transform or not? Psychological          Learning effects on sperm               Miller, G. A., & Chapman, J. P.
+                   Bulletin, 92(1), 272–280.                competition and reproductive               (2001). Misunderstanding analysis
+                Levine, D. W., & Dunlap, W. P.              fitness. Psychological Science,            of covariance. Journal of Abnormal
+                   (1983). Data transformation,             18(9), 758–762.                            Psychology, 110(1), 40–48.
+                   power, and skew: A rejoinder to        Maxwell, S. E. (1980). Pairwise           Mitzel, H. C., & Games, P. A.
+                   Games. Psychological Bulletin,           multiple comparisons in repeated           (1981). Circularity and multiple
+                   93(3), 596–599.                          measures designs. Journal of               comparisons in repeated
+                Lo, S. F., Wong, S. H., Leung, L. S.,       Educational Statistics, 5(3),              measures designs. British Journal
+                   Law, I. C., & Yip, A. W. C.              269–287.                                   of Mathematical and Statistical
+                   (2004). Traumatic rectal               Maxwell, S. E., & Delaney, H. D.             Psychology, 34, 253–259.
+                   perforation by an eel. Surgery,          (1990). Designing experiments           Munzel, U., & Brunner, E. (2000).
+                   135(1), 110–111.                         and analyzing data. Belmont, CA:           Nonparametric tests in the
+                Loftus, G. R., & Masson, M. E.              Wadsworth.                                 unbalanced multivariate one-way
+                   J. (1994). Using confidence            McDonald, P. T., & Rosenthal, D.             design. Biometrical Journal, 42(7),
+                   intervals in within-subject designs.     (1977). An unusual foreign body            837–854.
+                   Psychonomic Bulletin and Review,         in the rectum – a baseball: Report      Muris, P., Huijding, J., Mayer, B.,
+                   1(4), 476–490.                           of a case. Diseases of the Colon &         & Hameetman, M. (2008). A
+                Lord, F. M. (1967). A paradox               Rectum, 20(1), 56–57.                      space odyssey: Experimental
+                   in the interpretation of group         McGrath, R. E., & Meyer, G. J.               manipulation of threat perception
+                   comparisons. Psychological               (2006). When effect sizes disagree:        and anxiety-related interpretation
+                   Bulletin, 68(5), 304–305.                The case of r and d. Psychological         bias in children. Child Psychiatry
+                Lord, F. M. (1969). Statistical             Methods, 11(4), 386–401.                   and Human Development, 39(4),
+                   adjustments when comparing             Menard, S. (1995). Applied logistic          469–480.
+                   preexisting groups. Psychological        regression analysis. Sage University    Myers, R. (1990). Classical
+                   Bulletin,                                Paper Series on Quantitative               and modern regression with
+                   72(5), 336–337.                          Applications in the Social Sciences,       applications (2nd ed.). Boston:
+                Lunney, G. H. (1970). Using analysis        07-106. Thousand Oaks, CA:                 Duxbury.
+                   of variance with a dichotomous           Sage.                                   Nagelkerke, N. J. D. (1991). A note
+                   dependent variable: An empirical       Mendoza, J. L., Toothaker, L. E., &          on a general definition of the
+                   study. Journal of Educational            Crain, B. R. (1976). Necessary             coefficient of determination.
+                   Measurement, 7(4), 263–269.              and sufficient conditions for F            Biometrika, 78, 691–692.
+                MacCallum, R. C., Widaman, K. F.,           ratios in the L * J * K factorial       Namboodiri, K. (1984). Matrix
+                   Zhang, S., & Hong, S. (1999).            design with two repeated factors.          algebra: An introduction. Sage
+
+
+
+
+24-Field-4368-References.indd 945                                                                                                 29/02/2012 6:01:49 PM
+

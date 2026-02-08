@@ -1,0 +1,63 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                    305
+
+
+                Therefore, in our command we have told R that there are four groups, and to use the last
+                group as the baseline condition. We can see what this command has done by looking at the
+                music variable by executing:
+                gfr$music
+
+                Note that it now has a contrasts attribute:
+
+                attr(,"contrasts")
+                                       1 2 3
+                Crusty                 1 0 0
+                Indie Kid              0 1 0
+                Metaller               0 0 1
+                No Musical Affiliation 0 0 0
+                Levels: Crusty Indie Kid Metaller No Musical Affiliation
+
+                You can see three contrasts that related to those that we discussed in Table 7.3. This method
+                is the quickest way, but personally I prefer to set the contrasts manually. This preference is
+                not masochism, but because you can then give your contrasts informative names (there is
+                nothing worse than seeing an output with ‘contrast1’ in it and having no idea what contrast
+                1 is). To do this, we create variables that reflect each of the dummy variables in Table 7.3:
+                crusty_v_NMA<-c(1, 0, 0, 0)
+                indie_v_NMA<-c(0, 1, 0, 0)
+                metal_v_NMA<-c(0, 0, 1, 0)
+
+                We have created three variables, the first (crusty_v_NMA) contains the codes for the first dummy
+                variable. Note that we have listed the codes in the order of the factor levels for music (so, the
+                first group, crusty, gets a code of 1, the others a code of 0) and given it a name that reflects what
+                it compares (crusty vs. no musical affiliation); therefore, when we see it in the output we will
+                know what it represents. Similarly, the second variable (indie_v_NMA) contains the codes for
+                the second dummy variable. Again we list the codes in the order of the factor levels for music
+                (so, the second group, indie kid, gets a code of 1, the others a code of 0). You get the idea.
+                   Having created the dummy variables, we can bind them together using cbind() – see R’s
+                Souls’ Tip 3.5 – and set them as the contrasts in a similar way to before, by executing:
+                contrasts(gfr$music)<-cbind(crusty_v_NMA, indie_v_NMA, metal_v_NMA)
+
+                When we inspect the music variable now, it again has the same contrasts, but they have
+                more helpful names than before:
+
+                attr(,"contrasts")
+                                       crusty_v_NMA indie_v_NMA metal_v_NMA
+                Crusty                            1           0           0
+                Indie Kid                         0           1           0
+                Metaller                          0           0           1
+                No Musical Affiliation            0           0           0
+                Levels: Crusty Indie Kid Metaller No Musical Affiliation
+
+
+
+                  7.12.2. Regression with dummy variables 3
+                Now you’ve created the dummy variables, you can run the regression in the same way as
+                for any other kind of regression, by executing:
+                glastonburyModel<-lm(change ~ music, data = gfr)
+
+                summary(glastonburyModel)
+
+
+
+
+07-Field_R-4368-Ch-07.indd 305                                                                                          29/02/2012 5:55:37 PM
+

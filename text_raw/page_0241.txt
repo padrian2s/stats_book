@@ -1,0 +1,61 @@
+     206                                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 tears and ran upstairs to hide.1 My dad sat with me and said ‘Don’t worry, Andy, everything
+                                 is hard to begin with, but the more you practise the easier it gets.’ In his comforting words,
+                                 my dad was inadvertently teaching me about the relationship, or correlation, between two
+                                 variables. These two variables could be related in three ways: (1) positively related, mean-
+                                 ing that the more I practised my guitar, the better a guitar player I would become (i.e., my
+                                 dad was telling me the truth); (2) not related at all, meaning that as I practised the guitar my
+                                 playing ability would remain completely constant (i.e., my dad has fathered a cretin); or (3)
+                                 negatively related, which would mean that the more I practised my guitar the worse a gui-
+                                 tar player I would become (i.e., my dad has fathered an indescribably strange child). This
+                                 chapter looks first at how we can express the relationships between variables statistically by
+                                 looking at two measures: covariance and the correlation coefficient. We then discover how
+                                 to carry out and interpret correlations in R. The chapter ends by looking at more complex
+                                 measures of relationships; in doing so it acts as a precursor to multiple regression, which
+                                 we discuss in Chapter 7.
+
+
+
+                                 6.2. Looking at relationships 1
+                       What is a              In Chapter 4 I stressed the importance of looking at your data graphically before
+                      correlation?
+                                              running any other analysis on them. I just want to begin by reminding you that our
+                                              first starting point with a correlation analysis should be to look at some scatter-
+                                              plots of the variables we have measured. I am not going to repeat how to get R to
+                                              produce these graphs, but I am going to urge you (if you haven’t done so already)
+                                              to read section 4.5 before embarking on the rest of this chapter.
+
+
+
+                                 6.3. How do we measure relationships? 1
+
+
+                                     6.3.1.   A detour into the murky world of covariance 1
+                                 The simplest way to look at whether two variables are associated is to look at whether they
+                                 covary. To understand what covariance is, we first need to think back to the concept of
+                                 variance that we met in Chapter 2. Remember that the variance of a single variable repre-
+                                 sents the average amount that the data vary from the mean. Numerically, it is described by:
+
+
+                                       Variance( s2 ) =
+                                                           ∑ ( xi − x )2 = ∑ ( xi − x )( xi − x )                                                         (6.1)
+                                                               N −1                   N −1
+
+                                 The mean of the sample is represented by x , xi is the data point in question and N is the
+                                 number of observations (see section 2.4.1). If we are interested in whether two variables
+                                 are related, then we are interested in whether changes in one variable are met with similar
+                                 changes in the other variable. Therefore, when one variable deviates from its mean we
+                                 would expect the other variable to deviate from its mean in a similar way. To illustrate what
+                                 I mean, imagine we took five people and subjected them to a certain number of advertise-
+                                 ments promoting toffee sweets, and then measured how many packets of those sweets each
+
+                                 1
+                                     This is not a dissimilar reaction to the one I have when publishers ask me for new editions of statistics textbooks.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 206                                                                                                                                28/02/2012 6:03:03 PM
+

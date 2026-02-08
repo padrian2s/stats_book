@@ -1,0 +1,78 @@
+      922                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+            from individual studies that research       varies across contexts (see fixed                   example, the numbers on sports
+            the same question, quantify the             coefficient, random coefficient).                   players shirts: a player with the
+            observed effect in a standard             Multimodal: description of a distribution             number 1 on her back is not
+            way (using effect sizes) and then           of observations that has more than                  necessarily worse than a player with
+            combine these effects to get a more         two modes.                                          a 2 on her back. The numbers have
+            accurate idea of the true effect in the   Multinomial logistic regression:                      no meaning other than denoting the
+            population.                                 logistic regression in which the                    type of player (i.e., full back, centre
+         Mixed ANOVA: analysis of variance              outcome variable has more than two                  forward, etc.).
+            used for a mixed design.                    categories.                                      Non-parametric tests: a family of
+         Mixed design: an experimental design         Multiple R2: the multiple correlation                 statistical procedures that do not
+            incorporating two or more predictors        coefficient squared. It is the                      rely on the restrictive assumptions of
+            (or independent variables) at least         proportion of variance shared by the                parametric tests. In particular, they
+            one of which has been manipulated           observed values of an outcome and                   do not assume that the sampling
+            using different participants (or            the values of the outcome predicted                 distribution is normally distributed.
+            whatever entities are being tested)         by a multiple regression model.                  Normal distribution: a probability
+            and at least one of which has             Multiple regression: an extension                     distribution of a random variable that
+            been manipulated using the same             of simple regression in which an                    is known to have certain properties.
+            participants (or entities). Also known      outcome is predicted by a linear                    It is perfectly symmetrical (has a
+            as a split-plot design because Fisher       combination of two or more predictor                skew of 0), and has a kurtosis of 0.
+            developed ANOVA for analysing               variables. The form of the model is:             Normally distributed data (as an
+            agricultural data involving ‘plots’ of     Y = ( b + b X + b X +  + bn X ) + ε i               assumption): when generalizing
+            land containing crops.                      i     0   1 1i  2 2i         ni                     the findings of parametric tests there
+         Mode: the most frequently occurring            in which the outcome is denoted as                  is typically an assumption made that
+            score in a set of data.                     Y, and each predictor is denoted as                 something is normally distributed;
+         Model sum of squares: a measure                X. Each predictor has a regression                  in some cases it is the sampling
+            of the total amount of variability for      coefficient b associated with it, and               distribution, in others the errors in
+            which a model can account. It is the        b0 is the value of the outcome when                 the model. If this assumption is not
+            difference between the total sum            all predictors are zero.                            true then robust tests should be
+            of squares and the residual sum of        Multivariate: means ‘many variables’                  applied.
+            squares.                                    and is usually used when referring               Null hypothesis: the reverse of
+         Molten data: see long format data.             to analyses in which there is more                  the experimental hypothesis that
+         Monte Carlo method: a term applied             than one outcome variable (e.g.,                    your prediction is wrong and the
+            to the process of using data                MANOVA, principal components                        predicted effect doesn’t exist.
+            simulations to solve statistical            analysis, etc.).                                 Numeric variables: variables involving
+            problems. Its name comes from the         Multivariate analysis of variance:                    numbers.
+            use of Monte Carlo roulette tables to       family of tests that extend the basic            Object: anything created in R. It
+            generate ‘random’ numbers in the            analysis of variance to situations                  could be a variable, a collection of
+            pre-computer age. Karl Pearson, for         in which more than one outcome                      variables, a statistical model, etc.
+            example, purchased copies of Le             variable has been measured.                         Objects can be single values (such
+            Monaco, a weekly Paris periodical         Multivariate normality: an extension                  as the mean of a set of scores)
+            that published data from the Monte          of a normal distribution to multiple                or collections of information; for
+            Carlo casinos’ roulette wheels. He          variables. It is a probability                      example, when you run an analysis,
+            used these data as pseudo-random            distribution of a set of variables                  you create an object that contains
+            numbers in his statistical research.                                                            the output of that analysis, which
+         Mosaic plot: A graphical display
+                                                         ν ′ = ν ,ν ...,ν  given by:                      means that this object contains
+                                                                1 2        n
+            showing the relationship between                                                                many different values and variables.
+                                                                 −n    −1
+            two or more categorical variables.                                    1                      Oblique rotation: a method of rotation
+                                                      f (ν ′ ) = 2π ∑ exp  − (ν − µ)′ ∑ −1(ν −µ)
+                                                                  2     2
+         Multicollinearity: a situation in which                              2                           in factor analysis that allows the
+            two or more variables are very              in which µ is the vector of means of                underlying factors to be correlated.
+            closely linearly related.                   the variables, and Σ is the variance–            Odds: the probability of an event
+         Multilevel linear model: a linear              covariance matrix. If that made any                 occurring divided by the probability
+            model (just like regression,                sense to you then you’re cleverer                   of that event not occurring.
+            ANCOVA, ANOVA, etc.) in which the           than I am.                                       Odds ratio: the ratio of the odds of
+            hierarchical structure of the data is     Nagelkerke’s RN2 : a version of the                   an event occurring in one group
+            explicitly considered. In this analysis     coefficient of determination for                    compared to another. So, for
+            regression parameters can be fixed          logistic regression. It is a variation              example, if the odds of dying after
+            (as in regression and ANOVA) but                                   2                            writing a glossary are 4, and the
+                                                        on Cox and Snell’s RCS , which
+            also random (i.e., free to vary across      overcomes the problem that this                     odds of dying after not writing a
+            different contexts at a higher level        statistic has of not being able to                  glossary are 0.25, then the odds
+            of the hierarchy). This means that          reach its maximum value.                            ratio is 4/0.25 = 16. This means
+            for each regression parameter there       Negative skew: see skew.                              that the odds of dying if you write
+            is a fixed component but also an          Nominal variable: where numbers                       a glossary are 16 times higher
+            estimate of how much the parameter          merely represent names. For                         than if you don’t. An odds ratio of
+
+
+
+
+22-Field-4368-Glossary.indd 922                                                                                                                         28/02/2012 3:53:26 PM
+

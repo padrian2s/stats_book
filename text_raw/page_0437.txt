@@ -1,0 +1,63 @@
+     402                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Table 10.1      Data in Viagra.dat
+
+                                                                    Placebo            Low Dose                        High Dose
+                                                                       3                  5                                  7
+                                                                       2                  2                                  4
+                                                                       1                  4                                  5
+                                                                       1                  2                                  3
+                                                                       4                  3                                  6
+                                 –
+                                 X                                     2.20               3.20                               5.00
+                                 s                                     1.30               1.30                               1.58
+                                 s 2
+                                                                       1.70               1.70                               2.50
+                                                      Grand mean = 3.467 Grand SD = 1.767 Grand variance = 3.124
+
+
+
+                                 of libido (I will tell you only that it was measured over the course of a week – the rest I
+                                 will leave to your own imagination). The data can be found in the file Viagra.dat (which is
+                                 described in detail later in this chapter) and are in Table 10.1.
+                                   If we want to predict levels of libido from the different levels of Viagra then we can use
+                                 the general equation that keeps popping up:
+
+                                       outcomei = (mod el) + errori
+
+                                 If we want to use a linear model, then we saw in section 9.4.2 that when there are only
+                                 two groups we could replace the ‘model’ in this equation with a linear regression equation
+                                 with one dummy variable to describe two groups. This dummy variable was a categorical
+                                 variable with two numeric codes (0 for one group and 1 for the other). With three groups,
+                                 however, we can extend this idea and use a multiple regression model with two dummy
+                                 variables. In fact, as a general rule we can extend the model to any number of groups and
+                                 the number of dummy variables needed will be one less than the number of categories of
+                                 the independent variable. In the two-group case, we assigned one category as a base cat-
+                                 egory (remember that in section 9.4.2 we chose the picture condition to act as a base) and
+                                 this category was coded 0. When there are three categories we also need a base category
+                                 and you should choose the condition to which you intend to compare the other groups.
+                                 Usually this category will be the control group. In most well-designed science experiments
+                                 there will be a group of participants who act as a baseline for other categories. This base-
+                                 line group should act as the reference or base category, although the group you choose will
+                                 depend upon the particular hypotheses that you want to test. In unbalanced designs (in
+                                 which the group sizes are unequal) it is important that the base category contains a fairly
+                                 large number of cases to ensure that the estimates of the regression coefficients are reliable.
+                                 In the Viagra example, we can take the placebo group as the base category because this
+                                 group was a placebo control. We are interested in comparing both the high- and low-dose
+                                 groups to the group that received no Viagra at all. If the placebo group is the base category
+                                 then the two dummy variables that we have to create represent the other two conditions:
+                                 so, we should have one dummy variable called high and the other one called low). The
+                                 resulting equation is described as:
+
+                                       libidoi = b0 + b2 high i + b1low i + ε i                                                          (10.2)
+
+                                    In equation (10.2), a person’s libido can be predicted from knowing their group code
+                                 (i.e., the code for the high and low dummy variables) and the intercept (b0) of the model.
+                                 The dummy variables in equation (10.2) can be coded in several ways, but the simplest way
+
+
+
+
+10-Field_R-4368-Ch-10.indd 402                                                                                                                 29/02/2012 6:16:29 PM
+

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Asumptiile regresiei logistice</h2>
+  <p>Pagina prezinta asumptiile regresiei logistice: liniaritatea logit-ului, independenta erorilor, absenta multicolinearitatii, precum si problemele specifice (convergenta, informatii incomplete).</p>
+
+  <div class="highlight-box">
+    <strong>Asumptii comune cu regresia liniara:</strong> (1) Liniaritate -- dar intre predictori continui si logit-ul rezultatului. (2) Independenta erorilor -- cazurile nu trebuie sa fie relationate. (3) Absenta multicolinearitatii -- predictorii nu trebuie sa fie prea corelati.
+  </div>
+  <div class="highlight-box">
+    <strong>Probleme specifice -- convergenta:</strong> R rezolva regresia logistica iterativ. Mesajul „algorithm did not converge" inseamna ca parametrii nu s-au stabilizat. Rezultatele trebuie ignorate in acest caz.
+  </div>
+  <div class="highlight-box">
+    <strong>Informatii incomplete:</strong> Daca lipsesc combinatii ale predictorilor categorici in date, modelul nu poate estima corect. Semnalul: erori standard foarte mari. Verificati tabelele de contingenta inainte de analiza.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Regresia logistica partajeaza asumptii cu regresia liniara (independenta, multicolinearitate), dar nu presupune normalitatea reziduurilor sau homoscedasticitatea. Asumptia de liniaritate se refera la relatie cu logit-ul, nu cu variabila bruta. Problemele de convergenta si informatii incomplete sunt specifice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testul de liniaritate a logit-ului: adaugati interactiunea predictor x log(predictor) -- daca este semnificativa, asumptia este violata. Convergenta esueaza cand exista separare completa sau informatii incomplete.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati erorile standard: valori foarte mari indica probleme. Inspectati tabelele de contingenta ale predictorilor categorici. Testati liniaritatea logit-ului pentru predictori continui. Monitorizati mesajele de avertizare ale R.</p>
+    </div>
+  </div>
+</div>

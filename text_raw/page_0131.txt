@@ -1,0 +1,36 @@
+       96                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 want to know how to enter data into SPSS and SAS then please consult my other books
+                                 (Field, 2009; Field & Miles, 2010). If you do not have Excel then OpenOffice is an excel-
+                                 lent free alternative for both MacOS and Windows (http://www.openoffice.org/).
+
+
+
+
+                                OLIVER TWISTED                ‘Secret Party for Statistics Slaves?’ froths Oliver as he drowns
+                                                              in a puddle of his own saliva. No, Oliver, it’s a statistics package.
+                                Please, Sir, can I            ‘Bleagehammm’ splutters Oliver as his excitement grows into a rabid
+                                have some more … SPSS?        frenzy. If you would like to know how to set up data files in SPSS then
+                                                              there is an excerpt from my other book on the companion website.
+
+
+
+
+                                   To enter data you will typically use the wide format so you should apply the same rule as
+                                 we have already mentioned in this chapter: each row represents data from one entity while
+                                 each column represents a variable or levels of a variable. In Figure 3.11 I have entered the
+
+
+        FIGURE 3.11
+        Laying out wide
+        format data
+        in Excel and
+        exporting to an
+        R-friendly format
+
+
+
+
+03-Field_R-4368-Ch-03.indd 96                                                                                                                 28/02/2012 3:24:47 PM
+

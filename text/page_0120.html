@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Importul datelor din fisiere (Sectiunea 3.5.5)</h2>
+  <p>Datele sunt rareori introduse manual in R - de obicei sunt importate din fisiere externe. R poate citi multe formate: fisiere text delimitate (.dat, .csv, .txt), fisiere Excel si fisiere din alte programe statistice (SPSS, SAS, Stata).</p>
+
+  <div class="highlight-box">
+    <strong>Functii de import</strong>: read.delim("fisier.dat") - citeste fisiere delimitate cu tab. read.csv("fisier.csv") - citeste fisiere CSV. Argumentul header = TRUE indica ca prima linie contine numele variabilelor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Importul datelor este unul dintre primele pasi in orice analiza. Cele mai comune formate sunt CSV (comma-separated values) si fisiere delimitate cu tab. R poate citi si fisiere Excel, SPSS, SAS si Stata prin pachete specializate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Functiile de import creeaza un dataframe in R. Argumentele importante: header (prima linie contine nume?), sep (separatorul - virgula, tab, spatiu), na.strings (cum sunt codificate valorile lipsa).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, readr ofera functii mai rapide: read_csv(), read_tsv(), read_delim(). Pentru Excel: readxl::read_excel(). Pentru SPSS: haven::read_sav(). Setati intai directorul de lucru cu setwd() pentru a simplifica caile.</p>
+    </div>
+  </div>
+</div>

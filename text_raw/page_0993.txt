@@ -1,0 +1,85 @@
+                               How many outcome   What type of   How many predictor   What type of    If a categorical   If a categorical predictor,        Assumptions of                 Assumptions of
+                                  variables?       outcome?          variables?        predictor?     predictor, how      are the same or different       parametric tests met         parametric tests not met
+                                                                                                     many categories?    entities in each category?
+
+
+                                                                                                                                                               GLM
+                                                                                                                                                          Pearson correlation or          Bootstrap correlation/
+                                                                                      Continuous                                                                                         regression, Spearman
+                                                                                                                                                               regression
+25-Field-4368-Index.indd 958                                                                                                                                                            correlation, Kendall's tau
+
+
+                                                                                                                                                                                         Bootstrapped t-test or
+                                                                        One                                                        Same                     Dependent t-test          Wilcoxon matched-pairs test
+                                                                                                            Two
+
+                                                                                                                                  Different            Independent t-test or Point-   Bootstrapped t-test or Mann-
+                                                                                                                                                           biserial correlation               Whitney Test
+                                                                                      Categorical
+                                                                                                                                                       One-way repeated measures        Bootstrapped ANOVA or
+                                                                                                                                   Same                         ANOVA                     Friedman's ANOVA
+                                                                                                          More than
+                                                   Continuous                                               two
+                                                                                                                                                          One-way independent          Robust ANOVA or Kruskal-
+                                                                                                                                  Different                    ANOVA                          Wallis test
+
+
+
+                                                                                      Continuous                                                           Multiple regression           Bootstrapped multiple
+                                                                                                                                                                                              regression
+
+
+                                                                                                                                                       Factorial repeated measures      Robust factorial repeated
+                                                                                                                                   Same                           ANOVA                    measures ANOVA
+
+
+
+                                                                    Two or more       Categorical                                                        Independent factorial        Robust independent factorial
+                                                                                                                                  Different            ANOVA/multiple regression      ANOVA/multiple regression
+
+
+                                     One                                                                                                                                                 Robust factorial mixed
+                                                                                                                                    Both                 Factorial mixed ANOVA                 ANOVA
+
+
+
+                                                                                         Both                                                          Multiple regression/ANCOVA          Robust ANCOVA/
+                                                                                                                                                                                        bootstrapped regression
+
+
+                                                                                                                                                          Logistic regression or
+                                                                                      Continuous                                                          biserial/point biserial
+                                                                                                                                                               correlation
+                                                                        One
+
+                                                                                                                                  Different               Pearson chi-square or
+                                                                                      Categorical                                                            likelihood ratio
+
+                                                  Categorical
+                                                                                      Continuous                                                           Logistic regression
+
+
+
+                                                                    Two or more       Categorical                                 Different                 Loglinear analysis
+
+
+
+                                                                                         Both                                     Different                Logistic regression
+
+
+
+                                                                        One           Categorical                                                               MANOVA
+
+
+                                  Two or more      Continuous
+                                                                                      Categorical                                                          Factorial MANOVA
+                                                                    Two or more
+
+                                                                                         Both                                                                  MANCOVA
+
+
+
+
+29/02/2012 6:02:09 PM
+

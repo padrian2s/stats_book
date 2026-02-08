@@ -1,0 +1,62 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                                      9
+
+
+
+
+                                                                                           who gives a rating of 10 found Billie more talented than
+                                                                                           one who gave a rating of 2, but can we be certain that
+                                                                                           the first judge found her five times more talented than
+                                                                                           the second? What about if both judges gave a rating
+                                                                                           of 8: could we be sure they found her equally talented?
+                                                                                           Probably not: their ratings will depend on their subjec-
+                                                                                           tive feelings about what constitutes talent (the quality of
+                                                                                           singing? showmanship? dancing?). For these reasons,
+                               JANE SUPERBRAIN 1.2
+                                                                                           in any situation in which we ask people to rate some-
+                                     Self-report data 1                                    thing subjective (e.g., rate their preference for a product,
+                                                                                           their confidence about an answer, how much they have
+                A lot of self-report data are ordinal. Imagine if two judges               understood some medical instructions) we should prob-
+                on The X Factor were asked to rate Billie’s singing on                     ably regard these data as ordinal although many scien-
+                a 10-point scale. We might be confident that a judge                       tists do not.
+
+
+
+
+                   So far the categorical variables we have considered have been unordered (e.g., differ-
+                ent brands of Coke with which you’re trying to kill sperm), but they can be ordered too
+                (e.g., increasing concentrations of Coke with which you’re trying to skill sperm). When
+                categories are ordered, the variable is known as an ordinal variable. Ordinal data tell us
+                not only that things have occurred, but also the order in which they occurred. However,
+                these data tell us nothing about the differences between values. The X Factor is a TV
+                show that is broadcast across the globe in which hopeful singers compete to win a record-
+                ing contract. It is a hugely popular show, which could (if you take a depressing view)
+                reflect the fact that Western society values ‘luck’ more than hard work. (This comment
+                in no way reflects my bitterness at spending years learning musical instruments and try-
+                ing to create orginal music, only to be beaten to musical fame and fortune by a 15-year-
+                old who can sing other people’s songs, a bit.) Anyway, imagine the three winners of a
+                particular X Factor series were Billie, Freema and Elizabeth. The names of the winners
+                don’t provide any information about where they came in the contest; however, labelling
+                them according to their performance does – first, second and third. These categories are
+                ordered. In using ordered categories we now know that the woman who won was better
+                than the women who came second and third. We still know nothing about the differences
+                between categories, though. We don’t, for example, know how much better the winner
+                was than the runners-up: Billie might have been an easy victor, getting many more votes
+                than Freema and Elizabeth, or it might have been a very close contest that she won by
+                only a single vote. Ordinal data, therefore, tell us more than nominal data (they tell us
+                the order in which things happened) but they still do not tell us about the differences
+                between points on a scale.
+                   The next level of measurement moves us away from categorical variables and into con-
+                tinuous variables. A continuous variable is one that gives us a score for each entity and can
+                take on any value on the measurement scale that we are using. The first type of continu-
+                ous variable that you might encounter is an interval variable. Interval data are consider-
+                ably more useful than ordinal data and most of the statistical tests in this book rely on
+                having data measured at this level. To say that data are interval, we must be certain that
+                equal intervals on the scale represent equal differences in the property being measured. For
+                example, on www.ratemyprofessors.com students are encouraged to rate their lecturers on
+                several dimensions (some of the lecturers’ rebuttals of their negative evaluations are worth
+
+
+
+
+01-Field_R-4368-Ch-01.indd 9                                                                                                                  28/02/2012 3:23:02 PM
+

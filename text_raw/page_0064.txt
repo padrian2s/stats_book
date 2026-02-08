@@ -1,0 +1,57 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                29
+
+
+                non-directional hypothesis states that an effect will occur, but it doesn’t state the direction
+                of the effect. For example, ‘readers’ knowledge of research methods will change after they
+                have read this chapter’ does not tell us whether their knowledge will improve or get worse.
+
+
+
+
+                What have I discovered about statistics? 1
+                Actually, not a lot because we haven’t really got to the statistics bit yet. However, we have
+                discovered some stuff about the process of doing research. We began by looking at how
+                research questions are formulated through observing phenomena or collecting data about
+                a ‘hunch’. Once the observation has been confirmed, theories can be generated about why
+                something happens. From these theories we formulate hypotheses that we can test. To test
+                hypotheses we need to measure things and this leads us to think about the variables that
+                we need to measure and how to measure them. Then we can collect some data. The final
+                stage is to analyse these data. In this chapter we saw that we can begin by just looking at
+                the shape of the data but that ultimately we should end up fitting some kind of statistical
+                model to the data (more on that in the rest of the book). In short, the reason that your
+                evil statistics lecturer is forcing you to learn statistics is because it is an intrinsic part of the
+                research process and it gives you enormous power to answer questions that are interest-
+                ing; or it could be that they are a sadist who spends their spare time spanking politicians
+                while wearing knee-high PVC boots, a diamond-encrusted leather thong and a gimp mask
+                (that’ll be a nice mental image to keep with you throughout your course). We also discov-
+                ered that I was a curious child (you can interpret that either way). As I got older I became
+                more curious, but you will have to read on to discover what I was curious about.
+
+
+
+
+                    Key terms that I’ve discovered
+                    Alternative hypothesis                                     Experimental hypothesis
+                    Between-group design                                       Experimental research
+                    Between-subject design                                     Falsification
+                    Bimodal                                                    Frequency distribution
+                    Binary variable                                            Histogram
+                    Boredom effect                                             Hypothesis
+                    Categorical variable                                       Independent design
+                    Central tendency                                           Independent variable
+                    Confounding variable                                       Interquartile range
+                    Content validity                                           Interval variable
+                    Continuous variable                                        Kurtosis
+                    Correlational research                                     Leptokurtic
+                    Counterbalancing                                           Level of measurement
+                    Criterion validity                                         Lower quartile
+                    Cross-sectional research                                   Mean
+                    Dependent variable                                         Measurement error
+                    Discrete variable                                          Median
+                    Ecological validity                                        Mode
+
+
+
+
+01-Field_R-4368-Ch-01.indd 29                                                                                           28/02/2012 3:23:12 PM
+

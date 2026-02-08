@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Metoda Bootstrap — O Alternativă la Transformări</h2>
+  <p>Pagina introduce metoda bootstrap ca alternativă elegantă la transformări și teste non-parametrice.</p>
+  <div class="definition-box">
+    <strong>Bootstrap (Efron & Tibshirani, 1993):</strong> O metodă de reșantionare care estimează proprietățile distribuției de eșantionare direct din date, fără a presupune o distribuție specifică. Se extrag repetat eșantioane (cu înlocuire) din datele observate, se calculează statistica de interes pentru fiecare, și se construiește distribuția de eșantionare empiric.
+  </div>
+  <div class="highlight-box">
+    <strong>Avantajele bootstrap:</strong>
+    <ul>
+      <li>Nu presupune normalitate</li>
+      <li>Nu schimbă scala datelor (ca transformările)</li>
+      <li>Poate fi aplicat la orice statistică (medie, corelație, regresie)</li>
+      <li>Oferă intervale de încredere robuste</li>
+    </ul>
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Bootstrap-ul rezolvă problema presupunerii de normalitate prin abordare empirică: în loc să presupunem o distribuție, o estimăm din date. Prin reșantionare repetată (tipic 1000-5000 de ori), construim o imagine a variabilității care nu depinde de presupuneri distribuționale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ideea centrală: dacă eșantionul nostru este reprezentativ pentru populație, atunci reșantionarea din el simulează procesul de eșantionare din populație. Distribuția statisticilor calculate pe reșantionări aproximează distribuția de eșantionare reală.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Bootstrap-ul este disponibil în multe funcții R (mean_cl_boot în ggplot2, boot() din pachetul boot). Este recomandat mai ales pentru eșantioane mici sau când normalitatea este clar încălcată. Nu necesită transformări ale datelor.</p>
+    </div>
+  </div>
+</div>

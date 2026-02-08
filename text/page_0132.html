@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Importul din tab-delimited si file.choose() (continuare Sectiunea 3.7.1)</h2>
+  <p>Importul din fisiere tab-delimited: read.delim("fisier.dat", header = TRUE). R's Souls' Tip 3.12 prezinta file.choose() care deschide o caseta de dialog pentru navigare la fisierul dorit, eliminand nevoia de a tasta calea completa.</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.12 - file.choose()</strong>: lecturerData &lt;- read.csv(file.choose(), header = TRUE) deschide o caseta de dialog standard pentru selectarea fisierului. Util daca aveti dificultati cu caile de fisiere.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Importul din SPSS (Sectiunea 3.7.2)</strong>: Pachetul foreign permite importul direct din SPSS (.sav): read.spss("fisier.sav", use.value.labels = TRUE, to.data.frame = TRUE). use.value.labels importa factorii cu etichete.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Fisierele .dat (tab-delimited) sunt formatul principal folosit in carte. read.delim() este functia corespunzatoare. file.choose() este o alternativa la specificarea manuala a cailor, utila pentru incepatori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pachetul foreign permite importul din SPSS, Stata, Minitab si SAS. use.value.labels = TRUE importa automat factorii. to.data.frame = TRUE asigura crearea unui dataframe (nu o lista).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, haven::read_sav() inlocuieste read.spss() cu o implementare mai moderna. readxl::read_excel() importa direct din Excel fara conversie intermediara la CSV.</p>
+    </div>
+  </div>
+</div>

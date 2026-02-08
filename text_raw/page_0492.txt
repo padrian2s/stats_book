@@ -1,0 +1,61 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                 457
+
+
+                We could write a function (see R’s Souls’ Tip 6.2) to do this computation for us in R:
+                rcontrast<-function(t, df)
+                {r<-sqrt(t^2/(t^2 + df))
+                       print(paste("r = ", r))
+                       }
+
+                Executing this command creates a function called rcontrast. First, we tell R that we want
+                to be able to input t and df into the function (these are specified in brackets). This means
+                that to use the function we have to input these values in brackets in the correct order.
+                The rest of the function uses these values to compute r and then print the result. The first
+                command takes the value of t and df entered into the function and places them into the
+                equation written above in R-speak (because of how I have labelled everything in the func-
+                tion you should be able to compare directly the command with the equation above) to get
+                a value of r. The command prints some text (in speech marks) followed by the value of r.
+                If you can’t be bothered to write out the command, you should be able to use it directly if
+                you have the package associated with this book, DSUR, loaded (see section 3.4.5).
+                   Having executed this function, we can use it to calculate r for the contrasts. Output 10.9
+                gives us the value of t for each contrast (2.474 and 2.029). The degrees of freedom can be
+                calculated as in normal regression (see section 7.2.4) as N – p – 1, in which N is the total
+                sample size (in this case 15), and p is the number of predictors (in this case 2, the two con-
+                trast variables). Therefore, the degrees of freedom are 15 – 2 – 1 = 12. Therefore, we can
+                execute the following commands:
+                rcontrast(2.474, 12)
+                rcontrast(2.029, 12)
+
+                The resulting values of r are
+                [1] "r =         0.581182458413787"
+                [1] "r =         0.505407970122564"
+
+                Both effects are fairly large.
+
+
+
+                10.8. Reporting results from one-way
+                independent ANOVA 2
+                When we report an ANOVA, we have to give details of the F-ratio and the degrees of free-
+                dom from which it was calculated. For the experimental effect in these data the F-ratio was
+                derived by dividing the mean squares for the effect by the mean squares for the residual.
+                Therefore, the degrees of freedom used to assess the F-ratio are the degrees of freedom for
+                the effect of the model (dfM = 2) and the degrees of freedom for the residuals of the model
+                (dfR = 12). Therefore, the correct way to report the main finding would be:
+
+                     There was a significant effect of Viagra on levels of libido, F(2, 12) = 5.12, p < .05,
+                      ω = .60.
+
+                Notice that the value of the F-ratio is preceded by the values of the degrees of freedom
+                for that effect. Also, we rarely state the exact significance value of the F-ratio: instead we
+                report that the significance value, p, was less than the criterion value of .05 and include an
+                effect size measure. The linear contrast can be reported in much the same way:
+
+                    MM   There was a significant linear trend, F(1, 12) = 9.97, p < .01, ω = .62, indicating that
+                         as the dose of Viagra increased, libido increased proportionately.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 457                                                                                      29/02/2012 6:17:11 PM
+

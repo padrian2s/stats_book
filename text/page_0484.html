@@ -1,0 +1,34 @@
+<div class="page-content">
+  <h2>Contradictii intre contraste planificate si teste post hoc</h2>
+  <p>Pagina explica de ce contrastele planificate si testele post hoc pot produce rezultate aparent contradictorii si introduce functia glht() pentru Tukey si Dunnett.</p>
+
+  <div class="highlight-box">
+    <strong>De ce contrastele si post hoc dau rezultate diferite</strong>:
+    1. Testele post hoc sunt bilaterale (fara ipoteze directionale); contrastele pot fi unilaterale;
+    2. Post hoc sunt mai conservatoare (mai putina putere de a detecta efecte reale);
+    3. Contrastele testeaza combinatii de grupuri, post hoc testeaza perechi individuale.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functia glht() pentru Tukey si Dunnett</strong>:
+    Format: postHocs <- glht(aov.Model, linfct = mcp(predictor = "method"), base = x);
+    summary(postHocs) pentru teste; confint(postHocs) pentru intervale de incredere.
+    Metode: "Tukey", "Dunnett", "Sequen", "GrandMean", etc.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contradictiile dintre contraste si post hoc nu sunt erori - reflecta faptul ca testeaza intrebari diferite. Post hoc sunt mai conservatoare si bilaterale, ceea ce le face mai greu de atins semnificatia. Aceasta subliniaza importanta formularii ipotezelor inainte de colectarea datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Puterea statistica: contraste planificate > teste post hoc, deoarece contrastele testeaza ipoteze specifice cu mai putine comparatii. glht() din pachetul multcomp ofera acces la Tukey HSD si Dunnett. base = x specifica grupul de referinta pentru Dunnett.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Daca aveti ipoteze specifice, folositi contraste planificate (mai puternice). Daca explorati datele fara ipoteze, folositi teste post hoc. Nu amestecati cele doua abordari - alegeti una inainte de analiza.</p>
+    </div>
+  </div>
+</div>

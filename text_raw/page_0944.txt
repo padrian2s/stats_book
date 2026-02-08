@@ -1,0 +1,42 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                             909
+
+
+                         conditions, therefore the 22 classrooms were randomly assigned to the four differ-
+                         ent conditions. Children were asked ‘On average over the last three weeks, I have
+                         exercised energetically for at least 30 minutes ______ times per week’ after the inter-
+                         vention (Post_Exercise). Run a multilevel model analysis on these data (Hill et al.
+                         (2007).dat) to see whether the intervention affected the children’s exercise levels (the
+                         hierarchy in the data is: children within classrooms within interventions). 4
+                    MM   Task 4: Repeat the above analysis but include the pre-intervention exercise scores
+                         (Pre_Exercise) as a covariate. What difference does this make to the results? 4
+
+                Answers can be found on the companion website.
+
+
+
+                Further reading
+                Kreft, I., & de Leeuw, J. (1998). Introducing multilevel modeling. London: Sage. (This is a fantastic
+                   book that is easy to get into but has a lot of depth too.)
+                Tabachnick, B. G., & Fidell, L. S. (2001). Using multivariate statistics (4th ed.). Boston: Allyn &
+                   Bacon. (Chapter 15 is a fantastic account of multilevel linear models that goes a bit more in depth
+                   than I do.)
+                Twisk, J. W. R. (2006). Applied multilevel analysis: A practical guide. Cambridge: Cambridge
+                   University Press. (An absolutely superb introduction to multilevel modelling. This book is excep-
+                   tionally clearly written and is aimed at novices. Without question, this is the best beginner’s guide
+                   that I have read.)
+
+
+
+
+                Interesting real research
+                Cook, S. A., Rosser, R., & Salmon, P. (2006). Is cosmetic surgery an effective psychotherapeutic
+                  intervention? A systematic review of the evidence. Journal of Plastic, Reconstructive & Aesthetic
+                  Surgery, 59, 1133–1151.
+                Miller, G., Tybur, J. M., & Jordan, B. D. (2007). Ovulatory cycle effects on tip earnings by lap dancers:
+                  Economic evidence for human estrus? Evolution and Human Behavior, 28, 375–381.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 909                                                                                              29/02/2012 6:00:52 PM
+

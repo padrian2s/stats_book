@@ -1,0 +1,39 @@
+<div class="page-content">
+  <h2>Graficul ANCOVA robuste si Labcoat Leni - Studiul Space Invaders</h2>
+  <p>Pagina prezinta Figura 11.9 (graficul ANCOVA robuste) si exercitiul Labcoat Leni bazat pe studiul Muris et al. (2008) despre biasuri de interpretare la copii.</p>
+
+  <div class="figure-box">
+    <strong>Figura 11.9 - Graficul ancova()</strong>:
+    Axa X: comportament neconform la baseline (covariabila); Axa Y: comportament neconform post-interventie.
+    Doua curbe de regresie (spline, NU linii drepte) pentru cele doua grupuri.
+    Cercurile (Cloak) sunt in general mai sus decat crucile (No Cloak), exceptie la X=5.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare grafic</strong>: Curbele nu sunt linii drepte - functia robusta nu presupune linearitate. La X=5, un punct outlier (cruce sus, cerc jos) explica de ce diferenta nu este semnificativa la acest punct de design. Graficul confirma vizual rezultatele numerice.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Labcoat Leni 11.1 - Space Invaders (Muris et al., 2008)</strong>:
+    Copiii au fost antrenati sa interpreteze situatii ambigue ca pozitive sau negative pe o "planeta noua".
+    VI: Training (pozitiv/negativ); VD: Interpretational_Bias (scor mare = tendinta negativa).
+    Covariabile: Age, Gender, SCARED (scala de anxietate).
+    Sarcina: ANCOVA cu Training ca VI si Age, Gender, SCARED ca covariabile.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficul ANCOVA robuste ofera o interpretare vizuala a rezultatelor, aratand cum difera grupurile la diferite niveluri ale covariabilei. Studiul Muris et al. este un exemplu excelent de ANCOVA cu multiple covariabile: varsta, genul si anxietatea naturala pot influenta biasurile de interpretare la copii si trebuie controlate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Curbele spline (non-liniare) ale ANCOVA robuste sunt mai flexibile decat liniile de regresie clasice. Aceasta flexibilitate vine cu un cost: sunt necesare mai multe date si interpretarea este mai complexa. ANCOVA cu multiple covariabile este o extensie naturala - fiecare covariabila reduce varianta de eroare independent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>ANCOVA cu multiple covariabile: aov(VD ~ cov1 + cov2 + cov3 + VI, data=date). Toate covariabilele trebuie verificate pentru independenta de VI. Studiul Muris et al. demonstreaza ca biasurile cognitive la copii pot fi invatate prin feedback - o implicatie importanta pentru intelegerea dezvoltarii anxietatii.</p>
+    </div>
+  </div>
+</div>

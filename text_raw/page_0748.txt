@@ -1,0 +1,71 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                                                713
+
+
+
+
+                                                                                                     at 90 degrees, which means that they are independent
+                                                                                                     of one another). So, with two variables, eigenvectors
+                                                                                                     are just lines measuring the length and height of the
+                                                                                                     ellipse that surrounds the scatterplot of data for those
+                                                                                                     variables. If we add a third variable (e.g., experience of
+                                                                                                     the supermodel) then all that happens is our scatterplot
+                                                                                                     gets a third dimension, the ellipse turns into something
+                             JANE SUPERBRAIN 16.2                                                    shaped like a rugby ball (or American football), and
+                                                                                                     because we now have a third dimension (height, width
+                  What are eigenvectors and eigenvalues? 4                                           and depth) we get an extra eigenvector to measure this
+                                                                                                     extra dimension. If we add a fourth variable, a similar
+                                                                                                     logic applies (although it’s harder to visualize): we get
+                The definitions and mathematics of eigenvalues and                                   an extra dimension, and an eigenvector to measure that
+                eigenvectors are very complicated and most of us                                     dimension. Now, each eigenvector has an eigenvalue
+                need not worry about them (although they do crop up                                  that tells us its length (i.e., the distance from one end of
+                again in this chapter and the next). However, although                               the eigenvector to the other). So, by looking at all of the
+                the mathematics is hard, they are quite easy to visu-                                eigenvalues for a data set, we know the dimensions of
+                alize! Imagine we have two variables: the salary a                                   the ellipse or rugby ball: put more generally, we know
+                supermodel earns in a year, and how attractive she is.                               the dimensions of the data. Therefore, the eigenvalues
+                Also imagine these two variables are normally distrib-                               show how evenly (or otherwise) the variances of the
+                uted and so can be considered together as a bivariate                                matrix are distributed.
+
+
+                                       10                                                             10
+
+
+                                                   8                                                              8
+
+
+
+
+                             Salary (£ Millions)                                            Salary (£ Millions)
+                                                   6                                                              6
+
+
+                                                   4                                                              4
+
+
+                                                   2                                                              2
+
+
+                                                   0                                                              0
+                                                       0   2   4            6   8    10                               0   2   4            6   8   10
+                                                                   Beauty                                                         Beauty
+
+
+
+                normal distribution. If these variables are correlated,                                  In the case of two variables, the condition of the
+                then their scatterplot forms an ellipse. This is shown in                            data is related to the ratio of the larger eigenvalue to the
+                the scatterplots above: if we draw a dashed line around                              smaller. Let’s look at the two extremes: when there is no
+                the outer values of the scatterplot we get something                                 relationship at all between variables, and when there is
+                oval shaped. Now, we can draw two lines to measure                                   a perfect relationship. When there is no relationship, the
+                the length and height of this ellipse. These lines are the                           scatterplot will, more or less, be contained within a circle
+                eigenvectors of the original correlation matrix for these                            (or a sphere if we had three variables). If we again draw
+                two variables (a vector is just a set of numbers that tells                          lines that measure the height and width of this circle we’ll
+                us the location of a line in geometric space). Note that                             find that these lines are the same length. The eigenvalues
+                the two lines we’ve drawn (one for height and one for                                measure the length, therefore the eigenvalues will also
+                width of the oval) are perpendicular; that is, they are                              be the same. So, when we divide the largest eigenvalue
+
+                                                                                                                                                        (Continued)
+
+
+
+
+16-Field_R-4368-Ch-16.indd 713                                                                                                                            29/02/2012 6:33:32 PM
+

@@ -1,0 +1,65 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                              293
+
+
+                The tolerance doesn’t have its own function, but we can calculate it very easily, if we
+                remember that tolerance = 1/VIF. Therefore, we can get the values by executing:
+                1/vif(albumSales.3)
+
+                It can be useful to look at the average VIF too. To calculate the average VIF we can add the
+                VIF values for each predictor and divide by the number of predictors (k):
+
+                          ∑ VIF = 1.015 + 1.043 + 1.038 = 1.032
+                                 k
+
+                    VIF =        i =1
+
+                                     k                  3
+
+                Alternatively, we can ask R to do it for us by placing the vif command above into the
+                mean() function and executing:
+                mean(vif(albumSales.3))
+
+                vif(albumSales.3)
+
+                 adverts airplay attract
+                1.014593 1.042504 1.038455
+
+                1/vif(albumSales.3)
+
+                  adverts   airplay   attract
+                0.9856172 0.9592287 0.9629695
+
+                mean(vif(albumSales.3))
+
+                [1] 1.03185
+                Output 7.9
+
+                These statistics are shown in Output 7.9 (the VIF first, then the tolerance, then the mean
+                VIF). There are a few guidelines from section 7.7.2.4 that can be applied here:
+
+                    MM   If the largest VIF is greater than 10 then there is cause for concern (Bowerman &
+                         O’Connell, 1990; Myers, 1990).
+                    MM   If the average VIF is substantially greater than 1 then the regression may be biased
+                         (Bowerman & O’Connell, 1990).
+                    MM   Tolerance below 0.1 indicates a serious problem.
+                    MM   Tolerance below 0.2 indicates a potential problem (Menard, 1995).
+
+                For our current model the VIF values are all well below 10 and the tolerance statistics all
+                well above 0.2. Also, the average VIF is very close to 1. Based on these measures we can
+                safely conclude that there is no collinearity within our data.
+
+
+
+
+                                         CRAMMING SAM’S TIPS                          Checking for multicollinearity
+
+
+                    To check for multicollinearity, use the VIF values. If these values are less than 10 then that indicates there probably isn’t cause
+                    for concern. If you take the average of VIF values, and this average is not substantially greater than 1, then that also indicates
+                    that there’s no cause for concern.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 293                                                                                                                  29/02/2012 5:55:32 PM
+

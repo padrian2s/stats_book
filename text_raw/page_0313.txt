@@ -1,0 +1,51 @@
+     278                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   To conduct a multiple regression using R Commander, first initiate the package by exe-
+                                 cuting (and install it if you haven’t – see section 3.6):
+                                 library(Rcmdr)
+
+                                    You can read the data file Album Sales 2.dat into R using the Data ⇒ Import data ⇒
+                                 from text file, clipboard, or URL… menu (see section 3.7.3). Then you can look at the
+                                 data, by clicking on          . You should note that each variable has its own column (the
+                                 same layout as for correlation) and each row represents a different album. So, the first
+                                 album had £10,256 spent advertising it, sold 330,000 copies, received 43 plays on Radio
+                                 1 the week before release, and was made by a band that the majority of people rated as
+                                 gorgeous sex objects (Figure 7.11).
+                                    The executive has past research indicating that advertising budget is a significant pre-
+                                 dictor of album sales, and so he should include this variable in the model first. His new
+                                 variables (airplay and attract) should, therefore, be entered into the model after advertis-
+                                 ing budget. This method is hierarchical (the researcher decides in which order to enter
+                                 variables into the model based on past research). The record executive needs to run two
+                                 models. In his first model, the predictor will be adverts. In the second model, the predic-
+                                 tors will be adverts, airplay and attract.
+
+
+
+        FIGURE 7.12
+        Dialog boxes
+        for conducting
+        multiple
+        regression using
+        R Commander
+
+
+
+
+                                    We can use R Commander to run the model by selecting Statistics ⇒ Fit models ⇒
+                                 Linear regression… (Figure 7.12). For the first model (left dialog box in Figure 7.12) we
+                                 select sales as the response variable, and adverts as the explanatory variable. We have
+                                 named this model albumSales.2. When you have selected your variables and named the
+                                 model, click on       . The resulting output is described in section 7.8.3.1.
+                                    For the second model we choose three explanatory variables, adverts, attract and sales.
+                                 To select multiple variables you can either ‘swipe’ over all the variables you are interested
+                                 in with the mouse (if they are next to each other), or hold down the Ctrl key (cmd on a
+                                 Mac) while you click on each one (if they are not next to each other). When you have
+                                 selected your variables and named the model, click on          . The resulting output is also
+                                 described in section 7.8.3.1.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 278                                                                                                             29/02/2012 5:55:27 PM
+

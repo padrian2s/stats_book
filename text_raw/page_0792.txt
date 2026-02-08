@@ -1,0 +1,64 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                        757
+
+
+                by hand to get the matrix B, and those familiar with matrix algebra – or who have consulted
+                Namboodiri, (1984) or Stevens (2002) – might like to verify the result (see Oliver Twisted). To
+                get the same degree of accuracy as R you should work to at least five decimal places:
+
+                    B = R −1 A
+                         4.76  −7.46   3.91 −2.35  2.42 −0.49  0.87   0.01
+                         −7.46 18.49 −12.42  5.45 −5.54 1.22    0.96 −0.03
+                                                                          
+                         3.91 −12.42  10.07 −3.65 3.79 −0.96  0.92 0.04
+                     B =
+                          −2.35  5.45  −3.65 2.97 −2.16 0.02  0.00 0.82
+                                                                          
+                         2.42 −5.54    3.79 −2.16  2.98 −0.56  −0.10 0.75
+                                                                          
+                         −0.49  1.22  −0.96 0.02 −0.56 1.27  0.09     0.70
+                         0.343    0.006
+                         0.376 −0.020
+                                       
+                         0 .3 6 2 0.020
+                      B=
+                           0.000 0.473
+                                       
+                         −0.037   0.437
+                                       
+                         0.039    0.405
+
+                  The pattern of the loadings is the same for the factor score coefficients: that is, the first
+                three variables have high loadings for the first factor and low loadings for the second,
+                whereas the pattern is reversed for the last three variables. The difference is only in the
+                actual value of the weightings, which are smaller because the correlations between vari-
+                ables are now accounted for. These factor score coefficients can be used to replace the
+                b-values in equation (17.2):
+
+                       Sociability = 0.343Talk1 + 0.376SocialSkills + 0.362Interest
+                                    + 0.000Talk2 − 0.037Selfish + 0.039Liar
+                                   = (0.343 × 4) + (0.376 × 9) + (0.362 × 8) + (0.000 × 6)
+                                    − (0.037 × 8) + (0.039 × 6)
+                                   = 7.59
+                    Consideration = 0.006Talk1 − 0.020SocialSkills + 0.020Interest                           (17.5)
+                                    + 0.473Talk2 + 0.437Selfish + 0.405Liar
+                                   = (0.006 × 4) − (0.020 × 9) + (0.020 × 8) + (0.473 × 6)
+                                        + (0.437 × 8) + (0.405 × 6)
+                                       = 8.768
+
+                   Equation (17.5) shows how these coefficient scores are used to produce two factor scores
+                for each person. In this case, the participant had the same scores on each variable as were used
+                in equation (17.4). The resulting scores are much more similar than when the factor loadings
+                were used as weights because the different variances among the six variables have now been
+                controlled for. The fact that the values are very similar reflects the fact that this person not
+                only scores highly on variables relating to sociability, but is also inconsiderate (i.e., they score
+                equally highly on both factors). This technique for producing factor scores ensures that the
+                resulting scores have a mean of 0 and a variance equal to the squared multiple correlation
+                between the estimated factor scores and the true factor values. However, the downside of the
+                regression method is that the scores can correlate not only with factors other than the one
+                on which they are based, but also with other factor scores from a different orthogonal factor.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 757                                                                                         29/02/2012 5:58:53 PM
+

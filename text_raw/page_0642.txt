@@ -1,0 +1,53 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                          607
+
+
+                Table 14.1       Data from LooksOrPersonality.dat (Att = attractive, Av = average, Ug = ugly)
+
+                                         High Charisma              Some Charisma              Dullard
+                 Looks             Att        Av         Ug       Att    Av     Ug       Att      Av      Ug
+                 Male              86         84         67       88     69     50       97       48       47
+                                   91         83         53       83     74     48       86       50       46
+                                   89         88         48       99     70     48       90       45       48
+                                   89         69         58       86     77     40       87       47       53
+                                   80         81         57       88     71     50       82       50       45
+                                   80         84         51       96     63     42       92       48       43
+                                   89         85         61       87     79     44       86       50       45
+                                  100         94         56       86     71     54       84       54       47
+                                   90         74         54       92     71     58       78       38       45
+                                   89         86         63       80     73     49       91       48       39
+                 Female            89         91         93       88     65     54       55       48       52
+                                   84         90         85       95     70     60       50       44       45
+                                   99         100        89       80     79     53       51       48       44
+                                   86         89         83       86     74     58       52       48       47
+                                   89         87         80       83     74     43       58       50       48
+                                   80         81         79       86     59     47       51       47       40
+                                   82         92         85       81     66     47       50       45       47
+                                   97         69         87       95     72     51       45       48       46
+                                   95         92         90       98     64     53       54       53       45
+                                   95         93         96       79     66     46       52       39       47
+
+
+
+
+                going to stick with ezANOVA() for those of you who want to adopt an ANOVA approach
+                to the data, and lme() for those of you who want to use a multilevel model (which we
+                recommend).
+                   As with fully repeated-measures designs, you have to use commands because R
+                Commander doesn’t have an interface for repeated-measures designs. You will need the
+                packages ez (if you’re going to use ANOVA), ggplot2 (for graphs), nlme (if you use a mul-
+                tilevel model), pastecs (for descriptive statistics), reshape (for reshaping the data) and WRS
+                (for robust tests). If you do not have these packages installed (some should be installed
+                from previous chapters), you can install them by executing the following commands:
+                install.packages("ez"); install.packages("ggplot2"); install.packages("nlme");
+                install.packages("pastecs"); install.packages("reshape"); install.packages
+                ("WRS", repos="http://R-Forge.R-project.org")
+
+                You then need to load these packages by executing these commands:
+                library(ez); library(ggplot2); library(nlme); library(pastecs);
+                library(reshape); library(WRS)
+
+
+
+
+14-Field_R-4368-Ch-14.indd 607                                                                                   28/02/2012 3:43:59 PM
+

@@ -1,0 +1,42 @@
+<div class="page-content">
+  <h2>Scoruri Z pentru Asimetrie și Curtoză — Pragurile de Semnificație</h2>
+
+  <p>Pagina explică cum se convertesc asimetria și curtoza în scoruri z și cum se interpretează folosind praguri de semnificație.</p>
+
+  <div class="highlight-box">
+    <strong>Conversia în scoruri z:</strong>
+    <ul>
+      <li>z_asimetrie = S / SE_S (asimetrie / eroarea standard a asimetriei)</li>
+      <li>z_curtoză = K / SE_K (curtoză / eroarea standard a curtozei)</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Praguri de semnificație:</strong>
+    <ul>
+      <li>|z| > 1.96 → semnificativ la p < .05</li>
+      <li>|z| > 2.58 → semnificativ la p < .01</li>
+      <li>|z| > 3.29 → semnificativ la p < .001</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Atenție la dimensiunea eșantionului:</strong> Eșantioanele mari produc erori standard mici, ceea ce face ca și devieri minore de la normalitate să apară semnificative. Pentru eșantioane mari (>200), examinați vizual distribuția și valorile absolute ale asimetriei/curtozei, nu semnificația lor statistică.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Scorurile z ale asimetriei și curtozei permit evaluarea formală a normalității. Un scor z absolut mai mare de 1.96 sugerează non-normalitate semnificativă. Totuși, în eșantioane mari, aceste teste sunt prea sensibile și detectează deviații triviale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Paradoxul dimensiunii eșantionului: cu cât avem mai multe date (ceea ce e bine), cu atât testele de normalitate devin mai sensibile (ceea ce e problematic). Soluția este să combinăm testele formale cu inspecția vizuală și cu evaluarea valorilor absolute ale asimetriei/curtozei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Reguli practice: pentru eșantioane mici (<50), folosiți pragul z > 1.96; pentru eșantioane medii (50-200), folosiți z > 2.58; pentru eșantioane mari (>200), bazați-vă pe inspecția vizuală și pe valorile absolute ale asimetriei/curtozei. O asimetrie <|2| și o curtoză <|7| sunt adesea considerate acceptabile.</p>
+    </div>
+  </div>
+</div>

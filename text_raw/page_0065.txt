@@ -1,0 +1,57 @@
+       30                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  Multimodal                                    Range
+                                  Negative skew                                 Ratio variable
+                                  Nominal variable                              Reliability
+                                  Normal distribution                           Repeated-measures design
+                                  Null hypothesis                               Second quartile
+                                  Ordinal variable                              Skew
+                                  Outcome variable                              Systematic variation
+                                  Platykurtic                                   Tertium quid
+                                  Positive skew                                 Test–retest reliability
+                                  Practice effect                               Theory
+                                  Predictor variable                            Unsystematic variation
+                                  Probability distribution                      Upper quartile
+                                  Qualitative methods                           Validity
+                                  Quantitative methods                          Variables
+                                  Quartile                                      Within-subject design
+                                  Randomization                                 z-scores
+
+
+
+
+                                Smart Alex’s tasks
+                                Smart Alex knows everything there is to know about statistics and R. He also likes nothing
+                                more than to ask people stats questions just so that he can be smug about how much he
+                                knows. So, why not really annoy him and get all of the answers right!
+                                  MM   Task 1: What are (broadly speaking) the five stages of the research process? 1
+                                  MM   Task 2: What is the fundamental difference between experimental and correlational
+                                       research? 1
+                                  MM   Task 3: What is the level of measurement of the following variables? 1
+                                       a. The number of downloads of different bands’ songs on iTunes.
+                                       b. The names of the bands that were downloaded.
+                                       c. The position in the iTunes download chart.
+                                       d. The money earned by the bands from the downloads.
+                                       e. The weight of drugs bought by the bands with their royalties.
+                                       f. The type of drugs bought by the bands with their royalties.
+                                       g. The phone numbers that the bands obtained because of their fame.
+                                       h. The gender of the people giving the bands their phone numbers.
+                                       i. The instruments played by the band members.
+                                       j. The time they had spent learning to play their instruments.
+                                  MM   Task 4: Say I own 857 CDs. My friend has written a computer program that uses
+                                       a webcam to scan the shelves in my house where I keep my CDs and measure how
+                                       many I have. His program says that I have 863 CDs. Define measurement error. What
+                                       is the measurement error in my friend’s CD-counting device? 1
+                                  MM   Task 5: Sketch the shape of a normal distribution, a positively skewed distribution
+                                       and a negatively skewed distribution. 1
+
+                                Answers can be found on the companion website.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 30                                                                                                             28/02/2012 3:23:14 PM
+

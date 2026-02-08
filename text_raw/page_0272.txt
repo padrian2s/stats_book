@@ -1,0 +1,65 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                           237
+
+
+                   Output 6.9 shows the output for the partial correlation of exam anxiety and exam per-
+                formance controlling for revision time; it also shows the squared value that we calculated
+                (pc^2), and the significance value obtained from pcor.test(). The output of pcor() is the par-
+                tial correlation for the variables Anxiety and Exam but controlling for the effect of Revision.
+                First, notice that the partial correlation between exam performance and exam anxiety is
+                −.247, which is considerably less than the correlation when the effect of revision time is not
+                controlled for (r = −.441). In fact, the correlation coefficient is nearly half what it was before.
+                Although this correlation is still statistically significant (its p-value is .012, which is still below
+                .05), the relationship is diminished. In terms of variance, the value of R2 for the partial cor-
+                relation is .06, which means that exam anxiety can now account for only 6% of the vari-
+                ance in exam performance. When the effects of revision time were not controlled for, exam
+                anxiety shared 19.4% of the variation in exam scores and so the inclusion of revision time
+                has severely diminished the amount of variation in exam scores shared by anxiety. As such, a
+                truer measure of the role of exam anxiety has been obtained. Running this analysis has shown
+                us that exam anxiety alone does explain some of the variation in exam scores, but there is a
+                complex relationship between anxiety, revision and exam performance that might otherwise
+                have been ignored. Although causality is still not certain, because relevant variables are being
+                included, the third variable problem is, at least, being addressed in some form.
+                   These partial correlations can be done when variables are dichotomous (including the
+                ‘third’ variable). So, for example, we could look at the relationship between bladder relax-
+                ation (did the person wet themselves or not?) and the number of large tarantulas crawling
+                up your leg, controlling for fear of spiders (the first variable is dichotomous, but the second
+                variable and ‘controlled for’ variables are continuous). Also, to use an earlier example, we
+                could examine the relationship between creativity and success in the World’s Biggest Liar
+                competition, controlling for whether someone had previous experience in the competition
+                (and therefore had some idea of the type of tale that would win) or not. In this latter case
+                the ‘controlled for’ variable is dichotomous.6
+
+
+
+                    6.6.3.   Semi-partial (or part) correlations 2
+                In the next chapter, we will come across another form of correlation known as a semi-
+                partial correlation (also referred to as a part correlation). While I’m babbling on about partial
+                correlations it is worth my explaining the difference between this type of correlation and
+                semi-partial correlation. When we do a partial correlation between two variables, we con-
+                trol for the effects of a third variable. Specifically, the effect that the third variable has on
+                both variables in the correlation is controlled. In a semi-partial correlation we control for
+                the effect that the third variable has on only one of the variables in the correlation. Figure
+                6.9 illustrates this principle for the exam performance data. The partial correlation that we
+
+                                                                                                                                          FIGURE 6.9
+                                             Revision                                           Revision                                  The difference
+                                                                                                                                          between a partial
+                                                                                                                                          and a semi-partial
+                                                                                                                                          correlation
+
+                                 Exam                      Anxiety                  Exam                     Anxiety
+
+
+                                        Partial Correlation                            Semi-Partial Correlation
+
+                6
+                 Both these examples are, in fact, simple cases of hierarchical regression (see the next chapter) and the first
+                example is also an example of analysis of covariance. This may be confusing now, but as we progress through the
+                book I hope it’ll become clearer that virtually all of the statistics that you use are actually the same things dressed
+                up in different names.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 237                                                                                                                   28/02/2012 6:03:27 PM
+

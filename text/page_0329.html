@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Verificarea grafică a asumpțiilor — Reziduuri vs. valori prezise</h2>
+  <p>Pagina explică verificarea vizuală a asumpțiilor regresiei prin graficul reziduurilor standardizate vs. valorile prezise. Se prezintă Figura 7.15 cu patru exemple de diagnostice vizuale.</p>
+
+  <div class="figure-box">
+    <strong>Figura 7.15 — Patru tipuri de grafice reziduuri vs. valori prezise:</strong> (1) Normal — puncte dispersate aleatoriu în jurul lui zero; (2) Heteroscedasticitate — formă de pâlnie; (3) Non-liniaritate — trend curbiliniu; (4) Heteroscedasticitate + non-liniaritate — curbă cu dispersie crescătoare.
+  </div>
+  <div class="figure-box">
+    <strong>Figura 7.16 — Graficul pentru modelul de vânzări:</strong> Punctele sunt dispersate aleatoriu — asumpțiile de liniaritate, aleatorism și homoscedasticitate sunt îndeplinite.
+  </div>
+  <div class="highlight-box">
+    <strong>Cod R:</strong> plot(albumSales.3) — R generează automat 4 grafice de diagnostic, primul fiind reziduuri vs. valori prezise.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Verificarea vizuală este esențială: un grafic al reziduurilor vs. valori prezise trebuie să arate ca o „nori aleatorie" de puncte. Forma de pâlnie (variance crescătoare) = heteroscedasticitate. Trend curbiliniu = non-liniaritate. Ambele invalidează asumpțiile regresiei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>R este „inteligent": funcția plot() aplica grafice diferite în funcție de tipul obiectului. Pentru un model lm(), produce automat 4 grafice diagnostice. Primul (reziduuri vs. fitted) este cel mai informativ. R marchează automat cazurile cele mai extreme.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Executați plot(model) după fiecare regresie. Interpretați vizual: (1) Puncte uniform distribuite = bine; (2) Formă de pâlnie = transformați variabila rezultat (ex: logaritm); (3) Trend curbiliniu = adăugați termeni polinomiali sau folosiți regresie nelineară.</p>
+    </div>
+  </div>
+</div>

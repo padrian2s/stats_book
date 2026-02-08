@@ -1,0 +1,59 @@
+     642                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    the ratings from male and female participants were, in general, the same, F(1, 18) <
+                                    1, r = .02.
+                                 ✓ There were significant interaction effects of the attractiveness of the date and the
+                                   gender of the participant, F(2, 36) = 80.43, the level of charisma of the date and the
+                                   gender of the participant, F(2, 36) = 62.45, and the level of charisma of the date and
+                                   the attractiveness of the date, F(4, 72) = 36.63.
+                                 ✓ Most important, the looks × personality × gender interaction was significant, F(4, 72)
+                                   = 24.12. This indicates that the looks × personality interaction described previously
+                                   was different in male and female participants.
+
+                                 If you have used a multilevel model then you’d report something like this:
+
+                                 ✓ There were significant main effects of the attractiveness of the date, χ2(2) = 68.30,
+                                   p < .0001, and the amount of charisma the date possessed, χ2(2) = 138.76, p < .0001,
+                                   on interest expressed by the participant. However, the ratings from male and female
+                                   participants were, in general, the same, χ2(1) = 0.002, p = .966.
+                                 ✓ There were significant interaction effects of the attractiveness of the date and the
+                                   gender of the participant, χ2(2) = 39.54, p < .0001, the level of charisma of the date
+                                   and the gender of the participant, χ2(2) = 57.96, p < .0001, and the level of charisma
+                                   of the date and the attractiveness of the date, χ2(4) = 77.14, p < .0001.
+                                 ✓ Most important, the looks × personality × gender interaction was significant, χ2(4) =
+                                   79.59, p < .0001. This indicates that the looks × personality interaction described pre-
+                                   viously was different in male and female participants. Contrasts were used to break
+                                   down this interaction; these contrasts compared male and females scores at each level
+                                   of charisma compared to the middle category of ‘average charisma’ across each level
+                                   of attractiveness compared to the category of average attractiveness. The first con-
+                                   trast revealed a non-significant difference between male and female responses when
+                                   comparing attractive dates to average-looking dates when the date had high charisma
+                                   compared to some charisma, b = 5.8, t(108) = 1.21, p = .230, r = .12, and tells us
+                                   that for both males and females, as dates become less attractive there is a greater
+                                   decline in interest when charisma is average compared to when it is high. The second
+                                   contrast looked for differences between males and females when comparing ugly
+                                   dates to average-looking dates when the date had high charisma compared to average
+                                   charisma. This contrast was significant, b = −18.5, t(108) = −3.85, p < .001, r = .35,
+                                   and tells us that for dates with average charisma, the reduction in interest as attrac-
+                                   tiveness goes down is about the same in men and women, but for dates who have high
+                                   charisma, the decrease in interest if these dates are ugly rather than average-looking is
+                                   much more dramatic in men than women. The third contrast investigated differences
+                                   between males and females when comparing attractive dates to average-looking dates
+                                   when the date was a dullard compared to when they had average charisma. This con-
+                                   trast was significant, b = 6.2, t(108) = 7.54, p < .001, r = .59, and tells us that for dates
+                                   with average charisma, the reduction in interest as attractiveness goes down is about
+                                   the same in men and women, but for dates who are dullards, the decrease in interest
+                                   if these dates are average-looking rather than attractive is much more dramatic in
+                                   men than women. The final contrast looked for differences between men and women
+                                   when comparing ugly dates to average-looking dates when the date was a dullard
+                                   compared to when they had average charisma. This contrast was not significant, b =
+                                   4.7 , t(108) = 0.98, p = .330, r = .09, and tells us that for both men and women, as
+                                   dates become less attractive the decline in interest in dates with average charisma is
+                                   greater than for dullards.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 642                                                                                                             28/02/2012 3:44:27 PM
+

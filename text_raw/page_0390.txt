@@ -1,0 +1,47 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                              355
+
+
+
+                  8.9.3.   Reporting the results
+                We can report the results as with binary logistic regression using a table (see Table 8.3).
+                Note that I have split the table by the outcome categories being compared, but otherwise it
+                is the same as before. These effects are interpreted as in the previous section.
+
+
+                Table 8.3        How to report multinomial logistic regression
+
+                                                                                 95% CI for odds ratio
+                                                      B (SE)            Lower        Odds Ratio          Upper
+                 Phone number vs. no response
+                     Intercept                   −1.78 (0.67)**
+                     Good Mate                      0.13 (0.05)*          1.03           1.14             1.27
+                     Funny                          0.14 (0.11)           0.93           1.15             1.43
+                     Female                      −1.65 (0.80)*            0.04           0.19             0.92
+                     Sexual Content                 0.28 (0.09)**         1.11           1.32             1.57
+                     Female × Funny                 0.49 (0.14)***        1.24           1.64             2.15
+                     Female × Sex                −0.35 (0.11)*            0.57           0.71             0.87
+                 Going home vs. no response
+                     Intercept                   −4.29 (0.94)***
+                     Good Mate                      0.13 (0.08)           0.97           1.14             1.34
+                     Funny                          0.32 (0.13)*          1.08           1.38             1.76
+                     Female                      −5.63 (1.33)***          0.00           0.00             0.05
+                     Sexual Content                 0.42 (0.12)**         1.20           1.52             1.93
+                     Female × Funny                 1.17 (0.20)***        2.19           3.23             4.77
+                     Female × Sex                −0.48 (0.16)**           0.45           0.62             0.86
+
+
+
+
+                What have I discovered about statistics? 1
+                At the age of 10 I thought I was going to be a rock star. Such was my conviction about
+                this that even today (many years on) I’m still not entirely sure how I ended up not being
+                a rock star (lack of talent, not being a very cool person, inability to write songs that
+                don’t make people want to throw rotting vegetables at you, are all possible explana-
+                tions). Instead of the glitzy and fun life that I anticipated I am instead reduced to writing
+                chapters about things that I don’t even remotely understand.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 355                                                                                   29/02/2012 6:18:20 PM
+

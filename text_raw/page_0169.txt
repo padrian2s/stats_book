@@ -1,0 +1,48 @@
+     134                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+        FIGURE 4.10
+        The
+        facebookData
+        dataframe
+
+
+
+
+                                   First we need to create the plot object, which I have called, for want of a more original
+                                 idea, graph. Remember that we initiate this object using the ggplot() function, which takes
+                                 the following form:
+                                 graph <- ggplot(myData, aes(variable for x axis, variable for y axis))
+
+                                 To begin with, let’s plot the relationship between narcissism (NPQC_R_Total) and the
+                                 profile ratings generally (Rating). As such, we want NPQC_R_Total plotted on the x-axis
+                                 and Rating on the y-axis. The dataframe containing these variables is called facebookData
+                                 so we type and execute this command:
+                                 graph <- ggplot(facebookData, aes(NPQC_R_Total, Rating))
+
+                                 This command simply creates an object based on the facebookData dataframe and speci-
+                                 fies the aesthetic mapping of variables to the x- and y-axes. Note that these mappings are
+                                 contained within the aes() function. When you execute this command nothing will happen:
+                                 we have created the object, but there is nothing to print.
+                                    If we want to see something then we need to take our object (graph) and add some visual
+                                 elements. Let’s start with something simple and add dots for each data point. This is done
+                                 using the geom_point() function. If you execute the following command you’ll see the
+                                 graph in the top left panel of Figure 4.11 appear in a window on your screen:
+                                 graph + geom_point()
+
+                                 If we don’t like the circles then we can change the shape of the points by specifying this for
+                                 the geom. For example, executing:
+                                 graph + geom_point(shape = 17)
+
+                                 will change the dots to triangles (top right panel of Figure 4.11). By changing the number
+                                 assigned to shape to other values you will see different shaped points (see section 4.4.3).
+                                 If we want to change the size of the dots rather than the shape, this is easily done too by
+                                 specifying a value (in mm) that you want to use for the ‘size’ aesthetic. Executing:
+                                 graph + geom_point(size = 6)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 134                                                                                                              28/02/2012 8:06:14 PM
+

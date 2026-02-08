@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Grafic cu Bare pentru o Singură Variabilă Independentă</h2>
+
+  <p>Pagina arată graficul cu bare al mediei excitabilității pentru cele două filme, creat cu stat_summary().</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.23</strong>: Grafic cu bare al mediei excitabilității (arousal) pentru fiecare film. Barele reprezentă mediile grupurilor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Codul complet:</strong>
+    <code>bar &lt;- ggplot(chickFlick, aes(film, arousal))</code>
+    <code>bar + stat_summary(fun.y = mean, geom = "bar")</code>
+    — Creează bare care reprezintă media excitabilității pentru fiecare film.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Un grafic cu bare simplu afișează media unei variabile continue (arousal) pentru fiecare nivel al unei variabile categoriale (film). stat_summary() calculează automat media din datele brute, fără calcule intermediare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Variabila categorială (film) merge pe axa X, iar variabila continuă (arousal) pe axa Y. stat_summary() cu fun.y = mean calculează media pentru fiecare grup definit de axa X. Geom = "bar" reprezintă aceste medii ca bare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Graficele cu bare fără barele de eroare sunt incomplete — nu oferă informații despre variabilitatea datelor. Următorii pași vor arăta cum se adaugă barele de eroare (intervale de încredere) pentru a face graficul informativ complet.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+     560                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  13.3.4.   The residual sum of squares (SSR) 2
+                                 We now know that there are 253.58 units of variation to be explained in our data, and that
+                                 the variation across our conditions accounts for 236.50 units. Of these 236.50 units, our
+                                 experimental manipulation can explain 83.13 units. The final sum of squares is the residual
+                                 sum of squares (SSR), which tells us how much of the variation cannot be explained by
+                                 the model. This value is the amount of variation caused by extraneous factors outside of
+                                 experimental control. Knowing SSW and SSM already, the simplest way to calculate SSR is to
+                                 subtract SSM from SSW (SSR = SSW − SSM):
+
+                                   SSR = SSW − SSM
+                                        = 236.50 − 83.13
+                                        = 153.37
+
+                                 The degrees of freedom are calculated in a similar way:
+
+                                   dfR = dfW − dfM
+                                        = 24 − 3
+                                        = 21
+
+
+
+                                  13.3.5.   The mean squares 2
+                                 SSM tells us how much variation the model (e.g., the experimental manipulation) explains
+                                 and SSR tells us how much variation is due to extraneous factors. However, because both
+                                 of these values are summed values the number of scores that were summed influences
+                                 them. As with independent ANOVA we eliminate this bias by calculating the average sum
+                                 of squares (known as the mean squares, MS), which is simply the sum of squares divided
+                                 by the degrees of freedom:
+
+                                            SSM 83.13
+                                   MSM =        =     = 27.71
+                                            dfM   3
+                                           SSR 153.37
+                                   MSR =       =      = 7.30
+                                           dfR   21
+
+                                 MSM represents the average amount of variation explained by the model (e.g., the system-
+                                 atic variation), whereas MSR is a gauge of the average amount of variation explained by
+                                 extraneous variables (the unsystematic variation).
+
+
+
+                                  13.3.6.   The F-ratio 2
+                                 The F-ratio is a measure of the ratio of the variation explained by the model and the vari-
+                                 ation explained by unsystematic factors. It can be calculated by dividing the model mean
+                                 squares by the residual mean squares. You should recall that this is exactly the same as for
+                                 independent ANOVA:
+
+                                        MSM
+                                   F=
+                                        MSR
+
+
+
+
+13-Field_R-4368-Ch-13.indd 560                                                                                                            29/02/2012 5:50:53 PM
+

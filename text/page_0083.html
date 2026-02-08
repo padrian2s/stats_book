@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Vizualizarea intervalelor de incredere - Error Bars (Sectiunea 2.5.2.4)</h2>
+  <p>Intervalele de incredere sunt adesea afisate pe grafice sub forma de bare de eroare (error bars) - linii in forma de "I". Comparand CI-urile a doua medii, putem evalua daca mediile provin din aceeasi populatie sau din populatii diferite.</p>
+
+  <div class="figure-box">
+    <strong>Error bars suprapuse</strong>: Doua esantioane cu CI-uri care se suprapun considerabil (2-16 si 4-15) sugereaza ca mediile ar putea proveni din aceeasi populatie.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Regula de suprapunere</strong>: Daca CI-urile a doua medii se suprapun considerabil, mediile ar putea proveni din aceeasi populatie. Daca nu se suprapun deloc, mediile provin probabil din populatii diferite.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Error bars cu CI de 95% pe grafice permit compararea vizuala rapida a mediilor. Suprapunerea CI-urilor indica ca esantioanele ar putea proveni din aceeasi populatie, in timp ce lipsa de suprapunere sugereaza diferente semnificative.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Error bars pot reprezenta deviatia standard, eroarea standard sau CI de 95% - verificati intotdeauna legenda graficului. CI de 95% este cea mai informativa deoarece ofera informatii despre semnificatia statistica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, pachetul ggplot2 permite adaugarea error bars cu geom_errorbar(). Capitolul 4 va arata detalii despre crearea graficelor cu error bars.</p>
+    </div>
+  </div>
+</div>

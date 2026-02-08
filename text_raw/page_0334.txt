@@ -1,0 +1,60 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                 299
+
+
+                in which data specifies the dataframe you want to use, function is the function you want to
+                bootstrap, and replications is the number of bootstrap samples you want to use. (More is
+                always better, but takes longer – I find 2000 to be a nice compromise.)
+                   As we did for correlations, we need to write a function (R’s Souls’ Tip 6.2) we want to boot-
+                strap. We’ll write one called bootReg() – this function is a little more complex than the function
+                we wrote for the correlation, because we are interested in more than one statistic (we have an
+                intercept and three slope parameters to bootstrap). The function we need to execute is:
+                bootReg <- function (formula, data, indices)
+                {
+                d <- data [i,]
+                fit <- lm(formula, data = d)
+                return(coef(fit))
+                }
+
+                   Executing this command creates an object called bootReg. The first bit of the function
+                tells R what input to expect in the function: in this case we need to feed into the function
+                a regression formula (just like what we’d put into the lm() function, so something like y
+                ~ a + b), a dataframe, and a variable that has been called i (which refers to a particular
+                bootstrap sample, just as it did in the correlation example). Let’s look at what the bits of
+                the function do:
+
+                    MM   d <- data [i,]: This creates a dataframe called d, which is a subset of the dataframe
+                         entered into the function. The i again refers to a particular bootstrap sample.
+                    MM   fit <- lm(formula, data = d): This creates a regression model called fit using the lm()
+                         function (notice that the formula that we enter into the bootReg function is used
+                         within lm() to generate the model).
+                    MM   return(coef(fit)): The return() function, as the name suggests, just determines what
+                         our function bootReg returns to us. The function coef() is one that extracts the
+                         coefficients from a regression object; therefore, return(coef(fit)) means that the
+                         output of bootReg will be the intercept and any slope coefficients for predictors
+                         in the model.
+
+                  Having created this function (remember to execute the code), we can use the function to
+                obtain the bootstrap samples:
+                bootResults<-boot(statistic = bootReg, formula = sales ~ adverts + airplay +
+                attract, data = album2, R = 2000)
+
+                Executing this command creates an object called bootResults that contains the bootstrap
+                samples. We use the boot() function to get these. Within this function we tell it to use the
+                function bootReg() that we just created (statistic = bootReg); because that function requires
+                a formula and dataframe, we specify the model as we did for the original model (formula
+                = sales ~ adverts + airplay + attract), and name the dataframe (data = album2). As such,
+                everything in the boot() function is something that we specified as being necessary input for
+                the bootReg() function when we defined it. The only new thing is R, which sets the num-
+                ber of bootstrap samples (in this case we have set it to 2000, which means we will throw
+                these instructions into the bootReg() function 2000 different times and save the results in
+                bootResults each time.
+                   Instead of one statistic, we need to obtain bootstrap confidence intervals for the inter-
+                cept, and the three slopes for advert, airplay and attract. We can do this with the boot.ci()
+                function that we encountered in Chapter 6. However, R doesn’t know the names of the
+                statistics in bootResults, so we instead have to use their location in the bootResults object
+
+
+
+
+07-Field_R-4368-Ch-07.indd 299                                                                                       29/02/2012 5:55:34 PM
+

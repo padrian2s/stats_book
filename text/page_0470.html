@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>ANOVA in R Commander - Testul Levene si meniuri</h2>
+  <p>Pagina arata cum se ruleaza testul Levene si ANOVA one-way folosind interfata grafica R Commander.</p>
+
+  <div class="figure-box">
+    <strong>Figura 10.10</strong>: Caseta de dialog pentru testul Levene in R Commander. Se selecteaza factorul (dose) si variabila raspuns (libido).
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 10.11</strong>: Caseta de dialog pentru ANOVA one-way in R Commander. Se introduce un nume pentru model, se selecteaza factorul si variabila raspuns.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Testul Levene in R Commander</strong>: Statistics -> Variances -> Levene's test. Implicit bazeaza testul pe deviatii de la mediana (mai robust decat media). Rezultatele sunt descrise in sectiunea 10.6.5.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R Commander ofera o interfata grafica pentru ANOVA de baza, dar este limitata comparativ cu comenzile directe. Nu poate face comparatii planificate, doar teste post hoc de baza. Pentru analiza completa, se recomanda folosirea comenzilor R.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testul Levene bazat pe mediana este mai robust decat cel bazat pe medie. Variabila dose TREBUIE convertita in factor inainte de a folosi meniurile ANOVA (altfel meniurile nu sunt active). R Commander genereaza comenzi R in fundal - puteti vedea si copia aceste comenzi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>R Commander este util pentru invatarea initiala a ANOVA, dar pentru analize serioase (contraste personalizate, metode robuste), folositi comenzile R direct. Inspectati comenzile generate de R Commander pentru a invata sintaxa R.</p>
+    </div>
+  </div>
+</div>

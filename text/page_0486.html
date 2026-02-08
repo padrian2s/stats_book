@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Testul Dunnett in R - Compararea cu un grup de referinta</h2>
+  <p>Pagina demonstreaza testul Dunnett care compara fiecare grup experimental cu un grup de referinta (control) si prezinta output-urile cu intervale de incredere.</p>
+
+  <div class="highlight-box">
+    <strong>Comanda Dunnett</strong>: postHocs <- glht(viagraModel, linfct = mcp(dose = "Dunnett"), base = 1). base = 1 specifica placebo ca grup de referinta.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 10.14 - Dunnett</strong>:
+    Low Dose - Placebo: Estimate=1.00, t=1.127, p=.446 (nesemnificativ);
+    High Dose - Placebo: Estimate=2.80, t=3.157, p=.015* (semnificativ).
+    Intervale: Low [-1.22, 3.22] (contine 0); High [0.58, 5.02] (NU contine 0).
+  </div>
+
+  <div class="definition-box">
+    <strong>Testul Dunnett</strong>: Compara fiecare grup experimental cu un singur grup de control. Produce doar k-1 comparatii (nu toate perechile). Mai puternic decat Tukey cand interesul principal este compararea cu controlul.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Dunnett produce doar 2 comparatii (in loc de 3 la Tukey) deoarece compara fiecare grup doar cu controlul. Concluziile sunt similare: doza mare difera semnificativ de placebo, doza mica nu. Dunnett este mai puternic decat Tukey cand interesul se concentreaza pe compararea cu un grup de referinta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Dunnett vs. Tukey: Dunnett face mai putine comparatii (doar vs. control), deci are mai multa putere. Tukey face toate comparatiile posibile. Alegeti Dunnett cand interesul principal este "difera grupurile de control?". Alegeti Tukey cand vreti toate comparatiile perechi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, base = 1 inseamna primul nivel al factorului ca referinta. Verificati ordinea nivelurilor cu levels(factor). Dunnett este ideal in design-uri experimentale clasice cu un grup de control si mai multe grupuri experimentale.</p>
+    </div>
+  </div>
+</div>

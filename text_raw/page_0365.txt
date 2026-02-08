@@ -1,0 +1,61 @@
+     330                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The format, as you can see, is extremely similar to lm() in that we specify a formula that
+                                 describes our model, we specify the dataframe that contains the variables in the formula,
+                                 and we can use na.action to determine how to deal with missing cases. The only difference
+                                 is a new option called family. This enables us to tell R the detail of the kind of regression
+                                 that we want to do: by specifying the distribution on which our model is based. If we were
+                                 doing an ordinary regression (as in Chapter 7) we could set this option to Gaussian (which
+                                 is another name for a normal distribution) because ordinary regression is based on a nor-
+                                 mal distribution. Logistic regression is based on a binomial distribution, so we need to set
+                                 this option to family = binomial().4
+                                    We will carry out a hierarchical regression: in model 1, we’ll include only Intervention
+                                 as a predictor, and then in model 2 we’ll add Duration. To create the first model we can
+                                 execute:
+                                 eelModel.1 <- glm(Cured ~ Intervention, data = eelData, family = binomial())
+
+                                 This command creates a model called eelModel.1 in which Cured is predicted from only
+                                 Intervention (Cured ~ Intervention) based on a logit function. Similarly, we can create the
+                                 second model by executing:
+                                 eelModel.2 <- glm(Cured ~ Intervention + Duration, data = eelData, family =
+                                 binomial())
+
+                                 This command creates a model called eelModel.2 in which Cured is predicted from both
+                                 Intervention and Duration (Cured ~ Intervention + Duration).
+
+
+
+
+                                     8.6.4.   Interpreting a basic logistic regression 2
+                                 To see the models that we have just generated we need to execute the summary() function
+                                 (remembering to put the model name into the function):
+                                 summary(eelModel.1)
+                                 summary(eelModel.2)
+
+                                 The results are shown in Outputs 8.1 and 8.3 and are discussed in the next two sections.
+
+
+
+
+                                     8.6.5.   Model 1: Intervention only 2
+                                 Output 8.1 shows the model summary for model 1, which used Intervention to predict
+                                 Cured. First, we should look at the summary statistics about the model. The overall fit
+                                 of the model is assessed using the deviance statistic (to recap: this is −2 times the log-
+                                 likelihood). Remember that larger values of the deviance statistic indicate poorer-fitting
+                                 statistical models. R provides two deviance statistics: the null deviance and the residual
+                                 deviance. The null deviance is the deviance of the model that contains no predictors other
+
+
+                                 4
+                                  R has a number of useful defaults. If you don’t specify a family, R assumes that you want to use a Gaussian family
+                                 of distributions, which is the same as using lm(). In addition, you can specify a link function for the binomial
+                                 family. The logit and probit are two commonly used link functions, which are specified as Binomial(link = “logit”)
+                                 and Binomial(link = “probit”). If you don’t specify a link function, R chooses the logit link function for you,
+                                 which is what is needed for logistic regression so we don’t need to explicitly use a link function in our model.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 330                                                                                                                           29/02/2012 6:18:04 PM
+

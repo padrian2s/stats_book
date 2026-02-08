@@ -1,0 +1,32 @@
+                                        Multivariate analysis of
+      16                                variance (MANOVA)
+
+
+
+
+      FIGURE 16.1
+      Fuzzy doing some
+      light reading
+
+
+
+
+                                 16.1. What will this chapter tell me? 2
+                                 Having had what little confidence I had squeezed out of me by my formative teaching expe-
+                                 riences, I decided that I could either kill myself, or get a cat. I’d wanted to do both for years,
+                                 but when I was introduced to a little 4-week-old bundle of gingerness the choice was made.
+                                 Fuzzy (as I named him) was born on 8 April 1996 and has been my right-hand feline ever
+                                 since. He is like the Cheshire cat in Lewis Carroll’s Alice’s Adventures in Wonderland1 in that
+                                 1
+                                   This is one of my favourite books from my childhood. For those that haven’t read it, the Cheshire cat is a big
+                                 fat cat mainly remembered for vanishing and reappearing out of nowhere; on one occasion it vanished leaving
+                                 only its smile behind.
+
+
+     696
+
+
+
+
+16-Field_R-4368-Ch-16.indd 696                                                                                                                29/02/2012 6:33:23 PM
+

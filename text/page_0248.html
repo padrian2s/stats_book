@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Introducerea Datelor pentru Analiza de Corelație</h2>
+  <p>Pagina explică cum se introduc datele pentru corelație în R: fiecare variabilă într-o coloană separată, fiecare participant pe un rând.</p>
+  <div class="highlight-box">
+    <strong>Structura datelor pentru corelație:</strong>
+    <ul>
+      <li>Fiecare variabilă este introdusă într-o coloană separată</li>
+      <li>Fiecare rând reprezintă datele unui singur participant</li>
+      <li>Variabilele categoriale (gen) pot fi incluse în coloane separate</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Introducerea manuală a datelor în R:</strong>
+    <code>adverts &lt;- c(5, 4, 4, 6, 8)</code> — creează un vector cu valorile variabilei. Apoi se combină vectorii într-un dataframe.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Introducerea datelor pentru corelație este simplă: formatul „wide" cu o coloană per variabilă. Acest format este același pe care îl folosim pentru majoritatea analizelor bivariate. Pentru seturi mici de date, putem crea vectori direct în R; pentru seturi mari, citim datele dintr-un fișier extern.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Formatul datelor este crucial. Corelația necesită format wide (o coloană per variabilă), nu format long. Dacă datele sunt în format long, trebuie restructurate înainte de analiză — folosind funcțiile din Capitolul 3 (cast, unstack, etc.).</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Verificați întotdeauna structura datelor cu str() sau head() înainte de a rula corelația. Asigurați-vă că variabilele de interes sunt numerice (nu factori sau caractere) și că nu există codificări lipsă neașteptate.</p></div>
+  </div>
+</div>

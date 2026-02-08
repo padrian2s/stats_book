@@ -1,0 +1,25 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                            65
+
+
+                rather than pointing, clicking, and dragging things with a mouse. This might seem weird at
+                first and a rather ‘retro’ way of working but I believe that once you have mastered a few fairly
+                simple things, R’s written commands are a much more efficient way to work.
+
+
+
+                  3.2.3.   Downloading and installing R 1
+                To install R onto your computer you need to visit the project website (http://www.R-
+                project.org/). Figure 3.3 shows the process of obtaining the installation files. On the main
+                project page, on the left-hand side, click on the link labelled ‘CRAN’. Remember from
+                the previous section that there are various copies (mirrors) of the CRAN across the globe;
+                therefore, the link to the CRAN will navigate you to a page of links to the various ‘mir-
+                ror’ sites. Scroll down this list to find a mirror near to you (for example, in the diagram
+
+                                                                                                                   FIGURE 3.3
+                                                                                                                   Downloading R
+
+
+
+
+03-Field_R-4368-Ch-03.indd 65                                                                                            28/02/2012 3:24:29 PM
+

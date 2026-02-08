@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="multilevel-models">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modele Liniare Multinivel — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="multilevel-models"] {
+      --sim-primary: #6366f1;
+      --sim-primary-light: #e0e7ff;
+      --sim-primary-dark: #4f46e5;
+      --sim-gradient: linear-gradient(135deg, #312e81, #6366f1);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+
+    .model-toggles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .model-toggle {
+      padding: 10px 18px; border-radius: 6px; border: 2px solid #d1d5db;
+      background: #fff; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; font-family: inherit; color: #374151;
+    }
+    .model-toggle:hover { border-color: var(--sim-primary); color: var(--sim-primary); }
+    .model-toggle.active { background: var(--sim-primary); color: #fff; border-color: var(--sim-primary); }
+
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+
+    .model-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 16px; }
+    .model-table th { background: var(--sim-primary); color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; font-size: 0.8rem; }
+    .model-table th:first-child { border-radius: 6px 0 0 0; }
+    .model-table th:last-child { border-radius: 0 6px 0 0; }
+    .model-table td { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; color: #374151; }
+    .model-table tr:last-child td { border-bottom: none; }
+    .model-table .best { background: #d1fae5; font-weight: 700; }
+
+    .variance-bars { display: flex; gap: 20px; align-items: flex-end; margin-top: 16px; justify-content: center; }
+    .var-bar-group { text-align: center; }
+    .var-bar-stack { width: 80px; height: 200px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px 6px 0 0; overflow: hidden; border: 1px solid #e5e7eb; }
+    .var-bar-between { background: var(--sim-primary); transition: height 0.3s ease; }
+    .var-bar-within { background: #f59e0b; transition: height 0.3s ease; }
+    .var-bar-label { font-size: 0.75rem; color: #6b7280; margin-top: 6px; font-weight: 600; }
+    .var-bar-pct { font-size: 0.7rem; color: #374151; font-weight: 700; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .info-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; }
+    .info-card h4 { margin: 0 0 12px; font-size: 0.95rem; color: #111827; }
+
+    @media (max-width: 768px) {
+      .model-toggles { flex-direction: column; }
+      .info-grid { grid-template-columns: 1fr; }
+      .variance-bars { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Modele Liniare Multinivel</h1>
+    <p class="sim-subtitle">Exploreaza date ierarhice (elevi in scoli) si compara modele cu intercepturi si pante aleatoare</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Modelele liniare multinivel (HLM) permit analiza datelor cu structura ierarhica &mdash; de exemplu, elevi (nivelul 1) grupati in scoli (nivelul 2). Acest simulator demonstreaza trei abordari: ignorarea structurii, intercepturi aleatoare si pante aleatoare. Ajusteaza ICC-ul si parametrii pantei pentru a observa cum se comporta fiecare model.</p>
+    </div>
+
+    <!-- Model Toggles -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <label class="control-label" style="margin-bottom: 10px;">Selecteaza modelul:</label>
+      <div class="model-toggles">
+        <button class="model-toggle active" id="btn-model1">1. Ignora structura (OLS)</button>
+        <button class="model-toggle" id="btn-model2">2. Intercepturi aleatoare</button>
+        <button class="model-toggle" id="btn-model3">3. Pante aleatoare</button>
+      </div>
+
+      <div class="slider-group">
+        <label class="control-label">
+          ICC (Corelatie Intraclasa): <span class="slider-val" id="icc-val">0.30</span>
+        </label>
+        <input type="range" id="icc-slider" min="0" max="0.9" step="0.05" value="0.30">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Panta generala (&#946;): <span class="slider-val" id="slope-val">0.50</span>
+        </label>
+        <input type="range" id="slope-slider" min="-1" max="1.5" step="0.05" value="0.50">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Varianta pantelor intre scoli: <span class="slider-val" id="slopevar-val">0.20</span>
+        </label>
+        <input type="range" id="slopevar-slider" min="0" max="0.8" step="0.05" value="0.20">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-regenerate">Regenereaza datele</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-icc">0.30</div>
+        <div class="stat-label">ICC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-between">0.13</div>
+        <div class="stat-label">Varianta intre scoli</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-within">0.30</div>
+        <div class="stat-label">Varianta in cadrul scolilor</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-aic">--</div>
+        <div class="stat-label">AIC model curent</div>
+      </div>
+    </div>
+
+    <!-- Viz Panel: Scatterplot -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="520"></canvas>
+      <div class="legend" id="legend-container"></div>
+    </div>
+
+    <!-- Info Grid: Variance + Table -->
+    <div class="info-grid">
+
+      <!-- Variance Decomposition -->
+      <div class="info-card">
+        <h4>Descompunerea variantei</h4>
+        <div class="variance-bars" id="variance-bars">
+          <div class="var-bar-group">
+            <div class="var-bar-pct" id="between-pct">30%</div>
+            <div class="var-bar-stack">
+              <div class="var-bar-between" id="bar-between" style="height: 30%;"></div>
+              <div class="var-bar-within" id="bar-within" style="height: 70%;"></div>
+            </div>
+            <div class="var-bar-label">Total</div>
+          </div>
+        </div>
+        <div class="legend" style="margin-top: 14px;">
+          <div class="legend-item"><div class="legend-color" style="background: var(--sim-primary);"></div> Intre scoli</div>
+          <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> In cadrul scolilor</div>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.82rem; color: #6b7280; text-align: center;">
+          ICC = <span id="icc-formula">0.13 / (0.13 + 0.30) = 0.30</span>
+        </p>
+      </div>
+
+      <!-- Model Comparison Table -->
+      <div class="info-card">
+        <h4>Compararea modelelor</h4>
+        <table class="model-table" id="model-compare-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Parametri</th>
+              <th>Devianta</th>
+              <th>AIC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-model1">
+              <td>1. OLS</td>
+              <td>2</td>
+              <td id="dev1">--</td>
+              <td id="aic1">--</td>
+            </tr>
+            <tr id="row-model2">
+              <td>2. Intercept. aleat.</td>
+              <td>3</td>
+              <td id="dev2">--</td>
+              <td id="aic2">--</td>
+            </tr>
+            <tr id="row-model3">
+              <td>3. Pante aleat.</td>
+              <td>5</td>
+              <td id="dev3">--</td>
+              <td id="aic3">--</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 10px; font-size: 0.78rem; color: #6b7280;">AIC mai mic = model mai bun. Celula verde indica modelul optim.</p>
+      </div>
+
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 24px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati ICC-ul si parametrii pentru a explora modelele multinivel.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    /* ---- DOM refs ---- */
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const iccSlider = document.getElementById('icc-slider');
+    const slopeSlider = document.getElementById('slope-slider');
+    const slopevarSlider = document.getElementById('slopevar-slider');
+    const iccVal = document.getElementById('icc-val');
+    const slopeVal = document.getElementById('slope-val');
+    const slopevarVal = document.getElementById('slopevar-val');
+    const statIcc = document.getElementById('stat-icc');
+    const statBetween = document.getElementById('stat-between');
+    const statWithin = document.getElementById('stat-within');
+    const statAic = document.getElementById('stat-aic');
+    const logPanel = document.getElementById('log-panel');
+    const legendContainer = document.getElementById('legend-container');
+
+    /* ---- School colors ---- */
+    const schoolColors = [
+      '#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6',
+      '#ec4899', '#06b6d4', '#f97316'
+    ];
+    const schoolNames = [
+      'Scoala A', 'Scoala B', 'Scoala C', 'Scoala D',
+      'Scoala E', 'Scoala F', 'Scoala G', 'Scoala H'
+    ];
+
+    /* ---- State ---- */
+    let nSchools = 6;
+    let nPerSchool = 20;
+    let activeModel = 1; // 1, 2, or 3
+    let data = []; // { x, y, school }
+    let schoolIntercepts = [];
+    let schoolSlopes = [];
+    let olsIntercept = 0, olsSlope = 0;
+
+    /* ---- Utility ---- */
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    /* ---- Generate data ---- */
+    function generateData() {
+      const icc = parseFloat(iccSlider.value);
+      const overallSlope = parseFloat(slopeSlider.value);
+      const slopeVar = parseFloat(slopevarSlider.value);
+
+      // Total variance for y ~ 1.0, split by ICC
+      const totalVar = 1.0;
+      const betweenVar = icc * totalVar;
+      const withinVar = (1 - icc) * totalVar;
+      const betweenSD = Math.sqrt(betweenVar);
+      const withinSD = Math.sqrt(withinVar);
+      const slopeSD = Math.sqrt(slopeVar);
+
+      data = [];
+      schoolIntercepts = [];
+      schoolSlopes = [];
+
+      const grandMean = 5; // center y around 5
+
+      for (let s = 0; s < nSchools; s++) {
+        const schoolEffect = betweenSD * randn();
+        schoolIntercepts.push(grandMean + schoolEffect);
+        schoolSlopes.push(overallSlope + slopeSD * randn());
+
+        for (let i = 0; i < nPerSchool; i++) {
+          const x = 1 + Math.random() * 8; // predictor: 1-9
+          const noise = withinSD * randn();
+          // y uses the school-specific slope and intercept
+          const y = schoolIntercepts[s] + schoolSlopes[s] * (x - 5) + noise;
+          data.push({ x: x, y: y, school: s });
+        }
+      }
+
+      // Compute OLS (ignoring groups)
+      computeOLS();
+      computeModelFit();
+    }
+
+    function computeOLS() {
+      const n = data.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+      for (let i = 0; i < n; i++) {
+        sumX += data[i].x;
+        sumY += data[i].y;
+        sumXY += data[i].x * data[i].y;
+        sumXX += data[i].x * data[i].x;
+      }
+      const meanX = sumX / n;
+      const meanY = sumY / n;
+      olsSlope = (sumXY - n * meanX * meanY) / (sumXX - n * meanX * meanX);
+      olsIntercept = meanY - olsSlope * meanX;
+    }
+
+    /* ---- Model fit (simplified Deviance/AIC) ---- */
+    let modelAIC = [0, 0, 0];
+    let modelDev = [0, 0, 0];
+
+    function computeModelFit() {
+      const n = data.length;
+
+      // Model 1: OLS - single line
+      let rss1 = 0;
+      for (let i = 0; i < n; i++) {
+        const pred = olsIntercept + olsSlope * data[i].x;
+        rss1 += (data[i].y - pred) ** 2;
+      }
+      const sigma1sq = rss1 / n;
+      modelDev[0] = n * Math.log(2 * Math.PI * sigma1sq) + n;
+      modelAIC[0] = modelDev[0] + 2 * 2; // 2 params: intercept + slope
+
+      // Model 2: Random intercepts, same slope as OLS
+      // Compute per-school intercepts with pooled slope
+      let rss2 = 0;
+      for (let s = 0; s < nSchools; s++) {
+        const schoolData = data.filter(d => d.school === s);
+        const schoolMeanY = schoolData.reduce((a, b) => a + b.y, 0) / schoolData.length;
+        const schoolMeanX = schoolData.reduce((a, b) => a + b.x, 0) / schoolData.length;
+        const schoolIntercept = schoolMeanY - olsSlope * schoolMeanX;
+        for (let i = 0; i < schoolData.length; i++) {
+          const pred = schoolIntercept + olsSlope * schoolData[i].x;
+          rss2 += (schoolData[i].y - pred) ** 2;
+        }
+      }
+      const sigma2sq = rss2 / n;
+      modelDev[1] = n * Math.log(2 * Math.PI * sigma2sq) + n;
+      modelAIC[1] = modelDev[1] + 2 * 3; // 3 params: slope + intercept variance + residual variance
+
+      // Model 3: Random intercepts + random slopes (per school OLS)
+      let rss3 = 0;
+      for (let s = 0; s < nSchools; s++) {
+        const schoolData = data.filter(d => d.school === s);
+        const sn = schoolData.length;
+        let sx = 0, sy = 0, sxy = 0, sxx = 0;
+        for (let i = 0; i < sn; i++) {
+          sx += schoolData[i].x;
+          sy += schoolData[i].y;
+          sxy += schoolData[i].x * schoolData[i].y;
+          sxx += schoolData[i].x * schoolData[i].x;
+        }
+        const mx = sx / sn;
+        const my = sy / sn;
+        const sSlope = (sxy - sn * mx * my) / (sxx - sn * mx * mx);
+        const sInt = my - sSlope * mx;
+        for (let i = 0; i < sn; i++) {
+          const pred = sInt + sSlope * schoolData[i].x;
+          rss3 += (schoolData[i].y - pred) ** 2;
+        }
+      }
+      const sigma3sq = rss3 / n;
+      modelDev[2] = n * Math.log(2 * Math.PI * sigma3sq) + n;
+      modelAIC[2] = modelDev[2] + 2 * 5; // 5 params: slope mean + slope var + intercept var + correlation + residual var
+    }
+
+    /* ---- Drawing ---- */
+    function draw() {
+      const icc = parseFloat(iccSlider.value);
+      const overallSlope = parseFloat(slopeSlider.value);
+      const slopeVar = parseFloat(slopevarSlider.value);
+
+      iccVal.textContent = icc.toFixed(2);
+      slopeVal.textContent = overallSlope.toFixed(2);
+      slopevarVal.textContent = slopeVar.toFixed(2);
+
+      // Stats
+      const betweenVar = icc * 1.0;
+      const withinVar = (1 - icc) * 1.0;
+      statIcc.textContent = icc.toFixed(2);
+      statBetween.textContent = betweenVar.toFixed(2);
+      statWithin.textContent = withinVar.toFixed(2);
+      statAic.textContent = modelAIC[activeModel - 1].toFixed(1);
+
+      // Update variance bars
+      const bPct = Math.round(icc * 100);
+      const wPct = 100 - bPct;
+      document.getElementById('between-pct').textContent = bPct + '% / ' + wPct + '%';
+      document.getElementById('bar-between').style.height = bPct + '%';
+      document.getElementById('bar-within').style.height = wPct + '%';
+      document.getElementById('icc-formula').textContent =
+        betweenVar.toFixed(2) + ' / (' + betweenVar.toFixed(2) + ' + ' + withinVar.toFixed(2) + ') = ' + icc.toFixed(2);
+
+      // Update table
+      for (let m = 0; m < 3; m++) {
+        document.getElementById('dev' + (m + 1)).textContent = modelDev[m].toFixed(1);
+        document.getElementById('aic' + (m + 1)).textContent = modelAIC[m].toFixed(1);
+      }
+      // Highlight best AIC
+      const bestIdx = modelAIC.indexOf(Math.min(...modelAIC));
+      for (let m = 0; m < 3; m++) {
+        const row = document.getElementById('row-model' + (m + 1));
+        const aicCell = document.getElementById('aic' + (m + 1));
+        if (m === bestIdx) {
+          aicCell.classList.add('best');
+        } else {
+          aicCell.classList.remove('best');
+        }
+      }
+
+      // Canvas drawing
+      const W = canvas.width;
+      const H = canvas.height;
+      const pad = { top: 30, right: 40, bottom: 50, left: 60 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Determine data range
+      let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+      for (let i = 0; i < data.length; i++) {
+        if (data[i].x < xMin) xMin = data[i].x;
+        if (data[i].x > xMax) xMax = data[i].x;
+        if (data[i].y < yMin) yMin = data[i].y;
+        if (data[i].y > yMax) yMax = data[i].y;
+      }
+      // Add padding to range
+      const xRange = xMax - xMin || 1;
+      const yRange = yMax - yMin || 1;
+      xMin -= xRange * 0.05;
+      xMax += xRange * 0.05;
+      yMin -= yRange * 0.1;
+      yMax += yRange * 0.1;
+
+      function toCanvasX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toCanvasY(y) { return pad.top + plotH - (y - yMin) / (yMax - yMin) * plotH; }
+
+      // Grid lines
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 5; i++) {
+        const yTick = yMin + (yMax - yMin) * i / 5;
+        const cy = toCanvasY(yTick);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, cy);
+        ctx.lineTo(pad.left + plotW, cy);
+        ctx.stroke();
+      }
+      for (let i = 0; i <= 5; i++) {
+        const xTick = xMin + (xMax - xMin) * i / 5;
+        const cx = toCanvasX(xTick);
+        ctx.beginPath();
+        ctx.moveTo(cx, pad.top);
+        ctx.lineTo(cx, pad.top + plotH);
+        ctx.stroke();
+      }
+
+      // Draw data points
+      for (let i = 0; i < data.length; i++) {
+        const d = data[i];
+        const cx = toCanvasX(d.x);
+        const cy = toCanvasY(d.y);
+        ctx.fillStyle = schoolColors[d.school % schoolColors.length];
+        ctx.globalAlpha = 0.65;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Draw regression lines depending on model
+      if (activeModel === 1) {
+        // Single OLS line
+        ctx.strokeStyle = '#1f2937';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(xMin), toCanvasY(olsIntercept + olsSlope * xMin));
+        ctx.lineTo(toCanvasX(xMax), toCanvasY(olsIntercept + olsSlope * xMax));
+        ctx.stroke();
+      } else if (activeModel === 2) {
+        // Random intercepts: parallel lines per school (same OLS slope, different intercepts)
+        for (let s = 0; s < nSchools; s++) {
+          const schoolData = data.filter(d => d.school === s);
+          const schoolMeanY = schoolData.reduce((a, b) => a + b.y, 0) / schoolData.length;
+          const schoolMeanX = schoolData.reduce((a, b) => a + b.x, 0) / schoolData.length;
+          const sInt = schoolMeanY - olsSlope * schoolMeanX;
+
+          ctx.strokeStyle = schoolColors[s % schoolColors.length];
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(toCanvasX(xMin), toCanvasY(sInt + olsSlope * xMin));
+          ctx.lineTo(toCanvasX(xMax), toCanvasY(sInt + olsSlope * xMax));
+          ctx.stroke();
+        }
+        // Also draw overall OLS in dark dashed
+        ctx.strokeStyle = '#1f2937';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(xMin), toCanvasY(olsIntercept + olsSlope * xMin));
+        ctx.lineTo(toCanvasX(xMax), toCanvasY(olsIntercept + olsSlope * xMax));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (activeModel === 3) {
+        // Random slopes: per-school OLS
+        for (let s = 0; s < nSchools; s++) {
+          const schoolData = data.filter(d => d.school === s);
+          const sn = schoolData.length;
+          let sx = 0, sy = 0, sxy = 0, sxx = 0;
+          for (let j = 0; j < sn; j++) {
+            sx += schoolData[j].x;
+            sy += schoolData[j].y;
+            sxy += schoolData[j].x * schoolData[j].y;
+            sxx += schoolData[j].x * schoolData[j].x;
+          }
+          const mx = sx / sn;
+          const my = sy / sn;
+          const sSlope = (sxy - sn * mx * my) / (sxx - sn * mx * mx);
+          const sInt = my - sSlope * mx;
+
+          ctx.strokeStyle = schoolColors[s % schoolColors.length];
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(toCanvasX(xMin), toCanvasY(sInt + sSlope * xMin));
+          ctx.lineTo(toCanvasX(xMax), toCanvasY(sInt + sSlope * xMax));
+          ctx.stroke();
+        }
+        // Also draw overall OLS in dark dashed
+        ctx.strokeStyle = '#1f2937';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(xMin), toCanvasY(olsIntercept + olsSlope * xMin));
+        ctx.lineTo(toCanvasX(xMax), toCanvasY(olsIntercept + olsSlope * xMax));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 5; i++) {
+        const xTick = xMin + (xMax - xMin) * i / 5;
+        ctx.fillText(xTick.toFixed(1), toCanvasX(xTick), pad.top + plotH + 20);
+      }
+      ctx.fillText('Predictor (X)', pad.left + plotW / 2, pad.top + plotH + 42);
+
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const yTick = yMin + (yMax - yMin) * i / 5;
+        ctx.fillText(yTick.toFixed(1), pad.left - 8, toCanvasY(yTick) + 4);
+      }
+
+      ctx.save();
+      ctx.translate(16, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Rezultat (Y)', 0, 0);
+      ctx.restore();
+
+      // Model label on canvas
+      ctx.font = 'bold 13px system-ui';
+      ctx.fillStyle = '#4f46e5';
+      ctx.textAlign = 'left';
+      const modelLabels = [
+        'Model 1: Ignora structura (OLS)',
+        'Model 2: Intercepturi aleatoare',
+        'Model 3: Pante aleatoare'
+      ];
+      ctx.fillText(modelLabels[activeModel - 1], pad.left + 10, pad.top + 20);
+    }
+
+    /* ---- Build legend ---- */
+    function buildLegend() {
+      legendContainer.innerHTML = '';
+      for (let s = 0; s < nSchools; s++) {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        item.innerHTML = '<div class="legend-color" style="background:' + schoolColors[s] + ';"></div> ' + schoolNames[s];
+        legendContainer.appendChild(item);
+      }
+      // Add OLS line legend
+      if (activeModel > 1) {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        item.innerHTML = '<div class="legend-color" style="background:#1f2937; border: 1px dashed #1f2937;"></div> Linia OLS generala';
+        legendContainer.appendChild(item);
+      }
+    }
+
+    /* ---- Event Listeners ---- */
+    function setActiveModel(m) {
+      activeModel = m;
+      document.querySelectorAll('.model-toggle').forEach(function(btn, idx) {
+        if (idx + 1 === m) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      buildLegend();
+      draw();
+      const names = ['Ignora structura (OLS)', 'Intercepturi aleatoare', 'Pante aleatoare'];
+      addLog('Model selectat: ' + names[m - 1] + ' — AIC: ' + modelAIC[m - 1].toFixed(1));
+    }
+
+    document.getElementById('btn-model1').addEventListener('click', function() { setActiveModel(1); });
+    document.getElementById('btn-model2').addEventListener('click', function() { setActiveModel(2); });
+    document.getElementById('btn-model3').addEventListener('click', function() { setActiveModel(3); });
+
+    function onParamChange() {
+      generateData();
+      buildLegend();
+      draw();
+    }
+
+    iccSlider.addEventListener('input', onParamChange);
+    slopeSlider.addEventListener('input', onParamChange);
+    slopevarSlider.addEventListener('input', onParamChange);
+
+    document.getElementById('btn-regenerate').addEventListener('click', function() {
+      generateData();
+      buildLegend();
+      draw();
+      addLog('Datele au fost regenerate cu ICC=' + parseFloat(iccSlider.value).toFixed(2) +
+             ', panta=' + parseFloat(slopeSlider.value).toFixed(2) +
+             ', varianta pantei=' + parseFloat(slopevarSlider.value).toFixed(2));
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      iccSlider.value = 0.30;
+      slopeSlider.value = 0.50;
+      slopevarSlider.value = 0.20;
+      activeModel = 1;
+      document.querySelectorAll('.model-toggle').forEach(function(btn, idx) {
+        if (idx === 0) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      generateData();
+      buildLegend();
+      draw();
+      addLog('Simulatorul a fost resetat la valorile implicite.');
+    });
+
+    /* ---- Init ---- */
+    generateData();
+    buildLegend();
+    draw();
+  })();
+  </script>
+</body>
+</html>

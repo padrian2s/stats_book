@@ -1,0 +1,68 @@
+     624                                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 14.4
+                                                                    100
+        Error bar graph of
+        the main effect of
+        looks
+                                                                         80
+
+
+
+
+                                                   Mean Rating of Date
+                                                                         60
+
+
+
+                                                                         40
+
+
+
+                                                                         20
+
+
+
+                                                                          0
+
+                                                                               Attractive       Average            Ugly
+                                                                                             Attractiveness
+
+
+
+
+                                   Output 14.4 shows the contrasts that we requested. The first contrast that we set
+                                 (AttractivevsAv) shows that attractive dates were rated significantly higher than average
+                                 dates, b = 18.2, t(36) = 7.58, p < .001. The second contrast (UglyvsAv) shows that aver-
+                                 age dates were rated significantly higher than ugly ones, −17.7, t(36) = −7.37, p < .001.
+                                 Remember that because there are significant interactions involving looks, we shouldn’t
+                                 really interpret the main effect (because the higher-order interactions supersede it).
+
+
+
+                                  14.6.5.   The main effect of personality 2
+                                 The main effect of personality is in Output 14.3. We can report that there was a significant
+                                 main effect of charisma, χ2(2) = 138.76, p < .0001. This effect tells us that if we ignore
+                                 all other variables, ratings were different for highly charismatic, averagely charismatic and
+                                 dullard people.
+
+
+
+                                                                              SELF-TEST
+
+                                                                              ü Using ggplot2 and stat.desc, plot an error bar
+                                                                                graph and get the means for the main effect of
+                                                                                personality.
+
+
+
+                                    Output 14.7 and Figure 14.5 show that as charisma declines, the mean rating falls too.
+                                 So this main effect seems to reflect that the raters were more likely to express a greater
+                                 interest in going out with charismatic people than average people or dullards.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 624                                                                                                                               28/02/2012 3:44:14 PM
+

@@ -1,0 +1,55 @@
+                References
+
+
+
+
+                Agresti, A., & Finlay, B. (1986).         Belsey, D. A., Kuh, E., & Welsch, R.         Psychology, Crime & Law, 11(1),
+                   Statistical methods for the social        (1980). Regression diagnostics:           17–32.
+                   sciences (2nd ed.). San Francisco:        Identifying influential data and       Bock, R. D. (1975). Multivariate
+                   Dellen.                                   sources of collinearity. New York:        statistical methods in behavioral
+                Arrindell, W. A., & van der Ende, J.         Wiley.                                    research. New York: McGraw-Hill.
+                   (1985). An empirical test of the       Bemelman, M., & Hammacher, E.             Boik, R. J. (1981). A priori tests in
+                   utility of the observer-to-variables      R. (2005). Rectal impalement by           repeated measures designs: Effects
+                   ratio in factor and components            pirate ship: A case report. Injury        of nonsphericity. Psychometrika,
+                   analysis. Applied Psychological           Extra, 36, 508–510.                       46(3), 241–255.
+                   Measurement, 9, 165–178.               Benjamini, Y., & Hochberg, Y. (1995).     Bowerman, B. L., & O’Connell, R. T.
+                Baguley, T. (2004). Understanding            Controlling the false discovery           (1990). Linear statistical models:
+                   statistical power in the context          rate – a practical and powerful           An applied approach (2nd ed.).
+                   of applied research. Applied              approach to multiple testing.             Belmont, CA: Duxbury.
+                   Ergonomics, 35(2), 73–80.                 Journal of the Royal Statistical       Bray, J. H., & Maxwell, S. E. (1985).
+                Bakeman, R. (2005). Recommended              Society, Series B, 57(1),                 Multivariate analysis of variance.
+                   effect size statistics for repeated       289–300.                                  Sage University Paper Series on
+                   measures designs. Behavior             Benjamini, Y., & Hochberg, Y. (2000).        Quantitative Applications in the
+                   Research Methods, 37(3),                  On the adaptive control of the            Social Sciences, 07-054. Newbury
+                   379–384.                                  false discovery fate in multiple          Park, CA: Sage.
+                Bale, C., Morrison, R., & Caryl, P.          testing with independent statistics.   Brown, W. (1910). Some experimental
+                   G. (2006). Chat-up lines as male          Journal of Educational and                results in the correlation of
+                   sexual displays. Personality and          Behavioral Statistics, 25(1), 60–83.      mental abilities. British Journal of
+                   Individual Differences, 40(4),         Berger, J. O. (2003). Could Fisher,          Psychology, 3, 296–322.
+                   655–664.                                  Jeffreys and Neyman have agreed        Budescu, D. V. (1982). The power of
+                Barnard, G. A. (1963). Ronald Aylmer         on testing? Statistical Science,          the F test in normal populations
+                   Fisher, 1890–1962: Fisher’s               18(1), 1–12.                              with heterogeneous variances.
+                   contributions to mathematical          Berry, W. D. (1993). Understanding           Educational and Psychological
+                   statistics. Journal of the Royal          regression assumptions. Sage              Measurement, 42, 609–616.
+                   Statistical Society, Series A, 126,       University Paper Series on             Budescu, D. V., & Appelbaum, M. I.
+                   162–166.                                  Quantitative Applications in the          (1981). Variance stabilizing
+                Bates, D., & Maechler, M. ( 2010).           Social Sciences, 07-092. Newbury          transformations and the power of
+                   lme4: Linear mixed-effects models         Park, CA: Sage.                           the F test. Journal of Educational
+                   using S4 classes. R package            Berry, W. D., & Feldman, S. (1985).          Statistics, 6(1), 55–74.
+                   (Version 0.999375–37). Retrieved          Multiple regression in practice.       Cattell, R. B. (1966a). The scientific
+                   from http://CRAN.R-project.org/           Sage University Paper Series on           analysis of personality. Chicago:
+                   package=lme4                              Quantitative Applications in the          Aldine.
+                Beckham, A. S. (1929). Is the Negro          Social Sciences, 07-050. Beverly       Cattell, R. B. (1966b). The scree
+                   happy? A psychological analysis.          Hills, CA: Sage.                          test for the number of factors.
+                   Journal of Abnormal and Social         Board, B. J., & Fritzon, K. (2005).          Multivariate Behavioral Research,
+                   Psychology, 24, 186–190.                  Disordered personalities at work.         1, 245–276.
+
+
+
+                                                                                                                                          941
+
+
+
+
+24-Field-4368-References.indd 941                                                                                                 29/02/2012 6:01:49 PM
+

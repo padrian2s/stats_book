@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                           291
+
+
+                on the model. The average leverage can be calculated as 0.02 (k + 1/n = 4/200) and
+                so we are looking for values either twice as large as this (0.04) or three times as large
+                (0.06) depending on which statistician you trust most (see section 7.7.1.2). All cases
+                are within the boundary of three times the average and only case 1 is close to two times
+                the average.
+
+                         sales airplay attract adverts standardized.residuals
+                1          330      43      10   10.256              2.177404
+                2          120      28       7 985.685              -2.323083
+                10         300      40       7 174.093               2.130289
+                47          40      25       8 102.568              -2.460996
+                52         190      12       4 405.913               2.099446
+                55         190      33       8 1542.329             -2.455913
+                61         300      30       7 579.321               2.104079
+                68          70      37       7   56.895             -2.363549
+                100        250       5       7 1000.000              2.095399
+                164        120      53       8    9.104             -2.628814
+                169        360      42       8 145.585               3.093333
+                200        110      20       9 785.694              -2.088044
+                Output 7.6
+
+                         cooks.distance leverage                 covariance.ratios
+                1          0.058703882 0.047190526                  0.9712750
+                2          0.010889432 0.008006536                  0.9201832
+                10         0.017756472 0.015409738                  0.9439200
+                47         0.024115188 0.015677123                  0.9145800
+                52         0.033159177 0.029213132                  0.9599533
+                55         0.040415897 0.026103520                  0.9248580
+                61         0.005948358 0.005345708                  0.9365377
+                68         0.022288983 0.015708852                  0.9236983
+                100        0.031364021 0.027779409                  0.9588774
+                164        0.070765882 0.039348661                  0.9203731
+                169        0.050867000 0.020821154                  0.8532470
+                200        0.025134553 0.022539842                  0.9543502
+                Output 7.7
+
+                  There is also a column for the covariance ratio. We saw in section 7.7.1.2 that we need
+                to use the following criteria:
+
+                    MM   CVRi > 1 + [3(k + 1)/n] = 1 + [3(3 + 1)/200] = 1.06;
+                    MM   CVRi < 1 − [3(k + 1)/n] = 1 − [3(3 + 1)/200] = 0.94.
+
+                Therefore, we are looking for any cases that deviate substantially from these boundaries.
+                Most of our 12 potential outliers have CVR values within or just outside these boundar-
+                ies. The only case that causes concern is case 169 (again) whose CVR is some way below
+                the bottom limit. However, given the Cook’s distance for this case, there is probably little
+                cause for alarm.
+                   You could have requested other diagnostic statistics and from what you know from
+                the earlier discussion of them you would be well advised to glance over them in case
+                of any unusual cases in the data. However, from this minimal set of diagnostics we
+                appear to have a fairly reliable model that has not been unduly influenced by any subset
+                of cases.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 291                                                                                 29/02/2012 5:55:31 PM
+

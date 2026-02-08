@@ -1,0 +1,62 @@
+     778                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                  17.6.3.   Factor extraction using R 2
+                                 For our present purposes we will use principal components analysis,   which����������������
+                                                                                                              strictly speak-
+                                 ing isn’t factor analysis; however, the two procedures may often yield similar results (see
+                                 section 17.3.6). Principal component analysis is carried out using the principal() function,
+                                 in the psych package. This function takes the general form:
+                                 pcModel<-principal(dataframe/R-matrix, nfactors = number of factors, rotate =
+                                 "method of rotation", scores = TRUE/FALSE)
+
+                                 This command creates a principal components model called pcModel, by specifying either
+                                 a dataframe of raw data or a correlation matrix. There are three main options:
+                                   MM   nfactors allows you to specify how many factors/components you want to extract (see sec-
+                                        tion 17.3.8) as a number. If you don’t specify nfactors, then one component is extracted.
+                                   MM   rotate allows you to specify a method of factor rotation (see section 17.3.9) using a text
+                                        string. If you don’t declare a method of rotation, the default of varimax rotation is used.
+                                   MM   scores allows you to obtain factor scores (TRUE) or not (FALSE). The default is FALSE.
+
+                                    I mentioned earlier that when conducting principal components analysis we begin by
+                                 establishing the linear variates within the data and then decide how many of these variates
+                                 to retain (or ‘extract’). Therefore, our starting point is to create a principal components
+                                 model that has the same number of factors as there are variables in the data: by doing this
+                                 we are just reducing the data set down to its underlying factors. By extracting as many fac-
+                                 tors as there are variables we can inspect their eigenvalues and make decisions about which
+                                 factors to extract. (Note that if you use factor analysis, rather than principal components
+                                 analysis, you need to extract fewer factors than you have variables – so if you have 23 vari-
+                                 ables, extracting 18, or so, factors should be OK.)
+                                    To create this model we execute one of these commands:
+                                 pc1 <- principal(raqData, nfactors = 23, rotate = "none")
+                                 pc1 <- principal(raqMatrix, nfactors = 23, rotate = "none")
+
+                                 The first command creates the model from the raw data and the second from the correla-
+                                 tion matrix: both methods will give you identical results, but we will show both through-
+                                 out. These commands create a model called pc1, which extracts 23 factors – the same as
+
+
+
+
+                            R’s Souls’ Tip 17.2                 A cure for lazy-itis 2
+
+
+            Sometimes, I’m too lazy to count the variables in my data set, in which case I can ask R to count them for me,
+            using the length() function, which counts the number of items in an object. Therefore, we can obtain the number
+            of variables in a dataframe using:
+            length(dataFrame)
+
+                Similarly, we can apply this function to a matrix to find out the number of rows in a column of a matrix:
+            length(matrix[,1])
+
+               Therefore, we can use these commands within the principal() function to automatically specify the number of
+            factors as the number of variables in the dataframe/matrix by executing:
+            pc2 <- principal(raq, nfactors=length(raqData), rotate="none")
+            pc2 <- principal(raqmatrix, nfactors=length(raqMatrix[,1]), rotate="none")
+
+
+
+
+17-Field_R-4368-Ch-17.indd 778                                                                                                                 29/02/2012 5:59:00 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                     711
+
+
+                  Calculating the inverse of a matrix is incredibly difficult, and there is no need for you
+                to understand how it is done because R will do it for you. However, the interested reader
+                should consult either Stevens (2002) or Namboodiri (1984) – these texts provide very
+                accessible accounts of how to derive an inverse matrix. For readers who do consult these
+                sources, see Oliver Twisted. For the uninterested reader, you’ll have to trust me on the
+                following:
+
+                             0.0202 −0.0021
+                      E−1 = 
+                             −0.0021 0.0084
+                            0.2273 −0.0852
+                    HE−1 = 
+                            −0.1930 0.1794
+
+                   Remember that HE−1 represents the ratio of systematic variance in the model to the
+                unsystematic variance in the model, and so the resulting matrix is conceptually the same
+                as the F-ratio in univariate ANOVA. There is another problem, though. In ANOVA, when
+                we divide the systematic variance by the unsystematic variance we get a single figure: the
+                F-ratio. In MANOVA, when we divide the systematic variance by the unsystematic variance
+                we get a matrix containing several values. In this example, the matrix contains four values,
+                but had there been three dependent variables the matrix would have had nine values. In
+                fact, the resulting matrix will always contain p2 values, where p is the number of depend-
+                ent variables. The problem is how to convert these matrix values into a meaningful single
+                value. This is the point at which we have to abandon any hope of understanding the maths
+                behind the test and talk conceptually instead.
+
+
+
+                16.4.4.1. Discriminant function variates 4
+                The problem of having several values with which to assess statistical significance can be
+                simplified considerably by converting the dependent variables into underlying dimensions
+                or factors (this process will be discussed in more detail in Chapter 17). In Chapter 7, we
+                saw how multiple regression worked on the principle of fitting a linear model to a set of
+                data to predict an outcome variable (the dependent variable in ANOVA terminology).
+                This linear model was made up of a combination of predictor variables (or independ-
+                ent variables) each of which had a unique contribution to this linear model. We can do a
+                similar thing here, except that we are interested in the opposite problem (i.e., predicting
+                an independent variable from a set of dependent variables). So, it is possible to calculate
+                underlying linear dimensions of the dependent variables. These linear combinations of
+                the dependent variables are known as variates (or sometimes called latent variables or
+                factors). In this context we wish to use these linear variates to predict which group a per-
+                son belongs to (i.e., whether they were given CBT, BT or no treatment), so we are using
+                them to discriminate groups of people. Therefore, these variates are called discriminant
+                functions or discriminant function variates. Although I have drawn a parallel between these
+                discriminant functions and the model in multiple regression, there is a difference in that
+                we can extract several discriminant functions from a set of dependent variables, whereas in
+                multiple regression all independent variables are included in a single model.
+                   That’s the theory in simplistic terms, but how do we discover these discriminant func-
+                tions? Well, without going into too much detail, we use a mathematical procedure of
+                maximization, such that the first discriminant function (V1) is the linear combination of
+                dependent variables that maximizes the differences between groups.
+                   It follows from this that the ratio of systematic to unsystematic variance (SSM/SSR)
+                will be maximized for this first variate, but subsequent variates will have smaller values
+
+
+
+
+16-Field_R-4368-Ch-16.indd 711                                                                                 29/02/2012 6:33:30 PM
+

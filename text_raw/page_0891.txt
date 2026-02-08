@@ -1,0 +1,63 @@
+     856                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 of years later I had a call from an old friend of mine, Doug, who used to be in a band that
+                                 my old band Scansion used to play with a lot: ‘Remember the last time I saw you we talked
+                                 about you coming and having a jam with us?’ I had absolutely no recollection whatsoever
+                                 of him saying this, so I responded ‘Yes’. ‘Well, how about it then?’ he said. ‘OK,’ I said,
+                                 ‘you arrange it and I’ll bring my guitar.’ ‘No, you whelk,’ he said, ‘we want you to drum
+                                 and maybe you could learn some of the songs on the CD I gave you last year?’ I’d played
+                                 his band’s CD and I liked it, but there was no way on this earth that I could play the drums
+                                 as well as their drummer. ‘Sure, no problem’, I lied. I spent the next two weeks playing
+                                 along to this CD as if my life depended on it and when the rehearsal came, much as I’d love
+                                 to report that I drummed like a lord, I didn’t. I did, however, nearly have a heart attack
+                                 and herniate everything in my body that it’s possible to herniate (really, the music is pretty
+                                 fast!). Still, we had another rehearsal, and then another and, well, many years down the
+                                 line we’re still having them. The only difference is that now I can play the songs at a speed
+                                 that makes their old recordings seem as though a sedated snail was on the drums (www.
+                                 myspace.com/fracturepattern). The point is that it’s never too late to learn something new.
+                                 This is just as well because, as a man who clearly doesn’t learn from his mistakes, I agreed
+                                 to write a chapter on multilevel linear models, a subject about which I know absolutely
+                                 nothing. I’m writing it last, when I feel mentally exhausted and stressed. Hopefully at some
+                                 point between now and the end of writing the chapter I will learn something. With a bit
+                                 of luck you will too.
+
+
+
+                                 19.2. Hierarchical data 2
+                                             In all of the analyses in this book so far we have treated data as though they
+                What are
+           hierarchical data?                are organized at a single level. However, in the real world, data are often
+                                             hierarchical. This just means that some variables are clustered or nested within
+                                             other variables. For example, when I’m not writing statistics books I spend
+                                             most of my time researching how anxiety develops in children below the age
+                                             of 10. This typically involves my running experiments in schools. When I run
+                                             research in a school, I test children who have been assigned to different classes,
+                                             and who are taught by different teachers. The classroom that a child is in could
+                                             conceivably affect my results. Let’s imagine I test in two different classrooms.
+                                             The first class is taught by Mr. Nervous. Mr. Nervous is very anxious and often
+                                 when he supervises children he tells them to be careful, or that things that they do are
+                                 dangerous, or that they might hurt themselves. The second class is taught by Little Miss
+                                 Daredevil.1 She is very carefree and she believes that children in her class should have
+                                 the freedom to explore new experiences. Therefore, she is always telling them not to be
+                                 scared of things and to explore new situations. One day I go into the school to test the
+                                 children. I take in a big animal carrier, which I tell them has an animal inside. I measure
+                                 whether they will put their hand in the carrier to stroke the animal. Children taught by
+                                 Mr. Nervous have grown up in an environment where their teacher reinforces caution,
+                                 whereas children taught by Miss Daredevil have been encouraged to embrace new experi-
+                                 ences. Therefore, we might expect Mr. Nervous’s children to be more reluctant to put
+                                 their hand in the box because of the classroom experiences that they have had. The class-
+                                 room is, therefore, known as a contextual variable. In reality, as an experimenter I would
+                                 be interested in a much more complicated situation. For example, I might tell some of
+                                 the children that the animal is a bloodthirsty beast, whereas I tell others that the animal is
+
+                                 1
+                                  Those of you who don’t spot the Mr. Men references here, check out http://www.mrmen.com. Mr. Nervous
+                                 used to be called Mr. Jelly and was a pink jelly-shaped blob, which in my humble opinion was better than his
+                                 current incarnation.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 856                                                                                                                       29/02/2012 6:00:23 PM
+

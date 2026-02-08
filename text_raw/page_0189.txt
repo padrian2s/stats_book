@@ -1,0 +1,72 @@
+     154                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 gender. (You can omit the fill command altogether, but I have set it so that the bars repre-
+                                 senting the different films are filled with different colours.) We set up the bar in the same
+                                 way as before, except that we do not need to set the position to dodge because we are no
+                                 longer plotting different bars for men and women on the same graph:
+                                 bar + stat_summary(fun.y = mean, geom = "bar")
+
+                                 We set up the error bar in the same way as before, except again we don’t need to include
+                                 a dodge:
+                                 + stat_summary(fun.data = mean_cl_normal, geom = "errorbar", width = 0.2)
+
+                                 To get different plots for men and women we use the facet option and specify gender as the
+                                 variable by which to facet:
+                                 + facet_wrap( ~ gender)
+
+                                 We add labels as we did before:
+                                 + labs(x = "Film", y = "Mean Arousal")
+
+                                 I’ve added an option to get rid of the graph legend as well (see R’s Souls’ Tip 4.2). I’ve
+                                 included this option because we specified different colours for the different films so ggplot
+                                 will create a legend; however, the labels on the x-axis will tell us to which film each bar
+                                 relates so we don’t need a colour legend as well):
+                                 + opts(legend.position = "none")
+
+                                 The resulting graph is shown in Figure 4.25; compare this with Figure 4.24 and note how
+                                 by using gender as a facet rather than an aesthetic results in different panels for men and
+                                 women. The graphs show the same pattern of results though: men and women differ little
+                                 in responses to Memento, but men showed more arousal to Bridget Jones’s Diary.
+
+
+
+
+        FIGURE 4.25                                                         Female                         Male
+        The mean
+        arousal (and                                             35
+        95% confidence
+        interval) for two                                        30
+        different films
+        displayed as                                             25
+
+
+
+
+                                                  Mean Arousal
+        different graphs
+        for men and
+                                                                 20
+        women using
+        facet_wrap()
+                                                                 15
+
+
+                                                                 10
+
+
+                                                                  5
+
+
+                                                                  0
+
+                                                                      Bridget   Memento          Bridget       Memento
+                                                                      Jones’s                    Jones’s
+                                                                       Diary                      Diary
+                                                                                          Film
+
+
+
+
+04-Field_R-4368-Ch-04.indd 154                                                                                                                          28/02/2012 8:06:31 PM
+

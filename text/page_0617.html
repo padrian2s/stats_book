@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Introducerea datelor pentru ANOVA factoriala cu masuri repetate</h2>
+  <p>Se prezinta structura datelor din fisierul Attitude.dat in format larg (9 coloane pentru cele 9 conditii). Datele sunt transformate in format lung folosind melt(). Se creeaza variabilele drink si imagery folosind gl().</p>
+
+  <div class="highlight-box">
+    <strong>Transformare date</strong>: longAttitude &lt;- melt(attitudeData, id = "participant", measured = c("beerpos", "beerneg", "beerneut", "winepos", "wineneg", "wineneut", "waterpos", "waterneg", "waterneut"))
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Datele sunt restructurate din format larg (9 coloane) in format lung (o coloana pentru scoruri, cu variabile separate pentru bautura si imagini). Se folosesc gl(3, 60) pentru drink si gl(3, 20, 180) pentru imagery.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>In designuri factoriale cu masuri repetate, variabilele predictor trebuie create separat dupa transformarea in format lung, deoarece melt() combina toti factorii intr-o singura variabila.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna structura datelor dupa transformare: fiecare participant trebuie sa aiba exact 9 randuri (3 bauturi x 3 tipuri de imagini).</p>
+    </div>
+  </div>
+</div>

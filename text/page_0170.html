@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Tutorial Practic — Jitter și Forme pe Variabilă</h2>
+
+  <p>Pagina demonstrează rezolvarea problemei overplotting prin jitter și diferențierea grupurilor prin forme diferite în loc de culori.</p>
+
+  <div class="highlight-box">
+    <strong>Adăugarea jitter-ului:</strong>
+    <code>graph + geom_point(aes(colour = Rating_Type), position = "jitter")</code>
+    — Adaugă un decalaj aleator mic fiecărui punct, eliminând suprapunerile exacte.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Diferențiere prin forme:</strong>
+    <code>graph + geom_point(aes(shape = Rating_Type), position = "jitter")</code>
+    — Schimbă colour cu shape pentru a diferenția tipurile prin forme geometrice diferite (util pentru publicații alb-negru).
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.11 (continuare)</strong>: Panoul din stânga jos arată efectul jitter-ului — punctele sunt distribuite aleator în jurul valorii reale. Panoul din dreapta jos arată diferențierea prin forme.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Jitter-ul rezolvă problema suprapunerii prin adăugarea de zgomot aleator mic. Fără jitter, zeci de puncte cu aceleași coordonate apar ca un singur punct, ascunzând densitatea reală a datelor. Diferențierea prin forme (shape) este echivalentul alb-negru al diferențierii prin culori.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Observați eleganța sintaxei ggplot2: pentru a trece de la culori la forme, schimbăm literalmente un singur cuvânt (colour → shape). Toate celelalte părți ale comenzii rămân identice. Aceasta demonstrează consistența gramaticii graficelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Jitter-ul este esențial pentru date pe scale discrete (cum ar fi scalele Likert 1-5). Fără jitter, toate răspunsurile de „3" se suprapun într-un singur punct, și nu vedem câte răspunsuri sunt. Valoarea jitter-ului este aleatoare, deci graficul va arăta ușor diferit la fiecare execuție.</p>
+    </div>
+  </div>
+</div>

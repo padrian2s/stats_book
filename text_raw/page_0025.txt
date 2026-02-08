@@ -1,0 +1,38 @@
+     xxiv                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                  The book also has some more conventional features:
+                                    MM   Reporting your analysis: Every single chapter has a guide to writing up your
+                                         analysis. Obviously, how one writes up an analysis varies a bit from one discipline to
+                                         another and, because I’m a psychologist, these sections are quite psychology-based.
+                                         Nevertheless, they should get you heading in the right direction.
+                                    MM   Glossary: Writing the glossary was so horribly painful that it made me stick a vacuum
+                                         cleaner into my ear to suck out my own brain. You can find my brain in the bottom
+                                         of the vacuum cleaner in my house.
+                                    MM   Real-world data: Students like to have ‘real data’ to play with. The trouble is that real
+                                         research can be quite boring. However, just for you, I trawled the world for examples
+                                         of research on really fascinating topics (in my opinion). I then stalked the authors of
+                                         the research until they gave me their data. Every chapter has a real research example.
+
+
+
+                                  Goodbye
+                                  The SPSS version of this book has literally consumed the last 13 years or so of my life,
+                                  and this R version has consumed the last 6 months. I am literally typing this as a withered
+                                  husk. I have no idea whether people use R, and whether this version will sell, but I think
+                                  they should (use R, that is, not necessarily buy the book). The more I have learnt about R
+                                  through writing this book, the more I like it.
+                                     This book in its various forms has been a huge part of my adult life; it began as and con-
+                                  tinues to be a labour of love. The book isn’t perfect, and I still love to have feedback (good
+                                  or bad) from the people who matter most: you.
+
+                                                                                                                                         Andy
+                                    MM   Contact details: http://www. discoveringstatistics.com/html/email.html
+                                    MM   Twitter: @ProfAndyField
+                                    MM   Blog: http://www.methodspace.com/profile/ProfessorAndyField
+
+
+
+
+00-Field_R-4368-Prelims.indd 24                                                                                                               29/02/2012 5:52:52 PM
+

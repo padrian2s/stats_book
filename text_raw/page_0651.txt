@@ -1,0 +1,58 @@
+     616                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 the attractiveness and charisma levels of the data, male and female participants did not
+                                 differ in the ratings they gave. There is a significant effect of looks, which means that if
+                                 we ignore whether the date was charismatic, and whether the rating was from a man or a
+                                 woman, then the attractiveness of a person significantly affected the ratings they received.
+                                 The looks × gender interaction is also significant, which means that although the ratings
+                                 were affected by whether the date was attractive, average or ugly, the way in which ratings
+                                 were affected by attractiveness was different in male and female raters.
+                                    Next, we find a significant effect of personality, which means that if we ignore whether
+                                 the date was attractive, and whether the rating was from a man or a woman, then the cha-
+                                 risma of a person significantly affected the ratings they received. The personality × gender
+                                 interaction is also significant, indicating that this effect of charisma differed in male and
+                                 female raters.
+                                    There is a significant interaction between looks and personality, which means that if we
+                                 ignore the gender of the rater, the profile of ratings across different levels of attractiveness
+                                 was different for highly charismatic dates, charismatic dates and dullards. (It is equally
+                                 true to say this the opposite way around: the profile of ratings across different levels of
+                                 charisma was different for attractive, average and ugly dates.) Just to add to the mount-
+                                 ing confusion, the looks × personality × gender interaction is also significant, meaning
+                                 that the looks × personality interaction was significantly different in male and female
+                                 participants.
+                                    This is all a lot to take in, so we’ll look at each of these effects in turn in subsequent sec-
+                                 tions. First, though, we will look at how to analyse the data as a multilevel model.
+
+
+
+                                                               SELF-TEST
+
+                                                               ü What is the difference between a main effect and an
+                                                                 interaction?
+
+
+
+
+                                 CRAMMING SAM’S TIPS                        Mixed ANOVA
+
+
+           • Mixed designs are where you compare several means when there are two or more independent variables, and at least one of
+             them has been measured using the same participants and at least one other has been measured using different participants.
+           • You can analyse these designs using a traditional ANOVA framework, or as a multilevel model.
+           • If you plan to look at Type III sums of squares then you must set an orthogonal contrast for all predictors before constructing
+             the model.
+           • If you use an ANOVA approach, then test the assumption of sphericity for the repeated-measures variable(s) when they have
+             three or more conditions using Mauchly’s test. If the value in the column labelled p is less than .05 then the assumption is
+             violated. You should test this assumption for all effects (if there are two or more repeated-measures variables, this means
+             you test the assumption for all variables and the corresponding interaction terms).
+           • For each effect in the ANOVA, if the assumption of sphericity has been met then use the p-value for the main ANOVA. If
+             the assumption was violated then read the p-value corrected using either the Greenhouse–Geisser (p[GG]) or Huynh–Feldt
+             (p[HF]) estimate of sphericity. If the p-value is less than .05 then the means of the groups are significantly different.
+           • Look at the means, or better still draw graphs, to help you interpret the contrasts.
+
+
+
+
+14-Field_R-4368-Ch-14.indd 616                                                                                                                        28/02/2012 3:44:06 PM
+

@@ -1,0 +1,60 @@
+     240                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 This value can be checked against the appropriate critical value in the Appendix with N−3
+                                 degrees of freedom (in this case 100). The critical values in the table are 1.98 (p < .05) and
+                                 2.63 (p < .01), two-tailed. As such we can say that the correlation between exam anxiety
+                                 and exam performance was significantly higher than the correlation between revision time
+                                 and exam performance (this isn’t a massive surprise, given that these relationships went in
+                                 the opposite directions to each other).
+
+
+
+
+                            OLIVER TWISTED                     ‘Are you having a bloody laugh with that equation?’ yelps Oliver.
+                                                               ‘I’d rather smother myself with cheese sauce and lock myself
+                            Please Sir, can I have             in a room of hungry mice.’ Yes, yes, Oliver, enough of your sex-
+                            some more … comparing              ual habits. To spare the poor mice I have written another R func-
+                            of correlations?                   tion to run the comparison mentioned in this section. For a guide
+                                                               on how to use them read the additional material for this chap-
+                                                               ter on the companion website. Go on, be kind to the mice!
+
+
+
+
+                                 6.8. Calculating the effect size 1
+                                Calculating effect sizes for correlation coefficients couldn’t be easier because, as we saw
+                                earlier in the book, correlation coefficients are effect sizes! So, no calculations (other than
+                                those you have already done) necessary! However, I do want to point out one caveat when
+                                using non-parametric correlation coefficients as effect sizes. Although the Spearman and
+                                Kendall correlations are comparable in many respects (their power, for example, is similar
+                                under parametric conditions), there are two important differences (Strahan, 1982).
+                                  First, we saw for Pearson’s r that we can square this value to get the proportion of shared
+                                variance, R2. For Spearman’s rs we can do this too because it uses the same equation as
+                                             Pearson’s r. However, the resulting Rs2 needs to be interpreted slightly dif-
+               Can I use r2 for              ferently: it is the proportion of variance in the ranks that two variables share.
+               non-parametric                Having said this, Rs2 is usually a good approximation for R2 (especially in con-
+                correlations?                ditions of near-normal distributions). Kendall’s τ, however, is not numerically
+                                             similar to either r or rs and so τ2 does not tell us about the proportion of vari-
+                                             ance shared by two variables (or the ranks of those two variables).
+                                                Second, Kendall’s τ is 66–75% smaller than both Spearman’s rs and Pearson’s
+                                             r, but r and rs are generally similar sizes (Strahan, 1982). As such, if τ is used
+                                             as an effect size it should be borne in mind that it is not comparable to r and rs
+                                             and should not be squared. A related issue is that the point-biserial and biserial
+                                             correlations differ in size too (as we saw in this chapter, the biserial correlation
+                                was bigger than the point-biserial). In this instance you should be careful to decide whether
+                                your dichotomous variable has an underlying continuum, or whether it is a truly discrete
+                                variable. More generally, when using correlations as effect sizes you should remember
+                                (both when reporting your own analysis and when interpreting others) that the choice of
+                                correlation coefficient can make a substantial difference to the apparent size of the effect.
+
+
+                                 6.9. How to report correlation coefficents 1
+                                 Reporting correlation coefficients is pretty easy: you just have to say how big they are and
+                                 what their significance value was (although the significance value isn’t that important because
+
+
+
+
+06-Field_R-4368-Ch-06.indd 240                                                                                                              28/02/2012 6:03:31 PM
+

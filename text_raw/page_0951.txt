@@ -1,0 +1,73 @@
+      916                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+            is close to 1 the case is having very        without directly interfering with it.        frequency of scores, it shows each
+            little influence on the variances of         This term specifically implies that          individual score as a dot. They can
+            the model parameters. Belsey et al.          data come from people at different           be useful for looking at the shape of
+            (1980) recommend the following:              age points with different people             a distribution of scores.
+            if the CVR of a case is greater than         representing each age point. See           Dependent t-test: a test using the
+            1 + [3(k + 1)/n] then deleting that          also correlational research.                 t-statistic that establishes whether
+            case will damage the precision of         Cross-validation: assessing the                 two means collected from the same
+            some of the model’s parameters,              accuracy of a model across                   sample (or related observations)
+            but if it is less than 1 - [3(k + 1)/n]      different samples. This is an                differ significantly.
+            then deleting the case will improve          important step in generalization. In       Dependent variable: another
+            the precision of some of the model’s         a regression model there are two             name for outcome variable. This
+            parameters (k is the number of               main methods of cross-validation:            name is usually associated with
+            predictors and n is the sample size).        adjusted R2 or data splitting, in            experimental methodology (which
+         Covariate: a variable that has a                which the data are split randomly            is the only time it really makes
+            relationship with (in terms of               into two halves, and a regression            sense) and is so called because
+            covariance), or has the potential to         model is estimated for each half             it is the variable that is not
+            be related to, the outcome variable          and then compared.                           manipulated by the experimenter
+            we’ve measured.                           Crying: what you feel like doing after          and so its value depends on
+         Cox and Snell’s R2CS: a version of              writing statistics textbooks.                the variables that have been
+            the coefficient of determination          Cubic trend: if you connected the               manipulated. To be honest I just
+            for logistic regression. It is based         means in ordered conditions with             use the term outcome variable all
+            on the log-likelihood of a model             a line then a cubic trend is shown           the time – it makes more sense (to
+            (LL(new)) and the log-likelihood of          by two changes in the direction of           me) and is less confusing.
+            the original model (LL(baseline)),           this line. You must have at least four     Deviance: the difference between the
+            and the sample size, n. However,             ordered conditions.                          observed value of a variable and the
+            it is notorious for not reaching          Dataframe: an object containing                 value of that variable predicted by a
+            its maximum value of 1 (see                  variables. It differs from a matrix in       statistical model.
+            Nagelkerke’s R2N).                           that the variables can be of differing     DFA: acronym for discriminant function
+         CRAN (Comprehensive R Archive                   types (e.g., you can have string             analysis (see discriminant analysis).
+            Network): a virtual warehouse that           variables and numeric variables in         DFBeta: a measure of the influence
+            stores the R software, packages              the same dataframe but not in the            of a case on the values of bi in a
+            associated with it, documentation            same matrix).                                regression model. If we estimated
+            and code.                                 Date variable: variables made up of             a regression parameter bi and
+         Criterion validity: evidence that scores        dates. The data can take forms such          then deleted a particular case and
+            from an instrument correspond                as dd-mmm-yyyy (e.g., 21-Jun-                re-estimated the same regression
+            with or predict concurrent external          1973), dd-mmm-yy (e.g., 21-Jun-73),          parameter bi, then the difference
+            measures conceptually related to the         mm/dd/yy (e.g., 06/21/73) or dd.mm.          between these two estimates would
+            measured construct.                          yyyy (e.g., 21.06.1973).                     be the DFBeta for the case that was
+         Cronbach’s α: a measure of the               Degrees of freedom: an impossible               deleted. By looking at the values
+            reliability of a scale defined by            thing to define in a few pages let           of the DFBetas, it is possible to
+                                                         alone a few lines. Essentially it is         identify cases that have a large
+                          N 2 Cov                        the number of ‘entities’ that are free       influence on the parameters of the
+             α=       2
+                  ∑s       + ∑ Cov                       to vary when estimating some kind            regression model; however, the size
+                      item           item
+                                                         of statistical parameter. In a more          of DFBeta will depend on the units
+            in which the top half of the equation        practical sense, it has a bearing            of measurement of the regression
+            is simply the number of items (N)            on significance tests for many               parameter.
+            squared multiplied by the average            commonly used test statistics (such        DFFit: a measure of the influence of a
+            covariance between items (the                as the F-ratio, t-test, chi-square           case. It is the difference between
+            average of the off-diagonal elements         statistic) and determines the exact          the adjusted predicted value and
+            in the variance–covariance matrix).          form of the probability distribution for     the original predicted value of a
+            The bottom half is the sum of all the        these test statistics. The explanation       particular case. If a case is not
+            elements in the variance–covariance          involving rugby players in Chapter 2         influential then its DFFit should be
+            matrix.                                      is far more interesting…                     zero – hence, we expect non-
+         Cross-product deviations: a measure          Deleted residual: a measure of the              influential cases to have small
+            of the ‘total’ relationship between two      influence of a particular case of            DFFit values. However, we have
+            variables. It is the deviation of one        data. It is the difference between the       the problem that this statistic
+            variable from its mean multiplied by         adjusted predicted value for a case          depends on the units of
+            the other variable’s deviation from          and the original observed value for          measurement of the outcome and
+            its mean.                                    that case.                                   so a DFFit of 0.5 will be very small
+         Cross-sectional research: a form             Density plot: similar to a histogram            if the outcome ranges from 1 to
+            of research in which you observe             except that, rather than having              100, but very large if the outcome
+            what naturally goes on in the world          a summary bar representing the               varies from 0 to 1.
+
+
+
+
+22-Field-4368-Glossary.indd 916                                                                                                                    28/02/2012 3:53:25 PM
+

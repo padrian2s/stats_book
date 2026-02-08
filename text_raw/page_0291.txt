@@ -1,0 +1,44 @@
+     256                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 7.7
+        Linear regression
+        in R Commander
+
+
+
+
+                                  7.4.2. Regression in R 1
+                                 First load the data file by setting your working directory to the location of the file (see sec-
+                                 tion 3.4.4) and executing:
+                                 album1<-read.delim(“Album Sales 1.dat”, header = TRUE)
+
+                                 We run a regression analysis using the lm() function – lm stands for ‘linear model’. This
+                                 function takes the general form:
+                                 newModel<-lm(outcome ~ predictor(s), data = dataFrame, na.action = an action))
+
+                                 in which:
+                                   MM   newModel is an object created that contains information about the model. We can get
+                                        summary statistics for this model by executing summary(newModel) and summary.
+                                        lm(newModel) for specific parameters of the model.
+                                   MM   outcome is the variable that you’re trying to predict, also known as the dependent
+                                        variable. In this example it will be the variable sales.
+                                   MM   predictor(s) lists the variable or variables from which you’re trying to predict the
+                                        outcome variable. In this example it will be the variable adverts. In more complex
+                                        designs we can specify several predictors but we’ll come to that in due course.
+                                   MM   dataFrame is the name of the dataframe from which your outcome and predictor
+                                        variables come.
+                                   MM   na.action is an optional command. If you have complete data (as we have here) you
+                                        can ignore it, but if you have missing values (i.e., NAs in the dataframe) then it can
+                                        be useful – see R’s Souls’ Tip 19.2).
+
+                                 The important part to note (especially important because many analyses in the rest of the
+                                 book uses some variant of lm()) is that within the function we write a formula that specifies
+                                 the model that we want to estimate. This model takes the form:
+                                 outcome variable ~ predictor variable
+
+
+
+
+07-Field_R-4368-Ch-07.indd 256                                                                                                               29/02/2012 5:55:18 PM
+

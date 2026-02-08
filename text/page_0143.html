@@ -1,0 +1,37 @@
+<div class="page-content">
+  <h2>Formatul Wide vs. Long al Datelor</h2>
+
+  <p>Pagina explică diferența dintre formatul wide (lat) și formatul long (lung/molten) al datelor. În formatul wide, fiecare rând reprezintă o persoană, iar scorurile de pe variabile diferite sunt în coloane separate. În formatul long, toate scorurile sunt într-o singură coloană, iar o variabilă index indică de la care variabilă provine fiecare scor.</p>
+
+  <div class="definition-box">
+    <strong>Format wide (lat):</strong> Fiecare rând reprezintă o entitate (persoană), iar variabilele diferite sunt în coloane separate. De exemplu, satisfacția la 4 momente de timp apare în 4 coloane distincte.
+  </div>
+
+  <div class="definition-box">
+    <strong>Format long (lung/molten):</strong> Scorurile din variabilele diferite sunt „stivuite" într-o singură coloană. O variabilă index suplimentară indică de la care variabilă originală provine fiecare scor.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Citirea datelor</strong>: <code>satisfactionData = read.delim("Honeymoon Period.dat", header = TRUE)</code> — Creează un dataframe din fișierul cu date despre satisfacția în viață măsurată la 4 momente de timp.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 3.14</strong>: Arată datele despre satisfacția în viață în format wide — fiecare persoană pe un rând, cu 4 coloane pentru cele 4 momente de timp.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Această pagină introduce conceptele fundamentale ale restructurării datelor. Formatul wide este intuitiv — fiecare persoană apare o singură dată, iar măsurătorile repetate sunt în coloane separate. Formatul long este necesar pentru anumite analize statistice (de exemplu, ANOVA cu măsuri repetate). Înțelegerea diferenței dintre aceste formate este esențială pentru lucrul cu date în R.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Variabila index în formatul long joacă un rol crucial — ea codifică informația care era implicit conținută în numele coloanelor din formatul wide. Fără această variabilă, nu am ști la care moment de timp se referă fiecare scor. Exemplul folosit este al satisfacției în viață măsurate la 4 momente (baseline, 6, 12 și 18 luni).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Funcția <code>read.delim()</code> citește fișiere cu date separate prin tab. Argumentul <code>header = TRUE</code> indică faptul că primul rând conține numele variabilelor. Acest tip de restructurare a datelor este frecvent necesar în practică, deoarece diferite funcții statistice din R cer formate diferite ale datelor.</p>
+    </div>
+  </div>
+</div>

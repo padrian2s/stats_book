@@ -1,0 +1,70 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                            567
+
+
+                median   mean   SE.mean CI.mean.0.95 var std.dev coef.var
+                8.0000 8.1250 0.7892       1.8661    4.9821 2.2320 0.2747
+                ------------------------------------------------------------
+                longBush$Animal: Kangaroo Testicle
+
+                median   mean   SE.mean CI.mean.0.95 var std.dev coef.var
+                4.5000 4.2500 0.6478       1.5318    3.3571 1.8323 0.4311
+                ------------------------------------------------------------
+                longBush$Animal: Fish Eye
+
+                median   mean   SE.mean CI.mean.0.95 var std.dev coef.var
+                4.0000 4.1250 0.9717       2.2977    7.5536 2.7484 0.6663
+                ------------------------------------------------------------
+                longBush$Animal: Witchetty Grub
+
+                median               mean   SE.mean                                 CI.mean.0.95 var       std.dev coef.var
+                6.5000               5.7500 1.0308                                   2.4374    8.5000       2.9155 0.5070
+                Output 13.1
+
+                   The resulting (edited) output is in Output 13.1. From this table we can see that, on
+                average, the time taken to retch was longest after eating the stick insect, and shortest after
+                eating a testicle or eyeball. These mean values are useful for interpreting any significant
+                effects that the main analysis throws up (pun intended).
+
+
+
+
+                                                                                                                                   FIGURE 13.5
+                                                                12                                                                 Boxplots of the
+                                                                                                                                   bushtucker data
+
+
+                                                                10
+
+
+
+
+                                 Mean Time to Retch (Seconds)
+                                                                 8
+
+
+
+
+                                                                 6
+
+
+
+
+                                                                 4
+
+
+
+
+                                                                 2
+
+
+
+
+                                                                     Stick Insect      Kangaroo        Fish Eye   Witchetty Grub
+                                                                                        Testicle
+                                                                                         Type of Animal Eaten
+
+
+
+
+13-Field_R-4368-Ch-13.indd 567                                                                                                            29/02/2012 5:50:59 PM
+

@@ -1,0 +1,61 @@
+     136                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   We potentially have a problem of overplotting because there were a limited number of
+                                 responses that people could give (notice that the data points fall along horizontal lines that
+                                 represent each of the five possible ratings). To avoid this overplotting we could use the
+                                 position option to add jitter:
+                                 graph + geom_point(aes(colour = Rating_Type), position = "jitter")
+
+                                 Notice that the command is the same as before; we have just added position = “jitter”.
+                                 The results are shown in the bottom left panel of Figure 4.11; the dots are no longer in
+                                 horizontal lines because a random value has been added to them to spread them around
+                                 the actual value. It should be clear that many of the data points were sitting on top of each
+                                 other in the previous plot.
+                                   Finally, if we wanted to differentiate rating types by their shape rather than using a
+                                 colour, we could change the colour aesthetic to be the shape aesthetic:
+                                 graph + geom_point(aes(shape = Rating_Type), position = "jitter")
+
+                                 Note how we have literally just changed colour = Rating_Type to shape = Rating_Type.
+                                 The resulting graph in the bottom right panel of Figure 4.11 is the same as before except
+                                 that the different types of ratings are now displayed using different shapes rather than dif-
+                                 ferent colours.
+                                    This very rapid tutorial has hopefully demonstrated how geoms and aesthetics work
+                                 together to create graphs. As we now turn to look at specific kinds of graphs, you should
+                                 hopefully have everything you need to make sense of how these graphs are created.
+
+
+
+                                 4.5. Graphing relationships: the scatterplot 1
+                                               Sometimes we need to look at the relationships between variables. A scat-
+             How do I draw a graph             terplot is a graph that plots each person’s score on one variable against their
+           of the relationship between         score on another. A scatterplot tells us several things about the data, such
+                  two variables?
+                                               as whether there seems to be a relationship between the variables, what
+                                               kind of relationship it is and whether any cases are markedly different from
+                                               the others. We saw earlier that a case that differs substantially from the
+                                               general trend of the data is known as an outlier and such cases can severely
+                                               bias statistical procedures (see Jane Superbrain Box 4.1 and section 7.7.1.1
+                                               for more detail). We can use a scatterplot to show us if any cases look like
+                                               outliers.
+
+
+
+
+                                  4.5.1.   Simple scatterplot 1
+                                 This type of scatterplot is for looking at just two variables. For example, a psychologist
+                                 was interested in the effects of exam stress on exam performance. So, she devised and
+                                 validated a questionnaire to assess state anxiety relating to exams (called the Exam Anxiety
+                                 Questionnaire, or EAQ). This scale produced a measure of anxiety scored out of 100.
+                                 Anxiety was measured before an exam, and the percentage mark of each student on the
+                                 exam was used to assess the exam performance. The first thing that the psychologist should
+                                 do is draw a scatterplot of the two variables. Her data are in the file ExamAnxiety.dat and
+                                 you should load this file into a dataframe called examData by executing:
+
+                                 examData <- read.delim("Exam Anxiety.dat", header = TRUE)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 136                                                                                                              28/02/2012 8:06:15 PM
+

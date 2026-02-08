@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Interpretarea output-ului ANOVA si functia aov()</h2>
+  <p>Pagina explica in detaliu formatul general al functiei aov() si interpretarea fiecarui element din output-ul ANOVA.</p>
+
+  <div class="highlight-box">
+    <strong>Formatul aov()</strong>: newModel <- aov(outcome ~ predictor(s), data = dataFrame, na.action = an_action). outcome = variabila dependenta, predictor(s) = variabila independenta, data = dataframe-ul sursa.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 10.5 - Tabelul ANOVA</strong>:
+    dose: Df=2, Sum Sq=20.133, Mean Sq=10.067, F=5.119, p=.025*;
+    Residuals: Df=12, Sum Sq=23.600, Mean Sq=1.967.
+    Toate valorile corespund calculelor manuale anterioare!
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: SS_M = 20.133 (varianta explicata de model); SS_R = 23.600 (varianta neexplicata); MS_M = 10.067; MS_R = 1.967; F = 5.119; p = .025 < .05, deci efectul Viagra este semnificativ.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tabelul ANOVA confirma toate calculele manuale: SS_M, SS_R, MS_M, MS_R si F sunt identice cu valorile calculate in sectiunile 10.2.5-10.2.9. F = 5.119 cu p = .025 inseamna ca exista doar 2.5% sansa ca aceasta diferenta sa apara daca nu ar exista un efect real. Interesant, graficul cu bare de eroare sugera lipsa diferentelor, dar ANOVA gaseste un efect semnificativ.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pr(>F) este probabilitatea de a obtine un F atat de mare sau mai mare daca ipoteza nula este adevarata. ANOVA este intotdeauna un test bilateral (nu putem imparti p la 2) deoarece cu mai mult de 2 grupuri nu putem face o ipoteza directionala. Dupa un F semnificativ, inca nu stim CARE grupuri difera.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Dupa summary(model), folositi summary.lm(model) pentru parametrii modelului. plot(model) genereaza grafice de diagnostic automate. Un F semnificativ necesita analize suplimentare (contraste sau teste post hoc) pentru a identifica sursele diferentelor.</p>
+    </div>
+  </div>
+</div>

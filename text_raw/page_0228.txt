@@ -1,0 +1,84 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                          193
+
+
+                then try a different one. If you are looking at differences between variables you must apply
+                the same transformation to all variables (you cannot, for example, apply a log transforma-
+                tion to one variable and a square root transformation to another). This can be quite time
+                consuming.
+
+
+
+
+                                                                              that their conclusion was incorrect, which Levine and
+                                                                              Dunlap (1983) contested in a response to the response.
+                                                                              Finally, in a response to the response to the response,
+                                                                              Games (1984) pointed out several important questions
+                                                                              to consider:
+
+                                                                              1. The central limit theorem (section 2.5.1) tells us
+                                                                                 that in big samples the sampling distribution will
+                                 JANE SUPERBRAIN 5.1                             be normal regardless, and this is what’s actually
+                                                                                 important, so the debate is academic in anything
+                    To transform or not to transform, that is the
+                                                                                 other than small samples. Lots of early research
+                                   question 3
+                                                                                 did indeed show that with samples of 40 the nor-
+                                                                                 mality of the sampling distribution was, as pre-
+                Not everyone agrees that transforming data is a good
+                                                                                 dicted, normal. However, this research focused
+                idea; for example, Glass, Peckham and Sanders (1972),
+                                                                                 on distributions with light tails and subsequent
+                in a very extensive review, commented that ‘the payoff of
+                                                                                 work has shown that with heavy-tailed distributions
+                normalizing transformations in terms of more valid prob-
+                                                                                 larger samples would be necessary to invoke the
+                ability statements is low, and they are seldom considered
+                                                                                 central limit theorem (Wilcox, 2005). This research
+                to be worth the effort’ (p. 241). In which case, should we
+                                                                                 suggests that transformations might be useful for
+                bother?
+                                                                                 such distributions.
+                    The issue is quite complicated (especially for this
+                                                                              2. By transforming the data you change the hypoth-
+                early in the book), but essentially we need to know
+                                                                                 esis being tested (when using a log transformation
+                whether the statistical models we apply perform better
+                                                                                 and comparing means you change from comparing
+                on transformed data than they do when applied to data
+                                                                                 arithmetic means to comparing geometric means).
+                that violate the assumption that the transformation cor-
+                                                                                 Transformation also means that you’re now address-
+                rects. If a statistical model is still accurate even when
+                                                                                 ing a different construct than the one originally
+                its assumptions are broken it is said to be a robust test
+                                                                                 measured, and this has obvious implications for
+                (section 5.8.4). I’m not going to discuss whether particu-
+                                                                                 interpreting that data (Gelman & Hill, 2007; Grayson,
+                lar tests are robust here, but I will discuss the issue for
+                                                                                 2004).
+                particular tests in their respective chapters. The question
+                                                                              3. In small samples it is tricky to determine normality one
+                of whether to transform is linked to this issue of robust-
+                                                                                 way or another (tests such as Shapiro–Wilk will have
+                ness (which in turn is linked to what test you are perform-
+                                                                                 low power to detect deviations from normality and
+                ing on your data).
+                                                                                 graphs will be hard to interpret with so few data points).
+                    A good case in point is the F-test in ANOVA (see
+                                                                              4. The consequences for the statistical model of apply-
+                Chapter 10), which is often claimed to be robust (Glass
+                                                                                 ing the ‘wrong’ transformation could be worse than the
+                et al., 1972). Early findings suggested that F performed
+                                                                                 consequences of analysing the untransformed scores.
+                as it should in skewed distributions and that transform-
+                ing the data helped as often as it hindered the accuracy         As we will see later in the book, there is an exten-
+                of F (Games & Lucas, 1966). However, in a lively but          sive library of robust tests that can be used and which
+                informative exchange, Levine and Dunlap (1982) showed         have considerable benefits over transforming data. The
+                that transformations of skew did improve the perform-         definitive guide to these is Wilcox’s (2005) outstanding
+                ance of F; however, in a response, Games (1983) argued        book.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 193                                                                                                    29/02/2012 5:54:11 PM
+

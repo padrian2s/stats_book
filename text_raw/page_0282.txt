@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                     247
+
+
+                of making accurate predictions we want to fit a model that best describes the data. The
+                simplest way to do this would be to use your eye to gauge a line that looks as though it
+                summarizes the data well. You don’t need to be a genius to realize that the ‘eyeball’ method
+                is very subjective and so offers no assurance that the model is the best one that could have
+                been chosen. Instead, we use a mathematical technique called the method of least squares
+                to establish the line that best describes the data collected.
+
+
+
+                    7.2.1. Some important information about straight lines 1
+                I mentioned above that in our general equation the word ‘model’ gets replaced by ‘things
+                that define the line that we fit to the data’. In fact, any straight line can be defined by two
+                things: (1) the slope (or gradient) of the line (usually denoted by b1); and (2) the point at
+                which the line crosses the vertical axis of the graph (known as the intercept of the line, b0).
+                In fact, our general model becomes equation (7.2) below in which Yi is the outcome that
+                we want to predict and Xi is the ith participant’s score on the predictor variable.3 Here b1 is
+                the gradient of the straight line fitted to the data and b0 is the intercept of that line. These
+                parameters b1 and b0 are known as the regression coefficients and will crop up time and
+                time again in this book, where you may see them referred to generally as b (without any
+                subscript) or bi (meaning the b associated with variable i). There is a residual term, εi, which
+                represents the difference between the score predicted by the line for participant i and the
+                score that participant i actually obtained. The equation is often conceptualized without this
+                residual term (so ignore it if it’s upsetting you); however, it is worth knowing that this term
+                represents the fact that our model will not fit the data collected perfectly:
+
+                      Yi = (b0 + b1 X i ) + ε i                                                                                (7.2)
+
+                   A particular line has a specific intercept and gradient. Figure 7.2 shows a set of lines that
+                have the same intercept but different gradients, and a set of lines that have the same gradi-
+                ent but different intercepts. Figure 7.2 also illustrates another useful point: the gradient of
+                the line tells us something about the nature of the relationship being described. In Chapter
+                6 we saw how relationships can be either positive or negative (and I don’t mean the dif-
+                ference between getting on well with your girlfriend and arguing all the time!). A line that
+                has a gradient with a positive value describes a positive relationship, whereas a line with a
+                negative gradient describes a negative relationship. So, if you look at the graph in Figure
+                7.2 in which the gradients differ but the intercepts are the same, then the red line describes
+                a positive relationship whereas the green line describes a negative relationship. Basically
+                then, the gradient (b1) tells us what the model looks like (its shape) and the intercept (b0)
+                tells us where the model is (its location in geometric space).
+                   If it is possible to describe a line knowing only the gradient and the intercept of that
+                line, then we can use these values to describe our model (because in linear regression the
+                model we use is a straight line). So, the model that we fit to our data in linear regression
+                can be conceptualized as a straight line that can be described mathematically by equation
+                (7.2). With regression we strive to find the line that best describes the data collected, then
+                estimate the gradient and intercept of that line. Having defined these values, we can insert
+
+
+                3
+                    You’ll sometimes see this equation written as:
+                Yi = (β0 + β1 Xi) + εi
+                The only difference is that this equation has got βs in it instead of bs and in fact both versions are the same thing,
+                they just use different letters to represent the coefficients.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 247                                                                                                           29/02/2012 5:55:14 PM
+

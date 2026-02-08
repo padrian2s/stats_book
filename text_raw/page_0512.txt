@@ -1,0 +1,66 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                                      477
+
+
+                  We can get Type II and III sums of squares by using the Anova() function in the car pack-
+                age.3 This function takes the general form:
+                Anova(modelName, type = "III")
+
+                Note that the function needs a capital letter at the beginning (otherwise you’ll use a func-
+                tion that does something different than what you want), and we replace modelName with
+                the name of the model for which we want Type III sums of squares. The type option
+                defaults to type = “II” (Type II sums of squares), but we can change it to type = “III” to get
+                Type III sums of squares.
+                   The second question we asked was about which contrasts to select. This issue goes back
+                to our discussion of planned comparisons in Chapter 10. By default, R will use dummy
+                coding on the dose variable (it will compare each group to the first group). This is a non-
+                orthogonal contrast. If we want to use an orthogonal contrast such as a Helmert contrast
+                or set our own contrast then we need to use the contrast() function to set the contrast for
+                dose before we create the model (see section 10.6.7). The reason why the answer to this
+                question depends on which sums of squares we use is because to calculate Type III sums of
+                squares properly we must specify orthogonal contrasts. By default R will use a non-orthog-
+                onal contrast (dummy coding), therefore, if we do not change the contrast or contrasts to
+                be orthogonal the Type III sums of squares computed will be wrong. We must, therefore,
+                either set a Helmert contrast by executing:
+                contrasts(viagraData$dose)<-contr.helmert(3)
+
+                or set our own contrast codes as we did in section 10.4. To remind you, we chose some
+                planned contrasts in Chapter 10, in which the first contrast compared the placebo group to
+                all doses of Viagra, and the second contrast then compared the high and low doses (see sec-
+                tion 10.4). We saw in sections 10.4 and 10.6.7 that to do this in R we had to enter certain
+                numbers to code these contrasts. For the first contrast we discovered an appropriate set of
+                codes would be −2 for the placebo group and then 1 for both the high- and low-dose groups.
+                For the second contrast the codes would be 0 for the placebo group, −1 for the low-dose
+                group and 1 for the high-dose group (see Table 10.4). If you want to do these contrasts for
+                ANCOVA, then you enter these codes into the contrasts() function for dose just as we did in
+                section 10.6.7:
+                contrasts(viagraData$dose)<-cbind(c(-2,1,1), c(0,-1,1))
+
+                  We will use these contrasts; therefore, to run the ANCOVA (with Type III sums of
+                squares) we would execute:
+                contrasts(viagraData$dose)<-cbind(c(-2,1,1), c(0,-1,1))
+
+                viagraModel<-aov(libido ~ partnerLibido + dose, data = viagraData)
+
+                Anova(viagraModel, type="III")
+
+                The first line sets the contrasts for dose, the second line creates the ANCOVA model, and
+                the third line prints the model summary with Type III sums of squares.
+
+
+
+
+                    11.4.8.   Interpreting the main ANCOVA model 2
+                Output 11.3 shows the main ANCOVA. Looking first at the significance values, it is clear
+                that the covariate significantly predicts the dependent variable, because the significance
+                value is less than .05. Therefore, the person’s libido is influenced by their partner’s libido.
+
+                3
+                    You can also use the drop1() function to get Type III sums of squares. For ANOVA and ANCOVA, this takes the form:
+
+                drop1(modelName, ~., test="F")
+
+
+
+
+11-Field_R-4368-Ch-11.indd 477                                                                                                          28/02/2012 3:37:01 PM
+

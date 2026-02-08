@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Graficele cu bare de eroare: design independent vs. masuri repetate</h2>
+  <p>Pagina prezinta Figura 9.2 comparand graficele cu bare de eroare pentru cele doua tipuri de design si introduce ajustarea Loftus-Masson (pasii 1-2).</p>
+
+  <div class="figure-box">
+    <strong>Figura 9.2:</strong> Doua grafice identice de bare de eroare -- unul pentru design independent, altul pentru masuri repetate. Barele de eroare se suprapun in ambele cazuri, desi designul cu masuri repetate ar trebui sa arate mai multa sensibilitate.
+  </div>
+  <div class="highlight-box">
+    <strong>Pasul 1 -- Media per participant:</strong> spiderWide$pMean &lt;- (spiderWide$picture + spiderWide$real)/2. Calculeaza media anxietatii fiecarui participant peste ambele conditii.
+  </div>
+  <div class="highlight-box">
+    <strong>Pasul 2 -- Media generala (grand mean):</strong> grandMean &lt;- mean(c(spiderWide$picture, spiderWide$real)). Calculeaza media tuturor celor 24 de scoruri = 43.50.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Problema este evidenta vizual: graficele arata identic pentru ambele designuri, desi designul cu masuri repetate elimina variabilitatea inter-individuala. Solutia este ajustarea Loftus-Masson in 4 pasi, care elimina diferentele individuale din barele de eroare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>pMean reflecta nivelul general de anxietate al fiecarui participant -- unii sunt in general mai anxiosi. Aceasta variabilitate contamineaza barele de eroare. Grand mean-ul este punctul de referinta fata de care ajustam scorurile individuale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu publicati grafice cu bare de eroare standard pentru masuri repetate -- sunt inselatoare. Urmati pasii Loftus-Masson sau folositi functia rmMeanAdjust() pentru a obtine bare de eroare corecte.</p>
+    </div>
+  </div>
+</div>

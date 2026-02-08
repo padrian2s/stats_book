@@ -1,0 +1,62 @@
+     596                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 drink). Again the degrees of freedom are increased by 2 (the two contrasts used to code
+                                 this variable) and the fit of the model is significantly improved; the type of imagery used
+                                 in the advert had a significant effect on attitudes, χ2(2) = 151.9, p < .001. The final model
+                                 (which includes both main effects and the interaction between them) is then compared
+                                 to the previous model (that includes only the two main effects). The interaction term is
+                                 made up of four contrasts (the number of contrasts for each variable in the interaction
+                                 multiplied) and significantly improves the model fit; therefore, attitudes were significantly
+                                 affected by the combined effect of the type of drink and type of imagery, χ2(4) = 42.0,
+                                 p < .001. These results confirm the overall effects that we looked at with ezANOVA() in the
+                                 previous section, and you should look back at that section to remind yourself of how we
+                                 interpreted these effects.
+                                                   Model df AIC BIC logLik   Test L.Ratio p-value
+                                 baseline              1 5 1504 1520  -747
+                                 drinkModel            2 7 1498 1521  -742 1 vs 2     9.1 0.0104
+                                 imageryModel          3 9 1351 1379  -666 2 vs 3   151.9 <.0001
+                                 attitudeModel         4 13 1317 1358 -645 3 vs 4    42.0 <.0001
+                                 Output 13.15
+
+                                   We can further explore the model by executing:
+                                 summary(attitudeModel)
+
+                                 Output 13.16 shows the parameter estimates for the model (I’ve edited some of the names
+                                 to save space). Most important, these include the parameters for the contrasts that we set
+                                 for each variable. First, we get the two contrasts for drink, which show a significant effect
+                                 on attitudes when comparing alcoholic drinks to water, b = 2.19, t(38) = 3.18, p = .003,
+                                 but not when comparing beer with wine b = −1.75, t(38) = −1.47, p = .150. next, we get
+                                 the two contrasts for imagery, which show a significant effect on attitudes when comparing
+                                 negative imagery to other types, b = 6.74, t(114) = 17.26, p < .001, and when comparing
+                                 positive to neutral imagery, b = −6.63, t(114) = −9.81, p < .001. The next four effects are
+                                 the contrasts for the interaction term and we’ll look at these in turn.
+                                 Linear mixed-effects model fit by maximum likelihood
+                                  Data: longAttitude
+                                    AIC BIC logLik
+                                   1317 1358   -645
+
+                                 Fixed effects: attitude ~ drink + imagery + drink:imagery
+                                                               Value Std.Error DF t-value p-value
+                                 (Intercept)                    7.89     0.973 114    8.12 0.0000
+                                 AlcoholvsWater                 2.19     0.688 38     3.18 0.0029
+                                 BeervsWine                    -1.75     1.191 38    -1.47 0.1500
+                                 NegativevsOther                6.74     0.391 114   17.26 0.0000
+                                 PositivevsNeutral             -6.63     0.676 114   -9.81 0.0000
+                                 AlcoholvsWater:NegativevsOther 0.19     0.276 114    0.69 0.4922
+                                 BeervsWine:NegativevsOther     3.24     0.478 114    6.77 0.0000
+                                 AlcoholvsWater:PositivevsNeut 0.45      0.478 114    0.93 0.3533
+                                 BeervsWine:positivevsNeut     -0.66     0.828 114   -0.80 0.4256
+                                 Output 13.16
+
+
+
+                                 13.7.5.1. Alcohol vs. water, negative vs. other imagery 2
+                                 The first interaction term looks at the effect of alcoholic drinks (i.e., wine and beer com-
+                                 bined) relative to water when comparing negative imagery with other types of imagery (i.e.,
+
+
+
+
+13-Field_R-4368-Ch-13.indd 596                                                                                                             29/02/2012 5:51:12 PM
+

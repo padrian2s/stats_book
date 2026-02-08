@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Introducerea directa a datelor si functia gl()</h2>
+  <p>Se arata o metoda alternativa de a crea datele direct in R, folosind gl() pentru variabilele factor si c() pentru scoruri. Functia gl() genereaza nivelurile factorilor: gl(8, 4) pentru participant si gl(4, 1, 32) pentru animal.</p>
+
+  <div class="highlight-box">
+    <strong>Functia gl()</strong>: gl(numar_niveluri, cazuri_per_nivel, total_cazuri, labels). De exemplu, gl(4, 1, 32, labels = c("Stick Insect", "Kangaroo Testicle", "Fish Eye", "Witchetty Grub")) creeaza codul de grup repetat.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Functia gl() este utila pentru a genera rapid variabile factor cu un pattern repetitiv. Argumentul al treilea specifica numarul total de cazuri, ceea ce permite repetarea automata a patternului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formatul lung are un rand per observatie: fiecare participant apare de 4 ori (o data pentru fiecare aliment). Variabilele Participant si Animal sunt factori, iar Retch este variabila numerica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In practica, de obicei importati date dintr-un fisier si le transformati. Crearea manuala este utila doar pentru exemple mici sau pentru a intelege structura datelor.</p>
+    </div>
+  </div>
+</div>

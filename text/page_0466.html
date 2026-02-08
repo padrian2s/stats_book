@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Procedura step-up Benjamini-Hochberg si alegerea testelor post hoc</h2>
+  <p>Pagina explica mecanismul step-up al metodei Benjamini-Hochberg si introduce criteriile pentru alegerea celor mai bune teste post hoc.</p>
+
+  <div class="highlight-box">
+    <strong>Procedura step-up BH</strong>: Se lucreaza de jos in sus (de la p-ul cel mai mare). Se continua cat timp comparatiile sunt nesemnificative. La prima comparatie semnificativa, STOP - toate cele ramase (mai mici) sunt semnificative.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Criterii pentru "cel mai bun" test post hoc</strong>:
+    1. Controleaza rata de eroare de tip I?
+    2. Are putere statistica buna (controleaza eroarea de tip II)?
+    3. Este fiabil cand presupunerile ANOVA sunt incalcate?
+  </div>
+
+  <div class="highlight-box">
+    <strong>Comparatia testelor</strong>:
+    Bonferroni si Tukey HSD: control bun al erorii tip I, dar conservatoare;
+    Bonferroni: mai puternic cu putine comparatii;
+    Tukey: mai puternic cu multe comparatii;
+    Holm: mai puternic decat Bonferroni;
+    BH: mai puternic decat Holm (dar controleaza FDR, nu familywise error).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procedura BH este opusa lui Holm: Holm lucreaza de sus in jos (step-down), BH lucreaza de jos in sus (step-up). La alegerea testului post hoc, trebuie echilibrat controlul erorii de tip I cu puterea statistica. Bonferroni si Tukey sunt cele mai conservatoare, BH este cel mai liberal.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Trade-off-ul fundamental: control strict al erorii de tip I = putere mica (risc de a rata efecte reale). Tukey HSD (Honest Significant Difference) controleaza bine eroarea de tip I si are putere buna cu multe medii. Ierarhia puterii: BH > Holm > Tukey > Bonferroni.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cu grupuri egale si variante similare: Tukey. Cu putine comparatii: Bonferroni. Cu indoieli privind presupunerile: metode robuste (bootstrap, medii trunchiate). Pentru explorare generala cu mai multa putere: BH.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Intervalele de Încredere pentru Corelație</h2>
+  <p>Pagina explică cum se calculează intervalele de încredere de 95% pentru coeficientul de corelație, folosind transformarea Fisher și conversia inversă.</p>
+  <div class="highlight-box">
+    <strong>Calculul intervalului de încredere:</strong>
+    <ul>
+      <li>Limita inferioară: zr - (1.96 x SE) = 1.33 - (1.96 x 0.71) = -0.062</li>
+      <li>Limita superioară: zr + (1.96 x SE) = 1.33 + (1.96 x 0.71) = 2.72</li>
+      <li>Conversia inversă la r folosind ecuația (6.8): limita superioară r = .991, limita inferioară r = -.062</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Formula conversiei inverse — ecuația (6.8):</strong>
+    r = (e^(2zr) - 1) / (e^(2zr) + 1) — transformă valoarea zr înapoi în coeficient de corelație r.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Intervalele de încredere pentru corelații se calculează în spațiul transformat (zr) și apoi se convertesc înapoi în spațiul original (r). Pentru exemplul cu reclame, intervalul este foarte larg (-0.062 la .991) din cauza eșantionului mic (N=5). Acest interval larg ne arată că, deși corelația observată este mare, avem multă incertitudine.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Dacă intervalul de încredere include zero, nu putem fi siguri că relația existentă în eșantion reflectă o relație reală în populație. Intervalul de încredere oferă mai multă informație decât simpla decizie semnificativ/nesemnificativ — arată întreaga gamă de valori plauzibile.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Raportați ÎNTOTDEAUNA intervalele de încredere alături de coeficientul de corelație. Un r = .87 cu IC 95% [-0.06, .99] (N=5) transmite un mesaj foarte diferit față de un r = .87 cu IC 95% [.82, .91] (N=200). Funcția cor.test() în R produce automat intervalul de încredere.</p></div>
+  </div>
+</div>

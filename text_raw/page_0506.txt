@@ -1,0 +1,61 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                               471
+
+
+
+
+                                                   SELF-TEST
+
+                                                   ü Use R to find out the means and standard
+                                                     deviations of both the participant’s libido and the
+                                                     partner’s libido in the three groups. (Answers are in
+                                                     Table 11.2.)
+
+
+
+
+                                 Table 11.2    Means (and standard deviations) from ViagraCovariate.dat
+
+                                  Dose                    Participant’s libido               Partner’s libido
+                                  Placebo                        3.22 (1.79)                    3.44 (2.07)
+                                  Low dose                       4.88 (1.46)                    3.12 (1.73)
+                                  High dose                      4.85 (2.12)                    2.00 (1.63)
+
+
+
+
+                  11.4.4.   ANCOVA using R Commander 2
+                There is no menu in R Commander that relates directly to ANCOVA. However, because
+                ANCOVA is simply regression, you could theoretically run it through the Statistics⇒Fit
+                models⇒Linear regression… menu. However, I don’t recommend using R Commander for
+                ANCOVA because it doesn’t deal very well with categorical predictors, and you can’t con-
+                trol the order in which variables are entered (which is pretty important as we shall see). For
+                these reasons I’m going to force you to use commands in this chapter. You could, however,
+                use R Commander for some of the preliminary analyses; if you want to do this then see the
+                previous chapter (section 10.6.4).
+
+
+
+                  11.4.5.   Exploring the data 2
+                We’ll begin with some graphs. To look at the spread of data it’s useful to look at boxplots
+                for each group both for libido and partner’s libido. In addition, it is helpful to look at the
+                relationship between the outcome variable and the covariate within each group (this tells
+                us about homogeneity of regression slopes). In this section, we’ll look at some boxplots.
+
+
+
+
+                                                     SELF-TEST
+
+                                                     ü Use ggplot2 to produce boxplots for the Viagra data.
+                                                       Try to re-create Figure 11.4.
+
+
+
+                  Figure 11.4 shows boxplots for the levels of libido in both participants and their part-
+                ners across the three doses of Viagra. Levels of libido seem to increase for participants as
+
+
+
+
+11-Field_R-4368-Ch-11.indd 471                                                                                   28/02/2012 3:36:57 PM
+

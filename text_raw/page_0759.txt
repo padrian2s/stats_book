@@ -1,0 +1,77 @@
+     724                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+       FIGURE 16.5                                             20
+       Boxplots of the                                         18
+       OCD data
+                                                               16
+
+
+
+
+                                  Number of Thoughts/Actions
+                                                               14
+
+                                                               12
+                                                                                                                           Outcome Measure
+                                                               10                                                              Actions
+                                                                                                                               Thoughts
+                                                               8
+
+                                                               6
+
+                                                               4
+
+                                                               2
+
+
+                                                                    CBT         BT                  NT
+                                                                          Treatment Group
+
+
+
+
+                                   Next, we can use the by() function and the stat.desc() function in the pastecs package to
+                                 get descriptive statistics for separate groups (see Chapter 5 for more detail). We execute
+                                 separate commands for Thoughts and Actions:
+                                 by(ocdData$Actions, ocdData$Group, stat.desc, basic = FALSE)
+                                 by(ocdData$Thoughts, ocdData$Group, stat.desc, basic = FALSE)
+
+                                 The resulting output for Actions (Output 16.1) and Thoughts (Output 16.2) corresponds
+                                 to the values calculated by hand in Table 16.1 and shows much the same as Figure 16.4:
+                                 that BT seemed to lower behaviours compared to the other groups whereas CBT resulted
+                                 in lower numbers of thoughts than the other groups.
+                                 ocdData$Group: CBT
+                                 median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                                 5.000   4.900   0.379   0.856       1.433   1.197      0.244
+                                 -------------------------------------------------------------------
+                                 ocdData$Group: BT
+                                 median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                                 4.000   3.700   0.559   1.264       3.122   1.767      0.478
+                                 -------------------------------------------------------------------
+                                 ocdData$Group: NT
+                                 median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                                 5.000   5.000   0.333   0.754       1.111   1.054      0.211
+                                 Output 16.1
+
+                                 ocdData$Group: CBT
+                                 median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                                 13.500 13.400 0.600     1.357       3.600   1.897      0.142
+                                 -------------------------------------------------------------------
+                                 ocdData$Group: BT
+                                 median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                                 14.500 15.200 0.663     1.501       4.400   2.098      0.138
+                                 -------------------------------------------------------------------
+                                 ocdData$Group: NT
+                                 median mean    SE.mean CI.mean.0.95 var std.dev     coef.var
+                                 14.000 15.000 0.745     1.686       5.556   2.357      0.157
+                                 Output 16.2
+
+                                   Having looked at the data in summary form, we can start to look at assumptions. To
+                                 check the homogeneity of covariance matrices we don’t do a formal test, but simply
+
+
+
+
+16-Field_R-4368-Ch-16.indd 724                                                                                                               29/02/2012 6:33:42 PM
+

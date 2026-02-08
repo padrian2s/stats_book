@@ -1,0 +1,57 @@
+                CHAPTER 1 5 N O N - PA R A M E T R I C T E STS                                                                 679
+
+
+                soyaData$Soya: 4 Soya Meals
+                skewness    skew.2SE   kurtosis                   kurt.2SE   normtest.W   normtest.p
+                1.822237    1.779169   2.792615                   1.407024    0.742743     0.000136
+
+                soyaData$Soya: 7 Soya Meals
+                 skewness   skew.2SE   kurtosis                  kurt.2SE normtest.W normtest.p
+                 0.608671   0.594286   -0.916165                 -0.461598 0.912261   0.070391
+                Output 15.8
+
+                Levene’s Test for Homogeneity of Variance (center = median)
+                      Df F value Pr(>F)
+                group 3 2.8606 0.04237 *
+                      76
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                Output 15.9
+
+
+
+
+                  15.6.3.   Doing the Kruskal–Wallis test using R Commander 1
+                Import the data, using Data⇒Import data⇒from text file, clipboard, or URL… (see sec-
+                tion 3.7.3), click on       and choose the file Soya.dat. To run the Kruskal–Wallis test,
+                select Statistics⇒Nonparametric tests⇒Kruskal-Wallis test to activate the dialog box in
+                Figure 15.8. In the box on the left, labelled Groups (pick one), select the variable that
+                defines the groups that you want to compare; this variable must be a factor. In our case we
+                want to select the variable Soya. On the right, in the list labelled Response variable (pick
+                one), choose the outcome variable on which you want to compare groups. In this case,
+                we’ll pick Sperm. To run the analysis click on      . We’ll examine the output shortly.
+
+
+                                                                                                               FIGURE 15.8
+                                                                                                               Dialog box for the
+                                                                                                               Kruskal–Wallis
+                                                                                                               test
+
+
+
+
+                  15.6.4.   Doing the Kruskal–Wallis test using R 1
+                The Kruskal–Wallis test is done using the kruskal.test() function, which works in the same
+                way as the wilcox.test() function that we used for the rank-sum test. The general form of
+                the function is:
+                newModel<-kruskal.test(outcome ~ predictor, data = dataFrame, na.action =
+                "an.action")
+
+                For the current data, we could, therefore execute:
+                kruskal.test(Sperm ~ Soya, data = soyaData)
+
+
+
+
+15-Field_R-4368-Ch-15.indd 679                                                                                         29/02/2012 6:32:45 PM
+

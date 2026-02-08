@@ -1,0 +1,63 @@
+     484                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    The final method is to update our original ANCOVA model (viagraModel) to include
+                                 the interaction term using the update() function (see R’s Souls’ Tip 7.2). The viagraModel
+                                 already includes partnerLibido and dose, so all we need to do is add the interaction term
+                                 by including ‘+ dose:partnerLibido’ as follows:
+                                 hoRS<-update(viagraModel, .~. + partnerLibido:dose)
+
+                                 The .~. simply means ‘keep the same outcome variable and predictor as before’ and the
+                                 ‘+ partnerLibido: dose’ means ‘add the interaction term’. This method is, as you can see,
+                                 the quickest. Execute one of these commands to create the hoRS object and then use the
+                                 anova() function to get the Type III sums of squares by executing:4
+                                 Anova(hoRS, type=”III”)
+
+                                    Output 11.9 shows the main summary table for the ANCOVA including the interaction
+                                 term. The effects of the dose of Viagra and the partner’s libido are still significant, but the
+                                 main thing in which we’re interested is the interaction term, so look at the significance
+                                 value of the covariate by outcome interaction (partnerLibido:dose), if this effect is sig-
+                                 nificant then the assumption of homogeneity of regression slopes has been broken. The
+                                 effect here is significant (p < .05); therefore the assumption is not tenable. Although this
+                                 finding is not surprising given the pattern of relationships shown in Figure 11.3, it does
+                                 raise concern about the main analysis. This example illustrates why it is important to test
+                                 assumptions and not to just blindly accept the results of an analysis.
+
+                                 Anova Table (Type III tests)
+
+                                 Response: libido
+                                                    Sum Sq Df F value   Pr(>F)
+                                 (Intercept)        53.542 1 21.9207 9.323e-05 ***
+                                 partnerLibido      17.182 1 7.0346 0.013947 *
+                                 dose               36.558 2 7.4836 0.002980 **
+                                 partnerLibido:dose 20.427 2 4.1815 0.027667 *
+                                 Residuals          58.621 24
+                                 Output 11.9
+
+
+
+
+                                 11.5. Robust ANCOVA 3
+                                 As with one-way ANOVA, Wilcox (2005) describes a set of robust procedures for conduct-
+                                 ing one-way ANCOVA. To access these we again need to load the WRS package (see section
+                                 5.8.4.). There are two functions that we will look at which can be used to compare trimmed
+                                 means between two groups including a covariate: ancova() and ancboot(). These methods
+                                 all work on the same principle. To free the analysis from the restrictions of homogeneity
+                                 of regression slopes, as well as the other distributional assumptions, these tests compare
+                                 trimmed means at different points along the covariate. In other words, rather than assume
+                                 that the relationship between the covariate and outcome variable is constant in the two
+                                 groups, it finds five points where the slopes are the same (i.e., five values of the covari-
+                                 ate for which the relationship between the outcome and covariate is roughly the same in
+                                 both groups). It then compares the trimmed means at these five points to see whether
+
+
+                                 4
+                                   We could also use Type II sums of squares here: because we’re interested only in the highest-order
+                                 interaction, Type II and III sums of squares will give us exactly the same results (see Jane Superbrain
+                                 Box 11.1.).
+
+
+
+
+11-Field_R-4368-Ch-11.indd 484                                                                                                                    28/02/2012 3:37:06 PM
+

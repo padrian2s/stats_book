@@ -1,0 +1,62 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                           773
+
+
+                cases (and by massive, I mean at least 100,000, and probably closer to 1,000,000) you’re
+                better off calculating a correlation matrix first, and then factor-analysing that. If you don’t
+                have a massive number of cases, it doesn’t matter which you do. It’s also worth noting at
+                this stage that sometimes the analysis doesn’t work, usually because the correlation matrix
+                that you’re trying to analyse is weird (R’s Souls’ Tip 17.1).
+                  First, we’ll load the data into a dataframe called raqData. Set your working directory to
+                the location of the file (see section 3.4.4) and execute:
+                raqData<-read.delim("raq.dat", header = TRUE)
+
+                  We want to include all of the variables in our data set in our factor analysis. We can cal-
+                culate the correlation matrix, using the cor() function (see Chapter 6):
+                raqMatrix<-cor(raqData)
+
+
+
+
+                                  R ’ s S o u l s ’ T i p 1 7.1 Warning   messages about non-positive
+                                                                definite matrix 4
+
+
+                    On rare occasions, you might have a non-positive definite matrix. When you have this, R will give unhelpful warn-
+                    ings, such as:
+                    Warning messages:
+                    1: In log(det(m.inv.r)) : NaNs produced
+                    2: In log(det(r)) : NaNs produced
+
+                         What R is trying to tell you, in it’s own friendly way, is that the determinant of the R (correlation) matrix is nega-
+                    tive, and hence it cannot find the log of the determinant (‘NaN’ is R’s way of saying “not a number”). This problem
+                    is usually described as a non-positive definite matrix.
+                         What is a non-positive definite matrix? As we have seen, factor analysis works by looking at your correla-
+                    tion matrix. This matrix has to be ‘positive definite’ for the analysis to work. What does that mean in plain English?
+                    It means lots of horrible things mathematically (e.g., the eigenvalues and determinant of the matrix have to be
+                    positive) and about the best explanation I’ve seen is at http://www2.gsu.edu/~mkteer/npdmatri.html. In more
+                    basic terms, factors are like lines floating in space, and eigenvalues measure the length of those lines. If your
+                    eigenvalue is negative then it means that the length of your line/factor is negative too. It’s a bit like me asking you
+                    how tall you are, and you responding ‘I’m minus 175 cm tall’. That would be nonsense. By analogy, if a factor
+                    has negative length, then that too is nonsense. When R decomposes the correlation matrix to look for factors, if
+                    it comes across a negative eigenvalue it starts thinking ‘oh dear, I’ve entered some weird parallel universe where
+                    the usual rules of maths no longer apply and things can have negative lengths, and this probably means that time
+                    runs backwards, my mum is my dad, my sister is a dog, my head is a fish, and my toe is a frog called Gerald’. It
+                    still has a go at producing results, but those results probably won’t make much sense. (We’d like it if it said ‘these
+                    results are probably nonsense’, rather than being a bit subtle about it, so you have to be really careful.)
+                         Things like the KMO test and the determinant rely on a positive definite matrix; if you don’t have one they can’t
+                    be computed.
+                         Why have I got a non-positive definite matrix? The most likely answer is that you have too many variables
+                    and too few cases of data, which makes the correlation matrix a bit unstable. It could also be that you have
+                    too many highly correlated items in your matrix (singularity, for example, tends to mess things up). In any case
+                    it means that your data are bad, naughty data, and not to be trusted; if you let them loose then you have only
+                    yourself to blame for the consequences.
+                         What can I do? Other than cry, there‘s not that much you can do. You could try to limit your items, or selec-
+                    tively remove items (especially highly correlated ones) to see if that helps. Collecting more data can help too.
+                    There are some mathematical fudges you can do, but they’re not as tasty as vanilla fudge and they are hard to
+                    implement easily.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 773                                                                                                           29/02/2012 5:58:59 PM
+

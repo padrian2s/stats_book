@@ -1,0 +1,63 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                           535
+
+
+                   The first problem we have is that these functions need the data to be in wide format
+                rather than long (see Chapter 3). Figure 12.15 shows the existing data format (long) and
+                how we need it to look (wide). Essentially we want levels of our two factors to be repre-
+                sented in different columns. Therefore, rather than a dataframe with three columns and 48
+                rows, we want one with six columns and eight rows.
+                   We could re-enter the data in the wide format (which is very tempting when you’ve spent
+                half an hour trying to work out how to get R to restructure it for you), but we’re going to
+                look at how to use melt() and cast() to do the restructuring for us. To get the restructuring
+                to work, we need to add a variable to our dataframe that identifies the rows in the wide
+                format. Notice in Figure 12.15 that the data are made up of six chunks that represent the
+                combinations of gender and alcohol, and each chunk contains eight rows. We want to
+                move these chunks from being stacked on top of each other to being beside each other. To
+                do this, R needs to know what row a particular score will end up in when we move each
+                block of scores from the stack into the columns. The easiest approach is simply to create a
+                variable (called row) that identifies within each chunk the row number of a given score. In
+                other words, it will be a value from 1 to 8 telling us whether the score is the first, second,
+                third, etc. score within the chunk. At the moment, the chunks are stacked on top of each
+                other so we want a variable that is the sequence of numbers 1 to 8 repeated for each of the
+                six chunks. We can add this variable to the dataframe by executing:
+                gogglesData$row<-rep(1:8, 6)
+
+                This command uses the rep() function to create a variable row in the dataframe goggles-
+                Data, that is, the numbers 1 to 8 repeated six times (rep(1:8, 6)). The dataframe now looks
+                like this (edited):
+                   gender alcohol attractiveness row
+                1 Female     None             65   1
+                2 Female     None             70   2
+                3 Female     None             60   3
+                4 Female     None             60   4
+                5 Female     None             60   5
+                6 Female     None             55   6
+                7 Female     None             60   7
+                8 Female     None             55   8
+                9 Female 2 Pints              70   1
+                10 Female 2 Pints             65   2
+                11 Female 2 Pints             60   3
+                12 Female 2 Pints             70   4
+                13 Female 2 Pints             65   5
+                14 Female 2 Pints             60   6
+                15 Female 2 Pints             60   7
+                16 Female 2 Pints             50   8
+
+                Note that the structure is the same as before – it’s just that we have a new variable called
+                row that identifies the scores within each combination of gender and alcohol as a value
+                from 1 to 8.
+                   Now we have changed the data set we need to make it molten so that we can cast the data
+                into the wide format. To do this we use the melt() function (see section 3.9.4). Remember
+                that in this function we differentiate variables that identify attributes of the scores (in this
+                case, gender, alcohol, and row all tell us about a given attractiveness score, for example,
+                that it was the first score in the male group who drank 2 pints) from the scores or measured
+                variables themselves. Attributes are specified with the id option, and scores with the meas-
+                ured option. Therefore, we can create a molten dataframe called gogglesMelt by executing:
+                gogglesMelt<-melt(gogglesData, id = c("row", "gender", "alcohol"), measured =
+                c("attractiveness"))
+
+
+
+
+12-Field_R-4368-Ch-12.indd 535                                                                                     29/02/2012 6:31:40 PM
+

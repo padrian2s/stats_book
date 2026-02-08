@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Statistica z (Wald) si odds ratio in regresia logistica</h2>
+  <p>Pagina prezinta statistica z pentru evaluarea contributiei individuale a predictorilor si introduce odds ratio ca masura de interpretare.</p>
+
+  <div class="definition-box">
+    <strong>Statistica z (ecuatia 8.11):</strong> z = b / SEb. Analogul t-test-ului din regresia liniara. Verifica daca coeficientul b este semnificativ diferit de zero.
+  </div>
+  <div class="highlight-box">
+    <strong>Precautie cu z/Wald:</strong> Cand b este mare, eroarea standard tinde sa fie inflata, subestimand z. Risc crescut de eroare de tip II. Se recomanda likelihood ratio ca alternativa mai precisa.
+  </div>
+  <div class="definition-box">
+    <strong>Odds ratio (exp(B)):</strong> Indica schimbarea in odds rezultata dintr-o schimbare unitara a predictorului. > 1 = odds crescute; < 1 = odds descrescute. Mai usor de interpretat decat coeficientul b in sine.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Statistica z testeaza semnificatia fiecarui predictor, dar poate fi inexacta cand coeficientii sunt mari. Odds ratio (exponentiala lui b) este cheia interpretarii: arata cat de mult cresc sau scad sansele rezultatului pentru fiecare unitate de schimbare a predictorului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Odds = P(eveniment)/P(non-eveniment). Odds ratio = odds dupa schimbare / odds inainte de schimbare. Un odds ratio de 3 inseamna ca sansele se tripleaza. Un odds ratio de 0.5 inseamna ca sansele se injumatatesc.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Interpretati intotdeauna odds ratio, nu doar coeficientul b. Verificati intervalele de incredere ale odds ratio: daca includ 1, efectul nu este semnificativ. Raportati: OR = x, 95% CI [limita_inf, limita_sup].</p>
+    </div>
+  </div>
+</div>

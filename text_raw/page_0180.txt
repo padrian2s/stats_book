@@ -1,0 +1,71 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                                               145
+
+
+
+
+                                                                               person (sorry, I mean score) that deviates from the rest of
+                                                                               humanity (I mean, data set). The dashed horizontal line
+                                                                               represents the mean of the scores when the outlier is not
+                                                                               included (4.83). This line is higher than the original mean,
+                                                                               indicating that by ignoring this score the mean increases
+                                                                               (it increases by 0.4). This example shows how a single
+                                                                               score, from some mean-spirited badger turd, can bias
+                                                                               the mean; in this case the first rating (of 2) drags the aver-
+                                 JANE SUPERBRAIN 4.1
+                                                                               age down. In practical terms this had a bigger implication
+                                   What is an outlier? 1                       because Amazon rounded off to half numbers, so that
+                                                                               single score made a difference between the average rat-
+                An outlier is a score very different from the rest of the      ing reported by Amazon as a generally glowing 5 stars
+                data. When we analyse data we have to be aware of such         and the less impressive 4.5 stars. (Nowadays Amazon
+                values because they bias the model we fit to the data. A       sensibly produces histograms of the ratings and has a
+                good example of this bias can be seen by looking at the        better rounding system.) Although I am consumed with
+                mean. When I published my first book (the first edition of     bitterness about this whole affair, it has at least given me
+                the SPSS version of this book), I was quite young, I was       a great example of an outlier! (Data for this example were
+                very excited and I wanted everyone in the world to love        taken from http://www.amazon.co.uk/ in about 2002.)
+                my new creation and me. Consequently, I obsessively
+                                                                                                          5
+                checked the book’s ratings on Amazon.co.uk. These                                             Mean (no outlier)
+
+                ratings can range from 1 to 5 stars. Back in 2002, my                                         Mean (with outlier)
+                first book had seven ratings (in the order given) of 2, 5,                                4
+                4, 5, 5, 5, and 5. All but one of these ratings are fairly
+                similar (mainly 5 and 4) but the first rating was quite dif-
+
+                                                                                      Rating (out of 5)
+                ferent from the rest – it was a rating of 2 (a mean and                                   3
+
+                horrible rating). The graph plots seven reviewers on the
+                horizontal axis and their ratings on the vertical axis and
+                there is also a horizontal line that represents the mean                                  2
+
+                rating (4.43 as it happens). It should be clear that all of
+                the scores except one lie close to this line. The score of 2
+                is very different and lies some way below the mean. This                                  1
+
+                                                                                                               1           2        3     4     5   6   7
+                score is an example of an outlier – a weird and unusual                                                                 Rater
+
+
+
+
+                our plot object rather than set a single variable as an aesthetic as we did for the histogram
+                (aes(day1)), we set Gender and day1 as variables (aes(Gender, day1)). Having initiated the
+                plot object (I’ve called it festivalBoxplot), we can simply add the boxplot geom as a layer
+                (+ geom_boxplot()) and add some axis labels with the labs() function as we did when we
+                created a histogram. To see the graph we therefore simply execute these two lines of code:
+                festivalBoxplot <- ggplot(festivalData, aes(gender, day1))
+
+                festivalBoxplot + geom_boxplot() + labs(x = "Gender", y = "Hygiene (Day 1 of
+                Festival)")
+
+                  The resulting boxplot is shown in Figure 4.19. It shows a separate boxplot for the men
+                and women in the data. Note that the outlier that we detected in the histogram is shown
+                up as a point on the boxplot (we can also tell that this case was a female). An outlier is an
+                extreme score, so the easiest way to find it is to sort the data:
+                festivalData<-festivalData[order(festivalData$day1),]
+
+
+
+
+04-Field_R-4368-Ch-04.indd 145                                                                                                                              28/02/2012 8:06:22 PM
+

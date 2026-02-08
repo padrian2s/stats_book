@@ -1,0 +1,64 @@
+     202                                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                    The second general procedure is the bootstrap (Efron & Tibshirani, 1993). The idea of
+                                 the bootstrap is really very simple and elegant. The problem that we have is that we don’t
+                                 know the shape of the sampling distribution, but normality in our data allows us to infer
+                                 that the sampling distribution is normal (and hence we can know the probability of a par-
+                                 ticular test statistic occurring). Lack of normality prevents us from knowing the shape of
+                                 the sampling distribution unless we have big samples (but see Jane Superbrain Box 5.1).
+                                 Bootstrapping gets around this problem by estimating the properties of the sampling dis-
+                                 tribution from the sample data. In effect, the sample data are treated as a population from
+                                 which smaller samples (called bootstrap samples) are taken (putting the data back before
+                                 a new case is drawn). The statistic of interest (e.g., the mean) is calculated in each
+                                 sample, and by taking many samples the sampling distribution can be estimated (rather
+                                 like in Figure 2.7). The standard error of the statistic is estimated from the standard devia-
+                                 tion of this sampling distribution created from the bootstrap samples. From this standard
+                                 error, confidence intervals and significance tests can be computed. This is a very neat way
+                                 of getting around the problem of not knowing the shape of the sampling distribution. The
+                                 bootstrap can be used in conjunction with trimmed means and M-estimators. For a fairly
+                                 gentle introduction to the concept of bootstrapping see Wright, London, and Field (2011).
+                                    There are numerous robust tests based on trimmed means, bootstrapping and
+                                 M-estimators described by Rand Wilcox (Figure 5.10) in his definitive text (Wilcox, 2005).
+                                 He has also written functions in R to do these tests (which, when you consider the number
+                                 of tests in his book, is a feat worthy of anyone’s respect and admiration). We cover quite a
+                                 few of these tests in this book.
+                                    There are two ways to access these functions: from a package, and direct from Wilcox’s
+                                 website. The package version of the tests is called WRS (although it is what’s known as a
+                                 beta version, which means it is not complete).14 To access this package in R we need to
+                                 execute:
+                                 install.packages("WRS", repos="http://R-Forge.R-project.org")
+                                 library(WRS)
+
+                                 This is a standard install procedure, but note that we have to include repos=http://R-
+                                 Forge.R-project.org because it is not a full package and this instruction tells R where to
+                                 find the package. This package is not always implemented in the most recent versions of R
+                                 (because it is only a beta) and it is not kept as up to date as Wilcox’s webpage, so although
+                                 we tend to refer to the package, to be consistent with the general ethos of downloading
+                                 packages, you should also consider sourcing the functions from Wilcox’s website. One
+                                 advantage of the website is that he keeps the functions very up to date. To source the func-
+                                 tions from his website, execute:
+                                 source("http://www-rcf.usc.edu/~rwilcox/Rallfun-v14")
+
+                                 This command uses the source() function to access the webpage where Wilcox stores
+                                 the functions (as a text file). Rallfun-v14 is the name of the file (short for ‘R all functions –
+                                 version 14’). Without wishing to state the obvious, you need to be connected to the Internet
+                                 for this command to work. Depending on this book’s shelf-life, it is possible that the name
+                                 of the file might change (most likely to Rallfun-v15 or Rallfun-v16), so if you get an error
+                                 try replacing the v14 at the end with v15 and so on. It’s also possible that Rand might move
+                                 his webpage (http://www-rcf.usc.edu/~rwilcox/) in which case Google him, locate the lat-
+                                 est Rallfun file and replace the URL in the source function above with the new one. Having
+                                 either loaded the package or sources the file from the web, you now have access to all of
+                                 the functions in Wilcox’s book.
+
+
+
+                                 14
+                                    Actually, all of the functions are there, but there is very little documentation about what they do, which is why
+                                 it is only at the ‘beta’ stage rather than being a full release.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 202                                                                                                                            29/02/2012 5:54:16 PM
+

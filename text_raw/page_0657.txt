@@ -1,0 +1,69 @@
+     622                                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 AttractivevsAv:HighvsAv:gender   5.8                                 4.801263 108 1.20802                     0.2297
+                                 UglyvsAv:HighvsAv:gender       -18.5                                 4.801263 108 -3.85315                    0.0002
+                                 AttractivevsAv:DullvsAv:gender 36.2                                  4.801263 108 7.53968                     0.0000
+                                 UglyvsAv:DullvsAv:gender         4.7                                 4.801263 108 0.97891                     0.3298
+                                 Output 14.4
+
+
+
+
+                                  14.6.3.   The main effect of gender 2
+                                 We saw in Output 14.3 that gender did not have a significant overall effect on ratings of the
+                                 dates, c2(1) = 0.002, p = .966. This effect tells us that if we ignore all other variables, male
+                                 participants’ ratings were basically the same as those of female participants.
+
+
+
+                                                                               SELF-TEST
+
+                                                                               ü Using ggplot2 and stat.desc, plot an error bar graph
+                                                                                 and get the means for the main effect of gender.
+
+
+
+
+       FIGURE 14.3
+                                                                100
+       Error bar graph of
+       the main effect of
+       gender
+                                                                          80
+
+
+
+
+                                                    Mean Rating of Date
+                                                                          60
+
+
+
+                                                                          40
+
+
+
+                                                                          20
+
+
+
+                                                                           0
+
+                                                                                      Female                    Male
+                                                                                                  Gender
+
+
+
+
+                                    Output 14.5 is a table of means for the main effect of gender with the associated stand-
+                                 ard errors. This information is plotted in Figure 14.3. It is clear from this graph that
+                                 men and women’s ratings were generally the same when we ignore the other predictors.
+                                 However, remember that because there are significant interactions involving this main
+                                 effect we shouldn’t really interpret it (because the higher-order interactions supersede it).
+
+
+
+
+14-Field_R-4368-Ch-14.indd 622                                                                                                                                  28/02/2012 3:44:10 PM
+

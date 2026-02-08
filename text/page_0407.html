@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Distributia de esantionare a diferentelor si legea sumei variantelor</h2>
+  <p>Pagina deriva eroarea standard a diferentei dintre medii folosind legea sumei variantelor.</p>
+
+  <div class="definition-box">
+    <strong>Legea sumei variantelor:</strong> Varianta diferentei intre doua variabile independente = suma variantelor lor. Varianta distributiei de esantionare = s1²/N1 + s2²/N2.
+  </div>
+  <div class="highlight-box">
+    <strong>Eroarea standard a distributiei de esantionare:</strong> SE populatia 1 = s1/sqrt(N1); SE populatia 2 = s2/sqrt(N2). Varianta esantionarii = SE² = s²/N.
+  </div>
+  <div class="definition-box">
+    <strong>SE a diferentelor:</strong> SE = sqrt(s1²/N1 + s2²/N2). Aceasta este numitorul ecuatiei t cand grupurile au dimensiuni egale.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Eroarea standard a diferentelor se obtine prin legea sumei variantelor: varianta diferentei = suma variantelor individuale. Aceasta formula este valida cand esantioanele sunt independente si au dimensiuni egale. Pentru esantioane inegale, se foloseste varianta pooled.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Proprietatile distributiei de esantionare a diferentelor: (1) este normala, (2) media = diferenta intre mediile populatiilor, (3) abaterea standard (SE) indica cat de variabile sunt diferentele prin sansa. O SE mica = diferente mari sunt neobisnuite.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu trebuie sa calculati SE manual -- R o face automat. Dar intelegerea formulei explica de ce esantioanele mai mari produc teste mai puternice: N mai mare reduce SE, ceea ce face t mai mare.</p>
+    </div>
+  </div>
+</div>

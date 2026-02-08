@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Contrastele setate si descriptive pe combinatii de factori</h2>
+  <p>Pagina continua cu setarea contrastelor si obtinerea descriptivelor pentru fiecare combinatie de factori.</p>
+
+  <div class="highlight-box">
+    <strong>Descriptive pe combinatii</strong>:
+    by(gogglesData$attractiveness, list(gogglesData$alcohol, gogglesData$gender), stat.desc).
+    Rezultate (Output 12.2): mediile confirma datele din Tabelul 12.1.
+    Barbati fara alcool: 66.88; cu 2 pints: 66.88; cu 4 pints: 35.63.
+    Femei fara alcool: 60.63; cu 2 pints: 62.50; cu 4 pints: 57.50.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Testul Levene - Output 12.3</strong>:
+    F(5, 42) = 1.425, p = .235 - nesemnificativ.
+    Concluzie: variantele sunt omogene in cele 6 celule.
+    Presupunerea de omogenitate a variantelor este indeplinita.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Descriptive pe combinatii confirma pattern-ul vizibil in medii: barbatii sunt afectati dramatic de 4 pints (scadere de la 66.88 la 35.63), femeile aproape deloc (scadere de la 60.63 la 57.50). Testul Levene confirma ca putem folosi ANOVA standard (fara correctii robuste).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Descriptive pe combinatii sunt esentiale pentru interpretarea interactiunii. Efectele principale (medii marginale) pot fi inselatoare cand exista interactiune. Mediile pe celule ofera imaginea completa a pattern-ului datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Mereu examinati mediile pe celule, nu doar mediile marginale, cand interpretati o ANOVA factoriala. Mediile marginale ale genului (femei: 60.21, barbati: 56.46) ascund interactiunea: barbatii sunt superiori la 0 si 2 pints dar inferiori la 4 pints.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                          529
+
+
+                  We saw in Chapter 10 that we can specify Bonferroni post hoc tests using the
+                pairwise.t.test() function and Tukey tests using glht(). Refer back to that chapter for details
+                of these functions, but for the present example we could obtain post hoc tests for alcohol
+                by executing either of these commands:
+                pairwise.t.test(gogglesData$attractiveness, gogglesData$alcohol, p.adjust.
+                method = "bonferroni")
+                postHocs<-glht(gogglesModel, linfct = mcp(alcohol = "Tukey"))
+                summary(postHocs)
+                confint(postHocs)
+
+                The resulting post hoc tests are shown in Outputs 12.6 (Bonferroni) and 12.7 (Tukey);
+                they both break down the main effect of alcohol and can be interpreted as if a one-way
+                ANOVA had been conducted on the alcohol variable (i.e., the reported effects for alcohol
+                are collapsed with regard to gender). The Bonferroni and Tukey tests show the same pat-
+                tern of results: when participants had drunk no alcohol or 2 pints of alcohol, they selected
+                equally attractive mates. However, after 4 pints had been consumed, participants selected
+                significantly less attractive mates than after both 2 pints (p < .001) and no alcohol (p <
+                .001). It is interesting to note that the mean attractiveness of partners after no alcohol and
+                2 pints was so similar that the probability of the obtained difference between those means
+                is 1 (i.e., completely probable).
+
+                            Pairwise comparisons using t tests with pooled SD
+                data:       gogglesData$attractiveness and gogglesData$alcohol
+
+                        None    2 Pints
+                2 Pints 1.00000 -
+                4 Pints 0.00024 0.00011
+
+                P value adjustment method: bonferroni
+                Output 12.6
+
+                                 Simultaneous Tests for General Linear Hypotheses
+
+                Multiple Comparisons of Means: Tukey Contrasts
+
+                Fit: aov(formula = attractiveness ~ gender + alcohol + gender:alcohol,
+                    data = gogglesData)
+
+                Linear Hypotheses:
+                                       Estimate Std. Error t value Pr(>|t|)
+                2 Pints - None == 0      0.9375     3.2217   0.291    0.954
+                4 Pints - None == 0    -17.1875     3.2217 -5.335 1.01e-05 ***
+                4 Pints - 2 Pints == 0 -18.1250     3.2217 -5.626 < 1e-05 ***
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                (Adjusted p values reported -- single-step method)
+
+                > confint(postHocs)
+
+                                 Simultaneous Confidence Intervals
+
+                Multiple Comparisons of Means: Tukey Contrasts
+
+                Fit: aov(formula = attractiveness ~ gender + alcohol + gender:alcohol,
+                    data = gogglesData)
+
+
+
+
+12-Field_R-4368-Ch-12.indd 529                                                                                    29/02/2012 6:31:38 PM
+

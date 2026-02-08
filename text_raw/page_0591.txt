@@ -1,0 +1,66 @@
+      556                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+       FIGURE 13.2
+       Partitioning                                                      SST
+       variance for                                                Total Variability
+       repeated-
+       measures ANOVA
+
+
+
+
+                                                                                              SSW
+                                                   Between-Participant
+                                                                                       Within-Participant
+                                                         SSB
+                                                                                           Variability
+
+
+
+
+                                                                                                              SSR
+                                                                            SSM
+                                                                                                      Error (variation not
+                                                                          Effect of
+                                                                                                       explained by the
+                                                                         Experiment
+                                                                                                          experiment)
+
+
+
+
+                                 ANOVA is from where those sums of squares come: in repeated-measures ANOVA the
+                                 model and residual sums of squares are both part of the within-participant variance. Let’s
+                                 have a look at an example.
+                                    I’m a Celebrity, Get Me Out of Here! is a TV show in which celebrities (well, they’re
+                                 not really celebrities as such, more like ex-celebrities), in a pitiful attempt to salvage
+                                 their careers (or just have careers in the first place), go and live in the jungle in Australia
+                                 for a few weeks. During the show these contestants have to do various humiliating and
+                                 degrading tasks to win food for their camp mates. These tasks invariably involve creepy-
+                                 crawlies in places where creepy-crawlies shouldn’t go; for example, you might be locked
+                                 in a coffin full of rats, forced to put your head in a bowl of large spiders, or have eels
+                                 and cockroaches poured onto you. It’s cruel, voyeuristic, gratuitous, car-crash TV,
+                                 and I love it. As a vegetarian, a particular favourite task for me is the bushtucker tri-
+                                 als in which the celebrities have to eat things like live stick insects, witchetty grubs, fish
+                                 eyes and kangaroo testicles/penises. Honestly, seeing a fish eye exploding in someone’s
+                                 mouth forever scars your mental image of them. I’ve often wondered (perhaps a little too
+                                 much) which of the bushtucker foods is the most revolting. Imagine that I tested this by
+                                 getting eight celebrities, and forced them to eat four different animals (the aforementioned
+                                 stick insect, kangaroo testicle, fish eye and witchetty grub) in counterbalanced order. On
+                                 each occasion I measured the time it took the celebrity to retch, in seconds. This is a
+                                 repeated-measures design because every celebrity eats every food. The independent vari-
+                                 able was the type of food eaten and the dependent variable was the time taken to retch.
+                                    The data for this example are in Table 13.2. There were four foods, each eaten by eight
+                                 different celebrities. Their times taken to retch are shown. In addition, the mean amount of
+                                 time to retch for each celebrity is shown in the table (and the variance in the time taken to
+                                 retch), and also the mean time to retch for each item eaten. The total variance in retching
+                                 time will, in part, be caused by the fact that different animals are more or less palatable (the
+                                 manipulation), and will, in part, be caused by the fact that the celebrities themselves will
+                                 differ in their constitution (individual differences).
+
+
+
+
+13-Field_R-4368-Ch-13.indd 556                                                                                                                       29/02/2012 5:50:51 PM
+

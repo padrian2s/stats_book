@@ -1,0 +1,92 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                                                                                                   533
+
+
+                attractive dates than females at all levels of alcohol). There are two general points that we
+                can make from these examples:
+
+                                                   MM   Non-parallel lines on an interaction graph imply significant interactions. However,
+                                                        it’s important to remember that this doesn’t mean that non-parallel lines automati-
+                                                        cally mean that the interaction is significant: whether the interaction is significant
+                                                        will depend on the degree to which the lines are not parallel.
+                                                   MM   If the lines on an interaction graph cross then obviously they are not parallel and this
+                                                        can give away a possible significant interaction. However, contrary to popular belief,
+                                                        it isn’t always the case that if the lines of the interaction graph cross then the interac-
+                                                        tion is significant.
+
+
+                 (a)                                                                                    (b)                                                                               FIGURE 12.14
+                                                                                              Gender                                                                Alcohol Consumption   Bar charts
+                                                    80                                                                                    80                          None
+                                                                                               Male                                                                                       showing
+
+
+
+
+                 Mean Attractiveness of Date (%)                                                        Mean Attractiveness of Date (%)
+                                                                                               Female                                                                 2 Pints
+                                                    70                                                                                    70                          4 Pints
+                                                                                                                                                                                          interactions
+                                                    60                                                                                    60
+                                                                                                                                                                                          between two
+                                                    50                                                                                    50
+                                                                                                                                                                                          variables
+                                                    40                                                                                    40
+
+                                                    30                                                                                    30
+
+                                                    20                                                                                    20
+
+                                                    10                                                                                    10
+
+                                                        0                                                                                  0
+                                                              None          2 Pints        4 Pints                                             Male            Female
+                                                                     Alcohol Consumption                                                              Gender
+
+
+
+
+                 (c)                                                                                    (d)
+
+
+                                                    80                                        Gender                                      80                        Alcohol Consumption
+                                                                                               Male                                                                   None
+
+
+
+
+                 Mean Attractiveness of Date (%)                                                        Mean Attractiveness of Date (%)
+                                                    70                                         Female                                     70                          2 Pints
+                                                                                                                                                                      4 Pints
+                                                    60                                                                                    60
+
+                                                    50                                                                                    50
+
+                                                    40                                                                                    40
+
+                                                    30                                                                                    30
+
+                                                    20                                                                                    20
+
+                                                    10                                                                                    10
+
+                                                        0                                                                                  0
+                                                              None          2 Pints        4 Pints                                             Male            Female
+                                                                     Alcohol Consumption                                                              Gender
+
+
+
+
+                  A further complication is that sometimes people draw bar charts rather than line charts.
+                Figure 12.14 shows some bar charts of interactions between two independent variables.
+                Panels (a) and (b) actually display the data from the example used in this chapter (in fact,
+                why not have a go at plotting them). As you can see, there are two ways to present the
+                same data: panel (a) shows the data when levels of alcohol are placed along the x-axis
+                and different-coloured bars are used to show means for males and females, and panel
+                (b) shows the opposite scenario in which gender is plotted on the x-axis and different
+                colours distinguish the dose of alcohol. Both of these graphs show an interaction effect.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 533                                                                                                                                                             29/02/2012 6:31:39 PM
+

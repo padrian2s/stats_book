@@ -1,0 +1,59 @@
+                CONTENTS                                                                                               xi
+
+
+                                  8.9.3.     Reporting the results                                      355
+                                  What have I discovered about statistics? 1                            355
+                                  R packages used in this chapter                                       356
+                                  R functions used in this chapter                                      356
+                                  Key terms that I’ve discovered                                        356
+                                  Smart Alex’s tasks                                                    357
+                                  Further reading                                                       358
+                                  Interesting real research                                             358
+
+
+                   9 Comparing two means                                                               359
+                         9.1.     What will this chapter tell me? 1                                      359
+                         9.2.     Packages used in this chapter     1                                    360
+                         9.3.     Looking at differences 1                                               360
+                                  9.3.1.	A problem with error bar graphs of repeated-measures designs 1 361
+                                  9.3.2.     Step 1: calculate the mean for each participant 2           364
+                                  9.3.3.     Step 2: calculate the grand mean   2                        364
+                                  9.3.4.     Step 3: calculate the adjustment factor 2                   364
+                                  9.3.5.     Step 4: create adjusted values for each variable 2          365
+                         9.4.     The t-test 1                                                           368
+                                  9.4.1.     Rationale for the t-test 1                                  369
+                                  9.4.2.     The t-test as a general linear model 2                      370
+                                  9.4.3.     Assumptions of the t-test 1                                 372
+                         9.5.     The independent t-test 1                                               372
+                                  9.5.1.     The independent t-test equation explained   1               372
+                                  9.5.2.     Doing the independent t-test 1                              375
+                         9.6.     The dependent t-test 1                                                 386
+                                  9.6.1.     Sampling distributions and the standard error 1             386
+                                  9.6.2.     The dependent t-test equation explained 1                   387
+                                  9.6.3.     Dependent t-tests using R 1                                 388
+                         9.7.     Between groups or repeated measures? 1                                 394
+                                  What have I discovered about statistics? 1                             395
+                                  R packages used in this chapter                                        396
+                                  R functions used in this chapter                                       396
+                                  Key terms that I’ve discovered                                         396
+                                  Smart Alex’s tasks                                                     396
+                                  Further reading                                                        397
+                                  Interesting real research                                              397
+
+                10 Comparing several means: ANOVA (GLM 1)                                              398
+                         10.1.    What will this chapter tell me? 1                                     398
+                         10.2.    The theory behind ANOVA 2                                             399
+                                  10.2.1     Inflated error rates 2                                     399
+                                  10.2.2. Interpreting F 2                                              400
+                                  10.2.3. ANOVA as regression 2                                         400
+                                  10.2.4. Logic of the F-ratio 2                                        405
+                                  10.2.5. Total sum of squares (SST) 2                                  407
+                                  10.2.6. Model sum of squares (SSM) 2                                  409
+                                  10.2.7. Residual sum of squares (SSR) 2                               410
+                                  10.2.8. Mean squares 2                                                411
+
+
+
+
+00-Field_R-4368-Prelims.indd 11                                                                                29/02/2012 5:52:41 PM
+

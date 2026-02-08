@@ -1,0 +1,61 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                          737
+
+
+                   The output of both of these commands is shown in Output 16.9. For mulrank() (left-hand
+                side of Output 16.9) we are given a test statistic for the type of treatment ($test.stat) as well
+                as the corresponding p-value ($p.value). We could conclude that there was no significant
+                main effect of the type of treatment on outcomes of OCD, F = 1.64, p = .168. The numbers
+                under $q.hat tell us the relative effects (i.e., the typical ranks across the combinations of
+                groups in the rows and outcome measures in the columns). We could relabel this grid as:
+                      [Actions] [Thoughts]
+                [CBT] 0.5533333 0.3666667
+                [ BT] 0.3750000 0.5900000
+                [ NT] 0.5716667 0.5433333
+
+                This shows that in the NT groups the ranks were fairly similar for thoughts and actions
+                (0.57 and 0.54). For BT the ranks were lower for actions (0.38) than thoughts (0.59), and
+                for CBT the reverse was true: ranks were lower for thoughts (0.37) than actions (0.55). In
+                other words, CBT affected thoughts more than actions, and BT affected actions more than
+                thoughts. However, the overall effect was not significant.
+                  The output of cmanova() (right-hand side of Output 16.9) tells us much the same things:
+                we get a test statistic ($test.stat), the degrees of freedom ($df) and an associated p-value
+                ($p.value). We could conclude that there was no significant main effect of the type of treat-
+                ment on outcomes of OCD, H(4) = 9.06, p = .060.
+
+
+
+                16.8. Reporting results from MANOVA 2
+                Reporting a MANOVA is much like reporting an ANOVA. As you can see in Output 16.5,
+                the multivariate tests are converted into approximate Fs, and people often just report these
+                Fs just as they would for ANOVA (i.e., they give details of the F-ratio and the degrees
+                of freedom from which it was calculated). For our effect of group, we would report the
+                hypothesis df and the error df. Therefore, we could report these analyses as:
+                     There was a significant effect of therapy on the number of obsessive thoughts and
+                      behaviours, F(4, 54) = 2.56, p < .05.
+
+                  However, in my opinion, the multivariate test statistic should be quoted as well. There
+                are four different multivariate tests reported in Output 16.5; I’ll report each one in turn
+                (note that the degrees of freedom and value of F change), but in reality you would just
+                report one of the four:
+
+                     Using Pillai’s trace, there was a significant effect of therapy on the number of obses-
+                      sive thoughts and behaviours, V = 0.32, F(4, 54) = 2.56, p < .05.
+                     Using Wilks’s lambda statistic, there was a significant effect of therapy on the number
+                      of obsessive thoughts and behaviours, Λ = 0.70, F(4, 52) = 2.56, p < .05.
+                     Using Hotelling’s trace statistic, there was not a significant effect of therapy on the
+                      number of obsessive thoughts and behaviours, T = 0.41, F(4, 50) = 2.55, p > .05.
+                     Using Roy’s largest root, there was a significant effect of therapy on the number of
+                      obsessive thoughts and behaviours, Θ = 0.35, F(2, 27) = 4.52, p < .05.
+
+                We can also report the follow-up ANOVAs in the usual way (see Output 16.6):
+
+                     Using Pillai’s trace, there was a significant effect of therapy on the number of obsessive
+                      thoughts and behaviours, V = 0.32, F(4, 54) = 2.56, p < .05. However, separate uni-
+                      variate ANOVAs on the outcome variables revealed non-significant treatment effects on
+                      obsessive thoughts, F(2, 27) = 2.15, p > .05, and behaviours, F(2, 27) = 2.77, p > .05.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 737                                                                                      29/02/2012 6:33:47 PM
+

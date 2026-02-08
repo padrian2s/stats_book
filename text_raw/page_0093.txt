@@ -1,0 +1,61 @@
+       58                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                effect) and 1 (a perfect effect).12 However, there are situations in which d may be favoured;
+                                for example, when group sizes are very discrepant r can be quite biased compared to d
+                                (McGrath & Meyer, 2006).
+                                   Effect sizes are useful because they provide an objective measure of the importance of an
+                                effect. So, it doesn’t matter what effect you’re looking for, what variables have been measured,
+                                or how those variables have been measured – we know that a correlation coefficient of 0 means
+                                there is no effect, and a value of 1 means that there is a perfect effect. Cohen (1988, 1992) has
+                                also made some widely used suggestions about what constitutes a large or small effect:
+
+                                      MM   r = .10 (small effect): In this case the effect explains 1% of the total variance.
+                                      MM   r = .30 (medium effect): The effect accounts for 9% of the total variance.
+                                      MM   r = .50 (large effect): The effect accounts for 25% of the variance.
+
+                                   It’s worth bearing in mind that r is not measured on a linear scale, so an effect with r = .6
+                                isn’t twice as big as one with r = .3. Although these guidelines can be a useful rule of thumb
+                                to assess the importance of an effect (regardless of the significance of the test statistic), it is
+                                worth remembering that these ‘canned’ effect sizes are no substitute for evaluating an effect size
+                                within the context of the research domain where it is being used (Baguley, 2004; Lenth, 2001).
+                                   A final thing to mention is that when we calculate effect sizes we calculate them for a
+                                given sample. When we looked at means in a sample we saw that we used them to draw
+                                inferences about the mean of the entire population (which is the value in which we’re actu-
+                                ally interested). The same is true of effect sizes: the size of the effect in the population is the
+                                value in which we’re interested, but because we don’t have access to this value, we use the
+                                effect size in the sample to estimate the likely size of the effect in the population. We can also
+                                combine effect sizes from different studies researching the same question to get better esti-
+                                mates of the population effect sizes. This is called meta-analysis – see Field (2001, 2005b).
+
+
+
+                                     2.6.5. Statistical power 2
+                                Effect sizes are an invaluable way to express the importance of a research finding. The effect
+                                size in a population is intrinsically linked to three other statistical properties: (1) the sample
+                                size on which the sample effect size is based; (2) the probability level at which we will accept
+                                an effect as being statistically significant (the α-level); and (3) the ability of a test to detect an
+                                effect of that size (known as the statistical power, not to be confused with statistical powder,
+                                which is an illegal substance that makes you understand statistics better). As such, once we
+                                know three of these properties, then we can always calculate the remaining one. It will also
+                                depend on whether the test is a one- or two-tailed test (see section 2.6.2). Typically, in psychol-
+                                ogy we use an α-level of .05 (see earlier) so we know this value already. The power of a test is
+                                the probability that a given test will find an effect assuming that one exists in the population.
+                                If you think back you might recall that we’ve already come across the probability of failing to
+                                detect an effect when one genuinely exists (β, the probability of a Type II error). It follows that
+                                the probability of detecting an effect if one exists must be the opposite of the probability of not
+                                detecting that effect (i.e., 1 −β). I’ve also mentioned that Cohen (1988, 1992) suggests that
+                                we would hope to have a .2 probability of failing to detect a genuine effect, and so the cor-
+                                responding level of power that he recommended was 1 − .2, or .8. We should aim to achieve
+                                a power of .8, or an 80% chance of detecting an effect if one genuinely exists. The effect size
+                                in the population can be estimated from the effect size in the sample, and the sample size is
+                                12
+                                  The correlation coefficient can also be negative (but not below –1), which is useful when we’re measuring a rela-
+                                tionship between two variables because the sign of r tells us about the direction of the relationship, but in experi-
+                                mental research the sign of r merely reflects the way in which the experimenter coded their groups (see Chapter 6).
+
+
+
+
+02-Field_R-4368-Ch-02.indd 58                                                                                                                             29/02/2012 3:36:31 PM
+

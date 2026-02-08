@@ -1,0 +1,60 @@
+     238                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 calculated took account not only of the effect of revision on exam performance, but also
+                                 of the effect of revision on anxiety. If we were to calculate the semi-partial correlation for
+                                 the same data, then this would control for only the effect of revision on exam performance
+                                 (the effect of revision on exam anxiety is ignored). Partial correlations are most useful for
+                                 looking at the unique relationship between two variables when other variables are ruled
+                                 out. Semi-partial correlations are, therefore, useful when trying to explain the variance in
+                                 one particular variable (an outcome) from a set of predictor variables. (Bear this in mind
+                                 when you read Chapter 7.)
+
+
+
+
+                                 CRAMMING SAM’S TIPS                          Partial and semi-partial correlation
+
+
+           · A partial correlation quantifies the relationship between two variables while controlling for the effects of a third variable on
+             both variables in the original correlation.
+           · A semi-partial correlation quantifies the relationship between two variables while controlling for the effects of a third variable
+             on only one of the variables in the original correlation.
+
+
+
+
+                                 6.7. Comparing correlations 3
+                                  6.7.1. Comparing independent r s 3
+                                 Sometimes we want to know whether one correlation coefficient is bigger than another.
+                                 For example, when we looked at the effect of exam anxiety on exam performance, we
+                                 might have been interested to know whether this correlation was different in men and
+                                 women. We could compute the correlation in these two samples, but then how would we
+                                 assess whether the difference was meaningful?
+
+
+                                                                SELF-TEST
+
+                                                                ü Use the subset() function to compute the correlation
+                                                                  coefficient between exam anxiety and exam
+                                                                  performance in men and women.
+
+
+                                    If we did this, we would find that the correlations were rMale = –.506 and rFemale = –.381.
+                                 These two samples are independent; that is, they contain different entities. To compare
+                                 these correlations we can again use what we discovered in section 6.3.3 to convert these
+                                 coefficients to zr (just to remind you, we do this because it makes the sampling distribution
+                                 normal and, therefore, we know the standard error). If we do the conversion, then we get
+                                 zr (males) = –.557 and zr (females) = –.401. We can calculate a z-score of the differences
+                                 between these correlations as:
+                                                         zr1 − zr2
+                                    zDifference =
+                                                      1              1                                                                            (6.11)
+                                                           +
+                                                    N1 − 3       N2 − 3
+
+
+
+
+06-Field_R-4368-Ch-06.indd 238                                                                                                                          28/02/2012 6:03:29 PM
+

@@ -1,0 +1,58 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                     829
+
+
+
+                18.7. Several categorical variables:
+                loglinear analysis 3
+                So far we’ve looked at situations in which there are only two categorical variables. However,
+                often we want to analyse more complex contingency tables in which there are three or more
+                variables. For example, what about if we took the example we’ve just used but also collected
+                data from a sample of 70 dogs? We might want to compare the behaviour in dogs to that in
+                cats. We would now have three variables: Animal (dog or cat), Training (food as reward or
+                affection as reward) and Dance (did they dance or not?). This couldn’t be analysed with the
+                Pearson chi-square and instead has to be analysed with a technique called loglinear analysis.
+
+
+
+                  18.7.1.   Chi-square as regression 4
+                To begin with, let’s have a look at how our simple chi-square example can be expressed
+                as a regression model. Although we already know about as much as we need to about the
+                chi-square test, if we want to understand more complex situations life becomes consider-
+                ably easier if we consider our model as a general linear model (i.e., regression). All of the
+                general linear models we’ve considered in this book take the general form of:
+
+                    outcomei = (mod el) + errori
+
+                For example, when we encountered multiple regression in Chapter 7 we saw that this
+                model was written as (see equation (7.9)):
+
+                    Yi = (b0 + b1 X1i + b2 X 2i + … + bn X ni ) + εi
+
+                Also, when we came across one-way ANOVA, we adapted this regression model to concep-
+                tualize our Viagra example, as (see equation (10.2)):
+
+                    libidoi = b0 + b2 high i + b1 low i + εi
+
+                   The t-test was conceptualized in a similar way. In all cases the same basic equation is used;
+                it’s just the complexity of the model that changes. With categorical data we can use the same
+                model in much the same way as with regression to produce a linear model. In our current
+                example we have two categorical variables: Training (food or affection) and Dance (yes
+                they did dance or no they didn’t dance). Both variables have two categories and so we can
+                represent each one with a single dummy variable (see section 7.12.1) in which one category
+                is coded as 0 and the other as 1. So for training, we could code ‘food’ as 0 and ‘affection’
+                as 1, and we could code the dancing variable as 0 for ‘yes’ and 1 for ‘no’ (see Table 18.2).
+
+                Table 18.2       Coding scheme for dancing cats
+
+                                                     Dummy             Dummy
+                 Training          Dance            (Training)         (Dance)   Interaction     Frequency
+                 Food              Yes                   0                0           0               28
+                 Food              No                    0                1           0               10
+                 Affection         Yes                   1                0           0               48
+                 Affection         No                    1                1           1               114
+
+
+
+
+18-Field_R-4368-Ch-18.indd 829                                                                                     29/02/2012 6:39:47 PM
+

@@ -1,0 +1,58 @@
+     686                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  15.6.9.   Writing and interpreting the results 1
+                                 For the Kruskal–Wallis test, we need only report the test statistic (which, as we saw earlier,
+                                 is denoted by H), its degrees of freedom and its significance. So, we could report something
+                                 like:
+
+                                   ✓ Sperm counts were significantly affected by eating soya meals, H(3) = 8.66, p = .034.
+
+                                 However, we need to report the follow-up tests as well (including their effect sizes):
+
+                                   ✓ Sperm counts were significantly affected by eating soya meals, H(3) = 8.66, p = .034.
+                                     Focused comparisons of the mean ranks between groups showed that sperm counts
+                                     were not significantly different when one soya meal (difference = 2.2 ) or four soya
+                                     meals (difference = 2.2) were eaten per week compared to none. However, when
+                                     seven soya meals were eaten per week sperm counts were significantly lower than
+                                     when no soya was eaten (difference = 19). In all cases, the critical difference (α = .05
+                                     corrected for the number of tests) was 15.64. We can conclude that if soya is eaten
+                                     every day it significantly reduces sperm counts compared to eating none; however,
+                                     eating soya less frequently than every day has no significant effect on sperm counts
+                                     (‘phew!’ says the vegetarian man!).
+
+                                 We might also want to report our trend:
+
+                                   ✓ Jonckheere’s test revealed a significant trend in the data: as more soya was eaten, the
+                                     median sperm count decreased, J = 912, p = .013.
+
+
+
+
+                                 CRAMMING SAM’S TIPS                          The Kruskal–Wallis test
+
+
+            • The Kruskal–Wallis test compares several conditions when different participants take part in each condition and the resulting
+              data violate an assumption of one-way independent ANOVA.
+            • Look at the p-value. If the value is less than .05 then the groups are significantly different.
+            • You can follow up the main analysis with post hoc tests (ideally, focused ones). If the column labelled difference in the output
+              says ‘true’ then the groups differ significantly.
+            • If you predict that the means will increase or decrease across your groups in a certain order then do Jonckheere’s trend test.
+            • Report the H-statistic, the degrees of freedom and the significance value for the main analysis. Also report the medians and
+              their corresponding ranges (or draw a boxplot).
+
+
+
+
+                                 15.7. Differences between several
+                                 related groups: Friedman’s ANOVA 1
+                                 In Chapter 13 we discovered a technique called one-way related ANOVA that could be used
+                                 to test for differences between several related groups. Although, as we’ve seen, robust versions
+
+
+
+
+15-Field_R-4368-Ch-15.indd 686                                                                                                                         29/02/2012 6:32:49 PM
+

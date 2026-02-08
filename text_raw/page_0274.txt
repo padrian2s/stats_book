@@ -1,0 +1,63 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                239
+
+
+                   We had 52 men and 51 women so we would get:
+
+                                     −.557 − ( −.401)       −.156
+                     zDifference =                      =         = − 0.768
+                                         1   1              0.203
+                                           +
+                                         49 48
+
+                We can look up this value of z (0.768; we can ignore the minus sign) in the table for the
+                normal distribution in the Appendix and get the one-tailed probability from the column
+                labelled ‘Smaller Portion’. In this case the value is .221. To get the two-tailed probability
+                we simply multiply the one-tailed probability value by 2, which gives us .442. As such the
+                correlation between exam anxiety and exam performance is not significantly different in
+                men and women (see Oliver Twisted for how to do this using R).
+
+
+
+
+                                     OLIVER TWISTED                  ‘These equations are rubbish,’ says Oliver, ‘they’re too confusing and I
+                                                                     hate them. Can’t we get R to do it for us while we check Facebook?’
+                                     Please Sir, can I               Well, no, you can’t. Except you sort of can by writing your own function.
+                                     have some more …                ‘Write my own function!!’ screams Oliver whilst trying to ram his computer
+                                     functions?                      keyboard into his mouth. ‘You’ve got to be joking, you steaming dog
+                                                                     colon, I can barely write my own name.’ Luckily for you Oliver, I’ve done
+                                                                     it for you. To find out more, read the additional material for this chap-
+                                                                     ter on the companion website. Or check Facebook, the choice is yours.
+
+
+
+
+                  6.7.2.   Comparing dependent r s 3
+                If you want to compare correlation coefficients that come from the same entities then
+                things are a little more complicated. You can use a t-statistic to test whether a difference
+                between two dependent correlations from the same sample is significant. For example,
+                in our exam anxiety data we might want to see whether the relationship between exam
+                anxiety (x) and exam performance (y) is stronger than the relationship between revision
+                (z) and exam performance. To calculate this, all we need are the three rs that quantify the
+                relationships between these variables: rxy, the relationship between exam anxiety and exam
+                performance (–.441); rzy, the relationship between revision and exam performance (.397);
+                and rxz, the relationship between exam anxiety and revision (–.709). The t-statistic is com-
+                puted as (Chen & Popovich, 2002):
+
+                                                          (n − 3)(1 + rxz )
+                    tDifference = (rxy − rzy )          2     2     2                                                (6.12)
+                                                 2(1 − rxy − rxz − rzy + 2rxy rxz rzy
+
+                Admittedly that equation looks hideous, but really it’s not too bad: it just uses the three
+                correlation coefficients and the sample size N.
+                  Put in the numbers from the exam anxiety example (N was 103) and you should end up
+                with:
+
+                                                            29.1
+                    tDifference = ( −.838)                                     = −5.09
+                                             2(1 − .194 − .503 − .158 + 0.248)
+
+
+
+
+06-Field_R-4368-Ch-06.indd 239                                                                                                        28/02/2012 6:03:30 PM
+

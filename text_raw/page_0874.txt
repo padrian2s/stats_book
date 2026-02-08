@@ -1,0 +1,64 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                 839
+
+
+                To create the separate dataframes for cats and dogs, we execute:
+                justCats = subset(catsDogs, Animal=="Cat")
+                justDogs = subset(catsDogs, Animal=="Dog")
+
+                The first command creates a dataframe called justCats which is based on the whole
+                dataframe (catsDogs) but includes only cases for which the variable Animal is exactly equal
+                to the word ‘Cat’. The second command does much the same but selects only dogs.
+                  Having created these two new dataframes, we can use the CrossTable() command to
+                generate contingency tables for each of them by executing:
+                CrossTable(justCats$Training, justCats$Dance, sresid = TRUE, prop.t = FALSE,
+                prop.c = FALSE, prop.chisq = FALSE, format = "SPSS")
+                CrossTable(justDogs$Training, justDogs$Dance, sresid = TRUE, prop.t = FALSE,
+                prop.c = FALSE, prop.chisq = FALSE, format = "SPSS")
+
+                These commands produce a contingency table of the variables Training and Dance for cats
+                (first command) and dogs (second command). These commands probably look quite long,
+                but this is only because we have asked to suppress the total proportions (prop.t = FALSE),
+                the column proportions (prop.c = FALSE) and chi-square proportions (prop.chisq = FALSE),
+                so that they don’t appear in the output (see R’s Souls’ Tip 18.2). We have also asked for
+                standardized residuals (sresid = TRUE in combination with format = “SPSS”) because these
+                might come in handy for interpretation.
+
+                   Cell Contents
+                |-------------------------|
+                |                   Count |
+                |             Row Percent |
+                |            Std Residual |
+                |-------------------------|
+
+                Total Observations in Table:             200
+
+                                    | justCats$Dance
+                  justCats$Training |       No |        Yes | Row Total |
+                --------------------|-----------|-----------|-----------|
+                Affection as Reward |      114 |         48 |      162 |
+                                    |   70.370% |    29.630% |  81.000% |
+                                    |    1.353 |     -1.728 |           |
+                --------------------|-----------|-----------|-----------|
+                     Food as Reward |       10 |         28 |       38 |
+                                    |   26.316% |    73.684% |  19.000% |
+                                    |   -2.794 |      3.568 |           |
+                --------------------|-----------|-----------|-----------|
+                       Column Total |      124 |         76 |      200 |
+                --------------------|-----------|-----------|-----------|
+                Output 18.5
+
+                  The crosstabulation table produced by the CrossTable() function contains the number of
+                cases that fall into each combination of categories. The first table (Output 18.5) contains
+                the information for cats and is the same information as in Output 18.3, because the data
+                are the same (we just added some dogs to the data). Output 18.6 shows the frequencies
+                for the dogs; we can summarize the data in a similar way as we did for the cats. In total 49
+                dogs danced and of these 20 were trained using food and 29 were trained with affection.
+                Further, 21 dogs didn’t dance at all. In summary, a lot more dogs danced than didn’t. Of
+                those that had affection as a reward, 80.56% danced compared to 19.44% that didn’t, but
+                for those rewarded with food only 58.82% danced compared to 41.18% that didn’t. In
+
+
+
+
+18-Field_R-4368-Ch-18.indd 839                                                                                 29/02/2012 6:39:57 PM
+

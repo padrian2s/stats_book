@@ -1,0 +1,59 @@
+     898                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                  We can add a covariance structure to the model using the update() function to create a new
+                                  model (called ARModel) which is identical to the previous model (timeRS) but adds in a
+                                  first-order autoregressive covariance structure:
+                                  ARModel<-update(timeRS, correlation = corAR1(0, form = ~Time|Person))
+
+                                  Note that we have used correlation = corAR1(0, form = ~Time|Person). We could have used
+                                  the default setting, which would be to use correlation = corAR1(), but this would include
+                                  only the random intercept (it would be the same as specifying correlation = corAR1(0, form
+                                  = ~1|Person).
+
+
+
+
+                                                                        You should be able to extend this basic logic to understand
+                                                                        third- and fourth-order autoregressive models. In these
+                                                                        models, residuals are assumed not to correlate; in other
+                                                                        words, errors at one time point are not believed to correlate
+                                                                        with errors at another time point. The data themselves cor-
+                                                                        relate at different time points, but the errors don’t.
+                                                                            However, we might want to assume that the residuals
+                     JANE SUPERBRAIN 19.1                               also correlate over time. In other words, our data at time
+                                                                        t can be predicted not just from the data at the previous
+                       Autoregressive and moving                        time point but also the error at previous time points. This
+                           average models 4                             is known as a moving average (MA) model. Like AR mod-
+                                                                        els, a first-order moving average model factors in residu-
+        Autoregressive models (AR) are very difficult to under-         als at the current time point (et) and also residuals from
+        stand. I do not really understand them, and I doubt I ever      the previous time point (et−1). A second-order MA model
+        will. Imagine that we have a time series (Yt) and we adjust     would factor in residuals for the current time point, the
+                                                –
+        this by subtracting the mean (yt = Yt-Y ). The t in these       previous time point, and two points back in time (et−2),
+        equations just represents different points in time. As far      and so on. So, for example, if we had an AR(1) and MA(1)
+        as I can gather, if we have a first-order autoregressive        our model becomes:
+        model, AR(1), then we predict these adjusted values from
+        the adjusted values at the previous time point (i.e., t − 1).      yt = - a1 yt–1 + et+ c1et–1
+        We can use a standard linear model to do this:
+                                                                        Note that this is the same as the AR(1) model except that
+            yt = - a1 yt–1 + et                                         there is an extra term representing the error from the previ-
+                                                                        ous time point, et−1, which is multiplied by c1, a coefficient
+        The −a is known as the lag or autoregressive coefficient,       representing the first-order moving average. Models that
+        and et is the residual or error at time t. You can hopefully    combine autoregressive and moving average models are
+        see that this is a simple linear model in which values at       known as ARMA models. ARMA models have two param-
+        one time are predicted from values at a previous time           eters: p defines the order of the autoregressive part of the
+        (the word autoregressive reflects the fact that values are      model, q specifies the order of the moving average part
+        predicted from themselves).                                     of the model. In both cases 1 = first-order, 2 = second-
+           A second-order autoregressive model. AR(2), is much          order and so on. Therefore, ARMA(p = 2, q = 1) would be a
+        the same except that we’re interested not just in the previ-    second-order autoregressive model with a first-order mov-
+        ous time point, but in the previous two time points. The        ing average, ARMA(p = 2, q = 2) would be a second-order
+        model simply expands to include this extra time point:          autoregressive model with a second-order moving aver-
+                                                                        age. Hopefully you get the general gist because my brain is
+            yt = - a1 yt–1 - a2 yt–2+ et                                literally about to explode all over my screen.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 898                                                                                                                  29/02/2012 6:00:45 PM
+

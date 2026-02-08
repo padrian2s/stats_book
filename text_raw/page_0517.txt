@@ -1,0 +1,72 @@
+     482                                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Linear Hypotheses:
+                                                                                Estimate lwr     upr
+                                 Low Dose - Placebo == 0                         1.7857 -0.3255 3.8968
+                                 High Dose - Placebo == 0                        2.2249   0.2294 4.2204
+                                 High Dose - Low Dose == 0                       0.4392 -1.5772 2.4556
+                                 Output 11.7
+
+
+
+
+                                      11.4.12.   Plots in ANCOVA 2
+                                 We saw in the previous chapter that the aov() function automatically generates some plots
+                                 that we can use to test the assumptions. We can see these graphs by executing:
+                                 plots(viagraModel)
+
+                                 The results are in Figure 11.6. You will actually see four graphs, but the first two are the
+                                 most important. The first graph (on the left of the figure) can be used for testing homoge-
+                                 neity of variance. We encountered this kind of plot in Chapter 7: if it has a funnel shape
+                                 then we’re in trouble. The plot we have does show funnelling (the spread of scores is wider
+                                 at some points than at others), which implies that the residuals might be heteroscedastic
+                                 (a bad thing). The second plot (on the right) is a Q-Q plot (see Chapter 5), which tells us
+                                 about the normality of residuals in the model. We want our residuals to be normally dis-
+                                 tributed, which means that the dots on the graph should hover around the diagonal line.
+                                 On ours, it looks like the diagonal line has not washed for several weeks and the dots are
+                                 running away from the smell. Again, this is not good news for the model. These plots sug-
+                                 gest that a robust version of ANCOVA might be in order.
+
+
+
+       FIGURE 11.6                                        Residuals vs Fitted                                                             Normal Q-Q
+       Plots of an                                                                                                  3                                                      18
+                                                                       18
+       ANCOVA model                          4                                                                                                                      29
+                                                                       29
+
+
+
+
+                                                                                           Standardized residuals
+                                                                                                                    2
+                                             2
+
+
+                                 Residuals
+                                                                                                                    1
+
+                                             0
+                                                                                                                    0
+
+                                         −2                                                                         −1
+                                                                                19
+                                         −4                                                                         −2   19
+                                                      3          4          5         6                                  −2         −1           0            1           2
+                                                            Fitted values                                                        Theoretical Quantiles
+                                                 aov(libido ~ partnerLibido + dose)                                       aov(libido ~ partnerLibido + dose)
+
+
+
+
+                                      11.4.13.   Some final remarks 2
+                                 This example illustrates how ANCOVA can help us to exert stricter experimental control
+                                 by taking account of confounding variables to give us a ‘purer’ measure of effect of the
+                                 experimental manipulation.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 482                                                                                                                                             28/02/2012 3:37:03 PM
+

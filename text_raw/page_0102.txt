@@ -1,0 +1,37 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                           67
+
+
+
+                  3.3.1.   The main windows in R 1
+                There are three windows that you will use in R. The main window is called the console
+                (Figure 3.4) and it is where you can both type commands and see the results of executing
+                these commands (in other words, see the output of your analysis). Rather than writing
+                commands directly into the console you can also write them in a separate window (known
+                as the editor window). Working with this window has the advantage that you can save col-
+                lections of commands as a file that you can reuse at another point in time (perhaps to rerun
+                the analysis, or to run a similar analysis on a different set of data). I generally tend to work
+                in this way rather than typing commands into the console because it makes sense to me
+                to save my work in case I need to replicate it, and as you do more analyses you begin to
+                have a repository of R commands that you can quickly adapt when running a new analysis.
+                Ultimately you have to do what works for you. Finally, if you produce any graphics or
+                graphs they will appear in the graphics window (this window is labelled quartz in MacOS).
+
+
+                                                                                                                   FIGURE 3.4
+                                                                                                                   Getting R started
+
+
+
+
+                  3.3.2.   Menus in R 1
+                Once R is up and running you’ll notice a menu bar similar to the ones you might have seen
+                in other programs. Figure 3.4 shows the console window and the menu bar associated with
+                this window. There are some subtle differences between Windows and MacOS versions of
+                R and we will look at each version in the following two sections. At this stage, simply note
+                that there are several menus at the top of the screen (e.g.,         ) that can be activated
+
+
+
+
+03-Field_R-4368-Ch-03.indd 67                                                                                             28/02/2012 3:24:30 PM
+

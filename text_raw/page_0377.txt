@@ -1,0 +1,63 @@
+     342                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 8.2   How to report logistic regression
+
+                                                               B (SE)                    95% CI for odds ratio
+                                                                                 Lower         Odds ratio                    Upper
+                                  Included
+                                     Constant                  −0.29
+                                                                (0.27)
+                                     Intervention                1.23*
+                                                                                  1.56              3.42                       7.48
+                                                                (0.40)
+
+                                 Note. R2= .06 (Hosmer–Lemeshow), .08 (Cox–Snell), .11 (Nagelkerke). Model χ2(1) = 9.93,
+                                 p < .01. * p < .01.
+
+
+
+                                 8.8. Testing assumptions: another example 2
+                                This example was originally inspired by events in the soccer World Cup of 1998 (a long
+                                time ago now, but such crushing disappointments are not easily forgotten). Unfortunately
+                                for me (being an Englishman), I was subjected to watching England get knocked out of the
+                                competition by losing a penalty shootout. Reassuringly, six years later I watched England
+                                get knocked out of the European Championship in another penalty shootout. Even
+                                more reassuring, a few years after that I saw them fail to even qualify for the European
+                                Championship (not a penalty shootout this time, just playing like cretins).
+                                                  Now, if I were the England coach, I’d probably shoot the spoilt overpaid
+                                               prima donnas, or I might be interested in finding out what factors predict
+                    Why do the England
+                    football team always
+                                               whether or not a player will score a penalty. Those of you who hate soccer can
+                      miss penalties?          read this example as being factors that predict success in a free throw in bas-
+                                               ketball or netball, a penalty in hockey or a penalty kick in rugby or field goal in
+                                               American football. Now, this research question is perfect for logistic regression
+                                               because our outcome variable is a dichotomy: a penalty can be either scored
+                                               or missed. Imagine that past research (Eriksson, Beckham, & Vassell, 2004;
+                                               Hoddle, Batty, & Ince, 1998) had shown that there are two factors that reli-
+                                               ably predict whether a penalty kick will be missed or scored. The first factor
+                                               is whether the player taking the kick is a worrier (this factor can be measured
+                                               using a measure such as the Penn State Worry Questionnaire, PSWQ). The sec-
+                                ond factor is the player’s past success rate at scoring (so whether the player has a good track
+                                record of scoring penalty kicks). It is fairly well accepted that anxiety has detrimental effects
+                                on the performance of a variety of tasks and so it was also predicted that state anxiety might
+                                be able to account for some of the unexplained variance in penalty success.
+                                   This example is a classic case of building on a well-established model, because two predic-
+                                tors are already known and we want to test the effect of a new one. So, 75 soccer players
+                                were selected at random and before taking a penalty kick in a competition they were given a
+                                state anxiety questionnaire to complete (to assess anxiety before the kick was taken). These
+                                players were also asked to complete the PSWQ to give a measure of how much they worried
+                                about things generally, and their past success rate was obtained from a database. Finally, a
+                                note was made of whether the penalty was scored or missed. The data can be found in the
+                                file penalty.dat, which contains four variables – each in a separate column:
+                                    MM   Scored: This variable is our outcome and it is coded such that 0 = penalty missed and
+                                         1 = penalty scored.
+                                    MM   PSWQ: This variable is the first predictor variable and it gives us a measure of the
+                                         degree to which a player worries.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 342                                                                                                              29/02/2012 6:18:06 PM
+

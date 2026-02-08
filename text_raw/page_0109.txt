@@ -1,0 +1,61 @@
+       74                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                metallica<-c("Lars","James","Jason","Kirk")
+
+                                  Now we have created an object called ‘metallica’ we can do things with it. First, we can
+                                have a look at its contents by typing ‘metallica’ (or ‘print(metallica)’ works too) into the
+                                command line and hitting the return key:
+                                metallica
+
+                                The contents of the object ‘metallica’ will be displayed in the console window. Throughout
+                                the book we display output as follows:
+                                [1] "Lars" "James" "Jason" "Kirk"
+
+                                Note that R has printed into the console the contents of the object ‘metallica’, and the
+                                contents are simply the four band members’ names. You need to be very careful when
+                                you type commands and create objects in R, because it is case sensitive (see R’s Souls’
+                                Tip 3.3).
+
+
+
+
+                           R’s Souls’ Tip 3.3             R is case sensitive 1
+
+
+            R is case sensitive, which means that if the same things are written in upper or lower case, R thinks that they
+            are completely different things. For example, we created a variable called metallica; if we asked to see the con-
+            tents of Metallica (note the capital M), R would tell us that this object didn’t exist. If we wanted to completely
+            confuse ourselves we could actually create a variable called Metallica (with a capital M) and put different data
+            into it than in the variable metallica (with a small m), and R would have no problem with us doing so. As far
+            as R is concerned, metallica and Metallica are as different to each other as variables called earwax and
+            doseOfBellendium.
+                This case sensitivity can create problems if you don’t pay attention. Functions are generally lower case so you
+            just need to avoid accidentally using capitals, but every so often you find a function that has a capital letter (such
+            as as.Date() used in this chapter) and you need to make sure you have typed it correctly. For example, if you want
+            to use the function data.frame() but type data.Frame() or Data.Frame() you will get an error. If you get an error,
+            check that you have typed any functions or variable names exactly as they should be.
+
+
+
+
+                                  We can do other things with our newly created object too. The Metallica fans amongst
+                                you will probably be furious at me for listing the pre 2001 line up of the band. In 2001
+                                bassist Jason Newstead left the band and was replaced by Rob Trujillo. Even as I type, there
+                                are hoards of Metallica fans with precognition about the contents of this book queuing
+                                outside my house and they have dubbed me unforgiven. Personally I’m a big fan of Rob
+                                Trujillo, he’s given the band a solid kick up the backside, and so let’s put him in his rightful
+                                place in the band. We currently have a ‘metallica’ object that contains Jason. First we can
+                                change our object to eject Jason (harsh, I know). To get rid of Jason in R we can use this
+                                command:
+                                metallica<-metallica[metallica != "Jason"]
+
+                                This just means that we’re re-creating the object ‘metallica’, the ‘<-’ means that ‘we’re
+                                creating it from’ and our function is metallica[metallica != “Jason”] which means ‘use the
+                                object metallica, but get rid of (!=) Jason’. A simple line of text and Jason is gone, which
+
+
+
+
+03-Field_R-4368-Ch-03.indd 74                                                                                                                 28/02/2012 3:24:32 PM
+

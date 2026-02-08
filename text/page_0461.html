@@ -1,0 +1,40 @@
+<div class="page-content">
+  <h2>Contraste standard disponibile in R</h2>
+  <p>Pagina prezinta contrastele standard disponibile in R prin functia contrasts() si explica ce comparatii face fiecare tip.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 10.6 - Contraste standard in R</strong>:
+    Dummy (default): Fiecare categorie vs. prima categorie;
+    contr.treatment(): Fiecare categorie vs. o categorie de baza definita de utilizator;
+    contr.SAS(): Fiecare categorie vs. ultima categorie;
+    contr.helmert(): Fiecare categorie vs. media efectelor tuturor categoriilor ulterioare.
+  </div>
+
+  <div class="definition-box">
+    <strong>contr.treatment()</strong>: Codare de tratament. Compara fiecare nivel cu un nivel de referinta ales. Este similara cu codarea dummy standard. Non-ortogonala.
+  </div>
+
+  <div class="definition-box">
+    <strong>contr.helmert()</strong>: Contraste Helmert. Fiecare categorie (exceptand ultima) este comparata cu media tuturor categoriilor ulterioare. Ortogonale.
+  </div>
+
+  <div class="definition-box">
+    <strong>contr.SAS()</strong>: Stil SAS. Fiecare categorie este comparata cu ultima categorie (utila cand ultimul nivel este controlul).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R ofera mai multe scheme de codare predefinite. Codarea implicita (treatment) compara fiecare grup cu un grup de referinta. Contrastele Helmert sunt ortogonale si utile cand ordinea categoriilor are sens. Aceste scheme sunt disponibile prin functia contrasts() si pot fi aplicate oricarui model liniar.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Unele contraste standard sunt ortogonale (Helmert), altele nu (treatment, SAS). Contrastele treatment sunt identice cu codarea dummy din Tabelul 10.2. Alegerea schemei de codare afecteaza interpretarea coeficientilor de regresie, dar NU afecteaza testul F general al modelului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: contrasts(factor) <- contr.treatment(k, base=n) seteaza codarea treatment cu baza n. contrasts(factor) <- contr.helmert(k) seteaza contraste Helmert. Alegeti schema in functie de ipotezele voastre specifice.</p>
+    </div>
+  </div>
+</div>

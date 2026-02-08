@@ -1,0 +1,59 @@
+                CHAPTER 3 T H E R E N V I R O N M E N T                                                                   113
+
+
+
+
+                What have I discovered about statistics? 1
+                This chapter has provided a basic introduction to the R environment. We’ve seen that R is
+                free software that you can download from the Internet. People with big brains contribute
+                packages that enable you to carry out different tasks in R. They upload these packages to
+                a mystical entity known as the CRAN, and you download them from there into your com-
+                puter. Once you have installed and loaded a package you can use the functions within it.
+                   We also saw that R operates through written commands. When conducting tasks in
+                R, you write commands and then execute them (either in the console window, or using
+                a script file). It was noteworthy that we learned that we cannot simply write “R, can
+                you analyse my data for me please” but actually have to use specific functions and com-
+                mands. Along the way, we discovered that R will do its best to place obstacles in our
+                way: it will pedantically fail to recognize functions and variables if they are not written
+                exactly as they should be, it will spew out vitriolic error messages if we miss punctuation
+                marks, and it will act aloof and uninterested if we specify incorrectly even the smallest
+                detail. It believes this behaviour to be character building.
+                   You also created your first data set by specifying some variables and inputting some data.
+                In doing so you discovered that we can code groups of people using numbers (coding vari-
+                ables) and discovered that rows in the data represent different entities (or cases of data) and
+                columns represent different variables. Unless of course you use the long format, in which
+                case a completely different set of rules apply. That’s OK, though, because we learnt how to
+                transform data from wide to long format. The joy that brought to us can barely be estimated.
+                   We also discovered that I was scared of my new school. However, with the help of
+                Jonathan Land my confidence grew. With this new confidence I began to feel comfort-
+                able not just at school but in the world at large. It was time to explore.
+
+
+
+
+                    R packages used in this chapter
+                     foreign                                  Rcmdr
+
+
+                    R functions used in this chapter
+                     as.Date()                                names()
+                     as.matrix()                              print()
+                     c()                                      read.csv()
+                     cast()                                   read.delim()
+                     choose.file()                            read.spss()
+                     data.frame()                             recode()
+                     factor()                                 rep()
+                     getwd()                                  reshape()
+                     gl()                                     setwd()
+                     help()                                   stack()
+                     install.packages()                       subset()
+                     levels()                                 unstack()
+                     library()                                write.csv()
+                     mean()                                   write.table()
+                     melt()
+
+
+
+
+03-Field_R-4368-Ch-03.indd 113                                                                                    28/02/2012 3:26:07 PM
+

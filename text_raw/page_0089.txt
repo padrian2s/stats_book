@@ -1,0 +1,74 @@
+       54                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                                                  Significant results: OK, we may not be able to
+                                                                              accept the null hypothesis as being true, but we can at
+                                                                              least conclude that it is false when our results are sig-
+                                                                              nificant, right? Wrong! A significant test statistic is based
+                                                                              on probabilistic reasoning, which severely limits what
+                                                                              we can conclude. Again, Cohen (1994), who was an
+                                                                              incredibly lucid writer on statistics, points out that formal
+                                                                              reasoning relies on an initial statement of fact followed
+                       JANE SUPERBRAIN 2.6
+                                                                              by a statement about the current state of affairs, and
+              What we can and can’t conclude from a                           an inferred conclusion. This syllogism illustrates what I
+                    significant test statistic 2                              mean:
+        The importance of an effect: We’ve seen already that
+                                                                              • If a man has no arms then he can’t play guitar:
+        the basic idea behind hypothesis testing involves us gen-
+        erating an experimental hypothesis and a null hypoth-                    o This man plays guitar.
+        esis, fitting a statistical model to the data, and assessing             o Therefore, this man has arms.
+        that model with a test statistic. If the probability of obtain-       The syllogism starts with a statement of fact that allows
+        ing the value of our test statistic by chance is less than            the end conclusion to be reached because you can deny
+        .05 then we generally accept the experimental hypoth-                 the man has no arms (the antecedent) by denying that he
+        esis as true: there is an effect in the population. Normally          can’t play guitar (the consequent).11 A comparable ver-
+        we say ‘there is a significant effect of …’. However, don’t           sion of the null hypothesis is:
+        be fooled by that word ‘significant’, because even if the
+        probability of our effect being a chance result is small              • If the null hypothesis is correct, then this test statistic
+        (less than .05) it doesn’t necessarily follow that the effect           cannot occur:
+        is important. Very small and unimportant effects can turn                o This test statistic has occurred.
+        out to be statistically significant just because huge num-               o Therefore, the null hypothesis is false.
+        bers of people have been used in the experiment (see
+                                                                              This is all very nice except that the null hypothesis is not
+        Field & Hole, 2003: 74).
+                                                                              represented in this way because it is based on probabili-
+             Non-significant results: Once you’ve calculated your
+                                                                              ties. Instead it should be stated as follows:
+        test statistic, you calculate the probability of that test sta-
+        tistic occurring by chance; if this probability is greater than       • If the null hypothesis is correct, then this test statistic
+        .05 you reject your alternative hypothesis. However, this               is highly unlikely:
+        does not mean that the null hypothesis is true. Remember                 o This test statistic has occurred.
+        that the null hypothesis is that there is no effect in the               o Therefore, the null hypothesis is highly unlikely.
+        population. All that a non-significant result tells us is that
+        the effect is not big enough to be anything other than a              If we go back to the guitar example we could get a similar
+        chance finding – it doesn’t tell us that the effect is zero. As       statement:
+        Cohen (1990) points out, a non-significant result should              • If a man plays guitar then he probably doesn’t play
+        never be interpreted as (despite the fact that it often is) ‘no         for Fugazi (this is true because there are thousands of
+        difference between means’ or ‘no relationship between                   people who play guitar but only two who play guitar in
+        variables’. Cohen also points out that the null hypothesis              the band Fugazi!):
+        is never true because we know from sampling distribu-
+                                                                                 o Guy Picciotto plays for Fugazi.
+        tions (see section 2.5.1) that two random samples will
+                                                                                 o Therefore, Guy Picciotto probably doesn’t play
+        have slightly different means, and even though these dif-
+                                                                                   guitar.
+        ferences can be very small (e.g., one mean might be 10
+        and another might be 10.00001) they are nevertheless                  This should hopefully seem completely ridiculous – the
+        different. In fact, even such a small difference would be             conclusion is wrong because Guy Picciotto does play
+        deemed as statistically significant if a big enough sample            guitar. This illustrates a common fallacy in hypothesis
+        were used. So, significance testing can never tell us that            testing. In fact significance testing allows us to say very
+        the null hypothesis is true, because it never is!                     little about the null hypothesis.
+
+
+                                 Thanks to Philipp Sury for unearthing footage that disproves my point (http://www.parcival.org/2007/05/22/
+                                11
+
+                                when-syllogisms-fail/).
+
+
+
+
+02-Field_R-4368-Ch-02.indd 54                                                                                                                      29/02/2012 3:36:29 PM
+

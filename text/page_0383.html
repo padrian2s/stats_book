@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Procedura t-test-ului independent si introducerea datelor</h2>
+  <p>Pagina prezinta procedura generala pentru t-test-ul independent: introducere date, explorare, test, effect size. Se arata introducerea datelor si R Commander.</p>
+
+  <div class="highlight-box">
+    <strong>Procedura generala:</strong> (1) Introduceti datele. (2) Explorati: grafice, descriptive, verificare asumptii. (3) Calculati testul (eventual versiune robusta). (4) Calculati effect size.
+  </div>
+  <div class="highlight-box">
+    <strong>Introducerea datelor:</strong> Format lung: Group &lt;- gl(2, 12, labels = c("Picture", "Real Spider")); Anxiety &lt;- c(30, 35, ...); spiderLong &lt;- data.frame(Group, Anxiety).
+  </div>
+  <div class="highlight-box">
+    <strong>R Commander:</strong> Statistics - Means - Independent samples t-test. Selectati variabila de grupare (factor) si variabila de raspuns (numerica). Debifati „Assume equal variances" pentru Welch's t-test.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Procedura in 4 pasi asigura o analiza riguroasa: nu sariti direct la test, ci explorati mai intai datele. R accepta datele in format lung sau wide, dar R Commander asteapta format lung pentru t-test independent.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>gl() creeaza un factor cu niveluri repetate. data.frame() combina variabilele intr-un dataframe. t.test() accepta ambele formate de date. Explorarea includ boxplot-uri, statistici descriptive si teste de normalitate.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Urmati intotdeauna cei 4 pasi in ordine. Nu raportati niciodata un test fara explorarea prealabila a datelor. Verificati normalitatea si outlieri inainte de a decide intre test parametric si robust.</p>
+    </div>
+  </div>
+</div>

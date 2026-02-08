@@ -1,0 +1,62 @@
+     830                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   This situation might be familiar if you think back to factorial ANOVA (section 12.3) in
+                                 which we also had two variables as predictors. In that situation we saw that when there are
+                                 two variables the general linear model became (think back to equation (12.1)):
+
+                                     outcomei = (b0 + b1 Ai + b2 Bi + b3 ABi ) + εi
+
+                                 in which A represents the first variable, B represents the second and AB represents the
+                                 interaction between the two variables. Therefore, we can construct a linear model using
+                                 these dummy variables that is exactly the same as the one we used for factorial ANOVA
+                                 (above). The interaction term will simply be the training variable multiplied by the Dance
+                                 variable (look at Table 18.2, and if it doesn’t make sense look back to section 12.3 because
+                                 the coding is exactly the same as this example):
+
+                                                      outcomei = (Model) + errori
+                                                                                                                                                     (18.3)
+                                     outcomeij = (b0 + b1Training i + b2 Dance j + b3Interaction ij ) + εij
+
+                                 However, because we’re using categorical data, to make this model linear we have to actu-
+                                 ally use log values (see Chapter 8) and so the actual model becomes:2
+
+                                                         ln(Oi ) = ln(model) + ln(εi )
+                                                                                                                                                     (18.4)
+                                     ln(Oij ) = (b0 + b1Training i + b2 Dance j + b3Interaction ij ) + ln(εij )
+
+                                    Training, Dance and Interaction can take the values 0 and 1, depending on which com-
+                                 bination of categories we’re looking at (Table 18.2). Therefore, to work out what the
+                                 b-values represent in this model we can do the same as we did for the t-test and ANOVA
+                                 and look at what happens when we replace Training and Dance with values of 0 and 1.
+                                 To begin with, let’s see what happens when we look at when Training and Dance are both
+                                 zero. This represents the category of cats that got food reward and did line-dance. When
+                                 we used this sort of model for the t-test and ANOVA the outcomes we used were taken
+                                 from the observed data: we used the group means (e.g., see sections 9.4.2 and 10.2.3).
+                                 However, with categorical variables, means are rather meaningless because we haven’t
+                                 measured anything on an ordinal or interval scale, instead we merely have frequency data.
+                                 Therefore, we use the observed frequencies (rather than observed means) as our outcome
+                                 instead. In Table 18.1 we saw that there were 28 cats that had food for a reward and did
+                                 line-dance. If we use this as the observed outcome then the model can be written as (if we
+                                 ignore the error term for the time being):
+
+                                     ln(Oij ) = b0 + b1Training i + b2 Dance j + b3Interaction ij
+
+
+                                    For cats that had food reward and did dance, the Training and Dance variables and the
+                                 interaction will all be 0 and so the equation reduces down to:
+
+                                     ln(OFood,Yes ) = b0 + (b1 × 0) + (b2 × 0) + (b3 × 0)
+                                     ln(OFood,Yes ) = b0
+                                            ln(28) = b0
+                                                 b0 = 3.332
+
+                                 2
+                                  Actually, the convention is to denote b0 as θ and the b-values as λ, but I think these notational changes serve only
+                                 to confuse people so I’m sticking with b because I want to emphasize the similarities to regression and ANOVA.
+
+
+
+
+18-Field_R-4368-Ch-18.indd 830                                                                                                                             29/02/2012 6:39:48 PM
+

@@ -1,0 +1,60 @@
+     578                                                                                              D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                     rmanova()                               rmanovab()
+                                     [1] "The number of groups               1] "The number of groups
+                                     to be compared is"                      to be compared is"
+                                     [1] 4                                   [1] 4
+                                     $test                                   $teststat
+                                     [1] 2.752794                            [1] 2.752794
+                                     $df                                     $crit
+                                     [1]    2.309193 11.545964               [1] 4.841391
+                                     $siglevel
+                                     [1] 0.1002
+                                     $tmeans
+                                     [1]    8.000000   4.166667
+                                     4.000000 6.000000
+                                     $ehat
+                                     [1] 0.5873188
+                                     $etil
+                                     [1] 0.7697309
+
+                                 Output 13.7
+
+                                   The output of rmanovab() (right-hand side of Output 13.7) tells us much the same
+                                 things, but we get only a test statistic ($teststat) and the critical value for this statistic at a
+                                 .05 level of significance ($crit). If the test statistic is significant at p < .05 (or whatever alpha
+                                 you specified if you didn’t use the default value) then the test statistic should be greater
+                                 than the critical value. In this case, the test statistic (2.75) is less than the critical value
+                                 (4.84) indicating no significant differences in retch times after eating different animals, F =
+                                 2.75, Fcrit = 4.84, p > .05. Both of these robust methods yield non-significant results (unlike
+                                 the multilevel models).
+                                   The post hoc tests for each analysis are conducted using the same command structure.
+                                 Assuming you leave the default options, to run post hoc tests based on a 20% trimmed
+                                 mean, execute:7
+                                 rmmcp(bushData2)
+
+                                 To conduct post hoc tests based on trimmed means and a bootstrap:
+                                 pairdepb(bushData2, nboot = 2000)
+
+                                   Output 13.8 shows the post hoc tests based on trimmed means (rmmcp). If the value of
+                                 p.value is less than the critical value (p.crit) and the confidence interval does not cross zero
+                                 then the comparison is significant. The columns labelled group tell you which groups are
+                                 being compared (the numbers relate to the columns in the dataframe).
+
+                                      MM   [1,] tests the difference between the stick insect and kangaroo testicle. This contrast is
+                                           not significant because p.value (.014) is greater than p.crit (.010) and the confidence
+                                           interval crosses zero.
+
+                                 7
+                                  Obviously if you changed the level of trim for the main analysis you would need to do the same here. For
+                                 example, for 15% trimmed means:
+                                 rmanova(bushData2, tr = .15)
+                                 rmmcp(bushData2, tr = .15)
+
+
+
+
+13-Field_R-4368-Ch-13.indd 578                                                                                                                     29/02/2012 5:51:00 PM
+

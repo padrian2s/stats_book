@@ -1,0 +1,94 @@
+     638                                                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+      FIGURE 14.15                                                            Female                                             Male
+      Graph displaying
+                                                        100
+      looks × personality
+      × gender
+      interaction 2:
+                                                        80
+      ugly vs. average,
+      high charisma vs.
+      some charisma,
+
+
+
+
+                                  Mean Rating of Date
+                                                        60
+      males vs. females                                                                                                                                        Charisma
+                                                                                                                                                                   Charismatic
+
+                                                                                                                                                                   Average Charisma
+                                                        40
+
+
+
+
+                                                        20
+
+
+
+
+                                                          0
+
+                                                              Average Looks                Ugly                Average Looks                 Ugly
+                                                                                                  Attractiveness
+
+
+
+
+       FIGURE 14.16                                                           Female                                             Male
+       Graph displaying
+                                                        100
+       looks × personality
+       × gender
+       interaction 4:
+                                                         80
+       ugly vs. average,
+       dullard vs. some
+       charisma, males
+
+
+
+
+                                  Mean Rating of Date
+                                                         60
+       vs. females                                                                                                                                             Charisma
+                                                                                                                                                                   Average Charisma
+
+                                                                                                                                                                   Dullard
+                                                         40
+
+
+
+
+                                                         20
+
+
+
+
+                                                          0
+
+                                                                Attractive             Average Looks                Attractive          Average Looks
+                                                                                                   Attractiveness
+
+
+
+                                 to women. The interaction graph in Figure 14.16 shows that the patterns are different
+                                 for men and women. This is reflected by the fact that the contrast is significant, b = 36.2,
+                                 t(108) = 7.54, p < .001. To unpick this effect we need to look at the graph. First, if we look
+                                 at average-looking dates, for both men and women more interest is expressed when the
+                                 date has average charisma than when they are a dullard (and the distance between the lines
+                                 is about the same). So the difference doesn’t appear to be here. If we now look at attractive
+                                 dates, we see that men are equally interested in their dates regardless of their charisma, but
+                                 women are much less interested in an attractive person if they are a dullard. Put another
+                                 way, for attractive dates, the distance between the lines is much smaller for men than it is
+                                 for women. Another way to look at it is that for dates with average charisma, the reduction
+
+
+
+
+14-Field_R-4368-Ch-14.indd 638                                                                                                                                                       28/02/2012 3:44:26 PM
+

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Analiza cu ezANOVA() - Functia si parametrii</h2>
+  <p>Se prezinta functia ezANOVA() din pachetul ez pentru ANOVA cu masuri repetate. Parametrii principali: data, dv (variabila dependenta), wid (identificator participant), within (variabile intra-subiect), between (variabile inter-grupuri), detailed si type (tipul sumelor de patrate).</p>
+
+  <div class="highlight-box">
+    <strong>Comanda ezANOVA</strong>: bushModel &lt;- ezANOVA(data = longBush, dv = .(Retch), wid = .(Participant), within = .(Animal), detailed = TRUE, type = 3)
+  </div>
+
+  <div class="definition-box">
+    <strong>Parametrii ezANOVA()</strong>: dv = variabila dependenta; wid = identificatorul participantului; within = predictori cu masuri repetate; between = predictori inter-grupuri; type = 3 pentru sume de patrate tip III.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>ezANOVA() este cel mai simplu mod de a face ANOVA cu masuri repetate in R. Produce automat testul Mauchly de sfericitate si corectiile Greenhouse-Geisser si Huynh-Feldt. Conventia .(variabila) este specifica acestei functii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Parametrul wid este esential - identifica din care participant provine fiecare scor, permitand modelarea dependentei. Parametrul type = 3 produce sume de patrate de tip III, recomandate cand designul este neechilibrat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Setati intotdeauna detailed = TRUE pentru un output mai complet. Folositi type = 3 pentru consistenta cu alte programe statistice (SPSS).</p>
+    </div>
+  </div>
+</div>

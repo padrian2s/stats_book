@@ -1,0 +1,61 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                          447
+
+
+                To access the contrasts we need the model parameters, which are obtained by executing:
+                summary.lm(viagraTrend)
+
+                The resulting Output 10.10 breaks down the experimental effect to see whether it can
+                be explained by either a linear (dose.L) or a quadratic (dose.Q) relationship in the data.
+                First, let’s look at the linear component. This comparison tests whether the means increase
+                across groups in a linear way. The most important things to note are the value of the t and
+                the corresponding significance value. For the linear trend t = 3.16 and this value is signifi-
+                cant at p = .008. Therefore, we can say that as the dose of Viagra increased from nothing
+                to a low dose to a high dose, libido increased proportionately.
+                  Moving onto the quadratic trend, this comparison is testing whether the pattern of
+                means is curvilinear (i.e., is represented by a curve that has one bend). The error bar graph
+                of the data suggests that the means cannot be represented by a curve and the results for the
+                quadratic trend bear this out: t = 0.52 and this value is significant at p = .612, which is not
+                very significant at all.
+                Coefficients:
+                            Estimate Std. Error t value Pr(>|t|)
+                (Intercept)   3.4667     0.3621   9.574 5.72e-07 ***
+                dose.L        1.9799     0.6272   3.157 0.00827 **
+                dose.Q        0.3266     0.6272   0.521 0.61201
+                ---
+                Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                Residual standard error: 1.402 on 12 degrees of freedom
+                Multiple R-squared: 0.4604,      Adjusted R-squared: 0.3704
+                F-statistic: 5.119 on 2 and 12 DF, p-value: 0.02469
+                Output 10.10
+
+
+
+
+                  10.6.8.   Post hoc tests using R 2
+                How you conduct post hoc tests in R depends on which test you’d like to do. Bonferroni
+                and related methods (such as Holm and Benjamini–Hochberg) are done using the
+                pairwise.t.test() function, which is part of the R base system. However, Tukey and Dunnett’s
+                test (and some others that we’re not going to look at) can be done using the glht() function
+                in the multcomp() package. Finally, Wilcox (2005) has some robust methods implemented
+                in his functions lincon() and mcpp20(). This section is divided according to these different
+                methods.
+
+
+                10.6.8.1. Bonferroni and related methods 2
+                Bonferroni and related methods (e.g., Holm, Benjamini–Hochberg, Hommel, Hochberg)
+                can be implemented using the pairwise.t.test() function that is built into R. This function
+                takes the general form:
+                pairwise.t.test(outcome,                 predictor,         paired       =    FALSE,   p.adjust.method   =
+                "method")
+
+                in which:
+
+                    MM   outcome is the name of your outcome variable (in this case it will be libido
+                         (viagraData$libido).
+
+
+
+
+10-Field_R-4368-Ch-10.indd 447                                                                                               29/02/2012 6:17:04 PM
+

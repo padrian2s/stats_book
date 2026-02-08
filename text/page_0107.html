@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 3: Lucrul cu obiecte in R (continuare Sectiunea 3.4.1, Figura 3.5)</h2>
+  <p>Figura 3.5 arata utilizarea liniei de comanda. Dupa crearea obiectului metallica, putem modifica continutul: eliminarea unui element (!=) si adaugarea altuia cu c(). R este case-sensitive: metallica si Metallica sunt obiecte diferite.</p>
+
+  <div class="figure-box">
+    <strong>Figura 3.5</strong>: Linia de comanda R - crearea obiectului metallica cu c(), vizualizarea continutului prin tastarea numelui, si modificarea obiectului.
+  </div>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.3 - R este case sensitive</strong>: metallica si Metallica sunt obiecte complet diferite. Functiile sunt de obicei cu litere mici, dar exista exceptii (ex: as.Date()). Verificati scrierea exacta daca primiti erori.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Exemplul modifica componenta trupei Metallica: Jason este eliminat cu metallica[metallica != "Jason"] si Rob este adaugat cu c(metallica, "Rob"). Aceste operatii ilustreaza manipularea de baza a vectorilor in R.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>!= inseamna "nu este egal cu". Filtrarea cu [] selecteaza elementele care indeplinesc o conditie. c() combina obiecte existente cu valori noi. Obiectele suprascrise pierd valorile vechi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Aceste operatii de baza (selectare, filtrare, combinare) sunt fundamentale in R. In tidyverse, echivalentele sunt: filter() pentru selectare, mutate() pentru modificare, bind_rows() pentru combinare.</p>
+    </div>
+  </div>
+</div>

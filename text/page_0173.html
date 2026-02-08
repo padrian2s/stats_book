@@ -1,0 +1,45 @@
+<div class="page-content">
+  <h2>Interpretarea Scatterplotului și Adăugarea Liniei de Regresie</h2>
+
+  <p>Pagina arată scatterplotul rezultat și interpretarea sa, apoi introduce conceptul de smoother (linie de ajustare) prin geom_smooth().</p>
+
+  <div class="figure-box">
+    <strong>Figura 4.13</strong>: Scatterplot al anxietății la examen vs. performanța la examen. Arată o relație negativă: anxietate mare = performanță variabilă, anxietate scăzută = performanță mare.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretarea scatterplotului:</strong>
+    <ul>
+      <li>Majoritatea studenților au anxietate ridicată (puține cazuri sub 60)</li>
+      <li>Nu există outlieri evidenți</li>
+      <li>Anxietate scăzută este asociată cu note mari</li>
+      <li>Anxietate ridicată este asociată cu variabilitate mare în note</li>
+      <li>Nu există cazuri cu anxietate scăzută ȘI note mici</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>Smoother (linie de ajustare):</strong> O linie care sumarizează relația dintre variabile, netezind variabilitatea punctuală. Se adaugă cu geom_smooth().
+  </div>
+
+  <div class="highlight-box">
+    <strong>Adăugarea smoother-ului:</strong>
+    <code>scatter + geom_point() + geom_smooth() + labs(x = "Exam Anxiety", y = "Exam Performance %")</code>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Scatterplotul confirmă o relație negativă între anxietate și performanță. Smoother-ul adaugă o linie (curbată implicit) care rezumă tendința generală. Zona umbrită în jurul liniei reprezintă intervalul de încredere de 95%. Acesta ne dă o indicație vizuală despre cât de siguri suntem de tendință.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Observația că nu există cazuri cu anxietate scăzută ȘI note mici este importantă — sugerează că lipsa anxietății nu garantează performanță bună, dar anxietatea excesivă pare să afecteze negativ performanța. Aceasta este o interpretare a formei norul de puncte.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>geom_smooth() folosește implicit metoda LOESS (regresie locală ponderată) care produce o curbă flexibilă. Aceasta este utilă pentru a detecta relații neliniare. Zona umbrită (intervalul de încredere) este mai largă unde avem mai puține date — o indicație vizuală a incertitudinii.</p>
+    </div>
+  </div>
+</div>

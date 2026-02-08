@@ -1,0 +1,63 @@
+     382                                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                 9.5.2.6. Output from the independent t-test 1
+                                 Regardless of how you enter the data or specify the t.test() function, the output is basically
+                                 identical: see Output 9.3. First we are given the value for t, the degrees of freedom and
+                                 the p-value. The p-value is greater than .05, and hence we cannot reject the null hypoth-
+                                 esis of no difference between the groups. Note that the t-value and p-value are the same
+                                 as when we ran the analysis as a linear model in section 9.4.2 (Output 9.1). The p-value
+                                 is a little bit different, because the degrees of freedom have been adjusted to correct for
+                                 heteroscedasticity.4
+                                    The confidence intervals give the range of the difference that we would expect to include
+                                 the true difference on 95% of occasions. The interval ranges from −15.6 to +1.65, which
+                                 indicates a quite wide range of possible values for the true difference. Finally, we’re given
+                                 the means of the two groups: −40 and 47 (we knew these already from the descriptive
+                                 statistics).
+                                    You might notice that the degrees of freedom are weird. Earlier on we said that the
+                                 degrees of freedom are calculated by adding the two sample sizes and then subtracting
+                                 the number of samples (df = N1 + N2 − 2 = 12 + 12 − 2 = 22); however, the output
+                                 reports 21.39. This discrepancy is because this function uses a Welch’s t-test, which does
+                                 not make the assumption of homogeneity of variance. The Welch uses a correction which
+                                 adjusts the degrees of freedom based on the homogeneity of variance, so rather than
+                                 22 degrees of freedom (as we’d expect) we have 21.39 degrees of freedom. This has had
+                                 the effect of changing the p-value from 0.1068 to 0.107, both of which we would report
+                                 as 0.107 anyway. When the sample sizes are equal, the adjustment will not make very
+                                 much difference. (The formula is really big and complicated, and doesn’t make much
+                                 sense to me anyway, but if you’re interested, Wikipedia has it: http://en.wikipedia.org/
+                                 wiki/Welch’s_t_test.)
+
+                                             Welch Two Sample t-test
+
+                                 data:      Anxiety by Group
+
+                                 t = -1.6813, df = 21.385, p-value = 0.1072
+
+                                 alternative hypothesis: true difference in means is not equal to 0
+
+                                 95 percent confidence interval:
+                                  -15.648641   1.648641
+
+                                 sample estimates:
+                                     mean in group Picture mean in group Real Spider
+                                                        40                        47
+                                 Output 9.3
+
+
+
+                                 9.5.2.7. Robust methods to compare independent means 2
+                                 Wilcox (2005) describes some robust procedures for comparing two means from indepen-
+                                 dent groups. Load these functions using the instructions in section 5.8.4. Having done this,
+
+                                 4
+                                  It’s possible to make the same adjustment with the lm() function to correct for heteroscedasticity, but it’s much
+                                 more complicated. The approach is called a ‘sandwhich’ estimator, and it’s done using the sandwich() function.
+                                 The sandwich function takes the arguments bread and meat. (Some descriptions written by vegetarians use bread
+                                 and tofu.) (Really, we’re not joking: see http://www.bsos.umd.edu/gvpt/uslaner/robustregression.pdf.)
+
+
+
+
+09-Field_R-4368-Ch-09.indd 382                                                                                                                           28/02/2012 6:05:22 PM
+

@@ -1,0 +1,61 @@
+       18                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                Many statistical tests work by identifying the systematic and unsystematic sources of varia-
+                                tion and then comparing them. This comparison allows us to see whether the experiment
+                                has generated considerably more variation than we would have got had we just tested
+                                participants without the experimental manipulation. Randomization is important because
+                                it eliminates most other sources of systematic variation, which allows us to be sure that
+                                any systematic variation between experimental conditions is due to the manipulation of
+                                the independent variable. We can use randomization in two different ways depending on
+                                whether we have an independent- or repeated-measures design.
+                                   Let’s look at a repeated-measures design first. When the same people participate in more
+                                than one experimental condition they are naive during the first experimental condition but
+                                they come to the second experimental condition with prior experience of what is expected
+                                of them. At the very least they will be familiar with the dependent measure (e.g., the task
+                                they’re performing). The two most important sources of systematic variation in this type
+                                of design are:
+
+                                  MM   Practice effects: Participants may perform differently in the second condition because
+                                       of familiarity with the experimental situation and/or the measures being used.
+                                  MM   Boredom effects: Participants may perform differently in the second condition because
+                                       they are tired or bored from having completed the first condition.
+
+                                Although these effects are impossible to eliminate completely, we can ensure that they
+                                produce no systematic variation between our conditions by counterbalancing the order in
+                                which a person participates in a condition.
+                                   We can use randomization to determine in which order the conditions are completed.
+                                That is, we randomly determine whether a participant completes condition 1 before condi-
+                                tion 2, or condition 2 before condition 1. Let’s look at the teaching method example and
+                                imagine that there were just two conditions: no motivator and punishment. If the same
+                                participants were used in all conditions, then we might find that statistical ability was
+                                higher after the punishment condition. However, if every student experienced the punish-
+                                ment after the no-motivator seminars then they would enter the punishment condition
+                                already having a better knowledge of statistics than when they began the no-motivator
+                                condition. So, the apparent improvement after punishment would not be due to the experi-
+                                mental manipulation (i.e., it’s not because punishment works), but because participants
+                                had attended more statistics seminars by the end of the punishment condition compared
+                                to the no-motivator one. We can use randomization to ensure that the number of statistics
+                                seminars does not introduce a systematic bias by randomly assigning students to have the
+                                punishment seminars first or the no-motivator seminars first.
+                                   If we turn our attention to independent designs, a similar argument can be applied. We
+                                know that different participants participate in different experimental conditions and that
+                                these participants will differ in many respects (their IQ, attention span, etc.). Although we
+                                know that these confounding variables contribute to the variation between conditions,
+                                we need to make sure that these variables contribute to the unsystematic variation and
+                                not the systematic variation. The way to ensure that confounding variables are unlikely to
+                                contribute systematically to the variation between experimental conditions is to randomly
+                                allocate participants to a particular experimental condition. This should ensure that these
+                                confounding variables are evenly distributed across conditions.
+                                   A good example is the effects of alcohol on personality. You might give one group of
+                                people 5 pints of beer, and keep a second group sober, and then count how many fights
+                                each person gets into. The effect that alcohol has on people can be very variable because
+                                of different tolerance levels: teetotal people can become very drunk on a small amount,
+                                while alcoholics need to consume vast quantities before the alcohol affects them. Now,
+                                if you allocated a bunch of teetotal participants to the condition that consumed alcohol,
+
+
+
+
+01-Field_R-4368-Ch-01.indd 18                                                                                                             28/02/2012 3:23:05 PM
+

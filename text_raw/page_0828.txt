@@ -1,0 +1,61 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                    793
+
+
+                also an option, decimals, that allows you to change the number of decimal places you see
+                (the default is 2). For our current model we could execute:
+                factor.structure(pc4, cut = 0.3)
+
+                   Output 17.11 shows the structure matrix. The picture becomes more complicated in the
+                structure matrix because with the exception of factor 2, several variables load quite highly
+                onto more than one factor. This has occurred because of the relationship between factors 1
+                and 3 and between factors 3 and 4. This example should highlight why the pattern matrix
+                is preferable for interpretative reasons: because it contains information about the unique
+                contribution of a variable to a factor.
+                      TC1   TC4   TC3 TC2
+                Q06 0.78
+                Q18 0.76 0.36 0.42
+                Q13 0.72 0.43 0.33
+                Q07 0.72 0.38 0.42
+                Q14 0.67 0.35 0.44
+                Q12   0.6 0.33 0.59
+                Q10 0.56
+                Q15 0.55 0.44 0.31
+                Q08        0.85
+                Q17 0.44 0.82     0.3
+                Q11 0.43 0.82
+                Q21 0.46 0.37     0.7
+                Q20              0.68
+                Q03 -0.39 -0.36 -0.64 0.41
+                Q16   0.5   0.5 0.58
+                Q04 0.47 0.49 0.56
+                Q01   0.4   0.5 0.53
+                Q05 0.44    0.4 0.47
+                Q22                   0.66
+                Q09                   0.66
+                Q23                   0.58
+                Q02             -0.39 0.55
+                Q19             -0.44 0.45
+                Output 17.11
+
+                  On a theoretical level the dependence between our factors does not cause concern; we
+                might expect a fairly strong relationship between fear of maths, fear of statistics and fear
+                of computers. Generally, the less mathematically and technically minded people struggle
+                with statistics. However, we would not expect these constructs to correlate with fear of
+                peer evaluation (because this construct is more socially based). In fact, this factor is the one
+                that correlates fairly badly with all others – so on a theoretical level, things have turned
+                out rather well!
+
+
+
+                  17.6.5.   Factor scores 2
+                Having reached a suitable solution and rotated that solution, we can look at the factor
+                scores. Factor scores are obtained by adding scores = TRUE to the principal() function.
+                Therefore, to get factor scores for our model pc4, we would rerun the analysis using by
+                executing:
+                pc5 <- principal(raqData, nfactors = 4, rotate = "oblimin", scores = TRUE)
+
+
+
+
+17-Field_R-4368-Ch-17.indd 793                                                                                     29/02/2012 5:59:03 PM
+

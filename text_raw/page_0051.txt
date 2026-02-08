@@ -1,0 +1,61 @@
+       16                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                1.6.2.1. Two methods of data collection 1
+                                When we collect data in an experiment, we can choose between two methods of data col-
+                                lection. The first is to manipulate the independent variable using different participants.
+                                This method is the one described above, in which different groups of people take part in
+                                each experimental condition (a between-groups, between-subjects, or independent design).
+                                The second method is to manipulate the independent variable using the same participants.
+                                Simplistically, this method means that we give a group of students positive reinforcement
+                                for a few weeks and test their statistical abilities and then begin to give this same group
+                                punishment for a few weeks before testing them again, and then finally giving them no
+                                motivator and testing them for a third time (a within-subject or repeated-measures design).
+                                As you will discover, the way in which the data are collected determines the type of test
+                                that is used to analyse the data.
+
+
+
+                                1.6.2.2. Two types of variation 1
+                                Imagine we were trying to see whether you could train chimpanzees to run the economy.
+                                In one training phase they are sat in front of a chimp-friendly computer and press but-
+                                tons which change various parameters of the economy; once these parameters have been
+                                changed a figure appears on the screen indicating the economic growth resulting from
+                                those parameters. Now, chimps can’t read (I don’t think) so this feedback is meaningless.
+                                A second training phase is the same except that if the economic growth is good, they get a
+                                banana (if growth is bad they do not) – this feedback is valuable to the average chimp. This
+                                is a repeated-measures design with two conditions: the same chimps participate in condi-
+                                tion 1 and in condition 2.
+                                   Let’s take a step back and think what would happen if we did not introduce an experi-
+                                mental manipulation (i.e., there were no bananas in the second training phase so condition
+                                1 and condition 2 were identical). If there is no experimental manipulation then we expect
+                                a chimp’s behaviour to be similar in both conditions. We expect this because external fac-
+                                tors such as age, gender, IQ, motivation and arousal will be the same for both conditions
+                                (a chimp’s gender etc. will not change from when they are tested in condition 1 to when
+                                they are tested in condition 2). If the performance measure is reliable (i.e., our test of how
+                                well they run the economy), and the variable or characteristic that we are measuring (in
+                                this case ability to run an economy) remains stable over time, then a participant’s perform-
+                                ance in condition 1 should be very highly related to their performance in condition 2. So,
+                                chimps who score highly in condition 1 will also score highly in condition 2, and those who
+                                have low scores for condition 1 will have low scores in condition 2. However, performance
+                                won’t be identical, there will be small differences in performance created by unknown fac-
+                                tors. This variation in performance is known as unsystematic variation.
+                                   If we introduce an experimental manipulation (i.e., provide bananas as feedback in one
+                                of the training sessions), then we do something different to participants in condition 1 than
+                                what we do to them in condition 2. So, the only difference between conditions 1 and 2 is
+                                the manipulation that the experimenter has made (in this case that the chimps get bananas
+                                as a positive reward in one condition but not in the other). Therefore, any differences
+                                between the means of the two conditions is probably due to the experimental manipula-
+                                tion. So, if the chimps perform better in one training phase than the other then this has to
+                                be due to the fact that bananas were used to provide feedback in one training phase but not
+                                the other. Differences in performance created by a specific experimental manipulation are
+                                known as systematic variation.
+                                   Now let’s think about what happens when we use different participants – an independ-
+                                ent design. In this design we still have two conditions, but this time different participants
+
+
+
+
+01-Field_R-4368-Ch-01.indd 16                                                                                                              28/02/2012 3:23:05 PM
+

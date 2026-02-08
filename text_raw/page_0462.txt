@@ -1,0 +1,77 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                               427
+
+
+
+
+                  10.4.5.   Polynomial contrasts: trend analysis 2
+                One type of contrast deliberately omitted from Table 10.6 is the polynomial contrast, which
+                can be obtained using contr.poly(). This contrast tests for trends in the data, and in its most
+                basic form it looks for a linear trend (i.e., that the group means increase proportionately).
+                However, there are other trends such as quadratic, cubic and quartic trends that can be
+                examined. Figure 10.8 shows examples of the types of trend that can exist in data sets. The
+                linear trend should be familiar to you all by now and represents a simple proportionate
+                change in the value of the dependent variable across ordered categories (the diagram shows
+                a positive linear trend, but of course it could be negative). A quadratic trend is where there is
+                one change in the direction of the line (e.g., the line is curved in one place). An example of
+                this might be a situation in which a drug enhances performance on a task at first, but then
+                as the dose increases the performance drops again. To find a quadratic trend you need at
+                least three groups (because in the two-group situation there are not enough categories of
+                the independent variable for the means of the dependent variable to change one way and
+                then another). A cubic trend is where there are two changes in the direction of the trend.
+                So, for example, the mean of the dependent variable at first goes up across the first couple
+                of categories of the independent variable, then across the succeeding categories the means
+                go down, but then across the last few categories the means rise again. To have two changes
+                in the direction of the mean you must have at least four categories of the independent vari-
+                able. The final trend that you are likely to come across is the quartic trend, and this trend has
+                three changes of direction (so you need at least five categories of the independent variable).
+                   Polynomial trends should be examined in data sets in which it makes sense to order the
+                categories of the independent variable (so, for example, if you have administered five doses
+                of a drug it makes sense to examine the five doses in order of magnitude). For the Viagra
+                data there are only three groups and so we can expect to find only a linear or quadratic
+                trend (and it would be pointless to test for any higher-order trends).
+                   Each of these trends has a set of codes for the dummy variables in the regression model, so
+                we are doing the same thing that we did for planned contrasts except that the codings have
+                already been devised to represent the type of trend of interest. In fact, the graphs in Figure 10.8
+
+                                                 7                                                                        FIGURE 10.8
+                                                 6           Linear Trend                     Quadratic Trend             Linear, quadratic,
+                                                 5
+                                                 4
+                                                                                                                          cubic and quartic
+                                                 3                                                                        trends across
+
+
+                                 Trend Weight
+                                                 2                                                                        five groups
+                                                 1
+                                                 0
+                                                −1
+                                                −2
+                                                −3
+                                                −4
+                                                −5
+                                                 7           Cubic Trend                          Quartic Trend
+                                                 6
+                                                 5
+                                                 4
+                                                 3
+
+
+
+                                 Trend Weight
+                                                 2
+                                                 1
+                                                 0
+                                                −1
+                                                −2
+                                                −3
+                                                −4
+                                                −5
+                                                     1   2        3         4   5    1        2        3          4   5
+                                                                Group                                Group
+
+
+
+
+10-Field_R-4368-Ch-10.indd 427                                                                                                    29/02/2012 6:16:53 PM
+

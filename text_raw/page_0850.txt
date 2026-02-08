@@ -1,0 +1,72 @@
+                CHAPTER 1 8 C AT E G O R I C A L D ATA                                                                 815
+
+
+                   This equation was the basis of our sums of squares in regression and ANOVA. Now,
+                when we have categorical data we can use the same equation. There is a slight variation
+                in that we divide by the model scores as well, which is actually much the same process as
+                dividing the sum of squares by the degrees of freedom in ANOVA. So, basically, what we’re
+                doing is standardizing the deviation for each observation. If we add all of these standard-
+                ized deviations together the resulting statistic is Pearson’s chi-square (χ2) given by:
+
+                                 (observed − model )
+                                                         2
+                                         ij         ij
+                    χ =Σ
+                      2
+                                                                                                     (18.1)
+                                       modelij
+
+                in which i represents the rows in the contingency table and j represents the columns. The
+                observed data are, obviously, the frequencies in Table 18.1, but we need to work out what
+                the model is. In ANOVA the model we use is group means, but as I’ve mentioned we
+                can’t work with means when we have only categorical variables so we work with frequen-
+                cies instead. Therefore, we use ‘expected frequencies’. One way to estimate the expected
+                frequencies would be to say ‘well, we’ve got 200 cats in total, and four categories, so the
+                expected value is simply 200/4 = 50’. This would be fine if, for example, we had the same
+                number of cats that had affection as a reward and food as a reward; however, we didn’t:
+                38 got food and 162 got affection as a reward. Likewise there are not equal numbers that
+                could and couldn’t dance. To take account of this, we calculate expected frequencies for
+                each of the cells in the table (in this case there are four cells) and we use the column and
+                row totals for a particular cell to calculate the expected value:
+
+                                        row totali × column total j
+                    Modelij = Eij =
+                                                         n
+
+                where n is simply the total number of observations (in this case 200). We can calculate
+                these expected frequencies for the four cells within our table (row total and column total
+                are abbreviated to RT and CT respectively):
+
+                                           RTYes × CTFood 76 × 38
+                          ModelFood, Yes =                  =        = 14.44
+                                                  n             200
+                                           RTNo × CTFood 124 × 38
+                      ModelFood, No =                       =         = 23.56
+                                                 n              200
+                                           RTYes × CTAffection 76 × 162
+                    Model Affection, Yes =                    =          = 61.56
+                                                   n              200
+                                           RTNo × CTAffection 124 × 162
+                    Model Affection, No =                     =           = 100.44
+                                                   n               200
+
+                  Given that we now have these model values, all we need to do is take each value in each
+                cell of our data table, subtract from it the corresponding model value, square the result,
+                and then divide by the corresponding model value. Once we’ve done this for each cell in
+                the table, we just add them up!
+
+
+                            (28 − 14.44)2 (10 − 23.56)2 (48 − 61.56)2 (114 − 100.44)2
+                    χ2 =                  +               +           +
+                                14.44          23.56         61.56        100.44
+                            (13.56)2 ( −13.56)2 ( −13.568)2 (13.56)2
+                          =          +            +          +
+                             14.44       23.56         61.56   100.44
+                          = 12.73 + 7.80 + 2.99 + 1.83
+                          = 25.35
+
+
+
+
+18-Field_R-4368-Ch-18.indd 815                                                                                 29/02/2012 6:39:41 PM
+

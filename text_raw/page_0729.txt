@@ -1,0 +1,59 @@
+     694                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                  Key terms that I’ve discovered
+                                   Friedman’s ANOVA                          Non-parametric tests
+                                   Jonckheere–Terpstra test                  Ranking
+                                   Kruskal–Wallis test                       Wilcoxon rank-sum test
+                                   Mann–Whitney test                         Wilcoxon signed-rank test
+                                   Monte Carlo method
+
+
+
+
+                                 Smart Alex’s tasks
+                                  MM   Task 1: A psychologist was interested in the cross-species differences between men
+                                       and dogs. She observed a group of dogs and a group of men in a naturalistic setting
+                                       (20 of each). She classified several behaviours as being dog-like (urinating against
+                                       trees and lampposts, attempts to copulate with anything that moved, and attempts to
+                                       lick their own genitals). For each man and dog she counted the number of dog-like
+                                       behaviours displayed in a 24-hour period. It was hypothesized that dogs would dis-
+                                       play more dog-like behaviours than men. The data are in the file MenLikeDogs.dat.
+                                       Analyse them with a Wilcoxon rank-sum test. 1
+                                  MM   Task 2: There’s been much speculation over the years about the influence of sublimi-
+                                       nal messages on records. To name a few cases, both Ozzy Osbourne and Judas Priest
+                                       have been accused of putting backward masked messages on their albums that sub-
+                                       liminally influence poor unsuspecting teenagers into doing things like blowing their
+                                       heads off with shotguns. A psychologist was interested in whether backward masked
+                                       messages really did have an effect. He took the master tapes of Britney Spears’ ‘Baby
+                                       One More Time’ and created a second version that had the masked message ‘deliver
+                                       your soul to the dark lord’ repeated in the chorus. He took this version, and the origi-
+                                       nal, and played one version (randomly) to a group of 32 people. He took the same
+                                       group six months later and played them whatever version they hadn’t heard the time
+                                       before. So each person heard both the original, and the version with the masked mes-
+                                       sage, but at different points in time. The psychologist measured the number of goats
+                                       that were sacrificed in the week after listening to each version. It was hypothesized
+                                       that the backward message would lead to more goats being sacrificed. The data are in
+                                       the file DarkLord.dat. Analyse them with a Wilcoxon signed-rank test. 1
+                                  MM   Task 3: A psychologist was interested in the effects of television programmes on
+                                       domestic life. She hypothesized that through ‘learning by watching’, certain pro-
+                                       grammes might actually encourage people to behave like the characters within them.
+                                       This in turn could affect the viewer’s own relationships (depending on whether the
+                                       programme depicted harmonious or dysfunctional relationships). She took episodes
+                                       of three popular TV shows and showed them to 54 couples, after which the couple
+                                       were left alone in the room for an hour. The experimenter measured the number
+                                       of times the couple argued. Each couple viewed all three of the TV programmes
+                                       at different points in time (a week apart) and the order in which the programmes
+                                       were viewed was counterbalanced over couples. The TV programmes selected were
+                                       EastEnders (which typically portrays the lives of extremely miserable, argumentative,
+                                       London folk who like nothing more than to beat each other up, lie to each other,
+                                       sleep with each other’s wives and generally show no evidence of any consideration to
+                                       their fellow humans!), Friends (which portrays a group of unrealistically considerate
+
+
+
+
+15-Field_R-4368-Ch-15.indd 694                                                                                                              29/02/2012 6:32:55 PM
+

@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Rezumatul Capitolului 8 si termeni cheie</h2>
+  <p>Pagina rezuma capitolul despre regresia logistica si listeaza pachetele R, functiile si termenii cheie utilizati.</p>
+
+  <div class="highlight-box">
+    <strong>Rezumat capitol:</strong> Regresia logistica se foloseste cand rezultatul este categoric. Binara = 2 categorii, multinomiala = 3+ categorii. Evaluarea: log-likelihood, deviance, chi-patrat, R² (H-L, Cox-Snell, Nagelkerke), AIC/BIC. Interpretarea: z-statistic, odds ratio, intervale de incredere.
+  </div>
+  <div class="highlight-box">
+    <strong>Functii R cheie:</strong> glm(), summary(), anova(), confint(), exp(), vif(), fitted(), rstandard(), rstudent(), dfbeta(), hatvalues(), relevel(), mlogit(), mlogit.data(), pchisq(), is.factor(), as.factor(), head().
+  </div>
+  <div class="highlight-box">
+    <strong>Pachete R:</strong> car (VIF, recodificare), mlogit (regresie multinomiala).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Capitolul acopera de la ecuatia logistica la implementarea practica in R, inclusiv diagnostice si raportare. Regresia logistica este o extensie naturala a regresiei liniare prin intermediul GLM, cu aceeasi logica de baza dar adaptata pentru rezultate categorice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Termeni esentiali: -2LL (deviance), odds ratio, maximum-likelihood, separare completa, z-statistic/Wald, logit. Conceptual: regresia logistica = regresia liniara + transformare logistica + estimare maximum-likelihood.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Memorati fluxul: (1) pregatiti datele si setati referintele, (2) rulati glm() cu family=binomial(), (3) evaluati modelul (deviance, chi-patrat, R²), (4) interpretati (odds ratio, CI), (5) diagnostice (reziduuri, leverage, DFBeta).</p>
+    </div>
+  </div>
+</div>

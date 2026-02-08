@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Tratarea datelor lipsă și interpretarea regresiei simple</h2>
+  <p>Pagina prezintă opțiunile na.action pentru date lipsă (na.fail, na.omit, na.exclude) și începe interpretarea rezultatelor regresiei simple cu Output 7.1.</p>
+
+  <div class="definition-box">
+    <strong>na.action = na.fail:</strong> Implicit — modelul eșuează dacă există valori NA în date.
+  </div>
+  <div class="definition-box">
+    <strong>na.action = na.omit / na.exclude:</strong> Estimează modelul excluzând orice caz cu valori lipsă pe oricare variabilă (ștergere pe cazuri).
+  </div>
+  <div class="highlight-box">
+    <strong>Output 7.1 — Rezultatul summary(albumSales.1):</strong> Afișează reziduurile, coeficienții (Intercept = 134.1, adverts = 0.096), erorile standard, valorile t și p, R² = 0.3346, F = 99.59 pe 1 și 198 df.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Când datele au valori lipsă (NA), trebuie specificat na.action = na.exclude în funcția lm(). Output-ul regresiei conține: reziduurile, coeficienții modelului, eroarea standard, testul t, valoarea p, R² și testul F. Acestea sunt toate informațiile necesare pentru a evalua și interpreta modelul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ștergerea pe cazuri (casewise deletion) elimină întregul rând dacă lipsește orice valoare. Aceasta poate reduce semnificativ dimensiunea eșantionului dacă lipsesc multe date. Alternativele includ imputarea multiplă (tratată în alte surse). Output-ul summary() este cel mai important rezultat al regresiei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați întotdeauna câte cazuri au fost utilizate efectiv în analiză. Dacă folosiți na.exclude, raportați câte cazuri au fost excluse. Pentru date cu multe valori lipsă, considerați metode de imputare înainte de regresie.</p>
+    </div>
+  </div>
+</div>

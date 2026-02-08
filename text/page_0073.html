@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Sume de patrate, varianta si deviatia standard (Sectiunea 2.4.2)</h2>
+  <p>Evaluarea potrivirii mediei: calculam deviantele (diferentele intre valori observate si medie). Suma deviantelor = 0 (se anuleaza reciproc). Solutia: ridicam la patrat deviantele. Suma patratelor (SS) = 5.20. Varianta = SS/(N-1) = 1.30.</p>
+
+  <div class="figure-box">
+    <strong>Figura 2.4</strong>: Grafic cu numarul de prieteni al fiecarui profesor si linia mediei (2.6). Liniile verticale arata deviantele de la medie: -1.6, -0.6, +0.4, +0.4, +1.4.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formula variantei (Ecuatia 2.1)</strong>: s-patrat = SS / (N-1) = suma(xi - x-bara)^2 / (N-1). Jane Superbrain 2.2 explica de ce impartim la N-1 (grade de libertate).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Deviantele arata cat de departe sunt datele de model (medie). Ridicarea la patrat rezolva problema anularii. Varianta = eroarea medie a modelului. Impartirea la N-1 (nu N) corecteaza estimarea pentru populatie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Gradele de libertate (df): cand folosim media esantionului ca estimare a mediei populatiei, fixam un parametru, deci doar N-1 observatii sunt "libere sa varieze". De aceea impartim la N-1.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R: var(x) calculeaza varianta (impartind la N-1). sum((x - mean(x))^2) calculeaza suma de patrate.</p>
+    </div>
+  </div>
+</div>

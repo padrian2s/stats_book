@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Intervalele de încredere pentru coeficienți — confint()</h2>
+  <p>Pagina prezintă intervalele de încredere ale coeficienților b obținute cu funcția confint(). Se interpretează Output 7.4 cu intervalele de 95%.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R:</strong> confint(albumSales.3) — returnează intervalele de încredere de 95% pentru toți coeficienții din model.
+  </div>
+  <div class="highlight-box">
+    <strong>Output 7.4 — Intervalele de încredere:</strong> adverts: [0.071, 0.099]; airplay: [2.82, 3.92]; attract: [6.28, 15.89]; intercept: [-60.83, 7.60]. Interceptul traversează zero (nu e semnificativ), ceilalți nu — confirmând semnificația.
+  </div>
+  <div class="definition-box">
+    <strong>Interpretare:</strong> Dacă am colecta 100 de eșantioane și am calcula intervalele de încredere, 95% dintre acestea ar conține valoarea adevărată a lui b din populație. Un interval îngust = estimare precisă; interval care traversează zero = predictor posibil nesemnificativ.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Intervalele de încredere completează testul t. Adverts și airplay au intervale foarte înguste (estimări precise), attract are interval mai larg (estimare mai puțin precisă dar tot semnificativă). Interceptul traversează zero — consistent cu faptul că p = .127 (nesemnificativ).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Un interval care nu traversează zero confirmă semnificația la α = .05. Lărgimea intervalului reflectă precizia estimării. Predictori cu intervale înguste sunt mai stabili între eșantioane. Verificați dacă intervalul include valori practice importante — nu doar dacă include zero.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Raportați intervalele de încredere alături de valorile b. APA recomandă raportarea intervalelor de încredere. Un model bun are intervale înguste și consistente cu așteptările teoretice. Funcția confint() funcționează cu orice obiect lm().</p>
+    </div>
+  </div>
+</div>

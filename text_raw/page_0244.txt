@@ -1,0 +1,66 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                                209
+
+
+                in metres. Therefore, we need a unit of measurement into which any scale of measurement
+                can be converted. The unit of measurement we use is the standard deviation. We came
+                across this measure in section 2.4.1 and saw that, like the variance, it is a measure of the
+                average deviation from the mean. If we divide any distance from the mean by the standard
+                deviation, it gives us that distance in standard deviation units. For example, for the data in
+                Table 6.1, the standard deviation for the number of packets bought is approximately 3.0
+                (the exact value is 2.92). In Figure 6.2 we can see that the observed value for participant
+                1 was 3 packets less than the mean (so there was an error of −3 packets of sweets). If we
+                divide this deviation, −3, by the standard deviation, which is approximately 3, then we get
+                a value of −1. This tells us that the difference between participant 1’s score and the mean
+                was −1 standard deviation. So, we can express the deviation from the mean for a partici-
+                pant in standard units by dividing the observed deviation by the standard deviation.
+                   It follows from this logic that if we want to express the covariance in a standard unit of
+                measurement we can simply divide by the standard deviation. However, there are two vari-
+                ables and, hence, two standard deviations. Now, when we calculate the covariance we actu-
+                ally calculate two deviations (one for each variable) and then multiply them. Therefore,
+                we do the same for the standard deviations: we multiply them and divide by the product
+                of this multiplication. The standardized covariance is known as a correlation coefficient and
+                is defined by equation (6.3), in which sx is the standard deviation of the first variable and
+                sy is the standard deviation of the second variable (all other letters are the same as in the
+                equation defining covariance):
+
+
+                     r=
+                          cov xy
+                                   =
+                                       ∑ ( xi − x )( yi − y )                                                               (6.3)
+                           sx sy          ( N − 1)sx sy
+
+                The coefficient in equation (6.3) is known as the Pearson product-moment correlation coeffi-
+                cient or Pearson correlation coefficient (for a really nice explanation of why it was originally
+                called the ‘product-moment’ correlation, see Miles & Banyard, 2007) and was invented by
+                Karl Pearson (see Jane Superbrain Box 6.1).2 If we look back at Table 6.1 we see that the
+                standard deviation for the number of adverts watched (sx) was 1.67, and for the number
+                of packets of crisps bought (sy) was 2.92. If we multiply these together we get 1.67 × 2.92
+                = 4.88. Now, all we need to do is take the covariance, which we calculated a few pages
+                ago as being 4.25, and divide by these multiplied standard deviations. This gives us r =
+                4.25/4.88 = .87.
+                   By standardizing the covariance we end up with a value that has to lie between −1
+                and +1 (if you find a correlation coefficient less than −1 or more than +1 you can be
+                sure that something has gone hideously wrong!). A coefficient of +1 indicates that the
+                two variables are perfectly positively correlated, so as one variable increases, the other
+                increases by a proportionate amount. Conversely, a coefficient of −1 indicates a perfect
+                negative relationship: if one variable increases, the other decreases by a proportionate
+                amount. A coefficient of zero indicates no linear relationship at all and so if one variable
+                changes, the other stays the same. We also saw in section 2.6.4 that because the correla-
+                tion coefficient is a standardized measure of an observed effect, it is a commonly used
+                measure of the size of an effect and that values of ±.1 represent a small effect, ±.3 is a
+                medium effect and ±.5 is a large effect (although I re-emphasize my caveat that these
+                canned effect sizes are no substitute for interpreting the effect size within the context of
+                the research literature).
+
+                2
+                  You will find Pearson’s product-moment correlation coefficient denoted by both r and R. Typically, the upper-
+                case form is used in the context of regression because it represents the multiple correlation coefficient; however,
+                for some reason, when we square r (as in section 6.5.4.3) an upper case R is used. Don’t ask me why – it’s just
+                to confuse me, I suspect.
+
+
+
+
+06-Field_R-4368-Ch-06.indd 209                                                                                                        28/02/2012 6:03:04 PM
+

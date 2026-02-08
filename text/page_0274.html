@@ -1,0 +1,23 @@
+<div class="page-content">
+  <h2>Compararea Corelațiilor Independente — Formula z pentru Diferența între Corelații</h2>
+  <p>Pagina explică cum se compară două coeficienți de corelație din grupuri independente, folosind exemplul anxietate-performanță la bărbați vs. femei.</p>
+  <div class="highlight-box">
+    <strong>Formula pentru compararea corelațiilor independente:</strong>
+    zDifference = (zr1 - zr2) / sqrt(1/(N1-3) + 1/(N2-3))
+    <ul>
+      <li>Se transformă ambele corelații în valori zr (Fisher)</li>
+      <li>Se calculează diferența standardizată</li>
+      <li>Se verifică semnificația cu distribuția normală</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Exemplu:</strong>
+    Cu r1 = -.557 (femei, N=51) și r2 = -.401 (bărbați, N=52): zDifference = -0.768, p bilateral = .442. Concluzie: corelațiile NU sunt semnificativ diferite între genuri.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Compararea corelațiilor este necesară când vrem să știm dacă o relație este mai puternică într-un grup decât în altul. Metoda folosește transformarea Fisher pentru a aduce corelațiile pe o scală cu proprietăți distribiționale cunoscute. În acest exemplu, deși corelațiile par diferite numeric (-.557 vs -.401), diferența nu este semnificativă statistic.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Nesemnificația diferenței (p = .442) ne arată un principiu important: diferențe aparent mari între corelații pot fi nesemnificative, mai ales cu eșantioane moderate. Aceasta subliniază importanța testării formale în loc de comparația „cu ochiul liber" a coeficienților.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>Nu comparați niciodată corelații doar uitându-vă la valorile lor numerice! Două corelații pot arăta diferit dar să nu difere semnificativ. Autorul menționează că a scris o funcție R pentru acest calcul, disponibilă pe site-ul companion al cărții.</p></div>
+  </div>
+</div>

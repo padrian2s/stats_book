@@ -1,0 +1,61 @@
+     446                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    The resulting Output 10.9 is the same as Output 10.2, which we looked at earlier when
+                                 explaining how these contrasts work. Re-read that earlier material to see from where the
+                                 values of the parameters come. The table gives the standard error of each contrast and a
+                                 t-statistic. The significance value of the contrast is given in the final column, and this value
+                                 is two-tailed. Using the first contrast as an example, if we had used this contrast to test the
+                                 general hypothesis that the experimental groups would differ from the placebo group, then
+                                 we should use this two-tailed value. However, in reality we tested the hypothesis that the
+                                 experimental groups would increase libido above the levels seen in the placebo group: this
+                                 hypothesis is one-tailed. Provided the means for the groups bear out the hypothesis we can
+                                 divide the significance values by 2 to obtain the one-tailed probability (i.e., .0293/2 = .0147).
+                                 Hence, for contrast 1, we can say that taking Viagra significantly increased libido compared
+                                 to the control group (p = .0147). For contrast 2 we also had a one-tailed hypothesis (that a
+                                 high dose of Viagra would increase libido significantly more than a low dose) and the means
+                                 bear this hypothesis out. The significance of contrast 2 tells us that a high dose of Viagra
+                                 increased libido significantly more than a low dose (p(one-tailed) = .0652/2 = .0326). Notice
+                                 that had we not had a specific hypothesis regarding which group would have the highest
+                                 mean, then we would have had to conclude that the dose of Viagra had no significant effect
+                                 on libido. For this reason it can be important as scientists that we generate hypotheses before
+                                 collecting any data, because this method of scientific discovery is more powerful.
+                                    In summary, the planned contrasts revealed that taking Viagra significantly increased
+                                 libido compared to a control group, t(12) = 2.47, p < .05, and taking a high dose signifi-
+                                 cantly increased libido compared to a low dose, t(12) = 2.03, p < .05 (one-tailed).
+                                 Coefficients:
+                                             Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)   3.4667     0.3621   9.574 5.72e-07 ***
+                                 dose1         0.6333     0.2560   2.474   0.0293 *
+                                 dose2         0.9000     0.4435   2.029   0.0652 .
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Residual standard error: 1.402 on 12 degrees of freedom
+                                 Multiple R-squared: 0.4604,      Adjusted R-squared: 0.3704
+                                 F-statistic: 5.119 on 2 and 12 DF, p-value: 0.02469
+                                 Output 10.9
+
+
+                                 10.6.7.2. Trend analysis 2
+                                 To conduct a trend analysis we can use contr.poly(). It is important that we have coded
+                                 the predictor variable groups in a meaningful order. We expect libido to be smallest in the
+                                 placebo group, to increase in the low-dose group and then to increase again in the high-
+                                 dose group. To detect a meaningful trend, we need to have coded these groups in ascend-
+                                 ing order. We have done this by coding the placebo group with the lowest value 1, the
+                                 low-dose group with the middle value 2 and the high-dose group with the highest coding
+                                 value of 3. If we coded the groups differently, this would influence both whether a trend is
+                                 detected and, if a trend is detected, whether it is statistically meaningful.
+                                   To obtain a trend analysis we follow the general procedure of setting the contrast attri-
+                                 bute of the predictor variable, which in this case we can do by executing:
+                                 contrasts(viagraData$dose)<-contr.poly(3)
+
+                                    The ‘3’ just tells contr.poly() how many groups there are in the predictor variable. Having
+                                 set the contrast we again create a new model using aov(), by executing:
+                                 viagraTrend<-aov(libido ~ dose, data = viagraData)
+
+
+
+
+10-Field_R-4368-Ch-10.indd 446                                                                                                                29/02/2012 6:17:04 PM
+

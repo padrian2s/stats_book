@@ -1,0 +1,72 @@
+     148                                                                                                                  D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 box is a line that represents the value of the median (see section 1.7.2). The median for
+                                 females is higher than for males, which tells us that the middle female scored higher, or was
+                                 more hygienic, than the middle male.
+                                    Boxplots show us the range of scores, the range between which the middle 50% of scores
+                                 fall, and the median, the upper quartile and lower quartile score. Like histograms, they
+                                 also tell us whether the distribution is symmetrical or skewed. If the whiskers are the same
+                                 length then the distribution is symmetrical (the range of the top and bottom 25% of scores
+                                 is the same); however, if the top or bottom whisker is much longer than the opposite whis-
+                                 ker then the distribution is asymmetrical (the range of the top and bottom 25% of scores
+                                 is different). Finally, you’ll notice some dots above the male boxplot. These are cases that
+                                 are deemed to be outliers. In Chapter 5 we’ll see what can be done about these outliers.
+
+
+        FIGURE 4.20
+        Boxplot of                                                                3.5
+        hygiene scores
+        on day 1 of                                                               3.0
+
+
+
+
+                                                    Hygiene (Day 1 of Festival)
+        the Download                                                                          Upper Quartile                     Top 25%
+        Festival split by                                                         2.5
+        gender, after the
+        outlier has been                                                          2.0
+        corrected                                                                                                                Middle 50%
+                                                                                  1.5
+
+                                                                                  1.0              Median
+
+                                                                                                                                 Bottom 25%
+                                                                                  0.5
+                                                                                               Lower Quartile
+
+
+                                                                                          Female                Male
+                                                                                                     Gender
+
+
+
+
+                                                                                        SELF-TEST
+
+                                                                                        ü Produce boxplots for the day 2 and day 3 hygiene
+                                                                                          scores and interpret them.
+
+
+
+
+                                 4.8. Density plots 1
+                                 Density plots are rather similar to histograms except that they smooth the distribution into
+                                 a line (rather than bars). We can produce a density plot in exactly the same way as a his-
+                                 togram, except using the density geom: geom_density(). Assuming you have removed the
+                                 outlier for the festival data set,10 initiate the plot (which I have called density) in the same
+                                 way as for the histogram:
+                                 density <- ggplot(festivalData, aes(day1))
+
+
+                                 10
+                                   If you haven’t there is a data file with it removed and you can load this into a dataframe called festivalData by
+                                 executing:
+                                 festivalData <- read.delim("DownloadFestival(No Outlier).dat", header = TRUE)
+
+
+
+
+04-Field_R-4368-Ch-04.indd 148                                                                                                                                         28/02/2012 8:06:27 PM
+

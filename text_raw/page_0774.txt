@@ -1,0 +1,61 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                                           739
+
+
+                in using the ‘+’ symbol; for example, Group ~ Predictor1 + Predictor2 + Predictor3. In our
+                case we want to predict the variable Group from the variables Thoughts and Actions so our
+                model is Group ~ Actions + Thoughts. The data option just lets you specify the name of
+                your dataframe (in this case ocdData). The na.action option determines how missing data
+                are handled. By default the function will simply fail, but you can set the option to na.omit
+                (as shown above) to delete missing cases instead (R’s Souls’ Tip 7.1). We can ignore this
+                option altogether because we have no missing data. There is also an option to set the prior
+                probabilities but when our groups have equal sample sizes we can omit this option (R’s
+                Souls’ Tip 16.2). For the current data, we could, therefore, execute:
+                ocdDFA<-lda(Group ~ Actions + Thoughts, data = ocdData)
+
+                This creates a model called ocdDFA. To see this model execute the name of the model:
+                ocdDFA
+
+
+
+
+                                   R ’ s S o u l s ’ T i p 1 6.2              Prior probabilities 3
+
+
+                    To do a DFA, you should set the prior probabilities, that is, the probability of belonging to a particular group. This
+                    value is simply the ‘chance’ of a case being in a particular group. In our OCD example there are 30 cases. If we
+                    wanted to know the probability that a case was in the CBT group, then we can look at the number of cases in that
+                    group. There were 10 cases, and 30 in total, therefore the probability of being in the CBT group is 10/30 = .33.
+                    In other words, a third of the whole sample was in the CBT group. Therefore, in general, the prior probability is:
+
+                                                               ngroup
+                         prior probability of group =
+                                                                 N
+
+                    When group sizes are equal (as they are in our OCD example) then the prior probability is the same for every
+                    group. The lda() function assumes this scenario and so when you have equal sized groups you don’t need to
+                    worry or think about prior probabilities unless you have a good theoretical reason not to base them on the sample
+                    size of the group.
+                       However, when you have unequal group sizes it is a good idea to base the prior probabilities on the sample
+                    size of the group. We can do this using the prior option of lda(). If you’re basing prior probabilities on sample
+                    sizes, then you can set this option, in general, as:
+                    prior = c(n1, n2, n3)/N
+
+                    in which the ns refer to group sample sizes, and N is the total sample size. Imagine, in our OCD example, that
+                    the CBT group contained 20 people, the BT group 18, and the NT group 12. This is 40 cases in total. Therefore,
+                    we would write:
+                    prior = c(20, 18, 12)/40
+
+                    Note that you must be careful to put the sample sizes in the correct order (i.e., 20 will be assumed to be the
+                    sample size of level 1 of the grouping variable, and 18 the sample size for level 2 and so on). In the context of the
+                    lda() function, we would execute:
+                    ocdDFA<-lda(Group ~ Actions + Thoughts, data = ocdData, prior = c(20, 18, 12)/40)
+
+                        You can extend this idea to more than three groups. For example, with five groups with sample sizes of 5, 10,
+                    5, 20, 10 (and, therefore, a total of 50) the prior option would be:
+                    prior = c(5, 10, 5, 20, 10)/50
+
+
+
+
+16-Field_R-4368-Ch-16.indd 739                                                                                                      29/02/2012 6:33:47 PM
+

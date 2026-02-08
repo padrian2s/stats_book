@@ -1,0 +1,60 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                         195
+
+
+
+                 <         Less than: This is a logical operator – that means it gives the answer TRUE (or 1)
+                           or FALSE (or 0). If you typed ‘day1 < 1’, R would give the answer TRUE to those
+                           participants whose hygiene score on day 1 of the festival was less than 1 (i.e., if day1 was
+                           0.9999 or less). So, we might use this if we wanted to look only at the people who were
+                           already smelly on the first day of the festival. In R we would execute:
+                           dlf$day1LessThanOne <- dlf$day1 < 1
+
+                           to create a new variable day1LessThanOne in the dlf dataframe for which the values
+                           are TRUE (or 1) if the value of day1 is less than 1, but FALSE (or 0) if the value of day1 is
+                           greater than 1.
+                 <=        Less than or equal to: This is the same as above but returns a response of TRUE (or 1) if the
+                           value of the original variable is equal to or less than the value specified. In R we would execute:
+                           dlf$day1LessThanOrEqualOne <- dlf$day1 <= 1
+                           to create a new variable day1LessThanOrEqualOne in the dlf dataframe for which the
+                           values are TRUE (or 1) if the value of day1 is less than or equal to 1, but FALSE (or 0) if
+                           the value of day1 is greater than 1.
+                 >         Greater than: This is the opposite of the less than operator above. It returns a response
+                           of TRUE (or 1) if the value of the original variable is greater than the value specified. In R
+                           we would execute:
+                           dlf$day1GreaterThanOne <- dlf$day1 > 1
+                           to create a new variable day1GreaterThanOne in the dlf dataframe for which the values
+                           are TRUE (or 1) if the value of day1 is greater than 1, but FALSE (or 0) if the value of
+                           day1 is less than 1.
+                 >=        Greater than or equal to: This is the same as above but returns a response of TRUE (or
+                           1) if the value of the original variable is equal to or greater than the value specified. In R
+                           we would execute:
+                           dlf$day1GreaterThanOrEqualOne <- dlf$day1 >= 1
+                           to create a new variable day1GreaterThanOrEqualOne in the dlf dataframe for which
+                           the values are TRUE (or 1) if the value of day1 is greater than or equal to 1, but FALSE
+                           (or 0) if the value of day1 is less than 1.
+                 ==        Double equals means ‘is equal to?’ It’s a question, rather than an assignment, like a single
+                           equals (=). Therefore, if we write something like dlf$gender == “Male” we are asking ‘is the
+                           value of the variable gender in the dlf dataframe equal to the word ‘Male’? In R, if we executed:
+                           dlf$male <- dlf$gender == "Male"
+                           we would create a variable male in the dlf dataframe that contains the value TRUE if the
+                           variable gender was the word ‘Male’ (spelt as it is specified, including capital letters) and
+                           FALSE in all other cases.
+                 !=        Not equal to. The opposite of ==. In R, if we executed:
+                           dlf$notMale <- dlf$gender != "Male"
+                           we would create a variable notMale in the dlf dataframe that contains the value TRUE
+                           if the variable gender was not the word ‘Male’ (spelt as it is specified including capital
+                           letters) and FALSE otherwise.
+
+
+                   Some of the most useful functions are listed in Table 5.2, which shows the standard form
+                of the function, the name of the function, an example of how the function can be used
+                and what R would output if that example were used. There are several basic functions for
+                calculating means, standard deviations and sums of columns. There are also functions such
+                as the square root and logarithm that are useful for transforming data that are skewed, and
+                we will use these functions now.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 195                                                                                                   29/02/2012 5:54:11 PM
+

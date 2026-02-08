@@ -1,0 +1,61 @@
+                CHAPTER 7 R E G R E SS I O N                                                                               307
+
+
+                the musical affiliation of the person. The F-statistic (which shows the same thing as the R2
+                change statistic because there is only one step in this regression) tells us that the model is
+                significantly better at predicting the change in hygiene scores than having no model (or, put
+                another way, the 7.6% of variance that can be explained is a significant amount). Most of
+                this should be clear from what you’ve read in this chapter already; what’s more interesting
+                is how we interpret the individual dummy variables.
+                   Let’s look at the coefficients for the dummy variables. The first thing to notice is that
+                each dummy variable appears in the table with its name (because we named them, oth-
+                erwise they’d be called something unhelpful like contrast1). The first dummy variable
+                (crusty_v_NMA) shows the difference between the change in hygiene scores for the no-
+                affiliation group and the crusty group. Remember that the beta value tells us the change in
+                the outcome due to a unit change in the predictor. In this case, a unit change in the predic-
+                tor is the change from 0 to 1. As such it shows the shift in the change in hygiene scores that
+                results from the dummy variable changing from 0 to 1. By including all three dummy vari-
+                ables at the same time, our baseline category is always zero, so this actually represents the
+                difference in the change in hygiene scores if a person has no musical affiliation, compared
+                to someone who is a crusty. This difference is the difference between the two group means.
+                   To illustrate this fact, I’ve produced a table (Output 7.12) of the group means for each
+                of the four groups by executing this command:
+                round(tapply(gfr$change, gfr$music, mean, na.rm=TRUE), 3)
+
+                These means represent the average change in hygiene scores for the three groups (i.e.,
+                the mean of each group on our outcome variable). If we calculate the difference in these
+                means for the no-affiliation group and the crusty group, we get crusty − no affiliation =
+                (−0.966) − (−0.554) = −0.412. In other words, the change in hygiene scores is greater
+                for the crusty group than it is for the no-affiliation group (crusties’ hygiene decreases
+                more over the festival than those with no musical affiliation). This value is the same as the
+                regression estimate value in Output 7.11. So, the beta values tell us the relative difference
+                between each group and the group that we chose as a baseline category. This beta value is
+                converted to a t-statistic and the significance of this t reported. This t-statistic is testing,
+                as we’ve seen before, whether the beta value is 0, and when we have two categories coded
+                with 0 and 1, that means it’s testing whether the difference between group means is 0. If
+                it is significant then it means that the group coded with 1 is significantly different from
+                the baseline category – so, it’s testing the difference between two means, which is the
+                context in which students are most familiar with the t-statistic (see Chapter 9). For our
+                first dummy variable, the t-test is significant, and the beta value has a negative value so we
+                could say that the change in hygiene scores goes down as a person changes from having no
+                affiliation to being a crusty. Bear in mind that a decrease in hygiene scores represents more
+                change (you’re becoming smellier) so what this actually means is that hygiene decreased
+                significantly more in crusties compared to those with no musical affiliation.
+                Crusty            Indie Kid        Metaller      No Musical Affiliation
+                -0.966              -0.964          -0.526              -0.554
+                Output 7.12
+
+                  For the second dummy variable (indie_v_NMA), we’re comparing indie kids to those
+                that have no musical affiliation. The beta value again represents the shift in the change in
+                hygiene scores if a person has no musical affiliation, compared to someone who is an indie
+                kid. If we calculate the difference in the group means for the no-affiliation group and the
+                indie kid group, we get indie kid − no affiliation = (−0.964) − (−0.554) = −0.410. It
+                should be no surprise to you by now that this is the unstandardized beta value in Output
+                7.11. The t-test is significant, and the beta value has a negative value so, as with the first
+                dummy variable, we could say that the change in hygiene scores goes down as a person
+
+
+
+
+07-Field_R-4368-Ch-07.indd 307                                                                                     29/02/2012 5:55:37 PM
+

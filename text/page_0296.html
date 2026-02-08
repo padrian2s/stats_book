@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Utilizarea modelului de regresie pentru predicții</h2>
+  <p>Pagina arată cum se folosește ecuația de regresie estimată pentru a face predicții concrete. Se prezintă formula modelului și un exemplu numeric de predicție.</p>
+
+  <div class="highlight-box">
+    <strong>Ecuația modelului (7.7):</strong> vânzări albume = 134.14 + (0.096 × buget publicitar). Se înlocuiește bugetul cu o valoare specifică pentru a obține predicția.
+  </div>
+  <div class="highlight-box">
+    <strong>Exemplu de predicție:</strong> Pentru un buget de 100.000 £ (= 100 unități): vânzări = 134.14 + (0.096 × 100) = 143.74, adică aproximativ 144.000 de albume vândute.
+  </div>
+  <div class="definition-box">
+    <strong>Rezumatul regresiei simple (Cramming Sam's Tips):</strong> (1) Regresia simplă prezice o variabilă din alta; (2) Se potrivește o linie dreaptă pe date; (3) R² indică proporția varianței explicate; (4) F indică raportul variabilitate explicată/neexplicată; (5) b arată panta și semnificația predictorului.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Odată ce avem ecuația de regresie, putem face predicții concrete. Se înlocuiesc valorile predictorului în ecuație. Exemplul arată că un buget de 100.000 £ produce ~144.000 vânzări. Predicțiile sunt utile, dar trebuie folosite cu precauție — modelul explică doar 33% din variație.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Predicțiile sunt fiabile doar în intervalul datelor observate (interpolarea este OK, extrapolarea este riscantă). Nu preziceți pentru valori mult în afara datelor: un buget de 10.000.000 £ nu ar produce neapărat vânzările estimate de model, deoarece relația ar putea deveni nelineară la valori extreme.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Regresia simplă este utilă pentru predicții rapide bazate pe un singur factor. În practică, rareori există un singur predictor relevant. Modelul este un punct de plecare — regresia multiplă (secțiunea următoare) adaugă mai mulți predictori pentru predicții mai precise.</p>
+    </div>
+  </div>
+</div>

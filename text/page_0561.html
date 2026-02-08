@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Concluzii generale beer-goggles</h2>
+  <p>Pagina prezinta concluziile generale ale analizei beer-goggles si introduce graficele diagnostice ale modelului.</p>
+
+  <div class="highlight-box">
+    <strong>Concluzii generale</strong>:
+    1. Alcoolul afecteaza atractivitatea partenerilor selectati (efect principal semnificativ);
+    2. La doze mici (2 pints), judecata ramane intacta;
+    3. La doze mari (4 pints), atractivitatea scade semnificativ ("beer-goggles effect");
+    4. Interactiunea arata ca barbatii sunt mai susceptibili la beer-goggles decat femeile;
+    5. Femeile isi mentin standardele chiar si dupa 4 pints;
+    6. Nu se stie ce se intampla la doze si mai mari de alcool pentru femei.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 12.11 - Grafice diagnostice</strong>:
+    Residuals vs. Fitted: arata un pattern (variatia creste la valori ajustate mai mici), observatiile 33, 35, 44 sunt problematice;
+    Normal Q-Q: punctele urmeaza relativ bine diagonala, cu abateri la extremitati.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Concluzia principala este ca efectul beer-goggles este real dar afecteaza predominant barbatii. Femeile par mai rezistente la efectul alcoolului asupra judecatii estetice. Graficele diagnostice arata unele probleme minore (heteroscedasticitate), dar concluziile raman robuste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interactiunea este rezultatul cel mai important al studiului. Fara interactiune, am fi concluzionat gresit ca alcoolul afecteaza egal barbatii si femeile. Interactiunea revela un pattern mai nuantat si mai informativ stiintific.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Comanda plot(gogglesModel) genereaza graficele diagnostice. Se examineaza primele doua grafice: (1) Residuals vs. Fitted pentru omogenitate, (2) Normal Q-Q pentru normalitate. Daca apar probleme severe, se recurge la teste robuste (discutate in sectiunea urmatoare).</p>
+    </div>
+  </div>
+</div>

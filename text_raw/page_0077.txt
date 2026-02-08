@@ -1,0 +1,64 @@
+       42                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+                                    2.5.1.   The standard error 1
+                                We’ve seen that the standard deviation tells us something about how well the mean repre-
+                                sents the sample data, but I mentioned earlier on that usually we collect data from samples
+                                because we don’t have access to the entire population. If you take several samples from a
+                                population, then these samples will differ slightly; therefore, it’s also important to know
+                                how well a particular sample represents the population. This is where we use the standard
+                                error. Many students get confused about the difference between the standard deviation and
+                                the standard error (usually because the difference is never explained clearly). However,
+                                the standard error is an important concept to grasp, so I’ll do my best to explain it to you.
+                                   We have already learnt that social scientists use samples as a way of estimating the behav-
+                                iour in a population. Imagine that we were interested in the ratings of all lecturers (so lec-
+                                turers in general were the population). We could take a sample from this population. When
+                                someone takes a sample from a population, they are taking one of many possible samples.
+                                If we were to take several samples from the same population, then each sample has its own
+                                mean, and some of these sample means will be different.
+                                   Figure 2.7 illustrates the process of taking samples from a population. Imagine that we
+                                could get ratings of all lecturers on the planet and that, on average, the rating is 3 (this is the
+                                population mean, µ). Of course, we can’t collect ratings of all lecturers, so we use a sample.
+                                For each of these samples we can calculate the average, or sample mean. Let’s imagine we
+                                took nine different samples (as in the diagram); you can see that some of the samples have
+                                the same mean as the population but some have different means: the first sample of lectur-
+                                ers were rated, on average, as 3, but the second sample were, on average, rated as only 2.
+                                This illustrates sampling variation: that is, samples will vary because they contain different
+                                members of the population; a sample that by chance includes some very good lecturers
+                                will have a higher average than a sample that, by chance, includes some awful lecturers!
+                                We can actually plot the sample means as a frequency distribution, or histogram,4 just like
+                                I have done in the diagram. This distribution shows that there were three samples that
+                                had a mean of 3, means of 2 and 4 occurred in two samples each, and means of 1 and 5
+                                occurred in only one sample each. The end result is a nice symmetrical distribution known
+                                as a sampling distribution. A sampling distribution is simply the frequency distribution of
+                                sample means5 from the same population. In theory you need to imagine that we’re taking
+                                hundreds or thousands of samples to construct a sampling distribution, but I’m just using
+                                nine to keep the diagram simple.6 The sampling distribution tells us about the behaviour
+                                of samples from the population, and you’ll notice that it is centred at the same value as the
+                                mean of the population (i.e., 3). This means that if we took the average of all sample means
+                                we’d get the value of the population mean. Now, if the average of the sample means is the
+                                same value as the population mean, then if we knew the accuracy of that average we’d
+                                know something about how likely it is that a given sample is representative of the popula-
+                                tion. So how do we determine the accuracy of the population mean?
+                                   Think back to the discussion of the standard deviation. We used the standard deviation
+                                as a measure of how representative the mean was of the observed data. Small standard
+                                deviations represented a scenario in which most data points were close to the mean, a large
+                                standard deviation represented a situation in which data points were widely spread from
+                                the mean. If you were to calculate the standard deviation between sample means then this
+                                too would give you a measure of how much variability there was between the means of
+                                4
+                                 This is just a graph of each sample mean plotted against the number of samples that has that mean – see section
+                                1.7.1 for more details.
+                                5
+                                 It doesn’t have to be means, it can be any statistic that you’re trying to estimate, but I’m using the mean to keep
+                                things simple.
+                                6
+                                  It’s worth pointing out that I’m talking hypothetically. We don’t need to actually collect these samples because
+                                clever statisticians have worked out what these sampling distributions would look like and how they behave.
+
+
+
+
+02-Field_R-4368-Ch-02.indd 42                                                                                                                            29/02/2012 3:36:20 PM
+

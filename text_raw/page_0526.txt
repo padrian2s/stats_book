@@ -1,0 +1,60 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                                                  491
+
+
+
+
+                                        CRAMMING SAM’S TIPS                                  ANCOVA
+
+
+                    • Analysis of covariance (ANCOVA) compares several means, but adjusting for the effect of one or more other variables (called
+                      covariates); for example, if you have several experimental conditions and want to adjust for the age of the participants.
+                    • Before the analysis you should check that the independent variables and covariate(s) are independent. You can do this using
+                      ANOVA or a t-test to check that levels of the covariate do not differ significantly across groups.
+                    • You need to decide whether to use Type I or Type III sums of squares. If you use Type III you must do an orthogonal contrast
+                      rather than a non-orthogonal one.
+                    • If you have generated specific hypotheses before the experiment use planned comparisons. You obtain these contrasts using
+                      the contrast() function.
+                    • In the resulting output from the ANCOVA, look at the p-value for both the covariate and the independent variable. If the value
+                      is less than .05 then for the covariate it means that this variable has a significant relationship to the outcome variable; for the
+                      independent variable it means that the means are significantly different across the experimental conditions after partialling
+                      out the effect that the covariate has on the outcome.
+                    • If you don’t have specific hypotheses you can use post hoc tests by using the glht() function.
+                    • For contrasts and post hoc tests, again look to the p-values to discover if your comparisons are significant (they will be if the
+                      significance value is less than .05).
+                    • Test the same assumptions as for ANOVA, but in addition you should test the assumption of homogeneity of regression
+                      slopes. This has to be done by customizing the ANCOVA model to look at the independent variable×covariate interaction.
+
+
+
+
+                11.6. Calculating the effect size 2
+                We saw in the previous chapter that we can use eta squared, η2, as an effect size measure
+                in ANOVA. This effect size is just r2 by another name and is calculated by dividing the
+                effect of interest, SSM, by the total amount of variance in the data, SST. As such, it is
+                the proportion of total variance explained by an effect. In ANCOVA (and some of the
+                more complex ANOVAs that we’ll encounter in future chapters), we have more than
+                one effect; therefore, we could calculate eta squared for each effect. However, we can
+                also use an effect size measure called partial eta squared (partial η2). This differs from eta
+                squared in that it looks not at the proportion of total variance that a variable explains,
+                but at the proportion of variance that a variable explains that is not explained by other
+                variables in the analysis. Let’s look at this with our example; say we want to know the
+                effect size of the dose of Viagra. Partial eta squared is the proportion of variance in libido
+                that the dose of Viagra shares that is not attributed to partner’s libido (the covariate). If
+                you think about the variance that the covariate cannot explain, there are two sources:
+                it cannot explain the variance attributable to the dose of Viagra, SSViagra and it cannot
+                explain the error variability, SSR. Therefore, we use these two sources of variance instead
+                of the total variability, SST, in the calculation. The difference between eta squared and
+                partial eta squared is shown as:
+
+                           SSEffect                                             SSEffect
+                    η2 =                                   partial η2 =                                                       (11.2)
+                           SSTotal                                        SSEffect + SSResidual
+
+                To calculate it for our Viagra example, we need to use the sums of squares in Output 11.3
+                for the effect of dose (25.19), the covariate (15.08) and the error (79.05):
+
+
+
+
+11-Field_R-4368-Ch-11.indd 491                                                                                                                    28/02/2012 3:37:14 PM
+

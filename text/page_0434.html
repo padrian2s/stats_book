@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Teoria ANOVA: Rata erorilor inflata</h2>
+  <p>Pagina explica de ce nu putem folosi teste t multiple in loc de ANOVA: rata erorilor de tip I creste dramatic cu fiecare test suplimentar. Se introduce conceptul de rata de eroare familywise.</p>
+
+  <div class="definition-box">
+    <strong>Rata de eroare familywise (experimentwise)</strong>: Probabilitatea de a face cel putin o eroare de tip I atunci cand se efectueaza mai multe teste statistice pe aceleasi date experimentale. Formula: 1 - (0.95)^n, unde n este numarul de teste.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Exemplu cu 3 grupuri</strong>: 3 teste t necesare, rata de eroare familywise = 1 - 0.95^3 = 1 - 0.857 = 0.143 (14.3%). Riscul de eroare creste de la 5% la 14.3%!
+  </div>
+
+  <div class="definition-box">
+    <strong>F-ratio (raportul F)</strong>: Statistica produsa de ANOVA, similara cu t din testul t. Compara varianta sistematica (explicata de model) cu varianta nesistematica (eroarea). F = model / eroare.
+  </div>
+
+  <div class="definition-box">
+    <strong>Test omnibus</strong>: ANOVA este un test omnibus - testeaza daca exista vreo diferenta semnificativa intre grupuri, dar nu specifica CARE grupuri difera intre ele.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Daca am folosi teste t multiple in loc de ANOVA, rata de eroare de tip I ar creste necontrolat. Cu 3 grupuri si 3 teste, riscul creste la 14.3%. Cu 5 grupuri si 10 teste, riscul ajunge la 40%! ANOVA rezolva aceasta problema testand toate grupurile simultan. Totusi, ANOVA este un test omnibus - ne spune CA exista o diferenta, dar nu UNDE este diferenta.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Eroarea de tip I = respingerea gresita a ipotezei nule (gasirea unui efect care nu exista). Cu fiecare test suplimentar, probabilitatea de a face cel putin o eroare creste exponential. ANOVA controleaza aceasta rata prin testarea tuturor grupurilor intr-un singur test. F-ratio este analog cu t din testul t, dar poate compara mai mult de 2 grupuri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu faceti niciodata teste t multiple in loc de ANOVA! Daca ANOVA este semnificativa, folositi teste post-hoc sau comparatii planificate pentru a identifica care grupuri difera (vom vedea cum in paginile urmatoare).</p>
+    </div>
+  </div>
+</div>

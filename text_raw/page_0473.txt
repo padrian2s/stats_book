@@ -1,0 +1,58 @@
+     438                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                   The final thing before we get to the ANOVA itself is to compute Levene’s test (see
+                                 Chapter 5 and section 10.3.1). We encountered the levene.Test() function from the car
+                                 package in Chapter 5, and we can again use it here. Just to remind you, it takes the general
+                                 form:
+                                 leveneTest(outcome variable, group, center = median/mean)
+
+                                 So, if we want to do a Levene’s test to see whether the variance in libido (the outcome)
+                                 varies across groups that received different doses of the drug (dose), we can execute:
+                                 leveneTest(viagraData$libido, viagraData$dose, center = median)
+
+                                   The output (Output 10.4) shows that Levene’s test is very non-significant, F(2, 12) =
+                                 0.118, p = .89. This means that for these data the variances are very similar (hence the high
+                                 probability value); in fact, if you look at Output 10.3 you’ll see that the variances of the
+                                 placebo and low-dose groups are identical. Had this test been significant, we could instead
+                                 conduct and report the results of Welch’s F or a robust version of ANOVA, which we’ll
+                                 cover in the next section.
+                                 Levene’s Test for Homogeneity of Variance
+                                       Df F value Pr(>F)
+                                 group 2 0.1176     0.89
+                                       12
+                                 Output 10.4
+
+
+
+
+                                  10.6.6.   The main analysis 2
+                                 10.6.6.1. When the test assumptions are met 2
+                                 There are two functions that can be used for ANOVA: lm(), which we used in Chapter 7,
+                                 and aov(). As I explained earlier in the chapter, ANOVA is just a special case of the general
+                                 linear model; therefore, we can use the linear model function, lm(), to run the analysis.
+                                 For the current example, we are predicting libido from group membership (i.e., dose of
+                                 Viagra) so our model is:
+
+                                   libidoi = dosei + errori
+
+                                 Therefore, we can create a model (which I’ve called viagraModel) using lm() by executing:
+                                 viagraModel<-lm(libido~dose, data = viagraData)
+
+                                 where libido~dose simply creates the model ‘libido predicted from dose’.
+                                   The other function we can use is aov(), which stands for analysis of variance. Actually,
+                                 aov() and lm() are exactly the same as each other. However, aov() takes the output from
+                                 lm() and returns it to us in a way that is more in keeping with a traditional ANOVA
+                                 approach. It’s what is known as a ‘wrapper’: it is lm() but ‘wrapped’ up differently. I’m
+                                 going to stick with the aov() function because it yields output that maps onto traditional
+                                 ANOVA methods, but be clear that underneath we’re actually using lm() to do the hard
+                                 work.
+                                   The aov() function has the following general format:
+                                 newModel<-aov(outcome        ~   predictor(s),   data   =     dataFrame,            na.action           =    an
+                                 action))
+
+
+
+
+10-Field_R-4368-Ch-10.indd 438                                                                                                                29/02/2012 6:17:02 PM
+

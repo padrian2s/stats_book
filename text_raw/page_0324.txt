@@ -1,0 +1,68 @@
+                CHAPTER 7 R E G R E SS I O N                                                                              289
+
+
+                This creates a variable called residuals in the dataframe called album2 (album2$residuals)
+                that contains the residuals from the albumSales.3 model (resid(albumSales.3)). Similarly,
+                we can add all of the other residuals and casewise statistics by executing:
+                album2$standardized.residuals<- rstandard(albumSales.3)
+                album2$studentized.residuals<-rstudent(albumSales.3)
+                album2$cooks.distance<-cooks.distance(albumSales.3)
+                album2$dfbeta<-dfbeta(albumSales.3)
+                album2$dffit<-dffits(albumSales.3)
+                album2$leverage<-hatvalues(albumSales.3)
+                album2$covariance.ratios<-covratio(albumSales.3)
+
+                  If you look at the data, you’ll see that as well as the original variables, the dataframe now
+                contains variables containing the casewise statistics. For example, if you execute:
+                album2
+
+                You will see the contents of the dataframe (I’ve edited the column names, suppressed some
+                of the columns, and included only the first six rows of data):13
+
+                adverts sales airplay attract resid stz.r    stu.r cooks dfbeta
+                10.256   330    43      10   100.080 2.177 2.199 0.059 -5.422
+                985.685 120     28       7 -108.949 -2.323 -2.350 0.011 0.216
+                1445.563 360    35       7    68.442 1.469 1.473 0.011 -0.659
+                1188.193 270    33       7     7.024 0.150 0.150 0.000 -0.045
+                574.513 220     44       5    -5.753 -0.124 -0.123 0.000 -0.149
+                568.954 170     19       5    28.905 0.618 0.617 0.001 1.143
+                …        …      …        …     …       …       …    …        …
+
+                  Having created these new variables it might be a good idea to save the data (see section
+                3.8), which we can do by executing:
+                write.table(album2, "Album Sales With Diagnostics.dat", sep = "\t", row.names
+                = FALSE)
+
+                   First, let’s look at the standardized residuals. I mentioned in section 7.7.1.1 that in an
+                ordinary sample we would expect 95% of cases to have standardized residuals within about
+                ±2. We have a sample of 200, therefore it is reasonable to expect about 10 cases (5%) to
+                have standardized residuals outside these limits. One of the nice things about R is that it
+                automatically considers those standardized residuals to be data, so we can examine them
+                just like we examine data. For example, if you execute the command:
+                album2$standardized.residuals > 2 | album2$standardized.residuals < -2
+
+                then R will tell you for every case if the residual is less than −2 or greater than 2 (remember
+                that the ‘|’ symbol in the command means ‘or’, so the command asks ‘is the standardized
+                residual greater than 2 or smaller than −2?’). The command produces the following output:
+
+                TRUE TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE TRUE FALSE FALSE
+                FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+                FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+                FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE TRUE FALSE
+                FALSE FALSE FALSE TRUE FALSE FALSE TRUE FALSE FALSE FALSE FALSE FALSE
+                TRUE FALSE FALSE FALSE FALSE FALSE FALSE TRUE FALSE FALSE FALSE FALSE
+                FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+                FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE etc.
+
+
+
+                13
+                     To save space, I wanted the values rounded to 3 decimal places so I executed:
+
+                round(album2, digits = 3)
+
+
+
+
+07-Field_R-4368-Ch-07.indd 289                                                                                    29/02/2012 5:55:31 PM
+

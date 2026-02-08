@@ -1,0 +1,41 @@
+<div class="page-content">
+  <h2>Contrastele ortogonale si crearea modelului ANOVA factoriala</h2>
+  <p>Pagina prezinta contrastele ortogonale pentru alcool (Tabelul 12.3), contrastul pentru gen si crearea modelului ANOVA factoriala.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 12.3 - Contraste ortogonale pentru alcool</strong>:
+    Contrast 1: None (-2) vs. 2 Pints + 4 Pints (1, 1) - "alcool vs. fara alcool";
+    Contrast 2: 2 Pints (-1) vs. 4 Pints (1) - "putina vs. multa bautura".
+    Setare: contrasts(gogglesData$alcohol) &lt;- cbind(c(-2,1,1), c(0,-1,1)).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Contrastul pentru gender</strong>:
+    Female (-1) vs. Male (1).
+    Setare: contrasts(gogglesData$gender) &lt;- c(-1, 1).
+    Output R confirma: Female=-1, Male=1.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Crearea modelului ANOVA factoriala</strong>:
+    Metoda 1: gogglesModel &lt;- aov(attractiveness ~ gender + alcohol + gender:alcohol, data=gogglesData);
+    Metoda 2 (echivalenta): gogglesModel &lt;- aov(attractiveness ~ gender*alcohol, data=gogglesData).
+    Operatorul "*" include automat efectele principale SI interactiunea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Contrastele se seteaza separat pentru fiecare factor. Modelul factorial include trei termeni: efectul principal al genului, efectul principal al alcoolului si interactiunea lor. Operatorul "*" este o scurtatura eleganta pentru "A + B + A:B".</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Interactiunea in formula R se specifica cu ":" (doar interactiunea) sau cu "*" (efecte principale + interactiune). Formula A*B este echivalenta cu A + B + A:B. Cu 3 factori: A*B*C = A + B + C + A:B + A:C + B:C + A:B:C.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Sfat: folositi mereu "*" pentru a specifica modele factoriale - este mai scurt si evita omiterea accidentala a termenilor de interactiune. Contrastele trebuie setate INAINTE de aov(), deoarece R le "fixeaza" in model la momentul crearii.</p>
+    </div>
+  </div>
+</div>

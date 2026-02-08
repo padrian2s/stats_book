@@ -1,0 +1,73 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                                                639
+
+
+                in interest as attractiveness goes down is about the same in men and women (the black lines
+                have the same slope). However, for dates who are dullards, the decrease in interest if these
+                dates are average-looking rather than attractive is much more dramatic in men than women
+                (the light blue line is much steeper for men than it is for women).
+
+
+
+                14.6.9.4. Looks × personality × gender interaction 4: ugly vs.
+                average, dullard vs. some charisma, male vs. female 3
+                The final contrast for this interaction term compares interest in ugly compared to average-
+                looking dates, when comparing dullards to average charisma, in men compared to women.
+                The interaction graph in Figure 14.17 shows that interest (as indicated by high ratings) in
+                ugly dates was the same regardless of whether they had average charisma or were a dull-
+                ard. However, for average-looking dates, there was more interest when that person had
+                some charisma rather than if they were a dullard. Most important, this pattern of results is
+                similar in males and females, and this is reflected in the non-significance of this contrast, b
+                = 4.7 , t(108) = 0.98, p = .330.
+
+
+
+                                                              Female                                       Male                                FIGURE 14.17
+                                                                                                                                               Graph displaying
+                                        100
+                                                                                                                                               looks × personality
+                                                                                                                                               × gender
+                                                                                                                                               interaction 4:
+                                         80
+                                                                                                                                               ugly vs. average,
+                                                                                                                                               dullard vs. some
+                                                                                                                                               charisma, males
+
+
+
+                  Mean Rating of Date
+                                         60                                                                              Charisma              vs. females
+                                                                                                                            Average Charisma
+
+                                                                                                                            Dullard
+                                         40
+
+
+
+
+                                         20
+
+
+
+
+                                          0
+
+                                              Average Looks            Ugly                Average Looks          Ugly
+                                                                              Attractiveness
+
+
+
+
+                  14.6.10.   Conclusions 3
+                These contrasts tell us nothing about the differences between the attractive and ugly condi-
+                tions, or the high-charisma and dullard conditions, because these were never compared. We
+                could rerun the analysis and specify our contrasts differently to get these effects. However,
+                what is clear from our data is that differences exist between men and women in terms of
+                how they’re affected by the looks and personality of potential dates. Men appear to be
+                enthusiastic about dating anyone who is attractive, regardless of how awful their personal-
+                ity. Women are almost completely the opposite: they are enthusiastic about dating anyone
+
+
+
+
+14-Field_R-4368-Ch-14.indd 639                                                                                                                         28/02/2012 3:44:26 PM
+

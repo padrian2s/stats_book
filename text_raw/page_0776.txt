@@ -1,0 +1,65 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                          741
+
+
+                5   1.1306965 0.66115874
+                6 -0.7458083 0.83252282
+                7   2.3367058 -0.18873149
+                8   0.7279579 -0.78157561
+                9   0.3927101 -1.12083868
+                10 0.8629396 1.42536694
+                11 -0.1428037 0.40757770
+                12 -0.4780514 0.06831463
+                13 -1.6165699 2.02167613
+                14 -1.9518176 1.68241305
+                15 -0.4780514 0.06831463
+                16 -0.6130332 -2.13862792
+                17 0.7954487 0.32189566
+                18 -0.8807901 -1.37441972
+                19 -1.3488130 1.25746794
+                20 -0.5455423 -1.03515665
+                21 0.1924441 0.74684078
+                22 0.1249532 -0.35663049
+                23 0.4602010 -0.01736741
+                24 -0.1428037 0.40757770
+                25 1.3984534 -0.10304945
+                26 -2.1542903 -1.62800076
+                27 2.0014580 -0.52799457
+                28 -0.8132992 -0.27094845
+                29 1.0632056 -0.44231253
+                30 -0.8807901 -1.37441972
+                Output 16.11
+
+                  It is sometimes useful to look at the discriminant scores. These are the scores for each
+                person, on each variate, obtained from equation (16.5). These scores can be useful because
+                the variates that the analysis identifies may represent underlying social or psychological
+                constructs. If these constructs are identifiable, then it is useful for interpretation to know
+                what a participant scores on each dimension. To obtain these scores execute:
+                predict(ocdDFA)
+
+                The resulting Output 16.11 shows each participant’s score on the first (LD1) and second
+                (LD2) variate.
+                  Perhaps more useful than the scores themselves is a plot of the scores broken down by
+                group membership. This can be obtained by using the plot() function on our model:
+                plot(ocdDFA)
+
+                By executing this command you will produce the plot at the top of Figure 16.8. This graph
+                plots the variate scores for each person, grouped according to the experimental condition
+                to which that person belonged. To interpret this plot, I have broken it down to look at the
+                first variate (bottom left of Figure 16.8) separate from the second variate (bottom right of
+                Figure 16.8). To discover which groups variate 1 discriminates we need to try to ignore
+                variate 2 (that’s why I have blanked out the axis for LD2) and look at how the groups
+                change as we move along variate 1. In other words, we ignore the vertical position of each
+                point on the plot, and look at how the groups are distributed along the horizontal axis
+                (LD1). A crude, but simple, way to do this is to split the vertical axis down the middle (as I
+                have done with a vertical blue line at 0 on the scale) and ask yourself which groups cluster
+                on either side of the line. I have circled the BT groups in light blue and the CBT groups in
+                black. Hopefully, this will make clear that to the left of the blue vertical line there are a lot
+                of cases from the BT group, but to the right of the blue vertical line there are lots of cases
+                from the CBT group. In other words, the blue vertical line seems to separate the BT group
+                from the CBT group. This tells us that variate 1 discriminates the BT group from the CBT.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 741                                                                                      29/02/2012 6:33:48 PM
+

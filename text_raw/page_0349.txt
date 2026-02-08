@@ -1,0 +1,64 @@
+     314                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 a few parallels to normal regression so that you can get the gist of what’s going on using
+                                 a framework that will be familiar to you already (what do you mean you haven’t read the
+                                 regression chapter yet!). To keep things simple I’m going to explain binary logistic regres-
+                                 sion, but most of the principles extend easily to when there are more than two outcome
+                                 categories. Now would be a good time for those with equation-phobia to look away. In
+                                 simple linear regression, we saw that the outcome variable Y is predicted from the equation
+                                 of a straight line:
+
+                                   Yi = b0 + b1 X1i + ε i                                                                                 (8.1)
+
+                                 in which b0 is the Y intercept, b1 is the gradient of the straight line, X1 is the value of the
+                                 predictor variable and ε is a residual term. Given the values of Y and X1, the unknown
+                                 parameters in the equation can be estimated by finding a solution for which the squared
+                                 distance between the observed and predicted values of the dependent variable is minimized
+                                 (the method of least squares).
+                                    This stuff should all be pretty familiar by now. In multiple regression, in which there are
+                                 several predictors, a similar equation is derived in which each predictor has its own coef-
+                                 ficient. As such, Y is predicted from a combination of each predictor variable multiplied by
+                                 its respective regression coefficient:
+
+                                   Yi = b0 + b1 X1i + b2 X 2 i + … + bn X ni + ε i                                                        (8.2)
+
+                                 in which bn is the regression coefficient of the corresponding variable Xn. In logistic regres-
+                                 sion, instead of predicting the value of a variable Y from a predictor variable X1 or several
+                                 predictor variables (Xs), we predict the probability of Y occurring given known values of X1
+                                 (or Xs). The logistic regression equation bears many similarities to the regression equations
+                                 just described. In its simplest form, when there is only one predictor variable X1, the logistic
+                                 regression equation from which the probability of Y is predicted is given by:
+
+                                                       1
+                                    P( Y ) =          − (b0 + b1 X1i )                                                                    (8.3)
+                                               1+ e
+
+                                 in which P(Y) is the probability of Y occurring, e is the base of natural logarithms, and the
+                                 other coefficients form a linear combination much the same as in simple regression. In
+                                 fact, you might notice that the bracketed portion of the equation is identical to the linear
+                                 regression equation in that there is a constant (b0), a predictor variable (X1) and a coeffi-
+                                 cient (or weight) attached to that predictor (b1). Just like linear regression, it is possible to
+                                 extend this equation so as to include several predictors. When there are several predictors
+                                 the equation becomes:
+
+                                                                  1
+                                    P( Y ) =
+                                               1+ e ( 0
+                                                      − b + b1 X1i + b2 X 2i + …bn X ni )                                                 (8.4)
+
+                                 Equation (8.4) is the same as the equation used when there is only one predictor except
+                                 that the linear combination has been extended to include any number of predictors. So,
+                                 whereas the one-predictor version of the logistic regression equation contained the simple
+                                 linear regression equation within it, the multiple-predictor version contains the multiple
+                                 regression equation.
+                                    Despite the similarities between linear regression and logistic regression, there is a good
+                                 reason why we cannot apply linear regression directly to a situation in which the outcome
+                                 variable is categorical. The reason is that one of the assumptions of linear regression is
+                                 that the relationship between variables is linear. We saw in section 7.7.2.1 how important
+
+
+
+
+08-Field_R-4368-Ch-08.indd 314                                                                                                                29/02/2012 6:17:54 PM
+

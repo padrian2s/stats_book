@@ -1,0 +1,59 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                  867
+
+
+                  Now imagine we wanted to add in another predictor, for example quality of life before
+                surgery. Knowing what we do about multiple regression, we shouldn’t be invading the
+                personal space of the idea that we can simply add this variable in with an associated beta:
+
+                    QoL After Surgery i = b0 + b1Surgery i + b2 QoL Before Surgery i + εi              (19.8)
+
+                This is all just revision of ideas from earlier in the book. Remember also that the i repre-
+                sents the level 1 variable, in this case the people we tested. Therefore, we can predict a
+                given person’s quality of life after surgery by replacing the i with their name:
+
+                    QoL AfterSam = b0 + b1SurgerySam + b2 QoL BeforeSam + εSam
+
+                   Now, if we want to allow the intercept of the effect of surgery on quality of life after
+                surgery to vary across contexts then we simply replace b0 with b0j. If we want to allow the
+                slope of the effect of surgery on quality of life after surgery to vary across contexts then
+                we replace b1 with b1j. So, even with a random intercept and slope, our model stays much
+                the same:
+
+                    QoL Afterij = b0 j + b1 j Surgery ij + b2 QoL Beforeij + εij
+                                 b0 j = b0 + u0 j
+                                                                                                       (19.9)
+                                 b1 j = b1 + u1 j
+
+
+                Remember that the j in the equation relates to the level 2 contextual variable (clinic in this
+                case). So, if we wanted to predict someone’s score we wouldn’t just do it from their name,
+                but also from the clinic they attended. Imagine our guinea pig Sam had her surgery done at
+                clinic 7, then we could replace the is and js as follows:
+
+                    QoL After SurgerySam, Clinic 7
+                                          = b0Clinic 7 + b1Clinic7 SurgerySam, Clinic7
+                                            + b2 QoL Before SurgerySam, Clinic7 + εSam, Clinic7
+
+
+                   I want to sum up by just reiterating that all we’re really doing in a multilevel model is a
+                fancy regression in which we allow either the intercepts or slopes, or both, to vary across
+                different contexts. All that really changes is that for every parameter that we allow to be
+                random, we get an estimate of the variability of that parameter as well as the parameter
+                itself. So, there isn’t anything terribly complicated; we can add new predictors to the model
+                and for each one decide whether its regression parameter is fixed or random.
+
+
+
+                  19.4.1.   Assessing the fit and comparing multilevel models 4
+                As in logistic regression (Chapter 8) the overall fit of a multilevel model is tested using a
+                chi-square likelihood ratio test (see section 18.4.3) and R reports the −2log-likelihood
+                (–2LL, see section 8.3.1). Essentially, the smaller the value of the log-likelihood, the bet-
+                ter. R also produces two adjusted versions of the log-likelihood value, both of which were
+                described briefly in section 7.6.3. Both of these can be interpreted in the same way as the
+                log-likelihood, but they have been corrected for various things:
+
+
+
+
+19-Field_R-4368-Ch-19.indd 867                                                                                   29/02/2012 6:00:29 PM
+

@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Scatterplot Grupat — Rezultat și Interpretare</h2>
+
+  <p>Pagina arată graficul final al scatterplotului grupat pe gen și interpretarea diferențelor dintre bărbați și femei în relația anxietate-performanță.</p>
+
+  <div class="highlight-box">
+    <strong>Comanda completă:</strong>
+    <code>scatter + geom_point() + geom_smooth(method = "lm", aes(fill = Gender), alpha = 0.1) + labs(x = "Exam Anxiety", y = "Exam Performance %", colour = "Gender")</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Eticheta legendei:</strong>
+    <code>labs(colour = "Gender")</code> — Setează eticheta legendei de culori. Fără aceasta, legenda ar folosi numele variabilei din date.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.17</strong>: Scatterplot cu linii de regresie separate pe gen. Linia de regresie a bărbaților este mai abruptă, indicând că performanța bărbaților la examen este mai puternic afectată de anxietate decât cea a femeilor.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Rezultatul arată că relația anxietate-performanță este mai puternică la bărbați (linia mai abruptă). Aceasta sugerează că anxietatea la examen afectează mai mult performanța bărbaților. Dacă această diferență este semnificativă statistic este o altă întrebare, care necesită teste formale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Diferența de pantă între liniile de regresie sugerează o interacțiune gen × anxietate. O pantă mai abruptă înseamnă o sensibilitate mai mare: pentru fiecare unitate de creștere a anxietății, performanța scade mai mult la bărbați. Intervalele de încredere colorate permit evaluarea vizuală a suprapunerii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Specificarea etichetei legendei prin <code>labs(colour = "Gender")</code> este un detaliu important de finisare. De asemenea, observați cum o singură linie de cod poate genera un grafic complex și informativ — aceasta este puterea gramaticii graficelor din ggplot2.</p>
+    </div>
+  </div>
+</div>

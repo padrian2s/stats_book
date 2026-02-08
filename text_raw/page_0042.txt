@@ -1,0 +1,61 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                             7
+
+
+                brings together a range of research findings. The end result of this whole process (and my
+                career) is that we should be able to make a general statement about the state of the world.
+                In this case we could state: ‘Big Brother contestants who have personality disorders overes-
+                timate how much other people like their personality characteristics’.
+
+
+                                                   SELF-TEST
+                                                       ü Based on what you have read in this section,
+                                                         what qualities do you think a scientific theory
+                                                         should have?
+
+
+
+
+                1.5. Data collection 1: what to measure 1
+                We have seen already that data collection is vital for testing theories. When we collect data
+                we need to decide on two things: (1) what to measure, (2) how to measure it. This section
+                looks at the first of these issues.
+
+
+
+                    1.5.1. Variables 1
+
+                1.5.1.1. Independent and dependent variables 1
+                To test hypotheses we need to measure variables. Variables are just things that can change
+                (or vary); they might vary between people (e.g., IQ, behaviour) or locations (e.g., unem-
+                ployment) or even time (e.g., mood, profit, number of cancerous cells). Most hypotheses
+                can be expressed in terms of two variables: a proposed cause and a proposed outcome. For
+                example, if we take the scientific statement ‘Coca-Cola is an effective spermicide’8 then the
+                proposed cause is Coca-Cola and the proposed effect is dead sperm. Both the cause and the
+                outcome are variables: for the cause we could vary the type of drink, and for the outcome
+                these drinks will kill different amounts of sperm. The key to testing such statements is to
+                measure these two variables.
+                   A variable that we think is a cause is known as an independent variable (because its value
+                does not depend on any other variables). A variable that we think is an effect is called a
+                dependent variable because the value of this variable depends on the cause (independent
+                variable). These terms are very closely tied to experimental methods in which the cause is
+                actually manipulated by the experimenter (as we will see in section 1.6.2). In cross-sectional
+                research we don’t manipulate any variables and we cannot make causal statements about the
+                relationships between variables, so it doesn’t make sense to talk of dependent and independ-
+                ent variables because all variables are dependent variables in a sense. One possibility is to
+                abandon the terms dependent and independent variable and use the terms predictor variable
+                and outcome variable. In experimental work the cause, or independent variable, is a predic-
+                tor, and the effect, or dependent variable, is simply an outcome. This terminology also suits
+                cross-sectional work where, statistically at least, we can use one or more variables to make
+                predictions about the other(s) without needing to imply causality.
+
+                8
+                 Actually, there is a long-standing urban myth that a post-coital douche with the contents of a bottle of Coke is
+                an effective contraceptive. Unbelievably, this hypothesis has been tested and Coke does affect sperm motility, and
+                different types of Coke are more or less effective – Diet Coke is best apparently (Umpierre, Hill, & Anderson,
+                1985). Nevertheless, a Coke douche is ineffective at preventing pregnancy.
+
+
+
+
+01-Field_R-4368-Ch-01.indd 7                                                                                                         28/02/2012 3:23:00 PM
+

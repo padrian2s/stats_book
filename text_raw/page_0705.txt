@@ -1,0 +1,56 @@
+     670                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   As before, if we know the test statistic, the mean of test statistics and the standard error,
+                                 then we can easily convert the test statistic to a z-score using the equation that we came
+                                 across way back in Chapter 1:
+
+                                         X − X T −T
+                                    z=        =
+                                           s    SET
+
+                                 If we calculate this value for the ecstasy and alcohol depression scores we get:
+
+                                                 T − T 0 − 18
+                                   zEcstasy =         =       = −2.52
+                                                  SET   7.14
+                                                 T − T 8 − 27.5
+                                   z Alcohol =        =         = −1.99
+                                                  SET    9.81
+
+                                 If these values are bigger than 1.96 (ignoring the minus sign) then the test is significant at
+                                 p < .05. So, it looks as though there is a significant difference between depression scores
+                                 on Wednesday and Sunday for both ecstasy and alcohol.
+
+
+
+                                  15.5.2.   Running the analysis with R Commander 1
+                                 To do the same analysis using R Commander we can use the same dataframe as before, but
+                                 because we want to look at the change for each drug separately, we need to use the subset
+                                 command and ask R to split the file by the variable drug. This process ensures that any
+                                 subsequent analysis is done for the ecstasy group and the alcohol group separately. To do
+                                 this in R Commander, select Data⇒Active data set⇒Subset active data set… to open the
+                                 dialog box shown in Figure 15.5. We want to keep all of the variables, so we leave the box
+                                 at the top checked.
+                                    For the Subset expression, remember that you need to use a double equals sign for ‘is
+                                 equal to’ in R, so we write “drug==Alcohol”. Finally, we give the data set a new name;
+                                 we’ll call it alcoholData. Click on        to create the dataframe. Repeat the process to
+                                 create a dataframe called ecstasyData that contains only the data from the ecstasy group.
+                                    Now we have the data prepared, we can use R Commander to run the Wilcoxon
+                                 signed-rank test. Make sure you have the alcoholData data set as the active data set in
+                                 R Commander, and select Statistics ⇒ Nonparametric tests ⇒ Paired-samples Wilcoxon
+                                 test… to open the dialog box in Figure 15.6.
+
+
+
+
+        FIGURE 15.5
+        R Commander
+        menu and dialog
+        box for subset
+
+
+
+
+15-Field_R-4368-Ch-15.indd 670                                                                                                              29/02/2012 6:32:37 PM
+

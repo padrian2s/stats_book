@@ -1,0 +1,67 @@
+                CHAPTER 1 1 A N A LY S I S O F C O VA R I A N C E , A N C O VA ( G L M 2 )                                                467
+
+
+                                                                                                                      FIGURE 11.3
+                                                                                                                      Scatterplot and
+                                                        8                                                             regression lines
+                                                                                                                      of libido against
+                                                                                                                      partner’s libido
+                                                                                                                      for each of the
+
+
+
+
+                                 Participant’s Libido
+                                                        6                                                             experimental
+                                                                                                       dose           conditions
+                                                                                                          Placebo
+                                                                                                          Low Dose
+                                                        4
+                                                                                                          High Dose
+
+
+
+                                                        2
+
+
+
+
+                                                            0   1   2       3      4       5   6   7
+                                                                        Partner’s Libido
+
+
+
+                libido and that of their partner is different in the high-dose group than in the other two
+                groups).
+                   Although, in a traditional ANCOVA, heterogeneity of regression slopes is a bad thing,
+                there are situations where you might actually expect regression slopes to differ across
+                groups and that this is, in itself, an interesting hypothesis. When research is conducted
+                across different locations, you might reasonably expect the effects you get to differ slightly
+                across those locations. For example, if you had a new treatment for backache, you might
+                get several physiotherapists to try it out in different hospitals. You might expect the effect
+                of the treatment to differ across these hospitals (because therapists will differ in expertise,
+                the patients they see will have different problems and so on). Heterogeneity of regres-
+                sion slopes is not a bad thing per se. If you have violated the assumption of homogeneity
+                of regression slopes, or if the variability in regression slopes is an interesting hypothesis
+                in itself, then you can explicitly model this variation using multilevel linear models (see
+                Chapter 19).
+
+
+
+                11.4. ANCOVA using R 2
+                In the previous section I said that we would develop the example from the previous chapter
+                (which looked at the effect of Viagra on libido), but covary the effect of partner’s libido.
+                Let’s now look at the data and run the analysis.
+
+
+
+                  11.4.1.   Packages for ANCOVA in R 1
+                In this chapter, you will need the packages car (for Levene’s test, Type III sums of squares),
+                compute.es (for effect sizes), effects (for adjusted means), ggplot2 (for graphs), multcomp
+                (for post hoc tests), pastecs (for descriptive statistics), and WRS (for robust tests). If you do
+
+
+
+
+11-Field_R-4368-Ch-11.indd 467                                                                                                28/02/2012 3:36:53 PM
+

@@ -1,0 +1,63 @@
+     614                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Table 14.2    Orthogonal contrasts for the personality variable
+
+                                 Group                                      Contrast1                               Contrast2
+
+                                 Charismatic                                     1                                       -1
+                                 Average                                         1                                         1
+                                 Dullard                                        -2                                         0
+
+
+
+                                 Table 14.3    Orthogonal contrasts for the looks variable
+
+                                 Group                                      Contrast1                               Contrast2
+
+                                 Attractive                                      1                                        -1
+                                 Average                                         1                                         1
+                                 Ugly                                           -2                                         0
+
+
+
+
+                                    We can set the contrasts for looks in the same way as for personality: we first create
+                                 variables representing each contrast, and then bind these variables together and set them
+                                 as the contrast for looks:
+                                 AttractivevsUgly<-c(1, 1, -2)
+                                 AttractvsAv<-c(1, -1, 0)
+                                 contrasts(speedData$looks)<-cbind(AttractivevsUgly, AttractvsAv)
+
+                                 The first two commands each create a variable relating to a contrast that contains the
+                                 codes for each group from in Table 14.3. The final command sets these variables to be the
+                                 contrasts for looks.
+                                    Having set the contrasts, we can use the ezANOVA() function in much the same way as
+                                 for a repeated-measures design. The only difference is that we can add our between-group
+                                 variable (gender) by using the between = .() option. Have a quick look back to section
+                                 13.4.7.1 to remind yourself of the format of the function, and how the between = .() option
+                                 fits into it. We can run the analysis by executing the following command:
+                                 speedModel<-ezANOVA(data = speedData, dv = .(dateRating), wid =
+                                 .(participant), between = .(gender), within = .(looks, personality), type
+                                 = 3, detailed = TRUE)
+                                 speedModel
+
+                                   Executing these commands creates a model called speedModel; within the ezANOVA()
+                                 function we have the following commands:
+
+                                    MM   data = speedData: This tells ezANOVA that the data are in the dataframe called
+                                         speedData.
+                                    MM   dv = .(dateRating): This tells ezANOVA that the outcome variable is dateRating.
+                                    MM   wid = .(participant): This tells ezANOVA that participants can be identified using the
+                                         variable participant.
+                                    MM   between = .(gender): This tells ezANOVA that gender was measured using different
+                                         entities/participants (i.e., it is a between-group variable).
+                                    MM   within = .(looks, personality): This tells ezANOVA that looks and personality were
+                                         measured using the same entities/participants (i.e., they are repeated-measures
+                                         variables).
+
+
+
+
+14-Field_R-4368-Ch-14.indd 614                                                                                                                  28/02/2012 3:44:04 PM
+

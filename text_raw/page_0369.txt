@@ -1,0 +1,66 @@
+     334                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 change for other data sets, but is 113 in the current one). The second command will display
+                                 the result: a value of .113.
+                                   Alternatively you could write a function to calculate all three R2-values from a model, which
+                                 has the advantage that you can reuse the function for other models (R’s Souls’ Tip 8.2). As you
+                                 can see, all of the values of R2 differ, but they can be used as effect size measures for the model.
+
+
+
+
+                            R’s Souls’ Tip 8.2                Writing a function to compute R 2 3
+
+
+            We saw in (R’s Souls’ Tip 6.2) that it’s possible to write functions to do things for us in R. If we were running
+            several logistic regression models it would get fairly tedious to keep typing out the commands to calculate the
+            various values of R2. Therefore, we could wrap them up in a function. We’ll call this function logisticPseudoR2s so
+            that we know what it does, and we’ll enter a logistic regression model (we’ve named this LogModel) into it as the
+            input. To create the function execute:
+            logisticPseudoR2s <- function(LogModel) {
+                    dev <- LogModel$deviance
+                    nullDev <- LogModel$null.deviance
+                    modelN <- length(LogModel$fitted.values)
+                    R.l <- 1 - dev / nullDev
+                    R.cs <- 1- exp ( -(nullDev - dev) / modelN)
+                    R.n <- R.cs / ( 1 - ( exp (-(nullDev / modelN))))
+                    cat("Pseudo R^2 for logistic regression\n")
+                    cat("Hosmer and Lemeshow R^2 ", round(R.l, 3), "\n")
+                    cat("Cox and Snell R^2        ", round(R.cs, 3), "\n")
+                    cat("Nagelkerke R^2           ", round(R.n, 3),    "\n")
+                  }
+
+                Taking each line in turn:
+
+            • dev<-LogModel$deviance extracts the model deviance (−2LL(new)) of the model entered into the function
+              and calls it dev.
+            • nullDev<-LogModel$null.deviance extracts the baseline deviance (−2LL(baseline)) of the model entered into
+              the function and calls is nullDev.
+            • modelN<-length(LogModel$fitted.values) uses the length() function on the fitted value to compute the sample
+              size, which it calls modelN.
+            • R.l <- 1 - dev/nullDev computes Hosmer and Lemeshow’s measure (R2L) using the values extracted from the
+              model and calls it R.l.
+            • R.cs<- 1- exp ( -(nullDev - dev)/modelN): computes Cox and Snell’s measure (RCS          2
+                                                                                                         ) using the values extracted
+              from the model and calls it R.cs.
+            • R.n <- R.cs / ( 1 - ( exp (-(nullDev / modelN)))) computes Nagelkerke’s measure (RN2 ) using the values extracted
+              from the model and calls it R.n.
+            • cat(): The last four lines use the cat() function to print the text in quotes, plus the various versions of R2 rounded
+              to three decimal places.
+
+               To use the function on our model, we simply place the name of the logistic regression model (in this case
+            eelModel.1) into the function and execute:
+            logisticPseudoR2s(eelModel.1)
+
+            The output will be:
+            Pseudo R^2 for logistic regression
+            Hosmer and Lemeshow R^2   0.064
+            Cox and Snell R^2         0.084
+            Nagelkerke R^2            0.113
+
+
+
+
+08-Field_R-4368-Ch-08.indd 334                                                                                                                  29/02/2012 6:18:05 PM
+

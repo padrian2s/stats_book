@@ -1,0 +1,57 @@
+     146                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Remove the outlier and replot the histogram.
+
+
+
+
+                                                                        need to load the package associated with this book (see
+                                                                        section 3.4.5), you then simply insert the name of the vari-
+                                                                        able that you would like summarized into the function and
+                                                                        execute it. For example, to count the number of z-scores
+                                                                        with absolute values above our three cut-off values in the
+                                                                        day2 variable, we can execute:
+
+                                                                        outlierSummary(festivalData$day2)
+                       JANE SUPERBRAIN 4.2
+                                                                        Absolute z-score greater than 1.96 = 6.82 %
+                    Using z-scores to find outliers 3                   Absolute z-score greater than 2.58 = 2.27 %
+                                                                        Absolute z-score greater than 3.29 = 0.76 %
+        To check for outliers we can look at z-scores. We saw in
+        section 1.7.4 that z-scores are simply a way of standard-           The output produced by this function is shown
+        izing a data set by expressing the scores in terms of a         above. We would expect to see 5% (or less) with an
+        distribution with a mean of 0 and a standard deviation of       absolute value greater than 1.96, 1% (or less) with an
+        1. In doing so we can use benchmarks that we can apply          absolute value greater than 2.58, and we’d expect no
+        to any data set (regardless of what its original mean and       cases above 3.29 (these cases are significant outliers).
+        standard deviation were). To look for outliers we could         For hygiene scores on day 2 of the festival, 6.82% of
+        convert our variable to z-scores and then count how many        z-scores had absolute values greater than 1.96. This is
+        fall within certain important limits. If we take the absolute   slightly more than the 5% we would expect in a normal
+        value (i.e., we ignore whether the z-score is positive or       distribution. Looking at values above 2.58, we would
+        negative) then in a normal distribution we’d expect about       expect to find only 1%, but again here we have a higher
+        5% to have absolute values greater than 1.96 (we often          value of 2.27%. Finally, we find that 0.76% of cases
+        use 2 for convenience), and 1% to have absolute values          were above 3.29 (so 0.76% are significant outliers). This
+        greater than 2.58, and none to be greater than about 3.29.      suggests that there may be slightly too many outliers in
+            I have written a function that gets R to count them         this variable and we might want to do something about
+        for you called outlierSummary(). To use the function you        them.
+
+
+
+
+                            OLIVER TWISTED                  ‘Graphs are for laughs, and functions are full of fun’ thinks Oliver
+                                                            as he pops a huge key up his nose and starts to wind the clock-
+                        Please, Sir, can I                  work mechanism of his brain. We don’t look at functions for another
+                        have some more …                    couple of chapters, which is why I’ve skipped over the details of how
+                        complicated stuff?                  the outlierSummary() function works. If, like Oliver, you like to wind up
+                                                            your brain, the additional material for this chapter, on the companion
+        website, explains how I wrote the function. If that doesn’t quench your thirst for knowledge then you’re a grain of salt.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 146                                                                                                                28/02/2012 8:06:25 PM
+

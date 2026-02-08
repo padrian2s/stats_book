@@ -1,0 +1,34 @@
+<div class="page-content">
+  <h2>Raportarea Testului Levene și Interpretare</h2>
+
+  <p>Pagina arată cum se raportează rezultatele testului Levene în stil APA și interpretarea rezultatelor pentru datele de examen.</p>
+
+  <div class="highlight-box">
+    <strong>Raportarea în stil APA:</strong>
+    „For the percentage on the R exam, the variances were similar for Duncetown and Sussex University students, F(1, 98) = 2.09, ns, but for numeracy scores the variances were significantly different in the two groups, F(1, 98) = 5.37, p = .023."
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare:</strong>
+    <ul>
+      <li>Exam: F(1, 98) = 2.09, p > .05 → varianțe omogene (OK pentru teste parametrice)</li>
+      <li>Numeracy: F(1, 98) = 5.37, p = .023 → varianțe heterogene (presupunerea este încălcată)</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Rezultatele arată că presupunerea de omogenitate este îndeplinită pentru scorurile la examen dar nu pentru numeracy. Pentru numeracy, nu doar că distribuția este non-normală (asimetrie pozitivă), dar și varianțele diferă între grupuri. Aceasta consolidează necesitatea unor metode robuste sau transformări.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Raportarea testului Levene urmează formatul testului F: F(df1, df2) = valoare, p = valoare. df1 = numărul de grupuri - 1, df2 = dimensiunea totală a eșantionului - numărul de grupuri. „ns" (non-semnificativ) se folosește când p > .05.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Când ambele presupuneri (normalitate și omogenitate) sunt încălcate, testele parametrice clasice sunt nesigure. Opțiunile sunt: (1) transformarea datelor, (2) teste non-parametrice, (3) metode robuste (bootstrap, teste Welch). Decizia depinde de severitatea încălcărilor și de dimensiunea eșantionului.</p>
+    </div>
+  </div>
+</div>

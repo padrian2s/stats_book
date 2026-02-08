@@ -1,0 +1,62 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                       709
+
+
+                You can think of the first column and first row as representing one dependent variable and
+                the second column and row as representing the second dependent variable:
+
+                                                               Column 1 Actions              Column 2 Thoughts
+                                    Row 1 Actions              SST(Actions)                  CPT
+
+                                    Row 2 Thoughts             CPT                           SST(Thoughts)
+
+
+                We calculated these values in the previous sections and so we can simply place the appro-
+                priate values in the appropriate cell of the matrix:
+
+                       61.47  5.47 
+                    T=
+                       5.47 141.47
+
+                  From the values in the matrix (and what they represent) it should be clear that the total
+                SSCP represents both the total amount of variation that exists within the data and the total
+                co-dependence that exists between the dependent variables. You should also note that the
+                off-diagonal elements are the same (they are both the total cross-product) because this
+                value is equally important for both of the dependent variables.
+
+
+                16.4.3.5. The residual SSCP matrix (E) 3
+                The residual (or error) sum of squares and cross-product matrix, E, contains the residual
+                sums of squares for each dependent variable and the residual cross-product between the
+                two dependent variables. This SSCP matrix is similar to the total SSCP, except that the
+                information relates to the error in the model:
+
+                                                               Column 1 Actions             Column 2 Thoughts
+                                     Row 1 Actions             SSR(Actions)                 CPR
+
+                                     Row 2 Thoughts            CPR                          SSR(Thoughts)
+
+
+                We calculated these values in the previous sections and so we can simply place the appro-
+                priate values in the appropriate cell of the matrix:
+
+                       51 13
+                    E=
+                       13 122
+
+
+                  From the values in the matrix (and what they represent) it should be clear that the residual
+                SSCP represents both the unsystematic variation that exists for each dependent variable and
+                the co-dependence between the dependent variables that is due to chance factors alone. As
+                before, the off-diagonal elements are the same (they are both the residual cross-product).
+
+
+                16.4.3.6. The model SSCP matrix (H) 3
+                The model (or hypothesis) sum of squares and cross-product matrix, H, contains the model
+                sums of squares for each dependent variable and the model cross-product between the two
+                dependent variables:
+
+
+
+
+16-Field_R-4368-Ch-16.indd 709                                                                                   29/02/2012 6:33:29 PM
+

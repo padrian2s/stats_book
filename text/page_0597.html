@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Introducerea datelor pentru masuri repetate</h2>
+  <p>Se explica cum se incarca si transforma datele bushtucker. Datele sunt in format larg in fisier (fiecare coloana = o conditie), dar trebuie transformate in format lung pentru analiza in R, folosind functia melt(). Se redenumesc coloanele si se converteste variabila Animal la factor.</p>
+
+  <div class="highlight-box">
+    <strong>Transformare date</strong>: longBush &lt;- melt(bushData, id = "participant", measured = c("stick_insect", "kangaroo_testicle", "fish_eye", "witchetty_grub")). Apoi redenumirea: names(longBush) &lt;- c("Participant", "Animal", "Retch").
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Datele originale sunt in format larg (un rand per participant, o coloana per conditie). R necesita format lung (un rand per observatie) pentru majoritatea analizelor. Functia melt() face aceasta transformare specificand variabilele de identificare (id) si cele masurate (measured).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Dupa transformare, fiecare participant are 4 randuri (cate unul pentru fiecare aliment). Variabila Animal trebuie convertita la factor cu etichete clare folosind factor() cu optiunea labels.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R modern, folositi tidyr::pivot_longer() in loc de melt(). Verificati intotdeauna ca transformarea a functionat corect afisand primele randuri ale dataframe-ului.</p>
+    </div>
+  </div>
+</div>

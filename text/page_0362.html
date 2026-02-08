@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Functia logisticPseudoR2s() si calculul odds ratio in R</h2>
+  <p>Pagina prezinta functia personalizata pentru R² si calculul detaliat al odds ratio, incluzand interpretarea si intervalele de incredere.</p>
+
+  <div class="highlight-box">
+    <strong>Functia logisticPseudoR2s():</strong> Extrage deviance si null.deviance din model, calculeaza H-L, Cox-Snell si Nagelkerke R². Output: .064, .084, .113 pentru eelModel.1.
+  </div>
+  <div class="highlight-box">
+    <strong>Calculul odds ratio:</strong> P(Cured|fara interventie) = .428, odds = 0.748. P(Cured|interventie) = .719, odds = 2.559. Delta_odds = 2.56/0.75 = 3.42. exp(eelModel.1$coefficients) confirma: OR = 3.417.
+  </div>
+  <div class="highlight-box">
+    <strong>Intervale de incredere:</strong> exp(confint(eelModel.1)). Output 8.2: OR pentru Intervention = [1.58, 7.63]. Nu include 1 -- directia relatiei este sigura.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Odds ratio = 3.42 inseamna ca pacientii tratati au sanse de 3.42 ori mai mari de vindecare fata de cei netratati. Intervalul de incredere [1.58, 7.63] nu include 1, confirmand ca efectul este semnificativ si consistent in directie.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Intervalul de incredere al OR este crucial: daca include 1, nu putem fi siguri de directia efectului. R foloseste intervale bazate pe likelihood ratio (mai precise decat cele bazate pe Wald). exp() transforma coeficientii log-odds in odds ratio.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati: OR = 3.42, 95% CI [1.58, 7.63]. Folositi exp(confint(model)) pentru intervalele exponetiate. Verificati ca CI nu traverseaza 1 pentru a confirma semnificatia.</p>
+    </div>
+  </div>
+</div>

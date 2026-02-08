@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Output-ul regresiei cu contraste planificate</h2>
+  <p>Pagina prezinta Output 10.2 - rezultatul regresiei cu contrastele ortogonale pe datele Viagra, confirmand demonstratiile matematice anterioare.</p>
+
+  <div class="highlight-box">
+    <strong>Output 10.2 - Coeficienti cu contraste</strong>:
+    (Intercept) = 3.4667 (media mare/grand mean), SE = 0.362, t = 9.574, p < .001***;
+    Contrast 1 (dummy1) = 0.6333 (experimental vs. control), SE = 0.256, t = 2.474, p = .029*;
+    Contrast 2 (dummy2) = 0.9000 (doza mare vs. doza mica), SE = 0.444, t = 2.029, p = .065.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Modelul F</strong>: F(2, 12) = 5.119, p = .025 (identic cu codarea dummy clasica - modelul nu se schimba, doar interpretarea coeficientilor).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Concluzii</strong>: Grupurile experimentale sunt semnificativ diferite de control (p = .029). Grupurile experimentale NU difera semnificativ intre ele (p = .065).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Output-ul confirma teoria: interceptul (3.4667) este media mare, b1 (0.6333) este o treime din diferenta experimental vs. control, si b2 (0.9) este jumatate din diferenta high vs. low. F-statistic este identic cu cel obtinut prin codarea dummy clasica (5.119), deoarece modelul reprezinta aceleasi medii de grup.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Contrastele schimba modul in care interpretam coeficientii, dar nu schimba potrivirea generala a modelului (F ramane identic). Contrast 1 este semnificativ (p = .029): Viagra, indiferent de doza, creste libidoul comparativ cu placebo. Contrast 2 nu este semnificativ (p = .065): doza mare nu difera semnificativ de doza mica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cramming Sam sugereaza ca primul contrast ar trebui sa fie experimental vs. control, iar urmatoarele sa descompuna varianta experimentala. Daca aveti ipoteze specifice, contrastele planificate sunt mai puternice decat testele post hoc. Raportati: valoarea t, gradele de libertate si p pentru fiecare contrast.</p>
+    </div>
+  </div>
+</div>

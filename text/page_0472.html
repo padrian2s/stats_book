@@ -1,0 +1,31 @@
+<div class="page-content">
+  <h2>Statistici descriptive detaliate si intervalele de incredere</h2>
+  <p>Pagina prezinta in detaliu output-ul stat.desc() si explica cum se interpreteaza CI.mean.0.95 si erorile standard.</p>
+
+  <div class="highlight-box">
+    <strong>Output 10.3 detaliat</strong>:
+    Placebo: nbr.val=5, min=1, max=4, range=3, sum=11, median=2, mean=2.20, SE=0.583, CI=+/-1.619, var=1.70, SD=1.304;
+    Low Dose: nbr.val=5, min=2, max=5, range=3, sum=16, median=3, mean=3.20, SE=0.583, CI=+/-1.619;
+    High Dose: nbr.val=5, min=3, max=7, range=4, sum=25, median=5, mean=5.00, SE=0.707, CI=+/-1.963.
+  </div>
+
+  <div class="definition-box">
+    <strong>CI.mean.0.95</strong>: NU este intervalul de incredere in sine, ci semi-latimea lui. Intervalul real: [medie - CI.mean.0.95, medie + CI.mean.0.95]. Exemplu placebo: [2.20 - 1.62, 2.20 + 1.62] = [0.58, 3.82].
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Statisticile descriptive confirma datele din Tabelul 10.1 si ofera informatii suplimentare (erori standard, intervale de incredere). Erorile standard sunt similare intre grupuri (0.58, 0.58, 0.71), ceea ce sustine presupunerea de homogenitate a variantelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Eroarea standard (SE) este deviatia standard a distributiei de esantionare: daca am lua multe esantioane din aceeasi populatie, mediile lor ar avea aceasta variabilitate. SE = SD / sqrt(n). Intervalul de incredere ne spune unde ar putea fi media populatiei.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Raportati intotdeauna mediile si erorile standard (sau deviatiile standard) in articole. CI.mean.0.95 se adauga/scade din medie pentru a obtine intervalul de incredere 95%. Aceasta informatie este esentiala pentru interpretarea rezultatelor.</p>
+    </div>
+  </div>
+</div>

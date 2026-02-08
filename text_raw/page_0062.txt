@@ -1,0 +1,63 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                   27
+
+
+                of 0 and a standard deviation of 1. Therefore, if we have any data that are
+                shaped like a normal distribution, then if the mean and standard deviation               What is the
+                are 0 and 1 respectively we can use the tables of probabilities for the normal       normal distribution?
+                distribution to see how likely it is that a particular score will occur in the data
+                (I’ve produced such a table in the Appendix to this book).
+                   The obvious problem is that not all of the data we collect will have a mean
+                of 0 and standard deviation of 1. For example, we might have a data set that
+                has a mean of 567 and a standard deviation of 52.98. Luckily any data set
+                can be converted into a data set that has a mean of 0 and a standard deviation
+                of 1. First, to centre the data around zero, we take each score (X) and sub-
+                                                         –
+                tract from it the mean of all scores (X ). Then, we divide the resulting score
+                by the standard deviation (s) to ensure the data have a standard deviation of
+                1. The resulting scores are known as z-scores and, in equation form, the conversion that
+                I’ve just described is:
+
+
+                          X–X
+                     z=                                                                                            (1.2)
+                           s
+
+
+                   The table of probability values that have been calculated for the standard normal dis-
+                tribution is shown in the Appendix. Why is this table important? Well, if we look at our
+                suicide data, we can answer the question ‘What’s the probability that someone who threw
+                themselves off Beachy Head was 70 or older?’ First we convert 70 into a z-score. Suppose
+                the mean of the suicide scores was 36, and the standard deviation 13; then 70 will become
+                (70−36)/13 = 2.62. We then look up this value in the column labelled ‘Smaller Portion’
+                (i.e., the area above the value 2.62). You should find that the probability is .0044, or, put
+                another way, only a 0.44% chance that a suicide victim would be 70 years old or more. By
+                looking at the column labelled ‘Bigger Portion’ we can also see the probability that a suicide
+                victim was aged 70 or less. This probability is .9956, or, put another way, there’s a 99.56%
+                chance that a suicide victim was less than 70 years old.
+                   Hopefully you can see from these examples that the normal distribution and z-scores
+                allow us to go a first step beyond our data in that from a set of scores we can calculate
+                the probability that a particular score will occur. So, we can see whether scores of a cer-
+                tain size are likely or unlikely to occur in a distribution of a particular kind. You’ll see
+                just how useful this is in due course, but it is worth mentioning at this stage that certain
+                z-scores are particularly important. This is because their value cuts off certain important
+                percentages of the distribution. The first important value of z is 1.96 because this cuts
+                off the top 2.5% of the distribution, and its counterpart at the opposite end (−1.96) cuts
+                off the bottom 2.5% of the distribution. As such, taken together, this value cuts off 5%
+                of scores, or, put another way, 95% of z-scores lie between −1.96 and 1.96. The other
+                two important benchmarks are ±2.58 and ±3.29, which cut off 1% and 0.1% of scores
+                respectively. Put another way, 99% of z-scores lie between −2.58 and 2.58, and 99.9%
+                of them lie between −3.29 and 3.29. Remember these values because they’ll crop up
+                time and time again.
+
+
+                                                   SELF-TEST
+                                                       ü Assuming the same mean and standard
+                                                         deviation for the Beachy Head example above,
+                                                         what’s the probability that someone who threw
+                                                         themselves off Beachy Head was 30 or younger?
+
+
+
+
+01-Field_R-4368-Ch-01.indd 27                                                                                              28/02/2012 3:23:12 PM
+

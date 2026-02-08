@@ -1,0 +1,70 @@
+     858                                                                                                D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+       FIGURE 19.3
+                                  Level
+       An example of
+                                                    School 1                     School 2                                 School n
+       a three-level                                                                                    ...
+                                  3
+       hierarchical data
+       structure
+                                          Class 1   Class 2    Class 3    Class 4             Class 5         Class x     Class y          Class z
+                                  2
+
+
+
+
+                                          Child 1   Child 9    Child 13   Child 20        Child 28            Child 77    Child 83        Child 91
+                                          Child 2   Child 10   Child 14   Child 21        Child 29            Child 78    Child 84        Child 92
+                                          Child 3   Child 11   Child 15   Child 22        Child 30            Child 79    Child 85        Child 93
+                                          Child 4   Child 12   Child 16   Child 23        Child 31            Child 80    Child 86        Child 94
+                                          Child 5              Child 17   Child 24        Child 32            Child 81    Child 87        Child 95
+                                  1
+                                          Child 6              Child 18   Child 25                            Child 82    Child 88
+                                          Child 7              Child 19   Child 26                                        Child 89
+                                          Child 8                         Child 27                                        Child 90
+
+
+
+
+                                 two or three bits of information. The bits of information, or memories, are nested within
+                                 the person and their recall depends on the person. The probability of a given memory
+                                 being recalled depends on what other memories are available, and the recall of one mem-
+                                 ory may have knock-on effects for what other memories are recalled. Therefore, memories
+                                 are not independent units. As such, the person acts as a context within which memories are
+                                 recalled (Wright, 1998).
+                                    Figure 19.4 shows the structure of the situation that I have just described. The child is
+                                 our level 2 variable, and within each child there are several memories (our level 1 vari-
+                                 able). Of course we can also have levels of the hierarchy above the child. So, we could
+                                 still, for example, factor in the context of the class from which they came (as I have done
+                                 in Figure 19.4) as a level 3 variable. Indeed, we could even include the school again as a
+                                 level 4 variable.
+
+
+       FIGURE 19.4
+                                  Level
+       An example of
+                                                    Class 1                         Class 2                               Class n
+       a three-level                                                                                    ...
+                                  3
+       hierarchical
+       data structure,
+       where the level            2       Child 1   Child 2    Child 3    Child 4             Child 5         Child x      Child y         Child z
+       1 variable is a
+       repeated measure
+       (memories                          Mem 1      Mem 1     Mem 1      Mem 1               Mem 1           Mem 1       Mem 1            Mem 1
+       recalled)                          Mem 2      Mem 2     Mem 2      Mem 2               Mem 2           Mem 2       Mem 2            Mem 2
+                                          Mem 3      Mem 3     Mem 3      Mem 3               Mem 3           Mem 3       Mem 3
+                                          Mem 4                Mem 4      Mem 4               Mem 4           Mem 4       Mem 4
+                                          Mem 5                Mem 5      Mem 5               Mem 5           Mem 5       Mem 5
+                                          Mem 6                Mem 6                          Mem 6           Mem 6       Mem 6
+                                  1
+                                                               Mem 7                          Mem 7                       Mem 7
+                                                               Mem 8                                                      Mem 8
+
+
+
+
+19-Field_R-4368-Ch-19.indd 858                                                                                                                       29/02/2012 6:00:24 PM
+

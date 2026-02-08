@@ -1,0 +1,66 @@
+                CHAPTER 1 6 M U L T I VA R I AT E A N A LY S I S O F VA R I A N C E ( M A N O VA )                          721
+
+
+                If we look at the data (by executing ocdData) we will see that it has been entered in ‘wide’
+                format; that is, levels of a between-group variable go in a single column.
+
+                                  Group Actions Thoughts
+                1                   CBT       5       14
+                2                   CBT       5       11
+                3                   CBT       4       16
+                4                   CBT       4       13
+                5                   CBT       5       12
+                6                   CBT       3       14
+                7                   CBT       7       12
+                8                   CBT       6       15
+                9                   CBT       6       16
+                10                  CBT       4       11
+                11                   BT       4       14
+                12                   BT       4       15
+                13                   BT       1       13
+                14                   BT       1       14
+                15                   BT       4       15
+                16                   BT       6       19
+                17                   BT       5       13
+                18                   BT       5       18
+                19                   BT       2       14
+                20                   BT       5       17
+                21 No Treatment Control       4       13
+                22 No Treatment Control       5       15
+                23 No Treatment Control       5       14
+                24 No Treatment Control       4       14
+                25 No Treatment Control       6       13
+                26 No Treatment Control       4       20
+                27 No Treatment Control       7       13
+                28 No Treatment Control       4       16
+                29 No Treatment Control       6       14
+                30 No Treatment Control       5       18
+
+                These data were originally entered in Excel, and, as you can see, we have a coding vari-
+                able to represent the treatment condition. Therefore, in Excel, I created a variable called
+                Group into which I typed ‘CBT’, ‘BT’ or ‘No Treatment Control’; because I have used
+                words rather than numbers, when R imports the data it guesses that this variable is a factor
+                (i.e., we don’t need to explicitly convert it to a factor). It will treat the order of categories
+                as alphabetic; in other words the factor levels are treated as BT, CBT and No Treatment
+                Control rather than the order they were entered into Excel (which was CBT, BT, No
+                Treatment Condition). Let’s reorder the levels so that the order matches the original data
+                using the levels option of the factor() function. While we’re at it, I want to rename ‘No
+                Treatment Control’ as ‘NT’ for various reasons. We can do this using the labels option of
+                the factor() function.
+
+                ocdData$Group<-factor(ocdData$Group, levels = c("CBT", "BT", "No Treatment
+                Control"), labels = c("CBT", "BT", "NT"))
+
+                By executing the above command we take the Group variable from the ocdData dataframe
+                and reorder the levels as ‘CBT’, ‘BT’ and ‘No Treatment Control’ (levels = c(“CBT”, “BT”,
+                “No Treatment Control”)). We then relabel these levels as ‘CBT’, ‘BT’ and ‘NT’ (labels =
+                c(“CBT”, “BT”, “NT”)).
+                  The scores for each outcome measure are stored in two columns labelled Actions and
+                Thoughts. From this, we can tell, for example, that participant 15 had behaviour therapy
+                (BT) and had four obsession-related actions and 15 obsession-related thoughts.
+
+
+
+
+16-Field_R-4368-Ch-16.indd 721                                                                                      29/02/2012 6:33:36 PM
+

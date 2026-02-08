@@ -1,0 +1,58 @@
+     176                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                            R ’ s S o u l s ’ T i p 5 . 2 C hanging how many decimal places are
+                                                           displayed in your output 1
+
+
+            Output 5.2 looks pretty horrible because of all of the decimal places and the scientific notation (i.e., 7.900000e–
+            01). Most of this precision is unnecessary for everyday purposes. However, we can easily convert our output
+            using the round() function. This function takes the general form:
+            round(object that we want to round, digits = x)
+
+            Therefore, we can stick an object into this function and then set digits to be the number of decimal places that we
+            want. For example, if we wanted Output 5.2 to be displayed to 3 decimal places we could execute:
+            round(stat.desc(dlf[, c("day1", "day2", "day3")], basic = FALSE, norm = TRUE), digits
+            = 3)
+
+            Note that we have simply placed the original command (stat.desc(dlf[, c(“day1”, “day2”, “day3”)], basic = FALSE,
+            norm = TRUE)) within the round() function, and then set digits to be 3. The result is a more palatable output:
+                           day1 day2 day3
+            median        1.790 0.790 0.760
+            mean          1.771 0.961 0.977
+            SE.mean       0.024 0.044 0.064
+            CI.mean.0.95 0.048 0.087 0.127
+            var           0.482 0.520 0.504
+            std.dev       0.694 0.721 0.710
+            coef.var      0.392 0.750 0.727
+            skewness     -0.003 1.083 1.008
+            skew.2SE     -0.018 3.612 2.309
+            kurtosis     -0.424 0.755 0.595
+            kurt.2SE     -1.235 1.265 0.686
+            normtest.W    0.996 0.908 0.908
+            normtest.p    0.032 0.000 0.000
+
+
+
+
+                                 CRAMMING SAM’S TIPS                        Skew and kurtosis
+
+
+
+           ·	To check that the distribution of scores is approximately normal, we need to look at the values of skew and kurtosis in the
+              output.
+           · Positive values of skew indicate too many low scores in the distribution, whereas negative values indicate a build-up of high
+              scores.
+           · Positive values of kurtosis indicate a pointy and heavy-tailed distribution, whereas negative values indicate a flat and light-
+              tailed distribution.
+           · The further the value is from zero, the more likely it is that the data are not normally distributed.
+           · You can test the significance of these values of skew and kurtosis, but these tests should not be used in large samples
+              (because they are likely to be significant even when skew and kurtosis are not too different from normal).
+
+
+
+
+05-Field_R-4368-Ch-05.indd 176                                                                                                                        29/02/2012 5:54:01 PM
+

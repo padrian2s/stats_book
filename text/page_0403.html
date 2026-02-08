@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Rationamentul t-test-ului si ecuatia generala</h2>
+  <p>Pagina prezinta logica din spatele t-test-ului si ecuatia generala (9.1): diferenta observata / eroare standard.</p>
+
+  <div class="definition-box">
+    <strong>Ecuatia generala t (9.1):</strong> t = (diferenta observata intre mediile esantioanelor - diferenta asteptata intre mediile populatiilor sub H0) / estimarea erorii standard a diferentei dintre medii.
+  </div>
+  <div class="highlight-box">
+    <strong>Logica t-test-ului:</strong> (1) Calculam mediile celor doua esantioane. (2) Sub H0, mediile ar trebui sa fie similare. (3) Comparam diferenta observata cu diferenta asteptata prin eroarea standard. (4) Daca diferenta este mai mare decat eroarea standard permite, respingem H0.
+  </div>
+  <div class="highlight-box">
+    <strong>Model vs. eroare:</strong> t = efect/eroare. Efectul = diferenta intre medii. Eroarea = eroarea standard a diferentelor (cat de mult variaza diferentele intre esantioane din aceeasi populatie).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul urmeaza aceeasi logica ca orice test statistic: raportul model/eroare. Modelul este diferenta observata intre medii, iar eroarea este variabilitatea asteptata a acestor diferente. Un t mare inseamna ca diferenta observata este mult mai mare decat ce am astepta prin sansa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Doua explicatii posibile pentru o diferenta mare: (1) Nu exista efect real, am avut noroc (improbabil daca t este mare). (2) Esantioanele provin din populatii diferite (efect real). Cu cat t creste, cu atat explicatia (2) devine mai plauzibila.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Nu trebuie sa calculati t manual -- R o face automat. Dar intelegerea formulei va ajuta sa interpretati corect rezultatele si sa detectati erori in analize. t > 1 sugereaza un efect; t > 2 este de obicei semnificativ.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>Capitolul 2: Teste unilaterale si bilaterale (Sectiunea 2.6.2)</h2>
+  <p>Un test unilateral (one-tailed) testeaza o ipoteza directionala (ex: "cititorii vor sa-l ucida mai mult pe autor"). Un test bilateral (two-tailed) testeaza o ipoteza non-directionala (efectul poate fi in orice directie).</p>
+
+  <div class="figure-box">
+    <strong>Figura 2.10</strong>: Diferenta intre testele unilaterale si bilaterale. In testul bilateral, probabilitatea de .05 este impartita in doua cozi (.025 pe fiecare parte). In testul unilateral, intreaga probabilitate de .05 se afla intr-o singura coada.
+  </div>
+
+  <div class="definition-box">
+    <strong>Test unilateral vs. bilateral</strong>: Testul bilateral imparte alfa (.05) in doua (.025 pe fiecare coada), necesitand o statistica de test mai mare. Testul unilateral pune intreaga probabilitate (.05) intr-o singura coada, necesitand o statistica de test mai mica, dar ratand efectele in directia opusa.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Trei posibilitati: efectul este pozitiv, efectul este negativ, sau nu exista efect (ipoteza nula). Testul bilateral acopera ambele directii. Testul unilateral necesita o predictie directionala INAINTE de colectarea datelor - nu puteti alege dupa ce vedeti rezultatele.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Avantajul testului unilateral: statistica de test critica este mai mica, deci este mai usor sa obtii semnificatie. Dezavantajul: daca efectul este in directia opusa, il ratezi complet. Nu puteti schimba de la bilateral la unilateral dupa colectarea datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In R, t.test() are argumentul alternative = "two.sided" (implicit), "greater" sau "less" pentru teste unilaterale. In general, testele bilaterale sunt mai conservative si mai frecvent utilizate in practica.</p>
+    </div>
+  </div>
+</div>

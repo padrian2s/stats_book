@@ -1,0 +1,65 @@
+     472                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+       FIGURE 11.4                                              Participant                                Partner
+       Boxplots of the
+       Viagra data                                8
+
+
+                                                  6
+
+
+                                         Libido   4
+
+
+                                                  2
+
+
+                                                  0
+                                                      Placebo   Low Dose      High Dose      Placebo     Low Dose         High Dose
+                                                                                      Dose
+
+
+                                 the dose of Viagra increases but the opposite is true for their partners. Also, the spread of
+                                 scores is more variable for the participants than their partners.
+                                    If you completed the earlier self-test, then you will already have some descriptive sta-
+                                 tistics for the data; if not, we can use the by() function and combine it with the stat.desc()
+                                 function in the pastecs package to get descriptive statistics for each group separately (see
+                                 Chapter 5 for more detail). Execute this command for both libido and partnerLibido:
+                                 by(viagraData$libido, viagraData$dose, stat.desc)
+                                 by(viagraData$partnerLibido, viagraData$dose, stat.desc)
+
+                                 The resulting output should confirm the means and standard deviations in Table 11.2
+                                 (amongst other things).
+                                    The final thing to do at this stage is to compute Levene’s test (see Chapter 5 and sec-
+                                 tion 10.3.1). We encountered the leveneTest() function from the car package in Chapter 5,
+                                 and we can again use it here. If we want to do Levene’s test to see whether the variance in
+                                 libido (the outcome) varies across groups that received different doses of the drug (dose),
+                                 we can execute:
+                                 leveneTest(viagraData$libido, viagraData$dose, center = median)
+
+                                   The output (Output 11.1) shows that Levene’s test is very non-significant, F(2, 27) =
+                                 0.33, p = .72. This means that for these data the variances are very similar (hence the high
+                                 probability value). Had this test been significant, we could instead conduct and report a
+                                 robust version of ANOVA, which we’ll cover later in this chapter.
+                                 Levene's Test for Homogeneity of Variance
+                                       Df F value Pr(>F)
+                                 group 2 0.3256 0.7249
+                                       27
+                                 Output 11.1
+
+                                    A good double-check of Levene’s test is to look at the highest and lowest variances. For
+                                 our three groups we have standard deviations of 1.79 (placebo), 1.46 (low dose) and 2.12
+                                 (high dose) – see Table 11.1. If we square these values we get variances of 3.20 (placebo),
+                                 2.13 (low dose) and 4.49 (high dose). We then take the largest variance and divide it by the
+                                 smallest: in this case 4.49/2.13 = 2.11. If we look at Figure 5.8 we can get the approximate
+                                 critical value when comparing three variances and with 10 people per group (we have
+                                 unequal groups, but this will do as an approximation). The critical value in this situation
+                                 is approximately 5. Our observed value of 2.11 is less than this critical value of 5 so we
+                                 probably don’t need to worry too much about the differences in variances.
+
+
+
+
+11-Field_R-4368-Ch-11.indd 472                                                                                                                      28/02/2012 3:36:58 PM
+

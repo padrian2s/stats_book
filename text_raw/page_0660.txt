@@ -1,0 +1,68 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                              625
+
+
+                speedData$personality: Charismatic
+                median     mean    SE.mean  CI.mean.0.95    var     std.dev    coef.var
+                86.000    82.100   1.704        3.409      174.193   13.198      0.161
+                -----------------------------------------------------------------------
+                speedData$personality: Average
+                median     mean    SE.mean  CI.mean.0.95    var     std.dev    coef.var
+                71.00     69.30      2.15      4.30       276.96     16.64       0.24
+                -----------------------------------------------------------------------
+                speedData$personality: Dullard
+                median     mean    SE.mean  CI.mean.0.95    var     std.dev    coef.var
+                48.000    54.300     2.000     4.002      240.010    15.492      0.285
+                Output 14.7
+
+
+
+                                                                                                             FIGURE 14.5
+                                                       100
+                                                                                                             Error bar graph of
+                                                                                                             the main effect of
+                                                                                                             personality
+                                                            80
+
+
+
+
+                                      Mean Rating of Date
+                                                            60
+
+
+
+                                                            40
+
+
+
+                                                            20
+
+
+
+                                                             0
+
+                                                                 Charismatic   Average    Dullard
+                                                                               Charisma
+
+
+
+                  Output 14.4 shows the contrasts that we requested. The first contrast that we set
+                (HighvsAv) shows that highly charismatic dates were rated significantly higher than dates
+                with average charisma, b = 19.5, t(108) = 8.12, p < .001. The second contrast (DullvsAv)
+                shows that dates with average charisma were rated significantly higher than dullards, b =
+                −21.9, t(108) = −9.12, p < .001. Remember that because there are significant interactions
+                involving personality, we shouldn’t really interpret the main effect (because the higher-
+                order interactions supersede it).
+
+
+
+                  14.6.6.   The interaction between gender and looks 2
+                Output 14.3 indicated that gender interacted in some way with the attractiveness of the
+                date. We can report that there was a significant interaction between the attractiveness
+                of the date and the gender of the participant, χ2(2) = 39.54, p < .0001. This effect tells
+
+
+
+
+14-Field_R-4368-Ch-14.indd 625                                                                                       28/02/2012 3:44:15 PM
+

@@ -1,0 +1,61 @@
+                CHAPTER 1 7 E X P L O R ATO RY FA C TO R A N A LY S I S                                                                765
+
+
+                technique called factor rotation is used to discriminate between factors. If a factor is a
+                classification axis along which variables can be plotted, then factor rotation effectively
+                rotates these factor axes such that variables are loaded maximally on only one factor.
+                Figure 17.5 demonstrates how this process works using an example in which there are
+                only two factors.
+                   Imagine that a sociologist was interested in classifying university lecturers as a demo-
+                graphic group. She discovered that two underlying dimensions best describe this group:
+                alcoholism and achievement (go to any academic conference and you’ll see that academics
+                drink heavily). The first factor, alcoholism, has a cluster of variables associated with it (dark
+                blue circles), and these could be measures such as the number of units drunk in a week,
+                dependency and obsessive personality. The second factor, achievement, also has a cluster of
+                variables associated with it (light blue circles), and these could be measures relating to salary,
+                job status and number of research publications. Initially, the full lines represent the factors,
+                and by looking at the coordinates it should be clear that the light blue circles have high
+                loadings for factor 2 (they are a long way up this axis) and medium loadings for
+                factor 1 (they are not very far up this axis). Conversely, the dark blue circles have          Do we have to
+                high loadings for factor 1 and medium loadings for factor 2. By rotating the axes                 rotate?
+                (dashed lines), we ensure that both clusters of variables are intersected by the fac-
+                tor to which they relate most. So, after rotation, the loadings of the variables are
+                maximized on one factor (the factor that intersects the cluster) and minimized
+                on the remaining factor(s). If an axis passes through a cluster of variables, then
+                these variables will have a loading of approximately zero on the opposite axis. If
+                this idea is confusing, then look at Figure 17.5 and think about the values of the
+                coordinates before and after rotation (this is best achieved by turning the book
+                when you look at the rotated axes).
+                   There are two types of rotation that can be done. The first is orthogonal rotation, and
+                the left-hand side of Figure 17.5 represents this method. In Chapter 10 we saw that the
+                term orthogonal means unrelated, and in this context it means that we rotate factors while
+                keeping them independent, or unrelated. Before rotation, all factors are independent (i.e.,
+                they do not correlate at all) and orthogonal rotation ensures that the factors remain uncor-
+                related. That is why in Figure 17.5 the axes are turned while remaining perpendicular.6 The
+                other form of rotation is oblique rotation. The difference with oblique rotation is that the
+                factors are allowed to correlate (hence, the axes of the right-hand diagram of Figure 17.5
+                do not remain perpendicular).
+                   The choice of rotation depends on whether there is a good theoretical reason to sup-
+                pose that the factors should be related or independent (but see my later comments on this),
+                and also how the variables cluster on the factors before rotation. On the first point, we
+                might not expect alcoholism to be completely independent of achievement (after all, high
+                achievement leads to high stress, which can lead to the drinks cabinet!). Therefore, on
+                theoretical grounds, we might choose oblique rotation. On the second point, Figure 17.5
+                demonstrates how the positioning of clusters is important in determining how successful
+                the rotation will be (note the position of the light blue circles). Specifically, if an orthogonal
+                rotation was carried out on the right-hand diagram it would be considerably less successful
+                in maximizing loadings than the oblique rotation that is displayed. One approach is to run
+                the analysis using both types of rotation. Pedhazur and Schmelkin (1991) suggest that if the
+                oblique rotation demonstrates a negligible correlation between the extracted factors then
+                it is reasonable to use the orthogonally rotated solution. If the oblique rotation reveals a
+                correlated factor structure, then the orthogonally rotated solution should be discarded. In
+
+
+                6
+                    This term means that the axes are at right angles to one another.
+
+
+
+
+17-Field_R-4368-Ch-17.indd 765                                                                                                 29/02/2012 5:58:55 PM
+

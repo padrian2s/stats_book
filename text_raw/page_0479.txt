@@ -1,0 +1,62 @@
+     444                                                                                    D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 You should get Output 10.8. Note that this is basically the same as Output 10.1, which we
+                                 used to explain how dummy coding works. So, the ‘low dose’ effect is the effect of low
+                                 dose compared to placebo and is non-significant (t = 1.13, p = .282), whereas the effect of
+                                 high dose compared to the placebo group is significant (t = 3.16, p = .008).
+                                 Coefficients:
+                                                   Estimate Std. Error t value Pr(>|t|)
+                                 (Intercept)         2.2000     0.6272   3.508 0.00432 **
+                                 doseLow Dose        1.0000     0.8869   1.127 0.28158
+                                 doseHigh Dose       2.8000     0.8869   3.157 0.00827 **
+                                 ---
+                                 Signif. codes:       0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Residual standard error: 1.402 on 12 degrees of freedom
+                                 Multiple R-squared: 0.4604,      Adjusted R-squared: 0.3704
+                                 F-statistic: 5.119 on 2 and 12 DF, p-value: 0.02469
+                                 Output 10.8
+
+                                   This is all very well, but what if we do not want dummy coding, but want to use our own
+                                 planned comparisons, use another built-in comparison, or do a trend analysis? In general,
+                                 we do this by resetting the contrast attribute associated with our predictor variable (in this
+                                 case dose), using the following general command:
+                                 contrasts(predictor variable)<-contrast instructions
+
+                                 The contrast instructions can be either a set of weights for the contrasts that you want
+                                 to do, or one of the built-in contrasts listed in Table 10.6. These built in functions
+                                 can be:
+                                 contr.helmert(n)
+                                 contr.poly(n)
+                                 contr.treatment(n, base = x)
+                                 contr.SAS(n)
+
+                                 In all cases, n is the number of groups in the predictor variable (for dose, this value will be
+                                 3). The contr.treatment() function has an additional option, base, which allows you to specify
+                                 the group that you want to use as a baseline. Therefore, if you want dummy coding (i.e., the
+                                 first category is the baseline) you would use contr.treatment(n, base = 1). The function contr.
+                                 SAS() is the same as using contr.treatment() when you select the last category as the baseline.
+                                    To put this all together, if we wanted to set the contrast property of dose to be a Helmert
+                                 contrast then we would execute:
+                                 contrasts(viagraData$dose)<-contr.helmert(3)
+
+                                 Note that the 3 is the number of groups present in the dose variable. We’re not going to
+                                 use this contrast, though, we’re going to specify our own.
+
+
+                                 10.6.7.1. Your own contrasts 2
+                                 To conduct the planned comparisons described in section 10.4, we follow the general pro-
+                                 cedure just described. We need to tell R what weights to assign to each group. The first step
+                                 is to decide which comparisons you want to do and then what weights must be assigned to
+                                 each group for each of the contrasts. We have already gone through this process in section
+                                 10.4.2, so we know that the weights for contrast 1 were −2 (placebo group), +1 (low-dose
+                                 group) and +1 (high-dose group). If we wanted to express these weights we could create a
+                                 new object called contrast1 and use the function c() to list the weights:
+                                 contrast1<-c(-2,1,1)
+
+
+
+
+10-Field_R-4368-Ch-10.indd 444                                                                                                               29/02/2012 6:17:04 PM
+

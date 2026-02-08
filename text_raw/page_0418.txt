@@ -1,0 +1,60 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                    383
+
+
+                we now have access to Wilcox’s functions. Regardless of whether your data come from the
+                same or different entities, these functions require the data to be in two different columns
+                (one for each experimental condition). We already have the data in this format in the spi-
+                derWide dataframe.
+                  This is the format that Wilcox’s functions expect. The first robust function, yuen(), is
+                based on a trimmed mean. It takes the general form:
+                yuen(scores group 1, scores group 2,               tr = .2, alpha = .05)
+
+                in which
+
+                    MM   scores group 1 is a variable that contains the scores for the first group.
+                    MM   scores group 2 is a variable that contains the scores for the second group.
+                    MM   tr is the proportion of trimming to be done. The default is .2 or 20%, and you need
+                         to use this option only if you want to specify an amount other than 20%.
+                    MM   alpha sets the alpha level for the test. You need to include this option only if you don’t
+                         want to use the conventional level of .05.
+
+                As such, for a test of independent means based on 20% trimming we simply execute:
+                yuen(spiderWide$real, spiderWide$picture)
+
+                If we wanted to trim only 10% of the data then we could execute:
+                yuen(spiderWide$real, spiderWide$picture, tr = .1)
+
+                If you execute this command you will see Output 9.4, which shows that based on this
+                robust test there is not a significant difference in anxiety scores across the two spider
+                groups, Ty(13.91) = 1.296, p = .216.
+                   We can also compare trimmed means but include a bootstrap by using yuenbt(), which
+                takes the general form:
+
+                yuenbt(scores group 1, scores group 2,                tr = .2, nboot = 599, alpha = .05,
+                side = F)
+
+                As you can see, this function takes the same form as yuen(), but has two additional
+                instructions:
+
+                    MM   nboot = 599: This specifies the number of bootstrap samples to be used. If you
+                         exclude this option then the default is 599, which, if anything, you might want to
+                         increase (but it’s probably not necessary to use more than 2000).
+                    MM   side = F: By default the function bootstraps confidence intervals as is, which means
+                         that they can be asymmetric. If you want to force the confidence intervals to be sym-
+                         metrical then include side = T in the function. If you do this you will get a p-value,
+                         but by default you won’t (although you can infer significance from whether the con-
+                         fidence interval crosses zero).
+
+                For a bootstrap test of independent means based on 20% trimming we simply execute:
+
+                yuenbt(spiderWide$real, spiderWide$picture, nboot = 2000)
+
+                If you execute this command you will see Output 9.4, which shows that based on this
+                robust test there is not a significant difference (because the confidence interval crosses
+                zero) in anxiety scores across the two spider groups, Yt = 1.19 (−5.40, 17.87).
+
+
+
+
+09-Field_R-4368-Ch-09.indd 383                                                                                        28/02/2012 6:05:22 PM
+

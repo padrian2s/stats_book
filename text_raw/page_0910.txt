@@ -1,0 +1,76 @@
+                  CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                                           875
+
+
+                                                                              Quality of Life Pre-Post Surgery at 10 Clinics
+                                                            1                 2                     3                      4          5
+
+
+                                                  80
+
+
+                                                  70
+
+
+                                                  60
+
+
+
+
+                Quality of Life (After Surgery)
+                                                  50
+
+
+                                                  40                                                                                              Surgery
+                                                            6                 7                     8                      9          10             Cosmetic Surgery
+                                                                                                                                                     Waiting List
+
+                                                  80
+
+
+                                                  70
+
+
+                                                  60
+
+
+                                                  50
+
+
+                                                  40
+                                                       50 60 70 80 90   50 60 70 80 90  50 60 70 80 90          50 60 70 80 90   50 60 70 80 90
+                                                                                     Quality of Life (Baseline)
+
+
+                  FIGURE 19.8
+                  Graph of the relationship between baseline and post-surgery quality of life for people who had cosmetic surgery
+                  compared to those on the waiting list at 10 different clinics.
+
+
+
+
+                                                                         SELF-TEST
+
+                                                                         ü Using what you know about ANOVA, conduct a one-
+                                                                           way ANOVA using Surgery as the predictor and
+                                                                           Post_QoL as the outcome.
+
+
+
+
+                     In reality we wouldn’t do an ANOVA, I’m just using it as a way of showing you that mul-
+                  tilevel models are not big and scary, but are simply extensions of what we have done before.
+                  Output 19.1 shows the results of the ANOVA that you should get if you did the self-test. We
+                  find a non-significant effect of surgery on quality of life, F(1, 274) = 0.33, p > .05.
+                                                                 Df Sum Sq Mean Sq F value Pr(>F)
+                  Surgery                                         1    28.6 28.620 0.3302 0.566
+                  Residuals                                     274 23747.9 86.671
+                  Output 19.1
+
+                    We have also seen that we can think of ANOVA as a general linear model in which
+                  an outcome (in this case Post_QoL) is predicted from group membership (in this case
+
+
+
+
+19-Field_R-4368-Ch-19.indd 875                                                                                                                              29/02/2012 6:00:36 PM
+

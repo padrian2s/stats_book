@@ -1,0 +1,60 @@
+     860                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   MM   Cast aside the assumption of homogeneity of regression slopes. We saw in Chapter
+                                        11 that when we use analysis of covariance we have to assume that the relationship
+                                        between our covariate and our outcome is the same across the different groups that
+                                        make up our predictor variable. However, this doesn’t always happen. Luckily, in
+                                        multilevel models we can explicitly model this variability in regression slopes, thus
+                                        overcoming this inconvenient problem.
+                                   MM   Say ‘bye bye’ to the assumption of independence. We saw in Chapter 10 that when
+                                        we use independent ANOVA we have to assume that the different cases of data are
+                                        independent. If this is not true, little lizards climb out of your mattress while you’re
+                                        asleep and eat you. Again, multilevel models are specifically designed to allow you
+                                        to model these relationships between cases. Also, in Chapter 7 we saw that multiple
+                                        regression relies on having independent observations. However, there are situations
+                                        in which you might want to measure someone on more than one occasion (i.e., over
+                                        time). Ordinary regression turns itself into cheese and hides in the fridge at the pros-
+                                        pect of cases of data that are related. Multilevel models eat these data for breakfast,
+                                        with a piece of regression-flavoured cheese.
+                                   MM   Laugh in the face of missing data. I’ve spent a lot of this book extolling the virtues
+                                        of balanced designs and not having missing data. Regression, ANOVA, ANCOVA
+                                        and most of the other tests we have covered do strange things when data are missing
+                                        or the design is not balanced. This can be a real pain. Missing data are a particular
+                                        problem within clinical trials because it is common to attempt to collect follow-up
+                                        data, often many months after treatment has ended when patients might be difficult
+                                        to track down. Of course, there are ways to correct for and impute missing data, but
+                                        these techniques are often quite complicated (Yang, Li, & Shoptaw, 2008), there-
+                                        fore, often when using repeated-measures designs if a single time point is missing the
+                                        whole case usually needs to be deleted; missing data leads to more data being deleted.
+                                        Multilevel models do not require complete data sets and so when data are missing
+                                        for one time point they do not need to be imputed, nor does the whole case need
+                                        to be deleted. Instead parameters can be estimated successfully with the available
+                                        data, which offers a relatively easy solution to dealing with missing data. It is impor-
+                                        tant to stress that no statistical procedure can overcome data that are missing. Good
+                                        methods, designs and research execution should be used to minimize missing values,
+                                        and reasons for missing values should always be explored. It is just that when using
+                                        traditional statistical procedures for repeated-measures data additional procedures to
+                                        account for missing data are usually necessary and can be problematic.
+
+                                 I think you’ll agree that multilevel models are pretty funky. ‘Is there anything they can’t
+                                 do?’ I hear you cry. Well, no, not really.
+
+
+
+                                 19.3. Theory of multilevel linear models 3
+                                 The underlying theory of multilevel models is very complicated indeed – far too compli-
+                                 cated for my little peanut of a brain to comprehend. Fortunately, the advent of computers
+                                 and software like R makes it possible for feeble-minded individuals such as myself to take
+                                 advantage of this wonderful tool without actually needing to know the maths. Better still,
+                                 this means I can get away with not explaining the maths (and really, I’m not kidding, I don’t
+                                 understand any of it). What I will do, though, is try to give you a flavour of what multi-
+                                 level models are and what they do by describing the key concepts within the framework of
+                                 linear models that has permeated this whole book. I also want to remind you that if you
+                                 have worked through Chapters 13 and 14 then you have already done a multilevel model
+
+
+
+
+19-Field_R-4368-Ch-19.indd 860                                                                                                               29/02/2012 6:00:25 PM
+

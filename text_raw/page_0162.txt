@@ -1,0 +1,61 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                       127
+
+
+
+                  4.4.4.   The anatomy of the ggplot() function 1
+                The command structure in ggplot2 follows the anatomy of the plot described above in a
+                very literal way. You begin by creating an object that specifies the plot. You can, at this stage
+                set any aesthetic properties that you want to apply to all layers (and geoms) within the plot.
+                Therefore, it is customary to define the variables that you want to plot at this top level. A
+                general version of the command might look like this:
+                myGraph <- ggplot(myData, aes(variable for x axis, variable for y axis))
+
+                In this example, we have created a new graph object called myGraph, we have told ggplot
+                to use the dataframe called myData, and we put the names of the variables to be plotted on
+                the x (horizontal) and y (vertical) axis within the aes() function. Not to labour the point,
+                but we could also set other aesthetic values at this top level. As a simple example, if we
+                wanted our layers/geoms to display data from males and females in different colours then
+                we could specify (assuming the variable gender defines whether a datum came from a man
+                or a woman):
+                myGraph <- ggplot(myData, aes(variable for x axis, variable for y axis,
+                colour = gender))
+
+                In doing so any subsequent geom that we define will take on the aesthetic of producing
+                different colours for males and females, assuming that this is a valid aesthetic for the par-
+                ticular geom (if not, the colour specification is ignored) and that we don’t override it by
+                defining a different colour aesthetic within the geom itself.
+                   At this level you can also define options using the opts() function. The most common
+                option to set at this level is a title:
+                + opts(title = "Title")
+
+                Whatever text you put in the quotations will appear as your title exactly as you have typed
+                it, so punctuate and capitalize appropriately.
+                   So far we have created only the graph object: there are no graphical elements, and if you
+                try to display myGraph you’ll get an error. We need to add layers to the graph containing
+                geoms or other elements such as labels. To add a layer we literally use the ‘add’ symbol (+).
+                So, let’s assume we want to add bars to the plot, we can execute this command:
+                myGraph + geom_bar()
+
+                This command takes the object myGraph that we have already created, and adds a layer
+                containing bars to it. Now that there are graphical elements, ggplot2 will print the graph to
+                a window on your screen. If we want to also add points representing the data to this graph
+                then we add ‘+ geom_point()’ to the command and rerun it:
+                myGraph + geom_bar() + geom_point()
+
+                As you can see, every time you use a ‘+’ you add a layer to the graph, so the above example
+                now has two layers: bars and points. You can add any or all of the geoms that we have
+                already described to build up your graph layer by layer. Whenever we specify a geom we
+                can define an aesthetic for it that overrides any aesthetic setting for the plot as a whole. So,
+                let’s say we have defined a new graph as:
+                myGraph <- ggplot(myData, aes(variable for x axis, variable for y axis,
+                colour = gender))
+
+                but we want to add points that are blue (and do not vary by gender), then we can do
+                this as:
+                myGraph + geom_point(colour = "Blue")
+
+
+
+
+04-Field_R-4368-Ch-04.indd 127                                                                                      28/02/2012 8:06:12 PM
+

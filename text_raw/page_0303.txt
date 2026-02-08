@@ -1,0 +1,69 @@
+     268                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 can cause your model to be biased because they affect the values of the estimated regression
+                                 coefficients. For example, Figure 7.9 uses the same data as Figure 7.3 except that the
+                                 score of one participant has been changed to be an outlier (in this case a person who was
+                                 very calm in the presence of a very big spider). The change in this one point has had a
+                                 dramatic effect on the regression model chosen to fit the data. With the outlier present,
+                                 the regression model changes: its gradient is reduced (the line becomes flatter) and the
+                                 intercept increases (the new line will cross the Y-axis at a higher point). It should be clear
+                                 from this diagram that it is important to try to detect outliers to see whether the model is
+                                 biased in this way.
+
+
+        FIGURE 7.9                                                  40
+        Graph
+        demonstrating the
+        effect of an outlier.                                       30
+        The dashed line
+
+
+
+                                                    Anxiety (GSP)
+        represents the
+        original regression                                         20
+        line for these data
+        (see Figure 7.3),
+        whereas the solid
+                                                                    10
+        line represents
+        the regression line                                                              Outlier
+        when an outlier is
+                                                                     0
+        present                                                          0   5      10       15    20            25
+                                                                                 Size of Spider
+
+
+
+                                    How do you think that you might detect an outlier? Well, we know that an outlier, by its
+                                 nature, is very different from all of the other scores. This being true, do you think that the
+                                 model will predict that person’s score very accurately? The answer is no: looking at Figure
+                                 7.9, it is evident that even though the outlier has biased the model, the model still predicts
+                                 that one value very badly (the regression line is long way from the outlier). Therefore, if
+                                 we were to work out the differences between the data values that were collected, and the
+                                 values predicted by the model, we could detect an outlier by looking for large differences.
+                                 This process is the same as looking for cases that the model predicts inaccurately. The dif-
+                                 ferences between the values of the outcome predicted by the model and the values of the
+                                 outcome observed in the sample are known as residuals. These residuals represent the error
+                                 present in the model. If a model fits the sample data well then all residuals will be small
+                                 (if the model was a perfect fit to the sample data – all data points fall on the regression
+                                 line – then all residuals would be zero). If a model is a poor fit to the sample data then
+                                 the residuals will be large. Also, if any cases stand out as having a large residual, then they
+                                 could be outliers.
+                                    The normal or unstandardized residuals described above are measured in the same units as
+                                 the outcome variable and so are difficult to interpret across different models. What we can do
+                                 is to look for residuals that stand out as being particularly large. However, we cannot define
+                                 a universal cut-off point for what constitutes a large residual. To overcome this problem, we
+                                 use standardized residuals, which are the residuals divided by an estimate of their standard
+                                 deviation. We came across standardization in section 6.3.2 as a means of converting variables
+                                 into a standard unit of measurement (the standard deviation); we also came across z-scores
+                                 (see section 1.7.4) in which variables are converted into standard deviation units (i.e., they’re
+                                 converted into scores that are distributed around a mean of 0 with a standard deviation of 1).
+                                 By converting residuals into z-scores (standardized residuals) we can compare residuals from
+
+
+
+
+07-Field_R-4368-Ch-07.indd 268                                                                                                                  29/02/2012 5:55:24 PM
+

@@ -1,0 +1,64 @@
+     558                                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 The degrees of freedom for this sum of squares, as with the independent ANOVA, will be
+                                 N−1, or 31.
+
+
+
+                                  13.3.2.   The within-participant sum of squares (SSW) 2
+                                 The crucial difference in this design is that there is a variance component called the within-
+                                 participant variance (this arises because we’ve manipulated our independent variable
+                                 within each participant). This is calculated using a sum of squares. Generally speaking,
+                                 when we calculate any sum of squares we look at the squared difference between the mean
+                                 and individual scores. This can be expressed in terms of the variance across scores and the
+                                 number of scores on which that variance is based. For example, when we calculated the
+                                 residual sum of squares in independent ANOVA (SSR) we used the following equation (look
+                                 back to equation (10.7)):
+
+                                            n
+                                   SSR = ∑ ( xi − xi )2
+                                           i =1
+                                            2
+                                        = s (n − 1)
+
+                                 This equation gave us the variance between individuals within a particular group, and so is
+                                 an estimate of individual differences within a particular group. Therefore, to get the total
+                                 value of individual differences we have to calculate the sum of squares within each group
+                                 and then add them up:
+
+                                          2                   2                   2                     2
+                                   SSR = sgroup 1 (n1 − 1) + sgroup 2 (n2 − 1) + sgroup 3 (n3 − 1) + … sgroup n (nn − 1)
+
+
+                                   This is all well and good when we have different people in each group, but in repeated-
+                                 measures designs we’ve subjected people to more than one experimental condition, and,
+                                 therefore, we’re interested in the variation not within a group of people (as in independ-
+                                 ent ANOVA) but within an actual person. That is, how much variability is there within an
+                                 individual? To find this out we actually use the same equation but we adapt it to look at
+                                 people rather than groups. So, if we call this sum of squares SSW (for within-participant SS)
+                                 we could write it as:
+
+                                          2                    2                        2
+                                   SSW = sperson 1 (n1 − 1) + sperson 2 (n2 − 1) + … + sperson n (nn − 1)
+
+
+                                 This equation simply means that we are looking at the variation in an individual’s scores
+                                 and then adding these variances for all the people in the study. The ns simply represent
+                                 the number of scores on which the variances are based (i.e., the number of experimental
+                                 conditions, or in this case the number of foods).
+                                   All of the variances we need are in Table 13.2, so we can calculate SSW as:
+
+                                          2                       2                           2
+                                   SSW = scelebrity 1 (n1 − 1) + scelebrity 2 (n2 − 1) + … + scelebrity n (nn − 1)
+
+                                         = 9.67(4 − 1) + 8.25(4 − 1) + 7.58(4 − 1) + 11.67(4 − 1) + 4.25(4 − 1) +
+                                           0.92(4 − 1) + 15.58(4 − 1) + 20.92(4 − 1)
+                                         = 29 + 24.75 + 22.75 + 35 + 12.75 + 2.75 + 46.75 + 62.75
+                                         = 236.50
+
+
+
+
+13-Field_R-4368-Ch-13.indd 558                                                                                                                          29/02/2012 5:50:52 PM
+

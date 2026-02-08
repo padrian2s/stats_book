@@ -1,0 +1,58 @@
+       xii                                                                                   D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                              10.2.9. The F -ratio 2                                                                   411
+                                      10.3.   Assumptions of ANOVA 3                                                                   412
+                                              10.3.1. Homogeneity of variance 2                                                        412
+                                              10.3.2. Is ANOVA robust? 3                                                               412
+                                      10.4.   Planned contrasts 2                                                                      414
+                                              10.4.1. Choosing which contrasts to do 2                                                 415
+                                              10.4.2. Defining contrasts using weights 2                                               419
+                                              10.4.3. Non-orthogonal comparisons 2                                                     425
+                                              10.4.4. Standard contrasts 2                                                             426
+                                              10.4.5. Polynomial contrasts: trend analysis 2                                           427
+                                      10.5.   Post hoc procedures 2                                                                    428
+                                              10.5.1. Post hoc procedures and Type I (a) and Type II error rates 2                     431
+                                              10.5.2. Post hoc procedures and violations of test assumptions 2                         431
+                                              10.5.3. Summary of post hoc procedures 2                                                 432
+                                      10.6.   One-way ANOVA using R 2                                                                  432
+                                              10.6.1. Packages for one-way ANOVA in R 1                                                433
+                                              10.6.2. General procedure for one-way ANOVA 1                                            433
+                                              10.6.3. Entering data 1                                                                  433
+                                              10.6.4. One-way ANOVA using R Commander 2                                                434
+                                              10.6.5. Exploring the data 2                                                             436
+                                              10.6.6. The main analysis 2                                                              438
+                                              10.6.7. Planned contrasts using R 2                                                      443
+                                              10.6.8. Post hoc tests using R 2                                                         447
+                                      10.7.   Calculating the effect size 2                                                            454
+                                      10.8.   Reporting results from one-way independent ANOVA 2                                       457
+                                              What have I discovered about statistics? 1                                               458
+                                              R packages used in this chapter                                                          459
+                                              R functions used in this chapter                                                         459
+                                              Key terms that I’ve discovered                                                           459
+                                              Smart Alex’s tasks                                                                       459
+                                              Further reading                                                                          461
+                                              Interesting real research                                                                461
+
+
+                                  11 Analysis of covariance, ANCOVA (GLM 2)                                                          462
+                                      11.1.   What will this chapter tell me? 2                                                        462
+                                      11.2.   What is ANCOVA? 2                                                                        463
+                                      11.3.   Assumptions and issues in ANCOVA 3                                                       464
+                                              11.3.1. Independence of the covariate and treatment effect 3                             464
+                                              11.3.2. Homogeneity of regression slopes 3                                               466
+                                      11.4.   ANCOVA using R 2                                                                         467
+                                              11.4.1. Packages for ANCOVA in R 1                                                       467
+                                              11.4.2. General procedure for ANCOVA 1                                                   468
+                                              11.4.3. Entering data 1                                                                  468
+                                              11.4.4. ANCOVA using R Commander 2                                                       471
+                                              11.4.5. Exploring the data 2                                                             471
+                                              11.4.6.	Are the predictor variable and covariate independent? 2                         473
+                                              11.4.7. Fitting an ANCOVA model 2                                                        473
+                                              11.4.8. Interpreting the main ANCOVA model 2                                             477
+
+
+
+
+00-Field_R-4368-Prelims.indd 12                                                                                                           29/02/2012 5:52:42 PM
+

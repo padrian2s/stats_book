@@ -1,0 +1,64 @@
+     730                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 Pillai’s trace:
+                                            Df Pillai approx F num Df den Df Pr(>F)
+                                 (Intercept) 1 0.98285   745.23      2     26 < 2e-16 ***
+                                 Group        2 0.31845    2.56      4     54 0.04904 *
+                                 Residuals   27
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Wilk’s lambda:
+                                             Df   Wilks approx F num Df den Df Pr(>F)
+                                 (Intercept) 1 0.01715    745.23      2     26 < 2e-16 ***
+                                 Group        2 0.69851     2.55      4     52 0.04966 *
+                                 Residuals   27
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Hotelling’s trace:
+
+                                             Df Hotelling-Lawley approx F num Df den Df Pr(>F)
+                                 (Intercept) 1            57.325   745.23      2     26 <2e-16 ***
+                                 Group        2            0.407     2.55      4     50 0.0508 .
+                                 Residuals   27
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                                 Roy’s largest root:
+                                             Df    Roy approx F num Df den Df Pr(>F)
+                                 (Intercept) 1 57.325    745.23      2     26 < 2e-16 ***
+                                 Group        2 0.335      4.52      2     27 0.02027 *
+                                 Residuals   27
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                                 Output 16.5
+
+
+
+
+                            R’s Souls’ Tip 16.1              Type II and III sums of squares 3
+
+
+            As with other times we have used the lm() function, or some variant of it, R will, by default, produce Type I sums
+            of squares but it is usually preferable in (M)ANOVA to look at Type II (or even Type III) sums of squares. The differ-
+            ences are explained in Jane Superbrain Box 11.1. When you have one predictor in the model, as we have in the
+            current example, Type I, II and III sums of squares will give the same results so it doesn’t matter. However, with
+            two or more predictors in the model you might prefer Type II or III sums of squares because they do not depend
+            upon the order in which you enter variables into the model. In which case we can use the Anova() function from
+            the car package, as we have in previous chapters, to obtain these sums of squares. In the current example, hav-
+            ing created a model, ocdModel, we could display the Type II or III sums of squares by executing:
+
+            Anova(ocdModel, type = "II")
+
+            Anova(ocdModel, type = "III")
+
+            It’s also worth bearing in mind that Type I, II and III sums of squares yield the same results when you have a
+            balanced design (i.e., equal numbers of cases in all combinations of your predictor variables).
+
+
+
+
+16-Field_R-4368-Ch-16.indd 730                                                                                                                29/02/2012 6:33:44 PM
+

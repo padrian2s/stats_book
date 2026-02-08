@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Testul t -- logica, tipuri si legatura cu modelul liniar general</h2>
+  <p>Pagina introduce testul t (independent si dependent), logica sa de baza si demonstreaza ca este un caz special al regresiei liniare.</p>
+
+  <div class="definition-box">
+    <strong>t-test independent:</strong> Compara mediile a doua grupuri de participanti diferiti. Sinonim: independent-samples t-test.
+  </div>
+  <div class="definition-box">
+    <strong>t-test dependent:</strong> Compara mediile pentru aceiasi participanti in doua conditii. Sinonim: paired-samples t-test, matched-pairs t-test.
+  </div>
+  <div class="highlight-box">
+    <strong>Ecuatia generala (9.1):</strong> t = (diferenta observata - diferenta asteptata sub H0) / eroarea standard a diferentei. In esenta: t = efect / eroare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul compara diferenta observata intre medii cu diferenta pe care am astepta-o daca H0 ar fi adevarata (de obicei 0). Diferenta este standardizata prin impartirea la eroarea standard, rezultand un raport efect/eroare familiar din toata statistica.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Alegerea intre independent si dependent depinde de design, nu de statistica. Independent = participanti diferiti; dependent = aceiasi participanti. Designul cu masuri repetate este de obicei mai puternic (elimina diferentele individuale).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Verificati intotdeauna designul experimental inainte de a alege tipul de t-test. t-test-ul independent si cel dependent sunt ambele cazuri ale t.test() in R, diferentiate doar prin paired = TRUE/FALSE.</p>
+    </div>
+  </div>
+</div>

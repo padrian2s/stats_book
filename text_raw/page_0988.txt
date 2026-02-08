@@ -1,0 +1,72 @@
+                 INDEX                                                                                                                        953
+
+
+                 multiple regression, 0                    multivariate analysis of variance          observation, 4
+                  and ANOVA dispute, 400–1                     (MANOVA) cont.                         odds ratio, 57, 319–20
+                  bootstrapping, 298–301                       contrasts, 732–3                       Olson, C.L., 718
+                  casewise diagnostics, 288–91                 entering data, 720–2                   omega squared, 923
+                  centring, 871                                explorign the data, 722–7              one-and two-tailed tests, 55–6, 923,
+                  comparing models, 284–6                      MANOVA model, 728–30, 731                   927, 935
+                  diagnostics, 266–71                          packages, 719–20, 746                  one-way ANOVA see analysis of variance
+                     influential cases, 269–71, 292            procedure, 720                              (ANOVA)
+                     outliers and residuals, 267–9             reporting, 737–8                       Ong, E.Y.L. et al, 131
+                     parameters with one excluded              robust MANOVA, 733–7                   OpenOffice, 96
+                          case, 270                            setting contrasts, 728                 ordinal variables, 9, 11, 923
+                  difference from simple regression, 261       Type II and III sums of squares, 730   organizational ability: factor
+                  dummy coding, 302–5                          univariate test statistics, 731–2           analysis, 810
+                  with dummy variables, 305–8               relationship between variables, 705–7     orthogonal contrasts, 518, 519, 923
+                  example of model, 261–2                   residual SSCP matrix (E), 709             orthogonal rotation, 765, 923
+                  generalization, 266, 271–6                test statistic, 702, 710–17                 quartimax and varimax, 766–7
+                     assumptions, 271–3                        choosing, 718–19                       outcome variables, 246
+                        independence, 291–2                    discriminant function variates,        outliers, 143–4, 145, 146, 190–1,
+                        residuals, 294–7                             711–12, 714–15                        268, 923
+                        violations of, 298                     Hotelling’s T2, 716
+                     cross-validation, 273                     Pillai-Bartlett trace, 715, 718        pairwise comparisons, 428, 923
+                     multicollinearity, 274–6, 292–3           robustness, 719                        parametric tests, 923
+                     sample size, 273–4, 275                   Roy’s largest root, 717, 718           part correlation see semi-partial
+                  methods, 263–6                               Wilks’s lambda, 716                          correlation
+                  model parameters, 281–4                   total SSCP matrix (T), 707–9              partial correlation, 213–14, 234–7, 923
+                  model summary, 280–1                      univariate ANOVA for DV 1, 703–4             in R, 235–7
+                  parsimony-adjusted measures of fit,       univariate ANOVA for DV 2, 704–5          partial eta squared, 923
+                        263                                 uses, 697                                 partitioning variance, 415–16
+                  in R, 279                                multivariate tests, 697                    pattern matrices, 923
+                     comparing models, 285–6               Muris, P. et al, 490, 497                  Pearson, E.S. and Hartley, H.O., 189
+                  in R Commander, 277–8                    musical tastes: two-way ANOVA, 547         Pearson, K., 209, 210, 219
+                     comparing models, 285                 Myers, R., 276                             Pearson’s chi-square test, 814–16,
+                     diagnostic tests, 287–8                                                                818–27, 914
+                  reporting, 301                           Nagelkerke, N.J.D., 318                       assumptions, 818
+                  sums of squares, 262–3                   Namboodiri, K., 711                           breaking down with standardized
+                  see also simple regression               nested variables, 856                               residuals, 825–6
+                 multivariate analysis of variance         Neyman, Jerzy, 52, 210                        contingency table, 819–20, 822
+                     (MANOVA), 554, 696–748, 921           Nichols, L. and Nicki, R., 797, 811           effect size, 826–7
+                  assumptions, 717–18                      nominal variables, 8, 11                      in R, 821–5
+                     Box’s test, 718                       non-parametric tests                             output, 822–5
+                     homogeneity of covariance               Friedman’s ANOVA, 686–92                    in R Commander, 820–1
+                          matrices, 717, 919                 Jonckheere-Tepstra test, 684–6              raw scores, 818–19
+                     independence, 717                       Kruskal-Wallis test, 674–84                 as regression, 829–35
+                     multivariate normality, 717             packages, 655, 693                          reporting, 827
+                     random sampling, 717                    when to use, 654                         Pearson’s correlation coefficient, r, 57,
+                  comparison with ANOVA, 697–8, 699          Wilcoxon signed-rank test, 667–73              209, 212, 219–23, 923
+                  cross-products, 702, 705–7                 Wilcoxon’s rank-sum test, 655–66            assumptions, 219
+                  dependent variables, number of,          normal distributions, 19, 20, 929–34          in R, 219–23
+                        699, 718                             checking visually, 169–73                Pedhazur, E. and Schmelkin, L.,
+                  and discriminant function analysis         groups of data, 177–82                         759, 766
+                        (DFA), 697, 738–43                      analysis for different groups,        perfect collinearity, 275
+                  following with ANOVAs, 719                        178–82                            personality disorders and employment:
+                  interpretation, 743–5                      and probability, 26–7                          t-test, 395
+                  matrices, 700–2                            quantifying with numbers, 173–6          personality and popularity: factor
+                     error SSCP, 702                         Shapiro-Wilk test, 175, 182–5                  analysis, 751–2
+                     hypothesis SSCP, 702                    Table, 929–34                            phi, 923
+                     total SSCP, 702                       normality, assumption of, 168, 169–84      Pillai-Bartlett trace, 715, 923
+                  model SSCP matrix (H), 709–10            normally distributed errors, 272           planned contrasts, 414–28, 443–7, 923
+                  OCD data, 700                            nQuery Advisor, 59                            defining with weights, 419–24
+                  power of, 698                            null hypotheses, 28                           polynomial, 427–8
+                  and principal components analysis,                                                  platykurtic distributions, 21, 923
+                        761                                oblique rotation, 765, 790–3               polynomial contrasts, 427–8, 923
+                  in R                                       promax and oblimin, 767                  polynomials, 892, 893, 923
+
+
+
+
+25-Field-4368-Index.indd 953                                                                                                          29/02/2012 6:02:08 PM
+

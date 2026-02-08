@@ -1,0 +1,60 @@
+                CHAPTER 1 W H Y I S M Y E V I L L E C T U R E R F O R C I N G M E TO L E A R N STAT I ST I C S ?                                          11
+
+
+
+
+                                        CRAMMING SAM’S TIPS                               Levels of measurement
+
+                                    Variables can be split into categorical and continuous, and within these types there are different levels of
+                    measurement:
+
+                    · Categorical (entities are divided into distinct categories):
+
+                           Binary variable: There are only two categories (e.g., dead or alive).
+                           Nominal variable: There are more than two categories (e.g., whether someone is an omnivore, vegetarian, vegan, or
+                            fruitarian).
+
+                    · Ordinal variable: The same as a nominal variable but the categories have a logical order (e.g., whether people got a fail, a
+                      pass, a merit or a distinction in their exam).
+                    · Continuous (entities get a distinct score):
+
+                           Interval variable: Equal intervals on the variable represent equal differences in the property being measured (e.g., the
+                            difference between 6 and 8 is equivalent to the difference between 13 and 15).
+                           Ratio variable: The same as an interval variable, but the ratios of scores on the scale must also make sense (e.g., a score
+                            of 16 on an anxiety scale means that the person is, in reality, twice as anxious as someone scoring 8).
+
+
+
+
+                  1.5.2. Measurement error 1
+                We have seen that to test hypotheses we need to measure variables. Obviously, it’s also
+                important that we measure these variables accurately. Ideally we want our measure to be
+                calibrated such that values have the same meaning over time and across situations. Weight
+                is one example: we would expect to weigh the same amount regardless of who weighs
+                us, or where we take the measurement (assuming it’s on Earth and not in an anti-gravity
+                chamber). Sometimes variables can be directly measured (profit, weight, height) but in
+                other cases we are forced to use indirect measures such as self-report, questionnaires and
+                computerized tasks (to name but a few).
+                   Let’s go back to our Coke as a spermicide example. Imagine we took some Coke and
+                some water and added them to two test tubes of sperm. After several minutes, we measured
+                the motility (movement) of the sperm in the two samples and discovered no difference. A
+                few years passed and another scientist, Dr Jack Q. Late, replicated the study but found that
+                sperm motility was worse in the Coke sample. There are two measurement-related issues
+                that could explain his success and our failure: (1) Dr Late might have used more Coke in
+                the test tubes (sperm might need a critical mass of Coke before they are affected); (2) Dr
+                Late measured the outcome (motility) differently than us.
+                   The former point explains why chemists and physicists have devoted many hours to
+                developing standard units of measurement. If you had reported that you’d used 100 ml
+                of Coke and 5 ml of sperm, then Dr Late could have ensured that he had used the same
+                amount – because millilitres are a standard unit of measurement we would know that Dr
+                Late used exactly the same amount of Coke that we used. Direct measurements such as the
+                millilitre provide an objective standard: 100 ml of a liquid is known to be twice as much
+                as only 50 ml.
+                   The second reason for the difference in results between the studies could have been to
+                do with how sperm motility was measured. Perhaps in our original study we measured
+
+
+
+
+01-Field_R-4368-Ch-01.indd 11                                                                                                                   28/02/2012 3:23:03 PM
+

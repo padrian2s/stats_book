@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="standard-error">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eroarea Standard si Intervalele de Incredere — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="standard-error"] {
+      --sim-primary: #0891b2;
+      --sim-primary-light: #cffafe;
+      --sim-primary-dark: #0e7490;
+      --sim-gradient: linear-gradient(135deg, #164e63, #0891b2);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code, monospace); }
+    .toggle-group { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .toggle-btn { padding: 6px 14px; border-radius: 6px; border: 2px solid #d1d5db; background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .toggle-btn.active { border-color: var(--sim-primary); background: var(--sim-primary-light); color: var(--sim-primary-dark); }
+    .auto-toggle { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .auto-toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sim-primary); }
+    .canvas-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 12px 0 6px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Eroarea Standard si Intervalele de Incredere</h1>
+    <p class="sim-subtitle">Exploreaza distributia esantioanelor, eroarea standard si cum intervalele de incredere capteaza media populatiei</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Acest simulator demonstreaza conceptul de distributie a esantioanelor. Extrageti esantioane repetate dintr-o populatie cu parametri cunoscuti si observati cum mediile esantioanelor se distribuie in jurul mediei populatiei. Fiecare esantion genereaza un interval de incredere &mdash; cele care contin media adevarata sunt verzi, cele care nu o contin sunt rosii.</p>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          Media populatiei (&#956;): <span class="slider-val" id="mu-val">50.0</span>
+        </label>
+        <input type="range" id="mu-slider" min="20" max="80" step="0.5" value="50">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Deviatia standard (&#963;): <span class="slider-val" id="sigma-val">10.0</span>
+        </label>
+        <input type="range" id="sigma-slider" min="2" max="25" step="0.5" value="10">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          Dimensiunea esantionului (n): <span class="slider-val" id="n-val">30</span>
+        </label>
+        <input type="range" id="n-slider" min="5" max="100" step="1" value="30">
+      </div>
+      <div class="toggle-group">
+        <span class="control-label" style="margin-bottom:0;">Nivel de incredere:</span>
+        <button class="toggle-btn" data-level="90">90%</button>
+        <button class="toggle-btn active" data-level="95">95%</button>
+        <button class="toggle-btn" data-level="99">99%</button>
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-sample">Extrage esantion</button>
+        <button class="sim-btn sim-btn-primary" id="btn-sample10">Extrage 10 esantioane</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+      <div class="auto-toggle">
+        <input type="checkbox" id="auto-toggle">
+        <label for="auto-toggle" class="control-label" style="margin-bottom:0;">Auto (esantionare continua)</label>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mu">50.00</div>
+        <div class="stat-label">&#956; populatie</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-n">30</div>
+        <div class="stat-label">n</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-se">1.83</div>
+        <div class="stat-label">SE = &#963;/&#8730;n</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-level">95%</div>
+        <div class="stat-label">Nivel incredere</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-pct">-</div>
+        <div class="stat-label">% ICs corecte</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Total esantioane</div>
+      </div>
+    </div>
+
+    <!-- Population Distribution -->
+    <div class="viz-panel" style="margin-bottom: 16px;">
+      <div class="canvas-label">Distributia populatiei</div>
+      <canvas id="canvas-pop" class="viz-canvas" width="960" height="220"></canvas>
+    </div>
+
+    <!-- CI Bars -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <div class="canvas-label">Intervalele de incredere ale esantioanelor</div>
+      <canvas id="canvas-ci" class="viz-canvas" width="960" height="420"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: #22c55e;"></div> IC contine &#956;</div>
+        <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> IC nu contine &#956;</div>
+        <div class="legend-item"><div class="legend-color" style="background: rgba(8,145,178,0.3);"></div> Media esantionului</div>
+      </div>
+    </div>
+
+    <!-- Log Panel -->
+    <h4 style="margin: 0 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Apasati &laquo;Extrage esantion&raquo; pentru a incepe.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvasPop = document.getElementById('canvas-pop');
+    const ctxPop = canvasPop.getContext('2d');
+    const canvasCI = document.getElementById('canvas-ci');
+    const ctxCI = canvasCI.getContext('2d');
+    const muSlider = document.getElementById('mu-slider');
+    const sigmaSlider = document.getElementById('sigma-slider');
+    const nSlider = document.getElementById('n-slider');
+    const logPanel = document.getElementById('log-panel');
+
+    const zValues = { 90: 1.645, 95: 1.96, 99: 2.576 };
+    let confLevel = 95;
+    let samples = [];
+    let autoInterval = null;
+
+    function normalPDF(x, mu, sigma) {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function randomNormal(mu, sigma) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mu + sigma * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function addLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function getParams() {
+      const mu = parseFloat(muSlider.value);
+      const sigma = parseFloat(sigmaSlider.value);
+      const n = parseInt(nSlider.value);
+      return { mu, sigma, n };
+    }
+
+    function updateDisplays() {
+      const { mu, sigma, n } = getParams();
+      const se = sigma / Math.sqrt(n);
+      document.getElementById('mu-val').textContent = mu.toFixed(1);
+      document.getElementById('sigma-val').textContent = sigma.toFixed(1);
+      document.getElementById('n-val').textContent = n;
+      document.getElementById('stat-mu').textContent = mu.toFixed(2);
+      document.getElementById('stat-n').textContent = n;
+      document.getElementById('stat-se').textContent = se.toFixed(2);
+      document.getElementById('stat-level').textContent = confLevel + '%';
+      document.getElementById('stat-total').textContent = samples.length;
+      if (samples.length > 0) {
+        const correct = samples.filter(s => s.contains).length;
+        document.getElementById('stat-pct').textContent = ((correct / samples.length) * 100).toFixed(1) + '%';
+      } else {
+        document.getElementById('stat-pct').textContent = '-';
+      }
+    }
+
+    function drawPopulation() {
+      const { mu, sigma } = getParams();
+      const W = canvasPop.width, H = canvasPop.height;
+      const pad = { top: 20, right: 30, bottom: 40, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctxPop.clearRect(0, 0, W, H);
+
+      const xMin = mu - 4 * sigma;
+      const xMax = mu + 4 * sigma;
+      const yMax = normalPDF(mu, mu, sigma) * 1.2;
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+      function toY(y) { return pad.top + plotH - (y / yMax) * plotH; }
+
+      // Fill curve
+      ctxPop.fillStyle = 'rgba(8, 145, 178, 0.15)';
+      ctxPop.beginPath();
+      ctxPop.moveTo(toX(xMin), toY(0));
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        ctxPop.lineTo(toX(x), toY(normalPDF(x, mu, sigma)));
+      }
+      ctxPop.lineTo(toX(xMax), toY(0));
+      ctxPop.closePath();
+      ctxPop.fill();
+
+      // Draw curve
+      ctxPop.strokeStyle = '#0891b2';
+      ctxPop.lineWidth = 2.5;
+      ctxPop.beginPath();
+      for (let px = 0; px <= plotW; px++) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = normalPDF(x, mu, sigma);
+        if (px === 0) ctxPop.moveTo(toX(x), toY(y));
+        else ctxPop.lineTo(toX(x), toY(y));
+      }
+      ctxPop.stroke();
+
+      // Mean line
+      ctxPop.strokeStyle = '#0e7490';
+      ctxPop.lineWidth = 2;
+      ctxPop.setLineDash([5, 5]);
+      ctxPop.beginPath();
+      ctxPop.moveTo(toX(mu), toY(0));
+      ctxPop.lineTo(toX(mu), toY(normalPDF(mu, mu, sigma)));
+      ctxPop.stroke();
+      ctxPop.setLineDash([]);
+
+      ctxPop.fillStyle = '#0e7490';
+      ctxPop.font = 'bold 12px system-ui';
+      ctxPop.textAlign = 'center';
+      ctxPop.fillText('\u03BC = ' + mu.toFixed(1), toX(mu), toY(normalPDF(mu, mu, sigma)) - 6);
+
+      // Axes
+      ctxPop.strokeStyle = '#374151';
+      ctxPop.lineWidth = 1;
+      ctxPop.beginPath();
+      ctxPop.moveTo(pad.left, pad.top + plotH);
+      ctxPop.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxPop.stroke();
+
+      ctxPop.fillStyle = '#374151';
+      ctxPop.font = '11px system-ui';
+      ctxPop.textAlign = 'center';
+      for (let i = -3; i <= 3; i++) {
+        const xVal = mu + i * sigma;
+        ctxPop.fillText(xVal.toFixed(0), toX(xVal), pad.top + plotH + 16);
+        ctxPop.beginPath();
+        ctxPop.moveTo(toX(xVal), pad.top + plotH);
+        ctxPop.lineTo(toX(xVal), pad.top + plotH + 4);
+        ctxPop.stroke();
+      }
+      ctxPop.fillText('Valoare', pad.left + plotW / 2, pad.top + plotH + 32);
+    }
+
+    function drawCIs() {
+      const { mu } = getParams();
+      const W = canvasCI.width, H = canvasCI.height;
+      const pad = { top: 20, right: 30, bottom: 40, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctxCI.clearRect(0, 0, W, H);
+
+      if (samples.length === 0) {
+        ctxCI.fillStyle = '#9ca3af';
+        ctxCI.font = '14px system-ui';
+        ctxCI.textAlign = 'center';
+        ctxCI.fillText('Extrageti esantioane pentru a vizualiza intervalele de incredere', W / 2, H / 2);
+        return;
+      }
+
+      // Determine x range from all CIs
+      let allMin = Infinity, allMax = -Infinity;
+      samples.forEach(s => {
+        if (s.lower < allMin) allMin = s.lower;
+        if (s.upper > allMax) allMax = s.upper;
+      });
+      const margin = (allMax - allMin) * 0.1;
+      const xMin = Math.min(allMin - margin, mu - 5);
+      const xMax = Math.max(allMax + margin, mu + 5);
+
+      function toX(x) { return pad.left + (x - xMin) / (xMax - xMin) * plotW; }
+
+      // Show max 50 most recent samples
+      const visible = samples.slice(-50);
+      const barH = Math.min(Math.max(plotH / visible.length - 2, 2), 12);
+      const gap = (plotH - visible.length * barH) / (visible.length + 1);
+
+      // True mean line
+      ctxCI.strokeStyle = '#0e7490';
+      ctxCI.lineWidth = 2;
+      ctxCI.setLineDash([6, 4]);
+      ctxCI.beginPath();
+      ctxCI.moveTo(toX(mu), pad.top);
+      ctxCI.lineTo(toX(mu), pad.top + plotH);
+      ctxCI.stroke();
+      ctxCI.setLineDash([]);
+
+      ctxCI.fillStyle = '#0e7490';
+      ctxCI.font = 'bold 11px system-ui';
+      ctxCI.textAlign = 'center';
+      ctxCI.fillText('\u03BC = ' + mu.toFixed(1), toX(mu), pad.top - 4);
+
+      // Draw CI bars
+      visible.forEach((s, i) => {
+        const y = pad.top + gap + i * (barH + gap);
+        const color = s.contains ? '#22c55e' : '#ef4444';
+        const alpha = s.contains ? 0.7 : 0.85;
+
+        // Bar
+        ctxCI.fillStyle = color;
+        ctxCI.globalAlpha = alpha;
+        ctxCI.fillRect(toX(s.lower), y, toX(s.upper) - toX(s.lower), barH);
+        ctxCI.globalAlpha = 1;
+
+        // Whiskers
+        ctxCI.strokeStyle = color;
+        ctxCI.lineWidth = 1.5;
+        ctxCI.beginPath();
+        ctxCI.moveTo(toX(s.lower), y);
+        ctxCI.lineTo(toX(s.lower), y + barH);
+        ctxCI.moveTo(toX(s.upper), y);
+        ctxCI.lineTo(toX(s.upper), y + barH);
+        ctxCI.stroke();
+
+        // Sample mean dot
+        ctxCI.fillStyle = '#164e63';
+        ctxCI.beginPath();
+        ctxCI.arc(toX(s.mean), y + barH / 2, Math.max(barH / 3, 2), 0, 2 * Math.PI);
+        ctxCI.fill();
+      });
+
+      // X-axis
+      ctxCI.strokeStyle = '#374151';
+      ctxCI.lineWidth = 1;
+      ctxCI.beginPath();
+      ctxCI.moveTo(pad.left, pad.top + plotH);
+      ctxCI.lineTo(pad.left + plotW, pad.top + plotH);
+      ctxCI.stroke();
+
+      const nTicks = 8;
+      const step = (xMax - xMin) / nTicks;
+      ctxCI.fillStyle = '#374151';
+      ctxCI.font = '11px system-ui';
+      ctxCI.textAlign = 'center';
+      for (let i = 0; i <= nTicks; i++) {
+        const xVal = xMin + i * step;
+        ctxCI.fillText(xVal.toFixed(1), toX(xVal), pad.top + plotH + 16);
+        ctxCI.beginPath();
+        ctxCI.moveTo(toX(xVal), pad.top + plotH);
+        ctxCI.lineTo(toX(xVal), pad.top + plotH + 4);
+        ctxCI.stroke();
+      }
+    }
+
+    function takeSample() {
+      const { mu, sigma, n } = getParams();
+      const se = sigma / Math.sqrt(n);
+      const z = zValues[confLevel];
+
+      // Generate sample
+      let sum = 0;
+      for (let i = 0; i < n; i++) sum += randomNormal(mu, sigma);
+      const mean = sum / n;
+      const lower = mean - z * se;
+      const upper = mean + z * se;
+      const contains = mu >= lower && mu <= upper;
+
+      samples.push({ mean, lower, upper, contains });
+      updateDisplays();
+      drawCIs();
+
+      return { mean, lower, upper, contains };
+    }
+
+    // Event listeners
+    muSlider.addEventListener('input', () => { updateDisplays(); drawPopulation(); drawCIs(); });
+    sigmaSlider.addEventListener('input', () => { updateDisplays(); drawPopulation(); });
+    nSlider.addEventListener('input', () => { updateDisplays(); });
+
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        confLevel = parseInt(this.dataset.level);
+        // Recalculate all CIs
+        const { mu, sigma, n } = getParams();
+        const se = sigma / Math.sqrt(n);
+        const z = zValues[confLevel];
+        samples.forEach(s => {
+          s.lower = s.mean - z * se;
+          s.upper = s.mean + z * se;
+          s.contains = mu >= s.lower && mu <= s.upper;
+        });
+        updateDisplays();
+        drawCIs();
+        addLog('Nivelul de incredere schimbat la ' + confLevel + '%.');
+      });
+    });
+
+    document.getElementById('btn-sample').addEventListener('click', function() {
+      const s = takeSample();
+      addLog('Esantion extras: media = ' + s.mean.toFixed(2) + ', IC = [' + s.lower.toFixed(2) + ', ' + s.upper.toFixed(2) + '] ' + (s.contains ? '(contine \u03BC)' : '(NU contine \u03BC)'));
+    });
+
+    document.getElementById('btn-sample10').addEventListener('click', function() {
+      let hits = 0;
+      for (let i = 0; i < 10; i++) {
+        const s = takeSample();
+        if (s.contains) hits++;
+      }
+      addLog('10 esantioane extrase: ' + hits + '/10 IC-uri contin \u03BC.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      samples = [];
+      document.getElementById('auto-toggle').checked = false;
+      if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+      updateDisplays();
+      drawCIs();
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    document.getElementById('auto-toggle').addEventListener('change', function() {
+      if (this.checked) {
+        autoInterval = setInterval(() => { takeSample(); }, 200);
+        addLog('Esantionare automata pornita.');
+      } else {
+        if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+        addLog('Esantionare automata oprita.');
+      }
+    });
+
+    updateDisplays();
+    drawPopulation();
+    drawCIs();
+  })();
+  </script>
+</body>
+</html>

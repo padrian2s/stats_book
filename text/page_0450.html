@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Comparatii planificate (planned contrasts) - Introducere</h2>
+  <p>Pagina introduce conceptul de comparatii planificate - metoda de a descompune varianta modelului in componente specifice pentru a testa ipoteze precise dupa o ANOVA semnificativa.</p>
+
+  <div class="definition-box">
+    <strong>Comparatii planificate (planned contrasts)</strong>: Descompun varianta explicata de model (SS_M) in componente mai mici care testeaza ipoteze specifice, formulate inainte de colectarea datelor. Numarul de contraste = k - 1 (numarul de grupuri minus 1).
+  </div>
+
+  <div class="definition-box">
+    <strong>Teste post hoc</strong>: Compara toate perechile de grupuri posibile, cu corectii pentru rata de eroare familywise. Se folosesc cand nu exista ipoteze specifice a priori.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 10.4</strong>: Partitionarea variantei in ANOVA: SS_T (43.73) se imparte in SS_M (20.13) si SS_R (23.60).
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 10.5</strong>: Descompunerea SS_M in contraste: Contrast 1 = experimental vs. control; Contrast 2 = doza mare vs. doza mica.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Dupa o ANOVA semnificativa, avem doua optiuni: comparatii planificate (cand avem ipoteze specifice) sau teste post hoc (cand exploram datele). Comparatiile planificate sunt mai puternice deoarece testeaza exact ce ne intereseaza si nu necesita corectii la fel de severe. Ele descompun SS_M in componente independente.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Analogia cu regresia: in regresie, fiecare b este testat cu un test t individual. In ANOVA cu contraste planificate, fiecare contrast testeaza o diferenta specifica intre "bucati" de varianta. Diferenta fata de teste t multiple: contrastele planificate controleaza rata de eroare familywise.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Planificati contrastele INAINTE de colectarea datelor! Primul contrast este de obicei "experimental vs. control". Contrastele ulterioare descompun grupurile experimentale. In exemplul Viagra: Contrast 1 = doze vs. placebo; Contrast 2 = doza mare vs. doza mica.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Efectul principal al alcoolului (SSB) - Calculul</h2>
+  <p>Pagina demonstreaza calculul efectului principal al alcoolului (SSB) prin gruparea scorurilor ignorand genul participantilor.</p>
+
+  <div class="highlight-box">
+    <strong>Regruparea datelor</strong>:
+    Fara alcool (barbati+femei): n=16, media=63.75;
+    2 pints (barbati+femei): n=16, media=64.69;
+    4 pints (barbati+femei): n=16, media=46.56.
+    Scorurile sunt grupate DOAR dupa alcool, ignorand genul.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul SSB (alcohol)</strong>:
+    SSalcohol = 16*(63.75-58.33)^2 + 16*(64.69-58.33)^2 + 16*(46.56-58.33)^2 = 470.02 + 646.68 + 2215.58 = 3332.29.
+    df_B = k-1 = 3-1 = 2.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare</strong>: Efectul principal al alcoolului compara mediile celor trei conditii de alcool (63.75, 64.69, 46.56) INDIFERENT de gen. SSalcohol = 3332.29 este MULT mai mare decat SSgender = 168.75, sugerand ca alcoolul are un efect mult mai puternic decat genul.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Efectul principal al alcoolului este dominant: 3332.29 din 5479.17 (61% din SSM). Mediile arata un pattern clar: atractivitatea este similara la 0 si 2 pints (~64) dar scade dramatic la 4 pints (46.56). Alcoolul in cantitate mare reduce semnificativ calitatea selectiei partenerului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>La fel ca pentru gen, efectul principal al alcoolului "colaps" datele peste gen. Media de 46.56 la 4 pints ascunde o diferenta importanta: femeile la 4 pints aleg parteneri cu atractivitate 57.5, barbatii doar 35.63. Efectul principal nu capteaza aceasta diferenta - doar interactiunea o face.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Formula este identica cu one-way ANOVA dar cu nivelurile factorului B. n este numarul total de scoruri per nivel de alcool (16 = 8 barbati + 8 femei). Verificare: SSA + SSB + SSAxB trebuie sa fie egal cu SSM.</p>
+    </div>
+  </div>
+</div>

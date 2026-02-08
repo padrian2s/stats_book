@@ -1,0 +1,26 @@
+<div class="page-content">
+  <h2>R's Souls' Tip 5.4 — Atenție la Datele Lipsă</h2>
+  <p>Pagina avertizează asupra problemelor cu datele lipsă (NA) când se folosesc funcții ca rowMeans().</p>
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 5.4 — Datele lipsă:</strong>
+    Funcții ca rowMeans() produc NA dacă oricare dintre valorile de intrare este NA. Soluție: <code>na.rm = TRUE</code> exclude valorile lipsă din calcul.
+  </div>
+  <div class="highlight-box">
+    <strong>Problemă:</strong> Dacă o persoană are scoruri pe zilele 1 și 2 dar nu pe ziua 3, rowMeans() fără na.rm = TRUE returnează NA pentru întregul rând. Cu na.rm = TRUE, calculează media din cele 2 valori disponibile.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Gestionarea datelor lipsă este o problemă practică frecventă. Comportamentul implicit al R (propagarea NA) este conservator dar poate duce la pierderea inutilă de date. Na.rm = TRUE permite calculul mediei din valorile disponibile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Decizia de a include sau exclude valorile lipsă depinde de context. Dacă o persoană are date pentru doar 1 din 3 zile, media pe un singur scor poate fi nesemnificativă. Definiți un prag minim de răspunsuri necesare înainte de a calcula medii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Verificați mereu câte valori lipsă aveți cu <code>sum(is.na(variabilă))</code>. Folosiți <code>complete.cases()</code> pentru a identifica rândurile fără valori lipsă. Funcția <code>na.omit()</code> elimină toate rândurile cu cel puțin un NA.</p>
+    </div>
+  </div>
+</div>

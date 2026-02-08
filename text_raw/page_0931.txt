@@ -1,0 +1,63 @@
+     896                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 time are assumed to be more highly correlated than data points distant in time. In all other
+                                 respects we set up the model in the same way as in the previous example.
+                                   First we fit a baseline model in which we include only the intercept. As in the previous
+                                 example, this is done using the gls() function:
+                                 intercept <-gls(Life_Satisfaction ~ 1, data = restructuredData, method =
+                                 "ML", na.action = na.exclude)
+
+                                 Note that we have asked R to create an object called intercept, and we have specified that
+                                 Life_Satisfaction is the outcome variable and that it is predicted from only the intercept
+                                 (the ‘~1’ in the function). The rest of the function specifies the data (data = restructured­
+                                 Data) and how to estimate the model (method = “ML”). There is one important difference
+                                 compared to the previous example. We have included a new option na.action = na.exclude.
+                                 This is because the current data file (unlike the last example) has missing data and these
+                                 missing values are specified as ‘NA’ in the data file. This option tells R what to do when
+                                 it encounters an ‘NA’, and we have set it to exclude these cases (see R’s Souls’ Tip 19.2).
+                                 Without this option the model would return an error.
+                                    Next, we need to fit the same model, but this time allowing the intercepts to vary across
+                                 contexts (in this case we want them to vary across people). As in the previous example, we
+                                 use the lme() function:
+                                 randomIntercept <-lme(Life_Satisfaction ~ 1, data = restructuredData,
+                                 random = ~1|Person, method = "ML", na.action = na.exclude, control =
+                                 list(opt="optim"))
+
+                                 The format of this command is the same as the previous example. We create a model (called
+                                 randomIntercept) that predicts life satisfaction from only the intercept (Life_Satisfaction~1),
+                                 but also allows intercepts to vary across people (random = ~1|Person). Remember that the
+                                 variable Person in the data set is a numeric variable that indicates whether data come from
+                                 the same person. We have again asked for maximum-likelihood estimation (method = “ML”)
+                                 and to exclude data points that are missing (na.action = na.exclude). However, note that
+                                 there is a new option that we have not encountered before: control = list(opt=“optim”). This
+                                 option changes the optimizer that R uses to estimate the model. Normally the default opti-
+                                 mizer is fine, but for these data some of the models cannot be computed using the default,
+                                 so I have changed it to one that succeeds (see R’s Souls’ Tip 19.4).
+
+
+
+
+                            R’s Souls’ Tip 19.4                Advanced options for lme() 3
+
+
+            You can use the control option in lme() to change the default options for the estimation procedure. A couple of
+            the parameters you might want to change if your models won’t converge are:
+
+                • maxIter: This sets the maximum number of iterations that R will use to reach a solution. The default is 50,
+                  but if your model fails to converge then you can increase this value, for example to 100, using control =
+                  list(maxIter = 100).
+                • opt: This sets the optimizer that is used. The default (from R 2.2.0) is called nlminb, but there is an alterna-
+                  tive optimizer called optim. If your model fails to converge it can be useful to try using a different optimizer.
+                  For example, some of the models in the honeymoon period example do not converge using the defaults,
+                  which is why we changed from the default optimizer by using control = list(opt = “optim”).
+
+            You can change both parameters using the same option by simply including both in the list() that you specify. For
+            example, to increase the number of iterations to 2000 and to change the optimizer from nlminb to opt you would
+            use control = list(maxIter = 2000, opt = “optim”). For a full list of advanced options execute ?lmeControl.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 896                                                                                                                 29/02/2012 6:00:44 PM
+

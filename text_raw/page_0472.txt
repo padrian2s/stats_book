@@ -1,0 +1,63 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                             437
+
+
+                in which variable is the thing that you want to summarize (in this case libido), group is the
+                variable that defines the groups by which you want to organize the output (in this case
+                dose), and output is a function that tells R what output you would like to see (i.e., the
+                mean). If we use the function stat.desc() from the package pastecs then R will output a host
+                of useful descriptive statistics. Therefore, by combining by() and stat.desc(), we can get a
+                table of descriptives for each group in a single line of code:
+                by(viagraData$libido, viagraData$dose, stat.desc)
+
+                Output 10.3 shows the resulting descriptive statistics (I have edited the output slightly to
+                fit the page so you will see more decimal places and a few extra variables). Most of the
+                variables are self-explanatory: we have the number of valid cases (nbr.val), minimum (min)
+                and maximum (max) libido, the range, median, mean and variance (var), standard devia-
+                tion (std.dev), standard error (SE.mean) and confidence interval (CI.mean.0.95).
+                viagraData$dose: Placebo
+                nbr.val min max range                      sum   median            mean SE.mean
+                5.000    1.00 4.00 3.00                    11.00 2.00              2.2000 0.5831
+
+                CI.mean.0.95          var      std.dev     coef.var
+                   1.6189318    1.7000000    1.3038405    0.5926548
+                -------------------------------------------------------------------
+                viagraData$dose: Low Dose
+
+                 nbr.val min max                 range       sum   median            mean SE.mean
+                5.000    2.00 5.00               3.00        16.00 3.00              3.200 0.5831
+
+                CI.mean.0.95          var      std.dev     coef.var
+                   1.6189318    1.7000000    1.3038405    0.4074502
+                -------------------------------------------------------------------
+                viagraData$dose: High Dose
+
+                nbr.val min max                 range      sum   median mean SE.mean
+                5.00    3.00 7.00               4.00       25.00 5.0    5.0000 0.7071
+
+                CI.mean.0.95                     var               std.dev             coef.var
+                   1.9632432               2.5000000             1.5811388            0.3162278
+                Output 10.3
+
+                   The first thing to notice from Output 10.3 is that the means and standard deviations
+                correspond to those shown in Table 10.1. In addition, we are told the standard error. You
+                should remember that the standard error is the standard deviation of the sampling distribu-
+                tion of these data (so for the placebo group, if you took lots of samples from the population
+                from which these data come, the means of these samples would have a standard deviation
+                of 0.5831).
+                   We are also given confidence intervals for the mean. By now, you should be familiar
+                with what a confidence interval tells us, and that is that if we took 100 samples from
+                the population from which the placebo group came and constructed confidence inter-
+                vals for the mean, then 95 of these intervals would contain the true value of the mean.
+                CI.mean.0.95 doesn’t give you the interval itself, but the value to add or subtract from
+                the mean to create the interval. For example, in the placebo group the lower bound of
+                the CI would be the mean minus CI.mean.0.95 (i.e., 2.2000 – 1.6189 = 0.5811) and the
+                upper bound of the CI would be the mean plus CI.mean.0.95 (i.e., 2.2000 + 1.6189 =
+                3.8189). In other words, the true value of the mean is likely to be between 0.5811 and
+                3.8189. Although these diagnostics are not immediately important, we will refer back to
+                them throughout the analysis.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 437                                                                                  29/02/2012 6:17:02 PM
+

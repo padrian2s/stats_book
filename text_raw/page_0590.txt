@@ -1,0 +1,62 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                                            555
+
+
+
+
+                                                                                         Nicewander (1974) conducted a Monte Carlo study com-
+                                                                                         paring univariate and multivariate techniques under vio-
+                                                                                         lations of compound symmetry and normality and found
+                                                                                         that ‘as the degree of violation of compound symmetry
+                                                                                         increased, the empirical power for the multivariate tests
+                                                                                         also increased. In contrast, the power for the univariate
+                                                                                         tests generally decreased’ (p. 174). Maxwell and Delaney
+                             JANE SUPERBRAIN 13.2                                        (1990) noted that the univariate test is relatively more
+                                                                                         powerful than the multivariate test as n decreases and
+                          Power in ANOVA and MANOVA 3                                    proposed that ‘the multivariate approach should prob-
+                                                                                         ably not be used if n is less than a + 10 (a is the number
+                                                                                         of levels for repeated measures)’ (p. 602). As a rule it
+                There is a trade-off in test power between univariate and                seems that when you have a large violation of spheric-
+                multivariate approaches (although some authors argue                     ity (ε < .7) and your sample size is greater than (a + 10)
+                that this can be overcome with suitable mastery of the                   then multivariate procedures are more powerful, but with
+                techniques – O’Brien and Kaiser, 1985). Davidson (1972)                  small sample sizes or when sphericity holds (ε > .7) the
+                compared the power of adjusted univariate techniques                     univariate approach is preferred (Stevens, 2002). It is
+                with those of Hotelling’s T2 (a MANOVA test statistic)                   also worth noting that the power of MANOVA increases
+                and found that the univariate technique was relatively                   and decreases as a function of the correlations between
+                powerless to detect small reliable changes between                       dependent variables (see Jane Superbrain Box 16.1) and
+                highly correlated conditions when other less correlated                  so the relationship between treatment conditions must be
+                conditions were also present. Mendoza, Toothaker, and                    considered.
+
+
+
+
+                independent ANOVA (section 10.2) the within-participant variance is our residual vari-
+                ance (SSR); it is the variance created by individual differences in performance. This var-
+                iance is not contaminated by the experimental effect, because whatever manipulation
+                we’ve carried out has been done on different people. However, when we carry out our
+                experimental manipulation on the same people, the within-participant variance will be
+                made up of two things: the effect of our manipulation and, as before, individual differ-
+                ences in performance. So, some of the within-subject variation comes from the effects of
+                our experimental manipulation: we did different things in each experimental condition
+                to the participants, and so variation in an individual’s scores will partly be due to these
+                manipulations. For example, if everyone scores higher in one condition than another, it’s
+                reasonable to assume that this happened not by chance, but because we did something dif-
+                ferent to the participants in one of the conditions compared to any other one. Because we
+                did the same thing to everyone within a particular condition, any variation that cannot be
+                explained by the manipulation we’ve carried out must be due to random factors outside
+                our control, unrelated to our experimental manipulations (we could call this ‘error’). As
+                in independent ANOVA, we use an F-ratio that compares the size of the variation due to
+                our experimental manipulations to the size of the variation due to random factors, the
+                only difference being how we calculate these variances. If the variance due to our manipu-
+                lations is big relative to the variation due to random factors, we get a big value of F, and
+                we can conclude that the observed results are unlikely to have occurred if there was no
+                effect in the population.
+                   Figure 13.2 shows how the variance is partitioned in a repeated-measures ANOVA. The
+                important thing to note is that we have the same types of variances as in independent
+                ANOVA: we have a total sum of squares (SST), a model sum of squares (SSM) and a residual
+                sum of squares (SSR). The only difference between repeated-measures and independent
+
+
+
+
+13-Field_R-4368-Ch-13.indd 555                                                                                                            29/02/2012 5:50:51 PM
+

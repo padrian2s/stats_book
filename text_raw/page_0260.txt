@@ -1,0 +1,63 @@
+                CHAPTER 6 C O R R E L AT I O N                                                                                 225
+
+
+                		           Spearman’s rank correlation rho
+                data: liarData$Position and liarData$Creativity
+                S = 71948.4, p-value = 0.0008602
+                alternative hypothesis: true rho is less than 0
+                sample estimates:
+                       rho
+                -0.3732184
+                Output 6.5
+
+                   Output 6.5 shows the output for a Spearman correlation on the variables Creativity and
+                Position. The output is very similar to that of the Pearson correlation (except that confidence
+                intervals are not produced – if you want one see the section on bootstrapping): the correla-
+                tion coefficient between the two variables is fairly large (−.373), and the significance value of
+                this coefficient is very small (p < .001). The significance value for this correlation coefficient
+                is less than .05; therefore, it can be concluded that there is a significant relationship between
+                creativity scores and how well someone did in the World’s Biggest Liar competition. Note
+                that the relationship is negative: as creativity increased, position decreased. Remember that a
+                low number means that you did well in the competition (a low number such as 1 means you
+                came first, and a high number like 4 means you came fourth). Therefore, our hypothesis is
+                supported: as creativity increased, so did success in the competition.
+
+
+                                                 SELF-TEST
+
+                                                 ü Did creativity cause success in the World’s Biggest
+                                                   Liar competition?
+
+
+
+
+                  6.5.6.   Kendall’s tau (non-parametric) 1
+                Kendall’s tau, τ, is another non-parametric correlation and it should be used rather than
+                Spearman’s coefficient when you have a small data set with a large number of tied ranks.
+                This means that if you rank all of the scores and many scores have the same rank, then
+                Kendall’s tau should be used. Although Spearman’s statistic is the more popular of the
+                two coefficients, there is much to suggest that Kendall’s statistic is actually a better esti-
+                mate of the correlation in the population (see Howell, 1997: 293). As such, we can draw
+                more accurate generalizations from Kendall’s statistic than from Spearman’s. To carry out
+                Kendall’s correlation on the World’s Biggest Liar data simply follow the same steps as for
+                Pearson and Spearman correlations but use method = “kendall”:
+                cor(liarData$Position, liarData$Creativity, method = "kendall")
+
+                cor.test(liarData$Position,               liarData$Creativity,         alternative       =   "less",
+                method = "kendall")
+
+                The output is much the same as for Spearman’s correlation.
+                            Kendall’s rank correlation tau
+                data: liarData$Position and liarData$Creativity
+                z = -3.2252, p-value = 0.0006294
+                alternative hypothesis: true tau is less than 0
+                sample estimates:
+                       tau
+                -0.3002413
+                Output 6.6
+
+
+
+
+06-Field_R-4368-Ch-06.indd 225                                                                                         28/02/2012 6:03:18 PM
+

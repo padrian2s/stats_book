@@ -1,0 +1,36 @@
+<div class="page-content">
+  <h2>Suprapunerea Curbei Normale pe Histogramă</h2>
+
+  <p>Pagina explică codul R pentru suprapunerea curbei normale pe histograme, folosind stat_function() cu funcția dnorm.</p>
+
+  <div class="highlight-box">
+    <strong>Codul pentru curba normală:</strong>
+    <code>stat_function(fun = dnorm, args = list(mean = mean(dlf$day1, na.rm = TRUE), sd = sd(dlf$day1, na.rm = TRUE)), colour = "black", size = 1)</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Explicația codului:</strong>
+    <ul>
+      <li><code>fun = dnorm</code> — Funcția de densitate normală</li>
+      <li><code>args = list(mean = ..., sd = ...)</code> — Media și deviația standard din date</li>
+      <li><code>na.rm = TRUE</code> — Elimină valorile lipsă din calcule</li>
+      <li><code>colour = "black", size = 1</code> — Linie neagră de grosime 1</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>stat_function() adaugă o funcție matematică pe grafic. Cu fun = dnorm, se trasează curba normală cu parametrii specificați. Histograma trebuie să folosească aes(y = ..density..) (nu count) pentru ca scalele histogramei și ale curbei normale să fie compatibile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Na.rm = TRUE (remove NA) este necesar deoarece datele de la zilele 2 și 3 au valori lipsă (nu toți participanții au fost urmăriți pe toate cele 3 zile). Fără na.rm = TRUE, media și deviația standard ar fi NA, și curba normală nu ar fi trasată.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Dacă histograma diferă vizibil de curba normală (este asimetrică, are mai multe vârfuri, sau este mai plată/mai ascuțită), aceasta sugerează non-normalitate. Verificarea vizuală trebuie completată cu teste formale (Shapiro-Wilk) și statistici (asimetrie, curtoză).</p>
+    </div>
+  </div>
+</div>

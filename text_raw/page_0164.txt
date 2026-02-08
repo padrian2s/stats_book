@@ -1,0 +1,61 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                                129
+
+
+                Table 4.3        Some of the built-in ‘stats’ in ggplot2
+
+                                                                                                            Associated
+                 Stat             Function         Output Variables           Useful Parameters             Geom
+                 bin              Bins data        count: number of           binwidth: bin width           histogram
+                                                   points in bin              breaks: override bin width
+                                                   density: density of        with specific breaks to use
+                                                   points in bin, scaled to   width: width of bars
+                                                   integrate to 1
+                                                   ncount: count, scaled
+                                                   to maximum of 1
+                                                   ndensity: density,
+                                                   scaled to maximum of 1
+                 boxplot          Computes         width: width of boxplot                                  boxplot
+                                  the data         ymin: lower whisker
+                                  necessary to     lower: lower hinge,
+                                  plot a boxplot   25% quantile
+                                                   middle: median
+                                                   upper: upper hinge,
+                                                   75% quantile
+                                                   ymax: upper whisker
+                 density          Density          density: density                                         density
+                                  estimation       estimate
+                                                   count: density ×
+                                                   number of points
+                                                   scaled: density
+                                                   estimate, scaled to
+                                                   maximum of 1
+                 qq               Compute          sample: sample           quantiles                       point
+                                  data for Q-Q     quantiles
+                                  plots            theoretical: theoretical
+                                                   quantiles
+                 smooth           Create a         y: predicted value         method: e.g., lm, glm,        smooth
+                                  smoother         ymin: lower pointwise      gam, loess
+                                  plot             CI around the mean         formula: formula for
+                                                   ymax: upper pointwise      smoothing
+                                                   CI around the mean         se: display CI (true by
+                                                   se: standard error         default)
+                                                                              level: level of CI to use
+                                                                              (0.95 by default)
+                 summary          Summarize                                   fun.y: determines the         bar, errorbar,
+                                  data                                        function to plot on the       pointrange,
+                                                                              y-axis (e.g., fun.y = mean)   linerange
+
+
+                Similarly, by default, geom_histogram uses a bin width of the range of scores divided by 30.
+                We can use the parameters of the bin stat to override this default:
+                myHistogram + geom_histogram(aes(y = ..count..), binwidth = 0.4)
+
+                   As such, it is helpful to have in mind the relationship between geoms and stats when plot-
+                ting graphs. As we go through the chapter you will see how stats can be used to control what
+                is produced by a geom, but also how stats can be used directly to make a layer of a plot.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 129                                                                                               28/02/2012 8:06:12 PM
+

@@ -1,0 +1,63 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                                              201
+
+
+                from day 2 alone then we could use the transformed scores; however, if we wanted to look
+                at the change in scores then we’d have to weigh up whether the benefits of the transforma-
+                tion for the day 2 scores outweigh the problems it creates in the day 1 scores – data analysis
+                can be frustrating sometimes!
+
+
+
+
+                  5.8.4.   When it all goes horribly wrong 3
+                It’s very easy to think that transformations are the answers to all of your broken assump-
+                tion prayers. However, as we have seen, there are reasons to think that transformations
+                are not necessarily a good idea (see Jane Superbrain Box 5.1), and even if you think that
+                they are they do not always solve the problem, and even when they do solve
+                the problem they often create different problems in the process. This happens
+                more frequently than you might imagine (messy data are the norm).                     What do I do if my
+                   If you find yourself in the unenviable position of having irksome data then          transformation
+                there are some other options available to you (other than sticking a big samu-          doesn’t work?
+                rai sword through your head). The first is to use a test that does not rely on the
+                assumption of normally distributed data, and as you go through the various
+                chapters of this book I’ll point out these tests – there is also a whole chapter
+                dedicated to them later on.13 One thing that you will quickly discover about
+                non-parametric tests is that they have been developed for only a fairly limited
+                range of situations. So, happy days if you want to compare two means, but sad
+                and lonely days listening to Joy Division if you have a complex experimental
+                design.
+                   A much more promising approach is to use robust methods (which I mentioned in Jane
+                Superbrain Box 5.1). These tests have developed as computers have got more sophisticated
+                (doing these tests without computers would be only marginally less painful than ripping
+                off your skin and diving into a bath of salt). How these tests work is beyond the scope of
+                this book (and my brain), but two simple concepts will give you the general idea. Some
+                of these procedures use a trimmed mean. A trimmed mean is simply a mean based on the
+                distribution of scores after some percentage of scores has been removed from each extreme
+                of the distribution. So, a 10% trimmed mean will remove 10% of scores from the top and
+                bottom before the mean is calculated. With trimmed means you have to specify the amount
+                of trimming that you want; for example, you must decide to trim 5%, 10% or perhaps even
+                20% of scores. A similar robust measure of location is an M-estimator, which differs from a
+                trimmed mean in that the amount of trimming is determined empirically. In other words,
+                rather than the researcher deciding before the analysis how much of the data to trim, an
+                M-estimator determines the optimal amount of trimming necessary to give a robust esti-
+                mate of, say, the mean. This has the obvious advantage that you never over- or under-trim
+                your data; however, the disadvantage is that it is not always possible to reach a solution. In
+                other words, robust tests based on M-estimators don’t always give you an answer.
+                   We saw in Chapter 2 that the accuracy of the mean depends on a symmetrical distribu-
+                tion, but a trimmed mean (or M-estimator) produces accurate results even when the dis-
+                tribution is not symmetrical, because by trimming the ends of the distribution we remove
+                outliers and skew that bias the mean. Some robust methods work by taking advantage of
+                the properties of the trimmed mean and M-estimator.
+
+
+                13
+                   For convenience a lot of textbooks refer to these tests as non-parametric tests or assumption-free tests and
+                stick them in a separate chapter. Actually neither of these terms are particularly accurate (none of these tests is
+                assumption-free) but in keeping with tradition I’ve put them in a chapter on their own (Chapter 15), ostracized
+                from their ‘parametric’ counterparts and feeling lonely.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 201                                                                                                        29/02/2012 5:54:16 PM
+

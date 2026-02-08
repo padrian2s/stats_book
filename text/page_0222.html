@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Testul Levene pentru Omogenitatea Varianțelor</h2>
+
+  <p>Pagina introduce testul Levene ca test formal pentru verificarea omogenității varianțelor, inclusiv utilizarea prin R Commander.</p>
+
+  <div class="definition-box">
+    <strong>Testul Levene:</strong> Testează ipoteza nulă conform căreia varianțele sunt egale între grupuri. Dacă testul este nesemnificativ (p > .05), varianțele sunt aproximativ egale și presupunerea este respectată.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Interpretare:</strong>
+    <ul>
+      <li>p > .05 → varianțe egale (bine!)</li>
+      <li>p < .05 → varianțe semnificativ diferite (presupunerea este încălcată)</li>
+    </ul>
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul Levene este preferabil testului F clasic pentru omogenitate deoarece este mai robust la deviații de la normalitate. El calculează devierile absolute de la mediană (sau medie) ale fiecărui scor și apoi testează dacă aceste devieri diferă între grupuri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Spre deosebire de testul Shapiro-Wilk (unde semnificația indică o problemă), și aici semnificația indică o problemă. Vrem un test nesemnificativ — aceasta confirmă că varianțele sunt suficient de similare pentru a continua cu analize parametrice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Testul Levene în R Commander se accesează prin meniuri, dar în R script se folosește funcția leveneTest() din pachetul car. Este disponibil și în R Commander sub Statistics > Variances > Levene's Test.</p>
+    </div>
+  </div>
+</div>

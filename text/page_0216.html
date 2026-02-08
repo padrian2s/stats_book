@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Histograme pe Subgrupuri cu Curba Normală</h2>
+
+  <p>Pagina arată codul complet pentru crearea histogramelor pe subgrupuri (universități) cu curba normală suprapusă, folosind subset-urile de date.</p>
+
+  <div class="highlight-box">
+    <strong>Cod complet pentru histograma unui subgrup:</strong>
+    <code>hist.numeracy.duncetown &lt;- ggplot(dunceData, aes(numeracy)) + opts(legend.position = "none") + geom_histogram(aes(y = ..density..), fill = "white", colour = "black", binwidth = 1) + labs(x = "Numeracy Score", y = "Density") + stat_function(fun = dnorm, args = list(mean = mean(dunceData$numeracy, na.rm = TRUE), sd = sd(dunceData$numeracy, na.rm = TRUE)), colour = "blue", size = 1)</code>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Observație cheie:</strong> Codul este identic cu cel din secțiunea 5.5.1, dar folosește dunceData (subsetul Duncetown) în loc de întregul set de date. Pentru Sussex, înlocuiți dunceData cu sussexData.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Crearea histogramelor pe subgrupuri urmează exact același pattern ca pentru datele complete, dar cu dataframe-uri filtrate. Curba normală se ajustează automat la media și deviația standard ale subgrupului, permițând o evaluare vizuală specifică a normalității în fiecare grup.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Folosirea ..density.. (nu ..count..) pe axa Y este esențială pentru suprapunerea cu curba normală, deoarece dnorm() produce valori de densitate, nu frecvențe. Bara albă cu contur negru (fill = "white", colour = "black") oferă o vizualizare curată.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Puteți automatiza crearea de histograme pentru toate subgrupurile folosind o buclă for sau funcția facet_wrap(). Aceasta din urmă este mai elegantă: <code>ggplot(rexam, aes(numeracy)) + geom_histogram() + facet_wrap(~ uni)</code> produce histograme separate pe universitate pe un singur grafic.</p>
+    </div>
+  </div>
+</div>

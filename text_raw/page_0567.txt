@@ -1,0 +1,72 @@
+      532                                                                                                             D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+      FIGURE 12.12
+      Another interaction                                                        80                                 Gender
+      graph                                                                                                           Male
+                                                                                 70                                   Female
+
+
+
+
+                                                Mean Attactiveness of Date (%)
+                                                                                 60
+
+                                                                                 50
+
+                                                                                 40
+
+                                                                                 30
+
+                                                                                 20
+
+                                                                                 10
+
+                                                                                  0
+                                                                                      None          2 Pints      4 Pints
+                                                                                             Alcohol Consumption
+
+
+
+      FIGURE 12.13
+      A ‘lack of’                                                                80                                 Gender
+      interaction graph                                                                                               Male
+                                                                                 70                                   Female
+
+
+
+
+                                                Mean Attactiveness of Date (%)
+                                                                                 60
+
+                                                                                 50
+
+                                                                                 40
+
+                                                                                 30
+
+                                                                                 20
+
+                                                                                 10
+
+                                                                                  0
+                                                                                      None          2 Pints      4 Pints
+                                                                                             Alcohol Consumption
+
+
+
+
+                                    For the data in Figure 12.13 there is unlikely to be a significant interaction because
+                                 the effect of alcohol is the same for men and women. So, for both men and women, the
+                                 attractiveness of their dates after no alcohol is quite high, but after 2 pints all types drop by
+                                 a similar amount (the slope of the male and female lines is about the same). After 4 pints
+                                 there is a further drop and, again, this drop is about the same in men and women (the
+                                 lines again slope at about the same angle). The fact that the line for males is lower than for
+                                 females just reflects the fact that across all conditions, men have lower standards than their
+                                 female counterparts: this reflects a main effect of gender (i.e., males generally chose less
+
+
+
+
+12-Field_R-4368-Ch-12.indd 532                                                                                                                                     29/02/2012 6:31:39 PM
+

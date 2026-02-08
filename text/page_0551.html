@@ -1,0 +1,43 @@
+<div class="page-content">
+  <h2>Testul Levene pentru ANOVA factoriala si contrastele</h2>
+  <p>Pagina demonstreaza testul Levene pe toate cele 6 combinatii de factori si introduce contrastele ortogonale pentru ANOVA factoriala.</p>
+
+  <div class="highlight-box">
+    <strong>Testul Levene pentru interactiune</strong>:
+    leveneTest(gogglesData$attractiveness, interaction(gogglesData$alcohol, gogglesData$gender), center=median).
+    Functia interaction() creeaza toate combinatiile de niveluri ale factorilor.
+    Rezultat: F(5,42) = 1.43, p = .235 - nesemnificativ, omogenitate indeplinita.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Contrastele pentru alcohol (Tabelul 12.3)</strong>:
+    Contrast 1: None (-2) vs. 2 Pints (1) + 4 Pints (1) - fara alcool vs. cu alcool;
+    Contrast 2: 2 Pints (-1) vs. 4 Pints (1) - compara cele doua doze.
+    Aceleasi contraste ca in Capitolul 10 (Viagra).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Contrastul pentru gender</strong>:
+    Gender are doar 2 niveluri: Female (-1) vs. Male (1).
+    Un singur contrast este suficient.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Testul Levene trebuie rulat pe TOATE cele 6 celule (combinatii gender*alcohol), nu doar pe factorii individuali. Functia interaction() creeaza automat aceste combinatii. Contrastele se seteaza separat pentru fiecare factor - contrastele pentru interactiune sunt generate automat din combinatiile contrastelor factorilor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Testul Levene pe interactiune este mai informativ decat pe fiecare factor separat: verifica omogenitatea variantelor in toate cele 6 celule, nu doar in 2 (gender) sau 3 (alcohol) grupuri. Variantele din Tabelul 12.1 variaza de la 24.55 la 156.70, dar Levene nu detecteaza o diferenta semnificativa.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Cod R pentru setarea contrastelor:
+      contrasts(gogglesData$alcohol) &lt;- cbind(c(-2,1,1), c(0,-1,1));
+      contrasts(gogglesData$gender) &lt;- c(-1,1).
+      Contrastele trebuie setate INAINTE de crearea modelului cu aov().</p>
+    </div>
+  </div>
+</div>

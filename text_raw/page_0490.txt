@@ -1,0 +1,64 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                                       455
+
+
+                   However, this measure of effect size is slightly biased because it is based purely on sums
+                of squares from the sample and no adjustment is made for the fact that we’re trying to
+                estimate the effect size in the population. Therefore, we often use a slightly more complex
+                measure called omega squared (ω2). This effect size estimate is still based on the sums of
+                squares that we’ve met in this chapter, but like the F-ratio it uses the variance explained
+                by the model, and the error variance (in both cases the average variance, or mean squared
+                error, is used):
+
+                           SSM − (dfM )MSR
+                    ω2 =
+                             SST + MSR
+
+                All of these values can be found in Output 10.5 (although SST is not in the output, it is eas-
+                ily calculated as SST = SSM + SSR). In this example we’d get:
+
+                         20.13 − (2 × 1.97), or 20.13 − (2)1.97
+                    ω2 =
+                                     43.73 + 1.97
+                         16.19
+                       =
+                         45.70
+                       = .3 5
+                     ω = .60
+
+                As you can see, this has led to a slightly lower estimate than using r, and in general ω is a
+                more accurate measure. Although in the sections on ANOVA I will use ω as my effect size
+                measure, think of it as you would r (because it’s basically an unbiased estimate of r anyway).
+                People normally report ω2, and it has been suggested that values of .01, .06 and .14 rep-
+                resent small, medium and large effects respectively (Kirk, 1996). Remember, though, that
+                these are rough guidelines and that effect sizes need to be interpreted within the context
+                of the research literature.
+
+
+
+
+                                  OLIVER TWISTED                            ‘There’s no place like omega’, chants Oliver as he clicks the heels
+                                                                            of his red shoes together. Much as you want to wake up in Kansas,
+                                  Please Sir, can I have some               Oliver, you’re going to find yourself in bubo-infested Dickensian
+                                  more … omega?                             London. If you’d like to join him there, read the online material,
+                                                                            which shows you how to write a function to calculate ω2 in R. I
+                                                                            think you’ll agree it’s not entirely different from a bubo infestation.
+
+
+
+
+                   Most of the time it isn’t that interesting to have effect sizes for the overall ANOVA
+                because it’s testing a general hypothesis. Instead, we really want effect sizes for the differ-
+                ences between pairs of groups. We can obtain these using the mes() function of the calcu-
+                late.es package. This function takes the general form:
+                mes(meangroup1, meangroup2, sdgroup1, sdgroup2, ngroup1, ngroup2)
+
+                In other words, we simply input the mean, standard deviation (sd) and sample size (n) of
+                the two groups that we want to compare. We have this information in Output 10.3. For
+                example, if we want to compare the placebo and low-dose group we would execute:
+                mes(2.2, 3.2, 1.3038405, 1.3038405, 5, 5)
+
+
+
+
+10-Field_R-4368-Ch-10.indd 455                                                                                                            29/02/2012 6:17:11 PM
+

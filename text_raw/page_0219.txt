@@ -1,0 +1,70 @@
+     184                                                                                           D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                   For numeracy scores (Output 5.7) the tests are still significant indicating non-normal
+                                 distributions both for Duncetown University (p = .015), and Sussex University (p = .007).
+                                 rexam$uni: Duncetown University
+
+                                               Shapiro-Wilk normality test
+
+                                 data: dd[x, ]
+                                 W = 0.9408, p-value = 0.01451
+
+                                 -------------------------------------------------------------------
+
+                                 rexam$uni: Sussex University
+
+                                               Shapiro-Wilk normality test
+
+                                 data: dd[x, ]
+                                 W = 0.9323, p-value = 0.006787
+                                 Output 5.7
+                                   We can also draw Q-Q plots for the variables, to help us to interpret the results of the
+                                 Shapiro–Wilk test (see Figure 5.5).
+                                 qplot(sample = rexam$exam, stat="qq")
+                                 qplot(sample = rexam$numeracy, stat="qq")
+
+                                 The normal Q-Q chart plots the values you would expect to get if the distribution were
+                                 normal (theoretical values) against the values actually seen in the data set (sample values).
+                                 If the data are normally distributed, then the observed values (the dots on the chart) should
+                                 fall exactly along a straight line (meaning that the observed values are the same as you
+                                 would expect to get from a normally distributed data set). Any deviation of the dots from
+                                 the line represents a deviation from normality. So, if the Q-Q plot looks like a wiggly snake
+                                 then you have some deviation from normality. Specifically, when the line sags consistently
+                                 below the diagonal, or consistently rises above it, then this shows that the kurtosis differs
+                                 from a normal distribution, and when the curve is S-shaped, the problem is skewness.
+                                    In both of the variables analysed we already know that the data are not normal, and these
+                                 plots (see Figure 5.5) confirm this observation because the dots deviate substantially from
+                                 the line. It is noteworthy that the deviation is greater for the numeracy scores, and this is
+                                 consistent with the higher significance value of this variable on the Shapiro–Wilk test.
+
+
+
+        FIGURE 5.5                                   First Year Exam Scores                                       Numeracy
+        Normal Q-Q plots                                                                      14
+        of numeracy and
+        R exam scores                                                                         12
+                                          80
+                                                                                              10
+
+
+
+                                 sample                                              sample
+                                          60                                                  8
+
+                                                                                              6
+                                          40
+                                                                                              4
+
+
+                                          20                                                  2
+
+
+                                                −2      −1       0       1    2                    −2        −1       0       1            2
+                                                             theoretical                                          theoretical
+
+
+
+
+05-Field_R-4368-Ch-05.indd 184                                                                                                                  29/02/2012 5:54:06 PM
+

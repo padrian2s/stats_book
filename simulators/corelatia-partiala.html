@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="partial-correlation">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corelatia Partiala — Discovering Statistics</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <style>
+    [data-theme="partial-correlation"] {
+      --sim-primary: #d946ef;
+      --sim-primary-light: #fae8ff;
+      --sim-primary-dark: #a21caf;
+      --sim-gradient: linear-gradient(135deg, #701a75, #d946ef);
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .slider-group input[type="range"] { width: 100%; }
+    .slider-val { font-weight: 700; color: var(--sim-primary); font-family: var(--font-code); }
+    .corr-display { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .corr-card { background: #f9fafb; border-radius: 10px; padding: 16px; text-align: center; }
+    .corr-card h4 { margin: 0 0 8px; font-size: 0.85rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+    .corr-value { font-size: 2rem; font-weight: 800; font-family: var(--font-code); }
+    .corr-value.zero-order { color: #6366f1; }
+    .corr-value.partial { color: #d946ef; }
+    .corr-sub { font-size: 0.8rem; color: #9ca3af; margin-top: 4px; }
+    .example-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; line-height: 1.6; }
+    .example-box strong { color: #92400e; }
+    .stats-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stats-detail .sd-item { background: #f3f4f6; border-radius: 8px; padding: 10px 12px; text-align: center; }
+    .stats-detail .sd-label { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; }
+    .stats-detail .sd-val { font-size: 1.1rem; font-weight: 700; font-family: var(--font-code); color: var(--sim-primary-dark); }
+    .venn-label { font-weight: 600; font-size: 0.8rem; }
+  </style>
+</head>
+<body class="simulator-page">
+
+  <header class="simulator-header">
+    <a href="../reader.html" class="back-link">&larr; Inapoi la ghidul de studiu</a>
+    <h1 class="sim-title">Corelatia Partiala</h1>
+    <p class="sim-subtitle">Intelege cum eliminarea influentei unei variabile de confuzie schimba relatia observata</p>
+  </header>
+
+  <div class="simulator-container">
+
+    <div class="simulator-description">
+      <h3>Despre acest simulator</h3>
+      <p>Corelatia partiala masoara relatia dintre doua variabile (X si Y) dupa ce eliminam influenta unei a treia variabile (Z). Diagrama Venn arata varianta comuna si unica a fiecarei variabile, iar formula partiala r<sub>XY.Z</sub> = (r<sub>XY</sub> - r<sub>XZ</sub> * r<sub>YZ</sub>) / sqrt((1 - r<sub>XZ</sub>&sup2;)(1 - r<sub>YZ</sub>&sup2;)) dezvaluie relatia "adevarata".</p>
+    </div>
+
+    <!-- Example -->
+    <div class="example-box">
+      <strong>Exemplu clasic: Inghetata, inecuri si temperatura</strong><br>
+      Vanzarile de inghetata (X) coreleaza puternic cu numarul de inecuri (Y). Dar aceasta corelatie este falsa (spuria) - ambele sunt cauzate de temperatura ridicata (Z). Corelatia partiala r<sub>XY.Z</sub> elimina efectul temperaturii si dezvaluie ca relatia reala este aproape zero.
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" style="margin-bottom: 24px;">
+      <div class="slider-group">
+        <label class="control-label">
+          r(X, Y) - Inghetata si inecuri: <span class="slider-val" id="rxy-val">0.80</span>
+        </label>
+        <input type="range" id="rxy-slider" min="-1" max="1" step="0.01" value="0.80">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          r(X, Z) - Inghetata si temperatura: <span class="slider-val" id="rxz-val">0.90</span>
+        </label>
+        <input type="range" id="rxz-slider" min="-1" max="1" step="0.01" value="0.90">
+      </div>
+      <div class="slider-group">
+        <label class="control-label">
+          r(Y, Z) - Inecuri si temperatura: <span class="slider-val" id="ryz-val">0.85</span>
+        </label>
+        <input type="range" id="ryz-slider" min="-1" max="1" step="0.01" value="0.85">
+      </div>
+      <div class="sim-btn-group" style="margin-top: 12px;">
+        <button class="sim-btn sim-btn-primary" id="btn-example">Exemplu: Inghetata</button>
+        <button class="sim-btn sim-btn-primary" id="btn-no-confound">Fara confuzie</button>
+        <button class="sim-btn sim-btn-secondary" id="btn-reset">Reseteaza</button>
+      </div>
+    </div>
+
+    <!-- Correlation comparison -->
+    <div class="corr-display">
+      <div class="corr-card">
+        <h4>Corelatie de ordin zero</h4>
+        <div class="corr-value zero-order" id="val-rxy">0.80</div>
+        <div class="corr-sub">r<sub>XY</sub> (fara control)</div>
+      </div>
+      <div class="corr-card">
+        <h4>Corelatie partiala</h4>
+        <div class="corr-value partial" id="val-partial">--</div>
+        <div class="corr-sub">r<sub>XY.Z</sub> (controlat pentru Z)</div>
+      </div>
+    </div>
+
+    <!-- Detailed stats -->
+    <div class="stats-detail">
+      <div class="sd-item">
+        <div class="sd-val" id="stat-rxy">0.80</div>
+        <div class="sd-label">r<sub>XY</sub></div>
+      </div>
+      <div class="sd-item">
+        <div class="sd-val" id="stat-rxz">0.90</div>
+        <div class="sd-label">r<sub>XZ</sub></div>
+      </div>
+      <div class="sd-item">
+        <div class="sd-val" id="stat-ryz">0.85</div>
+        <div class="sd-label">r<sub>YZ</sub></div>
+      </div>
+      <div class="sd-item">
+        <div class="sd-val" id="stat-partial">--</div>
+        <div class="sd-label">r<sub>XY.Z</sub></div>
+      </div>
+      <div class="sd-item">
+        <div class="sd-val" id="stat-r2change">--</div>
+        <div class="sd-label">R&sup2; change</div>
+      </div>
+    </div>
+
+    <!-- Venn Diagram Canvas -->
+    <div class="viz-panel" style="margin-bottom: 24px;">
+      <canvas id="canvas" class="viz-canvas" width="960" height="520"></canvas>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; justify-content: center;">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 3px; background: rgba(99,102,241,0.4);"></div> X (Inghetata)
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 3px; background: rgba(217,70,239,0.4);"></div> Y (Inecuri)
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+          <div style="width: 14px; height: 14px; border-radius: 3px; background: rgba(245,158,11,0.4);"></div> Z (Temperatura)
+        </div>
+      </div>
+    </div>
+
+    <!-- Formula display -->
+    <div class="stats-bar" style="margin-bottom: 16px;">
+      <div class="stat-item" style="flex: 3;">
+        <div class="stat-value" id="formula-display" style="font-size: 0.85rem;">--</div>
+        <div class="stat-label">Formula corelatiei partiale</div>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <h4 style="margin: 16px 0 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280;">Jurnal de activitate</h4>
+    <div class="log-panel" id="log-panel">
+      <div class="log-entry"><span class="timestamp">[--:--:--]</span> Simulatorul este pregatit. Ajustati corelatiile pentru a explora corelatia partiala.</div>
+    </div>
+
+  </div>
+
+  <script>
+  (function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logPanel = document.getElementById('log-panel');
+
+    const rxySlider = document.getElementById('rxy-slider');
+    const rxzSlider = document.getElementById('rxz-slider');
+    const ryzSlider = document.getElementById('ryz-slider');
+    const rxyVal = document.getElementById('rxy-val');
+    const rxzVal = document.getElementById('rxz-val');
+    const ryzVal = document.getElementById('ryz-val');
+
+    function addLog(msg) {
+      const ts = new Date().toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = '<span class="timestamp">[' + ts + ']</span> ' + msg;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    // Compute partial correlation
+    function partialCorr(rxy, rxz, ryz) {
+      const denom = Math.sqrt((1 - rxz * rxz) * (1 - ryz * ryz));
+      if (denom === 0) return 0;
+      return (rxy - rxz * ryz) / denom;
+    }
+
+    // Check if correlation matrix is positive semi-definite
+    function isValidMatrix(rxy, rxz, ryz) {
+      // Determinant of 3x3 correlation matrix must be >= 0
+      const det = 1 + 2 * rxy * rxz * ryz - rxy * rxy - rxz * rxz - ryz * ryz;
+      return det >= -0.01; // small tolerance
+    }
+
+    function draw() {
+      const rxy = parseFloat(rxySlider.value);
+      const rxz = parseFloat(rxzSlider.value);
+      const ryz = parseFloat(ryzSlider.value);
+
+      rxyVal.textContent = rxy.toFixed(2);
+      rxzVal.textContent = rxz.toFixed(2);
+      ryzVal.textContent = ryz.toFixed(2);
+
+      // Check validity
+      const valid = isValidMatrix(rxy, rxz, ryz);
+
+      let pr = 0;
+      if (valid) {
+        pr = partialCorr(rxy, rxz, ryz);
+        pr = Math.max(-1, Math.min(1, pr));
+      }
+
+      // Update displays
+      document.getElementById('val-rxy').textContent = rxy.toFixed(2);
+      document.getElementById('val-partial').textContent = valid ? pr.toFixed(4) : 'Invalida';
+      document.getElementById('val-partial').style.color = valid ? '' : '#ef4444';
+
+      document.getElementById('stat-rxy').textContent = rxy.toFixed(2);
+      document.getElementById('stat-rxz').textContent = rxz.toFixed(2);
+      document.getElementById('stat-ryz').textContent = ryz.toFixed(2);
+      document.getElementById('stat-partial').textContent = valid ? pr.toFixed(4) : '--';
+
+      const r2zero = rxy * rxy;
+      const r2partial = pr * pr;
+      const r2change = Math.abs(r2zero - r2partial);
+      document.getElementById('stat-r2change').textContent = valid ? r2change.toFixed(4) : '--';
+
+      // Formula
+      if (valid) {
+        document.getElementById('formula-display').textContent =
+          'r_XY.Z = (' + rxy.toFixed(2) + ' - ' + rxz.toFixed(2) + ' * ' + ryz.toFixed(2) + ') / sqrt((1 - ' +
+          rxz.toFixed(2) + '\u00B2)(1 - ' + ryz.toFixed(2) + '\u00B2)) = ' + pr.toFixed(4);
+      } else {
+        document.getElementById('formula-display').textContent =
+          'Combinatia de corelatii nu este valida (matricea nu este pozitiv semi-definita)';
+      }
+
+      // Draw Venn diagram
+      drawVenn(rxy, rxz, ryz, pr, valid);
+    }
+
+    function drawVenn(rxy, rxz, ryz, pr, valid) {
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2, cy = H / 2 - 10;
+      const R = 130;
+
+      // Position circles based on correlations
+      // X circle: upper-left, Y circle: upper-right, Z circle: bottom
+      // Overlap proportional to |correlation|
+      const dXY = R * (2 - Math.abs(rxy) * 1.2);
+      const dXZ = R * (2 - Math.abs(rxz) * 1.2);
+      const dYZ = R * (2 - Math.abs(ryz) * 1.2);
+
+      // Positions using triangular layout
+      const angleXY = 0; // X-Y horizontal
+      const xX = cx - dXY * 0.4;
+      const yX = cy - 30;
+      const xY = cx + dXY * 0.4;
+      const yY = cy - 30;
+      const xZ = cx;
+      const yZ = cy + Math.max(dXZ, dYZ) * 0.45;
+
+      // Draw circles with transparency
+      // X circle
+      ctx.globalAlpha = 0.25;
+      ctx.fillStyle = '#6366f1';
+      ctx.beginPath();
+      ctx.arc(xX, yX, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#6366f1';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Y circle
+      ctx.globalAlpha = 0.25;
+      ctx.fillStyle = '#d946ef';
+      ctx.beginPath();
+      ctx.arc(xY, yY, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#d946ef';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Z circle
+      ctx.globalAlpha = 0.25;
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(xZ, yZ, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Labels for circles
+      ctx.font = 'bold 16px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#4338ca';
+      ctx.fillText('X', xX - R * 0.55, yX - R * 0.3);
+      ctx.font = '12px system-ui';
+      ctx.fillText('(Inghetata)', xX - R * 0.55, yX - R * 0.3 + 16);
+
+      ctx.font = 'bold 16px system-ui';
+      ctx.fillStyle = '#a21caf';
+      ctx.fillText('Y', xY + R * 0.55, yY - R * 0.3);
+      ctx.font = '12px system-ui';
+      ctx.fillText('(Inecuri)', xY + R * 0.55, yY - R * 0.3 + 16);
+
+      ctx.font = 'bold 16px system-ui';
+      ctx.fillStyle = '#b45309';
+      ctx.fillText('Z', xZ, yZ + R * 0.7 + 10);
+      ctx.font = '12px system-ui';
+      ctx.fillText('(Temperatura)', xZ, yZ + R * 0.7 + 26);
+
+      // R-squared values in overlapping regions
+      const r2xy = rxy * rxy;
+      const r2xz = rxz * rxz;
+      const r2yz = ryz * ryz;
+
+      ctx.font = 'bold 13px system-ui';
+
+      // XY overlap region (between X and Y centers)
+      const oxXY = (xX + xY) / 2;
+      const oyXY = (yX + yY) / 2 - 20;
+      ctx.fillStyle = '#7c3aed';
+      ctx.fillText('r\u00B2=' + r2xy.toFixed(2), oxXY, oyXY);
+      ctx.font = '11px system-ui';
+      ctx.fillText('(comun X,Y)', oxXY, oyXY + 15);
+
+      // XZ overlap region
+      ctx.font = 'bold 13px system-ui';
+      const oxXZ = (xX + xZ) / 2 - 30;
+      const oyXZ = (yX + yZ) / 2;
+      ctx.fillStyle = '#0369a1';
+      ctx.fillText('r\u00B2=' + r2xz.toFixed(2), oxXZ, oyXZ);
+
+      // YZ overlap region
+      const oxYZ = (xY + xZ) / 2 + 30;
+      const oyYZ = (yY + yZ) / 2;
+      ctx.fillStyle = '#be185d';
+      ctx.fillText('r\u00B2=' + r2yz.toFixed(2), oxYZ, oyYZ);
+
+      // Center region (all three overlap)
+      if (Math.abs(rxy) > 0.1 && Math.abs(rxz) > 0.1 && Math.abs(ryz) > 0.1) {
+        const ocX = (xX + xY + xZ) / 3;
+        const ocY = (yX + yY + yZ) / 3;
+        ctx.fillStyle = '#1f2937';
+        ctx.font = 'bold 12px system-ui';
+        ctx.fillText('Comun', ocX, ocY - 6);
+        ctx.fillText('X,Y,Z', ocX, ocY + 10);
+      }
+
+      // Summary text below
+      ctx.font = '14px system-ui';
+      ctx.fillStyle = '#374151';
+      ctx.textAlign = 'center';
+
+      if (!valid) {
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 14px system-ui';
+        ctx.fillText('Aceasta combinatie de corelatii nu este posibila matematic.', cx, H - 60);
+        ctx.font = '13px system-ui';
+        ctx.fillText('Matricea de corelatie nu este pozitiv semi-definita.', cx, H - 40);
+      } else {
+        const direction = pr > 0 ? 'pozitiva' : pr < 0 ? 'negativa' : 'nula';
+        ctx.fillText('Corelatia de ordin zero r(X,Y) = ' + rxy.toFixed(2) +
+          '  |  Corelatia partiala r(X,Y|Z) = ' + pr.toFixed(4), cx, H - 60);
+
+        if (Math.abs(pr) < Math.abs(rxy) * 0.5) {
+          ctx.fillStyle = '#dc2626';
+          ctx.font = 'bold 13px system-ui';
+          ctx.fillText('Z este un factor de confuzie puternic! Relatia X-Y este in mare parte spuria.', cx, H - 35);
+        } else if (Math.abs(pr) > Math.abs(rxy)) {
+          ctx.fillStyle = '#059669';
+          ctx.font = 'bold 13px system-ui';
+          ctx.fillText('Z suprima relatia X-Y. Corelatia reala este mai puternica decat cea observata.', cx, H - 35);
+        } else {
+          ctx.fillStyle = '#6b7280';
+          ctx.font = '13px system-ui';
+          ctx.fillText('Controlul pentru Z modifica modest relatia X-Y.', cx, H - 35);
+        }
+      }
+
+      // Unique variance annotations
+      ctx.font = '11px system-ui';
+      ctx.fillStyle = '#6366f1';
+      ctx.fillText('Var. unica X', xX - R * 0.6, yX + R * 0.5);
+      ctx.fillStyle = '#d946ef';
+      ctx.fillText('Var. unica Y', xY + R * 0.6, yY + R * 0.5);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText('Var. unica Z', xZ, yZ + R * 0.55);
+    }
+
+    // Event listeners
+    rxySlider.addEventListener('input', draw);
+    rxzSlider.addEventListener('input', draw);
+    ryzSlider.addEventListener('input', draw);
+
+    document.getElementById('btn-example').addEventListener('click', function() {
+      rxySlider.value = 0.80;
+      rxzSlider.value = 0.90;
+      ryzSlider.value = 0.85;
+      draw();
+      addLog('Exemplu incarcat: Inghetata (X), Inecuri (Y), Temperatura (Z). r_XY.Z dezvaluie relatia reala.');
+    });
+
+    document.getElementById('btn-no-confound').addEventListener('click', function() {
+      rxySlider.value = 0.60;
+      rxzSlider.value = 0.10;
+      ryzSlider.value = 0.05;
+      draw();
+      addLog('Scenariu fara confuzie: Z nu influenteaza relatia X-Y. r_XY.Z ~ r_XY.');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      rxySlider.value = 0.50;
+      rxzSlider.value = 0.50;
+      ryzSlider.value = 0.50;
+      draw();
+      addLog('Simulatorul a fost resetat.');
+    });
+
+    // Initial draw
+    draw();
+  })();
+  </script>
+</body>
+</html>

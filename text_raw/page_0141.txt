@@ -1,0 +1,61 @@
+     106                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+
+
+                                                             SELF-TEST
+
+                                                             ü Using the lecturerData dataframe, create new
+                                                               dataframes containing (1) the name, income and job
+                                                               of anyone earning 10,000 or more; (2) the name, job,
+                                                               income and number of friends of anyone drinking
+                                                               12 units per week or less; and (3) all of the variables
+                                                               for those who drink 20 units or more or have a
+                                                               neuroticism score greater than 14.
+
+
+
+
+                                  3.9.3.   Dataframes and matrices 2
+                                 So far in this chapter we have looked at storing data within dataframes. Dataframes are a
+                                 useful way to store data because they can contain data of different types (i.e., both numeric
+                                 and string variables). Sometimes, however, functions in R do not work on dataframes –
+                                 they are designed instead to work on a matrix. Frankly, this is a nuisance. Luckily for us we
+                                 can convert a dataframe to a matrix using the as.matrix() function. This function takes the
+                                 general form:
+                                 newMatrix <- as.matrix(dataframe)
+
+                                 in which newMatrix is the matrix that you create, and dataframe is the dataframe from
+                                 which you create it.
+                                    Despite what Hollywood would have you believe, a matrix does not enable you to
+                                 jump acrobatically through the air, Ninja style, as time seemingly slows so that you can
+                                 gracefully contort to avoid high-velocity objects. I have worked with matrices many
+                                 times, and I have never (to my knowledge) stopped time, and would certainly end up in
+                                 a pool of my own innards if I ever tried to dodge a bullet. The sad reality is that a matrix
+                                 is just a grid of numbers. In fact, it’s a lot like a dataframe. The main difference between
+                                 a dataframe and a matrix is that a matrix can contain only numeric variables (it cannot
+                                 contain string variables or dates). As such, we can convert only the numeric bits of a
+                                 dataframe to a matrix. If you try to convert any string variables or dates, your ears will
+                                 become turnips. Probably.
+                                    If we want to create a matrix we have to first select only numeric variables. We did this
+                                 in the previous section when we created the alcoholPersonality dataframe. Sticking with
+                                 this dataframe then, we could convert it to a matrix (which I’ve called alcoholPersonality-
+                                 Matrix) by executing this command:
+                                 alcoholPersonalityMatrix <- as.matrix(alcoholPersonality)
+
+                                 This command creates a matrix called alcoholPersonalityMatrix from the alcoholPersonal-
+                                 ity dataframe. Remember from the previous section that alcoholPersonality was originally
+                                 made up of parts of the lecturerData dataframe; it would be equally valid to create the
+                                 matrix directly from this dataframe but selecting the bits that we want in the matrix just as
+                                 we did when creating alcoholPersonality:
+                                 alcoholPersonalityMatrix <- as.matrix(lecturerData[alcohol > 10,
+                                 c("friends", "alcohol", "neurotic")])
+
+                                 Notice that the commands in the brackets are identical to those we used to create alcohol-
+                                 Personality in the previous section.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 106                                                                                                                 28/02/2012 3:24:57 PM
+

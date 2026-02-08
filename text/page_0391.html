@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Executarea t-test-ului dependent si verificarea normalitatii diferentelor</h2>
+  <p>Pagina arata cum se ruleaza t-test-ul dependent in R, verificarea normalitatii diferentelor si explorarea datelor cu stat.desc().</p>
+
+  <div class="highlight-box">
+    <strong>Statistici descriptive:</strong> stat.desc(spiderWide, basic = FALSE, norm = TRUE). Aceleasi rezultate ca in sectiunea anterioara.
+  </div>
+  <div class="highlight-box">
+    <strong>Verificarea normalitatii:</strong> La t-test dependent, verificati normalitatea DIFERENTELOR, nu a scorurilor brute. Calculati diferentele, apoi testati cu Shapiro-Wilk sau Q-Q plot.
+  </div>
+  <div class="highlight-box">
+    <strong>Cod R t-test dependent:</strong> dep.t.test &lt;- t.test(spiderWide$real, spiderWide$picture, paired = TRUE). SAU: dep.t.test &lt;- t.test(Anxiety ~ Group, data = spiderLong, paired = TRUE).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>t-test-ul dependent se ruleaza identic cu cel independent, adaugand paired = TRUE. Punctul crucial: verificati normalitatea diferentelor, nu a scorurilor individuale. Doua masuri ne-normale pot produce diferente perfect normale.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Asumptia de normalitate se aplica distributiei de esantionare a diferentelor. In esantioane mici, verificam normalitatea diferentelor ca proxy. In esantioane mari (N > 30-50), TLC garanteaza normalitatea distributiei de esantionare.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Creati o variabila de diferente: diff &lt;- spiderWide$real - spiderWide$picture. Testati: shapiro.test(diff). Daca p > .05, normalitatea este acceptabila. Daca nu, folositi metode robuste.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="page-content">
+  <h2>Rata de eroare familywise si interpretarea F-ratio</h2>
+  <p>Pagina continua cu formula ratei de eroare familywise si explica ce inseamna statistica F din ANOVA, inclusiv faptul ca ANOVA este un test omnibus care nu identifica grupurile specifice care difera.</p>
+
+  <div class="highlight-box">
+    <strong>Formula ratei de eroare familywise</strong>: eroare familywise = 1 - (0.95)^n. Cu 5 grupuri si 10 teste: 1 - 0.95^10 = 0.40 (40% sansa de eroare de tip I!).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Ce ne spune ANOVA (F-ratio)</strong>: Testeaza ipoteza nula ca toate mediile grupurilor sunt egale. Un F semnificativ inseamna ca cel putin o medie difera, dar NU ne spune care.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Posibilitati cu 3 grupuri cand F este semnificativ</strong>: (1) Toate trei mediile difera; (2) Grupurile 1 si 2 sunt egale dar difera de 3; (3) Grupurile 2 si 3 sunt egale dar difera de 1; (4) Grupurile 1 si 3 sunt egale dar difera de 2.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Cu cat avem mai multe grupuri, cu atat creste riscul de eroare de tip I daca folosim teste t multiple. ANOVA rezolva aceasta problema printr-un singur test F care compara varianta sistematica (efectul experimental) cu varianta nesistematica (eroarea). Totusi, un F semnificativ ne spune doar ca exista o diferenta undeva, nu exact unde.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formula C = k!/(2(k-2)!) calculeaza numarul de comparatii perechi posibile: cu 5 grupuri, avem 10 comparatii. F-ratio = varianta sistematica / varianta nesistematica. ANOVA testeaza H0: X1 = X2 = X3 = ... = Xk. Respingerea H0 nu ne spune care medii difera.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Dupa un F semnificativ, trebuie sa folositi analize suplimentare (comparatii planificate sau teste post-hoc) pentru a determina exact care grupuri difera. ANOVA este doar primul pas in analiza datelor experimentale cu mai mult de doua grupuri.</p>
+    </div>
+  </div>
+</div>

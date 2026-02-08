@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Explorarea datelor - Grafice de interactiune si boxplot-uri</h2>
+  <p>Pagina introduce explorarea vizuala a datelor factoriale prin grafice de interactiune (line charts) si boxplot-uri.</p>
+
+  <div class="highlight-box">
+    <strong>Graficul de interactiune</strong>: Axa X: alcohol; axa Y: attractiveness; linii colorate separate pentru barbati si femei. Linii paralele = fara interactiune; linii care se intersecteaza = interactiune. Graficul final (Figura 12.8) arata linii care se intersecteaza, sugerand interactiune.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Descriptive pe combinatii de factori</strong>:
+    Descriptive separate: by(gogglesData$attractiveness, gogglesData$gender, stat.desc);
+    Descriptive combinate: by(gogglesData$attractiveness, list(gogglesData$alcohol, gogglesData$gender), stat.desc).
+    Functia list() creeaza o lista de variabile pentru a obtine descriptive pentru TOATE combinatiile.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Output 12.2 - Descriptive pe celule</strong>:
+    Femei, None: M=60.63; Femei, 2 Pints: M=62.50; Femei, 4 Pints: M=57.50;
+    Barbati, None: M=66.88; Barbati, 2 Pints: M=66.88; Barbati, 4 Pints: M=35.63.
+    Barbatii cu 4 pints aleg parteneri mult mai putin atractivi.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Graficul de interactiune este instrumentul vizual principal in ANOVA factoriala. Descriptive pe toate combinatiile de factori (6 celule) ofera o imagine completa. Mediile arata ca femeile isi mentin standardele indiferent de alcool (57-63), dar barbatii scad dramatic la 4 pints (35.63).</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Functia list() este esentiala pentru descriptive pe combinatii. Fara list(), by() ofera descriptive doar pe un singur factor. Cu list(factor1, factor2), obtinem descriptive pentru fiecare celula a design-ului factorial.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Graficul de interactiune trebuie inclus mereu in raportul unei ANOVA factoriale. In ggplot2, se foloseste geom_line() cu colour=factor2 si aes(group=factor2) pentru a crea linii separate per grup. Error bars (barele de eroare) pot fi adaugate cu geom_errorbar().</p>
+    </div>
+  </div>
+</div>

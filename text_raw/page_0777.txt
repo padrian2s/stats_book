@@ -1,0 +1,99 @@
+     742                                                                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                    Moving on to the second variate (bottom right of Figure 16.8), we now need to focus on
+                                 LD2 and try to ignore LD1 (I have blanked out the axis to help). In other words, we ignore
+                                 the horizontal position of each point on the plot, and look at how the groups are distributed
+                                 along the vertical axis (LD2). Again, you can get a rough idea of what’s happening by split-
+                                 ting the vertical axis down the middle (as I have done with a horizontal blue line at 0, the
+                                 midpoint of the scale) and ask yourself which groups cluster on either side of the line. The
+                                 picture is not as clear as for variate 1, but it seems to me that there are a lot of cases from
+                                 the NT group below the line, but hardly any above. I have highlighted these cases with dark
+                                 blue circles to help you to see. Looking at the BT and CBT cases they tend to fall above the
+                                 line (although not always). This pattern suggests that the second variate differentiates the
+                                 no-treatment group (cases are below the blue horizontal line) from the two interventions
+                                 (the cases are typically above the blue horizontal line), but this difference is not as dramatic
+                                 as for the first variate. Remember that the variates significantly discriminate the groups in
+                                 combination (i.e., when both are considered).
+
+
+      FIGURE 16.8                                                 2               BT
+      Combined-groups
+                                                                           BT
+      plot
+                                                                                                                                      CBT
+                                                                                       BT
+                                                                  1                                                                                 CBT
+                                                                                                   CBT
+                                                                                                                          NT
+                                                                                                                          CBT
+                                                                                                                                           CBT
+                                                                                                                 NT
+                                                                                                                 BT
+                                                                                                                                      BT
+                                                           LD2    0                                       BT
+                                                                                                                             CBT
+                                                                                                                             NT
+                                                                                                                                                    NT
+                                                                                                                                                                     CBT
+                                                                                                 CBT
+                                                                                                 NT
+                                                                                                                      NT
+                                                                                                                                           NT
+                                                                                                                                                                NT
+                                                                                                                                  CBT
+                                                                 −1                                    BT
+                                                                                                                            CBT
+                                                                                                 NT
+                                                                                                 BT
+                                                                      NT
+
+                                                                 −2
+                                                                                                      BT
+
+                                                                        −2                    −1                      0                    1                    2
+                                                                                                                      LD1
+
+
+
+
+                                           BT                                                                                2          BT
+                                      BT                                                                                           BT
+                                                                                  CBT                                                                                            CBT
+                                                BT                                                                                             BT
+                                                                                             CBT                             1                                                              CBT
+                                                          CBT          CBT
+                                                                       NT                                                                                CBT          CBT
+                                                                                                                                                                      NT
+                                                                                       CBT                                                                                            CBT
+                                                                  NT
+                                                                  BT              BT                                                                             NT
+                                                                                                                                                                 BT              BT
+                                                             BT                                                              0                             BT
+                                                                            CBT
+                                                                            NT              NT                        LD2                                                  CBT
+                                                                                                                                                                           NT              NT
+                                                      NT
+                                                      CBT                                                  CBT                                       NT
+                                                                                                                                                     CBT                                               CBT
+                                                                       NT              NT                                                                             NT              NT
+                                                                                                      NT                                                                                          NT
+                                                                                 CBT                                                                                         CBT
+                                                            BT                                                              −1                             BT
+                                                                           CBT                                                                                         CBT
+                                                      NT
+                                                      BT                                                                                             NT
+                                                                                                                                                     BT
+                                    NT                                                                                           NT
+
+                                                                                                                           −2
+                                                           BT                                                                                             BT
+
+                                      −2             −1               0                1              2
+                                                                      LD1
+
+
+
+
+16-Field_R-4368-Ch-16.indd 742                                                                                                                                                                               29/02/2012 6:33:48 PM
+

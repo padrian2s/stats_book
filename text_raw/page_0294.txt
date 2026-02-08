@@ -1,0 +1,60 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                          259
+
+
+                labelled p-value is less than .001). This result tells us that there is less than a 0.1% chance
+                that an F-ratio this large would happen if the null hypothesis were true. Therefore, we
+                can conclude that our regression model results in significantly better prediction of album
+                sales than if we used the mean value of album sales. In short, the regression model overall
+                predicts album sales significantly well.
+
+
+
+                  7.5.2. Model parameters 1
+                The ANOVA tells us whether the model, overall, results in a significantly good degree of
+                prediction of the outcome variable. However, the ANOVA doesn’t tell us about the indi-
+                vidual contribution of variables in the model (although in this simple case there is only one
+                variable in the model and so we can infer that this variable is a good predictor).
+                   The final part of Output 7.1 that we will look at (for now) is the part                       How do I interpret
+                labelled Coefficients. This part contains the model parameters (the beta val-                       b-values?
+                ues) and the significance of these values. We saw in equation (7.2) that b0
+                was the Y intercept and this value is the value in the Estimate column for the
+                (intercept). (Notice that R puts intercept in brackets, because it’s in a list of
+                variables, but it’s not a real variable). So, from the table shown in Output
+                7.1, we can say that b0 is 134.1, and this can be interpreted as meaning that
+                when no money is spent on advertising (when X = 0), the model predicts
+                that 134,100 albums will be sold (remember that our unit of measurement
+                was thousands of albums). We can also read off the value of b1 from the
+                row labelled adverts and this value represents the gradient of the regression line. It is
+                0.096. Although this value is the slope of the regression line, it is more useful to think of
+                this value as representing the change in the outcome associated with a unit change in the
+                predictor. Therefore, if our predictor variable is increased by one unit (if the advertising
+                budget is increased by 1), then our model predicts that 0.096 units of extra albums will be
+                sold. Our units of measurement were thousands of pounds and thousands of albums sold,
+                so we can say that for an increase in advertising of £1000 the model predicts 96 (0.096 ×
+                1000 = 96) extra album sales. As you might imagine, this investment is pretty bad for the
+                record company: it invests £1000 and gets only 96 extra sales.
+                   We saw earlier that, in general, values of the regression coefficient b represent the change
+                in the outcome resulting from a unit change in the predictor and that if a predictor is having a
+                significant impact on our ability to predict the outcome then this b should be different from 0
+                (and big relative to its standard error). We also saw that the t-test tells us whether the b-value
+                is different from 0. R provides the exact probability that the observed value of t would occur
+                if the value of b in the population were 0. If this observed significance is less than .05, then
+                scientists agree that the result reflects a genuine effect (see Chapter 2). For these two values,
+                the probabilities are <2e–16 (which means 15 zeros, followed by a 2) and so we can say
+                that the probability of these t-values (or larger) occurring if the values of b in the population
+                were 0 is less than .001. Therefore, the bs are different from 0 and we can conclude that the
+                advertising budget makes a significant contribution (p < .001) to predicting album sales.
+
+
+
+                                               SELF-TEST
+
+                                               ü How is the t in Output 7.1 calculated? Use the
+                                                 values in the output to see if you can get the same
+                                                 value as R.
+
+
+
+
+07-Field_R-4368-Ch-07.indd 259                                                                                                29/02/2012 5:55:19 PM
+

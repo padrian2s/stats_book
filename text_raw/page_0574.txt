@@ -1,0 +1,62 @@
+                CHAPTER 1 2 FA C TO R I A L A N O VA ( G L M 3 )                                                             539
+
+
+                The first is to interpret the value in the column labelled test against the critical value (crit):
+                if the test value is larger than the critical value then the test is significant (at p < .05). In
+                this case, 1.29 is smaller than 2.06 so the result is non-significant. The second choice is to
+                interpret psihat and its confidence interval and p-value. We should focus on interpreting
+                the confidence interval because (unlike the p-value) it is corrected for the number of tests.
+                In this case the confidence interval crosses zero, which indicates a non-significant result.
+                These tests of gender, because it contains only two levels, basically just confirm what we
+                already know from the main analysis.
+                   The effect of alcohol ($Factor.B$test and $Factor.B$psihat) is more interesting because
+                it breaks down the main effect of alcohol. There are three contrasts to interpret, but
+                how do we know what they mean? To interpret these contrasts we need to look at the
+                contrast codes for factor A, B and the interaction at the bottom of the output. The rows
+                labelled [1,] … [6,] relate to the six columns of data. In other words they are: F_None,
+                F_2 Pints, F_4 Pints, M_None, M_2 Pints, M_4 Pints. Remembering that groups with
+                positive codes are compared against groups with negative codes, $conA tells us that A
+                was the effect of gender (you have the three female groups coded with 1 and the three
+                male groups coded with −1). Similarly, $conB tells us that B was the effect of alcohol
+                split into three contrasts. Each contrast is in a separate column. We could rewrite this
+                matrix as:
+
+                     		              Con1 Con2 Con3
+                F_None		              1    1    0
+                F_2 Pints            -1    0    1
+                F_4 Pints             0   -1   -1
+                M_None		              1    1    0
+                M_2 Pints            -1    0    1
+                M_4 Pints             0   -1   -1
+
+                Remembering that 0 means that the group is not involved, and that positives are compared
+                to negatives, the first contrast (column 1) compares 2 pints to none, the second contrast
+                (column 2) is 4 pints compared to none, and the third (column 3) is 2 pints compared to
+                4 pints).
+                   Finally, the codes for the interaction ($conAB) are the same as for the main effect of
+                alcohol except that the plus and minus signs are reversed for males and females, which
+                tests whether the effect of alcohol differs across gender. In other words, contrast 1 com-
+                pares whether the difference between 2 pints and no alcohol is different in men and
+                women.
+                   For the main effect of alcohol, contrast 1 is not significant (−0.52 is smaller than 2.68
+                and the confidence interval for psihat crosses zero), but contrasts 2 (5.75 is greater than
+                2.65 and the confidence interval for psihat does not contain zero) and 3 (6.18 is greater
+                than 2.64 and the confidence interval for psihat does not contain zero) are. This indicates
+                a significant difference in attractiveness scores for 4 pints compared to both no alcohol and
+                2 pints, but not between 2 pints and no alcohol.
+                   For the interaction term, we get the same profile of results: contrast 1 is not signifi-
+                cant (−0.52 is smaller than 2.68 and the confidence interval for psihat crosses zero),
+                but contrasts 2 (−4.68 is greater than 2.65 – you can ignore the minus sign – and
+                the confidence interval for psihat does not contain zero) and 3 (−4.08 is greater than
+                2.64 and the confidence interval for psihat does not contain zero) are. These find-
+                ings indicate that the difference in attractiveness scores for 4 pints compared to both
+                no alcohol and 2 pints differed in men and women, but that the lack of difference
+                between 2 pints and no alcohol was similar for males and females. This profile of
+                results tells the same story as the factorial ANOVA that we interpreted in the main part
+                of the chapter.
+
+
+
+
+12-Field_R-4368-Ch-12.indd 539                                                                                       29/02/2012 6:31:40 PM
+

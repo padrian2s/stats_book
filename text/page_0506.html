@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Statistici descriptive si boxplot-uri - Explorarea datelor ANCOVA</h2>
+  <p>Pagina prezinta Tabelul 11.2 cu mediile si deviatiile standard, introduce explorarea datelor prin boxplot-uri si mentioneaza R Commander.</p>
+
+  <div class="highlight-box">
+    <strong>Tabelul 11.2 - Medii si deviatii standard</strong>:
+    Placebo: libido participanti = 3.22 (SD=1.79), libido parteneri = 3.44 (SD=2.07);
+    Doza mica: libido participanti = 4.88 (SD=1.46), libido parteneri = 3.12 (SD=1.73);
+    Doza mare: libido participanti = 4.85 (SD=2.12), libido parteneri = 2.00 (SD=1.63).
+  </div>
+
+  <div class="highlight-box">
+    <strong>R Commander pentru ANCOVA</strong>: Nu exista meniu dedicat pentru ANCOVA in R Commander. Teoretic se poate rula prin Statistics > Fit models > Linear regression, dar nu este recomandat deoarece nu gestioneaza bine predictorii categoriali si nu controleaza ordinea de intrare a variabilelor. Se recomanda utilizarea comenzilor directe in R.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Explorarea datelor</strong>: Se recomanda boxplot-uri pentru fiecare grup (atat pentru libido cat si pentru partnerLibido) si scatterplot-uri pentru relatia dintre VD si covariabila in fiecare grup (informeaza despre omogenitatea pantelor de regresie).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Mediile arata ca libidoul participantilor creste cu doza (3.22 -> 4.88 -> 4.85), dar libidoul partenerilor scade (3.44 -> 3.12 -> 2.00). Aceasta discrepanta sugereaza ca fara covariabila, efectul Viagra ar fi subestimat. Explorarea vizuala prin boxplot-uri si scatterplot-uri este esentiala inainte de ANCOVA.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Mediile "brute" (neajustate) din Tabelul 11.2 nu reflecta efectul real al Viagra deoarece nu tin cont de covariabila. Mediile ajustate (calculate mai tarziu cu functia effect()) vor arata un pattern diferit. Doza mare si doza mica au medii brute foarte similare (4.85 vs. 4.88), dar dupa ajustare vor diferi.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Descriptive in R: by(viagraData$libido, viagraData$dose, stat.desc) si by(viagraData$partnerLibido, viagraData$dose, stat.desc). Boxplot-uri cu ggplot2: se creaza grafice separate pentru participanti si parteneri, sau se foloseste facet_wrap pentru comparare simultana.</p>
+    </div>
+  </div>
+</div>

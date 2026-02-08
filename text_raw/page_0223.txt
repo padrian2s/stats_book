@@ -1,0 +1,62 @@
+     188                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Therefore, we enter two variables into the function: first the outcome variable of which we
+                                 want to test the variances; and second, the grouping variable, which must be a factor. We
+                                 can just enter these variables and Levene’s test will centre the variables using the median
+                                 (which is slightly preferable), but if we want to override this default and centre using the
+                                 mean then we can add the option center = “mean”. Therefore, for the exam scores we
+                                 could execute:
+                                 leveneTest(rexam$exam, rexam$uni)
+                                 leveneTest(rexam$exam, rexam$uni, center = mean)
+
+                                 For the numeracy scores we would execute (note that all we have changed is the outcome
+                                 variable):
+                                 leveneTest(rexam$numeracy, rexam$uni)
+
+
+
+                                 5.7.1.3. Levene’s test output 1
+                                 Output 5.8 shows the output for Levene’s test for exam scores (using the median), exam
+                                 scores (centring using the mean) and numeracy scores. The result is non-significant for the
+                                 R exam scores (the value in the Pr (>F) column is more than .05) regardless of whether
+                                 we centre with the median or mean. This indicates that the variances are not significantly
+                                 different (i.e., they are similar and the homogeneity of variance assumption is tenable).
+                                 However, for the numeracy scores, Levene’s test is significant (the value in the Pr (>F)
+                                 column is less than .05) indicating that the variances are significantly different (i.e., they
+                                 are not the same and the homogeneity of variance assumption has been violated).
+                                 > leveneTest(rexam$exam, rexam$uni)
+
+                                 Levene’s Test for Homogeneity of Variance (center = median)
+                                       Df F value Pr(>F)
+                                 group 1 2.0886 0.1516
+                                       98
+
+                                 > leveneTest(rexam$exam, rexam$uni, center = mean)
+
+                                 Levene’s Test for Homogeneity of Variance (center = mean)
+                                       Df F value Pr(>F)
+                                 group 1 2.5841 0.1112
+                                       98
+
+                                 > leveneTest(rexam$numeracy, rexam$uni)
+
+                                 Levene’s Test for Homogeneity of Variance (center = median)
+                                       Df F value Pr(>F)
+                                 group 1    5.366 0.02262 *
+                                       98
+                                 Output 5.8
+
+
+
+
+                                  5.7.2.   Reporting Levene’s test 1
+                                 Levene’s test can be denoted with the letter F and there are two different degrees of free-
+                                 dom. As such you can report it, in general form, as F(df1, df2) = value, Pr (>F). So, for the
+                                 results in Output 5.8 we could say:
+
+
+
+
+05-Field_R-4368-Ch-05.indd 188                                                                                                              29/02/2012 5:54:08 PM
+

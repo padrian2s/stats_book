@@ -1,0 +1,66 @@
+     752                                                                                            D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+       FIGURE 17.2                                                                                          Selfish
+                                                            Talk 1   Social Skills   Interest    Talk 2                    Liar
+       An R-matrix
+                                                  Talk 1     1.000
+
+                                            Social Skills     .772          1.000
+
+                                                Interest      .646           .879       1.000
+
+                                                                  Factor 1
+                                                  Talk 2      .074         −.120          .054    1.000
+
+
+                                                  Selfish    −.131           .031       −.101      .441       1.000
+
+                                                     Liar     .068           .012         .110     .361         .277       1.000
+
+                                                                                                    Factor 2
+
+
+
+                                 reduction is achieved by looking for variables that correlate highly with a group of other
+                                 variables, but do not correlate with variables outside of that group. In this example, there
+                                 appear to be two clusters that fit the bill. The first factor seems to relate to general sociabil-
+                                 ity, whereas the second factor seems to relate to the way in which a person treats others
+                                 socially (we might call it ‘consideration’). It might, therefore, be assumed that popularity
+                                 depends not only on your ability to socialize, but also on whether you are genuine towards
+                                 others.
+
+
+
+                                  17.3.1.   Graphical representation of factors 2
+                                 Factors (not to be confused with independent variables in factorial ANOVA) are statistical
+                                 entities that can be visualized as classification axes along which measurement variables can
+                                 be plotted. In plain English, this statement means that if you imagine factors as being the
+                                 axis of a graph, then we can plot variables along these axes. The coordinates of variables
+                                 along each axis represent the strength of relationship between that variable and each factor.
+                                 Figure 17.3 shows such a plot for the popularity data (in which there were only two factors).
+                                 The first thing to notice is that for both factors, the axis line ranges from −1 to 1, which
+                                 are the outer limits of a correlation coefficient. Therefore, the position of a given variable
+                                 depends on its correlation with the two factors. The circles represent the three variables
+                                 that correlate highly with factor 1 (Sociability: horizontal axis) but have a low correlation
+                                 with factor 2 (Consideration: vertical axis). Conversely, the triangles represent variables that
+                                 correlate highly with consideration to others but have a low correlation with sociability.
+                                 From this plot, we can tell that selfishness, the amount a person talks about themselves and
+                                 their propensity to lie all contribute to a factor that could be called consideration of others.
+                                 Conversely, how much a person takes an interest in other people, how interesting they are
+                                 and their level of social skills contribute to a second factor, sociability. This diagram there-
+                                 fore supports the structure that was apparent in the R-matrix. Of course, if a third factor
+                                 existed within these data it could be represented by a third axis (creating a 3-D graph). It
+                                 should also be apparent that if more than three factors exist in a data set, then a 2-D drawing
+                                 cannot represent them all.
+                                    If each axis on the graph represents a factor, then the variables that go to make up a fac-
+                                 tor can be plotted according to the extent to which they relate to a given factor. The coor-
+                                 dinates of a variable, therefore, represent its relationship to the factors. In an ideal world
+                                 a variable should have a large coordinate for one of the axes, and low coordinates for any
+                                 other factors. This scenario would indicate that this particular variable related to only one
+
+
+
+
+17-Field_R-4368-Ch-17.indd 752                                                                                                                   29/02/2012 5:58:50 PM
+

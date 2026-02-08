@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Cuantificarea Normalității cu Numere — Asimetrie și Curtoză</h2>
+
+  <p>Pagina introduce metodele numerice de evaluare a normalității: statisticile de asimetrie (skewness) și curtoză (kurtosis), și funcția stat.desc() din pachetul pastecs.</p>
+
+  <div class="definition-box">
+    <strong>Asimetrie (skewness):</strong> Măsoară cât de asimetrică este distribuția. Valoare 0 = simetrică, pozitivă = coadă pe dreapta, negativă = coadă pe stânga.
+  </div>
+
+  <div class="definition-box">
+    <strong>Curtoză (kurtosis):</strong> Măsoară cât de ascuțită sau plată este distribuția comparativ cu normalul. Valoare 0 = normală, pozitivă = mai ascuțită (leptokurtotică), negativă = mai plată (platikurtotică).
+  </div>
+
+  <div class="highlight-box">
+    <strong>Funcția stat.desc():</strong>
+    <code>stat.desc(dlf[, c("day1", "day2", "day3")], basic = FALSE, norm = TRUE)</code>
+    — Calculează statistici descriptive detaliate inclusiv asimetria, curtoza și testele lor de semnificație.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Verificarea vizuală este subiectivă. Statisticile de asimetrie și curtoză oferă o evaluare obiectivă a normalității. Funcția stat.desc() din pachetul pastecs calculează automat aceste statistici și testele lor de semnificație, facilitând evaluarea cantitativă a normalității.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Asimetria și curtoza pot fi convertite în scoruri z prin împărțirea la erorile lor standard. Aceste scoruri z pot fi comparate cu pragurile critice (1.96, 2.58, 3.29) pentru a determina dacă devierea de la normalitate este semnificativă statistic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Selectarea coloanelor cu <code>dlf[, c("day1", "day2", "day3")]</code> permite analiza simultană a mai multor variabile. Parametrul basic = FALSE omite statisticile de bază (min, max, count), iar norm = TRUE include statisticile de normalitate.</p>
+    </div>
+  </div>
+</div>

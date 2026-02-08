@@ -1,0 +1,66 @@
+     300                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 (because R does know this information). The intercept is the first thing in bootResults, so
+                                 to obtain the bootstrapped confidence interval for the intercept we use index = 1:
+                                 boot.ci(bootResults, type = "bca", index = 1)
+
+                                 Note that we enter the object from which the confidence intervals will come (bootResults),
+                                 and index to tell R where in bootResults to look (index = 1), and specify the type of confi-
+                                 dence interval that we want (in this case bias corrected and accelerated, type = “bca”). The
+                                 locations of the coefficients for adverts, airplay and attract are given by index values of 2,
+                                 3 and 4, respectively, so we can get the bootstrap confidence intervals for those predictors
+                                 by executing:
+                                 boot.ci(bootResults, type = "bca", index = 2)
+                                 boot.ci(bootResults, type = "bca", index = 3)
+                                 boot.ci(bootResults, type = "bca", index = 4)
+
+                                 BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+                                 Based on 2000 bootstrap replicates
+
+                                 CALL :
+                                 boot.ci(boot.out = bootResults, type = "bca", index = 1)
+
+                                 Intervals :
+                                 Level       BCa
+                                 95%   (-58.49,   5.17 )
+                                 Calculations and Intervals on Original Scale
+
+                                 > boot.ci(bootResults , type="bca", index=2)
+
+                                 BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+                                 Based on 2000 bootstrap replicates
+
+                                 CALL :
+                                 boot.ci(boot.out = bootResults, type = "bca", index = 2)
+
+                                 Intervals :
+                                 Level       BCa
+                                 95%   ( 0.0715, 0.0992 )
+                                 Calculations and Intervals on Original Scale
+
+                                 > boot.ci(bootResults , type="bca", index=3)
+
+                                 BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+                                 Based on 2000 bootstrap replicates
+
+                                 CALL :
+                                 boot.ci(boot.out = bootResults, type = "bca", index = 3)
+
+                                 Intervals :
+                                 Level       BCa
+                                 95%   ( 2.736, 3.980 )
+                                 Calculations and Intervals on Original Scale
+
+                                 > boot.ci(bootResults , type="bca", index=4)
+
+                                 BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+                                 Based on 2000 bootstrap replicates
+                                 CALL :
+                                 boot.ci(boot.out = bootResults, type = "bca", index = 4)
+
+
+
+
+07-Field_R-4368-Ch-07.indd 300                                                                                                              29/02/2012 5:55:34 PM
+

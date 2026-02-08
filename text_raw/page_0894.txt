@@ -1,0 +1,61 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                            859
+
+
+
+
+                  19.2.1.   The intraclass correlation 2
+                You might well wonder why it matters that data are hierarchical (or not). The main prob-
+                lem is that the contextual variables in the hierarchy introduce dependency in the data.
+                In plain English, this means that residuals will be correlated. I have alluded to this fact
+                already when I noted that children in Mr. Nervous’s class would be more similar to each
+                other than to children in Miss Daredevil’s class. In some sense, having the same teacher
+                makes children more similar to each other. This similarity is a problem because in nearly
+                every test we have covered in this book we assume that cases are independent. In other
+                words, there is absolutely no correlation between residual scores of one child and another.
+                However, when entities are sampled from similar contexts, this independence is unlikely
+                to be true. For example, Charlotte and Emily’s responses to the animal in the carrier have
+                both been influenced by Mr. Nervous’s cautious manner, so their behaviour will be similar.
+                Likewise, Kiki and Jip’s responses to the animal in the box have both been influenced by
+                Miss Daredevil’s carefree manner, so their behaviour will be similar too. We have seen
+                before that in ANOVA, for example, a lack of independence between cases is a huge prob-
+                lem that really affects the resulting test statistic – and not in a good way! (See section 10.3.)
+                   By thinking about contextual variables and factoring them into the analysis we can over-
+                come this problem of non-independent observations. One way that we can do this is to use
+                the intraclass correlation (ICC). We came across this measure in section 17.9.3 as a meas-
+                ure of inter-rater reliability, but it can also be used as a measure of dependency between
+                scores. We’ll skip the formalities of calculating the ICC (but see Oliver Twisted if you’re
+                keen to know), and we’ll just give a conceptual grasp of what it represents. In our two-
+                level example of children within classes, the ICC represents the proportion of the total
+                variability in the outcome that is attributable to the classes. It follows that if a class has had
+                a big effect on the children within it then the variability within the class will be small (the
+                children will behave similarly). As such, variability in the outcome within classes is mini-
+                mized, and variability in the outcome between classes is maximized; therefore, the ICC is
+                large. Conversely, if the class has little effect on the children then the outcome will vary a
+                lot within classes, which will make differences between classes relatively small. Therefore,
+                the ICC is small too. Thus, the ICC tells us that variability within levels of a contextual
+                variable (in this case the class to which a child belongs) is small, but between levels of a con-
+                textual variable (comparing classes) is large. As such, the ICC is a good gauge of whether a
+                contextual variable has an effect on the outcome.
+
+
+
+
+                                   OLIVER TWISTED                         ‘I have a dependency on gruel’, whines Oliver. ‘Maybe I could measure
+                                                                          this dependency if I knew more about the ICC.’ Well, you’re so high
+                                   Please Sir, can I have                 on gruel, Oliver, that you have rather missed the point. Still, I did write
+                                   some more … ICC?                       an article on the ICC once upon a time (Field, 2005a) and it’s repro-
+                                                                          duced in the additional web material for your delight and amusement.
+
+
+
+
+                  19.2.2.   Benefits of multilevel models 2
+                Multilevel linear models have numerous uses. To convince you that trawling through this
+                chapter is going to reward you with statistical possibilities beyond your wildest dreams,
+                here are just a few (slightly overstated) benefits of multilevel models:
+
+
+
+
+19-Field_R-4368-Ch-19.indd 859                                                                                                             29/02/2012 6:00:25 PM
+

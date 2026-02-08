@@ -1,0 +1,33 @@
+<div class="page-content">
+  <h2>Culori Personalizate în Grafice — R's Souls' Tip 4.3</h2>
+
+  <p>Pagina prezintă sfatul tehnic despre personalizarea culorilor în graficele cu bare folosind scale_fill_manual().</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 4.3 — Culori personalizate:</strong>
+    <ul>
+      <li><code>+ scale_fill_manual("Gender", c("Female" = "Blue", "Male" = "Green"))</code> — Culori prin nume</li>
+      <li><code>+ scale_fill_manual("Gender", c("Female" = "#3366FF", "Male" = "#336633"))</code> — Culori prin coduri hexazecimale</li>
+    </ul>
+  </div>
+
+  <div class="definition-box">
+    <strong>scale_fill_manual():</strong> Funcție care permite suprascrierea culorilor implicite de umplere din grafice. Primul argument este eticheta legendei, al doilea este un vector cu corespondențe nivel-culoare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>scale_fill_manual() oferă control complet asupra culorilor de umplere a barelor. Puteți folosi nume standard de culori (simplu dar limitat) sau coduri hexazecimale RRGGBB (flexibil, cu milioane de opțiuni). Corespondența nivel = culoare asigură că fiecare grup primește culoarea dorită.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Familia de funcții scale_*_manual() permite personalizarea oricărei estetici: scale_colour_manual() pentru linii și contururi, scale_fill_manual() pentru umpleri, scale_shape_manual() pentru forme. Toate urmează aceeași logică.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Culorile personalizate sunt importante pentru: (1) consistența vizuală între grafice (același grup = aceeași culoare), (2) accesibilitate (culori distinguibile de persoanele cu daltonism), (3) respectarea identității vizuale a instituției. Pachetul RColorBrewer oferă palete pre-testate.</p>
+    </div>
+  </div>
+</div>

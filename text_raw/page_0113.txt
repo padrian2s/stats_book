@@ -1,0 +1,63 @@
+       78                                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                Compare this command with the one we wrote earlier; it is much shorter because we can
+                                now specify only the file name safe in the knowledge that R will automatically try to find
+                                the file in ‘C:/Users/Andy F/Documents/Data/R Book Examples’. If you want to check what
+                                the working directory is then execute this command:
+                                getwd()
+
+                                Executing this command will display the current working directory in the console
+                                window.2
+                                   In MacOS you can do much the same thing except that you won’t have a C drive.
+                                Assuming you are likely to work in your main user directory, the easiest thing to do is to
+                                use the ‘ ~ ’ symbol, which is a shorthand for your user directory. So, if we use the same
+                                file path as we did for Windows, we can specify this as:
+                                setwd("~/Documents/Data/R Book Examples")
+
+                                The ~ specifies the MacOS equivalent of ‘C:/Users/Andy F’. Alternatively, you can navigate
+                                to the directory that you want to use using the Misc⇒Change Working Directory menu
+                                path (or  + D).
+                                   Throughout the book I am going to assume that for each chapter you have stored the
+                                data files somewhere that makes sense to you and that you have set this folder to be your
+                                working directory. If you do not do this then you’ll find that commands that load and save
+                                files will not work.
+
+
+
+                                    3.4.5.   Installing packages 1
+                                Earlier on I mentioned that R comes with some base functions ready for you to use.
+                                However, to get the most out of it we need to install packages that enable us to do particu-
+                                lar things. For example, in the next chapter we look at graphs, and to create the graphs
+                                in that chapter we use a package called ggplot2. This package does not come pre-installed
+                                in R so to work through the next chapter we would have to install ggplot2 so that R can
+                                access its functions.
+                                   You can install packages in two ways: through the menus or using a command. If you
+                                know the package that you want to install then the simplest way is to execute this command:
+                                install.packages("package.name")
+
+                                in which ‘package.name’ is replaced by the name of the package that you’d like installed.
+                                For example, we have (hopefully) written a package containing some functions that are
+                                used in the book. This package is called DSUR, therefore, to install it we would execute:
+                                install.packages("DSUR")
+
+                                Note that the name of the package must be enclosed in speech marks.
+                                  Once a package is installed you need to reference it for R to know that you’re using it.
+                                You need to install the package only once3 but you need to reference it each time you start a
+                                new session of R. To reference a package, we simply execute this general command:
+                                library(package.name)
+
+
+                                2
+                                 In Windows, the filepaths can also be specified using ‘\\’ to indicate directories, so that “C:/Users/Andy F/Docu-
+                                ments/Data/R Book Examples” is exactly the same as “C: \\Users\\Andy F\\Documents\\Data\\R Book Examples”.
+                                R tends to return filepaths in the ‘\\’ form, but will accept it if you specify them using ‘/’. Try not to be confused
+                                by these two different formats. MacOS users don’t have these tribulations.
+                                3
+                                    This isn’t strictly true: if you upgrade to a new version of R you will have to reinstall all of your packages again.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 78                                                                                                                                28/02/2012 3:24:34 PM
+

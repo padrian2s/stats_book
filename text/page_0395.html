@@ -1,0 +1,30 @@
+<div class="page-content">
+  <h2>Pachete R si introducere in compararea diferentelor</h2>
+  <p>Pagina prezinta pachetele R necesare pentru capitolul 9 si introduce conceptul de analiza a diferentelor intre grupuri.</p>
+
+  <div class="highlight-box">
+    <strong>Pachete necesare:</strong> pastecs (statistici descriptive), ggplot2 (grafice), WRS (metode robuste), Rcmdr (R Commander). install.packages() si library() pentru instalare si incarcare.
+  </div>
+  <div class="highlight-box">
+    <strong>Diferente vs. relatii:</strong> In cercetarea experimentala, manipulam o variabila independenta pentru a face inferente cauzale. Aceasta depaseste simpla observare a relatiilor (corelatie, regresie) si permite concluzii despre cauzalitate.
+  </div>
+  <div class="highlight-box">
+    <strong>Doua tipuri de design:</strong> Between-group (independent) -- participanti diferiti in conditii diferite. Repeated-measures -- aceiasi participanti in toate conditiile.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Capitolul 9 necesita patru pachete R. Distinctia fundamentala este intre designul experimental (care permite inferente cauzale prin manipulare) si designul corelational (care doar observa relatii). Nu procedura statistica face inferenta cauzala, ci designul cercetarii.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Pachetul WRS contine functiile robuste ale lui Wilcox -- esential pentru situatiile in care asumptiile parametrice nu sunt indeplinite. Distinctia between-group vs. repeated-measures determina ce tip de t-test folosim si cum organizam datele.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Instalati toate pachetele inainte de a incepe analizele. Atentie: pachetul WRS poate necesita instalare din sursa (nu este intotdeauna pe CRAN). Verificati ca toate pachetele se incarca fara erori cu library().</p>
+    </div>
+  </div>
+</div>

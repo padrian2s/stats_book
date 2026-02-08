@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Probleme la import si reordonarea factorilor (Sectiunea 3.7.4)</h2>
+  <p>Probleme comune la import: spatii in numele variabilelor (folositi underscore sau punct), valori lipsa necodificate cu NA, si ordinea nivelurilor factorilor. R ordoneaza nivelurile alfabetic - puteti reordona cu factor().</p>
+
+  <div class="highlight-box">
+    <strong>R's Souls' Tip 3.13 - Reordonarea nivelurilor factorilor</strong>: job &lt;- factor(job, levels = levels(job)[c(2, 1, 3)]) reordoneaza nivelurile. Exemplu: Porter (2) devine primul nivel, Nurse (1) al doilea, Surgeon (3) ramane al treilea.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Sfaturi pentru evitarea problemelor: nu folositi spatii in numele variabilelor (folositi underscore sau punct), codificati valorile lipsa cu NA, verificati ordinea factorilor dupa import. R importa variabilele text automat ca factori cu niveluri alfabetice.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Ordinea nivelurilor factorilor este importanta: primul nivel este de obicei considerat referinta in analize statistice (regresie, ANOVA). Asigurati-va ca nivelul de referinta dorit este primul.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse, forcats::fct_relevel(factor, "nivel_referinta") muta un nivel specific pe prima pozitie. relevel(factor, ref = "nivel") face acelasi lucru in R de baza. Verificati cu levels(factor) dupa reordonare.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+                 GLOSSARY                                                                                                                            925
+
+
+                    independent variables), all of which         It represents the proportion of               has on one of those variables. If we
+                    have been manipulated using the              explained variance to unexplained             call our variables x and y, it gives us
+                    same participants (or whatever               variance (SSM/SSR) for the first              a measure of the variance in y that x
+                    entities are being tested).                  discriminant function.                        alone shares.
+                 Reliability: the ability of a measure to     Sample: a smaller (but hopefully              Shapiro–Wilk test: a test of whether a
+                    produce consistent results when the          representative) collection of units           distribution of scores is significantly
+                    same entities are measured under             from a population used to determine           different from a normal distribution.
+                    different conditions.                        truths about that population (e.g.,           A significant value indicates a
+                 Repeated-measures ANOVA: an                     how a given population behaves in             deviation from normality, but this
+                    analysis of variance conducted on            certain conditions).                          test is notoriously affected by large
+                    any design in which the independent       Sampling distribution: the probability           samples in which small deviations
+                    variable (predictor) or variables            distribution of a statistic. We can           from normality yield significant
+                    (predictors) have all been measured          think of this as follows: if we take          results.
+                    using the same participants in all           a sample from a population and             Shrinkage: the loss of predictive
+                    conditions.                                  calculate some statistic (e.g., the           power of a regression model if the
+                 Repeated-measures design: an                    mean), the value of this statistic will       model had been derived from the
+                    experimental design in which                 depend somewhat on the sample                 population from which the sample
+                    different treatment conditions               we took. As such, the statistic will          was taken, rather than the sample
+                    utilize the same organisms (i.e.,            vary slightly from sample to sample.          itself.
+                    in psychology, this would mean               If, hypothetically, we took lots and       Simple effects analysis: this
+                    the same people take part in all             lots of samples from the population           analysis looks at the effect of one
+                    experimental conditions) and so              and calculated the statistic of               independent variable (categorical
+                    the resulting data are related (a.k.a.       interest we could create a frequency          predictor variable) at individual levels
+                    related design or within-subject             distribution of the values we get.            of another independent variable.
+                    designs).                                    The resulting distribution is what the     Simple regression: a linear model in
+                 Residual: The difference between the            sampling distribution represents: the         which one variable or outcome is
+                    value a model predicts and the value         distribution of possible values of a          predicted from a single predictor
+                    observed in the data on which the            given statistic that we could expect          variable. The model takes the form:
+                    model is based. When the residual            to get from a given population.
+                                                                                                                Yi = ( b + b X ) + ε
+                    is calculated for each observation in     Sampling variation: the extent to which                  0    1 i        i
+                    a data set the resulting collection is       a statistic (the mean, median, t, F,          in which Y is the outcome variable,
+                    referred to as the residuals.                etc.) varies in samples taken from            X is the predictor, b1 is the regression
+                 Residual sum of squares: a measure              the same population.                          coefficient associated with the
+                    of the variability that cannot be         Saturated model: a model that                    predictor and b0 is the value of the
+                    explained by the model fitted to the         perfectly fits the data and, therefore,       outcome when the predictor is zero.
+                    data. It is the total squared deviance       has no error. It contains all possible     Singularity: a term used to describe
+                    between the observations, and                main effects and interactions                 variables that are perfectly correlated
+                    the value of those observations              between variables.                            (i.e., the correlation coefficient is 1
+                    predicted by whatever model is fitted     Scatterplot: a graph that plots                  or -1).
+                    to the data.                                 values of one variable against the         Skew: a measure of the symmetry of a
+                 Residuals: see residual.                        corresponding value of another                frequency distribution. Symmetrical
+                 Robust test: A term applied to a family         variable (and the corresponding               distributions have a skew of 0. When
+                    of procedures to estimate statistics         value of a third variable can also be         the frequent scores are clustered at
+                    that are reliable even when the              included on a 3-D scatterplot).               the lower end of the distribution and
+                    normal assumptions of the statistic       Scree plot: a graph plotting each factor         the tail points towards the higher or
+                    are not met.                                 in a factor analysis (X-axis) against         more positive scores, the value of
+                 Rotation: a process in factor analysis          its associated eigenvalue (Y-axis).           skew is positive. Conversely, when
+                    for improving the interpretability           It shows the relative importance of           the frequent scores are clustered
+                    of factors. In essence, an attempt           each factor. This graph has a very            at the higher end of the distribution
+                    is made to transform the factors             characteristic shape (there is a sharp        and the tail points towards the lower
+                    that emerge from the analysis in             descent in the curve followed by a            more negative scores, the value of
+                    such a way as to maximize factor             tailing off) and the point of inflexion       skew is negative.
+                    loadings that are already large, and         of this curve is often used as a           Spearman’s correlation coefficient:
+                    minimize factor loadings that are            means of extraction. With a sample            a standardized measure of the
+                    already small. There are two general         of more than 200 participants, this           strength of relationship between two
+                    approaches: orthogonal rotation and          provides a fairly reliable criterion for      variables that does not rely on the
+                    oblique rotation.                            extraction (Stevens, 2002)                    assumptions of a parametric test. It
+                 Roy’s largest root: a test statistic in      Second quartile: another name for the            is Pearson’s correlation coefficient
+                    MANOVA. It is the eigenvalue for             median.                                       performed on data that have been
+                    the first discriminant function variate   Semi-partial correlation: a measure              converted into ranked scores.
+                    of a set of observations. So, it is          of the relationship between two            Sphericity: a less restrictive form
+                    the same as the Hotelling–Lawley             variables while ‘controlling’ the effect      of compound symmetry, which
+                    trace, but for the first variate only.       that one or more additional variables         assumes that the variances of the
+
+
+
+
+22-Field-4368-Glossary.indd 925                                                                                                              28/02/2012 3:53:27 PM
+

@@ -1,0 +1,63 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                        883
+
+
+                                 (Intercept) Residual
+                StdDev:             6.099513 7.18542
+
+                Fixed effects: Post_QoL ~ Surgery
+                                Value Std.Error DF t-value p-value
+                (Intercept) 59.30517 2.0299632 265 29.21490  0.000
+                Surgery       1.66583 0.9091314 265 1.83233  0.068
+                 Correlation:
+                        (Intr)
+                Surgery -0.21
+
+                Standardized Within-Group Residuals:
+                       Min         Q1        Med        Q3                                Max
+                -1.8904290 -0.7191399 -0.1420998 0.7177762                          2.8644538
+
+                Number of Observations: 276
+                Number of Groups: 10
+                Output 19.8
+
+
+
+
+                                    R ’ s S o u l s ’ T i p 1 9.2         Missing data 3
+
+
+                    We saw in R’s Souls’ Tip 7.1 that missing data create problems for linear models (i.e., regression). Unlike ordinary
+                    regresison, multilevel models do not require balanced data sets, so you can have missing data, but you still need
+                    to tell R what to do with missing cases: just like ordinary regression, if you try to do a multilevel model with missing
+                    values in the dataframe you will get an error because lme() does not know what to do with these values. As with
+                    ordinary regression, you should add na.action = na.exclude to the lme() function to let it know that it can ignore
+                    any NAs it finds in the dataframe. In the surgery data we don’t have missing values so we haven’t had to use this
+                    instruction, but we could easily insert it. For example, the command for our model with Surgery and Base_QoL
+                    would become:
+                    randomInterceptSurgeryQoL <-lme(Post_QoL ~ Surgery + Base_QoL, data = surgeryData,
+                    random = ~1|Clinic, method = "ML", na.action = na.exclude)
+
+
+
+
+                Linear mixed-effects model fit by maximum likelihood
+                 Data: surgeryData
+                      AIC      BIC   logLik
+                  1847.49 1865.592 -918.745
+
+                Random effects:
+                 Formula: ~1 | Clinic
+                        (Intercept) Residual
+                StdDev:    3.039264 6.518986
+
+                Fixed effects: Post_QoL ~ Surgery + Base_QoL
+                                Value Std.Error DF    t-value p-value
+                (Intercept) 29.563601 3.471879 264 8.515160 0.0000
+                Surgery     -0.312999 0.843145 264 -0.371228 0.7108
+                Base_QoL     0.478630 0.052774 264 9.069465 0.0000
+
+
+
+
+19-Field_R-4368-Ch-19.indd 883                                                                                                        29/02/2012 6:00:39 PM
+

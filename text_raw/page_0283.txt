@@ -1,0 +1,69 @@
+     248                                                                                                      D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 7.2                            100                                                  100
+        Lines with the
+                                               90                                                   90
+        same gradients
+        but different                          80                                                   80
+        intercepts,                            70                                                   70
+        and lines that
+
+                                    Outcome
+                                               60
+
+                                                                                         Outcome
+                                                                                                    60
+        share the same
+                                               50                                                   50
+        intercept but
+        have different                         40                                                   40
+        gradients                              30                                                   30
+                                               20                                                   20
+                                               10                                                   10
+                                                0                                                    0
+                                                               Predictor                                            Predictor
+                                                    Same intercept, different gradlent                   Same gradient, different intercepts
+
+
+
+
+                                 different values of our predictor variable into the model to estimate the value of the out-
+                                 come variable.
+
+
+
+                                  7.2.2. The method of least squares 1
+                                 I have already mentioned that the method of least squares is a way of finding the line that
+                                 best fits the data (i.e., finding a line that goes through, or as close to, as many of the data
+                                 points as possible). This ‘line of best fit’ is found by ascertaining which line, of all of the
+                                 possible lines that could be drawn, results in the least amount of difference between the
+                                 observed data points and the line. Figure 7.3 shows that when any line is fitted to a set of
+                                 data, there will be small differences between the values predicted by the line and the data
+                                 that were actually observed.
+                                    Back in Chapter 2 we saw that we could assess the fit of a model (the example we used
+                                 was the mean) by looking at the deviations between the model and the actual data col-
+                                 lected. These deviations were the vertical distances between what the model predicted and
+                                 each data point that was actually observed. We can do exactly the same to assess the fit of
+                                 a regression line (which, like the mean, is a statistical model). So, again we are interested in
+                                 the vertical differences between the line and the actual data because the line is our model:
+                                 we use it to predict values of Y from values of the X variable. In regression these differences
+                                 are usually called residuals rather than deviations, but they are the same thing. As with
+                                 the mean, data points fall both above (the model underestimates their value) and below
+                                 (the model overestimates their value) the line, yielding both positive and negative differ-
+                                 ences. In the discussion of variance in section 2.4.2 I explained that if we sum positive and
+                                 negative differences then they tend to cancel each other out and that to circumvent this
+                                 problem we square the differences before adding them up. We do the same thing here. The
+                                 resulting squared differences provide a gauge of how well a particular line fits the data: if
+                                 the squared differences are large, the line is not representative of the data; if the squared
+                                 differences are small, the line is representative.
+                                    You could, if you were particularly bored, calculate the sum of squared differences (or
+                                 SS for short) for every possible line that is fitted to your data and then compare these
+                                 ‘goodness-of-fit’ measures. The one with the lowest SS is the line of best fit. Fortunately
+                                 we don’t have to do this because the method of least squares does it for us: it selects the
+
+
+
+
+07-Field_R-4368-Ch-07.indd 248                                                                                                                             29/02/2012 5:55:15 PM
+

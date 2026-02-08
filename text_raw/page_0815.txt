@@ -1,0 +1,66 @@
+     780                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 Q17                0.04 -0.04 -0.10 0.42 -0.15 -0.23 -0.01                              1 -4.4e-16
+                                 Q18               -0.06 0.45 -0.15 0.08 -0.18 0.23 0.01                                 1 -8.9e-16
+                                 Q19               -0.06 0.01 0.05 -0.02 0.02 0.04 -0.02                                 1 -6.7e-16
+                                 Q20               -0.09 0.00 0.04 0.18 0.10 0.06 -0.04                                  1 -8.9e-16
+                                 Q21                0.20 -0.03 -0.11 -0.31 -0.20 -0.13 -0.01                             1 -2.0e-15
+                                 Q22                0.04 -0.06 0.02 0.00 0.01 -0.01 0.01                                 1 0.0e+00
+                                 Q23               -0.03 0.05 -0.03 0.01 -0.01 -0.02 0.00                                1 0.0e+00
+
+
+                                                 PC1 PC2 PC3 PC4 PC5 PC6 PC7 PC8 PC9
+                                 SS loadings    7.29 1.74 1.32 1.23 0.99 0.90 0.81 0.78 0.75
+                                 Proportion Var 0.32 0.08 0.06 0.05 0.04 0.04 0.04 0.03 0.03
+                                 Cumulative Var 0.32 0.39 0.45 0.50 0.55 0.59 0.62 0.65 0.69
+
+                                                PC10 PC11 PC12 PC13 PC14 PC15 PC16 PC17 PC18
+                                 SS loadings    0.72 0.68 0.67 0.61 0.58 0.55 0.52 0.51 0.46
+                                 Proportion Var 0.03 0.03 0.03 0.03 0.03 0.02 0.02 0.02 0.02
+                                 Cumulative Var 0.72 0.75 0.78 0.80 0.83 0.85 0.88 0.90 0.92
+
+                                                PC19 PC20 PC21 PC22 PC23
+                                 SS loadings    0.42 0.41 0.38 0.36 0.33
+                                 Proportion Var 0.02 0.02 0.02 0.02 0.01
+                                 Cumulative Var 0.94 0.95 0.97 0.99 1.00
+
+                                 Test of the hypothesis that 23 factors are sufficient.
+
+                                 The degrees of freedom for the null model are 253 and the objective
+                                 function was 7.55
+                                 The degrees of freedom for the model are -23 and the objective
+                                 function was 0
+                                 The number of observations was 2571 with Chi Square = 0 with prob < NA
+
+                                 Fit based upon off diagonal values = 1
+                                 Output 17.4
+
+                                    On the far right of the factor loading matrix are two columns, labelled h2 and u2. h2 is
+                                 the communalities (which are sometimes called h2). These communalities are all equal to 1
+                                 because we have extracted 23 items, the same as the number of variables: we’ve explained
+                                 all of the variance in every variable. When we extract fewer factors (or components) we’ll
+                                 have lower communalities. Next to the communality column is the uniqueness column,
+                                 labelled u2. This is the amount of unique variance for each variable, and it’s 1 minus the
+                                 communality; because all of the communalities are 1, all of the uniquenesses are 0.8
+                                    The next thing to look at after the factor loading matrix is the eigenvalues. The eigen-
+                                 values associated with each factor represent the variance explained by that particular linear
+                                 component. R calls these SS loadings (sums of squared loadings), because they are the sum
+                                 of the squared loadings. (You can also find them in a variable associated with the model
+                                 called values, so in our case we could access this variable using pc1$values).
+                                    R also displays the eigenvalues in terms of the proportion of variance explained. Factor 1
+                                 explains 7.29 units of variance out of a possible 23 (the number of factors) so as a propor-
+                                 tion this is 7.29/23 = 0.32; this is the value that R reports. We can convert these propor-
+                                 tions to percentages by multiplying by 100; so, factor 1 explains 32% of the total variance.
+
+
+                                 8
+                                   Some of them are very, very slightly different from zero; for example, question 2 has a uniqueness, which is
+                                 reported as −3.1e-15, which means .0000000000000031. This is caused by a rounding error (because R stores
+                                 variables to only 15 decimal places).
+
+
+
+
+17-Field_R-4368-Ch-17.indd 780                                                                                                                        29/02/2012 5:59:00 PM
+

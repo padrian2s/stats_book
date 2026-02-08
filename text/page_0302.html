@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Regresia all-subsets și alegerea metodei de regresie</h2>
+  <p>Pagina prezintă metoda all-subsets (toate subseturile) și oferă recomandări pentru alegerea metodei de regresie. Include analogia cu îmbrăcatul pentru a ilustra limitările metodelor stepwise.</p>
+
+  <div class="definition-box">
+    <strong>All-subsets (toate subseturile):</strong> Testează toate combinațiile posibile de predictori pentru a găsi cea mai bună potrivire. Cu 10 predictori există 1024 de subseturi posibile. Folosește statistica Mallows' Cp pentru evaluare.
+  </div>
+  <div class="highlight-box">
+    <strong>Recomandare generală:</strong> Bazați selecția predictorilor pe teorie, nu pe criterii matematice. Includeți cât mai puțini predictori, aleși pe baze teoretice solide. Dacă folosiți metode stepwise, validați modelul prin cross-validation.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Analogia cu îmbrăcatul este memorabilă: metoda stepwise alege lenjeria intimă doar dacă „se potrivește" peste pantaloni, nu sub ei. All-subsets evită această problemă testând toate combinațiile. Recomandarea autorului: preferați selecția bazată pe teorie, nu pe algoritmi; metodele stepwise sunt de ultimă instanță.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Numărul de subseturi crește exponențial: 2^k (unde k = numărul de predictori). Riscurile metodelor automatizate: over-fitting (prea mulți predictori, model prea specific eșantionului) și under-fitting (prea puțini predictori, model incomplet). Teoria trebuie să ghideze selectarea variabilelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Pași practici: (1) Selectați predictori pe bază de teorie; (2) Includeți-i pe toți într-un model inițial; (3) Eliminați-i pe cei redundanți; (4) Dacă nu aveți teorie, folosiți backward cu cross-validation; (5) Cu R modern, all-subsets este fezabil chiar și cu mulți predictori.</p>
+    </div>
+  </div>
+</div>

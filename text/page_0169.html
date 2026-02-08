@@ -1,0 +1,35 @@
+<div class="page-content">
+  <h2>Tutorial Practic — Culori, Forme și Variabile în Geom-uri</h2>
+
+  <p>Pagina continuă tutorialul cu adăugarea culorii și formei bazate pe variabile, demonstrând diferența dintre estetici fixe și estetici bazate pe variabile.</p>
+
+  <div class="highlight-box">
+    <strong>Culori bazate pe variabilă:</strong>
+    <code>graph + geom_point(aes(colour = Rating_Type))</code>
+    — Diferite tipuri de evaluări sunt afișate în culori diferite, cu legendă generată automat.
+  </div>
+
+  <div class="figure-box">
+    <strong>Figura 4.11</strong>: Patru variante ale graficului: cercuri simple, triunghiuri, puncte mari, și puncte colorate pe tip de rating. Demonstrează efectul diferitelor estetici.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Observație importantă:</strong> Când setăm culoarea pe baza unei variabile (colour = Rating_Type), aceasta trebuie plasată în interiorul funcției aes(). Când setăm o valoare fixă (colour = "Blue"), NU folosim aes().
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Pasul de la estetici fixe la estetici bazate pe variabile este fundamental. Cu aes(colour = Rating_Type), ggplot2 atribuie automat culori diferite pentru fiecare nivel al variabilei și generează o legendă. Aceasta permite vizualizarea simultană a mai multor subgrupuri pe un singur grafic.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Regula aes() vs. non-aes() se aplică tuturor esteticilor: colour, shape, size, fill, alpha. Dacă valoarea depinde de o variabilă din date, folosiți aes(). Dacă este o valoare fixă, specificați-o direct în geom. Această distincție este cea mai frecventă sursă de erori pentru începători.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Folosirea culorilor bazate pe variabile este extrem de utilă pentru explorarea datelor. Vă permite să vedeți dacă diferite grupuri au comportamente diferite. ggplot2 alege automat un set de culori distincte, dar puteți personaliza paleta cu scale_colour_manual() sau scale_colour_brewer().</p>
+    </div>
+  </div>
+</div>

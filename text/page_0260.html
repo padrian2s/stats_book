@@ -1,0 +1,22 @@
+<div class="page-content">
+  <h2>Outputul Corelației Spearman — Interpretarea Rezultatelor</h2>
+  <p>Pagina arată și interpretează outputul corelației Spearman pentru relația dintre creativitate și performanța în competiția „World's Biggest Liar".</p>
+  <div class="highlight-box">
+    <strong>Output 6.5 — Corelația Spearman:</strong>
+    <ul>
+      <li>Coeficient: rho = -.373 (relație negativă moderată)</li>
+      <li>Statistica testului: S = 71948.4</li>
+      <li>Semnificație: p = .0009 (p < .001)</li>
+      <li>Concluzie: relație semnificativă între creativitate și clasament</li>
+    </ul>
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare:</strong> Relația este negativă — pe măsură ce creativitatea crește, poziția în clasament scade (adică performanța crește, deoarece locul 1 este cel mai bun). NU se produc intervale de încredere automat pentru Spearman — se poate folosi bootstrapping.
+  </div>
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section"><h4>Rezumat</h4><p>Rezultatele Spearman confirmă o relație semnificativă între creativitate și succesul în minciună (rs = -.373, p < .001). Relația negativă se explică prin codificarea: poziția 1 = cea mai bună. Deci creșterea creativității se asociază cu o poziție mai bună (număr mai mic) în competiție.</p></div>
+    <div class="commentary-section"><h4>Concepte cheie</h4><p>Outputul Spearman este similar cu cel Pearson, dar folosește statistica S în loc de t. O diferență importantă: cor.test() nu produce automat intervale de încredere pentru Spearman (deoarece distribuția de eșantionare este diferită). Pentru intervale de încredere, se recomandă bootstrapping.</p></div>
+    <div class="commentary-section"><h4>Aplicații practice</h4><p>La interpretare, atenție la codificarea variabilelor! O corelație „negativă" între creativitate și „poziție" înseamnă de fapt că oamenii mai creativi au performat mai bine. Întotdeauna verificați direcția codificării înainte de a interpreta semnul corelației.</p></div>
+  </div>
+</div>

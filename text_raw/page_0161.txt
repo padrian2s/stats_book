@@ -1,0 +1,57 @@
+     126                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 to vary then you need to place the instruction within aes(). Finally, you can set both specific
+                                 and variable aesthetics at the layer or geom level of the plot, but you cannot set specific values
+                                 at the plot level. In other words, if we want to set a specific value of an aesthetic we must do
+                                 it within the geom() that we’re using to create the particular layer of the plot.
+                                    Table 4.2 lists the main aesthetics and how to specify each one. There are, of course,
+                                 others, and I can’t cover the entire array of different aesthetics, but I hope to give you an
+                                 idea of how to change some of the more common attributes that people typically want to
+                                 change. For a comprehensive guide read Hadley Wickham’s book (Wickham, 2009). It
+                                 should be clear from Table 4.2 that most aesthetics are specified simply by writing the name
+                                 of the aesthetic, followed by an equals sign, and then something that sets the value: this can
+                                 be a variable (e.g., colour = gender, which would produce different coloured aesthetics for
+                                 males and females) or a specific value (e.g., colour = “Red”).
+
+
+                                 Table 4.2   Specifying optional aesthetics
+
+                                  Aesthetic     Option                 Outcome
+                                  Linetype      linetype = 1           Solid line (default)
+                                                linetype = 2           Hashed
+                                                linetype = 3           Dotted
+                                                linetype = 4           Dot and hash
+                                                linetype = 5           Long hash
+                                                linetype = 6           Dot and long hash
+                                  Size          size = value           Replace ‘value’ with a value in mm (default size = 0.5).
+                                                                       Larger values than 0.5 give you fatter lines/larger text/bigger
+                                                                       points than the default whereas smaller values will produce
+                                                                       thinner lines/smaller text and points than the default.
+                                                e.g., size = 0.25      Produces lines/points/text of 0.25mm
+                                  Shape         shape = integer,       The integer is a value between 0 and 25, each of which
+                                                shape = “x”            specifies a particular shape. Some common examples are
+                                                                       below. Alternatively, specify a single character in quotes to
+                                                                       use that character (shape = “A” will plot each point as the
+                                                                       letter A).
+                                                shape = 0              Hollow square (15 is a filled square)
+                                                shape = 1              Hollow circle (16 is a filled circle)
+                                                shape = 2              Hollow triangle (17 is a filled triangle)
+                                                shape = 3              ‘+’
+                                                shape = 5              Hollow rhombus (18 for filled)
+                                                shape = 6              Hollow inverted triangle
+                                  Colour        colour = “Name”        Simply type the name of a standard colour. For example,
+                                                                       colour = “Red” will make the geom red.
+                                                colour =               Specify exact colours using the RRGGBB system. For
+                                                “#RRGGBB”              example, colour = “#3366FF” produces a shade of blue,
+                                                                       whereas colour = “#336633” produces a dark green.
+                                  Alpha         alpha(colour, value)   Colours can be made transparent by specifying alpha, which
+                                                                       can range from 0 (fully transparent) to 1 (fully opaque). For
+                                                                       example, alpha(“Red”, 0.5) will produce a half transparent
+                                                                       red.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 126                                                                                                                      28/02/2012 8:06:12 PM
+

@@ -1,0 +1,64 @@
+       82                                                                                     D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                object metallicaNames. Then it tells R to create an object called ‘Age’, which is equal to the
+                                existing object metallicaAges. We can look at the contents of the dataframe by executing:
+                                metallica
+
+                                You will see the following displayed in the console:
+                                Name Age
+                                1 Lars      47
+                                2 James     47
+                                3 Kirk      48
+                                4 Rob       46
+
+                                As such, our dataframe consists of two variables (Name and Age), the first is the band
+                                member’s name, and the second is their age. Now that the dataframe has been created we
+                                can refer to these variables at any point using the general form:
+                                dataframe$variableName
+
+                                For example, if we wanted to use the ages of metallica, we could refer to this variable as:
+                                metallica$Age
+
+                                similarly, if we want the Name variable we could use:
+                                metallica$Name
+
+                                Let’s add a new variable that contains the age of each member’s eldest child; we will call
+                                this variable childAge. According to an Internet search, James’s (Cali) and Lars’s (Myles)
+                                eldest children were both born in 1998, Kirk’s (Angel) was born in 2006 and Rob’s (Tye-
+                                Orion) in 2004. At the time of writing, this makes them 12, 12, 4 and 6, respectively. We
+                                can add this variable using the c() function as follows:
+                                metallica$childAge<-c(12, 12, 4, 6)
+
+                                This command is fairly straightforward: metallica$childAge simply creates the variable
+                                childAge in the pre-existing dataframe metallica. As always the ‘<-’ means ‘create from’,
+                                then the c() function allows us to collect together the numbers representing each member’s
+                                eldest child’s age (in the appropriate order).
+                                  We can look at the contents of the dataframe by executing:
+                                metallica
+
+                                You will see the following displayed in the console:
+
+                                   Name Age childAge
+                                1 Lars      47         12
+                                2 James     47         12
+                                3 Kirk      48          4
+                                4 Rob       46          6
+
+                                Notice that the new variable has been added.
+                                  Sometimes, especially with large dataframes, it can be useful to list the variables in the
+                                dataframe. This can be done using the names() function. You simply specify the name
+                                of the dataframe within the brackets; so, if we want to list the variables in the metallica
+                                dataframe, we would execute:
+                                names(metallica)
+
+                                The output will be a list of the variable names in the dataframe:
+                                [1] "Name"         "Age"          "childAge"
+
+                                In this case, R lists the names of the three variables in the dataframe.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 82                                                                                                              28/02/2012 3:24:36 PM
+

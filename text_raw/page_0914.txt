@@ -1,0 +1,58 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                             879
+
+
+                only the intercept (the ‘1’ in the function translates as ‘intercept’). The rest of the function
+                specifies the data (data = surgeryData) and how to estimate the model (method = “ML”).
+                The method option is very important. If you do not include it (i.e., use the default option),
+                then R will use restricted maximum-likelihood methods (these can also be applied expli­
+                citly by writing method = “REML”). However, we have chosen to use maximum-likelihood
+                estimation (method = “ML”). There are pros and cons to both (see R’s Souls’ Tip 19.1) but
+                if you want to compare models as you build them up, you should use maximum-likelihood
+                estimation. The final option (summary(interceptOnly)) is optional and prints the summary
+                of the model shown in Output 19.5.
+
+
+
+
+                                   R ’ s S o u l s ’ T i p 1 9.1           Estimation 3
+
+
+                    R gives you the choice of two methods for estimating the parameters in the analysis: maximum likelihood (ML),
+                    which we have encountered before, and restricted maximum likelihood (REML). The conventional wisdom seems
+                    to be that ML produces more accurate estimates of fixed regression parameters, whereas REML produces more
+                    accurate estimates of random variances (Twisk, 2006). As such, the choice of estimation procedure depends
+                    on whether your hypotheses are focused on the fixed regression parameters or on estimating variances of the
+                    random effects. However, in many situations the choice of ML or REML will make only small differences to the
+                    parameter estimates. Also, if you want to compare models you must use ML.
+
+
+
+
+                Generalized least squares fit by maximum likelihood
+                  Model: Post_QoL ~ 1
+                  Data: surgeryData
+                       AIC      BIC    logLik
+                  2017.124 2024.365 -1006.562
+
+                Coefficients:
+                               Value Std.Error t-value p-value
+                (Intercept) 59.60978 0.5596972 106.5036      0
+
+                Standardized residuals:
+                       Min         Q1        Med                                 Q3         Max
+                -2.1127754 -0.7875625 -0.1734394                          0.7962286   3.0803354
+
+                Residual standard error: 9.281527
+                Degrees of freedom: 276 total; 275 residual
+                Output 19.5
+
+                   Next, we need to fit the same model, but this time allowing the intercepts to vary across
+                contexts, in this case we want them to vary across clinics. We do this by using the lme
+                (linear mixed effect) function. In fact, this is the function that you’ll use throughout the
+                rest of the chapter. The format of this function is much the same as lm() and gls(); the
+
+
+
+
+19-Field_R-4368-Ch-19.indd 879                                                                                             29/02/2012 6:00:38 PM
+

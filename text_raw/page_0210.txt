@@ -1,0 +1,62 @@
+                CHAPTER 5 E X P L O R I N G A SS U M P T I O N S                                                            175
+
+
+                   In the above equations, the values of S (skew) and K (kurtosis) and their respective stan-
+                dard errors are produced by R. These z-scores can be compared against values that you
+                would expect to get by chance alone (i.e., known values for the normal distribution shown
+                in the Appendix). So, an absolute value greater than 1.96 is significant at p < .05, above
+                2.58 is significant at p < .01, and above 3.29 is significant at p < .001. Large samples
+                will give rise to small standard errors and so when sample sizes are big, significant values
+                arise from even small deviations from normality. In smallish samples it’s OK to look for
+                values above 1.96; however, in large samples this criterion should be increased to the 2.58
+                one and in very large samples, because of the problem of small standard errors that I’ve
+                described, no criterion should be applied. If you have a large sample (200 or more) it is
+                more important to look at the shape of the distribution visually and to look at the value of
+                the skew and kurtosis statistics rather than calculate their significance.
+                var n mean sd median trimmed mad min max range skew kurtosis se
+                 1 809 1.77 0.69 1.79 1.77 0.70 0.02 3.69 3.67 0.00 -0.41 0.02
+                 2 264 0.96 0.72 0.79 0.87 0.61 0.00 3.44 3.44 1.08 0.82 0.04
+                 3 123 0.98 0.71 0.76 0.90 0.61 0.02 3.41 3.39 1.01 0.73 0.06
+                Output 5.1
+
+                                     day1         day2         day3
+                median        1.790000000 7.900000e-01 7.600000e-01
+                mean          1.770828183 9.609091e-01 9.765041e-01
+                SE.mean       0.024396670 4.436095e-02 6.404352e-02
+                CI.mean.0.95 0.047888328 8.734781e-02 1.267805e-01
+                var           0.481514784 5.195239e-01 5.044934e-01
+                std.dev       0.693912663 7.207801e-01 7.102770e-01
+                coef.var      0.391857702 7.501022e-01 7.273672e-01
+                skewness     -0.003155393 1.082811e+00 1.007813e+00
+                skew.2SE     -0.018353763 3.611574e+00 2.309035e+00
+                kurtosis     -0.423991408 7.554615e-01 5.945454e-01
+                kurt.2SE     -1.234611514 1.264508e+00 6.862946e-01
+                normtest.W    0.995907247 9.083185e-01 9.077513e-01
+                normtest.p    0.031846386 1.281495e-11 3.804334e-07
+                Output 5.2
+
+                   The stat.desc() function produces skew.2SE and kurt.2SE, which are the skew and kur-
+                tosis value divided by 2 standard errors. Remember that z is significant if it is greater than
+                2 (well, 1.96), therefore this statistic is simply the equations above in a slightly different
+                format. We have said that if the skew divided by its standard error is greater than 2 then it
+                is significant (at p < .05), which is the same as saying that if the skew divided by 2 times
+                the standard error is greater than 1 then it is significant (at p < .05). In other words, if
+                skew.2SE or kurt.2SE are greater than 1 (ignoring the plus or minus sign) then you have
+                significant skew/kurtosis (at p < .05); values greater than 1.29 indicate significance at p
+                < .01, and above 1.65 indicate significance at p < .001. However, as I have just said, you
+                would only use this criterion in fairly small samples so you need to interpret these values
+                of skew.2SE or kurt.2SE cautiously.
+                   For the hygiene scores, the values of skew.2SE are -0.018, 3.612, and 2.309 for days 1,
+                2 and 3 respectively, indicating significant skew on days 2 and 3; the values of kurt.2SE
+                are -1.235, 1.265, and 0.686, indicating significant kurtosis on days 1 and 2, but not day
+                3. However, bear in mind what I just said about large samples because our sample size is
+                pretty big so the histograms are better indicators of the shape of the distribution.
+                   The output of stat.desc() also gives us the Shapiro–Wilk test of normality, which we look
+                at in some detail in section 5.6. For the time being, just note that the test and its probability
+                value can be found in Output 5.2 labelled as normtest.W and normtest.p.
+
+
+
+
+05-Field_R-4368-Ch-05.indd 175                                                                                      29/02/2012 5:54:01 PM
+

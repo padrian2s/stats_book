@@ -1,0 +1,48 @@
+     390                                                                                        D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+        FIGURE 9.6
+        The dependent
+        t-test using R
+        Commander
+
+
+
+
+                                 9.6.3.4. Exploring data and testing assumptions 1
+                                 We’ve explored these data already in section 9.5.2.4. I’ll just remind you that with the data
+                                 in this format you can get descriptive statistics by executing the following command:
+                                 stat.desc(spiderWide, basic = FALSE, norm = TRUE)
+
+                                 We talked about the assumption of normality in Chapter 5 and discovered that parametric
+                                 tests (like the dependent t-test) assume that the sampling distribution is normal. This should
+                                 be true in large samples, but in small samples people often check the normality of their data
+                                 because if the data themselves are normal then the sampling distribution is likely to be also.
+                                 With the dependent t-test we analyse the differences between scores because we’re inter-
+                                 ested in the sampling distribution of these differences (not the raw data). Therefore, if you
+                                 want to test for normality before a dependent t-test then what you should do is compute
+                                 the differences between scores, and then check if this new variable is normally distributed
+                                 (or use a big sample and not worry about normality). It is possible to have two measures
+                                 that are highly non-normal that produce beautifully distributed differences.
+
+
+
+                                                            SELF-TEST
+
+                                                            ü Using the spiderWide.dat data, compute the
+                                                              differences between the picture and real condition
+                                                              and check the assumption of normality for these
+                                                              differences.
+
+
+
+
+                                 9.6.3.5. The dependent t-test using R 1
+                                 To do a dependent t-test we again use the function t.test() but this time include the option
+                                 paired = TRUE. In section 9.5.2.5 we saw that the form of the command depends on the
+
+
+
+
+09-Field_R-4368-Ch-09.indd 390                                                                                                               28/02/2012 6:05:25 PM
+

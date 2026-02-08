@@ -1,0 +1,48 @@
+<div class="page-content">
+  <h2>Pachete R, functii si termeni cheie - Capitolul 11</h2>
+  <p>Pagina listeaza pachetele R, functiile utilizate si termenii cheie din Capitolul 11 (ANCOVA).</p>
+
+  <div class="highlight-box">
+    <strong>Pachete R utilizate</strong>: car, compute.es, effects, ggplot2, multcomp, pastecs, WRS.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Functii R utilizate</strong>:
+    ancboot(), ancova() - ANCOVA robusta;
+    Anova() - sume de patrate Tip II/III;
+    aov(), lm() - modele ANOVA/regresie;
+    by(), stat.desc() - descriptive pe grupuri;
+    confint() - intervale de incredere;
+    contrasts() - setarea contrastelor;
+    drop1() - Tip III alternativ;
+    effect() - medii ajustate;
+    factor() - conversia in variabila categorica;
+    glht() - teste post hoc;
+    leveneTest() - omogenitatea variantelor;
+    mes() - marimi de efect;
+    plot() - grafice diagnostice;
+    subset() - selectia datelor;
+    summary(), summary.lm() - rezumate model;
+    update() - actualizarea modelului.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Termeni cheie</strong>: Medie ajustata (adjusted mean), ANCOVA (analiza de covarianta), Covariabila (covariate), Omogenitatea pantelor de regresie (homogeneity of regression slopes), Eta patrat partial (partial eta^2), Partierea (partialling out).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Capitolul 11 a introdus ANCOVA ca extensie a ANOVA prin includerea variabilelor continue (covariabile). Functia cheie noua este effect() din pachetul effects, care calculeaza mediile ajustate (marginale). Anova() din car este esentiala pentru sumele de patrate Tip III. Pachetul WRS ofera alternative robuste.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Distinctia dintre "adjusted mean" si media obisnuita este fundamentala in ANCOVA. Mediile ajustate elimina influenta covariabilei si ofera o estimare mai corecta a efectului tratamentului. Ele trebuie raportate in locul mediilor brute.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>Lista de functii serveste ca referinta rapida pentru implementarea ANCOVA in R. Functiile cele mai importante de retinut: aov() pentru model, Anova(type="III") pentru teste, effect() pentru medii ajustate, glht() pentru post hoc, contrasts() pentru contraste ortogonale.</p>
+    </div>
+  </div>
+</div>

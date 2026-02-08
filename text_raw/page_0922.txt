@@ -1,0 +1,58 @@
+                CHAPTER 1 9 M U L T I L E V E L L I N E A R M O D E L S                                                                    887
+
+
+                (which we select to be fixed). Therefore, our final model can be described as in the equa-
+                tion below (note that all that has changed is that there are two new predictors):
+
+                    QoL Afterij = b0 j + b1 j Surgery ij + b2 QoL Before Surgery ij + b3Reason ij
+                                       + b4 (Re ason × Surgery)ij + εij
+                                 b0 j = b0 + u0 j                                                                (19.1)
+                                 b1 j = b1 + u1 j
+
+                  To set up this model in R is very easy; it just requires some minor changes to the code.
+                First, we’ll add in the effect of Reason. To do this we create a new model, which I have
+                called addReason, and we set it up in exactly the same way as before, except that we add
+                Reason to the model. So, our model changes from Post_QoL~Surgery + Base_QoL to
+                Post_QoL~Surgery + Base_QoL + Reason. It’s as simple as that. In fact, it can be even sim-
+                pler if you use the update function (see R’s Souls’ Tip 19.3).
+                addReason<-lme(Post_QoL ~ Surgery + Base_QoL + Reason, data = surgeryData,
+                random = ~Surgery|Clinic, method = "ML")
+                  As we’ve seen before, to add an interaction term we use a colon (i.e., Surgery:Reason). I
+                have called this model finalModel and we specify it exactly the same as the previous model
+                except that we add in the interaction term. Again, we could simplify this process by using
+                the update function (see R’s Souls’ Tip 19.3).
+                finalModel<-lme(Post_QoL ~ Surgery + Base_QoL + Reason + Surgery:Reason, data =
+                surgeryData, random = ~Surgery|Clinic, method = "ML")
+
+
+
+
+                                     R ’ s S o u l s ’ T i p 1 9.3        The update function 3
+
+
+                    Throughout the first example in this chapter I have built the models up piece by piece because I think it’s useful
+                    to see how the code relates to the equation that describes the model. However, as we have seen before (see R’s
+                    Souls’ Tip 7.2) the update() function is a quicker way to add new things to old models. Let’s start with the random
+                    slopes example from the main text. Our model is as follows:
+                    addRandomSlope<-lme(Post_QoL ~ Surgery + Base_QoL, data = surgeryData, random =
+                    ~Surgery|Clinic, method = "ML")
+                    In the text, we added the variable Reason to this model, using the longhand method:
+                    addReason<-lme(Post_QoL ~ Surgery + Base_QoL + Reason, data = surgeryData, random =
+                    ~Surgery|Clinic, method = "ML")
+                    Using the update() function we can do the same thing in much less text:
+                    addReason<-update(addRandomSlope, .~. + Reason)
+                    This function, like the longhand one, creates a new model called addReason, and it does this by updating an existing
+                    model. The first part of the parenthesis tells R that we want to update the model called addRandomSlope; the .~. +
+                    Reason tells R to keep the outcome variable and all of the previous predictors and to add Reason as a predictor.
+                        Similarly, having created the model addReason, we can update this model to include the Surgery × Reason
+                    interaction (as we did in the main text). We can again use the update function as follows:
+                    finalModel<-update(addReason, .~. + Reason:Surgery)
+                    This command creates a new model called finalModel. Note that we have specified addReason in the update()
+                    function because we want to update the model that includes Reason as a predictor, and have added the interac-
+                    tion term typing + Reason:Surgery.
+
+
+
+
+19-Field_R-4368-Ch-19.indd 887                                                                                                    29/02/2012 6:00:40 PM
+

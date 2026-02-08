@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Examinarea reziduurilor standardizate mari</h2>
+  <p>Pagina arată cum se identifică cazurile cu reziduuri standardizate mari folosind operatori logici în R. Se creează o variabilă logică large.residual și se numără cazurile problematice.</p>
+
+  <div class="highlight-box">
+    <strong>Cod R:</strong> album2$large.residual &lt;- album2$standardized.residuals > 2 | album2$standardized.residuals &lt; -2. Operatorul | înseamnă „sau". sum(album2$large.residual) returnează 12 (6% din 200).
+  </div>
+  <div class="highlight-box">
+    <strong>Interpretare:</strong> 12 cazuri (6%) au reziduuri standardizate peste |2| — ușor peste pragul de 5%, dar acceptabil. Doar 2 cazuri (1%) depășesc |2.5| — exact 1% așteptat. Un singur caz (169) depășește |3| — necesită investigare.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>R tratează TRUE ca 1 și FALSE ca 0, permițând numărarea cu sum(). Se pot filtra cazurile problematice cu album2[album2$large.residual, c(variabile)]. 12 din 200 cazuri (6%) au reziduuri mari — ușor peste 5% dar în limite acceptabile.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Logica R este elegantă: expresia > 2 | < -2 creează un vector logic; sum() îl numără; subsetting cu [condiție, coloane] afișează detaliile. Pragurile succesive (5% peste |2|, 1% peste |2.5|, |3| = outlier) oferă o evaluare graduală a calității modelului.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Creați variabile logice pentru diferite praguri de reziduuri. Examinați cazurile individuale care depășesc |3| — pot indica erori de date, populații diferite sau predictori lipsă. Documentați ce ați găsit și ce ați decis despre aceste cazuri.</p>
+    </div>
+  </div>
+</div>

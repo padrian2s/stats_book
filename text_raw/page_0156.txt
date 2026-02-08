@@ -1,0 +1,59 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                       121
+
+
+
+                4.3. Packages used in this chapter 1
+                The basic version of R comes with a plot() function, which can create a wide variety of
+                graphs (type ?plot in the command line for details) and the lattice() package is also helpful.
+                However, throughout this chapter I use Hadley Wickham’s ggplot2 package (Wickham,
+                2009). I have chosen to focus on this package because I like it. I wouldn’t take it out for
+                a romantic meal, but I do get genuinely quite excited by some of the stuff it can do. Just
+                to be very clear about this, it’s a very different kind of excitement than that evoked by a
+                romantic meal with my wife.
+                   The ggplot2 package excites me because it is a wonderfully versatile tool. It takes a bit of
+                time to master it (I still haven’t really got to grips with the finer points of it), but once you
+                have, it gives you an extremely flexible framework for displaying and annotating data. The
+                second great thing about ggplot2 is it is based on Tufte’s recommendations about displaying
+                data and Wilkinson’s grammar of graphics (Wilkinson, 2005). Therefore, with basically no
+                editing we can create Tufte-pleasing graphs. You can install ggplot2 by executing the fol-
+                lowing command:
+                install.packages("ggplot2")
+
+                You then need to activate it by executing the command:
+                library(ggplot2)
+
+
+
+
+                4.4. Introducing ggplot2 1
+                There are two ways to plot graphs with ggplot2: (1) do a quick plot using the qplot() func-
+                tion; and (2) build a plot layer by layer using the ggplot() function. Undoubtedly the qplot()
+                function will get you started quicker; however, the ggplot() function offers greater versatil-
+                ity so that is the function that I will use throughout the chapter. I like a challenge.
+                   There are several concepts to grasp that help you to understand how ggplot2 builds
+                graphs. Personally, I find some of the terminology a bit confusing so I apologize if occasion-
+                ally I use different terms than those you might find in the ggplot2 documentation.
+
+
+
+                  4.4.1.   The anatomy of a plot 1
+                A graph is made up of a series of layers. You can think of a layer as a plastic transparency
+                with something printed on it. That ‘something’ could be text, data points, lines, bars, pic-
+                tures of chickens, or pretty much whatever you like. To make a final image, these transpar-
+                encies are placed on top of each other. Figure 4.5 illustrates this process: imagine you begin
+                with a transparent sheet that has the axes of the graph drawn on it. On a second transpar-
+                ent sheet you have bars representing different mean scores. On a third transparency you
+                have drawn error bars associated with each of the means. To make the final graph, you put
+                these three layers together: you start with the axes, lay the bars on top of that, and finally
+                lay the error bars on top of that. The end result is an error bar graph. You can extend the
+                idea of layers beyond the figure: you could imagine having a layer that contains labels for
+                the axes, or a title, and again, you simply lay these on top of the existing image to add more
+                features to the graph.
+                   As can be seen in Figure 4.5, each layer contains visual objects such as bars, data points,
+                text and so on. Visual elements are known as geoms (short for ‘geometric objects’) in
+
+
+
+
+04-Field_R-4368-Ch-04.indd 121                                                                                      28/02/2012 8:06:10 PM
+

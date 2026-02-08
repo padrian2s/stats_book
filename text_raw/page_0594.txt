@@ -1,0 +1,60 @@
+                CHAPTER 1 3 R E P E AT E D - M E A S U R E S D E S I G N S ( G L M 4 )                                         559
+
+
+                   The degrees of freedom for each person are n − 1 (i.e., the number of conditions minus 1).
+                To get the total degrees of freedom we add the dfs for all participants. So, with eight participants
+                (celebrities) and four conditions (i.e., n = 4), there are 3 degrees of freedom for each celebrity
+                and 8 × 3 = 24 degrees of freedom in total.
+
+
+
+
+                  13.3.3.   The model sum of squares (SSM) 2
+                So far, we know that the total amount of variation within the data is 253.58 units. We
+                also know that 236.50 of those units are explained by the variance created by individuals’
+                (celebrities’) performances under different conditions. Now some of this variation is the
+                result of our experimental manipulation and some of this variation is simply random fluc-
+                tuation. The next step is to work out how much variance is explained by our manipulation
+                and how much is not.
+                   In independent ANOVA, we worked out how much variation could be explained by our
+                experiment (the model SS) by looking at the means for each group and comparing these
+                to the overall mean. So, we measured the variance resulting from the differences between
+                group means and the overall mean (see equation (10.5)). We do exactly the same thing with
+                a repeated-measures design. First we calculate the mean for each level of the independent
+                variable (in this case the mean time to retch for each food) and compare these values to the
+                overall mean of all foods.
+                   So, we calculate this SS in the same way as for independent ANOVA:
+
+                    1 Calculate the difference between the mean of each group and the grand mean.
+                    2 Square each of these differences.
+                    3 Multiply each result by the number of participants that contribute to that
+                      mean (ni).
+                    4 Add the values for each group together:
+
+                                 k
+                    SSM = ∑ nk ( xk − xgrand )2
+                             n =1
+
+
+
+                   Using the means from the bushtucker data (see Table 13.2), we can calculate SSM as follows:
+
+
+                    SSM = 8(8.13 − 5.56)2 + 8(4.25 − 5.56)2 + 8(4.13 − 5.56)2 + 8(5.75 − 5.56)2
+                           = 8(2.57)2 + 8(−1.31)2 + 8(−1.44)2 + 8(0.19)2
+                           = 83.13
+
+                  For SSM, the degrees of freedom (dfM) are again one less than the number of things used
+                to calculate the sum of squares. For the model sums of squares we calculated the sum of
+                squared errors between the four means and the grand mean. Hence, we used four things
+                to calculate these sums of squares. Therefore, the degrees of freedom will be 3. So, as with
+                independent ANOVA the model degrees of freedom are always the number of conditions
+                (k) minus 1:
+
+                    dfM = k − 1 = 3
+
+
+
+
+13-Field_R-4368-Ch-13.indd 559                                                                                         29/02/2012 5:50:52 PM
+

@@ -1,0 +1,74 @@
+                CHAPTER 7 R E G R E SS I O N                                                                                                      249
+
+
+                                                                                                                                  FIGURE 7.3
+                                                 40                                                              −
+                                                                                                                                  This graph
+                                                                                                             −                    shows a
+                                                                                                         −                        scatterplot of
+                                                                                           +    +
+                                                                                                    −                             some data with a
+                                                 30
+                                                                                                                                  line representing
+                                                                                       +                                          the general trend.
+                                                                               +
+
+
+
+                                 Anxiety (GSR)
+                                                                                                                                  The vertical
+                                                                                                                                  lines (dotted)
+                                                 20
+                                                                                                                                  represent the
+                                                                  +                −
+                                                                                                                                  differences
+                                                                          −                                                       (or residuals)
+                                                                      −
+                                                                                                                                  between the line
+                                                 10
+                                                          +   −                                                                   and the actual
+                                                          −                                                                       data
+
+
+                                                  0
+                                                      0       5               10           15           20           25
+                                                                              Size of Spider
+
+
+
+
+                line that has the lowest sum of squared differences (i.e., the line that best represents the
+                observed data). How exactly it does this is by using a mathematical technique for finding
+                maxima and minima and this technique is used to find the line that minimizes the sum of
+                squared differences. I don’t really know much more about it than that to be honest, so I
+                tend to think of the process as a little bearded wizard called Nephwick the Line Finder who
+                just magically finds lines of best fit. Yes, he lives inside your computer. The end result is
+                that Nephwick estimates the value of the slope and intercept of the ‘line of best fit’ for you.
+                We tend to call this line of best fit a regression line (or more generally a regression model).
+
+
+
+                  7.2.3.  Assessing the goodness of fit: sums of squares,
+                           R and R 2 1
+                Once Nephwick the Line Finder has found the line of best fit it is important that we assess
+                how well this line fits the actual data (we assess the goodness of fit of the model). We do this
+                because even though this line is the best one available, it can still be a lousy fit to the data.
+                In section 2.4.2 we saw that one measure of the adequacy of a model is the sum of squared
+                differences (or more generally we assess models using equation (7.3) below). If we want to
+                assess the line of best fit, we need to compare it against something, and the thing we choose
+                is the most basic model we can find. So we use equation (7.3) to calculate the fit of the most
+                basic model, and then the fit of the best model (the line of best fit), and basically if the best
+                model is any good then it should fit the data significantly better than our basic model:
+
+                   deviation = ∑(observed - model)2                                                                       (7.3)
+
+                  This is all quite abstract so let’s look at an example. Imagine that I was interested in
+                predicting physical and downloaded album sales (Y) from the amount of money spent
+                advertising that album (X). One day my boss came in to my office and said ‘Andy, I know
+                you wanted to be a rock star and you’ve ended up working as my stats-monkey, but how
+
+
+
+
+07-Field_R-4368-Ch-07.indd 249                                                                                                            29/02/2012 5:55:15 PM
+

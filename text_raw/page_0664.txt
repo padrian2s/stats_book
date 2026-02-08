@@ -1,0 +1,68 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                629
+
+
+                                                                                                                 FIGURE 14.7
+                                                   100
+                                                                                                                 Graph of the
+                                                                                                                 interaction
+                                                                                                                 between charisma
+                                                                                                                 and gender
+                                                       80
+
+
+
+
+                                 Mean Rating of Date
+                                                       60
+                                                                                               Gender
+
+                                                                                                 Female
+                                                                                                 Male
+                                                       40
+
+
+
+
+                                                       20
+
+
+
+
+                                                        0
+
+                                                            Charismatic   Average    Dullard
+                                                                          Charisma
+
+
+
+                for men. Although both males’ and females’ interest decreases as charisma decreases, this
+                decrease is more pronounced for females. This interaction can be clarified using the con-
+                trasts in Output 14.4. However, we wouldn’t normally interpret this interaction because
+                the significant higher-order three-way interaction supersedes it.
+
+
+
+                14.6.7.1. Personality × gender interaction 1: high vs. some
+                charisma, male vs. female 2
+                The first contrast for this interaction term (HighvsAv:gender) looks at high charisma com-
+                pared to average charisma, comparing male and female scores. This contrast is significant,
+                b = −8.5, t(108) = −2.50, p = .014. This result tells us that the increased interest in highly
+                charismatic dates compared to averagely charismatic dates found for women is significantly
+                more than for men. So, in Figure 14.7 the slope of the black line (women) between the
+                charismatic dates and dates with average charisma is steeper than the equivalent blue line
+                (men). We can conclude that the preferences for very charismatic dates, compared to aver-
+                agely charismatic dates, are significantly greater for females than males.
+
+
+
+                14.6.7.2. Personality × gender interaction 2:
+                dullard vs. some charisma, male vs. female 2
+                The second contrast for this interaction term (DullvsAv:gender) looks at differences in male
+                and female ratings of dullards compared to dates with average charisma. This contrast is
+                not significant, b = −2.1, t(108) = −0.62, p = .538. This result tells us that the decreased
+
+
+
+
+14-Field_R-4368-Ch-14.indd 629                                                                                         28/02/2012 3:44:19 PM
+

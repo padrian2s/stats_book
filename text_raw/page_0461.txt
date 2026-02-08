@@ -1,0 +1,63 @@
+     426                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                                   There is nothing intrinsically wrong with performing non-orthogonal
+             Are non-orthogonal
+            contrasts legitimate?               contrasts. However, if you choose to perform this type of contrast you must
+                                                be very careful about how you interpret the results. With non-orthogonal
+                                                contrasts, the comparisons you do are related and so the resulting test sta-
+                                                tistics and p-values will be correlated to some extent. For this reason you
+                                                should use a more conservative probability level to accept that a given con-
+                                                trast is statistically meaningful (see section 10.5).
+
+
+
+
+                                  10.4.4.   Standard contrasts 2
+                                 Although under most circumstances you will design your own contrasts, there are special
+                                 contrasts that have been designed to compare certain situations. Some of these contrasts
+                                 are orthogonal, whereas others are non-orthogonal.
+                                    Table 10.6 shows the contrasts that are available in R using the contrasts() function. This
+                                 function is used to code any categorical variable and the resulting codings can be used in
+                                 pretty much any linear model (ANOVA, regression, logistic regression, etc.). Although
+                                 the exact codings are not provided in Table 10.6, examples of the comparisons done in a
+                                 three- and four-group situation are given (where the groups are labelled 1, 2, 3 and 1, 2,
+                                 3, 4, respectively). When you code variables R will treat the lowest-value code as group 1,
+                                 the next highest code as group 2, and so on. Therefore, depending on which comparisons
+                                 you want to make you should code your grouping variable appropriately (and then use
+                                 Table 10.6 as a guide to which comparisons R will carry out). One thing that clever readers
+                                 might notice about the contrasts in Table 10.6 is that some are orthogonal (i.e., Helmert
+                                 contrasts) while others are non-orthogonal (e.g., treatment). You might also notice that the
+                                 comparisons calculated using treatment contrasts are the same as those given by using the
+                                 dummy variable coding described in Table 10.2).
+
+
+
+                                 Table 10.6   Standard contrasts available in R
+
+                                                                                                       Three                         Four
+                                  Name         Definition                           Contrast          Groups                        Groups
+                                  Dummy        The default is dummy coding             1             1     vs.      2           1     vs.     2
+                                  (default)    in which each category is               2             1     vs.      3           1     vs.     3
+                                               compared to the first category
+                                                                                       3                                        1     vs.     4
+                                  contr.      Each category is compared                1             2     vs.      1           2     vs.     1
+                                  treatment() to a                                     2             2     vs.      3           2     vs.     3
+                                               user-defined baseline category
+                                                                                       3                                        2     vs.     4
+                                               (in this case I chose the
+                                               second category)
+                                  contr.       Each category is compared               1             1     vs.      3           1     vs.     4
+                                  SAS()        to the                                  2             2     vs.      3           2     vs.     4
+                                               last category
+                                                                                       3                                        3     vs.     4
+                                  contr.       Each category (except the last) is      1             1     vs. (2, 3)           1     vs. (2, 3,
+                                  helmert()    compared to the mean effect of                                                               4)
+                                               all subsequent categories               2             2     vs.      3           2     vs. (3, 4)
+                                                                                       3                                        3     vs.     4
+
+
+
+
+10-Field_R-4368-Ch-10.indd 426                                                                                                                    29/02/2012 6:16:47 PM
+

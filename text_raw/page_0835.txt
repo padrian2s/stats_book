@@ -1,0 +1,58 @@
+     800                                                                                         D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                               at Output 17.10 and you’ll see that item 3 has a negative factor loading).
+                    Eek! My alpha is           However, in reliability analysis these reverse-scored items do make a differ-
+                      negative: is             ence. To see why, think about the equation for Cronbach’s α. In this equa-
+                     that correct?             tion, the top half incorporates the average covariance between items. If an
+                                               item is reverse-phrased then it will have a negative relationship with other
+                                               items, hence the covariances between this item and other items will be nega-
+                                               tive. The average covariance is obviously the sum of covariances divided
+                                               by the number of covariances, and by including a bunch of negative values
+                                               we reduce the sum of covariances, and hence we also reduce Cronbach’s α,
+                                               because the top half of the equation gets smaller. In extreme cases, it is even
+                                               possible to get a negative value for Cronbach’s α, simply because the magni-
+                                               tude of negative covariances is bigger than the magnitude of positive ones.
+                                 A negative Cronbach’s α doesn’t make much sense, but it does happen, and if it does, ask
+                                 yourself whether you included any reverse-phrased items.
+
+
+
+                                  17.8.3.   Reliability analysis with R Commander 1
+                                 As with factor analysis, it’s possible to use R Commander to obtain reliability estimates.
+                                 However, the procedure is not as flexible as the alpha() function in the psych package, so
+                                 that’s the one we use.
+
+
+
+                                  17.8.4.   Reliability analysis using R 2
+                                 Let’s test the reliability of the RAQ using the data in RAQ.dat. Remember also that I said
+                                 we should conduct reliability analysis on any subscales individually. If we use the results
+                                 from our orthogonal rotation (look back at), then we have four subscales:
+
+                                    1 Subscale 1 (Fear of computers): items 6, 7, 10, 13, 14, 15, 18
+                                    2 Subscale 2 (Fear of statistics): items 1, 3, 4, 5, 12, 16, 20, 21
+                                    3 Subscale 3 (Fear of mathematics): items 8, 11, 17
+                                    4 Subscale 4 (Peer evaluation): items 2, 9, 19, 22, 23
+
+                                 (Don’t forget that question 3 has a negative sign; we’ll need to remember to deal with that.)
+                                 First, we’ll create four new data sets, containing the subscales for the items. We don’t need
+                                 to do that, but it saves a lot of typing later on. We can create these data sets by simply select-
+                                 ing the appropriate columns of the full dataframe (raqData) as described in section 3.9.1.
+                                 computerFear<-raqData[, c(6, 7, 10, 13, 14, 15, 18)]
+                                 statisticsFear <- raqData[, c(1, 3, 4, 5, 12, 16, 20, 21)]
+                                 mathFear <- raqData[, c(8, 11, 17)]
+                                 peerEvaluation <- raqData[, c(2, 9, 19, 22, 23)]
+
+                                 This command takes the raqData dataframe and retains all of the rows (hence no com-
+                                 mand before the comma), and any columns specified in the c() function after the comma.
+                                 For example, the first command creates an object called computerFear that contains only
+                                 columns 6, 7, 10, 13, 14, 15, and 18 of the dataframe raqData.
+                                   Reliability analysis is done with the alpha() function, which is found in the psych pack-
+                                 age. You might have a problem here, because there is also a function in ggplot2 called alpha,
+
+
+
+
+17-Field_R-4368-Ch-17.indd 800                                                                                                                29/02/2012 5:59:11 PM
+

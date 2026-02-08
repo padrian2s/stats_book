@@ -1,0 +1,58 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                  329
+
+
+                name for the model we are going to estimate; I’ve called it eelModel.1. Next, we need to
+                create the formula that described the model. The formula consists of an outcome variable,
+                which should be a dichotomous factor variable for logistic regression. In our case, the vari-
+                able is Cured. (Notice that R Commander has labelled the variable as a factor in the list of
+                variables.) First double-click on Cured, which will move it to box under the label Model
+                Formula: (which is where the cursor would be). Having specified the outcome variable, the
+                cursor will hop into the box to the right, which is where we want to put any predictors.
+                There are several buttons above this box that make it easy for us to add useful things like
+                ‘+’ (to add predictors), or ‘*’ (for interaction terms) or even brackets. We can build the
+                predictors up by double-clicking on them in the list of variables and adding appropriate
+                symbols. In model 1 we want only Intervention as a predictor, so double-click on this vari-
+                able in the list (the completed box should look like the left-hand box in Figure 8.6).
+                   When we use a generalized linear model we need to specify a family and link function. The
+                family relates to the type of distribution that we assume; for example, if we choose Gaussian,
+                that means we are assuming a normal distribution. We would choose this for linear regres-
+                sion. For logistic regression we choose binomial. We also need to choose a link function – for
+                logistic regression, we choose the logit. R Commander helpfully selects these by default.
+                   We generate the second model in much the same way. In the box labelled Enter name for
+                model: enter a name for the model; I’ve called it eelModel.2. Next, double-click on Cured,
+                to move it to the left-hand box under the label Model Formula: (which is where the cursor
+                would be). Then to specify the predictors, double-click on Intervention to move it to the
+                right-hand box under the label Model Formula:, then type ‘+’ or click on , then double-
+                click on Duration in the list to move it to the formula box. The finished dialog box should
+                look like the right-hand dialog box in box in Figure 8.6.
+
+
+
+                  8.6.3.   Basic logistic regression analysis using R 2
+                To do logistic regression, we use the glm() function. The glm() function is very similar to
+                the lm() function that we saw in Chapter 7. While lm stands for ‘linear model’, glm stands
+                for ‘generalized linear model’ – that is, the basic linear model that has been generalized to
+                other sorts of situations. The general form of this function is:
+                newModel<-glm(outcome ~ predictor(s), data = dataFrame, family = name of a
+                distribution, na.action = an action)
+
+                in which:
+
+                    MM   newModel is an object created that contains information about the model. We can get
+                         summary statistics for this model by executing summary(newModel).
+                    MM   outcome is the variable that you’re trying to predict, also known as the dependent
+                         variable. In this example it will be the variable Cured.
+                    MM   predictor(s) lists the variable or variables from which you’re trying to predict the out-
+                         come variable. In this example it will be the variables Cured and Duration.
+                    MM   dataFrame is the name of the dataframe from which your outcome and predictor
+                         variables come.
+                    MM   family is the name of a distribution (e.g., Gaussian, binomial, poisson, gamma).
+                    MM   na.action is an optional command. If you have complete data (as we have here) you
+                         can ignore it, but if you have missing values (i.e., NAs in the dataframe) then it can
+                         be useful – see R’s Souls’ Tip 7.1).
+
+
+
+
+08-Field_R-4368-Ch-08.indd 329                                                                                       29/02/2012 6:18:04 PM
+

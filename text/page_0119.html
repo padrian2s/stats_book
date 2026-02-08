@@ -1,0 +1,24 @@
+<div class="page-content">
+  <h2>Capitolul 3: Organizarea datelor - exemplu si formatul long (continuare Sectiunea 3.5.4)</h2>
+  <p>Continuarea organizarii datelor: exemplul unui experiment cu doua conditii. In formatul wide, fiecare conditie are propria coloana. Exista si formatul long (lung) in care fiecare masurare este pe un rand separat, cu o coloana care indica conditia.</p>
+
+  <div class="highlight-box">
+    <strong>Formatul wide vs. long</strong>: Wide: un rand per participant, coloane separate pentru fiecare conditie. Long: un rand per observatie, cu coloane pentru participant, conditie si valoare. R poate necesita oricare format, depinzand de functia folosita.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Alegerea formatului depinde de tipul analizei. Multe functii R si ggplot2 prefera formatul long. ANOVA cu masurari repetate in R poate necesita formatul long. Capitolul 5 va detalia restructurarea datelor.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Formatul long are avantajul de a fi mai flexibil: fiecare observatie este explicita si independenta. Formatul wide este mai compact si mai usor de vizualizat pentru seturi mici de date.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tidyverse: pivot_longer(data, cols, names_to, values_to) converteste de la wide la long. pivot_wider(data, names_from, values_from) converteste de la long la wide. Aceste functii inlocuiesc gather() si spread() mai vechi.</p>
+    </div>
+  </div>
+</div>

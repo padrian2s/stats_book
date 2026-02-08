@@ -1,0 +1,26 @@
+                CHAPTER 4 E X P L O R I N G D ATA W I T H G R A P H S                                                              165
+
+
+                Wright, D. B., & Williams, S. (2003). Producing bad results sections. The Psychologist, 16, 646–648.
+                  (This is a very accessible article on how to present data. Dan usually has this article on his website
+                  so Google Dan Wright to find where his web pages are located.)
+
+
+
+
+                Web resources:
+                http://junkcharts.typepad.com/ is an amusing look at bad graphs.
+                http://had.co.nz/ggplot2/ is the official ggplot2 website (and very useful it is, too).
+
+
+
+
+                Interesting real research
+                Fesmire, F. M. (1988). Termination of intractable hiccups with digital rectal massage. Annals of
+                   Emergency Medicine, 17(8), 872.
+
+
+
+
+04-Field_R-4368-Ch-04.indd 165                                                                                             28/02/2012 8:06:40 PM
+

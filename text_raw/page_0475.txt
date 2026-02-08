@@ -1,0 +1,61 @@
+     440                                                                                                 D I S C O V E R I N G STAT I ST I C S U S I N G S PSS
+
+
+                                 interesting here is that we obtained a significant experimental effect, yet our error bar plot
+                                 indicated that no significant difference would be found. This contradiction illustrates how
+                                 the error bar chart can act only as a rough guide to the data.
+                                             Df Sum Sq Mean Sq F value Pr(>F)
+                                 dose         2 20.133 10.0667 5.1186 0.02469 *
+                                 Residuals   12 23.600 1.9667
+                                 ---
+                                 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+                                 Output 10.5
+
+
+
+
+                            R’s Souls’ Tip 10.1                      One- and two-tailed tests in ANOVA 2
+
+
+            A question I get asked a lot by students is ‘is the significance of the ANOVA one- or two-tailed, and if it’s two-tailed
+            can I divide by 2 to get the one-tailed value?’ The answer is that to do a one-tailed test you have to be making a
+            directional hypothesis (i.e., the mean for cats is greater than for dogs). ANOVA is a non-specific test, so it just tells
+            us generally whether there is a difference or not, and because there are several means you can’t possibly make
+            a directional hypothesis. As such, it’s invalid to halve the significance value.
+
+
+
+
+                                   The aov() function also automatically generates some plots that we can use to test the
+                                 assumptions. We can see these graphs by executing:
+                                 plot(viagraModel)
+
+                                 The results are in Figure 10.13. You will actually see four graphs, but the first two are the
+                                 most important for ANOVA. The first graph (on the left of the figure) can be used for test-
+                                 ing homogeneity of variance. We encountered this kind of plot in Chapter 7: essentially,
+                                 if it has a funnel shape then we’re in trouble. The plot we have shows points that are
+                                 equally spread for the three groups, which implies that variances are similar across groups
+                                 (which was also the conclusion reached by Levene’s test). The second plot (on the right)
+                                 is a Q-Q plot (see Chapter 5), which tells us something about the normality of residuals in
+                                 the model. We want our residuals to be normally distributed, which means that the dots
+                                 on the graph should cling lovingly to the diagonal line. Ours look like they have had a bit
+                                 of an argument with the diagonal line, which suggests that we may not be able to assume
+                                 normality of errors and should perhaps use a robust version of ANOVA instead (which will
+                                 be explained sooner than you might like).
+
+
+                                 10.6.6.2. When variances are not equal across groups 2
+                                 If Levene’s test is significant then it is reasonable to assume that population variances are
+                                 different across groups.8 In this case, if our distributions are as they should be, we can apply
+
+                                 8
+                                  It’s worth reminding you that any significance test depends on sample size: in small samples there won’t be
+                                 power to detect differences across groups, and in large samples even small differences in variances might be
+                                 deemed significant. As such, don’t place too much weight on Levene’s test if it’s non-significant in a small sample,
+                                 or significant in a large sample.
+
+
+
+
+10-Field_R-4368-Ch-10.indd 440                                                                                                                            29/02/2012 6:17:03 PM
+

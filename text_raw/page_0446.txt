@@ -1,0 +1,62 @@
+                CHAPTER 1 0 C O M PA R I N G S E V E R A L M E A N S : A N O VA ( G L M 1 )                                   411
+
+
+
+                  10.2.8.   Mean squares 2
+                SSM tells us the total variation that the regression model (e.g., the experimental manip-
+                ulation) explains, and SSR tells us the total variation that is due to extraneous factors.
+                However, because both of these values are summed values they will be influenced by the
+                number of scores that were summed; for example, SSM used the sum of only 3 different
+                values (the group means) compared to SSR and SST, which used the sum of 12 and 15 val-
+                ues, respectively. To eliminate this bias we can calculate the average sum of squares (known
+                as the mean squares, MS), which is simply the sum of squares divided by the degrees of
+                freedom. The reason why we divide by the degrees of freedom rather than the number of
+                parameters used to calculate the SS is because we are trying to extrapolate to a population
+                and so some parameters within that populations will be held constant (this is the same rea-
+                son why we divide by N − 1 when calculating the variance; see Jane Superbrain Box 2.2).
+                So, for the Viagra data we find the following mean squares:
+
+                                 SSM 20.135
+                    MSM =            =      = 10.067
+                                 dfM   2
+                                 SSR 23.60
+                    MSR =            =     = 1.967
+                                 dfR   12
+
+                MSM represents the average amount of variation explained by the model (e.g., the system-
+                atic variation), whereas MSR is a gauge of the average amount of variation explained by
+                extraneous variables (the unsystematic variation).
+
+
+
+                  10.2.9.   The F -ratio 2
+                The F-ratio is a measure of the ratio of the variation explained by the model and the varia-
+                tion explained by unsystematic factors. In other words, it is the ratio of how good the
+                model is against how bad it is (how much error there is). It can be calculated by dividing
+                the model mean squares by the residual mean squares.
+
+                          MSM
+                    F=                                                                                      (10.8)
+                          MSR
+
+                  As with the independent t-test, the F-ratio is, therefore, a measure of the ratio of sys-
+                tematic variation to unsystematic variation. In experimental research, it is the ratio of the
+                experimental effect to the individual differences in performance. An interesting point about
+                the F-ratio is that because it is the ratio of systematic variance to unsystematic variance, if its
+                value is less than 1 then it must, by definition, represent a non-significant effect. The reason
+                why this statement is true is because if the F-ratio is less than 1 it means that MSR is greater
+                than MSM, which in real terms means that there is more unsystematic than systematic vari-
+                ance. You can think of this in terms of the effect of natural differences in ability being greater
+                than differences brought about by the experiment. In this scenario, we can, therefore, be
+                sure that our experimental manipulation has been unsuccessful (because it has brought
+                about less change than if we left our participants alone!). For the Viagra data, the F-ratio is:
+
+                          MSM 10.067
+                    F=        =       = 5.12
+                          MSR   1.967
+
+
+
+
+10-Field_R-4368-Ch-10.indd 411                                                                                        29/02/2012 6:16:35 PM
+

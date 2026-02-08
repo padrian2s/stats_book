@@ -1,0 +1,61 @@
+      332                                                                                          D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 variables associated with it. Two of these are the deviance and null.deviance. By subtracting
+                                 the deviance from the null deviance we can find the improvement, which gives us a chi-
+                                 square statistic. We can reference these variables the same as any other: by appending the
+                                 variable name to the model using dollar sign. To calculate this value execute:
+                                 modelChi <- eelModel.1$null.deviance - eelModel.1$deviance
+
+                                 This creates a value called modelChi that is the deviance for the model eelModel.1 sub-
+                                 tracted from the null deviance from the same model. We can see the value by executing:
+                                 modelChi
+                                 [1] 9.926201
+                                   As you can see, this value corresponds to the one we calculated by hand (allowing for
+                                 differences in rounding). Similarly, the degrees of freedom for the model are stored in the
+                                 variable df.residual and for the null model are stored as df.null. These are the values of 111
+                                 and 112 in Output 8.1. We can compute the degrees of freedom associated with the chi-
+                                 square statistic that we just computed by subtracting the degrees of freedom exactly as we
+                                 did for the deviance values. Execute:
+                                 chidf <- eelModel.1$df.null - eelModel.1$df.residual
+
+                                 This creates a value called chidf that is the degrees of freedom for the model eelModel.1 sub-
+                                 tracted from the degrees of freedom for the null model. We can see the value by executing:
+                                 chidf
+                                 [1] 1
+                                 As you can see, the change in degrees of freedom is 1, which reflects the fact that we have
+                                 only one variable in the model.
+                                    To calculate the probability associated with this chi-square statistic we can use the pchisq()
+                                 function. This function needs two things: the value of chi-square (which we have just computed
+                                 as modelChi) and the degrees of freedom (which we have just computed as chidf). The prob-
+                                 ability we want is 1 minus the value of the pchisq() function, which we can obtain by executing:
+                                 chisq.prob <- 1 - pchisq(modelChi, chidf)
+
+                                 This command creates an object called chisq.prob, which is 1 minus the result of the pchisq()
+                                 function (note that we have placed the variables containing of the chi-square statistic and
+                                 its degrees of freedom directly into this function). To see the value we execute:
+                                 chisq.prob
+
+                                 [1] 0.001629425
+
+                                 In other words, the p-value is .002 (rounded to three decimal places); because this prob-
+                                 ability is less than .05, we can reject the null hypothesis that the model is not better than
+                                 chance at predicting the outcome. This value is the likelihood ratio p-value of the model
+                                 because we only had one predictor in the model. We can report that including Intervention
+                                 produced a significant improvement in the fit of the model, χ2(1) = 9.93, p = .002.
+                                    Next, we consider the coefficients. This part is crucial because it tells us the estimates for the
+                                 coefficients for the predictors included in the model. This section of the output gives us the
+                                 coefficients and statistics for the variables that have been included in the model at this point
+                                 (namely Intervention and the constant). The b-value is the same as the b-value in linear regres-
+                                 sion: they are the values that we need to replace in equation (8.4) to establish the probability
+                                 that a case falls into a certain category. We saw in linear regression that the value of b repre-
+                                 sents the change in the outcome resulting from a unit change in the predictor variable. The
+                                 interpretation of this coefficient in logistic regression is very similar in that it represents the
+                                 change in the logit of the outcome variable associated with a one-unit change in the predictor
+                                 variable. The logit of the outcome is simply the natural logarithm of the odds of Y occurring.
+
+
+
+
+08-Field_R-4368-Ch-08.indd 332                                                                                                                  29/02/2012 6:18:04 PM
+

@@ -1,0 +1,73 @@
+                 INDEX                                                                                                                     957
+
+
+                 loglik() 881                            print() 74, 457                          stat_summary() 150–1, 152, 153–4,
+                 loglm() 840, 841                        print.psych() 788, 792                        157–8, 160
+                                                         prop.table() 231                         stat.desc() 173, 174, 175, 179, 182,
+                 manova() 728                                                                          183, 379, 437, 472, 517, 566, 586,
+                 mcp2a() 534, 538                        qnorm() 664, 665                              611, 724
+                 mcp2atm() 534, 538                      qplot() 121, 171                         subset() 105–6, 177, 180, 488
+                 mcppb20() 452                                                                    sum() 228, 229, 290, 665, 785
+                 mean() 92, 293, 364, 366, 680, 786      rank() 665, 680                          summary() 280, 284, 287, 330, 345,
+                 med1way() 442, 443                      rcontrast() 492, 581, 599, 641                445, 450, 451, 478, 481, 634, 901
+                 melt() 108, 111, 112, 535, 563, 584,    rcorr() 215, 216, 217, 220–1, 224        summary.aov() 731
+                     609, 645, 646, 734, 735             read.csv() 99, 101, 230, 235, 513        summary.lm() 443, 454, 479, 528
+                 mes() 455, 493, 543                     read.delim() 99, 101, 224                Sys.getenv() 133
+                 min() 665                               read.spss() 99, 101
+                 mlogit() 347, 349                       recode() 80                              t() 726
+                 mlogit.data() 348                       relevel() 327                            t1way() 443, 452
+                 mosaicplot() 842, 849                   rep() 89, 470, 535                       t1waybt 443
+                 mshapiro.test() 725, 726                reshape() 112                            t2way() 534, 537, 538
+                 mulrank() 736, 737, 738                 resid() 288, 289, 338                    table() 231, 838
+                                                         residual.stats() 787                     tapply() 307
+                 names() 82, 156, 367, 646, 735          return() 299, 367                        tsplit() 647, 648, 649
+                 na.omit() 690                           rFromWilcox() 0                          t.test() 377, 379, 380, 382, 390, 391,
+                 nrow() 786, 787                         rmanova() 577, 578                             447, 662
+                                                         rmanovab() 577, 578
+                 oneway.test() 441                       rmmcp() 578                              unstack() 108, 109, 110, 442
+                 opts() 127, 144, 161, 162               round() 176, 385, 774                    update() 279, 484, 595, 619, 847, 887,
+                                                         rowMeans() 196, 199                          897, 898, 901, 904
+                 pairdepb() 576                          rowSums() 196                            upper.tri() 785
+                 pairwise.t.test() 447, 481, 529, 572,   rstandard() 288, 289, 339
+                      575, 594                           rstudent() 288, 289, 297, 339            vif() 292, 293, 343
+                 paste() 367
+                 pb2gen() 384                            sandwich() 382                           wilcox.test() 662, 663, 665,
+                 pbad2way() 534, 537, 538                sd() 170, 181, 296, 376                       671, 679
+                 pchisq() 332, 337                       setwd() 77                               write.csv() 103
+                 pcor() 236, 237                         shapiro.test() 182–3                     write.table() 103
+                 pcor.test() 236                         source() 202
+                 plot() 121, 294, 741, 781               sppba() 648                              xtabs() 838, 840, 846
+                 poly() 904                              sppbb() 648
+                 polychor() 772                          sppbi() 648                              ydbt() 392, 393
+                 polyserial() 232                        sqrt() 196, 786                          yuen() 384, 392
+                 predict() 775                           stack() 108–9, 110, 111                  yuenbt() 384, 393
+                 principal() 778, 788, 793               stat_function() 170–1                    yuend() 392
+
+
+
+                Packages in R
+                 boot 169, 187, 214, 226–7,              ggplot2 78, 121–3, 125, 127, 128, 129,   pastecs 169, 173, 360, 379, 433,
+                     253, 298                                130, 132, 138, 144, 149, 156, 159,        437, 467, 468, 472, 512, 562,
+                                                             161, 162, 169, 170, 171, 180, 213,        566, 586, 607, 611, 655,
+                 car 80, 169, 187, 253, 325, 343, 433,       214, 294, 360, 378, 433, 467, 468,        720, 724
+                      438, 467, 468, 472, 477, 511–12,       511, 512, 562, 607, 655, 719, 720,   pgirmess 655, 683
+                      518, 719, 730, 873                     800, 873, 874                        polycor 214, 232, 772
+                 clinfun 655, 685                        gmodels 813, 821                         psych 169, 173, 767, 772, 775,
+                 compute.es 433, 467, 468, 511           GPArotation 772                               778, 800
+                 corpcor 772
+                                                         Hmisc 80, 151, 214, 216, 221             QuantPsyc 253, 283
+                 DSUR 78, 79, 133, 457, 492,
+                    581, 641                             MASS 139, 719, 720, 738, 813             Rcmdr 92–3, 169, 214, 254, 278,
+                                                         mlogit 325                                   360, 655
+                 effects 467, 468, 478                   multcomp 433, 447, 449, 468, 501,        reshape 108, 110–11, 112, 512, 562,
+                 ez 562, 569, 607                            511, 512, 562                            607, 645, 720, 734, 873
+                                                         mvnormtest 720, 725
+                 foreign 97, 99                          mvoutlier 718, 719, 720, 727             WRS 202, 360, 433, 467, 468, 484,
+                                                                                                     512, 534, 562, 576, 607, 643,
+                 ggm 214, 221, 236, 255                  nlme 562, 607, 873                          720, 733
+
+
+
+
+25-Field-4368-Index.indd 957                                                                                                     29/02/2012 6:02:08 PM
+

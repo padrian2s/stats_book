@@ -1,0 +1,27 @@
+<div class="page-content">
+  <h2>Interpretarea regresiei cu variabile dummy — Output 7.11</h2>
+  <p>Pagina prezintă Output 7.11 cu rezultatele regresiei Glastonbury și explică interpretarea coeficienților variabilelor dummy. R² = 0.076, F(3,119) = 3.27, p = .024.</p>
+
+  <div class="highlight-box">
+    <strong>Output 7.11:</strong> Intercept = -0.554 (media grupului de bază); crusty_v_NMA = -0.412 (p = .015); indie_v_NMA = -0.410 (p = .048); metal_v_NMA = 0.028 (p = .860). R² = 0.076, F(3,119) = 3.27, p = .024. 687 observații șterse din cauza valorilor lipsă.
+  </div>
+  <div class="highlight-box">
+    <strong>R codează automat factorii:</strong> Dacă o variabilă este factor, R creează automat variabilele dummy. Dar: (1) trebuie să înțelegeți ce face R; (2) R alege alfabetic prima categorie ca bază; (3) metoda manuală permite nume informative.
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Tipul muzical explică doar 7.6% din variația igienei, dar efectul este semnificativ (p = .024). Interceptul (-0.554) este media schimbării igienei pentru grupul de referință (fără afiliere). Coeficienții dummy arată diferența față de acest grup.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>Fiecare coeficient b al unei variabile dummy = diferența dintre media grupului respectiv și media grupului de bază. Testul t asociat testează dacă această diferență este semnificativă. R poate crea automat dummy-uri pentru factori, dar controlul manual este preferat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicații practice</h4>
+      <p>Când interpretați regresia cu dummy-uri, gândiți în termeni de „diferență față de grupul de bază". Un b negativ semnificativ înseamnă că grupul respectiv are valori mai mici decât baza. Verificați care este grupul de bază înainte de a interpreta.</p>
+    </div>
+  </div>
+</div>

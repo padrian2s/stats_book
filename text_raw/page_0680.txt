@@ -1,0 +1,79 @@
+                CHAPTER 1 4 M I X E D D E S I G N S ( G L M 5 )                                                                                              645
+
+
+                   The first problem we have is that the robust functions need the data to be in wide format
+                rather than long (see Chapter 3). Figure 14.18 shows the existing data format and how we
+                need it to look (wide). Essentially we want levels of our two factors to be represented in
+                different columns. Our repeated measure (type of picture) is already spread across differ-
+                ent columns (couple and alone), but relationship status is differentiated by different rows
+                of data (rows 1–17 are those in a relationship whereas 18–40 are single). Therefore, we
+                need to take the rows representing people who are single and shift them into two columns
+                alongside the columns currently labelled couple and single.
+                   We can do this restructuring using the melt() and cast() functions from the reshape pack-
+                age. To get the restructuring to work, we need to add a variable to our dataframe that
+                identifies the rows in the wide format. Notice in Figure 14.18 that the data are made up of
+                four chunks that represent the combinations of the type of picture and relationship_status,
+                and each chunk contains several rows. We want to move the chunks that are currently
+                stacked on top of each other so that they are beside each other (Figure 14.18). To do this,
+                R needs to know what row a particular score will end up in when we move each block of
+                scores from the stacks into the columns. The easiest approach is simply to create a variable
+                (called row) that identifies within each chunk the row number of a given score. In other
+
+
+                                                                                                                                              FIGURE 14.18
+                                                                                        Factor A: Relationship Status
+                                                                                                                                              Restructuring the
+                                                                                                                                              data for robust
+                 relationship_status couple alone                                                                                             mixed ANOVA
+                     In a Relationship    4     4
+                                                                        In a Relationship                                  Single
+                     In a Relationship    4     6
+                     In a Relationship    4     7
+                     In a Relationship    3     5
+                     In a Relationship    4     3
+                     In a Relationship    2     5
+                     In a Relationship    4     6
+                                                                   Factor B: Profile Picture                      Factor B: Profile Picture
+                     In a Relationship    3     4
+                     In a Relationship    3     7
+                     In a Relationship    3     5
+                     In a Relationship    3     8
+                     In a Relationship    4     7
+                     In a Relationship    3     6                 Couple             Alone                       Couple              Alone
+                     In a Relationship    1     4
+                     In a Relationship    3     6                   4                   4                          6                    8
+                     In a Relationship    4     6                   4                   6                          3                    8
+                     In a Relationship    4     7                   4                   7                          4                    9
+                                                                    3                   5                          4                    9
+                                 Single   6      8                  4                   3                          3                   10
+                                 Single   3      8                  2                   5                          3                   11
+                                 Single   4      9                  4                   6                          4                    7
+                                 Single   4      9                  3                   4                          4                    6
+                                 Single   3     10
+                                                                    3                   7                          2                    8
+                                 Single   3     11
+                                 Single   4      7                  3                   5                          6                    5
+                                 Single   4      6                  3                   8                          4                    9
+                                 Single   2      8                  4                   7                          4                    6
+                                 Single   6      5                  3                   6                          3                    5
+                                 Single   4      9                  1                   4                          2                    8
+                                 Single   4      6                  3                   6                          4                   11
+                                 Single   3      5
+                                                                    4                   6                          5                    8
+                                 Single   2      8
+                                 Single   4     11                  4                   7                          3                    7
+                                 Single   5      8                                                                 2                    5
+                                 Single   3      7                                                                 5                   10
+                                 Single   2      5                                                                 4                    8
+                                 Single   5     10                                                                 6                    9
+                                 Single   4      8                                                                 7                   10
+                                 Single   6      9
+                                                                                                                   3                    5
+                                 Single   7     10
+                                 Single   3      5
+
+
+
+
+14-Field_R-4368-Ch-14.indd 645                                                                                                                       28/02/2012 3:44:32 PM
+

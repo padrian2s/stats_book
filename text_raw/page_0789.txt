@@ -1,0 +1,62 @@
+     754                                                                                               D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                 You’ll notice that there is no intercept in the equation, the reason being that the lines intersect
+                                 at zero (hence the intercept is also zero). The bs in the equation represent the factor loadings.
+                                    Sticking with our example of popularity, we found that there were two factors underly-
+                                 ing this construct: general sociability and consideration. We can, therefore, construct an
+                                 equation that describes each factor in terms of the variables that have been measured. The
+                                 equations are as follows:
+
+                                                  Yi = b1 X1i + b2 X 2i + … + bn X ni + εi
+                                        Sociability i = b1Talk1i + b2 Social Skills i + b3Interest i
+                                                       + b4 Talk2i + b5Selfish i + b6 Liari + εi
+                                                                                                                                              (17.2)
+                                   Consideration i = b1Talk1i + b2 Social Skillsi + b3Interest i
+                                                       + b4 Talk2i + b5Selfish i + b6 Liari + εi
+
+                                 Notice that the equations are identical in form: they both include all of the variables that
+                                 were measured. However, the values of b in the two equations will be different (depend-
+                                 ing on the relative importance of each variable to the particular factor). In fact, we can
+                                 replace each value of b with the coordinate of that variable on the graph in Figure 17.3
+                                 (i.e., replace the values of b with the factor loading). The resulting equations are as follows:
+
+
+                                                  Yi = b1 X1i + b2 X 2i + … + bn X ni + εi
+                                        Sociability i = 0.87 Talk1i + 0.96Social Skillsi + 0.92Interest i
+                                                       + 0.00Talk2i − 0.10Selfish i + 0.09Liari + εi
+                                                                                                                                              (17.3)
+                                   Consideration i = 0.01Talk1i − 0.03Social Skills i + 0.04Interest i
+                                                       + 0.82Talk2i + 0.75Selfish i + 0.70Liari + εi
+
+                                 Observe that, for the sociability factor, the values of b are high for Talk1, Social Skills and
+                                 Interest. For the remaining variables (Talk2, Selfish and Liar) the values of b are very low
+                                 (close to 0). This tells us that three of the variables are very important for that factor (the
+                                 ones with high values of b) and three are very unimportant (the ones with low values of b).
+                                 We saw that this point is true because of the way that three variables clustered highly on the
+                                 factor plot. The point to take on board here is that the factor plot and these equations rep-
+                                 resent the same thing: the factor loadings in the plot are simply the b-values in these equa-
+                                 tions (but see Jane Superbrain Box 17.1). For the second factor, inconsideration to others,
+                                 the opposite pattern can be seen in that Talk2, Selfish and Liar all have high values of b
+                                 whereas the remaining three variables have b-values close to 0. In an ideal world, variables
+                                 would have very high b-values for one factor and very low b-values for all other factors.
+                                    These factor loadings can be placed in a matrix in which the columns represent each fac-
+                                 tor and the rows represent the loadings of each variable on each factor. For the popularity
+                                 data this matrix would have two columns (one for each factor) and six rows (one for each
+                                 variable). This matrix, usually denoted A, is given by:
+
+                                       0.87 0.01 
+                                       0.96 −0.03
+                                                  
+                                       0.92 0.04 
+                                    A=            
+                                       0.00 0.82 
+                                       −0.10 0.75 
+                                                  
+                                       0.09 0.70 
+
+
+
+
+17-Field_R-4368-Ch-17.indd 754                                                                                                                      29/02/2012 5:58:51 PM
+

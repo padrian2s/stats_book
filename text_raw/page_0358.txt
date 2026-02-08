@@ -1,0 +1,69 @@
+                CHAPTER 8 L O G I ST I C R E G R E SS I O N                                                                       323
+
+
+                   Observing only the first three possibilities does not prepare you for the outcome of the
+                fourth. You have no way of knowing whether this last person will have cancer or not based
+                on the other data you’ve collected. Therefore, R will have problems unless you’ve collected
+                data from all combinations of your variables. This should be checked before you run the
+                analysis using a crosstabulation table, and I describe how to do this in Chapter 18. While
+                you’re checking these tables, you should also look at the expected frequencies in each cell
+                of the table to make sure that they are greater than 1 and no more than 20% are less than
+                5 (see section 18.5). This is because the goodness-of-fit tests in logistic regression make this
+                assumption.
+                   This point applies not only to categorical variables, but also to continuous ones. Suppose
+                that you wanted to investigate factors related to human happiness. These might include
+                age, gender, sexual orientation, religious beliefs, levels of anxiety and even whether a per-
+                son is right-handed. You interview 1000 people, record their characteristics, and whether
+                they are happy (‘yes’ or ‘no’). Although a sample of 1000 seems quite large, is it likely to
+                include an 80-year-old, highly anxious, Buddhist, left-handed lesbian? If you found one
+                such person and she was happy, should you conclude that everyone else in the same cat-
+                egory is happy? It would, obviously, be better to have several more people in this category
+                to confirm that this combination of characteristics predicts happiness. One solution is to
+                collect more data.
+                   As a general point, whenever samples are broken down into categories and one or more
+                combinations are empty it creates problems. These will probably be signalled by coef-
+                ficients that have unreasonably large standard errors. Conscientious researchers produce
+                and check multiway crosstabulations of all categorical independent variables. Lazy but
+                cautious ones don’t bother with crosstabulations, but look carefully at the standard errors.
+                Those who don’t bother with either should expect trouble.
+
+
+
+                  8.4.3.   Complete separation 4
+                A second situation in which logistic regression collapses might surprise you: it’s when the
+                outcome variable can be perfectly predicted by one variable or a combination of variables!
+                This is known as complete separation.
+
+
+
+
+                                                                                                                   Figure 8.3
+                                                          1.0                                                      An example of
+                                                                                                                   the relationship
+                                                                                                                   between weight
+                                                          0.8
+
+
+
+
+                                 Probability of Outcome
+                                                                                                                   (x-axis) and a
+                                                                                                                   dichotomous
+                                                          0.6                                                      outcome variable
+                                                                                                                   (y-axis, 1 =
+                                                          0.4                                                      Burglar, 0 =
+                                                                                                                   Teenager) – note
+                                                                                                                   that the weights
+                                                          0.2
+                                                                                                                   in the two groups
+                                                                                                                   overlap
+                                                          0.0
+
+                                                                20   30   40   50      60    70   80   90
+                                                                               Weight (KG)
+
+
+
+
+08-Field_R-4368-Ch-08.indd 323                                                                                            29/02/2012 6:18:00 PM
+

@@ -1,0 +1,58 @@
+       68                                                                                       D I S C O V E R I N G STAT I ST I C S U S I N G R
+
+
+                                by using the computer mouse to move the on-screen arrow onto the desired menu and
+                                then pressing the left mouse button once (I’ll call pressing this button clicking). When
+                                you have clicked on a menu, a menu box will appear that displays a list of options that
+                                can be activated by moving the on-screen arrow so that it is pointing at the desired
+                                option and then clicking with the mouse. Often, selecting an option from a menu
+                                makes a window appear; these windows are referred to as dialog boxes. When referring
+                                to selecting options in a menu I will use arrows to notate the menu paths; for example,
+                                if I were to say that you should select the Save As … option in the File menu, you will
+                                see File⇒Save As …
+                                   Before we look at Windows and MacOS versions of R, it’s worth saying that there are no
+                                substantive differences: all of the commands in the book work equally as well on Windows
+                                or MacOS. Other than pointing out a few differences in the next two sections, we won’t
+                                talk about Windows and MacOS again because it won’t make a difference to how you fol-
+                                low the book. If you happen to use Windows and see a screenshot from MacOS (or vice
+                                versa), this is not cause for a nervous breakdown – I promise.
+
+
+
+                                3.3.2.1. R in Windows 1
+                                In R for Windows, the menus available depend upon which window is active; Table 3.1
+                                provides an overview of the main menus and their contents. The specific content of a
+                                particular menu also changes according to the window that’s active. For example, when
+                                you are in the graphics and editor windows the File menu pretty much only gives you the
+                                option to save, copy or print the graphic or text displayed in the window, but in the console
+                                window you have many more options. Most options in the menus can also be accessed with
+                                keyboard shortcuts (see R’s Souls’ Tip 3.1).
+
+
+
+
+                           R’s Souls’ Tip 3.1              Keyboard shortcuts 1
+
+
+            Within the menus of software packages on Windows some letters are underlined: these underlined letters rep-
+            resent the keyboard shortcut for accessing that function. It is possible to select many functions without using
+            the mouse, and the experienced keyboard user may find these shortcuts faster than manoeuvring the mouse
+            arrow to the appropriate place on the screen. The letters underlined in the menus indicate that the option can be
+            obtained by simultaneously pressing Alt on the keyboard and the underlined letter. So, to access the Save As…
+            option, using only the keyboard, you should press Alt and F on the keyboard simultaneously (which activates the
+            File menu), then, keeping your finger on the Alt key, press A (which is the underlined letter). If these underlined
+            letters are not visible, they can be displayed by pressing the Alt key.
+
+
+
+
+                                  As well as the menus there is also a set of icons at the top of the data editor window (see
+                                Figure 3.4) that are shortcuts to specific facilities. All of these facilities can be accessed via
+                                the menu system but using the icons will save you time. Table 3.2 gives a brief overview of
+                                these icons and their functions.
+
+
+
+
+03-Field_R-4368-Ch-03.indd 68                                                                                                                28/02/2012 3:24:30 PM
+

@@ -1,0 +1,62 @@
+                CHAPTER 9 C O M PA R I N G T W O M E A N S                                                                   371
+
+
+                group variable is equal to 0 (the picture condition): equation (9.2) becomes (if we ignore
+                the residual term)
+
+                    X picture = b0 + (b1 × 0)
+                         b0 = X picture
+                         b0 = 40
+
+                Therefore, b0 (the intercept) is equal to the mean of the picture group (i.e., it is the mean
+                of the group coded as 0). Now let’s look at what happens when the group variable is equal
+                                                                                                         –
+                to 1. This condition is the one in which a real spider was used, and the mean anxiety (X real)
+                of this condition was 47. Remembering that we have just found out that b0 is equal to the
+                                             –
+                mean of the picture group (X picture), equation (9.2) becomes
+
+
+                    X real = b0 + (b1 × 1)
+                    X real = X picture + b1
+                       b1 = X real − X picture
+                       b1 = 47 − 40
+                           =7
+
+                b1, therefore, represents the difference between the group means. As such, we can rep-
+                resent a two-group experiment as a regression equation in which the coefficient of the
+                independent variable (b1) is equal to the difference between group means, and the inter-
+                cept (b0) is equal to the mean of the group coded as 0. In regression, the t-test is used to
+                ascertain whether the regression coefficient (b1) is equal to 0, and when we carry out a
+                t-test on grouped data we, therefore, test whether the difference between group means is
+                equal to 0.
+
+
+                                                 SELF-TEST
+
+                                                 ü Let me prove that I’m not making it up as I go along.
+                                                   Using the lm() function, run a regression on the data
+                                                   in spiderLong.dat with Group as the predictor and
+                                                   Anxiety as the outcome.
+
+
+                   The resulting R output should contain the regression summary table shown in Output
+                9.1. The first thing to notice is the value of the constant (b0): its value is 40, the same as the
+                mean of the base category (the picture group). The second thing to notice is that the value
+                of the regression coefficient b1 is 7, which is the difference between the two group means
+                (47 − 40 = 7). Finally, the t-statistic, which tests whether b1 is significantly different from
+                zero, is not significant, indicating that b1 (i.e., the difference between group means) is not
+                significantly different from zero.
+
+                Call:
+                lm(formula = Anxiety ~ Group, data = spiderLong)
+
+                Residuals:
+                   Min     1Q Median                  3Q      Max
+                 -17.0   -8.5    1.5                 8.0     18.0
+
+
+
+
+09-Field_R-4368-Ch-09.indd 371                                                                                       28/02/2012 6:05:16 PM
+

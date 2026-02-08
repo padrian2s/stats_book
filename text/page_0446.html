@@ -1,0 +1,38 @@
+<div class="page-content">
+  <h2>Mediile patratelor si F-ratio</h2>
+  <p>Pagina explica cum se calculeaza mediile patratelor (mean squares) si F-ratio - statistica finala a ANOVA care testeaza daca grupurile difera semnificativ.</p>
+
+  <div class="definition-box">
+    <strong>Media patratelor (Mean Squares, MS)</strong>: Suma patratelor impartita la gradele de libertate. Elimina influenta numarului de valori insumate. MS_M = SS_M / df_M; MS_R = SS_R / df_R.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul MS pentru datele Viagra</strong>:
+    MS_M = SS_M / df_M = 20.135 / 2 = 10.067 (varianta medie explicata de model);
+    MS_R = SS_R / df_R = 23.60 / 12 = 1.967 (varianta medie neexplicata - eroarea).
+  </div>
+
+  <div class="definition-box">
+    <strong>F-ratio</strong>: Raportul dintre media patratelor modelului si media patratelor reziduala. F = MS_M / MS_R. Masoara cat de bun este modelul comparativ cu eroarea.
+  </div>
+
+  <div class="highlight-box">
+    <strong>Calculul F pentru datele Viagra</strong>: F = MS_M / MS_R = 10.067 / 1.967 = 5.12. Daca F < 1, efectul este garantat nesemnificativ (eroarea depaseste efectul experimental).
+  </div>
+
+  <div class="commentary">
+    <h3>Comentariu</h3>
+    <div class="commentary-section">
+      <h4>Rezumat</h4>
+      <p>Mediile patratelor corecteaza sumele de patrate pentru numarul diferit de valori utilizate in calcul. F-ratio = 5.12 inseamna ca varianta sistematica (efectul Viagra) este de circa 5 ori mai mare decat varianta nesistematica (diferentele individuale). Un F sub 1 ar insemna ca diferentele individuale sunt mai mari decat efectul experimental - deci manipularea nu a functionat.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Concepte cheie</h4>
+      <p>F = varianta sistematica / varianta nesistematica. Impartim SS la df (nu la N) deoarece estimam valori ale populatiei. MS_M masoara varianta medie explicata de diferentele dintre grupuri. MS_R masoara varianta medie din cadrul grupurilor (eroarea). F = MS_M/MS_R este identic conceptual cu t^2 pentru doua grupuri.</p>
+    </div>
+    <div class="commentary-section">
+      <h4>Aplicatii practice</h4>
+      <p>In tabelul ANOVA din R, veti vedea coloanele: Df, Sum Sq, Mean Sq, F value si Pr(>F). Acum stiti exact de unde vin toate aceste valori. F-ratio este cheia intregii analize ANOVA.</p>
+    </div>
+  </div>
+</div>
